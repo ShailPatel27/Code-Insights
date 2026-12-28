@@ -2,6 +2,10 @@
 
 **What does this call return? Does it change my data?** Hover over a supported Python or Java call for the answer, then open a working example beside your code. The library, comparisons and playground work without signing in.
 
+In the hover, choose **Learn More** to open the right sidebar. To compare two ways of counting items, hover over `Counter`, choose **Compare** and search for `list.count`.
+
+![Hovering over Counter in VS Code with collections.Counter and list.count side by side in the Compare tab](https://raw.githubusercontent.com/ShailPatel27/Code-Insights/38fa7e9b58661571108026e4d4b750333540746d/images/v1-hover.png)
+
 ## Try it in a Python file
 
 ```python
