@@ -1,0 +1,72 @@
+{
+  "deque": {
+    "signature": "deque(iterable=(), maxlen=None)",
+    "description": "Builds a queue with efficient operations at both ends.",
+    "returns": "deque",
+    "note": "A bounded deque drops old entries from the opposite end when full.",
+    "example": "import collections\nq = collections.deque([1, 2, 3], maxlen=2)\nprint(list(q))",
+    "output": "[2, 3]",
+    "resultType": "collections.deque",
+    "parameters": {
+      "iterable": "Initial values in order from left to right.",
+      "maxlen": "Maximum length. Once full, an append discards one value from the opposite end."
+    }
+  },
+  "deque.append": {
+    "signature": "deque.append(x)",
+    "description": "Adds an element to the right end of a deque.",
+    "returns": "None",
+    "note": "At maximum length the leftmost element is discarded.",
+    "example": "import collections\nq = collections.deque([1], maxlen=1)\nq.append(2)\nprint(list(q))",
+    "output": "[2]",
+    "mutates": true,
+    "parameters": {
+      "x": "Item to insert into the deque."
+    }
+  },
+  "deque.appendleft": {
+    "signature": "deque.appendleft(x)",
+    "description": "Adds an element to the left end of a deque.",
+    "returns": "None",
+    "note": "At maximum length the rightmost element is discarded.",
+    "example": "import collections\nq = collections.deque([2, 3])\nq.appendleft(1)\nprint(list(q))",
+    "output": "[1, 2, 3]",
+    "mutates": true,
+    "parameters": {
+      "x": "Item to insert into the deque."
+    }
+  },
+  "deque.popleft": {
+    "signature": "deque.popleft()",
+    "description": "Removes and returns the leftmost element.",
+    "returns": "element",
+    "note": "An empty deque raises IndexError.",
+    "example": "import collections\nq = collections.deque([\"first\", \"next\"])\nprint(q.popleft(), list(q))",
+    "output": "first ['next']",
+    "parameters": {}
+  },
+  "deque.extendleft": {
+    "signature": "deque.extendleft(iterable)",
+    "description": "Adds each incoming item to the left of a deque.",
+    "returns": "None",
+    "note": "Repeated insertion reverses the incoming order.",
+    "example": "import collections\nq = collections.deque([3])\nq.extendleft([1, 2])\nprint(list(q))",
+    "output": "[2, 1, 3]",
+    "mutates": true,
+    "parameters": {
+      "iterable": "Each item is appended on the left, reversing the order of the incoming items."
+    }
+  },
+  "deque.rotate": {
+    "signature": "deque.rotate(n=1)",
+    "description": "Cycles elements to the right by a given count.",
+    "returns": "None",
+    "note": "A negative count rotates left.",
+    "example": "import collections\nq = collections.deque([1, 2, 3])\nq.rotate(-1)\nprint(list(q))",
+    "output": "[2, 3, 1]",
+    "mutates": true,
+    "parameters": {
+      "n": "Signed step count. Positive steps rotate right, negative steps rotate left."
+    }
+  }
+}

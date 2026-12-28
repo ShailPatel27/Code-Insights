@@ -1,249 +1,99 @@
 # Code Insights
 
-**Code Insights** is a lightweight VS Code extension that helps you understand what common Python library functions actually do, directly inside the editor.
+Hover over a Python or Java call to see what it returns, which arguments it accepts and what it changes. Compare similar calls or run an editable example beside your code. The library includes **505 offline references** and works without an account.
 
-Instead of switching to documentation, it provides inline explanations, behavioral notes, guided examples, and structured insights through hover tooltips and a side panel.
+In the hover, choose **Learn More** to open the right sidebar. To see how two calls differ, choose **Compare** and search for a second function.
 
-This extension focuses on learning and correctness, not execution.
+![Hovering over Counter in VS Code with collections.Counter and list.count side by side in the Compare tab](images/v1-hover.png)
 
----
+## Try it in a Python file
 
-## In Action
-
-### Hover Insights
-
-Quick, contextual explanations appear directly when hovering over a supported function call.
-
-![Hover Insights](images/readme_image_1.png)
-
-### Learn More Sidebar
-
-Deeper, structured information is available in a persistent side panel.
-
-![Learn More Sidebar](images/readme_image_2.png)
-
----
-
-## What Problem Does This Solve?
-
-Many bugs, especially for learners, come from misunderstandings such as:
-
-* Does this function modify data in place?
-* Does it return a new object or `None`?
-* Why do two similarly named APIs behave differently?
-* What behavior should I expect before I run the code?
-
-Official documentation often explains what a function does, but not always how it behaves in practice.
-
-**Code Insights makes these behaviors visible at the point of use.**
-
----
-
-## Features (v0.4.0)
-
-### Smarter Hover Detection
-
-Hover insights are shown only for supported function calls, not for strings, comments, or unrelated variable names.
-
-The extension resolves functions based on import context instead of simple word matching.
-
-### NumPy Import Awareness
-
-Supports common NumPy usage patterns, including:
-
-* `np.random.shuffle(arr)`
-* `np.sort(arr)`
-* `np.copy(arr)`
-* custom aliases such as `import numpy as nump`
-* `from numpy.random import shuffle`
-
-This makes hovers more accurate and predictable.
-
-### Method Call Detection
-
-Code Insights understands method calls on inferred objects, such as:
-
-* `arr.sort()`
-* `items.sort()`
-
-The extension infers receiver type using simple assignment patterns such as `arr = np.arange(...)` and `items = [3, 1, 2]`.
-
-Ambiguous cases are intentionally ignored to avoid misleading information.
-
-### Python Built-in Insights
-
-v0.4.0 expands beyond NumPy with curated insights for common Python behavior traps:
-
-* `sorted(items)`
-* `len(items)`
-* `items.sort()`
-
-This helps explain the difference between returning a new value and mutating an existing object.
-
-### Learn More Sidebar
-
-Click **Learn More** to open a side panel with:
-
-* function signature
-* clear description
-* main parameters
-* usage examples
-* behavioral notes
-
-### Guided Test Tab
-
-The **Test** tab now shows a static guided example for supported functions.
-
-Each guided test can include:
-
-* a curated code sample
-* short explanation notes
-* expected behavior and output
-
-Code Insights does not run the code. The Test tab is designed to help you understand the behavior safely before trying it yourself.
-
-### Ask AI
-
-The **Ask AI** tab can explain the currently selected function using your configured AI provider.
-
-v0.4.0 supports:
-
-* OpenAI
-* Gemini
-
-Ask AI includes:
-
-* suggested FAQ-style starter questions
-* multi-turn chats with previous-message context
-* local chat history stored on your machine
-* automatic chat names with a rename option
-* selectable and deletable chats
-* temporary chats that are not saved to disk
-* automatic cleanup of saved chats after 30 days
-* simple, short, detailed, and beginner-friendly response styles
-* function-context toggle for focused or general questions
-* copyable responses and code blocks
-* styled Markdown responses with code blocks and responsive tables
-
-The extension reads API keys and model choices from `.env` in your opened workspace, or from the extension folder during local development. Keys stay in the extension host and are not exposed to the webview.
-
-Multiple keys can be provided as comma-separated fallbacks. If one key fails or hits a limit, Code Insights tries the next key.
-
-Example `.env`:
-
-```env
-CODE_INSIGHTS_AI_PROVIDER=openai
-CODE_INSIGHTS_AI_MODEL=gpt-4.1-mini
-OPENAI_API_KEY=your_openai_key,your_backup_openai_key
-GEMINI_API_KEY=your_gemini_key,your_backup_gemini_key
-GEMINI_MODEL=gemini-2.5-flash
+```python
+items = [3, 1, 2]
+result = items.sort()
+print(len(items))
 ```
 
-To use Gemini instead:
+Hover over `sort` to see why `result` is `None`. Open **Quick Fix** to use `sorted(items)` if you want a new list and want to keep the original order. Hover over `len` inside `print` to see the nested call separately.
 
-```env
-CODE_INSIGHTS_AI_PROVIDER=gemini
-CODE_INSIGHTS_AI_MODEL=gemini-2.5-flash
-GEMINI_API_KEY=your_gemini_key
-```
+![Code Insights showing list.sort, its return value, parameters and in-place behavior](images/v1-learn.png)
 
----
+## Explore the library
 
-## Installation
+The Library opens in the primary sidebar on the left by default. Selecting a function opens Insight in the secondary sidebar on the right. Learn, Test, Compare and Ask AI share that view. If you previously moved Insight, use **View: Move View** in the Command Palette to move it to the Secondary Side Bar.
 
-Install directly from the VS Code Marketplace by searching for **Code Insights**.
+Use the Code Insights icon in the Activity Bar or run **Code Insights: Search Functions**. Try `str.partition`, `Counter.most_common`, `np.linalg.solve`, `DataFrame.explode` or `plt.scatter`. Mark favorites, revisit recent entries or compare two calls side by side.
 
----
+| Coverage | References |
+| --- | ---: |
+| Python built-ins and methods | 153 |
+| Standard library · collections, itertools, json, math, pathlib, re, statistics | 114 |
+| NumPy | 128 |
+| pandas | 82 |
+| Matplotlib | 23 |
+| Java · java.lang | 5 |
 
-## Currently Supported Functions
+- **Learn** shows common call signatures, return values, behavior and argument descriptions. Long signatures are abbreviated, with common options listed under Parameters.
+- **Test** opens an editable example. Only the snippet you choose to run is executed.
+- **Compare** puts two references together, such as `numpy.random.shuffle` and `numpy.random.permutation`.
+- **Ask AI** lets you ask about a reference or review a playground result before sending it.
 
-This version focuses on a small, carefully curated set of NumPy and Python APIs:
+The Python parser understands nested and multiline calls, imports and aliases, and common assignments. It uses static inference. Dynamic imports, branches, scopes and unusual return types can make a match uncertain. Review any suggested edit before applying it.
 
-* `np.random.shuffle`
-* `np.random.permutation`
-* `np.sort`
-* `ndarray.sort`
-* `np.copy`
-* `sorted`
-* `len`
-* `list.sort`
+[Browse the complete list of supported functions](catalog/supported.json).
 
-Each function includes:
+## Run a local experiment
 
-* parameter-level explanations
-* mutation vs non-mutation behavior
-* return semantics
-* usage examples
-* guided static tests
+Hover over a supported call and choose **Test**, or run **Code Insights: Open Playground**. No account is needed.
 
-The data is defined using a structured JSON schema, making it easy to extend.
+1. Open `numpy.mean` and switch to **Guided**. Change **Axis** from `None` to `0` or `1`. Inspect the generated Python, then switch to **Code** to edit it. All 505 entries support Code mode and [219 have guided controls](catalog/guided.json).
+2. Choose an interpreter or leave it on Auto for the first run. Discovery tries the Microsoft Python extension, workspace virtual environments and PATH. The interpreter picker also lets you browse. The runner needs Python 3.8 or later. Use 3.11 or newer for the full catalog and install the libraries used by each example. Some pandas examples need openpyxl, lxml or pyarrow.
+3. Use **Run** or **Ctrl+Enter** (**Cmd+Enter** on macOS). Enter one line per `input()` call in **Standard input** before running. The console shows output, errors, elapsed time and a static preview of the current open Matplotlib figure. **Insert** adds the snippet at a matching editor cursor or opens an untitled file.
+4. **Explain result**, **Explain error** and **Suggest fix** prepare an editable Ask AI message with code, output and available version information. Review it for sensitive content before sending. **Apply to playground** replaces the draft after confirmation. Review the suggestion before running it.
 
----
+For Java, hover over `Math.abs`, `Math.max`, `Math.sqrt`, `Integer.parseInt` or `System.out.println` in a Java file. **Test** runs the full example in single-file mode with JDK 11 or newer. Choose a Java executable in Test or set `code-insights.javaPath`. Automatic discovery checks `JAVA_HOME` and then PATH.
 
-## How It Works
+![Guided NumPy example with an editable array, axis selector and local output](images/v1-playground.png)
 
-* The extension uses static, curated metadata stored in JSON.
-* It does not analyze or execute your code at runtime.
-* Function detection is resolver-based and uses import context.
-* The side panel is a single persistent webview with internal navigation.
-* Guided tests are static learning examples, not executed programs.
+**Run only code and interpreters you trust.** Execution requires Workspace Trust and initial confirmation. Each run starts a fresh process in a temporary folder on the extension host, including in remote workspaces. Your code runs with your permissions and can access files, credentials on disk and the network. The temporary folder is not a sandbox. Package installation uses pip in the selected environment and requires separate approval.
 
-This keeps the extension fast, predictable, and safe to use in any project.
+**Stop** requests process tree termination. Runs time out after 10 seconds by default (`code-insights.playgroundTimeout`). Combined console output is capped at 256 KB and the PNG preview at 3 MB. Background processes that detach may survive. There is no memory or disk quota.
 
----
+**Execution history** stores code, status and timing in VS Code workspace storage, independent of sign-in. It excludes standard input, console output and images. The limits are 20 entries per function, 100 overall and 1 MB per workspace. Restore a snippet and press Run to retry. Use **Code Insights: Clear Playground History** to erase saved runs or disable `code-insights.playgroundHistory` to opt out.
 
-## Limitations
+## Ask AI
 
-Code Insights is still an early-stage project. By design:
+Open an insight and select **Ask AI**. Only AI features require a Google account. Sign in through your browser, then paste the one-time code back into the VS Code prompt. No workspace `.env` file is required.
 
-* no code execution
-* no runtime inspection
-* no full semantic analysis
-* limited function coverage
-* local JSON chat storage only; cloud sync may come later
+| Option | Billing |
+| --- | --- |
+| Free | 10 hosted answers per Google account each UTC calendar month. |
+| Plus | 1,000 hosted answers each UTC month. In India, ₹465 monthly or ₹4,185 yearly. International pricing is US$5 monthly or US$45 yearly where available. See [Lenex billing](https://lenex.dev/billing/) for availability. |
+| Personal API key | Choose OpenAI, Google Gemini, Anthropic Claude or an OpenAI-compatible Chat Completions endpoint. Your provider bills you directly. These requests do not consume your hosted allowance. |
 
-The extension aims to explain behavior, not replace documentation or debugging tools.
+Use **Code Insights: Configure Ask AI** to choose a provider, enter a model ID and save your API key. For a compatible API, supply a trusted HTTPS base URL such as `https://provider.example/v1`. **Remove API Key** clears a saved provider key. A provider's chat app subscription may have separate API billing.
 
----
+There are no daily or weekly answer caps. Short-term request limits protect the service. Failed provider requests release their slot. On upgrade you start with all 1,000 Plus answers, even after using all 10 Free answers. Rejoining Plus in the same UTC month resumes your remaining Plus balance. Starting a new chat, switching devices and clearing chat history leave usage unchanged.
 
-## Planned Improvements
+Use **Code Insights: Account, Usage and Billing** → **Manage plan and billing on lenex.dev** to review usage or turn off renewal. You can also sign in directly at [lenex.dev/billing/](https://lenex.dev/billing/) with the same Google account. Return to VS Code for an automatic status refresh or choose **Refresh usage**. The Account menu also lets you revoke sessions or delete your Code Insights account. Google accounts themselves are never deleted.
 
-Future versions may include:
+**Checkout charges real money.** Subscriptions renew automatically for up to 120 monthly or 10 yearly payments unless cancelled. Billing starts at payment. You can request a refund within seven days for individual review. [Review the refund and cancellation policy](https://lenex.dev/policies/#refunds).
 
-* expanded method support beyond NumPy arrays
-* support for additional libraries such as pandas
-* richer guided examples
-* additional AI providers such as Claude
+![Example of a Code Insights conversation with a checkpoint, formatted code and usage counter](images/v1-chat.png)
 
-These features are intentionally not part of v0.4.0.
+Choose **New** for a fresh chat, **Temporary** for a memory-only thread, or **Branch here** at a completed answer to continue from that checkpoint. **Regenerate** creates a branch so the original stays available. Long chats automatically use recent turns and short excerpts of earlier messages. Select **Compact context** in the conversation menu to shorten the context sooner. The excerpts can omit details.
 
----
+## Privacy and controls
 
-## Project & Branding
+- Searches, favorites, recent lookups and static explanations work locally. Turn off `code-insights.aiEnabled` for offline-only use. Other settings control hover detail, warnings and recent lookups.
+- API keys and the session credential are kept in VS Code SecretStorage. Each provider key is associated with the signed-in Google account on this profile. The extension does not automatically send editor text. Only send information you intend to share.
+- A personal key goes to its configured provider. Code Insights checks the account session separately. Hosted chat sends your question, limited conversation history and optional function reference to the Code Insights service. If a provider is unavailable, the same context may go to another configured provider. Free defaults to Gemini and Groq. Plus can also use OpenRouter, OpenAI and Anthropic. Start a new chat to exclude earlier turns.
+- Hosted usage is measured on the server. LangSmith receives model, timing, turn count and success information. Prompt and reply text are excluded from those traces.
+- Account and subscription notices use your verified Google email. Razorpay handles payments. The account service stores an account identifier derived from Google, email, sessions, usage and the Razorpay subscription reference. Deleting the account leaves the current month's usage record in place through reset and cleanup.
+- Saved chats are local JSON files in extension storage, organized by account. They stay on this device and expire after 30 days of inactivity when history is next read. Temporary chats are cleared when the panel closes. Delete local chats or keys separately before deleting your account. Existing v0.4 history can be imported from the History menu.
 
-**Code Insights** is developed under **Lenex**.
+## Troubleshooting
 
-Website: [https://lenex.dev](https://lenex.dev)
+Use VS Code desktop 1.107 or newer. Open a file in **Python** or **Java** language mode and hover over the name of a supported call. Run **Code Insights: Check Setup** to validate the packaged references. Check that editor hover is enabled. If the AI service is unavailable, the local library remains usable.
 
----
-
-## Project Links
-
-* **Source Code:** [https://github.com/ShailPatel27/Code-Insights](https://github.com/ShailPatel27/Code-Insights)
-* **Issues / Feedback:** [https://github.com/ShailPatel27/Code-Insights/issues](https://github.com/ShailPatel27/Code-Insights/issues)
-
----
-
-## Status
-
-**Version:** v0.4.0
-
-**Stage:** Early development (guided static insights, learning + correctness focused)
-
-This release introduces Python built-in insights, broader resolver coverage, the guided Test tab, persistent local Ask AI chats for OpenAI/Gemini, and fixes packaged installs so bundled insight data is available from the Marketplace version.
-
----
-
-## License
-
-MIT License
+[Privacy and service policies](https://lenex.dev/policies/) · [Report an issue](https://github.com/ShailPatel27/Code-Insights/issues) · [Lenex](https://lenex.dev) · [MIT license](LICENSE)

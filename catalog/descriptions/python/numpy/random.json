@@ -1,0 +1,173 @@
+{
+  "random.shuffle": {
+    "signature": "random.shuffle(x)",
+    "description": "Reorders a mutable sequence in place along its first axis.",
+    "returns": "None",
+    "note": "The order can stay the same by chance. This function has no axis argument. Use Generator.shuffle to specify one.",
+    "example": "import numpy as np\na = [1, 2, 3]\nresult = np.random.shuffle(a)\nprint(sorted(a), result)",
+    "output": "[1, 2, 3] None",
+    "mutates": true,
+    "parameters": {
+      "x": "Mutable sequence or array to rearrange in place."
+    }
+  },
+  "random.permutation": {
+    "signature": "random.permutation(x)",
+    "description": "Creates a shuffled copy or permutes integers from zero to x minus one.",
+    "returns": "ndarray",
+    "note": "Only the first axis of a multidimensional input is shuffled. The input is unchanged.",
+    "example": "import numpy as np\na = [1, 2, 3]\nb = np.random.permutation(a)\nprint(a, sorted(b.tolist()))",
+    "output": "[1, 2, 3] [1, 2, 3]",
+    "resultType": "numpy.ndarray",
+    "parameters": {
+      "x": "Array to copy and permute, or an integer n to permute range(n)."
+    }
+  },
+  "random.random": {
+    "signature": "random.random(size=None)",
+    "description": "Samples uniform values from zero inclusive to one exclusive.",
+    "returns": "float or ndarray",
+    "note": "Omitting size produces a single value. Use a generator for independent random streams.",
+    "example": "import numpy as np\nprint(np.random.random((2, 3)).shape)",
+    "output": "(2, 3)",
+    "parameters": {
+      "size": "Integer or tuple giving the sample shape. Omit for a single draw with scalar parameters."
+    }
+  },
+  "random.randint": {
+    "signature": "random.randint(low, high=None, size=None)",
+    "description": "Samples random integers from a half-open interval.",
+    "returns": "integer or ndarray",
+    "note": "The upper bound is excluded. With one bound the lower bound is zero.",
+    "example": "import numpy as np\nprint(np.random.randint(1, 2, size=3).tolist())",
+    "output": "[1, 1, 1]",
+    "parameters": {
+      "low": "Inclusive lower bound. If high is omitted, low becomes the upper bound and sampling starts at zero.",
+      "high": "Upper endpoint, normally excluded.",
+      "size": "Integer or tuple giving the sample shape. Omit for a single draw with scalar parameters.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision."
+    }
+  },
+  "random.choice": {
+    "signature": "random.choice(a, size=None, replace=True, p=None)",
+    "description": "Samples from a one-dimensional population.",
+    "returns": "element or ndarray",
+    "note": "Sampling with replacement can select an item more than once.",
+    "example": "import numpy as np\nprint(np.random.choice([7], 2).tolist())",
+    "output": "[7, 7]",
+    "parameters": {
+      "a": "Population to sample, or an integer n for the range from zero to n exclusive.",
+      "size": "Integer or tuple giving the sample shape. Omit for a single draw with scalar parameters.",
+      "replace": "Allow a position to be selected more than once.",
+      "p": "Probability per entry. The probabilities must sum to one."
+    }
+  },
+  "random.default_rng": {
+    "signature": "random.default_rng(seed=None)",
+    "description": "Creates a local random generator for independent sampling.",
+    "returns": "Generator",
+    "note": "Reuse one generator to advance its state instead of reseeding on each draw.",
+    "example": "import numpy as np\nrng = np.random.default_rng(7)\nprint(rng.random(3).shape)",
+    "output": "(3,)",
+    "resultType": "numpy.random.Generator",
+    "parameters": {
+      "seed": "An integer seed can reproduce a sequence in the same environment."
+    }
+  },
+  "random.Generator.normal": {
+    "signature": "random.Generator.normal(loc=0.0, scale=1.0, size=None)",
+    "description": "Samples a normal distribution using a generator’s state.",
+    "returns": "float or ndarray",
+    "note": "Scale is the standard deviation and must be nonnegative.",
+    "example": "import numpy as np\nrng = np.random.default_rng(1)\nprint(rng.normal(10, 2, size=(2, 3)).shape)",
+    "output": "(2, 3)",
+    "parameters": {
+      "loc": "Distribution mean.",
+      "scale": "Standard deviation.",
+      "size": "Shape of the sample array."
+    }
+  },
+  "random.Generator.shuffle": {
+    "signature": "random.Generator.shuffle(x, axis=0)",
+    "description": "Reorders values in place along one axis.",
+    "returns": "None",
+    "note": "For a matrix, axis zero shuffles whole rows together.",
+    "example": "import numpy as np\nrng = np.random.default_rng(2)\na = np.arange(4)\nresult = rng.shuffle(a)\nprint(sorted(a.tolist()), result)",
+    "output": "[0, 1, 2, 3] None",
+    "mutates": true,
+    "parameters": {
+      "x": "Mutable sequence or array to rearrange in place.",
+      "axis": "Dimension to operate along. Negative indices count from the end."
+    }
+  },
+  "random.Generator.integers": {
+    "signature": "random.Generator.integers(low, high=None, size=None, dtype=np.int64, endpoint=False)",
+    "description": "Samples discrete uniform integers.",
+    "returns": "integer or ndarray",
+    "note": "The high endpoint is excluded unless endpoint=True.",
+    "example": "import numpy as np\nrng = np.random.default_rng(8)\nx = rng.integers(1, 7, size=20)\nprint(bool(((1 <= x) & (x <= 6)).all()))",
+    "output": "True",
+    "parameters": {
+      "low": "Inclusive lower bound. If high is omitted, low becomes the upper bound and sampling starts at zero.",
+      "high": "Upper endpoint, normally excluded.",
+      "size": "Integer or tuple giving the sample shape. Omit for a single draw with scalar parameters.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "endpoint": "Include the upper boundary among the possible draws when true."
+    }
+  },
+  "random.Generator.random": {
+    "signature": "random.Generator.random(size=None, dtype=np.float64, out=None)",
+    "description": "Draws uniform values in the half-open interval from zero to one.",
+    "returns": "float or ndarray",
+    "note": "Omit size for a single draw.",
+    "example": "import numpy as np\nrng = np.random.default_rng(8)\nprint(rng.random((2, 4)).shape)",
+    "output": "(2, 4)",
+    "parameters": {
+      "size": "Integer or tuple giving the sample shape. Omit for a single draw with scalar parameters.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "out": "Existing array to receive the result. Its shape must match the output."
+    }
+  },
+  "random.Generator.choice": {
+    "signature": "random.Generator.choice(a, size=None, replace=True, p=None, axis=0, ...)",
+    "description": "Samples entries or slices from a population.",
+    "returns": "sample or ndarray",
+    "note": "Without replacement the sample size cannot exceed the population.",
+    "example": "import numpy as np\nrng = np.random.default_rng(5)\nx = rng.choice(10, size=4, replace=False)\nprint(len(set(x)))",
+    "output": "4",
+    "parameters": {
+      "a": "Population to sample, or an integer n for the range from zero to n exclusive.",
+      "size": "Integer or tuple giving the sample shape. Omit for a single draw with scalar parameters.",
+      "replace": "Allow a position to be selected more than once.",
+      "p": "Probability per entry. The probabilities must sum to one.",
+      "axis": "Dimension to operate along. Negative indices count from the end.",
+      "shuffle": "Randomize the order of draws when sampling without replacement."
+    }
+  },
+  "random.Generator.permutation": {
+    "signature": "random.Generator.permutation(x, axis=0)",
+    "description": "Returns a reordered copy along a chosen axis.",
+    "returns": "ndarray",
+    "note": "Passing an integer n permutes the range from zero through n minus one.",
+    "example": "import numpy as np\nrng = np.random.default_rng(3)\nprint(sorted(rng.permutation(4).tolist()))",
+    "output": "[0, 1, 2, 3]",
+    "resultType": "numpy.ndarray",
+    "parameters": {
+      "x": "Array to copy and permute, or an integer n to permute range(n).",
+      "axis": "Dimension to operate along. Negative indices count from the end."
+    }
+  },
+  "random.Generator.uniform": {
+    "signature": "random.Generator.uniform(low=0.0, high=1.0, size=None)",
+    "description": "Samples a continuous uniform distribution over an interval.",
+    "returns": "float or ndarray",
+    "note": "Floating-point rounding may include the upper endpoint.",
+    "example": "import numpy as np\nrng = np.random.default_rng(9)\nprint(rng.uniform(-1, 1, size=(2, 2)).shape)",
+    "output": "(2, 2)",
+    "parameters": {
+      "low": "Lower end of the sampling range.",
+      "high": "Upper endpoint, normally excluded.",
+      "size": "Integer or tuple giving the sample shape. Omit for a single draw with scalar parameters."
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "Path": {
+    "signature": "Path(*pathsegments)",
+    "description": "Constructs a path object using the host operating system’s conventions.",
+    "returns": "Path",
+    "note": "Constructing a path does not create a file or directory.",
+    "example": "import pathlib\nprint(pathlib.Path(\"src\", \"main.py\").name)",
+    "output": "main.py",
+    "resultType": "pathlib.Path",
+    "parameters": {
+      "pathsegments": "Path components to join. A later absolute component replaces the preceding path."
+    }
+  },
+  "Path.joinpath": {
+    "signature": "Path.joinpath(*pathsegments)",
+    "description": "Appends path components to produce a new path.",
+    "returns": "Path",
+    "note": "An absolute component can replace the preceding path.",
+    "example": "import pathlib\nprint(pathlib.Path(\"src\").joinpath(\"lib\", \"util.py\").as_posix())",
+    "output": "src/lib/util.py",
+    "resultType": "pathlib.Path",
+    "parameters": {
+      "pathsegments": "Path components to join. A later absolute component replaces the preceding path."
+    }
+  },
+  "Path.as_posix": {
+    "signature": "Path.as_posix()",
+    "description": "Formats a path using forward slashes.",
+    "returns": "str",
+    "note": "This changes the representation without moving a file.",
+    "example": "import pathlib\nprint(pathlib.Path(\"docs\", \"guide.md\").as_posix())",
+    "output": "docs/guide.md",
+    "resultType": "str",
+    "parameters": {}
+  },
+  "Path.with_name": {
+    "signature": "Path.with_name(name)",
+    "description": "Replaces only the final path component.",
+    "returns": "Path",
+    "note": "A path without a final name raises ValueError.",
+    "example": "import pathlib\nprint(pathlib.Path(\"src\", \"a.py\").with_name(\"b.py\").as_posix())",
+    "output": "src/b.py",
+    "resultType": "pathlib.Path",
+    "parameters": {
+      "name": "New final component without directory separators."
+    }
+  },
+  "Path.with_stem": {
+    "signature": "Path.with_stem(stem)",
+    "description": "Changes the final name while preserving the last suffix.",
+    "returns": "Path",
+    "note": "Available since Python 3.9 and retains only the last extension.",
+    "example": "import pathlib\nprint(pathlib.Path(\"data.csv\").with_stem(\"clean\").name)",
+    "output": "clean.csv",
+    "resultType": "pathlib.Path",
+    "parameters": {
+      "stem": "New base name, preserving the final suffix."
+    }
+  },
+  "Path.with_suffix": {
+    "signature": "Path.with_suffix(suffix)",
+    "description": "Changes the last filename suffix or adds one.",
+    "returns": "Path",
+    "note": "Use an empty string to remove the final suffix.",
+    "example": "import pathlib\nprint(pathlib.Path(\"data.tar.gz\").with_suffix(\"\").name)",
+    "output": "data.tar",
+    "resultType": "pathlib.Path",
+    "parameters": {
+      "suffix": "New extension including the leading dot, or an empty string to remove it."
+    }
+  },
+  "Path.relative_to": {
+    "signature": "Path.relative_to(other, ...)",
+    "description": "Expresses a path relative to a base path.",
+    "returns": "Path",
+    "note": "With default settings a path outside the base raises ValueError.",
+    "example": "import pathlib\nprint(pathlib.Path(\"src\", \"lib\", \"x.py\").relative_to(\"src\").as_posix())",
+    "output": "lib/x.py",
+    "resultType": "pathlib.Path",
+    "parameters": {
+      "other": "Base path against which the current path is compared.",
+      "walk_up": "In Python 3.12+, allow .. segments when the target is outside the base directory."
+    }
+  },
+  "Path.is_relative_to": {
+    "signature": "Path.is_relative_to(other)",
+    "description": "Tests whether a path is lexically contained in a base path.",
+    "returns": "bool",
+    "note": "This comparison does not resolve symlinks or parent-directory segments.",
+    "example": "import pathlib\nprint(pathlib.Path(\"src\", \"a.py\").is_relative_to(\"src\"))",
+    "output": "True",
+    "parameters": {
+      "other": "Base path against which the current path is compared."
+    }
+  },
+  "Path.match": {
+    "signature": "Path.match(pattern, ...)",
+    "description": "Matches a path against a glob-style pattern.",
+    "returns": "bool",
+    "note": "Relative patterns are matched from the right end of the path.",
+    "example": "import pathlib\nprint(pathlib.Path(\"src\", \"demo.py\").match(\"*.py\"))",
+    "output": "True",
+    "parameters": {
+      "pattern": "Glob pattern to match against the path components.",
+      "case_sensitive": "In Python 3.12+, select case-sensitive matching or use None for platform defaults."
+    }
+  },
+  "Path.is_absolute": {
+    "signature": "Path.is_absolute()",
+    "description": "Checks whether a path has an absolute anchor.",
+    "returns": "bool",
+    "note": "The rules depend on the platform’s path conventions.",
+    "example": "import pathlib\nprint(pathlib.Path(\"src\", \"main.py\").is_absolute())",
+    "output": "False",
+    "parameters": {}
+  },
+  "Path.cwd": {
+    "signature": "Path.cwd()",
+    "description": "Returns the current working directory as a Path object.",
+    "returns": "Path",
+    "note": "The working directory may differ from the directory holding a script.",
+    "example": "import pathlib\nprint(pathlib.Path.cwd().is_absolute())",
+    "output": "True",
+    "resultType": "pathlib.Path",
+    "parameters": {}
+  },
+  "Path.exists": {
+    "signature": "Path.exists(*, follow_symlinks=True)",
+    "description": "Checks whether a file or directory exists.",
+    "returns": "bool",
+    "note": "A broken symbolic link normally returns False.",
+    "example": "import pathlib\nprint(pathlib.Path.cwd().exists())",
+    "output": "True",
+    "parameters": {
+      "follow_symlinks": "Follow the target of a symbolic link. Pass False to inspect the entry itself on Python 3.12 or newer."
+    }
+  },
+  "Path.is_dir": {
+    "signature": "Path.is_dir(*, follow_symlinks=True)",
+    "description": "Tests whether the path points to a directory.",
+    "returns": "bool",
+    "note": "The default behavior follows symbolic links.",
+    "example": "import pathlib\nprint(pathlib.Path.cwd().is_dir())",
+    "output": "True",
+    "parameters": {
+      "follow_symlinks": "Follow the target of a symbolic link. Pass False to inspect the entry itself on Python 3.13 or newer."
+    }
+  }
+}

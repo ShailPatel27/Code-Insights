@@ -1,0 +1,65 @@
+{
+  "ndarray.astype": {
+    "signature": "ndarray.astype(dtype, order='K', casting='unsafe', subok=True, copy=True)",
+    "description": "Converts array elements to the requested dtype.",
+    "returns": "ndarray",
+    "note": "Converting floating-point values to integers discards their fractional parts.",
+    "example": "import numpy as np\nprint(np.array([1.9, -2.1]).astype(int).tolist())",
+    "output": "[1, -2]",
+    "resultType": "numpy.ndarray",
+    "parameters": {
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "order": "Memory or traversal order. C uses the last axis fastest, F the first, and K follows memory where supported.",
+      "casting": "Rule controlling permitted dtype conversions, such as safe or same_kind.",
+      "subok": "Allow an array subclass to pass through.",
+      "copy": "Control allocation of new storage instead of sharing the input."
+    }
+  },
+  "ndarray.fill": {
+    "signature": "ndarray.fill(value)",
+    "description": "Overwrites every element of an array with one value.",
+    "returns": "None",
+    "note": "The array keeps its dtype so the value may be converted.",
+    "example": "import numpy as np\na = np.zeros(3, dtype=int)\na.fill(7)\nprint(a.tolist())",
+    "output": "[7, 7, 7]",
+    "mutates": true,
+    "parameters": {
+      "value": "Scalar assigned to every element of the array."
+    }
+  },
+  "ndarray.ravel": {
+    "signature": "ndarray.ravel(order='C')",
+    "description": "Returns a one-dimensional version of an array.",
+    "returns": "ndarray",
+    "note": "It can share data with the original when the layout allows it.",
+    "example": "import numpy as np\nprint(np.array([[1, 2], [3, 4]]).ravel().tolist())",
+    "output": "[1, 2, 3, 4]",
+    "resultType": "numpy.ndarray",
+    "parameters": {
+      "order": "Memory or traversal order. C uses the last axis fastest, F the first, and K follows memory where supported."
+    }
+  },
+  "ndarray.transpose": {
+    "signature": "ndarray.transpose(*axes)",
+    "description": "Returns a view with permuted dimensions.",
+    "returns": "ndarray",
+    "note": "Without arguments it reverses axis order and a vector remains one-dimensional.",
+    "example": "import numpy as np\nprint(np.zeros((2, 3, 4)).transpose().shape)",
+    "output": "(4, 3, 2)",
+    "resultType": "numpy.ndarray",
+    "parameters": {
+      "axes": "New axis order. Reversing all dimensions is the default for transpose."
+    }
+  },
+  "ndarray.item": {
+    "signature": "ndarray.item(*args)",
+    "description": "Extracts a single element, usually as a native Python scalar.",
+    "returns": "Python scalar or array scalar",
+    "note": "With no index the array must contain exactly one element.",
+    "example": "import numpy as np\nprint(type(np.array([42]).item()).__name__)",
+    "output": "int",
+    "parameters": {
+      "args": "Flat index or one integer per dimension. Omit only for a single element."
+    }
+  }
+}

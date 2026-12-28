@@ -1,71 +1,53 @@
-//@ts-check
+const path = require('node:path');
+const fs = require('node:fs');
+const { build, source } = require('./scripts/catalog.cjs');
 
-'use strict';
+function notices() {
+  const licenses = new Map();
+  function collect(name) {
+    if (licenses.has(name)) return;
+    const dir = path.join(__dirname, 'node_modules', name);
+    const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+    const text = fs.readFileSync(path.join(dir, 'LICENSE'), 'utf8');
+    licenses.set(name, name + ' ' + pkg.version + '\n' + text.trim() + '\n');
+    for (const dep of Object.keys(pkg.dependencies ?? {})) collect(dep);
+  }
+  for (const name of Object.keys(require('./package.json').devDependencies)) {
+    if (/^@(codemirror|lezer)\//.test(name) || ['dompurify', 'marked'].includes(name)) collect(name);
+  }
+  return [...licenses.values()].join('\n');
+}
 
-const path = require('path');
-const fs = require('fs');
-
-//@ts-check
-/** @typedef {import('webpack').Configuration} WebpackConfig **/
-
-class CopyInsightsDataPlugin {
+class CatalogPlugin {
   apply(compiler) {
-    compiler.hooks.afterEmit.tap('CopyInsightsDataPlugin', () => {
-      const sourceDir = path.resolve(__dirname, 'src', 'data');
-      const targetDir = path.resolve(__dirname, 'dist', 'data');
-
-      fs.mkdirSync(targetDir, { recursive: true });
-      for (const file of fs.readdirSync(sourceDir)) {
-        if (file.endsWith('.json')) {
-          fs.copyFileSync(
-            path.join(sourceDir, file),
-            path.join(targetDir, file)
-          );
+    compiler.hooks.thisCompilation.tap('Catalog', (compilation) => {
+      compilation.contextDependencies.add(source);
+      compilation.hooks.processAssets.tap('Catalog', () => {
+        const { index, files } = build();
+        compilation.emitAsset('THIRD_PARTY_NOTICES.txt', new compiler.webpack.sources.RawSource(notices()));
+        files.set('index.json', JSON.stringify(index));
+        for (const [name, content] of files) {
+          compilation.emitAsset('catalog/' + name, new compiler.webpack.sources.RawSource(content));
         }
-      }
+      });
     });
   }
 }
-
-/** @type WebpackConfig */
-const extensionConfig = {
-  target: 'node', // VS Code extensions run in a Node.js-context 📖 -> https://webpack.js.org/configuration/node/
-	mode: 'none', // this leaves the source code as close as possible to the original (when packaging we set this to 'production')
-
-  entry: './src/extension.ts', // the entry point of this extension, 📖 -> https://webpack.js.org/configuration/entry-context/
-  output: {
-    // the bundle is stored in the 'dist' folder (check package.json), 📖 -> https://webpack.js.org/configuration/output/
-    path: path.resolve(__dirname, 'dist'),
-    filename: 'extension.js',
-    libraryTarget: 'commonjs2'
-  },
-  externals: {
-    vscode: 'commonjs vscode' // the vscode-module is created on-the-fly and must be excluded. Add other modules that cannot be webpack'ed, 📖 -> https://webpack.js.org/configuration/externals/
-    // modules added here also need to be added in the .vscodeignore file
-  },
-  resolve: {
-    // support reading TypeScript and JavaScript files, 📖 -> https://github.com/TypeStrong/ts-loader
-    extensions: ['.ts', '.js']
-  },
-  module: {
-    rules: [
-      {
-        test: /\.ts$/,
-        exclude: /node_modules/,
-        use: [
-          {
-            loader: 'ts-loader'
-          }
-        ]
-      }
-    ]
-  },
+const common = {
+  mode: 'none',
   devtool: 'nosources-source-map',
-  infrastructureLogging: {
-    level: "log", // enables logging required for problem matchers
-  },
-  plugins: [
-    new CopyInsightsDataPlugin()
-  ],
+  resolve: { extensions: ['.ts', '.js'] },
+  output: { path: path.resolve(__dirname, 'dist'), filename: '[name].js' },
 };
-module.exports = [ extensionConfig ];
+module.exports = [
+  {
+    ...common,
+    target: 'node',
+    entry: { extension: './src/extension.ts' },
+    output: { ...common.output, libraryTarget: 'commonjs2' },
+    externals: { vscode: 'commonjs vscode' },
+    module: { rules: [{ test: /\.ts$/, exclude: /node_modules/, loader: 'ts-loader' }] },
+    plugins: [new CatalogPlugin()],
+  },
+  { ...common, target: 'web', entry: { panel: './media/panel.js' } },
+];

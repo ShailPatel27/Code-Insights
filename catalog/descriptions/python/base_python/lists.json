@@ -1,0 +1,359 @@
+{
+  "list.sort": {
+    "signature": "list.sort(*, key=None, reverse=False)",
+    "description": "Reorders the original list in place.",
+    "returns": "None",
+    "note": "Assigning the return value loses the list reference if you overwrite the same variable. Use sorted for a new list.",
+    "example": "items = [3, 1, 2]\nresult = items.sort()\nprint(items, result)",
+    "output": "[1, 2, 3] None",
+    "mutates": true,
+    "parameters": {
+      "key": "Compute the comparison value once per item.",
+      "reverse": "Sort in descending order."
+    },
+    "playground": {
+      "template": "items = {{items}}\nresult = items.sort(reverse={{reverse}})\nprint(items, result)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "reverse",
+          "label": "Reverse order",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "list.append": {
+    "signature": "list.append(item)",
+    "description": "Adds one object to the end of the list.",
+    "returns": "None",
+    "note": "Appending another list nests it. Use extend to add individual elements.",
+    "example": "a = [1]\na.append([2, 3])\nprint(a)",
+    "output": "[1, [2, 3]]",
+    "mutates": true,
+    "playground": {
+      "template": "items = {{items}}\nprint(items.append({{n}}))\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "n",
+          "label": "Value",
+          "type": "number",
+          "default": 1
+        }
+      ]
+    },
+    "parameters": {
+      "item": "Element to add to the collection."
+    }
+  },
+  "list.extend": {
+    "signature": "list.extend(iterable)",
+    "description": "Appends each element from an iterable.",
+    "returns": "None",
+    "note": "Extending with a string adds its individual characters.",
+    "example": "a = [1]\na.extend([2, 3])\nprint(a)",
+    "output": "[1, 2, 3]",
+    "mutates": true,
+    "playground": {
+      "template": "items = {{items}}\nitems.extend({{values}})\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "parameters": {
+      "iterable": "Source of items, read in iteration order. Iterators may be consumed."
+    }
+  },
+  "list.insert": {
+    "signature": "list.insert(index, item)",
+    "description": "Places a value before a given position.",
+    "returns": "None",
+    "note": "Existing elements shift right. An index past the end appends.",
+    "example": "a = [1, 3]\na.insert(1, 2)\nprint(a)",
+    "output": "[1, 2, 3]",
+    "mutates": true,
+    "playground": {
+      "template": "items = {{items}}\nitems.insert({{i}}, {{n}})\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "i",
+          "label": "Index",
+          "type": "integer",
+          "default": 1
+        },
+        {
+          "name": "n",
+          "label": "Integer",
+          "type": "integer",
+          "default": 5
+        }
+      ]
+    },
+    "parameters": {
+      "index": "Insert immediately before this position. Out-of-range positions are clipped.",
+      "item": "Element to add to the collection."
+    }
+  },
+  "list.remove": {
+    "signature": "list.remove(value)",
+    "description": "Deletes the first item equal to the given value.",
+    "returns": "None",
+    "note": "Raises ValueError if the value is missing.",
+    "example": "a = [1, 2, 1]\na.remove(1)\nprint(a)",
+    "output": "[2, 1]",
+    "mutates": true,
+    "playground": {
+      "template": "items = {{items}}\nprint(items.remove({{n}}))\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "n",
+          "label": "Value",
+          "type": "number",
+          "default": 1
+        }
+      ]
+    },
+    "parameters": {
+      "value": "Remove the first element equal to this value. A missing value raises ValueError."
+    }
+  },
+  "list.pop": {
+    "signature": "list.pop(index=-1)",
+    "description": "Removes and returns an item by position.",
+    "returns": "item",
+    "note": "An empty list or an invalid position raises IndexError.",
+    "example": "a = [1, 2]\nprint(a.pop(), a)",
+    "output": "2 [1]",
+    "playground": {
+      "template": "items = {{items}}\nprint(items.pop())\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "parameters": {
+      "index": "Position to remove and return. The default -1 removes the last item."
+    }
+  },
+  "list.reverse": {
+    "signature": "list.reverse()",
+    "description": "Reverses the original list in place.",
+    "returns": "None",
+    "note": "Use reversed for a reverse iterator without mutation.",
+    "example": "a = [1, 2]\na.reverse()\nprint(a)",
+    "output": "[2, 1]",
+    "mutates": true,
+    "playground": {
+      "template": "items = {{items}}\nprint(items.reverse())\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "list.copy": {
+    "signature": "list.copy()",
+    "description": "Copies the outer list.",
+    "returns": "list",
+    "note": "Nested mutable objects remain shared.",
+    "example": "a = [[1]]\nb = a.copy()\nb[0].append(2)\nprint(a)",
+    "output": "[[1, 2]]",
+    "resultType": "list",
+    "playground": {
+      "template": "items = {{items}}\nprint(items.copy())\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "list.clear": {
+    "signature": "list.clear()",
+    "description": "Removes all items in place.",
+    "returns": "None",
+    "note": "Every reference to the list sees the change.",
+    "example": "a = [1]\nb = a\na.clear()\nprint(b)",
+    "output": "[]",
+    "mutates": true,
+    "playground": {
+      "template": "items = {{items}}\nprint(items.clear())\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "list.index": {
+    "signature": "list.index(value, start=0, stop=...)",
+    "description": "Finds the position of the first matching item.",
+    "returns": "int",
+    "note": "Raises ValueError for a missing value.",
+    "example": "print([\"a\", \"b\"].index(\"b\"))",
+    "output": "1",
+    "playground": {
+      "template": "items = {{items}}\nprint(items.index({{n}}))\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "n",
+          "label": "Value",
+          "type": "number",
+          "default": 1
+        }
+      ]
+    },
+    "parameters": {
+      "value": "Item to locate. The first equal element in the selected range wins.",
+      "start": "First position to consider, inclusive. Negative indices count from the end.",
+      "stop": "First position to exclude. Omit it to continue to the end."
+    }
+  },
+  "list.count": {
+    "signature": "list.count(value)",
+    "description": "Counts equal items in the list.",
+    "returns": "int",
+    "note": "It checks top-level items only.",
+    "example": "print([1, 1, [1]].count(1))",
+    "output": "2",
+    "playground": {
+      "template": "items = {{items}}\nprint(items.count({{n}}))\nprint(items)",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Items",
+          "type": "array",
+          "default": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "name": "n",
+          "label": "Value",
+          "type": "number",
+          "default": 1
+        }
+      ]
+    },
+    "parameters": {
+      "value": "Count elements equal to this value."
+    }
+  }
+}

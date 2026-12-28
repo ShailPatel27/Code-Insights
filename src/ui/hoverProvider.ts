@@ -1,66 +1,167 @@
 import * as vscode from 'vscode';
-import { loadInsights } from "../data/insightsLoader";
-import { resolveFunction } from "../detection/functionResolver";
+import { analyze, at, type Match, type Span } from '../detection/functionResolver';
+import type { Catalog } from '../data/insightsLoader';
 
-export function provideInsightHover(
-    document: vscode.TextDocument,
-    position: vscode.Position,
-    context: vscode.ExtensionContext
-): vscode.Hover | null {
+// Older VS Code Markdown renderers strip the entire style when it contains
+// display:inline-block. Keep text-only buttons there so icons can't overflow.
+const [major, minor] = vscode.version.split('.').map(Number);
+const blockButtons = major > 1 || (major === 1 && minor >= 151);
 
-    const resolved = resolveFunction(document.getText(), position.line);
-    if (!resolved) { return null; };
+const settings = () => vscode.workspace.getConfiguration('code-insights');
+const range = (doc: vscode.TextDocument, s: Span) =>
+  new vscode.Range(doc.positionAt(s.from), doc.positionAt(s.to));
 
-    const data = loadInsights(context);
-    if (!data) { return null; };
-
-    const key = resolved.key;
-    const entry = data[key];
-    if (!entry) {return null;};
-
-    if (!key || !entry) { return null; };
-
-    const md = new vscode.MarkdownString(undefined, true);
-
-    md.isTrusted = true;
-
-    // md.appendMarkdown(`### $(lightbulb) Code Insights\n`);
-    // md.appendMarkdown(`**${word.toUpperCase()}**  \n`);
-    const displayName = key.split('.').pop() ?? key;
-    md.appendMarkdown(`**${displayName.toUpperCase()}**  \n`);
-
-    md.appendMarkdown(`\`${key}\`\n\n`);
-
-    md.appendMarkdown(`$(lightbulb) **What it does**  \n`);
-    md.appendMarkdown(`${entry.description}\n\n`);
-
-    if (entry.behavioralNotes?.length) {
-        md.appendMarkdown(`$(warning) **Behavioral Notes**  \n`);
-        for (const note of entry.behavioralNotes) {
-            md.appendMarkdown(`• ${note}  \n`);
-        }
+export function registerEditor(context: vscode.ExtensionContext, catalog: Catalog) {
+  const cache = new WeakMap<vscode.TextDocument, { version: number; matches: Match[] }>();
+  const warnings = vscode.languages.createDiagnosticCollection('code-insights');
+  const timers = new Map<string, NodeJS.Timeout>();
+  function inspect(doc: vscode.TextDocument) {
+    const cached = cache.get(doc);
+    if (cached?.version === doc.version) {
+      return cached.matches;
     }
-
-    const learn = encodeURIComponent(JSON.stringify([key, 'learn']));
-    const test = encodeURIComponent(JSON.stringify([key, 'test']));
-    const ai = encodeURIComponent(JSON.stringify([key, 'ai']));
-
-    md.appendMarkdown(`\n---\n`);
-    md.appendMarkdown(`### [\` Learn More \`](command:code-insights.open?${learn})  `);
-    md.appendMarkdown(`[\` Test \`](command:code-insights.open?${test})  `);
-    md.appendMarkdown(`[\` Ask AI \`](command:code-insights.open?${ai})`);
-
-
-
-    return new vscode.Hover(md);
-}
-
-export function registerHoverProvider(context: vscode.ExtensionContext) {
-    const hoverProvider = vscode.languages.registerHoverProvider('python', {
-        provideHover(document, position) {
-            return provideInsightHover(document, position, context);
+    const matches = analyze(doc.getText(), catalog.index, doc.languageId);
+    cache.set(doc, { version: doc.version, matches });
+    return matches;
+  }
+  function refresh(doc: vscode.TextDocument) {
+    const id = doc.uri.toString();
+    clearTimeout(timers.get(id));
+    timers.delete(id);
+    if (doc.languageId !== 'python' || doc.isClosed || !settings().get('warnings')) {
+      warnings.delete(doc.uri);
+      return;
+    }
+    timers.set(
+      id,
+      setTimeout(() => {
+        timers.delete(id);
+        if (doc.isClosed) {
+          return;
         }
-    });
-
-    context.subscriptions.push(hoverProvider);
+        const items = inspect(doc)
+          .filter((m) => m.warning)
+          .map((m) => {
+            const d = new vscode.Diagnostic(
+              range(doc, m.warning!),
+              m.key + ' changes the original object and returns None. The assignment stores None.',
+              vscode.DiagnosticSeverity.Warning,
+            );
+            d.source = 'Code Insights';
+            d.code = 'in-place-assignment';
+            return d;
+          });
+        warnings.set(doc.uri, items);
+      }, 220),
+    );
+  }
+  const current = (doc: vscode.TextDocument, pos: vscode.Position) => at(inspect(doc), doc.offsetAt(pos));
+  const languages = vscode.languages;
+  context.subscriptions.push(
+    warnings,
+    {
+      dispose() {
+        timers.forEach((t) => clearTimeout(t));
+      },
+    },
+    vscode.workspace.onDidOpenTextDocument(refresh),
+    vscode.workspace.onDidChangeTextDocument((e) => refresh(e.document)),
+    vscode.workspace.onDidCloseTextDocument(refresh),
+    vscode.workspace.onDidChangeConfiguration((e) => {
+      if (e.affectsConfiguration('code-insights.warnings')) {
+        vscode.workspace.textDocuments.forEach(refresh);
+      }
+    }),
+    languages.registerHoverProvider(['python', 'java'], {
+      provideHover(doc, pos) {
+        const level = settings().get('hover');
+        if (level === 'off') {
+          return;
+        }
+        const match = current(doc, pos);
+        if (!match) {
+          return;
+        }
+        const entry = catalog.get(match.key);
+        const md = new vscode.MarkdownString('', true);
+        md.supportHtml = true;
+        md.isTrusted = { enabledCommands: ['code-insights.open', 'code-insights.compare'] };
+        md.appendMarkdown(
+          '**Code Insights**  ·  ' +
+            (entry.language === 'java' ? 'java.lang' : entry.library).replace('base_python', 'Python') +
+            '\n',
+        );
+        md.appendCodeblock(entry.signature + ' -> ' + entry.returns, entry.language);
+        md.appendText(entry.description);
+        if (level === 'detailed') {
+          md.appendMarkdown('\n\n**Note**  \n');
+          md.appendText(entry.note);
+        }
+        function action(icon: string, label: string, command: string, mode?: string) {
+          const args = encodeURIComponent(JSON.stringify(mode ? [entry.key, mode] : [entry.key]));
+          const colors =
+            'color:var(--vscode-button-foreground);background-color:var(--vscode-button-background);';
+          const title = label.replaceAll(' ', '\u00a0');
+          // The hover renderer filters CSS padding. Reserve space below the icon
+          // with a subscript space and separate wrapped rows with a raised spacer.
+          const chip = blockButtons
+            ? '<sup></sup><span style="' +
+              colors +
+              'display:inline-block;border-radius:4px;">' +
+              '&nbsp;&nbsp;$(' +
+              icon +
+              ')&nbsp;' +
+              title +
+              '&nbsp;<sub>&nbsp;</sub></span>'
+            : '<sup></sup><span style="' +
+              colors +
+              'border-radius:4px;">&nbsp;&nbsp;' +
+              title +
+              '&nbsp;&nbsp;</span>';
+          return '[' + chip + '](command:code-insights.' + command + '?' + args + ' "' + label + '")';
+        }
+        md.appendMarkdown(
+          '\n\n---\n' +
+            [
+              action('book', 'Learn More', 'open', 'learn'),
+              action('beaker', 'Test', 'open', 'test'),
+              action('git-compare', 'Compare', 'compare'),
+              ...(settings().get('aiEnabled') ? [action('sparkle', 'Ask AI', 'open', 'ai')] : []),
+            ].join('\u2002'),
+        );
+        return new vscode.Hover(md, range(doc, match));
+      },
+    }),
+    languages.registerCodeActionsProvider(
+      'python',
+      {
+        provideCodeActions(doc, selection) {
+          if (!settings().get('warnings')) {
+            return [];
+          }
+          return inspect(doc).flatMap((m) => {
+            const span = m.warning;
+            if (!span?.replacement || !range(doc, span).intersection(selection)) {
+              return [];
+            }
+            const action = new vscode.CodeAction(
+              'Use sorted() and keep the original list unchanged',
+              vscode.CodeActionKind.QuickFix,
+            );
+            action.edit = new vscode.WorkspaceEdit();
+            action.edit.replace(doc.uri, range(doc, span), span.replacement);
+            return [action];
+          });
+        },
+      },
+      { providedCodeActionKinds: [vscode.CodeActionKind.QuickFix] },
+    ),
+  );
+  vscode.workspace.textDocuments.forEach(refresh);
+  return () => {
+    const editor = vscode.window.activeTextEditor;
+    return editor && ['python', 'java'].includes(editor.document.languageId)
+      ? current(editor.document, editor.selection.active)?.key
+      : undefined;
+  };
 }
