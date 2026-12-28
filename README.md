@@ -2,6 +2,10 @@
 
 Hover over a Python or Java call to see what it returns, which arguments it accepts and what it changes. Compare similar calls or run an editable example beside your code. The library includes **505 offline references** and works without an account.
 
+In the hover, choose **Learn More** to open the right sidebar. To see how two calls differ, choose **Compare** and search for a second function.
+
+![Hovering over Counter in VS Code with collections.Counter and list.count side by side in the Compare tab](images/v1-hover.png)
+
 ## Try it in a Python file
 
 ```python
