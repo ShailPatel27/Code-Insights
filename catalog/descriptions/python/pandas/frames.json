@@ -1,0 +1,571 @@
+{
+  "DataFrame.head": {
+    "signature": "DataFrame.head(n=5)",
+    "description": "Selects the first rows by position.",
+    "returns": "DataFrame",
+    "note": "A negative n excludes the last n rows by magnitude.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2]})\nprint(df.head(1).shape)",
+    "output": "(1, 1)",
+    "resultType": "pandas.DataFrame",
+    "playground": {
+      "template": "import pandas as pd\ndf = pd.DataFrame({\"score\": {{values}}})\nprint(df.head({{n}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "n",
+          "label": "Rows",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    },
+    "parameters": {
+      "n": "Number of rows. Negative values exclude rows from the opposite end."
+    }
+  },
+  "DataFrame.tail": {
+    "signature": "DataFrame.tail(n=5)",
+    "description": "Selects the last rows by position.",
+    "returns": "DataFrame",
+    "note": "The original index is preserved.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2]})\nprint(df.tail(1).index.tolist())",
+    "output": "[1]",
+    "resultType": "pandas.DataFrame",
+    "playground": {
+      "template": "import pandas as pd\ndf = pd.DataFrame({\"score\": {{values}}})\nprint(df.tail({{n}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "n",
+          "label": "Rows",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    },
+    "parameters": {
+      "n": "Number of rows. Negative values exclude rows from the opposite end."
+    }
+  },
+  "DataFrame.dropna": {
+    "signature": "DataFrame.dropna(axis=0, how='any', ...)",
+    "description": "Drops rows or columns containing missing data.",
+    "returns": "DataFrame or None",
+    "note": "By default a single missing value drops a row. With inplace=True the result is None.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, None]})\nprint(df.dropna().shape)",
+    "output": "(1, 1)",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
+      "how": "Use any to drop on one missing value or all to require every value missing.",
+      "thresh": "Minimum count of nonmissing values required to keep a row or column.",
+      "subset": "Labels on the other axis to include in the missing-value check.",
+      "inplace": "Modify this object and return None when true.",
+      "ignore_index": "Replace original labels along the affected axis with a fresh integer range."
+    }
+  },
+  "DataFrame.fillna": {
+    "signature": "DataFrame.fillna(value, ...)",
+    "description": "Replaces missing entries with specified values.",
+    "returns": "DataFrame or None",
+    "note": "A dictionary can give each column its own value. With inplace=True the result is None.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, None]})\nprint(df.fillna(0)[\"x\"].tolist())",
+    "output": "[1.0, 0.0]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "value": "Scalar or aligned replacement data.",
+      "method": "Older pandas versions accept ffill or bfill here. Prefer the dedicated ffill() or bfill() method.",
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
+      "inplace": "Modify this object and return None when true.",
+      "limit": "Maximum number of missing positions to fill along the axis.",
+      "downcast": "Older pandas versions can infer a smaller result dtype. Prefer an explicit conversion."
+    }
+  },
+  "DataFrame.drop": {
+    "signature": "DataFrame.drop(labels=None, axis=0, ...)",
+    "description": "Removes specified row or column labels.",
+    "returns": "DataFrame or None",
+    "note": "Use columns= for column names. The default axis refers to rows.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1], \"b\": [2]})\nprint(df.drop(columns=[\"a\"]).columns.tolist())",
+    "output": "['b']",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "labels": "Labels to remove from the chosen axis.",
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
+      "index": "Row labels to remove.",
+      "columns": "Column labels to remove.",
+      "level": "Level name or position in a hierarchical index.",
+      "inplace": "Modify this object and return None when true.",
+      "errors": "How to handle failures. The default raises an exception."
+    }
+  },
+  "DataFrame.sort_values": {
+    "signature": "DataFrame.sort_values(by, ascending=True, ...)",
+    "description": "Orders rows by one or more columns by default.",
+    "returns": "DataFrame or None",
+    "note": "Original labels are kept unless ignore_index=True. With inplace=True the result is None.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [2, 1]})\nprint(df.sort_values(\"x\").index.tolist())",
+    "output": "[1, 0]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "by": "Label or list of labels to sort by, in priority order.",
+      "ascending": "Sort smallest first. For multiple keys a list sets each direction.",
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
+      "inplace": "Modify this object and return None when true.",
+      "kind": "Sorting algorithm. A stable sort preserves ties.",
+      "na_position": "Place missing values first or last when sorting.",
+      "ignore_index": "Replace original labels along the affected axis with a fresh integer range.",
+      "key": "Vectorized transformation applied before sorting."
+    }
+  },
+  "DataFrame.groupby": {
+    "signature": "DataFrame.groupby(by=None, ...)",
+    "description": "Splits rows into groups for later operations.",
+    "returns": "DataFrameGroupBy",
+    "note": "Use an aggregation to compute results. Missing keys are excluded by default.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 1, 2]})\nprint(df.groupby(\"x\").size().tolist())",
+    "output": "[2, 1]",
+    "parameters": {
+      "by": "Column labels, mapping, function or values defining each group.",
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
+      "level": "Level name or position in a hierarchical index.",
+      "as_index": "Use group labels as the result index. False keeps them as regular columns.",
+      "sort": "Sort the resulting keys or labels.",
+      "group_keys": "Include group labels when combining results of apply.",
+      "observed": "With categorical groupers, return only categories present in the input.",
+      "dropna": "Exclude rows with missing group keys. False keeps them together as a group."
+    }
+  },
+  "DataFrame.rename": {
+    "signature": "DataFrame.rename(mapper=None, ...)",
+    "description": "Changes labels by mapping or function.",
+    "returns": "DataFrame or None",
+    "note": "Use columns= to rename columns. Unmapped labels are preserved.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1]})\nprint(df.rename(columns={\"x\": \"y\"}).columns.tolist())",
+    "output": "['y']",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "mapper": "Mapping or function converting existing labels to new labels.",
+      "index": "Mapping or function for row labels.",
+      "columns": "Mapping or function for column labels.",
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
+      "copy": "Request a separate copy of the data where supported.",
+      "inplace": "Modify this object and return None when true.",
+      "level": "Level name or position in a hierarchical index.",
+      "errors": "How to handle failures. The default raises an exception."
+    }
+  },
+  "DataFrame.reset_index": {
+    "signature": "DataFrame.reset_index(level=None, drop=False, ...)",
+    "description": "Moves index labels into columns and creates a default index.",
+    "returns": "DataFrame or None",
+    "note": "Use drop=True to discard old index values.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1]}, index=[5])\nprint(df.reset_index().columns.tolist())",
+    "output": "['index', 'x']",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "level": "Level name or position in a hierarchical index.",
+      "drop": "Discard the existing index instead of adding it to the columns.",
+      "inplace": "Modify this object and return None when true.",
+      "col_level": "Level of a hierarchical column index to use.",
+      "col_fill": "Name used for new labels on other column levels.",
+      "allow_duplicates": "Allow a column label that already exists.",
+      "names": "Explicit names for the resulting labels."
+    }
+  },
+  "DataFrame.describe": {
+    "signature": "DataFrame.describe(include=None, exclude=None, ...)",
+    "description": "Summarizes columns using descriptive statistics.",
+    "returns": "DataFrame",
+    "note": "For mixed data, numeric columns take priority by default.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 3]})\nprint(df.describe().loc[\"mean\", \"x\"])",
+    "output": "2.0",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "include": "Data types to keep in the result.",
+      "exclude": "Data types to leave out of the result.",
+      "percentiles": "Fractions between zero and one to include in the summary."
+    }
+  },
+  "DataFrame.pivot_table": {
+    "signature": "DataFrame.pivot_table(values=None, index=None, columns=None, aggfunc='mean', ...)",
+    "description": "Summarizes observations into a table grouped by row and column keys.",
+    "returns": "DataFrame",
+    "note": "Repeated key combinations are aggregated using the chosen function.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"k\": [\"a\", \"a\", \"b\"], \"x\": [2, 4, 7]})\nprint(df.pivot_table(values=\"x\", index=\"k\", aggfunc=\"sum\")[\"x\"].to_dict())",
+    "output": "{'a': 6, 'b': 7}",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "values": "Values to place in each output cell.",
+      "index": "Keys defining rows of the output.",
+      "columns": "Keys whose unique values become output columns.",
+      "aggfunc": "How to combine observations for each group.",
+      "fill_value": "Replacement for positions that would otherwise be missing.",
+      "margins": "Include row and column totals.",
+      "dropna": "Exclude missing values when calculating the result.",
+      "margins_name": "Label used for totals when margins are enabled.",
+      "observed": "With categorical groupers, return only categories present in the input.",
+      "sort": "Sort the resulting keys or labels."
+    }
+  },
+  "DataFrame.explode": {
+    "signature": "DataFrame.explode(column, ignore_index=False)",
+    "description": "Expands a list-like cell into a row for each element.",
+    "returns": "DataFrame",
+    "note": "Index labels repeat unless you request a fresh index.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [[1, 2], [3]]})\nprint(df.explode(\"x\")[\"x\"].tolist())",
+    "output": "[1, 2, 3]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "column": "Label of the column to operate on.",
+      "ignore_index": "Create consecutive row labels starting at zero."
+    }
+  },
+  "DataFrame.query": {
+    "signature": "DataFrame.query(expr, *, inplace=False, ...)",
+    "description": "Selects rows using a string expression over column names.",
+    "returns": "DataFrame or None",
+    "note": "Use trusted expressions only and prefix local variables with @.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"score\": [2, 8, 5]})\nprint(df.query(\"score > 4\")[\"score\"].tolist())",
+    "output": "[8, 5]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "expr": "Trusted expression referring to columns by name.",
+      "inplace": "Modify the existing table and return None when true."
+    }
+  },
+  "DataFrame.assign": {
+    "signature": "DataFrame.assign(**kwargs)",
+    "description": "Adds or replaces named columns in a new frame.",
+    "returns": "DataFrame",
+    "note": "Later assignments can reference earlier columns in the same call.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [2, 4]})\nprint(df.assign(y=lambda t: t.x * 2)[\"y\"].tolist())",
+    "output": "[4, 8]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "kwargs": "Column names paired with values or callables evaluated on the frame."
+    }
+  },
+  "DataFrame.astype": {
+    "signature": "DataFrame.astype(dtype, ...)",
+    "description": "Casts columns to selected data types.",
+    "returns": "DataFrame",
+    "note": "A mapping can convert only specific columns.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [\"1\", \"2\"]})\nprint(df.astype({\"x\": int})[\"x\"].sum())",
+    "output": "3",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "dtype": "Data type or mapping from column labels to types.",
+      "copy": "Request a separate copy of the data where supported.",
+      "errors": "How to handle failures. The default raises an exception."
+    }
+  },
+  "DataFrame.copy": {
+    "signature": "DataFrame.copy(deep=True)",
+    "description": "Creates a copy of a labeled table.",
+    "returns": "DataFrame",
+    "note": "Even a deep copy can share nested Python objects held in cells.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1]})\nother = df.copy()\nother.loc[0, \"x\"] = 5\nprint(df.iloc[0, 0], other.iloc[0, 0])",
+    "output": "1 5",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "deep": "Copy data and indices. Python objects inside cells may still be shared."
+    }
+  },
+  "DataFrame.drop_duplicates": {
+    "signature": "DataFrame.drop_duplicates(subset=None, *, keep='first', inplace=False, ...)",
+    "description": "Removes repeated rows according to selected columns.",
+    "returns": "DataFrame or None",
+    "note": "Index labels are ignored when identifying duplicates.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 1]})\nprint(df.drop_duplicates(keep=\"last\").index.tolist())",
+    "output": "[1, 2]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "subset": "Column labels to consider when comparing rows.",
+      "keep": "Keep the first or last occurrence, or use False to remove all copies of repeated rows.",
+      "inplace": "Modify the existing table and return None when true.",
+      "ignore_index": "Replace original labels along the affected axis with a fresh integer range."
+    }
+  },
+  "DataFrame.duplicated": {
+    "signature": "DataFrame.duplicated(subset=None, keep='first')",
+    "description": "Flags rows whose selected values are duplicates.",
+    "returns": "Series",
+    "note": "Set keep=False to flag every occurrence of repeated rows.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 1]})\nprint(df.duplicated(keep=False).tolist())",
+    "output": "[True, False, True]",
+    "resultType": "pandas.Series",
+    "parameters": {
+      "subset": "Column labels to consider when comparing rows.",
+      "keep": "Leave the first or last occurrence unmarked, or use False to flag every copy of a repeated row."
+    }
+  },
+  "DataFrame.isna": {
+    "signature": "DataFrame.isna()",
+    "description": "Produces a boolean table marking missing cells.",
+    "returns": "DataFrame",
+    "note": "Empty strings count as present.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, None]})\nprint(df.isna()[\"x\"].tolist())",
+    "output": "[False, True]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {}
+  },
+  "DataFrame.notna": {
+    "signature": "DataFrame.notna()",
+    "description": "Marks nonmissing cells as True.",
+    "returns": "DataFrame",
+    "note": "The result keeps the original row and column labels.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [None, 0]})\nprint(df.notna()[\"x\"].tolist())",
+    "output": "[False, True]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {}
+  },
+  "DataFrame.set_index": {
+    "signature": "DataFrame.set_index(keys, *, drop=True, append=False, inplace=False, ...)",
+    "description": "Promotes one or more columns to row labels.",
+    "returns": "DataFrame or None",
+    "note": "The default removes those columns from the data.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"id\": [\"a\", \"b\"], \"x\": [2, 5]})\nprint(df.set_index(\"id\").loc[\"b\", \"x\"])",
+    "output": "5",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "keys": "Column names or arrays supplying the new index.",
+      "drop": "Remove the columns used to form the new index from the data columns.",
+      "append": "Add levels to the existing index.",
+      "inplace": "Modify the existing table and return None when true.",
+      "verify_integrity": "Check for duplicate index labels before returning."
+    }
+  },
+  "DataFrame.sort_index": {
+    "signature": "DataFrame.sort_index(*, axis=0, ascending=True, ...)",
+    "description": "Orders rows or columns by their labels.",
+    "returns": "DataFrame or None",
+    "note": "Pass axis=1 to reorder columns.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [2, 1]}, index=[\"b\", \"a\"])\nprint(df.sort_index()[\"x\"].tolist())",
+    "output": "[1, 2]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
+      "ascending": "Sort smallest first. For multiple keys a list sets each direction.",
+      "level": "Level name or position in a hierarchical index.",
+      "inplace": "Modify this object and return None when true.",
+      "kind": "Sorting algorithm. A stable sort preserves ties.",
+      "na_position": "Place missing values first or last when sorting.",
+      "sort_remaining": "Also sort other index levels after the specified ones.",
+      "ignore_index": "Replace original labels along the affected axis with a fresh integer range.",
+      "key": "Vectorized transformation applied before sorting."
+    }
+  },
+  "DataFrame.sample": {
+    "signature": "DataFrame.sample(n=None, frac=None, replace=False, ...)",
+    "description": "Draws a random subset of rows or columns.",
+    "returns": "DataFrame",
+    "note": "Specify random_state to repeat a sample in the same environment.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3]})\nprint(df.sample(n=2, random_state=1).shape)",
+    "output": "(2, 1)",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "n": "Number of rows or columns to draw. Omit when specifying frac.",
+      "frac": "Fraction of rows to draw. Supply either frac or a fixed n.",
+      "replace": "Allow a row or column to be selected more than once.",
+      "weights": "Relative sampling probabilities, one per candidate.",
+      "random_state": "Seed or generator for reproducible sampling.",
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
+      "ignore_index": "Replace original labels along the affected axis with a fresh integer range."
+    }
+  },
+  "DataFrame.melt": {
+    "signature": "DataFrame.melt(id_vars=None, value_vars=None, ...)",
+    "description": "Reshapes measured columns into variable and value rows.",
+    "returns": "DataFrame",
+    "note": "Identifier columns repeat across measurements.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"id\": [1], \"a\": [3], \"b\": [5]})\nprint(df.melt(id_vars=\"id\")[\"value\"].tolist())",
+    "output": "[3, 5]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "id_vars": "Columns to keep as identifiers in the reshaped table.",
+      "value_vars": "Columns whose measurements become rows.",
+      "var_name": "Label for the column containing the original variable names.",
+      "value_name": "Label for the column containing the measured values.",
+      "col_level": "Level of a hierarchical column index to use.",
+      "ignore_index": "Replace original labels along the affected axis with a fresh integer range."
+    }
+  },
+  "DataFrame.pivot": {
+    "signature": "DataFrame.pivot(*, columns, index=..., values=...)",
+    "description": "Spreads unique row and column key pairs into a wider table.",
+    "returns": "DataFrame",
+    "note": "Repeated pairs require aggregation with pivot_table.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"i\": [1, 1], \"k\": [\"a\", \"b\"], \"x\": [2, 4]})\nprint(df.pivot(index=\"i\", columns=\"k\", values=\"x\").shape)",
+    "output": "(1, 2)",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "columns": "Keys whose unique values become output columns.",
+      "index": "Keys defining rows of the output.",
+      "values": "Values to place in each output cell."
+    }
+  },
+  "DataFrame.merge": {
+    "signature": "DataFrame.merge(right, how='inner', on=None, ...)",
+    "description": "Combines rows by matching columns or row labels.",
+    "returns": "DataFrame",
+    "note": "Repeated keys on both sides can multiply the output row count.",
+    "example": "import pandas as pd\na = pd.DataFrame({\"id\": [1, 2]})\nb = pd.DataFrame({\"id\": [2], \"x\": [8]})\nprint(a.merge(b, on=\"id\").to_dict(\"records\"))",
+    "output": "[{'id': 2, 'x': 8}]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "right": "Table on the right side of the join.",
+      "how": "Join type, such as inner, left, right, outer or cross.",
+      "on": "Key columns used to match rows.",
+      "left_on": "Join column names or key arrays for the left input.",
+      "right_on": "Join column names or key arrays for the right input.",
+      "left_index": "Use the left index as a join key.",
+      "right_index": "Use the right index as a join key.",
+      "sort": "Sort the resulting keys or labels.",
+      "suffixes": "Pair of endings for overlapping left and right column names.",
+      "copy": "Request a separate copy of the data where supported.",
+      "indicator": "Add a column showing which input supplied each output row.",
+      "validate": "Check expected join cardinality, such as one_to_one or many_to_one."
+    }
+  },
+  "DataFrame.join": {
+    "signature": "DataFrame.join(other, on=None, how='left', ...)",
+    "description": "Adds columns from another pandas object using index alignment by default.",
+    "returns": "DataFrame",
+    "note": "Overlapping column names need suffixes.",
+    "example": "import pandas as pd\na = pd.DataFrame({\"a\": [1]})\nb = pd.DataFrame({\"b\": [2]})\nprint(a.join(b).to_dict(\"records\"))",
+    "output": "[{'a': 1, 'b': 2}]",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "other": "Other table or list of tables to join.",
+      "on": "Column or columns of the calling table to match against the other index.",
+      "how": "Join type, such as inner, left, right, outer or cross.",
+      "lsuffix": "Suffix for overlapping columns in the left table.",
+      "rsuffix": "Suffix for overlapping columns in the right table.",
+      "sort": "Sort the resulting keys or labels.",
+      "validate": "Check expected join cardinality, such as one_to_one or many_to_one."
+    }
+  },
+  "DataFrame.filter": {
+    "signature": "DataFrame.filter(items=None, like=None, regex=None, axis=None)",
+    "description": "Selects rows or columns by matching their labels.",
+    "returns": "DataFrame",
+    "note": "DataFrame filtering defaults to column names.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x1\": [1], \"y\": [2]})\nprint(df.filter(like=\"x\").columns.tolist())",
+    "output": "['x1']",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "items": "Exact labels to keep.",
+      "like": "Keep labels containing this substring.",
+      "regex": "Regular expression that labels must match.",
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns."
+    }
+  },
+  "DataFrame.select_dtypes": {
+    "signature": "DataFrame.select_dtypes(include=None, exclude=None)",
+    "description": "Selects columns by their data types.",
+    "returns": "DataFrame",
+    "note": "Provide at least one inclusion or exclusion criterion.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"id\": [1], \"tag\": [\"a\"]})\nprint(df.select_dtypes(include=\"number\").columns.tolist())",
+    "output": "['id']",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "include": "Data types to keep in the result.",
+      "exclude": "Data types to leave out of the result."
+    }
+  },
+  "DataFrame.count": {
+    "signature": "DataFrame.count(axis=0, numeric_only=False)",
+    "description": "Counts present cells along an axis.",
+    "returns": "Series",
+    "note": "Missing cells are skipped even when a row exists.",
+    "example": "import pandas as pd\nprint(pd.DataFrame({\"x\": [0, None, 2]}).count().tolist())",
+    "output": "[2]",
+    "resultType": "pandas.Series",
+    "parameters": {
+      "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
+      "numeric_only": "Restrict the operation to numeric and boolean columns."
+    }
+  },
+  "DataFrame.corr": {
+    "signature": "DataFrame.corr(method='pearson', min_periods=1, numeric_only=False)",
+    "description": "Computes pairwise correlations between columns.",
+    "returns": "DataFrame",
+    "note": "Each pair uses rows where both values are present.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3], \"y\": [6, 4, 2]})\nprint(df.corr().loc[\"x\", \"y\"])",
+    "output": "-1.0",
+    "resultType": "pandas.DataFrame",
+    "parameters": {
+      "method": "Correlation coefficient or callable to compare two columns.",
+      "min_periods": "Minimum number of paired observations needed for a coefficient.",
+      "numeric_only": "Restrict the operation to numeric and boolean columns."
+    }
+  },
+  "DataFrame.insert": {
+    "signature": "DataFrame.insert(loc, column, value, allow_duplicates=...)",
+    "description": "Inserts a column at a chosen position in the original frame.",
+    "returns": "None",
+    "note": "Duplicate column names normally raise ValueError.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"b\": [2]})\ndf.insert(0, \"a\", [1])\nprint(df.columns.tolist())",
+    "output": "['a', 'b']",
+    "mutates": true,
+    "parameters": {
+      "loc": "Zero-based column insertion position.",
+      "column": "Label of the column to operate on.",
+      "value": "Scalar or sequence of values for the new column.",
+      "allow_duplicates": "Allow a column label that already exists."
+    }
+  },
+  "DataFrame.pop": {
+    "signature": "DataFrame.pop(item)",
+    "description": "Removes a column by label and returns its data.",
+    "returns": "Series or DataFrame",
+    "note": "A missing label raises KeyError and duplicate labels can select multiple columns.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1], \"b\": [2]})\nremoved = df.pop(\"a\")\nprint(removed.tolist(), df.columns.tolist())",
+    "output": "[1] ['b']",
+    "parameters": {
+      "item": "Label of the column to remove and return."
+    }
+  },
+  "DataFrame.apply": {
+    "signature": "DataFrame.apply(func, axis=0, ...)",
+    "description": "Calls a function on each column or row.",
+    "returns": "Series or DataFrame",
+    "note": "Use axis=1 for a row at a time and prefer vectorized operations when possible.",
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 3], \"y\": [2, 4]})\nprint(df.apply(sum, axis=1).tolist())",
+    "output": "[3, 7]",
+    "parameters": {
+      "func": "Function to apply to each selected row or column.",
+      "axis": "Apply to each column with 0 or to each row with 1.",
+      "raw": "Pass arrays to the function instead of labeled Series.",
+      "result_type": "Choose how to expand, reduce or broadcast row-wise results.",
+      "args": "Extra positional arguments passed to the callable.",
+      "by_row": "How to apply a list or dictionary of functions to each Series.",
+      "engine": "Backend or implementation used for this operation.",
+      "engine_kwargs": "Additional options passed to the selected engine.",
+      "kwargs": "Additional named arguments forwarded to the function."
+    }
+  }
+}

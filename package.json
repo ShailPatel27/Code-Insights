@@ -1,40 +1,277 @@
 {
   "name": "code-insights",
   "displayName": "Code Insights",
-  "description": "Show insights about what Python code does",
-  "version": "0.4.0",
+  "description": "Explore Python and Java calls on hover, compare functions, run examples in a local playground and ask AI about your results.",
+  "version": "1.0.0",
   "icon": "images/logo-without-text-without-background.png",
   "engines": {
     "vscode": "^1.107.0"
   },
   "categories": [
-    "Other"
+    "Education",
+    "Machine Learning",
+    "Programming Languages"
   ],
   "keywords": [
     "python",
+    "java",
     "numpy",
-    "ai",
-    "learning",
-    "debugging",
+    "pandas",
+    "matplotlib",
     "code insights",
-    "developer tools"
+    "code explanation",
+    "learn python",
+    "quick fixes",
+    "education",
+    "ai",
+    "openai",
+    "gemini",
+    "claude"
   ],
   "activationEvents": [
-    "onLanguage:python"
+    "onLanguage:python",
+    "onLanguage:java"
   ],
   "main": "./dist/extension.js",
-  "contributes": {},
+  "contributes": {
+    "commands": [
+      {
+        "command": "code-insights.open",
+        "title": "Open Insight",
+        "category": "Code Insights"
+      },
+      {
+        "command": "code-insights.search",
+        "title": "Search Functions",
+        "category": "Code Insights",
+        "icon": "$(search)"
+      },
+      {
+        "command": "code-insights.compare",
+        "title": "Compare Functions",
+        "category": "Code Insights",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "code-insights.favorite",
+        "title": "Toggle Favorite",
+        "category": "Code Insights",
+        "icon": "$(star-empty)"
+      },
+      {
+        "command": "code-insights.check",
+        "title": "Check Setup",
+        "category": "Code Insights"
+      },
+      {
+        "command": "code-insights.configure",
+        "title": "Configure Ask AI",
+        "category": "Code Insights",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "code-insights.removeKey",
+        "title": "Remove API Key",
+        "category": "Code Insights"
+      },
+      {
+        "command": "code-insights.account",
+        "title": "Account, Usage and Billing",
+        "category": "Code Insights"
+      },
+      {
+        "command": "code-insights.signOut",
+        "title": "Sign Out of Ask AI",
+        "category": "Code Insights"
+      },
+      {
+        "command": "code-insights.ask",
+        "title": "Ask AI",
+        "category": "Code Insights"
+      },
+      {
+        "command": "code-insights.clearRecent",
+        "title": "Clear Recent Lookups",
+        "category": "Code Insights",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "code-insights.test",
+        "title": "Open Playground",
+        "category": "Code Insights",
+        "icon": "$(play)"
+      },
+      {
+        "command": "code-insights.clearExperiments",
+        "title": "Clear Playground History",
+        "category": "Code Insights"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "code-insights",
+          "title": "Code Insights",
+          "icon": "images/insights.svg"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "code-insights-details",
+          "title": "Code Insights",
+          "icon": "images/insights.svg"
+        }
+      ]
+    },
+    "views": {
+      "code-insights": [
+        {
+          "id": "code-insights.library",
+          "name": "Library"
+        }
+      ],
+      "code-insights-details": [
+        {
+          "id": "code-insights.insight",
+          "name": "Insight",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "code-insights.search",
+          "when": "view == code-insights.library",
+          "group": "navigation@1"
+        },
+        {
+          "command": "code-insights.compare",
+          "when": "view == code-insights.library",
+          "group": "navigation@2"
+        },
+        {
+          "command": "code-insights.configure",
+          "when": "view == code-insights.library",
+          "group": "navigation@3"
+        },
+        {
+          "command": "code-insights.clearRecent",
+          "when": "view == code-insights.library",
+          "group": "lookup"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "code-insights.favorite",
+          "when": "view == code-insights.library && viewItem == insight",
+          "group": "inline@0"
+        },
+        {
+          "command": "code-insights.compare",
+          "when": "view == code-insights.library && viewItem == insight",
+          "group": "inline@1"
+        },
+        {
+          "command": "code-insights.test",
+          "when": "view == code-insights.library && viewItem == insight",
+          "group": "inline@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "code-insights.open",
+          "when": "editorLangId == python || editorLangId == java",
+          "group": "code-insights@0"
+        },
+        {
+          "command": "code-insights.ask",
+          "when": "editorLangId == python || editorLangId == java",
+          "group": "code-insights@1"
+        },
+        {
+          "command": "code-insights.test",
+          "when": "editorLangId == python || editorLangId == java",
+          "group": "code-insights@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Insights",
+      "properties": {
+        "code-insights.hover": {
+          "type": "string",
+          "enum": [
+            "detailed",
+            "compact",
+            "off"
+          ],
+          "default": "detailed",
+          "description": "Choose how much information to show in Python and Java hovers."
+        },
+        "code-insights.warnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Flag assignments of known in-place operations that return None."
+        },
+        "code-insights.history": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remember recently opened functions on this machine."
+        },
+        "code-insights.aiEnabled": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Enable Ask AI. Turn this off to stay offline."
+        },
+        "code-insights.javaPath": {
+          "type": "string",
+          "scope": "application",
+          "default": "",
+          "description": "Absolute path to the java executable from JDK 11 or newer. Defaults to JAVA_HOME or PATH."
+        },
+        "code-insights.playgroundTimeout": {
+          "type": "integer",
+          "scope": "application",
+          "minimum": 1,
+          "maximum": 120,
+          "default": 10,
+          "description": "Stop local snippets after this many seconds."
+        },
+        "code-insights.playgroundHistory": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Remember executed snippets in workspace storage. Turn off to clear saved experiments for this workspace."
+        }
+      }
+    }
+  },
   "scripts": {
     "vscode:prepublish": "npm run package",
     "compile": "webpack",
     "watch": "webpack --watch",
-    "package": "webpack --mode production --devtool hidden-source-map",
+    "package": "npm run catalog:check && webpack --mode production --devtool hidden-source-map",
     "compile-tests": "tsc -p . --outDir out",
     "watch-tests": "tsc -p . -w --outDir out",
     "pretest": "npm run compile-tests && npm run compile && npm run lint",
     "lint": "eslint src",
     "test": "mocha \"out/test/**/*.test.js\"",
-    "test:vscode": "vscode-test"
+    "test:vscode": "npm run test:installed",
+    "catalog:sync": "node scripts/catalog.cjs sync",
+    "catalog:check": "node scripts/catalog.cjs check",
+    "catalog:prompt": "node scripts/catalog.cjs prompt",
+    "build": "npm run package",
+    "test:installed": "node scripts/smoke.cjs",
+    "test:playground": "node scripts/playground-installed.cjs",
+    "test:panel": "node scripts/panel-test.cjs",
+    "test:examples": "npm run compile-tests && node scripts/examples.cjs",
+    "vsix": "vsce package --no-dependencies --readme-path MARKETPLACE.md",
+    "verify:vsix": "node scripts/verify-vsix.cjs",
+    "postvsix": "npm run verify:vsix",
+    "test:upgrade": "node scripts/smoke.cjs --upgrade",
+    "release:check": "npm test && npm run vsix && npm run test:panel && npm run test:installed && npm run test:playground"
   },
   "repository": {
     "type": "git",
@@ -42,18 +279,53 @@
   },
   "homepage": "https://github.com/ShailPatel27/Code-Insights",
   "publisher": "Lenex",
-
   "devDependencies": {
-    "@types/vscode": "^1.107.0",
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-java": "^6.0.3",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/common": "^1.5.7",
+    "@lezer/highlight": "^1.2.5",
+    "@lezer/java": "^1.2.4",
+    "@lezer/python": "^1.1.22",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "typescript-eslint": "^8.48.1",
+    "@types/vscode": "^1.107.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^4.1.1",
+    "dompurify": "^3.5.2",
     "eslint": "^9.39.1",
-    "typescript": "^5.9.3",
+    "jszip": "^3.10.2",
+    "marked": "^18.4.4",
+    "mocha": "^12.0.3",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
     "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
     "webpack": "^5.103.0",
-    "webpack-cli": "^6.0.1",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2"
+    "webpack-cli": "^6.0.1"
+  },
+  "license": "MIT",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The library works in Restricted Mode. Code execution and package installation require Workspace Trust."
+    }
+  },
+  "overrides": {
+    "glob@>=9 <14.0.6": "^14.0.6",
+    "minimatch@>=7 <11.0.8": "^11.0.23"
+  },
+  "bugs": {
+    "url": "https://github.com/ShailPatel27/Code-Insights/issues"
+  },
+  "galleryBanner": {
+    "color": "#101B26",
+    "theme": "dark"
   }
 }

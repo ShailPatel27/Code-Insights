@@ -1,0 +1,194 @@
+{
+  "accumulate": {
+    "signature": "accumulate(iterable, func=operator.add, *, initial=None)",
+    "description": "Yields each running total or other cumulative result.",
+    "returns": "iterator",
+    "note": "An explicit initial value adds one output item.",
+    "example": "import itertools\nprint(list(itertools.accumulate([3, 2, 1], initial=0)))",
+    "output": "[0, 3, 5, 6]",
+    "parameters": {
+      "iterable": "Source sequence or iterator, consumed as results are requested.",
+      "func": "Binary callable combining the current total with the next item.",
+      "initial": "An optional first result used as the starting total."
+    }
+  },
+  "chain": {
+    "signature": "chain(*iterables)",
+    "description": "Reads several iterables in sequence.",
+    "returns": "iterator",
+    "note": "Only one nesting level is flattened.",
+    "example": "import itertools\nprint(list(itertools.chain([1], [2, 3])))",
+    "output": "[1, 2, 3]",
+    "parameters": {
+      "iterables": "Input iterables supplied as separate arguments."
+    }
+  },
+  "chain.from_iterable": {
+    "signature": "chain.from_iterable(iterable)",
+    "description": "Chains the iterables produced by a single outer iterable.",
+    "returns": "iterator",
+    "note": "The outer iterable may generate its inputs lazily.",
+    "example": "import itertools\nprint(list(itertools.chain.from_iterable([[1, 2], [], [3]])))",
+    "output": "[1, 2, 3]",
+    "parameters": {
+      "iterable": "Outer iterable containing the sequences to visit one after another."
+    }
+  },
+  "compress": {
+    "signature": "compress(data, selectors)",
+    "description": "Keeps values whose corresponding selector is truthy.",
+    "returns": "iterator",
+    "note": "Iteration ends when either input runs out.",
+    "example": "import itertools\nprint(list(itertools.compress(\"abc\", [1, 0, 1])))",
+    "output": "['a', 'c']",
+    "parameters": {
+      "data": "Items to include or discard according to the selectors.",
+      "selectors": "Iterable of truth values paired with the data in order."
+    }
+  },
+  "count": {
+    "signature": "count(start=0, step=1)",
+    "description": "Generates an unbounded arithmetic sequence.",
+    "returns": "iterator",
+    "note": "Limit consumption before collecting the results.",
+    "example": "import itertools\nseq = itertools.count(10, 2)\nprint(next(seq), next(seq))",
+    "output": "10 12",
+    "parameters": {
+      "start": "First number to emit.",
+      "step": "Amount added between successive numbers. Negative values count down."
+    }
+  },
+  "cycle": {
+    "signature": "cycle(iterable)",
+    "description": "Repeats the input indefinitely after saving its members.",
+    "returns": "iterator",
+    "note": "An infinite input makes the internal cache grow indefinitely.",
+    "example": "import itertools\nseq = itertools.cycle(\"ab\")\nprint(list(itertools.islice(seq, 5)))",
+    "output": "['a', 'b', 'a', 'b', 'a']",
+    "parameters": {
+      "iterable": "Source sequence or iterator, consumed as results are requested."
+    }
+  },
+  "dropwhile": {
+    "signature": "dropwhile(predicate, iterable)",
+    "description": "Skips the leading run of items satisfying a condition.",
+    "returns": "iterator",
+    "note": "After the first failure every remaining item passes through.",
+    "example": "import itertools\nprint(list(itertools.dropwhile(lambda n: n < 3, [1, 3, 2])))",
+    "output": "[3, 2]",
+    "parameters": {
+      "predicate": "Function evaluated on each item to decide which values to yield or skip.",
+      "iterable": "Source sequence or iterator, consumed as results are requested."
+    }
+  },
+  "filterfalse": {
+    "signature": "filterfalse(predicate, iterable)",
+    "description": "Yields values for which a predicate is false.",
+    "returns": "iterator",
+    "note": "A predicate of None selects falsy values.",
+    "example": "import itertools\nprint(list(itertools.filterfalse(None, [0, 1, \"\", \"x\"])))",
+    "output": "[0, '']",
+    "parameters": {
+      "predicate": "Function evaluated on each item to decide which values to yield or skip.",
+      "iterable": "Source sequence or iterator, consumed as results are requested."
+    }
+  },
+  "groupby": {
+    "signature": "groupby(iterable, key=None)",
+    "description": "Groups consecutive items that share a key.",
+    "returns": "iterator",
+    "note": "Sort by the same key to combine separated runs and consume each group before advancing.",
+    "example": "import itertools\nprint([(k, len(list(g))) for k, g in itertools.groupby(\"aaba\")])",
+    "output": "[('a', 2), ('b', 1), ('a', 1)]",
+    "parameters": {
+      "iterable": "Source sequence or iterator, consumed as results are requested.",
+      "key": "Function producing the grouping key. Only consecutive equal keys form one group."
+    }
+  },
+  "islice": {
+    "signature": "islice(iterable, start, stop[, step])",
+    "description": "Selects items from an iterable by position without materializing it.",
+    "returns": "iterator",
+    "note": "Negative indices and negative steps are unsupported.",
+    "example": "import itertools\nprint(list(itertools.islice(range(10), 1, 7, 2)))",
+    "output": "[1, 3, 5]",
+    "parameters": {
+      "iterable": "Source sequence or iterator, consumed as results are requested.",
+      "start": "Zero-based position to begin yielding from.",
+      "stop": "Exclusive end position. None continues until exhaustion.",
+      "step": "Positive gap between selected positions."
+    }
+  },
+  "pairwise": {
+    "signature": "pairwise(iterable)",
+    "description": "Yields overlapping pairs of neighbors.",
+    "returns": "iterator",
+    "note": "Available since Python 3.10 and produces no pairs for a single item.",
+    "example": "import itertools\nprint(list(itertools.pairwise([3, 4, 8])))",
+    "output": "[(3, 4), (4, 8)]",
+    "parameters": {
+      "iterable": "Source sequence or iterator, consumed as results are requested."
+    }
+  },
+  "repeat": {
+    "signature": "repeat(object[, times])",
+    "description": "Yields the same object repeatedly.",
+    "returns": "iterator",
+    "note": "Mutable values share the same identity across repetitions.",
+    "example": "import itertools\nprint(list(itertools.repeat(\"ok\", 3)))",
+    "output": "['ok', 'ok', 'ok']",
+    "parameters": {
+      "object": "The same object is yielded repeatedly, without copying it.",
+      "times": "Number of repetitions. Omit for an infinite stream."
+    }
+  },
+  "starmap": {
+    "signature": "starmap(function, iterable)",
+    "description": "Unpacks each item into positional arguments for a call.",
+    "returns": "iterator",
+    "note": "An item must supply the right number of arguments.",
+    "example": "import itertools\nprint(list(itertools.starmap(pow, [(2, 3), (3, 2)])))",
+    "output": "[8, 9]",
+    "parameters": {
+      "function": "Callable invoked with each input tuple unpacked into positional arguments.",
+      "iterable": "Source sequence or iterator, consumed as results are requested."
+    }
+  },
+  "takewhile": {
+    "signature": "takewhile(predicate, iterable)",
+    "description": "Yields a leading run of items satisfying a test.",
+    "returns": "iterator",
+    "note": "The first failing item is consumed and discarded.",
+    "example": "import itertools\nprint(list(itertools.takewhile(lambda x: x < 3, [1, 2, 4, 1])))",
+    "output": "[1, 2]",
+    "parameters": {
+      "predicate": "Function evaluated on each item to decide which values to yield or skip.",
+      "iterable": "Source sequence or iterator, consumed as results are requested."
+    }
+  },
+  "tee": {
+    "signature": "tee(iterable, n=2)",
+    "description": "Builds independent iterators over a shared input.",
+    "returns": "tuple",
+    "note": "A large gap between consumers can require substantial buffering.",
+    "example": "import itertools\na, b = itertools.tee([1, 2])\nprint(next(a), list(b))",
+    "output": "1 [1, 2]",
+    "resultType": "tuple",
+    "parameters": {
+      "iterable": "Source sequence or iterator, consumed as results are requested.",
+      "n": "Number of independent iterators sharing the source. Large gaps between readers use memory."
+    }
+  },
+  "zip_longest": {
+    "signature": "zip_longest(*iterables, fillvalue=None)",
+    "description": "Pairs positions until the longest input finishes.",
+    "returns": "iterator",
+    "note": "Shorter inputs contribute the fill value after exhaustion.",
+    "example": "import itertools\nprint(list(itertools.zip_longest(\"ab\", [1], fillvalue=0)))",
+    "output": "[('a', 1), ('b', 0)]",
+    "parameters": {
+      "iterables": "Input iterables supplied as separate arguments.",
+      "fillvalue": "Value used in place of items from exhausted inputs."
+    }
+  }
+}

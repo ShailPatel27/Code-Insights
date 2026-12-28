@@ -1,0 +1,133 @@
+{
+  "tuple.count": {
+    "signature": "tuple.count(value)",
+    "description": "Counts matching elements in a tuple.",
+    "returns": "int",
+    "note": "Equality determines matches, so True can match 1.",
+    "example": "print((1, True, 2).count(1))",
+    "output": "2",
+    "resultType": "int",
+    "parameters": {
+      "value": "Count elements equal to this value."
+    }
+  },
+  "tuple.index": {
+    "signature": "tuple.index(value[, start[, stop]])",
+    "description": "Finds the first matching element in a tuple.",
+    "returns": "int",
+    "note": "An unsuccessful lookup raises ValueError.",
+    "example": "print((\"a\", \"b\", \"a\").index(\"a\", 1))",
+    "output": "2",
+    "resultType": "int",
+    "parameters": {
+      "value": "Item to locate. The first equal element in the selected range wins.",
+      "start": "First position to consider, inclusive. Negative indices count from the end.",
+      "stop": "First position to exclude. Omit it to continue to the end."
+    }
+  },
+  "bytes.decode": {
+    "signature": "bytes.decode(encoding='utf-8', errors='strict')",
+    "description": "Decodes a byte sequence into text.",
+    "returns": "str",
+    "note": "The decoder must match the encoding used to produce the bytes.",
+    "example": "print(b\"\\xc3\\xa9\".decode(\"utf-8\"))",
+    "output": "é",
+    "resultType": "str",
+    "parameters": {
+      "encoding": "Character encoding for converting between text and bytes, for example UTF-8.",
+      "errors": "How to handle encoding or decoding failures, such as strict, ignore or replace."
+    }
+  },
+  "bytes.hex": {
+    "signature": "bytes.hex([sep[, bytes_per_sep]])",
+    "description": "Renders each byte as two hexadecimal digits.",
+    "returns": "str",
+    "note": "An optional separator makes byte boundaries visible.",
+    "example": "print(b\"AB\".hex(\"-\"))",
+    "output": "41-42",
+    "resultType": "str",
+    "parameters": {
+      "sep": "One ASCII character or byte to put between groups.",
+      "bytes_per_sep": "Number of bytes per group. Negative values count groups from the left."
+    }
+  },
+  "bytes.fromhex": {
+    "signature": "bytes.fromhex(string)",
+    "description": "Converts pairs of hexadecimal digits into bytes.",
+    "returns": "bytes",
+    "note": "ASCII whitespace between byte pairs is ignored.",
+    "example": "print(bytes.fromhex(\"41 42\"))",
+    "output": "b'AB'",
+    "resultType": "bytes",
+    "parameters": {
+      "string": "Hexadecimal digit pairs, optionally separated by ASCII whitespace."
+    }
+  },
+  "int.bit_length": {
+    "signature": "int.bit_length()",
+    "description": "Counts the binary digits needed for the absolute value.",
+    "returns": "int",
+    "note": "Zero needs zero bits and the sign is excluded.",
+    "example": "print((-8).bit_length())",
+    "output": "4",
+    "resultType": "int",
+    "parameters": {}
+  },
+  "int.bit_count": {
+    "signature": "int.bit_count()",
+    "description": "Counts set bits in the magnitude of an integer.",
+    "returns": "int",
+    "note": "Available in Python 3.10 and later.",
+    "example": "print((13).bit_count())",
+    "output": "3",
+    "resultType": "int",
+    "parameters": {}
+  },
+  "int.to_bytes": {
+    "signature": "int.to_bytes(length=1, byteorder='big', *, signed=False)",
+    "description": "Encodes an integer in a fixed number of bytes.",
+    "returns": "bytes",
+    "note": "Negative values require signed=True.",
+    "example": "n = 258\nprint(n.to_bytes(2, \"big\"))",
+    "output": "b'\\x01\\x02'",
+    "resultType": "bytes",
+    "parameters": {
+      "length": "Number of bytes to emit. Too few bytes raise OverflowError.",
+      "byteorder": "Use \"big\" for the most significant byte first or \"little\" for the least significant byte first.",
+      "signed": "Use two’s complement to represent negative integers."
+    }
+  },
+  "int.from_bytes": {
+    "signature": "int.from_bytes(bytes, byteorder='big', *, signed=False)",
+    "description": "Decodes bytes into an integer in the chosen byte order.",
+    "returns": "int",
+    "note": "The same bytes can produce different values when the order changes.",
+    "example": "print(int.from_bytes(b\"\\x01\\x02\", \"big\"))",
+    "output": "258",
+    "resultType": "int",
+    "parameters": {
+      "bytes": "Sequence of byte values representing the integer.",
+      "byteorder": "Use \"big\" for the most significant byte first or \"little\" for the least significant byte first.",
+      "signed": "Use two’s complement to represent negative integers."
+    }
+  },
+  "float.is_integer": {
+    "signature": "float.is_integer()",
+    "description": "Checks if a finite float has an exact integral value.",
+    "returns": "bool",
+    "note": "Values close to an integer can still fail this test.",
+    "example": "print((4.0).is_integer(), (4.1).is_integer())",
+    "output": "True False",
+    "parameters": {}
+  },
+  "float.as_integer_ratio": {
+    "signature": "float.as_integer_ratio()",
+    "description": "Expresses a finite float as an exact numerator and denominator.",
+    "returns": "tuple",
+    "note": "The ratio describes the stored binary value.",
+    "example": "print((0.75).as_integer_ratio())",
+    "output": "(3, 4)",
+    "resultType": "tuple",
+    "parameters": {}
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "compile": {
+    "signature": "compile(pattern, flags=0)",
+    "description": "Prepares a regular expression for repeated matching.",
+    "returns": "Pattern",
+    "note": "Raw Python strings help keep backslashes intact for the pattern parser.",
+    "example": "import re\nrx = re.compile(r\"\\d+\")\nprint(rx.findall(\"a12 b7\"))",
+    "output": "['12', '7']",
+    "resultType": "re.Pattern",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    }
+  },
+  "search": {
+    "signature": "search(pattern, string, flags=0)",
+    "description": "Finds the first matching region anywhere in a string.",
+    "returns": "Match or None",
+    "note": "Check for None before reading groups or spans.",
+    "example": "import re\nm = re.search(r\"\\d+\", \"item 42\")\nprint(m.group() if m else \"missing\")",
+    "output": "42",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    }
+  },
+  "match": {
+    "signature": "match(pattern, string, flags=0)",
+    "description": "Tests for a match starting at the beginning of a string.",
+    "returns": "Match or None",
+    "note": "A successful match may cover only a prefix.",
+    "example": "import re\nprint(re.match(r\"\\d+\", \"id 42\") is None)",
+    "output": "True",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    }
+  },
+  "fullmatch": {
+    "signature": "fullmatch(pattern, string, flags=0)",
+    "description": "Requires a pattern to cover the entire input.",
+    "returns": "Match or None",
+    "note": "An empty match can succeed when the pattern allows it.",
+    "example": "import re\nprint(bool(re.fullmatch(r\"[A-Z]{2}\\d{2}\", \"AB12\")))",
+    "output": "True",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    }
+  },
+  "findall": {
+    "signature": "findall(pattern, string, flags=0)",
+    "description": "Collects all non-overlapping matches in order.",
+    "returns": "list",
+    "note": "Capturing groups change the output from whole matches to group strings or tuples.",
+    "example": "import re\nprint(re.findall(r\"(\\w+)=(\\d+)\", \"a=2 b=5\"))",
+    "output": "[('a', '2'), ('b', '5')]",
+    "resultType": "list",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    }
+  },
+  "finditer": {
+    "signature": "finditer(pattern, string, flags=0)",
+    "description": "Yields a match object for every non-overlapping occurrence.",
+    "returns": "iterator",
+    "note": "Each match retains start and end positions.",
+    "example": "import re\nprint([m.span() for m in re.finditer(r\"\\d+\", \"a1 b23\")])",
+    "output": "[(1, 2), (4, 6)]",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    }
+  },
+  "split": {
+    "signature": "split(pattern, string, maxsplit=0, flags=0)",
+    "description": "Splits text at matches of a regular expression.",
+    "returns": "list",
+    "note": "Capturing groups include the separators in the output.",
+    "example": "import re\nprint(re.split(r\"[,;]\\s*\", \"red, blue;green\"))",
+    "output": "['red', 'blue', 'green']",
+    "resultType": "list",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "maxsplit": "Maximum number of splits. Zero permits all splits.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    }
+  },
+  "sub": {
+    "signature": "sub(pattern, repl, string, count=0, flags=0)",
+    "description": "Replaces matching substrings with text or a callable’s result.",
+    "returns": "str or bytes",
+    "note": "The default count of zero replaces every occurrence.",
+    "example": "import re\nprint(re.sub(r\"\\s+\", \" \", \"two   words\"))",
+    "output": "two words",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "repl": "Replacement template or callable accepting a match.",
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "count": "Maximum replacements, with zero for all matches.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    }
+  },
+  "subn": {
+    "signature": "subn(pattern, repl, string, count=0, flags=0)",
+    "description": "Returns the replaced text together with the substitution count.",
+    "returns": "tuple",
+    "note": "The second value is zero when there are no matches.",
+    "example": "import re\nprint(re.subn(r\"\\d\", \"#\", \"a2b3\"))",
+    "output": "('a#b#', 2)",
+    "resultType": "tuple",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "repl": "Replacement string with optional group references, or a function of the match.",
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "count": "Maximum number of substitutions. Zero replaces all matches.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    }
+  },
+  "escape": {
+    "signature": "escape(pattern)",
+    "description": "Escapes pattern metacharacters to match literal text.",
+    "returns": "str or bytes",
+    "note": "Use escape on literal search text. Replacement templates follow different escaping rules.",
+    "example": "import re\nprint(re.escape(\"a+b\"))",
+    "output": "a\\+b",
+    "parameters": {
+      "pattern": "Literal text whose special regex characters need escaping."
+    }
+  },
+  "Pattern.findall": {
+    "signature": "Pattern.findall(string[, pos[, endpos]])",
+    "description": "Collects matches of a compiled pattern inside a region.",
+    "returns": "list",
+    "note": "The start and end positions can limit scanning without slicing the text.",
+    "example": "import re\nrx = re.compile(r\"\\d+\")\nprint(rx.findall(\"a1b22\", 2))",
+    "output": "['22']",
+    "resultType": "list",
+    "parameters": {
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "pos": "Position in the string where the search begins.",
+      "endpos": "Exclusive upper bound on the search region."
+    }
+  },
+  "Pattern.search": {
+    "signature": "Pattern.search(string[, pos[, endpos]])",
+    "description": "Searches with a previously compiled pattern.",
+    "returns": "Match or None",
+    "note": "A start position can skip earlier occurrences.",
+    "example": "import re\nrx = re.compile(r\"\\d\")\nm = rx.search(\"a1b2\", 2)\nprint(m.start() if m else None)",
+    "output": "3",
+    "parameters": {
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "pos": "Position in the string where the search begins.",
+      "endpos": "Exclusive upper bound on the search region."
+    }
+  }
+}

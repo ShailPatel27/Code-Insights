@@ -1,0 +1,218 @@
+{
+  "pyplot.figure": {
+    "signature": "pyplot.figure(num=None, figsize=None, dpi=None, ...)",
+    "description": "Creates a figure or activates one by identifier.",
+    "returns": "Figure",
+    "note": "The size uses inches and the resolution uses dots per inch.",
+    "example": "import matplotlib.pyplot as plt\nfig = plt.figure(figsize=(6, 4))\nprint(fig.get_size_inches().tolist())",
+    "output": "[6.0, 4.0]",
+    "parameters": {
+      "num": "Existing or new figure number or label.",
+      "figsize": "Width and height in inches.",
+      "dpi": "Rendering resolution in dots per inch.",
+      "facecolor": "Background fill color of the figure.",
+      "edgecolor": "Color of the border.",
+      "frameon": "Draw the figure background and frame.",
+      "clear": "Remove existing content if reusing a figure.",
+      "layout": "Layout algorithm, such as constrained or tight."
+    }
+  },
+  "pyplot.subplots": {
+    "signature": "pyplot.subplots(nrows=1, ncols=1, *, sharex=False, sharey=False, ...)",
+    "description": "Creates a figure and a grid of plotting areas.",
+    "returns": "Figure and axes",
+    "note": "One panel returns a single Axes by default, while larger grids can return arrays.",
+    "example": "import matplotlib.pyplot as plt\nfig, axes = plt.subplots(2, 3)\nprint(axes.shape)",
+    "output": "(2, 3)",
+    "parameters": {
+      "nrows": "Number of rows in the grid.",
+      "ncols": "Number of columns in the grid.",
+      "sharex": "Use a shared x-axis scale across panels.",
+      "sharey": "Use a shared y-axis scale across panels.",
+      "squeeze": "Remove singleton dimensions from the array of axes.",
+      "width_ratios": "Relative widths of the subplot columns.",
+      "height_ratios": "Relative heights of the subplot rows.",
+      "subplot_kw": "Options passed to each subplot, such as projection.",
+      "gridspec_kw": "Extra options for arranging rows and columns in the grid.",
+      "figsize": "Width and height of the figure in inches.",
+      "dpi": "Resolution in dots per inch.",
+      "layout": "Layout algorithm, such as constrained or tight."
+    }
+  },
+  "pyplot.subplot": {
+    "signature": "pyplot.subplot(*args, **kwargs)",
+    "description": "Activates a panel in a grid within the current figure.",
+    "returns": "Axes",
+    "note": "The panel index starts at one and advances across rows.",
+    "example": "import matplotlib.pyplot as plt\nax = plt.subplot(2, 1, 2)\nprint(ax.get_subplotspec().is_last_row())",
+    "output": "True",
+    "parameters": {
+      "args": "Pass rows, columns and index separately or combine three single digits, as in 221.",
+      "kwargs": "Additional keyword settings for this plot, including the options listed below.",
+      "nrows": "Number of subplot rows.",
+      "ncols": "Number of subplot columns.",
+      "index": "One-based position in the grid, counting across rows.",
+      "projection": "Axes projection, for example polar."
+    }
+  },
+  "pyplot.title": {
+    "signature": "pyplot.title(label, ...)",
+    "description": "Sets the title above the current axes.",
+    "returns": "Text",
+    "note": "A figure containing multiple panels can have a separate title per panel.",
+    "example": "import matplotlib.pyplot as plt\nprint(plt.title(\"Sales\").get_text())",
+    "output": "Sales",
+    "parameters": {
+      "label": "Text displayed above the axes.",
+      "fontdict": "Mapping of text properties, such as size and weight.",
+      "loc": "Align the title to the left, center or right.",
+      "pad": "Distance in points above the axes.",
+      "y": "Vertical position in axes coordinates. A value of 1 places the baseline at the top edge.",
+      "fontsize": "Text size in points or a relative size such as large.",
+      "fontweight": "Weight of the text, such as normal or bold.",
+      "color": "Text color, as a color name or a hex color string."
+    }
+  },
+  "pyplot.xlabel": {
+    "signature": "pyplot.xlabel(xlabel, ...)",
+    "description": "Labels the horizontal axis.",
+    "returns": "Text",
+    "note": "The current axes receives the label.",
+    "example": "import matplotlib.pyplot as plt\nprint(plt.xlabel(\"Time (s)\").get_text())",
+    "output": "Time (s)",
+    "parameters": {
+      "xlabel": "Text displayed beside the horizontal axis.",
+      "fontdict": "Mapping of text properties, such as size and weight.",
+      "labelpad": "Space in points between the label and the axes.",
+      "loc": "Place the label at the left, center or right of the horizontal axis.",
+      "fontsize": "Text size in points or a relative size such as large.",
+      "color": "Text color, as a color name or a hex color string."
+    }
+  },
+  "pyplot.ylabel": {
+    "signature": "pyplot.ylabel(ylabel, ...)",
+    "description": "Labels the vertical axis.",
+    "returns": "Text",
+    "note": "The label text can include units and math formatting.",
+    "example": "import matplotlib.pyplot as plt\nprint(plt.ylabel(\"Speed\").get_text())",
+    "output": "Speed",
+    "parameters": {
+      "ylabel": "Text displayed beside the vertical axis.",
+      "fontdict": "Mapping of text properties, such as size and weight.",
+      "labelpad": "Space in points between the label and the axes.",
+      "loc": "Place the label at the bottom, center or top of the vertical axis.",
+      "fontsize": "Text size in points or a relative size such as large.",
+      "color": "Text color, as a color name or a hex color string."
+    }
+  },
+  "pyplot.legend": {
+    "signature": "pyplot.legend(*args, **kwargs)",
+    "description": "Creates a key for labeled plot elements.",
+    "returns": "Legend",
+    "note": "Automatic legend selection skips labels starting with an underscore.",
+    "example": "import matplotlib.pyplot as plt\nplt.plot([1, 2], label=\"Sales\")\nlegend = plt.legend()\nprint(legend.get_texts()[0].get_text())",
+    "output": "Sales",
+    "parameters": {
+      "args": "Omit for automatic labels, supply labels alone, or pass handles and labels together.",
+      "kwargs": "Additional keyword settings for this plot, including the options listed below.",
+      "handles": "Plot elements to include in the legend, in display order.",
+      "labels": "One label for each selected plot element.",
+      "loc": "Anchor position such as best, upper right or center.",
+      "ncols": "Number of columns in the legend.",
+      "fontsize": "Text size in points or a relative size such as large.",
+      "title": "Heading above the legend entries.",
+      "frameon": "Draw a border around the legend.",
+      "bbox_to_anchor": "Reference point or box for placing the legend."
+    }
+  },
+  "pyplot.grid": {
+    "signature": "pyplot.grid(visible=None, which='major', axis='both', ...)",
+    "description": "Configures grid lines for the current axes.",
+    "returns": "None",
+    "note": "Calling without arguments toggles grid visibility.",
+    "example": "import matplotlib.pyplot as plt\nplt.grid(True)\nprint(plt.gca().get_xgridlines()[0].get_visible())",
+    "output": "True",
+    "parameters": {
+      "visible": "Show or hide the grid. With no settings the call toggles it.",
+      "which": "Apply grid lines to major ticks, minor ticks or both.",
+      "axis": "Select the x grid, y grid or both.",
+      "color": "Line color, given as a name or color specification.",
+      "linestyle": "Pattern of the line, such as solid or dashed.",
+      "linewidth": "Width of the stroke in points.",
+      "alpha": "Opacity between 0 for transparent and 1 for opaque."
+    }
+  },
+  "pyplot.xlim": {
+    "signature": "pyplot.xlim(*args, **kwargs)",
+    "description": "Reads or changes the horizontal axis limits.",
+    "returns": "tuple",
+    "note": "Setting limits turns off automatic scaling along x.",
+    "example": "import matplotlib.pyplot as plt\nprint(plt.xlim(0, 10))",
+    "output": "(0.0, 10.0)",
+    "resultType": "tuple",
+    "parameters": {
+      "args": "Omit to read the limits. Set them with two numbers or a pair of values.",
+      "kwargs": "Additional keyword settings for this plot, including the options listed below.",
+      "left": "Data coordinate at the left edge of the plot.",
+      "right": "Rightmost x value of the visible interval.",
+      "emit": "Notify listeners when the view changes.",
+      "auto": "Enable or disable autoscaling on the selected axis."
+    }
+  },
+  "pyplot.ylim": {
+    "signature": "pyplot.ylim(*args, **kwargs)",
+    "description": "Reads or changes the vertical axis limits.",
+    "returns": "tuple",
+    "note": "A larger first value inverts the vertical axis.",
+    "example": "import matplotlib.pyplot as plt\nprint(plt.ylim(5, 0))",
+    "output": "(5.0, 0.0)",
+    "resultType": "tuple",
+    "parameters": {
+      "args": "Omit to read the limits. Set them with two numbers or a pair of values.",
+      "kwargs": "Additional keyword settings for this plot, including the options listed below.",
+      "bottom": "Data coordinate at the bottom of the plot.",
+      "top": "Highest y value of the visible interval.",
+      "emit": "Notify listeners when the view changes.",
+      "auto": "Enable or disable autoscaling on the selected axis."
+    }
+  },
+  "pyplot.savefig": {
+    "signature": "pyplot.savefig(fname, *, format=None, ...)",
+    "description": "Renders the current figure to a file or binary stream.",
+    "returns": "None",
+    "note": "Save before a blocking show call if you want the same figure.",
+    "example": "import matplotlib.pyplot as plt\nfrom io import BytesIO\nbuf = BytesIO()\nplt.plot([1, 2])\nplt.savefig(buf, format=\"png\")\nprint(buf.getvalue().startswith(b\"\\x89PNG\"))",
+    "output": "True",
+    "parameters": {
+      "fname": "Destination path or writable file object.",
+      "format": "File format such as png, pdf or svg. Usually inferred from the filename.",
+      "dpi": "Resolution in dots per inch.",
+      "transparent": "Export with transparent axes and figure backgrounds.",
+      "bbox_inches": "Portion of the figure to export. Use tight to include nearby labels.",
+      "pad_inches": "Border size around a tightly cropped image.",
+      "facecolor": "Background fill color of the figure."
+    }
+  },
+  "pyplot.show": {
+    "signature": "pyplot.show(*, block=None)",
+    "description": "Displays all open figures using the configured backend.",
+    "returns": "None",
+    "note": "Blocking depends on interactive mode and the selected backend.",
+    "example": "import matplotlib.pyplot as plt\nplt.plot([1, 3, 2])\nresult = plt.show(block=False)\nprint(result)",
+    "output": "None",
+    "parameters": {
+      "block": "Wait for all figure windows to close before continuing when true."
+    }
+  },
+  "pyplot.close": {
+    "signature": "pyplot.close(fig=None)",
+    "description": "Closes a figure and releases its pyplot registration.",
+    "returns": "None",
+    "note": "Close figures in loops to avoid keeping them all in memory.",
+    "example": "import matplotlib.pyplot as plt\nfig = plt.figure()\nplt.close(fig)\nprint(plt.fignum_exists(fig.number))",
+    "output": "False",
+    "parameters": {
+      "fig": "Figure object, number or name to close. Use all to close every figure."
+    }
+  }
+}

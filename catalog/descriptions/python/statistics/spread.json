@@ -1,0 +1,188 @@
+{
+  "variance": {
+    "signature": "variance(data, xbar=None)",
+    "description": "Estimates sample variance using a divisor of n minus one.",
+    "returns": "number",
+    "note": "At least two observations are required.",
+    "example": "import statistics\nprint(statistics.variance([1, 2, 3]))",
+    "output": "1",
+    "parameters": {
+      "data": "Values to summarize. Generators are consumed by the calculation.",
+      "xbar": "Previously calculated sample mean, if known."
+    },
+    "playground": {
+      "template": "import statistics\nprint(statistics.variance({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "pvariance": {
+    "signature": "pvariance(data, mu=None)",
+    "description": "Measures variance across a full population.",
+    "returns": "number",
+    "note": "The divisor is the total number of observations.",
+    "example": "import statistics\nprint(statistics.pvariance([1, 3]))",
+    "output": "1",
+    "parameters": {
+      "data": "Values to summarize. Generators are consumed by the calculation.",
+      "mu": "Previously calculated population mean, if known."
+    },
+    "playground": {
+      "template": "import statistics\nprint(statistics.pvariance({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "stdev": {
+    "signature": "stdev(data, xbar=None)",
+    "description": "Computes the sample standard deviation.",
+    "returns": "number",
+    "note": "The result has the same units as the input observations.",
+    "example": "import statistics\nprint(statistics.stdev([1, 2, 3]))",
+    "output": "1.0",
+    "parameters": {
+      "data": "Values to summarize. Generators are consumed by the calculation.",
+      "xbar": "Previously calculated sample mean, if known."
+    },
+    "playground": {
+      "template": "import statistics\nprint(statistics.stdev({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "pstdev": {
+    "signature": "pstdev(data, mu=None)",
+    "description": "Computes the standard deviation of a complete population.",
+    "returns": "number",
+    "note": "Use stdev to estimate spread from a sample.",
+    "example": "import statistics\nprint(statistics.pstdev([1, 3]))",
+    "output": "1.0",
+    "parameters": {
+      "data": "Values to summarize. Generators are consumed by the calculation.",
+      "mu": "Previously calculated population mean, if known."
+    },
+    "playground": {
+      "template": "import statistics\nprint(statistics.pstdev({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "quantiles": {
+    "signature": "quantiles(data, *, n=4, method='exclusive')",
+    "description": "Computes cut points that divide a distribution into n intervals.",
+    "returns": "list",
+    "note": "The inclusive method treats the extrema as population endpoints.",
+    "example": "import statistics\nprint(statistics.quantiles([1, 2, 3, 4, 5], method=\"inclusive\"))",
+    "output": "[2.0, 3.0, 4.0]",
+    "resultType": "list",
+    "parameters": {
+      "data": "Values to summarize. Generators are consumed by the calculation.",
+      "n": "Number of equal-probability groups. For example, 4 produces three quartile boundaries.",
+      "method": "Use exclusive for samples or inclusive when the data contains the population endpoints."
+    },
+    "playground": {
+      "template": "import statistics\nprint(statistics.quantiles({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "correlation": {
+    "signature": "correlation(x, y)",
+    "description": "Estimates the Pearson correlation of paired measurements by default.",
+    "returns": "float",
+    "note": "A constant sequence makes the coefficient undefined.",
+    "example": "import statistics\nprint(round(statistics.correlation([1, 2, 3], [6, 4, 2]), 3))",
+    "output": "-1.0",
+    "resultType": "float",
+    "parameters": {
+      "x": "First series of paired observations.",
+      "y": "Second series, paired by position with x."
+    }
+  },
+  "covariance": {
+    "signature": "covariance(x, y)",
+    "description": "Estimates how two samples vary together.",
+    "returns": "float",
+    "note": "Both sequences must have equal length and at least two observations.",
+    "example": "import statistics\nprint(statistics.covariance([1, 2, 3], [2, 4, 6]))",
+    "output": "2.0",
+    "resultType": "float",
+    "parameters": {
+      "x": "First series of paired observations.",
+      "y": "Second series, paired by position with x."
+    }
+  },
+  "linear_regression": {
+    "signature": "linear_regression(x, y, *, proportional=False)",
+    "description": "Fits a straight line to paired observations by least squares.",
+    "returns": "LinearRegression",
+    "note": "Available since Python 3.10 and requires variation in x.",
+    "example": "import statistics\nfit = statistics.linear_regression([1, 2, 3], [3, 5, 7])\nprint(fit.slope, fit.intercept)",
+    "output": "2.0 1.0",
+    "parameters": {
+      "x": "First series of paired observations.",
+      "y": "Second series, paired by position with x.",
+      "proportional": "Force the fitted line through the origin when True."
+    }
+  }
+}

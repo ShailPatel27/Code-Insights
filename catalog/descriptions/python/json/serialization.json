@@ -1,0 +1,82 @@
+{
+  "dumps": {
+    "signature": "dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kwargs)",
+    "description": "Encodes a Python value as JSON text.",
+    "returns": "str",
+    "note": "Object keys become strings when written as JSON.",
+    "example": "import json\nprint(json.dumps({\"n\": 2, \"ready\": True}, sort_keys=True))",
+    "output": "{\"n\": 2, \"ready\": true}",
+    "resultType": "str",
+    "parameters": {
+      "obj": "Python value to serialize. Containers and their contents must be JSON compatible.",
+      "skipkeys": "Skip dictionary keys of unsupported types instead of raising TypeError.",
+      "ensure_ascii": "Escape non-ASCII characters when true.",
+      "check_circular": "Detect cycles in containers to prevent infinite recursion.",
+      "allow_nan": "Permit NaN and Infinity tokens. Set False for strict JSON output.",
+      "cls": "Custom encoder or decoder class for the conversion.",
+      "indent": "Indentation level for pretty printing.",
+      "separators": "Pair of strings separating items and keys from values. Use (',', ':') for compact output.",
+      "default": "Callable converting an unsupported object to a serializable value.",
+      "sort_keys": "Sort dictionary keys in the encoded document.",
+      "kwargs": "Additional options forwarded to the chosen encoder or decoder."
+    }
+  },
+  "loads": {
+    "signature": "loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kwargs)",
+    "description": "Decodes a JSON document into Python containers and scalars.",
+    "returns": "Python value",
+    "note": "Malformed input raises JSONDecodeError.",
+    "example": "import json\nprint(json.loads('{\"ok\": true, \"items\": [1, 2]}')[\"items\"])",
+    "output": "[1, 2]",
+    "parameters": {
+      "s": "JSON document supplied as text, bytes or bytearray.",
+      "cls": "Custom encoder or decoder class for the conversion.",
+      "object_hook": "Called for each decoded JSON object. Its result replaces the dictionary.",
+      "parse_float": "Callable to convert decimal tokens, such as decimal.Decimal.",
+      "parse_int": "Callable to convert integer tokens from their text.",
+      "parse_constant": "Callable handling NaN, Infinity and -Infinity tokens.",
+      "object_pairs_hook": "Receives each object as ordered key/value pairs. Takes priority over object_hook.",
+      "kwargs": "Additional options forwarded to the chosen encoder or decoder."
+    }
+  },
+  "dump": {
+    "signature": "dump(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kwargs)",
+    "description": "Writes one JSON document to a text stream.",
+    "returns": "None",
+    "note": "Writing multiple documents consecutively does not create a single JSON array.",
+    "example": "import json\nfrom io import StringIO\nstream = StringIO()\njson.dump([1, None], stream)\nprint(stream.getvalue())",
+    "output": "[1, null]",
+    "parameters": {
+      "obj": "Python value to serialize. Containers and their contents must be JSON compatible.",
+      "fp": "Writable text stream, usually an open file in text mode.",
+      "skipkeys": "Skip dictionary keys of unsupported types instead of raising TypeError.",
+      "ensure_ascii": "Escape non-ASCII characters when true. False writes Unicode text directly.",
+      "check_circular": "Detect cycles in containers to prevent infinite recursion.",
+      "allow_nan": "Permit NaN and Infinity tokens. Set False for strict JSON output.",
+      "cls": "Custom encoder or decoder class for the conversion.",
+      "indent": "Spaces or a string to use per nesting level when formatting the document.",
+      "separators": "Pair of strings separating items and keys from values. Use (',', ':') for compact output.",
+      "default": "Callable converting an unsupported object to a serializable value.",
+      "sort_keys": "Sort dictionary keys in the encoded document.",
+      "kwargs": "Additional options forwarded to the chosen encoder or decoder."
+    }
+  },
+  "load": {
+    "signature": "load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kwargs)",
+    "description": "Reads and decodes one JSON document from a file-like object.",
+    "returns": "Python value",
+    "note": "The stream must be positioned at the document before reading.",
+    "example": "import json\nfrom io import StringIO\nstream = StringIO('{\"score\": 7}')\nprint(json.load(stream)[\"score\"])",
+    "output": "7",
+    "parameters": {
+      "fp": "File-like object to read a single JSON document from.",
+      "cls": "Custom encoder or decoder class for the conversion.",
+      "object_hook": "Called for each decoded JSON object. Its result replaces the dictionary.",
+      "parse_float": "Callable to convert decimal tokens, such as decimal.Decimal.",
+      "parse_int": "Callable to convert integer tokens from their text.",
+      "parse_constant": "Callable handling NaN, Infinity and -Infinity tokens.",
+      "object_pairs_hook": "Receives each object as ordered key/value pairs. Takes priority over object_hook.",
+      "kwargs": "Additional options forwarded to the chosen encoder or decoder."
+    }
+  }
+}

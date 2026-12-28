@@ -1,0 +1,405 @@
+{
+  "pyplot.plot": {
+    "signature": "pyplot.plot(*args, ...)",
+    "description": "Draws lines or markers using the current axes.",
+    "returns": "list of Line2D",
+    "note": "A single sequence supplies y values and uses positions for x.",
+    "example": "import matplotlib.pyplot as plt\nlines = plt.plot([1, 2, 3], [4, 2, 5], \"o-\")\nprint(lines[0].get_ydata().tolist())",
+    "output": "[4, 2, 5]",
+    "parameters": {
+      "args": "Supply y or x and y, optionally followed by a style such as o-.",
+      "scalex": "Adjust horizontal limits to fit the data.",
+      "scaley": "Adjust vertical limits to fit the data.",
+      "data": "Mapping or table from which named inputs can be looked up.",
+      "x": "Optional horizontal positions. Without these, positions start at zero.",
+      "y": "Vertical values. Each column of a 2D input produces a separate line.",
+      "fmt": "Compact marker, line style and color string, such as ro--.",
+      "color": "Line color, such as navy or a hex color string.",
+      "linestyle": "Pattern of the line, such as solid or dashed.",
+      "linewidth": "Width of the stroke in points.",
+      "marker": "Shape used for each point, such as o for circles.",
+      "markersize": "Marker diameter in points.",
+      "label": "Text used to identify this item in a legend.",
+      "alpha": "Opacity between 0 for transparent and 1 for opaque."
+    },
+    "playground": {
+      "template": "import matplotlib.pyplot as plt\nplt.plot({{x}}, {{y}})\nplt.grid(True)",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "X coordinates",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Y coordinates",
+          "type": "array",
+          "default": [
+            1,
+            4,
+            2,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "pyplot.scatter": {
+    "signature": "pyplot.scatter(x, y, s=None, c=None, ...)",
+    "description": "Places individual markers at paired coordinates.",
+    "returns": "PathCollection",
+    "note": "The size argument controls marker area in squared points.",
+    "example": "import matplotlib.pyplot as plt\ndots = plt.scatter([0, 1], [2, 3], s=[20, 80])\nprint(dots.get_offsets().shape)",
+    "output": "(2, 2)",
+    "parameters": {
+      "x": "Horizontal coordinates in data units.",
+      "y": "Vertical coordinates in data units.",
+      "s": "Marker area or an array of areas.",
+      "c": "Colors or numeric values to map to colors.",
+      "marker": "Shape used for each point, such as o for circles.",
+      "cmap": "Color map used to turn scalar values into colors.",
+      "norm": "Mapping from data values into the color scale.",
+      "vmin": "Lower end of the scalar color range.",
+      "vmax": "Upper end of the scalar color range.",
+      "alpha": "Opacity between 0 for transparent and 1 for opaque.",
+      "linewidths": "Marker outline widths in points.",
+      "edgecolors": "Color of marker outlines.",
+      "plotnonfinite": "Draw points even when their color values are not finite.",
+      "data": "Mapping or table from which named inputs can be looked up.",
+      "label": "Text used to identify this item in a legend."
+    },
+    "playground": {
+      "template": "import matplotlib.pyplot as plt\nplt.scatter({{x}}, {{y}})\nplt.grid(True)",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "X coordinates",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Y coordinates",
+          "type": "array",
+          "default": [
+            1,
+            4,
+            2,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "pyplot.bar": {
+    "signature": "pyplot.bar(x, height, width=0.8, bottom=None, ...)",
+    "description": "Draws vertical bars anchored at the specified x positions.",
+    "returns": "BarContainer",
+    "note": "Repeated category labels can place bars on top of one another.",
+    "example": "import matplotlib.pyplot as plt\nbars = plt.bar([\"A\", \"B\"], [3, 7])\nprint(len(bars))",
+    "output": "2",
+    "parameters": {
+      "x": "Horizontal positions or category names for the bars.",
+      "height": "Vertical extent of each bar, scalar or sequence.",
+      "width": "Horizontal extent of each bar, scalar or sequence.",
+      "bottom": "Starting height for each bar, useful for stacked bars.",
+      "align": "Use center to center each bar on its position or edge to align the starting edge.",
+      "data": "Mapping or table from which named inputs can be looked up.",
+      "color": "Single color or sequence of colors for the plotted elements.",
+      "edgecolor": "Color of the border.",
+      "linewidth": "Width of the stroke in points.",
+      "tick_label": "Category text at each bar position.",
+      "label": "Text used to identify this item in a legend.",
+      "xerr": "Horizontal error magnitude for each bar.",
+      "yerr": "Vertical error magnitude for each bar.",
+      "capsize": "Length of the error bar caps in points.",
+      "log": "Use a logarithmic scale for the value axis.",
+      "alpha": "Opacity between 0 for transparent and 1 for opaque."
+    },
+    "playground": {
+      "template": "import matplotlib.pyplot as plt\nplt.bar({{labels}}, {{values}})",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Categories",
+          "type": "array",
+          "default": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            4,
+            9,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  "pyplot.barh": {
+    "signature": "pyplot.barh(y, width, height=0.8, left=None, ...)",
+    "description": "Draws horizontal bars with lengths supplied by width.",
+    "returns": "BarContainer",
+    "note": "Set left to position the beginning of each bar.",
+    "example": "import matplotlib.pyplot as plt\nbars = plt.barh([\"A\", \"B\"], [3, 7])\nprint(len(bars))",
+    "output": "2",
+    "playground": {
+      "template": "import matplotlib.pyplot as plt\nplt.barh({{labels}}, {{values}})",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Categories",
+          "type": "array",
+          "default": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            4,
+            9,
+            6
+          ]
+        }
+      ]
+    },
+    "parameters": {
+      "y": "Vertical positions or category names for the bars.",
+      "width": "Horizontal extent of each bar, scalar or sequence.",
+      "height": "Vertical extent of each bar, scalar or sequence.",
+      "left": "Starting x coordinate for each horizontal bar.",
+      "align": "Use center to center each bar on its position or edge to align the starting edge.",
+      "data": "Mapping or table from which named inputs can be looked up.",
+      "color": "Single color or sequence of colors for the plotted elements.",
+      "edgecolor": "Color of the border.",
+      "linewidth": "Width of the stroke in points.",
+      "tick_label": "Category text at each bar position.",
+      "label": "Text used to identify this item in a legend.",
+      "xerr": "Horizontal error magnitude for each bar.",
+      "yerr": "Vertical error magnitude for each bar.",
+      "capsize": "Length of the error bar caps in points.",
+      "log": "Use a logarithmic scale for the value axis.",
+      "alpha": "Opacity between 0 for transparent and 1 for opaque."
+    }
+  },
+  "pyplot.hist": {
+    "signature": "pyplot.hist(x, bins=None, range=None, density=False, ...)",
+    "description": "Groups observations into bins and draws a histogram.",
+    "returns": "counts, edges and artists",
+    "note": "There is one more bin edge than count and the final bin includes its right endpoint.",
+    "example": "import matplotlib.pyplot as plt\ncounts, edges, _ = plt.hist([0, 1, 2, 3], bins=[0, 2, 4])\nprint(counts.tolist())",
+    "output": "[2.0, 2.0]",
+    "parameters": {
+      "x": "Observations to group into bins, or a sequence of datasets.",
+      "bins": "Number of intervals or a sequence of explicit bin boundaries.",
+      "range": "Minimum and maximum values covered by the bins.",
+      "density": "Scale bar heights so the total area is one.",
+      "weights": "Contribution of each observation to its bin.",
+      "cumulative": "Count observations cumulatively across bins.",
+      "bottom": "Height from which each histogram bar starts.",
+      "histtype": "Style of the histogram, such as bar or step.",
+      "align": "Place bars at the left edges, centers (mid) or right edges of the bins.",
+      "orientation": "Direction of the bars, vertical or horizontal.",
+      "rwidth": "Bar width as a fraction of bin width.",
+      "log": "Use a logarithmic scale for the value axis.",
+      "color": "Single color or sequence of colors for the plotted elements.",
+      "label": "Text used to identify this item in a legend.",
+      "stacked": "Stack datasets on top of one another in each bin.",
+      "alpha": "Opacity between 0 for transparent and 1 for opaque."
+    },
+    "playground": {
+      "template": "import matplotlib.pyplot as plt\nplt.hist({{values}}, bins={{n}})",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "n",
+          "label": "Integer",
+          "type": "integer",
+          "default": 5
+        }
+      ]
+    }
+  },
+  "pyplot.imshow": {
+    "signature": "pyplot.imshow(X, cmap=None, ...)",
+    "description": "Displays a matrix as an image or shows RGB or RGBA pixel data.",
+    "returns": "AxesImage",
+    "note": "Single-channel arrays use a color map and a normalization range.",
+    "example": "import matplotlib.pyplot as plt\nimage = plt.imshow([[0, 1], [2, 3]], cmap=\"viridis\")\nprint(image.get_array().shape)",
+    "output": "(2, 2)",
+    "parameters": {
+      "X": "Pixel data as a scalar grid or an RGB or RGBA image.",
+      "cmap": "Color map for converting scalar values into colors.",
+      "norm": "Mapping from data values into the color scale.",
+      "aspect": "Choose equal for square image pixels or auto to fill the axes.",
+      "interpolation": "Method used to resample image pixels, such as nearest or bilinear.",
+      "alpha": "Opacity between 0 for transparent and 1 for opaque.",
+      "vmin": "Lower end of the scalar color range.",
+      "vmax": "Upper end of the scalar color range.",
+      "origin": "Put the first image row at the upper or lower edge.",
+      "extent": "Image bounds in data coordinates, given as left, right, bottom and top."
+    },
+    "playground": {
+      "template": "import matplotlib.pyplot as plt\nplt.imshow({{a}}, cmap={{map}})",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "map",
+          "label": "Color map",
+          "type": "select",
+          "default": "viridis",
+          "options": [
+            "viridis",
+            "plasma",
+            "gray"
+          ]
+        }
+      ]
+    }
+  },
+  "pyplot.pie": {
+    "signature": "pyplot.pie(x, explode=None, labels=None, ...)",
+    "description": "Draws wedges proportional to nonnegative values.",
+    "returns": "tuple of artist lists",
+    "note": "Setting autopct adds a third list of text artists to the result.",
+    "example": "import matplotlib.pyplot as plt\nwedges, labels = plt.pie([1, 3], labels=[\"A\", \"B\"])\nprint(len(wedges))",
+    "output": "2",
+    "parameters": {
+      "x": "Nonnegative wedge sizes, normalized to fractions of their total.",
+      "explode": "One radial offset per wedge, measured as a fraction of the radius.",
+      "labels": "Text for each plotted category.",
+      "colors": "Sequence of wedge colors, cycled as needed.",
+      "autopct": "Format string or callable for percentages inside wedges.",
+      "pctdistance": "Distance of percentage text from the center relative to the radius.",
+      "shadow": "Draw a shadow behind the pie.",
+      "labeldistance": "Radial distance of wedge labels relative to the radius.",
+      "startangle": "Rotation in degrees counterclockwise from the positive x axis.",
+      "radius": "Radius of the pie in axes data units.",
+      "counterclock": "Draw wedges counterclockwise when enabled.",
+      "wedgeprops": "Styling applied to wedges, such as width for a ring.",
+      "textprops": "Text styling applied to wedge labels.",
+      "center": "Coordinates of the pie center.",
+      "frame": "Show an axes frame around the pie."
+    },
+    "playground": {
+      "template": "import matplotlib.pyplot as plt\nplt.pie({{values}})",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  },
+  "pyplot.fill_between": {
+    "signature": "pyplot.fill_between(x, y1, y2=0, ...)",
+    "description": "Shades the area between two curves.",
+    "returns": "collection",
+    "note": "The where mask controls adjacent spans that receive a fill.",
+    "example": "import matplotlib.pyplot as plt\nband = plt.fill_between([0, 1, 2], [2, 4, 2], 1)\nprint(len(band.get_paths()))",
+    "output": "1",
+    "parameters": {
+      "x": "Horizontal coordinates in data units.",
+      "y1": "Vertical positions along the first boundary.",
+      "y2": "Second boundary, either a constant baseline or a sequence.",
+      "where": "Boolean mask selecting intervals between adjacent points to fill.",
+      "interpolate": "Calculate crossing points for the boundaries of filled regions.",
+      "step": "Place step changes before, after or midway between samples.",
+      "data": "Mapping or table from which named inputs can be looked up.",
+      "alpha": "Opacity between 0 for transparent and 1 for opaque.",
+      "color": "Single color or sequence of colors for the plotted elements.",
+      "label": "Text used to identify this item in a legend."
+    }
+  },
+  "pyplot.axhline": {
+    "signature": "pyplot.axhline(y=0, xmin=0, xmax=1, ...)",
+    "description": "Adds a horizontal reference line.",
+    "returns": "Line2D",
+    "note": "The y coordinate uses data units while horizontal endpoints use axes fractions.",
+    "example": "import matplotlib.pyplot as plt\nline = plt.axhline(y=5)\nprint(list(line.get_ydata()))",
+    "output": "[5, 5]",
+    "parameters": {
+      "y": "Vertical coordinates in data units.",
+      "xmin": "Left endpoint as a fraction of the axes width.",
+      "xmax": "Right endpoint as a fraction of the axes width.",
+      "color": "Line color, given as a name or color specification.",
+      "linestyle": "Pattern of the line, such as solid or dashed.",
+      "linewidth": "Width of the stroke in points.",
+      "label": "Text used to identify this item in a legend."
+    }
+  },
+  "pyplot.axvline": {
+    "signature": "pyplot.axvline(x=0, ymin=0, ymax=1, ...)",
+    "description": "Adds a vertical reference line.",
+    "returns": "Line2D",
+    "note": "Vertical limits are fractions of the axes height.",
+    "example": "import matplotlib.pyplot as plt\nline = plt.axvline(x=3)\nprint(list(line.get_xdata()))",
+    "output": "[3, 3]",
+    "parameters": {
+      "x": "Horizontal coordinates in data units.",
+      "ymin": "Bottom endpoint as a fraction of the axes height.",
+      "ymax": "Top endpoint as a fraction of the axes height.",
+      "color": "Line color, given as a name or color specification.",
+      "linestyle": "Pattern of the line, such as solid or dashed.",
+      "linewidth": "Width of the stroke in points.",
+      "label": "Text used to identify this item in a legend."
+    }
+  }
+}

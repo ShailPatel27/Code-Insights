@@ -1,0 +1,667 @@
+{
+  "mean": {
+    "signature": "mean(a, axis=None, ...)",
+    "description": "Computes the arithmetic average.",
+    "returns": "scalar or ndarray",
+    "note": "It reduces all elements by default. NaNs propagate unless you use nanmean.",
+    "example": "import numpy as np\nprint(np.mean([1, 2]))",
+    "output": "1.5",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "where": "Boolean mask selecting which input positions participate."
+    },
+    "playground": {
+      "template": "import numpy as np\nprint(np.mean({{a}}, axis={{axis}}, keepdims={{keep}}))",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "axis",
+          "label": "Axis",
+          "type": "select",
+          "default": null,
+          "options": [
+            null,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Keep dimensions",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "ndarray.mean": {
+    "signature": "ndarray.mean(axis=None, ...)",
+    "description": "Averages array entries along selected axes.",
+    "returns": "scalar or ndarray",
+    "note": "Use keepdims=True to keep reduced dimensions for broadcasting.",
+    "example": "import numpy as np\na = np.array([[1, 3]])\nprint(a.mean(axis=1).tolist())",
+    "output": "[2.0]",
+    "parameters": {
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "where": "Boolean mask selecting which input positions participate."
+    }
+  },
+  "sum": {
+    "signature": "sum(a, axis=None, ...)",
+    "description": "Adds values along one or more axes.",
+    "returns": "scalar or ndarray",
+    "note": "Fixed-width integer sums can overflow. Choose an appropriate dtype.",
+    "example": "import numpy as np\nprint(np.sum([[1, 2], [3, 4]], axis=0).tolist())",
+    "output": "[4, 6]",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "initial": "Starting value included in the reduction.",
+      "where": "Boolean mask selecting which input positions participate.",
+      "iterable": "Numbers to add to start, consumed from left to right."
+    },
+    "playground": {
+      "template": "import numpy as np\nprint(np.sum({{a}}, axis={{axis}}, keepdims={{keep}}))",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "axis",
+          "label": "Axis",
+          "type": "select",
+          "default": null,
+          "options": [
+            null,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Keep dimensions",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "ndarray.sum": {
+    "signature": "ndarray.sum(axis=None, ...)",
+    "description": "Adds elements of this array.",
+    "returns": "scalar or ndarray",
+    "note": "Without an axis it reduces the entire array to a scalar.",
+    "example": "import numpy as np\na = np.arange(4)\nprint(a.sum())",
+    "output": "6",
+    "parameters": {
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "initial": "Starting value included in the reduction.",
+      "where": "Boolean mask selecting which input positions participate."
+    }
+  },
+  "median": {
+    "signature": "median(a, axis=None, ...)",
+    "description": "Computes the middle value in sorted order.",
+    "returns": "scalar or ndarray",
+    "note": "An even number of elements gives the mean of the two middle values.",
+    "example": "import numpy as np\nprint(np.median([3, 1, 4, 2]))",
+    "output": "2.5",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "overwrite_input": "Allow the function to reuse and rearrange the original array to save memory.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting."
+    },
+    "playground": {
+      "template": "import numpy as np\nprint(np.median({{a}}, axis={{axis}}, keepdims={{keep}}))",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "axis",
+          "label": "Axis",
+          "type": "select",
+          "default": null,
+          "options": [
+            null,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Keep dimensions",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "std": {
+    "signature": "std(a, axis=None, ddof=0, ...)",
+    "description": "Measures the spread around the mean.",
+    "returns": "scalar or ndarray",
+    "note": "NumPy divides by N by default. Use ddof=1 for a sample standard deviation.",
+    "example": "import numpy as np\nprint(np.std([1, 3]))",
+    "output": "1.0",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "ddof": "Number subtracted from the count when calculating the divisor.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "where": "Boolean mask selecting which input positions participate.",
+      "mean": "Previously calculated mean with the reduced axes kept at size one.",
+      "correction": "Alternate spelling of ddof. Supply only one of the two."
+    },
+    "playground": {
+      "template": "import numpy as np\nprint(np.std({{a}}, axis={{axis}}, keepdims={{keep}}))",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "axis",
+          "label": "Axis",
+          "type": "select",
+          "default": null,
+          "options": [
+            null,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Keep dimensions",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "argmax": {
+    "signature": "argmax(a, axis=None, ...)",
+    "description": "Locates the largest value.",
+    "returns": "index or ndarray",
+    "note": "Ties return the first position. Without an axis the index refers to a flattened array.",
+    "example": "import numpy as np\nprint(np.argmax([2, 9, 9]))",
+    "output": "1",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting."
+    },
+    "playground": {
+      "template": "import numpy as np\nprint(np.argmax({{a}}, axis={{axis}}, keepdims={{keep}}))",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "axis",
+          "label": "Axis",
+          "type": "select",
+          "default": null,
+          "options": [
+            null,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Keep dimensions",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "min": {
+    "signature": "min(a, axis=None, ...)",
+    "description": "Selects the smallest value across all or selected dimensions.",
+    "returns": "scalar or ndarray",
+    "note": "NaN values propagate by default, so use nanmin to ignore them.",
+    "example": "import numpy as np\nprint(np.min([[2, 5], [3, 1]], axis=0).tolist())",
+    "output": "[2, 1]",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "initial": "Starting value included in the reduction.",
+      "where": "Boolean mask selecting which input positions participate.",
+      "iterable": "Values to compare. You can also pass two or more candidates as separate arguments.",
+      "default": "Fallback for an empty iterable. Only available with the single-iterable form."
+    },
+    "playground": {
+      "template": "import numpy as np\nprint(np.min({{a}}, axis={{axis}}, keepdims={{keep}}))",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "axis",
+          "label": "Axis",
+          "type": "select",
+          "default": null,
+          "options": [
+            null,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Keep dimensions",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "max": {
+    "signature": "max(a, axis=None, ...)",
+    "description": "Selects the largest value along the requested dimensions.",
+    "returns": "scalar or ndarray",
+    "note": "With no axis the result describes the entire array.",
+    "example": "import numpy as np\nprint(np.max([[2, 5], [3, 1]], axis=1).tolist())",
+    "output": "[5, 3]",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "initial": "Starting value included in the reduction.",
+      "where": "Boolean mask selecting which input positions participate.",
+      "iterable": "Values to compare. You can also pass two or more candidates as separate arguments.",
+      "default": "Fallback for an empty iterable. Only available with the single-iterable form."
+    },
+    "playground": {
+      "template": "import numpy as np\nprint(np.max({{a}}, axis={{axis}}, keepdims={{keep}}))",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "axis",
+          "label": "Axis",
+          "type": "select",
+          "default": null,
+          "options": [
+            null,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Keep dimensions",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "argmin": {
+    "signature": "argmin(a, axis=None, ...)",
+    "description": "Finds the position of the smallest value.",
+    "returns": "index or ndarray",
+    "note": "A tie returns the first minimum and a missing axis uses flat indexing.",
+    "example": "import numpy as np\nprint(np.argmin([5, 1, 1]))",
+    "output": "1",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting."
+    },
+    "playground": {
+      "template": "import numpy as np\nprint(np.argmin({{a}}, axis={{axis}}, keepdims={{keep}}))",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "axis",
+          "label": "Axis",
+          "type": "select",
+          "default": null,
+          "options": [
+            null,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Keep dimensions",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "var": {
+    "signature": "var(a, axis=None, dtype=None, out=None, ddof=0, ...)",
+    "description": "Computes mean squared deviations from the mean.",
+    "returns": "scalar or ndarray",
+    "note": "Use ddof=1 for the usual sample variance estimate.",
+    "example": "import numpy as np\nprint(np.var([1, 2, 3], ddof=1))",
+    "output": "1.0",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "ddof": "Amount subtracted from the observation count in the divisor.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "where": "Boolean mask selecting which input positions participate.",
+      "mean": "Previously calculated mean with the reduced axes kept at size one.",
+      "correction": "Alternate spelling of ddof. Supply only one of the two."
+    },
+    "playground": {
+      "template": "import numpy as np\nprint(np.var({{a}}, axis={{axis}}, keepdims={{keep}}))",
+      "inputs": [
+        {
+          "name": "a",
+          "label": "Input array",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        {
+          "name": "axis",
+          "label": "Axis",
+          "type": "select",
+          "default": null,
+          "options": [
+            null,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Keep dimensions",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  },
+  "average": {
+    "signature": "average(a, axis=None, weights=None, returned=False, ...)",
+    "description": "Computes a weighted or unweighted arithmetic mean.",
+    "returns": "scalar, ndarray or tuple",
+    "note": "A zero total weight raises ZeroDivisionError.",
+    "example": "import numpy as np\nprint(np.average([10, 20], weights=[1, 3]))",
+    "output": "17.5",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "weights": "Relative contribution of each observation to the average.",
+      "returned": "Also return the sum of the weights.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting."
+    }
+  },
+  "percentile": {
+    "signature": "percentile(a, q, axis=None, ...)",
+    "description": "Finds one or more percentiles of the input.",
+    "returns": "scalar or ndarray",
+    "note": "Percentiles use a scale from zero to one hundred.",
+    "example": "import numpy as np\nprint(np.percentile([1, 2, 3, 4, 5], [25, 75]).tolist())",
+    "output": "[2.0, 4.0]",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "q": "Percentile or list of percentiles, each between 0 and 100.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "overwrite_input": "Allow the function to reuse and rearrange the original array to save memory.",
+      "method": "Rule for estimating values between ordered samples, such as linear or nearest.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "weights": "Contribution of each value, matching the sample dimensions."
+    }
+  },
+  "quantile": {
+    "signature": "quantile(a, q, axis=None, ...)",
+    "description": "Evaluates sample quantiles at probabilities from zero to one.",
+    "returns": "scalar or ndarray",
+    "note": "Different interpolation methods can change results for small samples.",
+    "example": "import numpy as np\nprint(np.quantile([10, 20, 30], 0.25))",
+    "output": "15.0",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "q": "Quantile position or sequence of positions between 0 and 1.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "overwrite_input": "Allow the function to reuse and rearrange the original array to save memory.",
+      "method": "Rule for estimating values between ordered samples, such as linear or nearest.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "weights": "Contribution of each value, matching the sample dimensions."
+    }
+  },
+  "nanmean": {
+    "signature": "nanmean(a, axis=None, ...)",
+    "description": "Averages elements while excluding NaN values.",
+    "returns": "scalar or ndarray",
+    "note": "An all-NaN slice returns NaN and raises a warning.",
+    "example": "import numpy as np\nprint(np.nanmean([1, np.nan, 5]))",
+    "output": "3.0",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "where": "Boolean mask selecting which input positions participate."
+    }
+  },
+  "nansum": {
+    "signature": "nansum(a, axis=None, ...)",
+    "description": "Adds values treating NaN entries as zero.",
+    "returns": "scalar or ndarray",
+    "note": "An all-NaN input also sums to zero in modern NumPy.",
+    "example": "import numpy as np\nprint(np.nansum([1, np.nan, 2]))",
+    "output": "3.0",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "dtype": "Element type to use. For reductions this controls accumulator precision.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "initial": "Starting value included in the reduction.",
+      "where": "Boolean mask selecting which input positions participate."
+    }
+  },
+  "nanmin": {
+    "signature": "nanmin(a, axis=None, ...)",
+    "description": "Selects the minimum while ignoring NaN values.",
+    "returns": "scalar or ndarray",
+    "note": "All-NaN slices still produce a warning and a NaN result.",
+    "example": "import numpy as np\nprint(np.nanmin([3, np.nan, 2]))",
+    "output": "2.0",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "initial": "Starting value included in the reduction.",
+      "where": "Boolean mask selecting which input positions participate."
+    }
+  },
+  "nanmax": {
+    "signature": "nanmax(a, axis=None, ...)",
+    "description": "Selects the maximum while ignoring NaN values.",
+    "returns": "scalar or ndarray",
+    "note": "Positive infinity is included in the comparison.",
+    "example": "import numpy as np\nprint(np.nanmax([3, np.nan, 2]))",
+    "output": "3.0",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "axis": "Dimension to reduce. For a matrix, 0 reduces rows and 1 reduces columns. None uses all values.",
+      "out": "Existing array to receive the result. Its shape must match the output.",
+      "keepdims": "Leave reduced axes in place with length one for broadcasting.",
+      "initial": "Starting value included in the reduction.",
+      "where": "Boolean mask selecting which input positions participate."
+    }
+  },
+  "histogram": {
+    "signature": "histogram(a, bins=10, range=None, density=None, weights=None)",
+    "description": "Counts values in intervals and returns the counts and bin edges.",
+    "returns": "tuple",
+    "note": "All bins exclude their right edge except the last.",
+    "example": "import numpy as np\ncounts, edges = np.histogram([0, 1, 2, 3], bins=[0, 2, 4])\nprint(counts.tolist(), edges.tolist())",
+    "output": "[2, 2] [0, 2, 4]",
+    "resultType": "tuple",
+    "parameters": {
+      "a": "Input array or sequence to operate on.",
+      "bins": "Number of equal-width intervals or an explicit sequence of edges.",
+      "range": "Lower and upper ends of the histogram. Values outside are ignored.",
+      "density": "Normalize heights so the total area is one.",
+      "weights": "Amount each observation contributes to its bin instead of one count."
+    }
+  }
+}

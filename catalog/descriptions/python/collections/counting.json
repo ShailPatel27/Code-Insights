@@ -1,0 +1,84 @@
+{
+  "Counter": {
+    "signature": "Counter(iterable_or_mapping=(), **kwargs)",
+    "description": "Tallies hashable values or accepts a mapping of existing counts.",
+    "returns": "Counter",
+    "note": "Reading a missing key returns zero without inserting it.",
+    "example": "import collections\ncounts = collections.Counter(\"banana\")\nprint(counts[\"a\"], counts[\"z\"])",
+    "output": "3 0",
+    "resultType": "collections.Counter",
+    "parameters": {
+      "iterable_or_mapping": "An iterable of items to count, or a mapping from items to counts.",
+      "kwargs": "Named items with explicit initial counts."
+    }
+  },
+  "Counter.most_common": {
+    "signature": "Counter.most_common(n=None)",
+    "description": "Lists items and counts from most to least frequent.",
+    "returns": "list",
+    "note": "Ties preserve first encounter order.",
+    "example": "import collections\nprint(collections.Counter(\"banana\").most_common(2))",
+    "output": "[('a', 3), ('n', 2)]",
+    "resultType": "list",
+    "parameters": {
+      "n": "Number of most frequent entries to return. None includes every entry."
+    }
+  },
+  "Counter.elements": {
+    "signature": "Counter.elements()",
+    "description": "Repeats each key according to its integer count.",
+    "returns": "iterator",
+    "note": "Zero and negative counts contribute no elements.",
+    "example": "import collections\nprint(list(collections.Counter(a=2, b=-1).elements()))",
+    "output": "['a', 'a']",
+    "parameters": {}
+  },
+  "Counter.update": {
+    "signature": "Counter.update(iterable_or_mapping=(), **kwargs)",
+    "description": "Adds incoming counts to the current tally.",
+    "returns": "None",
+    "note": "An existing count grows instead of being replaced.",
+    "example": "import collections\nc = collections.Counter(\"aa\")\nc.update({\"a\": 3})\nprint(c[\"a\"])",
+    "output": "5",
+    "mutates": true,
+    "parameters": {
+      "iterable_or_mapping": "An iterable of items to count, or a mapping from items to counts.",
+      "kwargs": "Additional counts to add, keyed by item name."
+    }
+  },
+  "Counter.subtract": {
+    "signature": "Counter.subtract(iterable_or_mapping=(), **kwargs)",
+    "description": "Deducts counts from the current tally.",
+    "returns": "None",
+    "note": "Results can be zero or negative.",
+    "example": "import collections\nc = collections.Counter(\"ab\")\nc.subtract(\"aa\")\nprint(c[\"a\"])",
+    "output": "-1",
+    "mutates": true,
+    "parameters": {
+      "iterable_or_mapping": "An iterable of items to count, or a mapping from items to counts.",
+      "kwargs": "Additional named counts to subtract. Results may be negative."
+    }
+  },
+  "Counter.total": {
+    "signature": "Counter.total()",
+    "description": "Adds all counts including negative values.",
+    "returns": "number",
+    "note": "Available since Python 3.10.",
+    "example": "import collections\nprint(collections.Counter(a=4, b=-1).total())",
+    "output": "3",
+    "parameters": {}
+  },
+  "defaultdict": {
+    "signature": "defaultdict(default_factory=None, mapping_or_pairs=(), **kwargs)",
+    "description": "Creates a mapping that supplies missing values using a factory.",
+    "returns": "defaultdict",
+    "note": "Indexing a missing key calls the factory, while get leaves it absent.",
+    "example": "import collections\ngroups = collections.defaultdict(list)\ngroups[\"a\"].append(1)\nprint(dict(groups))",
+    "output": "{'a': [1]}",
+    "parameters": {
+      "default_factory": "Zero-argument callable that creates missing values. None leaves normal KeyError behavior.",
+      "mapping_or_pairs": "Initial mapping or iterable of key/value pairs for the dictionary.",
+      "kwargs": "Named items with explicit initial counts."
+    }
+  }
+}

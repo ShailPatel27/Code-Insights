@@ -1,0 +1,332 @@
+{
+  "ceil": {
+    "signature": "ceil(x)",
+    "description": "Rounds upward to the smallest integer at least as large as x.",
+    "returns": "int",
+    "note": "For negative numbers the result moves toward zero.",
+    "example": "import math\nprint(math.ceil(-2.7))",
+    "output": "-2",
+    "resultType": "int",
+    "playground": {
+      "template": "import math\nprint(math.ceil({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Numeric input for the calculation."
+    }
+  },
+  "floor": {
+    "signature": "floor(x)",
+    "description": "Rounds down to the largest integer no greater than x.",
+    "returns": "int",
+    "note": "A negative fractional value rounds away from zero.",
+    "example": "import math\nprint(math.floor(-2.1))",
+    "output": "-3",
+    "resultType": "int",
+    "playground": {
+      "template": "import math\nprint(math.floor({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Numeric input for the calculation."
+    }
+  },
+  "trunc": {
+    "signature": "trunc(x)",
+    "description": "Drops the fractional part toward zero.",
+    "returns": "int",
+    "note": "Floor and truncation differ for negative fractions.",
+    "example": "import math\nprint(math.trunc(-2.9))",
+    "output": "-2",
+    "resultType": "int",
+    "playground": {
+      "template": "import math\nprint(math.trunc({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Numeric input for the calculation."
+    }
+  },
+  "copysign": {
+    "signature": "copysign(x, y)",
+    "description": "Combines the magnitude of x with the sign of y.",
+    "returns": "float",
+    "note": "The result is a float even for integer arguments.",
+    "example": "import math\nprint(math.copysign(5, -2))",
+    "output": "-5.0",
+    "resultType": "float",
+    "playground": {
+      "template": "import math\nprint(math.copysign({{x}}, {{y}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        },
+        {
+          "name": "y",
+          "label": "Second number",
+          "type": "number",
+          "default": 2
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Value supplying the magnitude.",
+      "y": "Value supplying the sign, including negative zero."
+    }
+  },
+  "fabs": {
+    "signature": "fabs(x)",
+    "description": "Takes the absolute value of a real number.",
+    "returns": "float",
+    "note": "Use the built-in abs for complex numbers.",
+    "example": "import math\nprint(math.fabs(-3))",
+    "output": "3.0",
+    "resultType": "float",
+    "playground": {
+      "template": "import math\nprint(math.fabs({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Numeric input for the calculation."
+    }
+  },
+  "fmod": {
+    "signature": "fmod(x, y)",
+    "description": "Computes a floating-point remainder with the dividend’s sign.",
+    "returns": "float",
+    "note": "Python’s percent operator instead follows the divisor’s sign.",
+    "example": "import math\nprint(math.fmod(-7, 3), -7 % 3)",
+    "output": "-1.0 2",
+    "resultType": "float",
+    "playground": {
+      "template": "import math\nprint(math.fmod({{x}}, {{y}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        },
+        {
+          "name": "y",
+          "label": "Second number",
+          "type": "number",
+          "default": 2
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Dividend whose sign determines the sign of the remainder.",
+      "y": "Nonzero divisor."
+    }
+  },
+  "modf": {
+    "signature": "modf(x)",
+    "description": "Splits a number into fractional and integral parts.",
+    "returns": "tuple",
+    "note": "Both values are floats with the original sign.",
+    "example": "import math\nprint(math.modf(-3.25))",
+    "output": "(-0.25, -3.0)",
+    "resultType": "tuple",
+    "playground": {
+      "template": "import math\nprint(math.modf({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Numeric input for the calculation."
+    }
+  },
+  "fsum": {
+    "signature": "fsum(iterable)",
+    "description": "Sums floating-point terms while tracking rounding losses.",
+    "returns": "float",
+    "note": "Useful when large values nearly cancel.",
+    "example": "import math\nprint(math.fsum([1e16, 1.0, -1e16]))",
+    "output": "1.0",
+    "resultType": "float",
+    "playground": {
+      "template": "import math\nprint(math.fsum({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "parameters": {
+      "iterable": "Numbers to combine, read once in order."
+    }
+  },
+  "prod": {
+    "signature": "prod(iterable, *, start=1)",
+    "description": "Multiplies the elements starting from an initial value.",
+    "returns": "number",
+    "note": "Empty input returns the starting value.",
+    "example": "import math\nprint(math.prod([2, 3, 4], start=2))",
+    "output": "48",
+    "playground": {
+      "template": "import math\nprint(math.prod({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "parameters": {
+      "iterable": "Numbers to combine, read once in order.",
+      "start": "Initial factor, also returned for an empty input."
+    }
+  },
+  "isclose": {
+    "signature": "isclose(a, b, *, rel_tol=1e-9, abs_tol=0.0)",
+    "description": "Compares two numbers within a tolerance.",
+    "returns": "bool",
+    "note": "Use an absolute tolerance for comparisons near zero.",
+    "example": "import math\nprint(math.isclose(0.1 + 0.2, 0.3))",
+    "output": "True",
+    "parameters": {
+      "a": "First number to compare.",
+      "b": "Second number to compare with a.",
+      "rel_tol": "Maximum difference relative to the larger magnitude.",
+      "abs_tol": "Minimum absolute tolerance even near zero."
+    },
+    "playground": {
+      "template": "import math\nprint(math.isclose({{x}}, {{y}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        },
+        {
+          "name": "y",
+          "label": "Second number",
+          "type": "number",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "isfinite": {
+    "signature": "isfinite(x)",
+    "description": "Checks that a number is neither infinite nor NaN.",
+    "returns": "bool",
+    "note": "Zero is a finite value.",
+    "example": "import math\nprint(math.isfinite(float(\"inf\")), math.isfinite(0))",
+    "output": "False True",
+    "playground": {
+      "template": "import math\nprint(math.isfinite({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Numeric input for the calculation."
+    }
+  },
+  "isnan": {
+    "signature": "isnan(x)",
+    "description": "Detects a floating-point NaN.",
+    "returns": "bool",
+    "note": "A NaN fails equality comparisons even with itself.",
+    "example": "import math\nprint(math.isnan(float(\"nan\")))",
+    "output": "True",
+    "playground": {
+      "template": "import math\nprint(math.isnan({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Numeric input for the calculation."
+    }
+  },
+  "isinf": {
+    "signature": "isinf(x)",
+    "description": "Checks for positive or negative infinity.",
+    "returns": "bool",
+    "note": "NaN is a separate case.",
+    "example": "import math\nprint(math.isinf(-math.inf))",
+    "output": "True",
+    "playground": {
+      "template": "import math\nprint(math.isinf({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Number",
+          "type": "number",
+          "default": 3.5
+        }
+      ]
+    },
+    "parameters": {
+      "x": "Numeric input for the calculation."
+    }
+  }
+}

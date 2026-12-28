@@ -1,0 +1,145 @@
+{
+  "dict.get": {
+    "signature": "dict.get(key, default=None)",
+    "description": "Looks up a key with a fallback.",
+    "returns": "value or default",
+    "note": "A missing key is left absent. An existing None value is returned as is.",
+    "example": "d = {}\nprint(d.get(\"x\", 0), d)",
+    "output": "0 {}",
+    "parameters": {
+      "key": "Hashable lookup key. A missing key leaves the dictionary unchanged.",
+      "default": "Result for a missing key. Omit it to return None."
+    }
+  },
+  "dict.setdefault": {
+    "signature": "dict.setdefault(key, default=None)",
+    "description": "Returns a value and inserts the default if the key is absent.",
+    "returns": "value",
+    "note": "Unlike get this can change the dictionary.",
+    "example": "d = {}\nd.setdefault(\"x\", []).append(1)\nprint(d)",
+    "output": "{'x': [1]}",
+    "parameters": {
+      "key": "Key to look up or create if absent.",
+      "default": "Value to insert and return when the key is missing. Defaults to None."
+    }
+  },
+  "dict.update": {
+    "signature": "dict.update(other=(), **kwargs)",
+    "description": "Merges values into the original mapping.",
+    "returns": "None",
+    "note": "Matching keys are overwritten. Nested dictionaries are replaced as whole values.",
+    "example": "d = {\"x\": 1}\nd.update(x=2)\nprint(d)",
+    "output": "{'x': 2}",
+    "mutates": true,
+    "parameters": {
+      "other": "Mapping or iterable of key/value pairs whose entries overwrite matching keys.",
+      "kwargs": "Named entries to add. A repeated key replaces the earlier value."
+    }
+  },
+  "dict.items": {
+    "signature": "dict.items()",
+    "description": "Creates a live view of key and value pairs.",
+    "returns": "dict_items",
+    "note": "Changing dictionary size during iteration can raise RuntimeError.",
+    "example": "d = {\"x\": 2}\nprint(list(d.items()))",
+    "output": "[('x', 2)]",
+    "parameters": {}
+  },
+  "dict.keys": {
+    "signature": "dict.keys()",
+    "description": "Creates a live view of keys.",
+    "returns": "dict_keys",
+    "note": "Changes to the mapping are reflected in the view.",
+    "example": "d = {\"x\": 1}\nkeys = d.keys()\nd[\"y\"] = 2\nprint(list(keys))",
+    "output": "['x', 'y']",
+    "parameters": {}
+  },
+  "dict.values": {
+    "signature": "dict.values()",
+    "description": "Creates a live view of values.",
+    "returns": "dict_values",
+    "note": "Repeated values are preserved.",
+    "example": "print(list({\"x\": 1, \"y\": 1}.values()))",
+    "output": "[1, 1]",
+    "parameters": {}
+  },
+  "dict.pop": {
+    "signature": "dict.pop(key, default=...)",
+    "description": "Removes a key and returns its old value.",
+    "returns": "value or default",
+    "note": "Missing keys raise KeyError unless a default is supplied.",
+    "example": "d = {\"x\": 3}\nprint(d.pop(\"x\"), d)",
+    "output": "3 {}",
+    "parameters": {
+      "key": "Key of the entry to remove and return the value from.",
+      "default": "Fallback if the key is absent. Omit it to raise KeyError instead."
+    }
+  },
+  "set.add": {
+    "signature": "set.add(item)",
+    "description": "Adds a hashable item to the set.",
+    "returns": "None",
+    "note": "Adding an existing value does not increase the size.",
+    "example": "s = {1}\ns.add(1)\nprint(len(s))",
+    "output": "1",
+    "mutates": true,
+    "parameters": {
+      "item": "Element to add to the collection."
+    }
+  },
+  "set.discard": {
+    "signature": "set.discard(item)",
+    "description": "Removes an item if present.",
+    "returns": "None",
+    "note": "A missing item is ignored, unlike set.remove.",
+    "example": "s = {1}\ns.discard(2)\nprint(s)",
+    "output": "{1}",
+    "mutates": true,
+    "parameters": {
+      "item": "Element to remove if present. An absent element has no effect."
+    }
+  },
+  "dict.clear": {
+    "signature": "dict.clear()",
+    "description": "Removes every entry from a dictionary in place.",
+    "returns": "None",
+    "note": "Other references to the same dictionary see the empty mapping.",
+    "example": "d = {\"x\": 1}\nalias = d\nd.clear()\nprint(alias)",
+    "output": "{}",
+    "mutates": true,
+    "parameters": {}
+  },
+  "dict.copy": {
+    "signature": "dict.copy()",
+    "description": "Creates a shallow copy of a dictionary.",
+    "returns": "dict",
+    "note": "Nested mutable values stay shared.",
+    "example": "d = {\"x\": []}\nother = d.copy()\nother[\"x\"].append(3)\nprint(d)",
+    "output": "{'x': [3]}",
+    "resultType": "dict",
+    "parameters": {}
+  },
+  "dict.fromkeys": {
+    "signature": "dict.fromkeys(iterable, value=None)",
+    "description": "Creates a dictionary with one default value for all keys.",
+    "returns": "dict",
+    "note": "A mutable default is shared across every key.",
+    "example": "print(dict.fromkeys([\"a\", \"b\"], 0))",
+    "output": "{'a': 0, 'b': 0}",
+    "resultType": "dict",
+    "parameters": {
+      "iterable": "Keys of the new dictionary. Duplicates collapse into one entry.",
+      "value": "Object shared by every key. Use a comprehension for separate mutable values."
+    }
+  },
+  "dict.popitem": {
+    "signature": "dict.popitem()",
+    "description": "Removes and returns the most recently inserted key and value.",
+    "returns": "tuple",
+    "note": "An empty dictionary raises KeyError.",
+    "example": "d = {\"a\": 1, \"b\": 2}\nprint(d.popitem(), d)",
+    "output": "('b', 2) {'a': 1}",
+    "resultType": "tuple",
+    "parameters": {}
+  }
+}
