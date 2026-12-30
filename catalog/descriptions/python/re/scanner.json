@@ -1,0 +1,128 @@
+{
+  "Scanner": {
+    "signature": "Scanner(lexicon, flags=0)",
+    "description": "Builds a token scanner from ordered pattern and action pairs.",
+    "returns": "Scanner",
+    "note": "This undocumented CPython helper uses the first matching rule at each step.",
+    "example": "import re\nprint(re.Scanner([(r\"\\d+\", None)]).scan(\"42x\"))",
+    "parameters": {
+      "lexicon": "Sequence of regex and action pairs.",
+      "flags": "Regex options applied to the rules."
+    },
+    "resultType": "re.Scanner",
+    "playground": {
+      "template": "import re\nprint(re.Scanner([(r\"\\d+\", None)]).scan({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "42x"
+        }
+      ]
+    }
+  },
+  "Scanner.scan": {
+    "signature": "Scanner.scan(string)",
+    "description": "Tokenizes input until no rule matches.",
+    "returns": "(tokens, remainder)",
+    "note": "An action of None skips a matched token.",
+    "example": "import re\nscanner = re.Scanner([(r\"\\d+\", lambda s, t: int(t))])\nprint(scanner.scan(\"42x\"))",
+    "parameters": {
+      "string": "Text to tokenize."
+    },
+    "resultType": "tuple",
+    "playground": {
+      "template": "import re\nscanner = re.Scanner([(r\"\\d+\", lambda s, t: int(t))])\nprint(scanner.scan({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "42x"
+        }
+      ]
+    }
+  },
+  "Pattern.scanner.match": {
+    "signature": "Pattern.scanner.match()",
+    "description": "Matches at the cursor.",
+    "returns": "Match or None",
+    "note": "This cursor API is specific to the implementation.",
+    "example": "import re\ncursor = re.compile(r\"\\d+\").scanner(\"42x\")\nprint(cursor.match())",
+    "parameters": {},
+    "resultType": "re.Match",
+    "playground": {
+      "template": "import re\ncursor = re.compile(r\"\\d+\").scanner({{text}})\nprint(cursor.match())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "42x"
+        }
+      ]
+    }
+  },
+  "Pattern.scanner.prefixmatch": {
+    "signature": "Pattern.scanner.prefixmatch()",
+    "description": "Matches at the cursor.",
+    "returns": "Match or None",
+    "note": "Python 3.15+. This cursor API is specific to the implementation.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    import re\n    cursor = re.compile(r\"\\d+\").scanner(\"42x\")\n    print(cursor.prefixmatch())\nelse:\n    print(\"Requires Python 3.15 or later.\")",
+    "parameters": {},
+    "resultType": "re.Match",
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 15):\n    import re\n    cursor = re.compile(r\"\\d+\").scanner({{text}})\n    print(cursor.prefixmatch())\nelse:\n    print(\"Requires Python 3.15 or later.\")",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "42x"
+        }
+      ]
+    }
+  },
+  "Pattern.scanner.search": {
+    "signature": "Pattern.scanner.search()",
+    "description": "Looks for the next match from the cursor.",
+    "returns": "Match or None",
+    "note": "This cursor API is specific to the implementation.",
+    "example": "import re\ncursor = re.compile(r\"\\d+\").scanner(\"42x\")\nprint(cursor.search())",
+    "parameters": {},
+    "resultType": "re.Match",
+    "playground": {
+      "template": "import re\ncursor = re.compile(r\"\\d+\").scanner({{text}})\nprint(cursor.search())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "42x"
+        }
+      ]
+    }
+  },
+  "Pattern.scanner.pattern": {
+    "signature": "Pattern.scanner.pattern",
+    "description": "Compiled pattern used by the cursor.",
+    "returns": "Pattern",
+    "note": "This cursor API is specific to the implementation.",
+    "example": "import re\ncursor = re.compile(r\"\\d+\").scanner(\"42x\")\nprint(cursor.pattern)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "re.Pattern",
+    "playground": {
+      "template": "import re\ncursor = re.compile(r\"\\d+\").scanner({{text}})\nprint(cursor.pattern)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "42x"
+        }
+      ]
+    }
+  }
+}

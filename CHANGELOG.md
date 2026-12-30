@@ -1,5 +1,46 @@
 # Changelog
 
+## [1.1.0]
+
+- Resolve Python imports and assigned values across notebook cells in document order.
+- Edit both sides of a comparison and reuse the current pair.
+- Search chats by title or function, browse by date and delete individual conversations directly from History.
+- Choose Simple, Complex or Monkey with independent Short and Detailed answers. Start with Simple and Short.
+- Ask for standalone examples and fill in common missing Python imports when applying a suggestion to the playground.
+
+- Explore 426 base Python references, including the built-ins and public built-in methods in Python 3.15, exception types, generators and file streams.
+- Explore 217 collections and collections.abc references, including named tuple helpers, mapping views and abstract types in annotations.
+- Try all 21 itertools calls in Guided mode, including batched with optional strict checking.
+- Explore 15 JSON references with guided examples, including streaming output, parsing errors and Python 3.15 array hooks.
+- Explore all 62 math functions, six math.integer aliases and five constants with guided examples and hover support.
+- Explore 5,560 Matplotlib references, including 170 pyplot examples and 332 guided presets. Hover over figure, axes and artist methods after creating a plot.
+- Explore 2,234 NumPy references with 1,486 guided examples, including array methods, linear algebra, Fourier transforms and random sampling.
+- Explore 1,754 pandas references and 755 guided examples, including string accessors, datetime properties, grouped selections, rolling windows and 36 plot previews.
+- Try 220 guided examples across pathlib, re and statistics. Inspect path components, regex captures and normal distributions directly in your code.
+- Explore 9,094 PyTorch references, including 2,326 direct examples and 2,185 guided presets. Follow tensors through layers, indexing, activations and gradient calculations.
+- Explore 10,759 Keras and TensorFlow references with 1,772 guided examples. Follow model methods, gradients and dataset pipelines through common imports and aliases.
+- Explore 238 Seaborn references with 158 guided examples, including grid methods and the objects interface.
+- Explore 83 random module references and 73 guided examples. Compare seeded sequences, sampling with and without replacement, and operating system randomness.
+- Explore 64 time references and 44 guided examples covering clocks, timestamp conversions, time zones and calendar fields.
+- Explore 802 asyncio references with 127 guided examples. Follow awaited streams, server handles, task groups and timeouts through assignments.
+- Explore 659 os and os.path references with 58 guided examples. Try path operations with synthetic inputs and inspect system-changing APIs without calling them.
+- Explore 4,456 scikit-learn references including fitted attributes and 2,177 guided examples.
+- Explore 876 MediaPipe references with 100 guided examples using synthetic inputs.
+- Explore 10,062 OpenCV references including contrib modules and 212 guided image processing examples.
+- Follow Ultralytics predictions into result fields and explore 4,920 references with 162 guided examples.
+- Explore 6,826 LangChain and LangChain Core references with 403 guided examples that run without API keys.
+- Follow LangGraph graphs from construction to execution with 1,357 references and 134 guided examples covering routing, streaming and checkpointing.
+- Explore 3,762 LangSmith references and 49 guided examples for local run trees, evaluation data and anonymization.
+- Explore 2,274 Pydantic, Core and Settings references and 245 guided examples. Hover over validation and serialization calls on your own model subclasses.
+- Explore 622 Starlette references and 220 guided examples, including in-memory HTTP requests and WebSocket sessions.
+- Explore 211 Python typing references and 75 guided examples covering type annotations, decorators, generic parameters and streams.
+- Explore 680 FastAPI references and 224 guided examples covering route decorators, requests, dependencies and WebSockets.
+- Explore 566 Streamlit references and 344 guided examples for widgets, charts, layout and state.
+- Explore 1,670 psycopg2 references and 338 guided examples for SQL composition, adapters, ranges and PostgreSQL errors.
+- Explore 32,812 Django references and 595 guided examples, including forms, views, templates and in-memory queries.
+- Try 12,807 guided examples across the catalog. Version-specific examples explain when a newer interpreter is required.
+- Inspect decorators, builtins aliases, exception handlers and file or memoryview context managers on hover.
+
 ## [1.0.0]
 
 ### Learn and test

@@ -1,0 +1,234 @@
+{
+  "runtime.BaseUser": {
+    "signature": "BaseUser(*args, **kwargs)",
+    "description": "The base ASGI user protocol",
+    "returns": "BaseUser",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langgraph.runtime.BaseUser",
+    "note": "This preview reads the installed documentation without invoking BaseUser.",
+    "example": "from langgraph.runtime import BaseUser\nprint(getattr(BaseUser, \"__doc__\", None) or \"BaseUser\")",
+    "inspection": true
+  },
+  "runtime.BaseUser.display_name": {
+    "signature": "BaseUser.display_name",
+    "description": "The display name of the user.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langgraph.runtime import BaseUser\nprint(getattr(BaseUser.display_name, \"__doc__\", None) or \"BaseUser.display_name\")",
+    "inspection": true
+  },
+  "runtime.BaseUser.identity": {
+    "signature": "BaseUser.identity",
+    "description": "The unique identifier for the user.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langgraph.runtime import BaseUser\nprint(getattr(BaseUser.identity, \"__doc__\", None) or \"BaseUser.identity\")",
+    "inspection": true
+  },
+  "runtime.BaseUser.is_authenticated": {
+    "signature": "BaseUser.is_authenticated",
+    "description": "Whether the user is authenticated.",
+    "returns": "bool",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langgraph.runtime import BaseUser\nprint(getattr(BaseUser.is_authenticated, \"__doc__\", None) or \"BaseUser.is_authenticated\")",
+    "inspection": true
+  },
+  "runtime.BaseUser.permissions": {
+    "signature": "BaseUser.permissions",
+    "description": "The permissions associated with the user.",
+    "returns": "Sequence[str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langgraph.runtime import BaseUser\nprint(getattr(BaseUser.permissions, \"__doc__\", None) or \"BaseUser.permissions\")",
+    "inspection": true
+  },
+  "runtime.ExecutionInfo": {
+    "signature": "ExecutionInfo(checkpoint_id, checkpoint_ns, task_id, thread_id=None, run_id=None, node_attempt=1, node_first_attempt_time=None)",
+    "description": "Read-only execution info/metadata for the execution of current thread/run/node.",
+    "returns": "ExecutionInfo",
+    "parameters": {
+      "checkpoint_id": "Checkpoint id (str).",
+      "checkpoint_ns": "Checkpoint ns (str).",
+      "task_id": "Task id (str).",
+      "thread_id": "Thread id (str | None).",
+      "run_id": "Identifier for this run.",
+      "node_attempt": "Node attempt (int).",
+      "node_first_attempt_time": "Node first attempt time (float | None)."
+    },
+    "resultType": "langgraph.runtime.ExecutionInfo",
+    "note": "This preview reads the installed documentation without invoking ExecutionInfo.",
+    "example": "from langgraph.runtime import ExecutionInfo\nprint(getattr(ExecutionInfo, \"__doc__\", None) or \"ExecutionInfo\")",
+    "inspection": true
+  },
+  "runtime.ExecutionInfo.patch": {
+    "signature": "ExecutionInfo.patch(**overrides)",
+    "description": "Return a new execution info object with selected fields replaced.",
+    "returns": "ExecutionInfo",
+    "parameters": {
+      "overrides": "Overrides (Any)."
+    },
+    "resultType": "langgraph.runtime.ExecutionInfo",
+    "note": "This preview reads the installed documentation without invoking patch.",
+    "example": "from langgraph.runtime import ExecutionInfo\nprint(getattr(ExecutionInfo.patch, \"__doc__\", None) or \"ExecutionInfo.patch\")",
+    "inspection": true
+  },
+  "runtime.RunControl": {
+    "signature": "RunControl()",
+    "description": "Run-scoped control surface for cooperative draining.",
+    "returns": "RunControl",
+    "parameters": {},
+    "resultType": "langgraph.runtime.RunControl",
+    "note": "This preview reads the installed documentation without invoking RunControl.",
+    "example": "from langgraph.runtime import RunControl\nprint(getattr(RunControl, \"__doc__\", None) or \"RunControl\")",
+    "inspection": true
+  },
+  "runtime.RunControl.drain_reason": {
+    "signature": "RunControl.drain_reason",
+    "description": "Drain reason for RunControl.",
+    "returns": "str | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langgraph.runtime import RunControl\nprint(getattr(RunControl.drain_reason, \"__doc__\", None) or \"RunControl.drain_reason\")",
+    "inspection": true
+  },
+  "runtime.RunControl.drain_requested": {
+    "signature": "RunControl.drain_requested",
+    "description": "Drain requested for RunControl.",
+    "returns": "bool",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langgraph.runtime import RunControl\nprint(getattr(RunControl.drain_requested, \"__doc__\", None) or \"RunControl.drain_requested\")",
+    "inspection": true
+  },
+  "runtime.RunControl.request_drain": {
+    "signature": "RunControl.request_drain(reason='shutdown')",
+    "description": "Request drain for RunControl.",
+    "returns": "None",
+    "parameters": {
+      "reason": "Reason (str)."
+    },
+    "note": "This preview reads the installed documentation without invoking request_drain.",
+    "example": "from langgraph.runtime import RunControl\nprint(getattr(RunControl.request_drain, \"__doc__\", None) or \"RunControl.request_drain\")",
+    "inspection": true
+  },
+  "runtime.Runtime": {
+    "signature": "Runtime(context=None, store=None, stream_writer=..., heartbeat=..., previous=None, execution_info=None, server_info=None, control=None)",
+    "description": "Convenience class that bundles run-scoped context and other runtime utilities.",
+    "returns": "Runtime",
+    "parameters": {
+      "context": "Context (ContextT).",
+      "store": "Store (BaseStore | None).",
+      "stream_writer": "Stream writer (StreamWriter).",
+      "heartbeat": "Heartbeat (Callable[[], None]).",
+      "previous": "Previous (Any).",
+      "execution_info": "Execution info (ExecutionInfo | None).",
+      "server_info": "Server info (ServerInfo | None).",
+      "control": "Control (RunControl | None)."
+    },
+    "resultType": "langgraph.runtime.Runtime",
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.runtime import Runtime\nprint(Runtime(context={\"text\": \"Hello graph\"}))",
+    "playground": {
+      "template": "from langgraph.runtime import Runtime\nprint(Runtime(context={\"text\": {{text}}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "runtime.Runtime.drain_reason": {
+    "signature": "Runtime.drain_reason",
+    "description": "Drain reason for Runtime.",
+    "returns": "str | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langgraph.runtime import Runtime\nprint(getattr(Runtime.drain_reason, \"__doc__\", None) or \"Runtime.drain_reason\")",
+    "inspection": true
+  },
+  "runtime.Runtime.drain_requested": {
+    "signature": "Runtime.drain_requested",
+    "description": "Drain requested for Runtime.",
+    "returns": "bool",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langgraph.runtime import Runtime\nprint(getattr(Runtime.drain_requested, \"__doc__\", None) or \"Runtime.drain_requested\")",
+    "inspection": true
+  },
+  "runtime.Runtime.merge": {
+    "signature": "Runtime.merge(other)",
+    "description": "Merge two runtimes together.",
+    "returns": "Runtime[ContextT]",
+    "parameters": {
+      "other": "Other (Runtime[ContextT])."
+    },
+    "note": "This preview reads the installed documentation without invoking merge.",
+    "example": "from langgraph.runtime import Runtime\nprint(getattr(Runtime.merge, \"__doc__\", None) or \"Runtime.merge\")",
+    "inspection": true
+  },
+  "runtime.Runtime.override": {
+    "signature": "Runtime.override(**overrides)",
+    "description": "Replace the runtime with a new runtime with the given overrides.",
+    "returns": "Runtime[ContextT]",
+    "parameters": {
+      "overrides": "Overrides (Unpack[_RuntimeOverrides[ContextT]])."
+    },
+    "note": "This preview reads the installed documentation without invoking override.",
+    "example": "from langgraph.runtime import Runtime\nprint(getattr(Runtime.override, \"__doc__\", None) or \"Runtime.override\")",
+    "inspection": true
+  },
+  "runtime.Runtime.patch_execution_info": {
+    "signature": "Runtime.patch_execution_info(**overrides)",
+    "description": "Return a new runtime with selected execution_info fields replaced.",
+    "returns": "Runtime[ContextT]",
+    "parameters": {
+      "overrides": "Overrides (Any)."
+    },
+    "note": "This preview reads the installed documentation without invoking patch_execution_info.",
+    "example": "from langgraph.runtime import Runtime\nprint(getattr(Runtime.patch_execution_info, \"__doc__\", None) or \"Runtime.patch_execution_info\")",
+    "inspection": true
+  },
+  "runtime.ServerInfo": {
+    "signature": "ServerInfo(assistant_id, graph_id, user=None)",
+    "description": "Metadata injected by LangGraph Server. None when running open-source LangGraph without LangSmith deployments.",
+    "returns": "ServerInfo",
+    "parameters": {
+      "assistant_id": "Assistant id (str).",
+      "graph_id": "Graph id (str).",
+      "user": "User (BaseUser | None)."
+    },
+    "resultType": "langgraph.runtime.ServerInfo",
+    "note": "This preview reads the installed documentation without invoking ServerInfo.",
+    "example": "from langgraph.runtime import ServerInfo\nprint(getattr(ServerInfo, \"__doc__\", None) or \"ServerInfo\")",
+    "inspection": true
+  },
+  "runtime.get_runtime": {
+    "signature": "get_runtime(context_schema=None)",
+    "description": "Get the runtime for the current graph run.",
+    "returns": "Runtime[ContextT]",
+    "parameters": {
+      "context_schema": "Optional schema used for type hinting the return type of the runtime."
+    },
+    "resultType": "langgraph.runtime.Runtime",
+    "note": "This preview reads the installed documentation without invoking get_runtime.",
+    "example": "from langgraph.runtime import get_runtime\nprint(getattr(get_runtime, \"__doc__\", None) or \"get_runtime\")",
+    "inspection": true
+  }
+}

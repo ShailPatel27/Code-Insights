@@ -1,0 +1,498 @@
+{
+  "kernel_ridge.KernelRidge": {
+    "signature": "kernel_ridge.KernelRidge(alpha=1, *, kernel='linear', gamma=None, degree=3, coef0=1, kernel_params=None)",
+    "description": "Kernel ridge regression.",
+    "returns": "KernelRidge instance",
+    "parameters": {
+      "alpha": "Regularization strength; must be a positive float.",
+      "kernel": "Kernel mapping used internally.",
+      "gamma": "Gamma parameter for the RBF, laplacian, polynomial, exponential chi2 and sigmoid kernels.",
+      "degree": "Degree of the polynomial kernel. Ignored by other kernels.",
+      "coef0": "Zero coefficient for polynomial and sigmoid kernels. Ignored by other kernels.",
+      "kernel_params": "Additional parameters (keyword arguments) for kernel function passed as callable object."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.kernel_ridge.KernelRidge",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nprint(model)"
+  },
+  "kernel_ridge.KernelRidge.X_fit_": {
+    "signature": "kernel_ridge.KernelRidge.X_fit_",
+    "description": "Training data, which is also required for prediction. If kernel == \"precomputed\" this is instead the precomputed training matrix, of shape (n_samples, n_samples).",
+    "returns": "{ndarray, sparse matrix} of shape (n_samples, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.X_fit_)",
+    "playground": {
+      "template": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.X_fit_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "kernel_ridge.KernelRidge.dual_coef_": {
+    "signature": "kernel_ridge.KernelRidge.dual_coef_",
+    "description": "Representation of weight vector(s) in kernel space",
+    "returns": "ndarray of shape (n_samples,) or (n_samples, n_targets)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.dual_coef_)",
+    "playground": {
+      "template": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.dual_coef_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "kernel_ridge.KernelRidge.feature_names_in_": {
+    "signature": "kernel_ridge.KernelRidge.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.kernel_ridge import KernelRidge\nimport inspect\n\ndef read_after_fit(model: KernelRidge):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(KernelRidge).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "kernel_ridge.KernelRidge.fit": {
+    "signature": "kernel_ridge.KernelRidge.fit(X, y, sample_weight=None)",
+    "description": "Fit Kernel Ridge regression model.",
+    "returns": "KernelRidge instance",
+    "parameters": {
+      "X": "Training data. If kernel == \"precomputed\" this is instead a precomputed kernel matrix, of shape (n_samples, n_samples).",
+      "y": "Target values.",
+      "sample_weight": "Individual weights for each sample, ignored if None is passed."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.kernel_ridge.KernelRidge",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "kernel_ridge.KernelRidge.get_metadata_routing": {
+    "signature": "kernel_ridge.KernelRidge.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nprint(model.get_metadata_routing())"
+  },
+  "kernel_ridge.KernelRidge.get_params": {
+    "signature": "kernel_ridge.KernelRidge.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nprint(model.get_params(deep=False))"
+  },
+  "kernel_ridge.KernelRidge.n_features_in_": {
+    "signature": "kernel_ridge.KernelRidge.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "kernel_ridge.KernelRidge.predict": {
+    "signature": "kernel_ridge.KernelRidge.predict(X)",
+    "description": "Predict using the kernel ridge model.",
+    "returns": "C : ndarray of shape (n_samples,) or (n_samples, n_targets)",
+    "parameters": {
+      "X": "Samples. If kernel == \"precomputed\" this is instead a precomputed kernel matrix, shape = [n_samples, n_samples_fitted], where n_samples_fitted is the number of samples used in the fitting for this estimator."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "kernel_ridge.KernelRidge.score": {
+    "signature": "kernel_ridge.KernelRidge.score(X, y, sample_weight=None)",
+    "description": "Return coefficient of determination <r2_score> on test data.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True values for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "kernel_ridge.KernelRidge.set_fit_request": {
+    "signature": "kernel_ridge.KernelRidge.set_fit_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the fit method.",
+    "returns": "KernelRidge instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in fit."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.kernel_ridge.KernelRidge",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_fit_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "kernel_ridge.KernelRidge.set_params": {
+    "signature": "kernel_ridge.KernelRidge.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "KernelRidge instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.kernel_ridge.KernelRidge",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nprint(model.set_params())"
+  },
+  "kernel_ridge.KernelRidge.set_score_request": {
+    "signature": "kernel_ridge.KernelRidge.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "KernelRidge instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.kernel_ridge.KernelRidge",
+    "example": "from sklearn.kernel_ridge import KernelRidge\nmodel = KernelRidge()\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  }
+}

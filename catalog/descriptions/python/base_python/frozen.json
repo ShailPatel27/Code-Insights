@@ -1,0 +1,160 @@
+{
+  "frozenset.copy": {
+    "signature": "frozenset.copy()",
+    "description": "Builds a shallow copy with the same members.",
+    "returns": "frozenset",
+    "note": "The receiver is immutable. The result is also frozen.",
+    "example": "print(sorted(frozenset([1, 2]).copy()))",
+    "output": "[1, 2]",
+    "parameters": {},
+    "resultType": "frozenset"
+  },
+  "frozenset.union": {
+    "signature": "frozenset.union(*others)",
+    "description": "Builds a set containing every distinct member across inputs.",
+    "returns": "frozenset",
+    "note": "The receiver is immutable. The result is also frozen.",
+    "example": "print(sorted(frozenset([1, 2]).union([2, 3])))",
+    "output": "[1, 2, 3]",
+    "parameters": {
+      "others": "One or more iterables of elements, passed as separate arguments."
+    },
+    "resultType": "frozenset"
+  },
+  "frozenset.intersection": {
+    "signature": "frozenset.intersection(*others)",
+    "description": "Collects the members common to all inputs.",
+    "returns": "frozenset",
+    "note": "The receiver is immutable. The result is also frozen.",
+    "example": "print(sorted(frozenset([1, 2]).intersection([2, 3])))",
+    "output": "[2]",
+    "parameters": {
+      "others": "One or more iterables of elements, passed as separate arguments."
+    },
+    "resultType": "frozenset"
+  },
+  "frozenset.difference": {
+    "signature": "frozenset.difference(*others)",
+    "description": "Keeps members absent from all supplied collections.",
+    "returns": "frozenset",
+    "note": "The receiver is immutable. The result is also frozen.",
+    "example": "print(sorted(frozenset([1, 2]).difference([2, 3])))",
+    "output": "[1]",
+    "parameters": {
+      "others": "One or more iterables of elements, passed as separate arguments."
+    },
+    "resultType": "frozenset"
+  },
+  "frozenset.symmetric_difference": {
+    "signature": "frozenset.symmetric_difference(other)",
+    "description": "Collects elements present in exactly one input.",
+    "returns": "frozenset",
+    "note": "The receiver is immutable. The result is also frozen.",
+    "example": "print(sorted(frozenset([1, 2]).symmetric_difference([2, 3])))",
+    "output": "[1, 3]",
+    "parameters": {
+      "other": "Iterable of elements to compare with the set."
+    },
+    "resultType": "frozenset"
+  },
+  "frozenset.isdisjoint": {
+    "signature": "frozenset.isdisjoint(other)",
+    "description": "Tests whether two collections have no members in common.",
+    "returns": "bool",
+    "note": "The receiver is immutable. Repeated elements in the input have no effect.",
+    "example": "print(frozenset([1, 2]).isdisjoint([2, 3]))",
+    "output": "False",
+    "parameters": {
+      "other": "Iterable of elements to compare with the set."
+    },
+    "resultType": "bool"
+  },
+  "frozenset.issubset": {
+    "signature": "frozenset.issubset(other)",
+    "description": "Checks that every member also appears in another collection.",
+    "returns": "bool",
+    "note": "The receiver is immutable. Repeated elements in the input have no effect.",
+    "example": "print(frozenset([1, 2]).issubset([2, 3]))",
+    "output": "False",
+    "parameters": {
+      "other": "Iterable of elements to compare with the set."
+    },
+    "resultType": "bool"
+  },
+  "frozenset.issuperset": {
+    "signature": "frozenset.issuperset(other)",
+    "description": "Checks whether the receiver contains every supplied member.",
+    "returns": "bool",
+    "note": "The receiver is immutable. Repeated elements in the input have no effect.",
+    "example": "print(frozenset([1, 2]).issuperset([2, 3]))",
+    "output": "False",
+    "parameters": {
+      "other": "Iterable of elements to compare with the set."
+    },
+    "resultType": "bool"
+  },
+  "frozendict.get": {
+    "signature": "frozendict.get(key, default=None)",
+    "description": "Looks up a key with a fallback.",
+    "returns": "value or default",
+    "note": "Python 3.15+. The mapping cannot be modified in place. Objects stored as values are not recursively frozen.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    print(frozendict(a=1).get(\"b\", 0))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "0",
+    "parameters": {
+      "key": "Hashable lookup key. A missing key leaves the dictionary unchanged.",
+      "default": "Result for a missing key. Omit it to return None."
+    }
+  },
+  "frozendict.keys": {
+    "signature": "frozendict.keys()",
+    "description": "Creates a live view of keys.",
+    "returns": "dict_keys",
+    "note": "Python 3.15+. The mapping cannot be modified in place. Objects stored as values are not recursively frozen.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    print(list(frozendict(a=1).keys()))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "['a']",
+    "parameters": {},
+    "resultType": "dict_keys"
+  },
+  "frozendict.items": {
+    "signature": "frozendict.items()",
+    "description": "Creates a live view of key and value pairs.",
+    "returns": "dict_items",
+    "note": "Python 3.15+. The mapping cannot be modified in place. Objects stored as values are not recursively frozen.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    print(list(frozendict(a=1).items()))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "[('a', 1)]",
+    "parameters": {},
+    "resultType": "dict_items"
+  },
+  "frozendict.values": {
+    "signature": "frozendict.values()",
+    "description": "Creates a live view of values.",
+    "returns": "dict_values",
+    "note": "Python 3.15+. The mapping cannot be modified in place. Objects stored as values are not recursively frozen.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    print(list(frozendict(a=1).values()))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "[1]",
+    "parameters": {}
+  },
+  "frozendict.copy": {
+    "signature": "frozendict.copy()",
+    "description": "Creates a shallow copy of an immutable mapping.",
+    "returns": "frozendict",
+    "note": "Python 3.15+. The mapping cannot be modified in place. Objects stored as values are not recursively frozen.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    print(frozendict(a=1).copy())\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "frozendict({'a': 1})",
+    "parameters": {},
+    "resultType": "frozendict"
+  },
+  "frozendict.fromkeys": {
+    "signature": "frozendict.fromkeys(iterable, value=None)",
+    "description": "Creates an immutable mapping with one default value for all keys.",
+    "returns": "frozendict",
+    "note": "Python 3.15+. The mapping cannot be modified in place. The same value object is reused for every key.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    print(frozendict.fromkeys([\"a\", \"b\"], 1))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "frozendict({'a': 1, 'b': 1})",
+    "parameters": {
+      "iterable": "Keys of the new dictionary. Duplicates collapse into one entry.",
+      "value": "Object shared by every key. Use a comprehension for separate mutable values."
+    },
+    "resultType": "frozendict"
+  }
+}

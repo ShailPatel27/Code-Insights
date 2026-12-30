@@ -1,0 +1,50 @@
+{
+  "tseries.holiday.AbstractHolidayCalendar.holidays": {
+    "signature": "tseries.holiday.AbstractHolidayCalendar.holidays(start=None, end=None, return_name=False)",
+    "description": "Return a curve with holidays between start_date and end_date.",
+    "returns": "DatetimeIndex or Series",
+    "parameters": {
+      "start": "The earliest date to consider, defaults to AbstractHolidayCalendar.start_date.",
+      "end": "The latest date to consider, defaults to AbstractHolidayCalendar.end_date.",
+      "return_name": "If True, return a series that has dates and holiday names. False will only return a DatetimeIndex of dates."
+    },
+    "note": "The holidays for the calendar are computed by evaluating the dates of each rule in self.rules and merging the results, caching them so that repeated calls covering a previously requested date range do not need to be…",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.tseries.holiday\nprint(inspect.getdoc(pd.tseries.holiday.AbstractHolidayCalendar.holidays) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "tseries.holiday.AbstractHolidayCalendar.merge": {
+    "signature": "tseries.holiday.AbstractHolidayCalendar.merge(other, inplace=False)",
+    "description": "Merge holiday calendars together.",
+    "returns": "list of Holiday or None",
+    "parameters": {
+      "other": "Calendar, instance/subclass, or array of Holiday objects to merge into this calendar's rules.",
+      "inplace": "If True set rule_table to holidays, else return array of Holidays."
+    },
+    "note": "The caller's class rules take precedence. The merge will be done based on each holiday's name.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.tseries.holiday\nprint(inspect.getdoc(pd.tseries.holiday.AbstractHolidayCalendar.merge) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "tseries.holiday.AbstractHolidayCalendar.merge_class": {
+    "signature": "tseries.holiday.AbstractHolidayCalendar.merge_class(base, other)",
+    "description": "Merge holiday calendars together.",
+    "returns": "list of Holiday",
+    "parameters": {
+      "base": "Instance/subclass or array of Holiday objects.",
+      "other": "Instance/subclass or array of Holiday objects."
+    },
+    "note": "The base calendar will take precedence to other. The merge will be done based on each holiday's name.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.tseries.holiday\nprint(inspect.getdoc(pd.tseries.holiday.AbstractHolidayCalendar.merge_class) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "tseries.holiday.AbstractHolidayCalendar.rule_from_name": {
+    "signature": "tseries.holiday.AbstractHolidayCalendar.rule_from_name(name)",
+    "description": "Return the rule for the holiday with the given name.",
+    "returns": "Holiday or None",
+    "parameters": {
+      "name": "Name of the holiday whose rule should be returned."
+    },
+    "note": "Searches self.rules for a pandas.tseries.holiday.Holiday whose name attribute matches exactly.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.tseries.holiday\nprint(inspect.getdoc(pd.tseries.holiday.AbstractHolidayCalendar.rule_from_name) or \"No local docstring.\")",
+    "inspection": true
+  }
+}

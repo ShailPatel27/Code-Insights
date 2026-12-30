@@ -7,6 +7,10 @@ export type SymbolInfo = {
   group: string;
   name: string;
   resultType?: string;
+  returnsSelf?: boolean;
+  bases?: string[];
+  ufunc?: boolean;
+  attribute?: boolean;
   mutates?: boolean;
 };
 export type Insight = SymbolInfo & {
@@ -16,6 +20,7 @@ export type Insight = SymbolInfo & {
   returns: string;
   note: string;
   example: string;
+  inspection?: boolean;
   output?: string;
   parameters: Record<string, string>;
   playground?: {

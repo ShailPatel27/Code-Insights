@@ -1,0 +1,917 @@
+{
+  "distributed.tensor.DTensor": {
+    "signature": "distributed.tensor.DTensor(*args, **kwargs)",
+    "description": "DTensor (Distributed Tensor) is a subclass of torch.Tensor that provides single-device like abstraction to program with multi-device torch.Tensor.",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword options."
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.Tensor"
+    ],
+    "resultType": "torch.distributed.tensor.DTensor",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.DTensor) or 'distributed.tensor.DTensor(*args, **kwargs)\\nDTensor (Distributed Tensor) is a subclass of torch.Tensor that provides single-device like abstraction to program with multi-device torch.Tensor.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor')",
+    "inspection": true
+  },
+  "distributed.tensor.DTensor.__create_chunk_list__": {
+    "signature": "distributed.tensor.DTensor.__create_chunk_list__()",
+    "description": "Return a list of ChunkStorageMetadata, which is a dataclass that describes the size/offset of the local shard/replica on current rank.",
+    "parameters": {},
+    "returns": "A List[ChunkStorageMetadata] object that represents the shard size/offset on the current rank.",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.DTensor.__create_chunk_list__) or 'distributed.tensor.DTensor.__create_chunk_list__()\\nReturn a list of ChunkStorageMetadata, which is a dataclass that describes the size/offset of the local shard/replica on current rank.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.__create_chunk_list__')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.__create_chunk_list__')",
+    "inspection": true
+  },
+  "distributed.tensor.DTensor.device_mesh": {
+    "signature": "distributed.tensor.DTensor.device_mesh",
+    "description": "The DeviceMesh attribute that associates with this DTensor object.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(torch.distributed.tensor.DTensor.device_mesh)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.device_mesh')",
+    "inspection": true
+  },
+  "distributed.tensor.DTensor.from_local": {
+    "signature": "distributed.tensor.DTensor.from_local(local_tensor, device_mesh=None, placements=None, *, run_check=False, shape=None, stride=None, grad_placements=None)",
+    "description": "Create a DTensor from a local torch.Tensor on each rank according to the device_mesh and placements specified.",
+    "parameters": {
+      "local_tensor": "local torch.Tensor on each rank.",
+      "device_mesh": "Device mesh argument for from_local.",
+      "placements": "Placements argument for from_local.",
+      "run_check": "at a cost of extra communications, perform sanity check across ranks to check each local tensor's meta information to ensure correctness.",
+      "shape": "A List of int which specifies the size of DTensor which build on top of local_tensor.",
+      "stride": "A List of int which specifies the stride of DTensor. If not provided, stride will be computed assuming the given distributed tensor is evenly sharded across ranks. default: None",
+      "grad_placements": "Grad placements argument for from_local."
+    },
+    "returns": "DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.DTensor.from_local) or 'distributed.tensor.DTensor.from_local(local_tensor, device_mesh=None, placements=None, *, run_check=False, shape=None, stride=None, grad_placements=None)\\nCreate a DTensor from a local torch.Tensor on each rank according to the device_mesh and placements specified.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.from_local')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.from_local')",
+    "inspection": true
+  },
+  "distributed.tensor.DTensor.full_tensor": {
+    "signature": "distributed.tensor.DTensor.full_tensor(*, grad_placements=None)",
+    "description": "Return the full tensor of this DTensor. It will perform necessary collectives to gather the local tensors from other ranks in its DeviceMesh and concatenate them together. It's a syntactic sugar of the following code:",
+    "parameters": {
+      "grad_placements": "Grad placements argument for full_tensor."
+    },
+    "returns": "Tensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.DTensor.full_tensor) or \"distributed.tensor.DTensor.full_tensor(*, grad_placements=None)\\nReturn the full tensor of this DTensor. It will perform necessary collectives to gather the local tensors from other ranks in its DeviceMesh and concatenate them together. It's a syntactic sugar of the following code:\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.full_tensor\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.full_tensor')",
+    "inspection": true
+  },
+  "distributed.tensor.DTensor.placements": {
+    "signature": "distributed.tensor.DTensor.placements",
+    "description": "The placements attribute of this DTensor that describes the layout of this DTensor on the its DeviceMesh.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(torch.distributed.tensor.DTensor.placements)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.placements')",
+    "inspection": true
+  },
+  "distributed.tensor.DTensor.redistribute": {
+    "signature": "distributed.tensor.DTensor.redistribute(device_mesh=None, placements=None, *, async_op=False, forward_dtype=None, backward_dtype=None)",
+    "description": "redistribute performs necessary collective operations that redistribute the current DTensor from its current placements to a new placements, or from its current DeviceMesh to a new DeviceMesh.",
+    "parameters": {
+      "device_mesh": "Device mesh argument for redistribute.",
+      "placements": "Placements argument for redistribute.",
+      "async_op": "whether to perform the DTensor redistribute operation asynchronously or not. Default: False",
+      "forward_dtype": "cast the local tensor to forward_dtype before running the forward collective. The result DTensor will be in forward_dtype. If None, no conversion is performed. Default: None",
+      "backward_dtype": "cast the gradient to backward_dtype before running the backward collective."
+    },
+    "returns": "DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.DTensor.redistribute) or 'distributed.tensor.DTensor.redistribute(device_mesh=None, placements=None, *, async_op=False, forward_dtype=None, backward_dtype=None)\\nredistribute performs necessary collective operations that redistribute the current DTensor from its current placements to a new placements, or from its current DeviceMesh to a new DeviceMesh.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.redistribute')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.redistribute')",
+    "inspection": true
+  },
+  "distributed.tensor.DTensor.to_local": {
+    "signature": "distributed.tensor.DTensor.to_local(*, grad_placements=None)",
+    "description": "Get the local tensor of this DTensor on its current rank. For sharding it returns a local shard of the logical tensor view, for replication it returns the replica on its current rank.",
+    "parameters": {
+      "grad_placements": "Grad placements argument for to_local."
+    },
+    "returns": "Tensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.DTensor.to_local) or 'distributed.tensor.DTensor.to_local(*, grad_placements=None)\\nGet the local tensor of this DTensor on its current rank. For sharding it returns a local shard of the logical tensor view, for replication it returns the replica on its current rank.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.to_local')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.DTensor.to_local')",
+    "inspection": true
+  },
+  "distributed.tensor.debug.CommDebugMode": {
+    "signature": "distributed.tensor.debug.CommDebugMode()",
+    "description": "CommDebugMode is a context manager that counts the number of functional collectives within its context. It does this using a TorchDispatchMode.",
+    "parameters": {},
+    "returns": "distributed.tensor.debug.CommDebugMode",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.distributed.tensor.debug.CommDebugMode",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.debug\n    print(inspect.getdoc(torch.distributed.tensor.debug.CommDebugMode) or 'distributed.tensor.debug.CommDebugMode()\\nCommDebugMode is a context manager that counts the number of functional collectives within its context. It does this using a TorchDispatchMode.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode')",
+    "inspection": true
+  },
+  "distributed.tensor.debug.CommDebugMode.generate_comm_debug_tracing_table": {
+    "signature": "distributed.tensor.debug.CommDebugMode.generate_comm_debug_tracing_table(noise_level=3)",
+    "description": "Generates detailed table displaying operations and collective tracing information on a module level. Amount of information is dependent on noise_level",
+    "parameters": {
+      "noise_level": "Noise level argument for generate_comm_debug_tracing_table."
+    },
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.debug\n    print(inspect.getdoc(torch.distributed.tensor.debug.CommDebugMode.generate_comm_debug_tracing_table) or 'distributed.tensor.debug.CommDebugMode.generate_comm_debug_tracing_table(noise_level=3)\\nGenerates detailed table displaying operations and collective tracing information on a module level. Amount of information is dependent on noise_level\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.generate_comm_debug_tracing_table')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.generate_comm_debug_tracing_table')",
+    "inspection": true
+  },
+  "distributed.tensor.debug.CommDebugMode.generate_json_dump": {
+    "signature": "distributed.tensor.debug.CommDebugMode.generate_json_dump(file_name='comm_mode_log.json', noise_level=3)",
+    "description": "Creates json file used to build browser visual 0.",
+    "parameters": {
+      "file_name": "File name argument for generate_json_dump.",
+      "noise_level": "Noise level argument for generate_json_dump."
+    },
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.debug\n    print(inspect.getdoc(torch.distributed.tensor.debug.CommDebugMode.generate_json_dump) or \"distributed.tensor.debug.CommDebugMode.generate_json_dump(file_name='comm_mode_log.json', noise_level=3)\\nCreates json file used to build browser visual 0.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.generate_json_dump\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.generate_json_dump')",
+    "inspection": true
+  },
+  "distributed.tensor.debug.CommDebugMode.get_comm_counts": {
+    "signature": "distributed.tensor.debug.CommDebugMode.get_comm_counts()",
+    "description": "Returns the communication counts as a dictionary.",
+    "parameters": {},
+    "returns": "dict[typing.Any, int]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.debug\n    print(inspect.getdoc(torch.distributed.tensor.debug.CommDebugMode.get_comm_counts) or 'distributed.tensor.debug.CommDebugMode.get_comm_counts()\\nReturns the communication counts as a dictionary.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.get_comm_counts')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.get_comm_counts')",
+    "inspection": true
+  },
+  "distributed.tensor.debug.CommDebugMode.get_parameter_info": {
+    "signature": "distributed.tensor.debug.CommDebugMode.get_parameter_info()",
+    "description": "Returns the parameter info setting for distributed.tensor.debug.CommDebugMode.",
+    "parameters": {},
+    "returns": "dict[str, dict[str, typing.Any]]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.debug\n    print(inspect.getdoc(torch.distributed.tensor.debug.CommDebugMode.get_parameter_info) or 'distributed.tensor.debug.CommDebugMode.get_parameter_info()\\nReturns the parameter info setting for distributed.tensor.debug.CommDebugMode.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.get_parameter_info')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.get_parameter_info')",
+    "inspection": true
+  },
+  "distributed.tensor.debug.CommDebugMode.get_sharding_info": {
+    "signature": "distributed.tensor.debug.CommDebugMode.get_sharding_info()",
+    "description": "Returns the sharding info setting for distributed.tensor.debug.CommDebugMode.",
+    "parameters": {},
+    "returns": "dict[str, dict[str, typing.Any]]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.debug\n    print(inspect.getdoc(torch.distributed.tensor.debug.CommDebugMode.get_sharding_info) or 'distributed.tensor.debug.CommDebugMode.get_sharding_info()\\nReturns the sharding info setting for distributed.tensor.debug.CommDebugMode.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.get_sharding_info')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.get_sharding_info')",
+    "inspection": true
+  },
+  "distributed.tensor.debug.CommDebugMode.get_total_counts": {
+    "signature": "distributed.tensor.debug.CommDebugMode.get_total_counts()",
+    "description": "Returns the total counts setting for distributed.tensor.debug.CommDebugMode.",
+    "parameters": {},
+    "returns": "int",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.debug\n    print(inspect.getdoc(torch.distributed.tensor.debug.CommDebugMode.get_total_counts) or 'distributed.tensor.debug.CommDebugMode.get_total_counts()\\nReturns the total counts setting for distributed.tensor.debug.CommDebugMode.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.get_total_counts')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.get_total_counts')",
+    "inspection": true
+  },
+  "distributed.tensor.debug.CommDebugMode.log_comm_debug_tracing_table_to_file": {
+    "signature": "distributed.tensor.debug.CommDebugMode.log_comm_debug_tracing_table_to_file(file_name='comm_mode_log.txt', noise_level=3)",
+    "description": "Alternative to console CommDebugMode output, writes to file specified by the user",
+    "parameters": {
+      "file_name": "File name argument for log_comm_debug_tracing_table_to_file.",
+      "noise_level": "Noise level argument for log_comm_debug_tracing_table_to_file."
+    },
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.debug\n    print(inspect.getdoc(torch.distributed.tensor.debug.CommDebugMode.log_comm_debug_tracing_table_to_file) or \"distributed.tensor.debug.CommDebugMode.log_comm_debug_tracing_table_to_file(file_name='comm_mode_log.txt', noise_level=3)\\nAlternative to console CommDebugMode output, writes to file specified by the user\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.log_comm_debug_tracing_table_to_file\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.CommDebugMode.log_comm_debug_tracing_table_to_file')",
+    "inspection": true
+  },
+  "distributed.tensor.debug.visualize_sharding": {
+    "signature": "distributed.tensor.debug.visualize_sharding(dtensor, header='', use_rich=False)",
+    "description": "Visualizes sharding in the terminal for DTensor that are 1D or 2D.",
+    "parameters": {
+      "dtensor": "Dtensor argument for visualize_sharding.",
+      "header": "Header argument for visualize_sharding.",
+      "use_rich": "Use rich argument for visualize_sharding."
+    },
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.debug\n    print(inspect.getdoc(torch.distributed.tensor.debug.visualize_sharding) or \"distributed.tensor.debug.visualize_sharding(dtensor, header='', use_rich=False)\\nVisualizes sharding in the terminal for DTensor that are 1D or 2D.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.visualize_sharding\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.debug.visualize_sharding')",
+    "inspection": true
+  },
+  "distributed.tensor.distribute_module": {
+    "signature": "distributed.tensor.distribute_module(module, device_mesh=None, partition_fn=None, input_fn=None, output_fn=None)",
+    "description": "Convert a module's parameters/buffers to DTensor s, and optionally convert its inputs/outputs at runtime, using the three user-provided callbacks.",
+    "parameters": {
+      "module": "Module argument for distribute_module.",
+      "device_mesh": "Device mesh argument for distribute_module.",
+      "partition_fn": "a function with signature partition_fn(name: str, module: nn.Module, device_mesh: DeviceMesh) -> None.",
+      "input_fn": "a function with signature input_fn(module: nn.Module, inputs: Inputs, device_mesh: DeviceMesh) -> Inputs, where Inputs is the tuple of positional arguments to forward (one entry per positional argument, e.g.",
+      "output_fn": "a function with signature output_fn(module: nn.Module, outputs: Outputs, device_mesh: DeviceMesh) -> Outputs, where Outputs is the return type of module.forward (a single tensor, or any nested structure of tensors…"
+    },
+    "returns": "nn.modules.module.Module",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.distribute_module) or \"distributed.tensor.distribute_module(module, device_mesh=None, partition_fn=None, input_fn=None, output_fn=None)\\nConvert a module's parameters/buffers to DTensor s, and optionally convert its inputs/outputs at runtime, using the three user-provided callbacks.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.distribute_module\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.distribute_module')",
+    "inspection": true
+  },
+  "distributed.tensor.distribute_tensor": {
+    "signature": "distributed.tensor.distribute_tensor(tensor, device_mesh=None, placements=None, *, src_data_rank=0)",
+    "description": "Distribute a leaf torch.Tensor (i.e.",
+    "parameters": {
+      "tensor": "torch.Tensor to be distributed.",
+      "device_mesh": "Device mesh argument for distribute_tensor.",
+      "placements": "Placements argument for distribute_tensor.",
+      "src_data_rank": "the rank of the source data for the logical/global tensor, it is used by distribute_tensor to scatter/broadcast the shards/replicas to other ranks."
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.distribute_tensor) or 'distributed.tensor.distribute_tensor(tensor, device_mesh=None, placements=None, *, src_data_rank=0)\\nDistribute a leaf torch.Tensor (i.e.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.distribute_tensor')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.distribute_tensor')",
+    "inspection": true
+  },
+  "distributed.tensor.empty": {
+    "signature": "distributed.tensor.empty(*size, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)",
+    "description": "Returns a DTensor filled with uninitialized data. The shape of the DTensor is defined by the variable argument size.",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output DTensor. Can be a variable number of arguments or a collection like a list or tuple. E.g.: empty(1,2,3..) or empty([1,2,3..]) or empty((1,2,3..))",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "requires_grad": "If autograd should record operations on the returned DTensor. Default: False.",
+      "device_mesh": "DeviceMesh type, contains the mesh info of ranks",
+      "placements": "a sequence of Placement type: Shard, Replicate"
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.empty) or 'distributed.tensor.empty(*size, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)\\nReturns a DTensor filled with uninitialized data. The shape of the DTensor is defined by the variable argument size.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.empty')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.empty')",
+    "inspection": true
+  },
+  "distributed.tensor.experimental.context_parallel": {
+    "signature": "distributed.tensor.experimental.context_parallel(mesh, *, buffers=None, buffer_seq_dims=None, no_restore_buffers=None)",
+    "description": "context_parallel is an experimental API to enable context parallelism (CP).",
+    "parameters": {
+      "mesh": "Mesh argument for context_parallel.",
+      "buffers": "Buffers argument for context_parallel.",
+      "buffer_seq_dims": "Buffer seq dims argument for context_parallel.",
+      "no_restore_buffers": "No restore buffers argument for context_parallel."
+    },
+    "returns": "collections.abc.Generator[None, None, None]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.experimental\n    print(inspect.getdoc(torch.distributed.tensor.experimental.context_parallel) or 'distributed.tensor.experimental.context_parallel(mesh, *, buffers=None, buffer_seq_dims=None, no_restore_buffers=None)\\ncontext_parallel is an experimental API to enable context parallelism (CP).\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.experimental.context_parallel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.experimental.context_parallel')",
+    "inspection": true
+  },
+  "distributed.tensor.experimental.implicit_replication": {
+    "signature": "distributed.tensor.experimental.implicit_replication()",
+    "description": "This context manager allows DTensor to implicitly treat all non-DTensors (torch.Tensor) in the program be replicate DTensor s during the operator computation.",
+    "parameters": {},
+    "returns": "collections.abc.Iterator[None]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.experimental\n    print(inspect.getdoc(torch.distributed.tensor.experimental.implicit_replication) or 'distributed.tensor.experimental.implicit_replication()\\nThis context manager allows DTensor to implicitly treat all non-DTensors (torch.Tensor) in the program be replicate DTensor s during the operator computation.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.experimental.implicit_replication')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.experimental.implicit_replication')",
+    "inspection": true
+  },
+  "distributed.tensor.experimental.local_map": {
+    "signature": "distributed.tensor.experimental.local_map(func=None, out_placements=None, in_placements=None, in_grad_placements=None, device_mesh=None, *, redistribute_inputs=False, spmd_types=False)",
+    "description": "local_map is an experimental API that allows users to pass DTensor s to a function that is written to be applied on torch.Tensor s.",
+    "parameters": {
+      "func": "the function to be applied on each local shard of DTensor s.",
+      "out_placements": "the desired placements of the DTensor s in func's flattened output.",
+      "in_placements": "the required placements of the DTensor s in the flattened inputs of func.",
+      "in_grad_placements": "the placements hint of the DTensor s gradient corresponds to the flattened input DTensor.",
+      "device_mesh": "Device mesh argument for local_map.",
+      "redistribute_inputs": "the bool value indicating whether to reshard the input DTensor s when their placements are different from the required input placements.",
+      "spmd_types": "if True, enable runtime SPMD type checking for func."
+    },
+    "returns": "A Callable that applies func to each local shard of the input DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.experimental\n    print(inspect.getdoc(torch.distributed.tensor.experimental.local_map) or 'distributed.tensor.experimental.local_map(func=None, out_placements=None, in_placements=None, in_grad_placements=None, device_mesh=None, *, redistribute_inputs=False, spmd_types=False)\\nlocal_map is an experimental API that allows users to pass DTensor s to a function that is written to be applied on torch.Tensor s.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.experimental.local_map')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.experimental.local_map')",
+    "inspection": true
+  },
+  "distributed.tensor.experimental.register_sharding": {
+    "signature": "distributed.tensor.experimental.register_sharding(op)",
+    "description": "register_sharding is an experimental API that allows users to register sharding strategies for an operator when the tensor inputs and outputs are DTensor.",
+    "parameters": {
+      "op": "An op or a list of ops to register the customized sharding function."
+    },
+    "returns": "A function decorator which can be used to wrap a function that defines the sharding",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.experimental\n    print(inspect.getdoc(torch.distributed.tensor.experimental.register_sharding) or 'distributed.tensor.experimental.register_sharding(op)\\nregister_sharding is an experimental API that allows users to register sharding strategies for an operator when the tensor inputs and outputs are DTensor.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.experimental.register_sharding')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.experimental.register_sharding')",
+    "inspection": true
+  },
+  "distributed.tensor.full": {
+    "signature": "distributed.tensor.full(size, fill_value, *, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)",
+    "description": "Returns a DTensor filled with fill_value according to device_mesh and placements, with the shape defined by the argument size.",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output DTensor. Can be a variable number of arguments or a collection like a list or tuple. E.g.: ones(1,2,3..) or ones([1,2,3..]) or ones((1,2,3..))",
+      "fill_value": "the value to fill the output tensor with.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "requires_grad": "If autograd should record operations on the returned DTensor. Default: False.",
+      "device_mesh": "DeviceMesh type, contains the mesh info of ranks.",
+      "placements": "a sequence of Placement type: Shard, Replicate"
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.full) or 'distributed.tensor.full(size, fill_value, *, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)\\nReturns a DTensor filled with fill_value according to device_mesh and placements, with the shape defined by the argument size.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.full')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.full')",
+    "inspection": true
+  },
+  "distributed.tensor.linspace": {
+    "signature": "distributed.tensor.linspace(start, end, steps, *, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)",
+    "description": "Returns a DTensor of size steps whose values are evenly spaced from start to end.",
+    "parameters": {
+      "start": "the starting value for the set of points. If Tensor, it must be 0-dimensional",
+      "end": "the ending value for the set of points. If Tensor, it must be 0-dimensional",
+      "steps": "size of the constructed DTensor",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "requires_grad": "If autograd should record operations on the returned DTensor. Default: False.",
+      "device_mesh": "DeviceMesh type, contains the mesh info of ranks",
+      "placements": "a sequence of Placement type: Shard, Replicate"
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.linspace) or 'distributed.tensor.linspace(start, end, steps, *, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)\\nReturns a DTensor of size steps whose values are evenly spaced from start to end.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.linspace')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.linspace')",
+    "inspection": true
+  },
+  "distributed.tensor.logspace": {
+    "signature": "distributed.tensor.logspace(start, end, steps, base=10.0, *, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)",
+    "description": "Returns a DTensor of size steps whose values are evenly spaced from base start to base end, inclusive, on a logarithmic scale with base base.",
+    "parameters": {
+      "start": "the starting value for the set of points. If Tensor, it must be 0-dimensional",
+      "end": "the ending value for the set of points. If Tensor, it must be 0-dimensional",
+      "steps": "size of the constructed DTensor",
+      "base": "base of the logarithm function. Default: 10.0.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "requires_grad": "If autograd should record operations on the returned DTensor. Default: False.",
+      "device_mesh": "DeviceMesh type, contains the mesh info of ranks",
+      "placements": "a sequence of Placement type: Shard, Replicate"
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.logspace) or 'distributed.tensor.logspace(start, end, steps, base=10.0, *, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)\\nReturns a DTensor of size steps whose values are evenly spaced from base start to base end, inclusive, on a logarithmic scale with base base.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.logspace')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.logspace')",
+    "inspection": true
+  },
+  "distributed.tensor.ones": {
+    "signature": "distributed.tensor.ones(*size, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)",
+    "description": "Returns a DTensor filled with the scalar value 1, with the shape defined by the variable argument size.",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output DTensor. Can be a variable number of arguments or a collection like a list or tuple. E.g.: ones(1,2,3..) or ones([1,2,3..]) or ones((1,2,3..))",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "requires_grad": "If autograd should record operations on the returned DTensor. Default: False.",
+      "device_mesh": "DeviceMesh type, contains the mesh info of ranks",
+      "placements": "a sequence of Placement type: Shard, Replicate"
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.ones) or 'distributed.tensor.ones(*size, dtype=None, layout=torch.strided, requires_grad=False, device_mesh=None, placements=None)\\nReturns a DTensor filled with the scalar value 1, with the shape defined by the variable argument size.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.ones')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.ones')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.ColwiseParallel": {
+    "signature": "distributed.tensor.parallel.ColwiseParallel(*, input_layouts=None, output_layouts=None, use_local_output=True)",
+    "description": "Partition a compatible nn.Module in a column-wise fashion.",
+    "parameters": {
+      "input_layouts": "The DTensor layout of input tensor for the nn.Module, this is used to annotate the input tensor to become a DTensor. If not specified, we assume the input tensor to be replicated.",
+      "output_layouts": "The DTensor layout of the output for the nn.Module, this is used to ensure the output of the nn.Module with the user desired layout. If not specified, the output tensor is sharded on the last dimension.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module output, default: True."
+    },
+    "returns": "distributed.tensor.parallel.ColwiseParallel",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.ColwiseParallel",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel\n    print(inspect.getdoc(torch.distributed.tensor.parallel.ColwiseParallel) or 'distributed.tensor.parallel.ColwiseParallel(*, input_layouts=None, output_layouts=None, use_local_output=True)\\nPartition a compatible nn.Module in a column-wise fashion.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.ColwiseParallel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.ColwiseParallel')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.ParallelStyle": {
+    "signature": "distributed.tensor.parallel.ParallelStyle()",
+    "description": "The parallel style contract defines how the module or submodule should be parallelized.",
+    "parameters": {},
+    "returns": "distributed.tensor.parallel.ParallelStyle",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.distributed.tensor.parallel.ParallelStyle",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel\n    print(inspect.getdoc(torch.distributed.tensor.parallel.ParallelStyle) or 'distributed.tensor.parallel.ParallelStyle()\\nThe parallel style contract defines how the module or submodule should be parallelized.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.ParallelStyle')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.ParallelStyle')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.PrepareModuleInput": {
+    "signature": "distributed.tensor.parallel.PrepareModuleInput(*, input_layouts=None, desired_input_layouts=None, input_kwarg_layouts=None, desired_input_kwarg_layouts=None, use_local_output=False)",
+    "description": "Configure the nn.Module's inputs to convert the input tensors of the nn.Module to DTensors at runtime according to input_layouts, and perform layout redistribution according to the desired_input_layouts.",
+    "parameters": {
+      "input_layouts": "The DTensor layouts of input tensors for the nn.Module, this is used to convert the input tensors to DTensors.",
+      "desired_input_layouts": "The desired DTensor layout of input tensors for the nn.Module, this is used to ensure the inputs of the nn.Module have the desired DTensor layouts.",
+      "input_kwarg_layouts": "The DTensor layouts of input kwargs for the nn.Module, this is used to convert the input kwarg tensors to DTensors. default: None",
+      "desired_input_kwarg_layouts": "(Dict[str, Placement]): The desired DTensor layout of input kwargs for the nn.Module, this is used to ensure the inputs of the nn.Module have the desired DTensor layouts. default: None.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module inputs, default: False."
+    },
+    "returns": "distributed.tensor.parallel.PrepareModuleInput",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.PrepareModuleInput",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel\n    print(inspect.getdoc(torch.distributed.tensor.parallel.PrepareModuleInput) or \"distributed.tensor.parallel.PrepareModuleInput(*, input_layouts=None, desired_input_layouts=None, input_kwarg_layouts=None, desired_input_kwarg_layouts=None, use_local_output=False)\\nConfigure the nn.Module's inputs to convert the input tensors of the nn.Module to DTensors at runtime according to input_layouts, and perform layout redistribution according to the desired_input_layouts.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleInput\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleInput')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.PrepareModuleInputOutput": {
+    "signature": "distributed.tensor.parallel.PrepareModuleInputOutput(*, input_layouts=None, desired_input_layouts=None, input_kwarg_layouts=None, desired_input_kwarg_layouts=None, use_local_input=False, output_layouts, desired_output_layouts, use_local_output=True)",
+    "description": "Configure the nn.Module's inputs (and outputs) to convert the input tensors (and output tensors, respectively) of the nn.Module to DTensors at runtime according to input_layouts (and output_layouts, respectively),…",
+    "parameters": {
+      "input_layouts": "The DTensor layouts of input tensors for the nn.Module, this is used to convert the input tensors to DTensors.",
+      "desired_input_layouts": "The desired DTensor layout of input tensors for the nn.Module, this is used to ensure the inputs of the nn.Module have the desired DTensor layouts.",
+      "input_kwarg_layouts": "The DTensor layouts of input kwargs for the nn.Module, this is used to convert the input kwarg tensors to DTensors. default: None",
+      "desired_input_kwarg_layouts": "(Dict[str, Placement]): The desired DTensor layout of input kwargs for the nn.Module, this is used to ensure the inputs of the nn.Module have the desired DTensor layouts. default: None.",
+      "use_local_input": "Whether to use local torch.Tensor instead of DTensor for the module inputs, default: False.",
+      "output_layouts": "The DTensor layouts of output tensors for the nn.Module, this is used to convert the output tensors to DTensors if they are torch.Tensor.",
+      "desired_output_layouts": "The desired DTensor layouts of output tensors for the nn.Module, this is used to ensure the outputs of the nn.Module have the desired DTensor layouts.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module outputs, default: True."
+    },
+    "returns": "distributed.tensor.parallel.PrepareModuleInputOutput",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.PrepareModuleInputOutput",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel\n    print(inspect.getdoc(torch.distributed.tensor.parallel.PrepareModuleInputOutput) or \"distributed.tensor.parallel.PrepareModuleInputOutput(*, input_layouts=None, desired_input_layouts=None, input_kwarg_layouts=None, desired_input_kwarg_layouts=None, use_local_input=False, output_layouts, desired_output_layouts, use_local_output=True)\\nConfigure the nn.Module's inputs (and outputs) to convert the input tensors (and output tensors, respectively) of the nn.Module to DTensors at runtime according to input_layouts (and output_layouts, respectively),…\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleInputOutput\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleInputOutput')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.PrepareModuleOutput": {
+    "signature": "distributed.tensor.parallel.PrepareModuleOutput(*, output_layouts, desired_output_layouts, use_local_output=True)",
+    "description": "Configure the nn.Module's outputs to convert the output tensors of the nn.Module to DTensors at runtime according to output_layouts, and perform layout redistribution according to the desired_output_layouts.",
+    "parameters": {
+      "output_layouts": "The DTensor layouts of output tensors for the nn.Module, this is used to convert the output tensors to DTensors if they are torch.Tensor.",
+      "desired_output_layouts": "The desired DTensor layouts of output tensors for the nn.Module, this is used to ensure the outputs of the nn.Module have the desired DTensor layouts.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module outputs, default: True."
+    },
+    "returns": "distributed.tensor.parallel.PrepareModuleOutput",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.PrepareModuleOutput",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel\n    print(inspect.getdoc(torch.distributed.tensor.parallel.PrepareModuleOutput) or \"distributed.tensor.parallel.PrepareModuleOutput(*, output_layouts, desired_output_layouts, use_local_output=True)\\nConfigure the nn.Module's outputs to convert the output tensors of the nn.Module to DTensors at runtime according to output_layouts, and perform layout redistribution according to the desired_output_layouts.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleOutput\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleOutput')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.RowwiseParallel": {
+    "signature": "distributed.tensor.parallel.RowwiseParallel(*, input_layouts=None, output_layouts=None, use_local_output=True)",
+    "description": "Partition a compatible nn.Module in a row-wise fashion. Currently supports nn.Linear and nn.Embedding. Users can compose it with ColwiseParallel to achieve the sharding of more complicated modules. (i.e. MLP, Attention)",
+    "parameters": {
+      "input_layouts": "The DTensor layout of input tensor for the nn.Module, this is used to annotate the input tensor to become a DTensor. If not specified, we assume the input tensor to be sharded on the last dimension.",
+      "output_layouts": "The DTensor layout of the output for the nn.Module, this is used to ensure the output of the nn.Module with the user desired layout. If not specified, the output tensor is replicated.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module output, default: True."
+    },
+    "returns": "distributed.tensor.parallel.RowwiseParallel",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.RowwiseParallel",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel\n    print(inspect.getdoc(torch.distributed.tensor.parallel.RowwiseParallel) or 'distributed.tensor.parallel.RowwiseParallel(*, input_layouts=None, output_layouts=None, use_local_output=True)\\nPartition a compatible nn.Module in a row-wise fashion. Currently supports nn.Linear and nn.Embedding. Users can compose it with ColwiseParallel to achieve the sharding of more complicated modules. (i.e. MLP, Attention)\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.RowwiseParallel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.RowwiseParallel')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.SequenceParallel": {
+    "signature": "distributed.tensor.parallel.SequenceParallel(*, sequence_dim=1, use_local_output=False)",
+    "description": "SequenceParallel replicates a compatible nn.Module parameters and runs the sharded computation with input sharded on the sequence dimension.",
+    "parameters": {
+      "sequence_dim": "The sequence dimension of the input tensor for the nn.Module, this is used to annotate the input tensor to become a DTensor that is sharded on the sequence dimension, default: 1.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module output, default: False."
+    },
+    "returns": "distributed.tensor.parallel.SequenceParallel",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.SequenceParallel",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel\n    print(inspect.getdoc(torch.distributed.tensor.parallel.SequenceParallel) or 'distributed.tensor.parallel.SequenceParallel(*, sequence_dim=1, use_local_output=False)\\nSequenceParallel replicates a compatible nn.Module parameters and runs the sharded computation with input sharded on the sequence dimension.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.SequenceParallel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.SequenceParallel')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.api.parallelize_module": {
+    "signature": "distributed.tensor.parallel.api.parallelize_module(module, device_mesh=None, parallelize_plan=None, *, src_data_rank=0)",
+    "description": "Apply Tensor Parallelism in PyTorch by parallelizing modules or sub-modules based on a user-specified plan.",
+    "parameters": {
+      "module": "Module argument for parallelize_module.",
+      "device_mesh": "Device mesh argument for parallelize_module.",
+      "parallelize_plan": "Parallelize plan argument for parallelize_module.",
+      "src_data_rank": "the rank of the source data for the logical/global tensor, it is used by distribute_tensor to scatter/broadcast the shards/replicas to other ranks."
+    },
+    "returns": "nn.modules.module.Module",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.api\n    print(inspect.getdoc(torch.distributed.tensor.parallel.api.parallelize_module) or 'distributed.tensor.parallel.api.parallelize_module(module, device_mesh=None, parallelize_plan=None, *, src_data_rank=0)\\nApply Tensor Parallelism in PyTorch by parallelizing modules or sub-modules based on a user-specified plan.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.api.parallelize_module')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.api.parallelize_module')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.input_reshard.input_reshard": {
+    "signature": "distributed.tensor.parallel.input_reshard.input_reshard(module, tp_device_mesh, input_reshard_dim=None)",
+    "description": "Register hooks to an nn.Module for input resharding, enabling sharding and restoration during backward computation.",
+    "parameters": {
+      "module": "Module argument for input_reshard.",
+      "tp_device_mesh": "Tp device mesh argument for input_reshard.",
+      "input_reshard_dim": "The dimension of where we perform the sharding of input. If set None, there is no sharding of input. Default: None"
+    },
+    "returns": "nn.modules.module.Module",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.input_reshard\n    print(inspect.getdoc(torch.distributed.tensor.parallel.input_reshard.input_reshard) or 'distributed.tensor.parallel.input_reshard.input_reshard(module, tp_device_mesh, input_reshard_dim=None)\\nRegister hooks to an nn.Module for input resharding, enabling sharding and restoration during backward computation.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.input_reshard.input_reshard')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.input_reshard.input_reshard')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.loss.loss_parallel": {
+    "signature": "distributed.tensor.parallel.loss.loss_parallel()",
+    "description": "A context manager that enables loss parallelism, where efficient parallelized loss computation can be performed when the input is sharded on the class dimension. Currently only the cross-entropy loss is supported.",
+    "parameters": {
+      "label_smoothing": "Currently not supported."
+    },
+    "returns": "A DTensor whose placements depend on reduction:",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.loss\n    print(inspect.getdoc(torch.distributed.tensor.parallel.loss.loss_parallel) or 'distributed.tensor.parallel.loss.loss_parallel()\\nA context manager that enables loss parallelism, where efficient parallelized loss computation can be performed when the input is sharded on the class dimension. Currently only the cross-entropy loss is supported.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.loss.loss_parallel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.loss.loss_parallel')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.loss_parallel": {
+    "signature": "distributed.tensor.parallel.loss_parallel()",
+    "description": "A context manager that enables loss parallelism, where efficient parallelized loss computation can be performed when the input is sharded on the class dimension. Currently only the cross-entropy loss is supported.",
+    "parameters": {
+      "label_smoothing": "Currently not supported."
+    },
+    "returns": "A DTensor whose placements depend on reduction:",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel\n    print(inspect.getdoc(torch.distributed.tensor.parallel.loss_parallel) or 'distributed.tensor.parallel.loss_parallel()\\nA context manager that enables loss parallelism, where efficient parallelized loss computation can be performed when the input is sharded on the class dimension. Currently only the cross-entropy loss is supported.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.loss_parallel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.loss_parallel')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.parallelize_module": {
+    "signature": "distributed.tensor.parallel.parallelize_module(module, device_mesh=None, parallelize_plan=None, *, src_data_rank=0)",
+    "description": "Apply Tensor Parallelism in PyTorch by parallelizing modules or sub-modules based on a user-specified plan.",
+    "parameters": {
+      "module": "Module argument for parallelize_module.",
+      "device_mesh": "Device mesh argument for parallelize_module.",
+      "parallelize_plan": "Parallelize plan argument for parallelize_module.",
+      "src_data_rank": "the rank of the source data for the logical/global tensor, it is used by distribute_tensor to scatter/broadcast the shards/replicas to other ranks."
+    },
+    "returns": "nn.modules.module.Module",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel\n    print(inspect.getdoc(torch.distributed.tensor.parallel.parallelize_module) or 'distributed.tensor.parallel.parallelize_module(module, device_mesh=None, parallelize_plan=None, *, src_data_rank=0)\\nApply Tensor Parallelism in PyTorch by parallelizing modules or sub-modules based on a user-specified plan.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.parallelize_module')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.parallelize_module')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.style.ColwiseParallel": {
+    "signature": "distributed.tensor.parallel.style.ColwiseParallel(*, input_layouts=None, output_layouts=None, use_local_output=True)",
+    "description": "Partition a compatible nn.Module in a column-wise fashion.",
+    "parameters": {
+      "input_layouts": "The DTensor layout of input tensor for the nn.Module, this is used to annotate the input tensor to become a DTensor. If not specified, we assume the input tensor to be replicated.",
+      "output_layouts": "The DTensor layout of the output for the nn.Module, this is used to ensure the output of the nn.Module with the user desired layout. If not specified, the output tensor is sharded on the last dimension.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module output, default: True."
+    },
+    "returns": "distributed.tensor.parallel.style.ColwiseParallel",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.style.ColwiseParallel",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.style\n    print(inspect.getdoc(torch.distributed.tensor.parallel.style.ColwiseParallel) or 'distributed.tensor.parallel.style.ColwiseParallel(*, input_layouts=None, output_layouts=None, use_local_output=True)\\nPartition a compatible nn.Module in a column-wise fashion.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.ColwiseParallel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.ColwiseParallel')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.style.ParallelStyle": {
+    "signature": "distributed.tensor.parallel.style.ParallelStyle()",
+    "description": "The parallel style contract defines how the module or submodule should be parallelized.",
+    "parameters": {},
+    "returns": "distributed.tensor.parallel.style.ParallelStyle",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.distributed.tensor.parallel.style.ParallelStyle",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.style\n    print(inspect.getdoc(torch.distributed.tensor.parallel.style.ParallelStyle) or 'distributed.tensor.parallel.style.ParallelStyle()\\nThe parallel style contract defines how the module or submodule should be parallelized.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.ParallelStyle')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.ParallelStyle')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.style.PrepareModuleInput": {
+    "signature": "distributed.tensor.parallel.style.PrepareModuleInput(*, input_layouts=None, desired_input_layouts=None, input_kwarg_layouts=None, desired_input_kwarg_layouts=None, use_local_output=False)",
+    "description": "Configure the nn.Module's inputs to convert the input tensors of the nn.Module to DTensors at runtime according to input_layouts, and perform layout redistribution according to the desired_input_layouts.",
+    "parameters": {
+      "input_layouts": "The DTensor layouts of input tensors for the nn.Module, this is used to convert the input tensors to DTensors.",
+      "desired_input_layouts": "The desired DTensor layout of input tensors for the nn.Module, this is used to ensure the inputs of the nn.Module have the desired DTensor layouts.",
+      "input_kwarg_layouts": "The DTensor layouts of input kwargs for the nn.Module, this is used to convert the input kwarg tensors to DTensors. default: None",
+      "desired_input_kwarg_layouts": "(Dict[str, Placement]): The desired DTensor layout of input kwargs for the nn.Module, this is used to ensure the inputs of the nn.Module have the desired DTensor layouts. default: None.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module inputs, default: False."
+    },
+    "returns": "distributed.tensor.parallel.style.PrepareModuleInput",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.style.PrepareModuleInput",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.style\n    print(inspect.getdoc(torch.distributed.tensor.parallel.style.PrepareModuleInput) or \"distributed.tensor.parallel.style.PrepareModuleInput(*, input_layouts=None, desired_input_layouts=None, input_kwarg_layouts=None, desired_input_kwarg_layouts=None, use_local_output=False)\\nConfigure the nn.Module's inputs to convert the input tensors of the nn.Module to DTensors at runtime according to input_layouts, and perform layout redistribution according to the desired_input_layouts.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleInput\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleInput')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.style.PrepareModuleInputOutput": {
+    "signature": "distributed.tensor.parallel.style.PrepareModuleInputOutput(*, input_layouts=None, desired_input_layouts=None, input_kwarg_layouts=None, desired_input_kwarg_layouts=None, use_local_input=False, output_layouts, desired_output_layouts, use_local_output=True)",
+    "description": "Configure the nn.Module's inputs (and outputs) to convert the input tensors (and output tensors, respectively) of the nn.Module to DTensors at runtime according to input_layouts (and output_layouts, respectively),…",
+    "parameters": {
+      "input_layouts": "The DTensor layouts of input tensors for the nn.Module, this is used to convert the input tensors to DTensors.",
+      "desired_input_layouts": "The desired DTensor layout of input tensors for the nn.Module, this is used to ensure the inputs of the nn.Module have the desired DTensor layouts.",
+      "input_kwarg_layouts": "The DTensor layouts of input kwargs for the nn.Module, this is used to convert the input kwarg tensors to DTensors. default: None",
+      "desired_input_kwarg_layouts": "(Dict[str, Placement]): The desired DTensor layout of input kwargs for the nn.Module, this is used to ensure the inputs of the nn.Module have the desired DTensor layouts. default: None.",
+      "use_local_input": "Whether to use local torch.Tensor instead of DTensor for the module inputs, default: False.",
+      "output_layouts": "The DTensor layouts of output tensors for the nn.Module, this is used to convert the output tensors to DTensors if they are torch.Tensor.",
+      "desired_output_layouts": "The desired DTensor layouts of output tensors for the nn.Module, this is used to ensure the outputs of the nn.Module have the desired DTensor layouts.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module outputs, default: True."
+    },
+    "returns": "distributed.tensor.parallel.style.PrepareModuleInputOutput",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.style.PrepareModuleInputOutput",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.style\n    print(inspect.getdoc(torch.distributed.tensor.parallel.style.PrepareModuleInputOutput) or \"distributed.tensor.parallel.style.PrepareModuleInputOutput(*, input_layouts=None, desired_input_layouts=None, input_kwarg_layouts=None, desired_input_kwarg_layouts=None, use_local_input=False, output_layouts, desired_output_layouts, use_local_output=True)\\nConfigure the nn.Module's inputs (and outputs) to convert the input tensors (and output tensors, respectively) of the nn.Module to DTensors at runtime according to input_layouts (and output_layouts, respectively),…\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleInputOutput\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleInputOutput')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.style.PrepareModuleOutput": {
+    "signature": "distributed.tensor.parallel.style.PrepareModuleOutput(*, output_layouts, desired_output_layouts, use_local_output=True)",
+    "description": "Configure the nn.Module's outputs to convert the output tensors of the nn.Module to DTensors at runtime according to output_layouts, and perform layout redistribution according to the desired_output_layouts.",
+    "parameters": {
+      "output_layouts": "The DTensor layouts of output tensors for the nn.Module, this is used to convert the output tensors to DTensors if they are torch.Tensor.",
+      "desired_output_layouts": "The desired DTensor layouts of output tensors for the nn.Module, this is used to ensure the outputs of the nn.Module have the desired DTensor layouts.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module outputs, default: True."
+    },
+    "returns": "distributed.tensor.parallel.style.PrepareModuleOutput",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.style.PrepareModuleOutput",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.style\n    print(inspect.getdoc(torch.distributed.tensor.parallel.style.PrepareModuleOutput) or \"distributed.tensor.parallel.style.PrepareModuleOutput(*, output_layouts, desired_output_layouts, use_local_output=True)\\nConfigure the nn.Module's outputs to convert the output tensors of the nn.Module to DTensors at runtime according to output_layouts, and perform layout redistribution according to the desired_output_layouts.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleOutput\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.PrepareModuleOutput')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.style.RowwiseParallel": {
+    "signature": "distributed.tensor.parallel.style.RowwiseParallel(*, input_layouts=None, output_layouts=None, use_local_output=True)",
+    "description": "Partition a compatible nn.Module in a row-wise fashion. Currently supports nn.Linear and nn.Embedding. Users can compose it with ColwiseParallel to achieve the sharding of more complicated modules. (i.e. MLP, Attention)",
+    "parameters": {
+      "input_layouts": "The DTensor layout of input tensor for the nn.Module, this is used to annotate the input tensor to become a DTensor. If not specified, we assume the input tensor to be sharded on the last dimension.",
+      "output_layouts": "The DTensor layout of the output for the nn.Module, this is used to ensure the output of the nn.Module with the user desired layout. If not specified, the output tensor is replicated.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module output, default: True."
+    },
+    "returns": "distributed.tensor.parallel.style.RowwiseParallel",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.style.RowwiseParallel",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.style\n    print(inspect.getdoc(torch.distributed.tensor.parallel.style.RowwiseParallel) or 'distributed.tensor.parallel.style.RowwiseParallel(*, input_layouts=None, output_layouts=None, use_local_output=True)\\nPartition a compatible nn.Module in a row-wise fashion. Currently supports nn.Linear and nn.Embedding. Users can compose it with ColwiseParallel to achieve the sharding of more complicated modules. (i.e. MLP, Attention)\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.RowwiseParallel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.RowwiseParallel')",
+    "inspection": true
+  },
+  "distributed.tensor.parallel.style.SequenceParallel": {
+    "signature": "distributed.tensor.parallel.style.SequenceParallel(*, sequence_dim=1, use_local_output=False)",
+    "description": "SequenceParallel replicates a compatible nn.Module parameters and runs the sharded computation with input sharded on the sequence dimension.",
+    "parameters": {
+      "sequence_dim": "The sequence dimension of the input tensor for the nn.Module, this is used to annotate the input tensor to become a DTensor that is sharded on the sequence dimension, default: 1.",
+      "use_local_output": "Whether to use local torch.Tensor instead of DTensor for the module output, default: False."
+    },
+    "returns": "distributed.tensor.parallel.style.SequenceParallel",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.parallel.style.ParallelStyle"
+    ],
+    "resultType": "torch.distributed.tensor.parallel.style.SequenceParallel",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.parallel.style\n    print(inspect.getdoc(torch.distributed.tensor.parallel.style.SequenceParallel) or 'distributed.tensor.parallel.style.SequenceParallel(*, sequence_dim=1, use_local_output=False)\\nSequenceParallel replicates a compatible nn.Module parameters and runs the sharded computation with input sharded on the sequence dimension.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.SequenceParallel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.parallel.html#torch.distributed.tensor.parallel.SequenceParallel')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Partial": {
+    "signature": "distributed.tensor.placement_types.Partial(...)",
+    "description": "The base class for the Placement type, where it describes how a DTensor is placed onto the DeviceMesh.",
+    "parameters": {},
+    "returns": "distributed.tensor.placement_types.Partial",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.placement_types.Placement"
+    ],
+    "resultType": "torch.distributed.tensor.placement_types.Partial",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types.Partial) or 'distributed.tensor.placement_types.Partial(...)\\nThe base class for the Placement type, where it describes how a DTensor is placed onto the DeviceMesh.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Partial')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Partial')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Partial.ALL_REDUCE_OPS": {
+    "signature": "distributed.tensor.placement_types.Partial.ALL_REDUCE_OPS",
+    "description": "PyTorch attribute ALL_REDUCE_OPS in torch.distributed.tensor.placement_types.Partial.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(torch.distributed.tensor.placement_types.Partial.ALL_REDUCE_OPS)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Partial.ALL_REDUCE_OPS')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Partial.LINEAR_REDUCE_OPS": {
+    "signature": "distributed.tensor.placement_types.Partial.LINEAR_REDUCE_OPS",
+    "description": "PyTorch attribute LINEAR_REDUCE_OPS in torch.distributed.tensor.placement_types.Partial.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(torch.distributed.tensor.placement_types.Partial.LINEAR_REDUCE_OPS)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Partial.LINEAR_REDUCE_OPS')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Placement": {
+    "signature": "distributed.tensor.placement_types.Placement(...)",
+    "description": "The base class for the Placement type, where it describes how a DTensor is placed onto the DeviceMesh.",
+    "parameters": {},
+    "returns": "distributed.tensor.placement_types.Placement",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.distributed.tensor.placement_types.Placement",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types.Placement) or 'distributed.tensor.placement_types.Placement(...)\\nThe base class for the Placement type, where it describes how a DTensor is placed onto the DeviceMesh.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Placement')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Placement')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Placement.is_partial": {
+    "signature": "distributed.tensor.placement_types.Placement.is_partial(reduce_op: str | None = None)",
+    "description": "Tests whether partial applies in this context.",
+    "parameters": {
+      "reduce_op": "Reduce op argument for is_partial."
+    },
+    "returns": "bool",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types.Placement.is_partial) or 'distributed.tensor.placement_types.Placement.is_partial(reduce_op: str | None = None)\\nTests whether partial applies in this context.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Placement.is_partial')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Placement.is_partial')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Placement.is_replicate": {
+    "signature": "distributed.tensor.placement_types.Placement.is_replicate()",
+    "description": "Tests whether replicate applies in this context.",
+    "parameters": {},
+    "returns": "bool",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types.Placement.is_replicate) or 'distributed.tensor.placement_types.Placement.is_replicate()\\nTests whether replicate applies in this context.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Placement.is_replicate')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Placement.is_replicate')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Placement.is_shard": {
+    "signature": "distributed.tensor.placement_types.Placement.is_shard(dim: typing.SupportsInt | typing.SupportsIndex | None = None)",
+    "description": "Tests whether shard applies in this context.",
+    "parameters": {
+      "dim": "Dimension to operate on. Negative indices count from the last dimension."
+    },
+    "returns": "bool",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types.Placement.is_shard) or 'distributed.tensor.placement_types.Placement.is_shard(dim: typing.SupportsInt | typing.SupportsIndex | None = None)\\nTests whether shard applies in this context.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Placement.is_shard')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Placement.is_shard')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Replicate": {
+    "signature": "distributed.tensor.placement_types.Replicate(...)",
+    "description": "The Replicate() placement describes the DTensor replicating on a corresponding DeviceMesh dimension, where each rank on the DeviceMesh dimension holds a replica of the global Tensor.",
+    "parameters": {},
+    "returns": "distributed.tensor.placement_types.Replicate",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.placement_types.Placement"
+    ],
+    "resultType": "torch.distributed.tensor.placement_types.Replicate",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types.Replicate) or 'distributed.tensor.placement_types.Replicate(...)\\nThe Replicate() placement describes the DTensor replicating on a corresponding DeviceMesh dimension, where each rank on the DeviceMesh dimension holds a replica of the global Tensor.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Replicate')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Replicate')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Shard": {
+    "signature": "distributed.tensor.placement_types.Shard(dim)",
+    "description": "The Shard(dim) placement describes the DTensor sharding on tensor dimension dim over a corresponding DeviceMesh dimension, where each rank on the DeviceMesh dimension only holds a shard/piece of the global Tensor.",
+    "parameters": {
+      "dim": "The tensor dimension that describes the DTensor is sharded over its corresponding DeviceMesh dimension."
+    },
+    "returns": "distributed.tensor.placement_types.Shard",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.placement_types.Placement"
+    ],
+    "resultType": "torch.distributed.tensor.placement_types.Shard",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types.Shard) or 'distributed.tensor.placement_types.Shard(dim)\\nThe Shard(dim) placement describes the DTensor sharding on tensor dimension dim over a corresponding DeviceMesh dimension, where each rank on the DeviceMesh dimension only holds a shard/piece of the global Tensor.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Shard')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Shard')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types.Shard.local_shard_size_and_offset": {
+    "signature": "distributed.tensor.placement_types.Shard.local_shard_size_and_offset(curr_local_size, num_chunks, rank)",
+    "description": "Given the size of the current local tensor (which may already be sharded on some dimensions), computes the new local shard size and offset given the desired number of chunks (num_chunks is generally equal to the…",
+    "parameters": {
+      "curr_local_size": "Curr local size argument for local_shard_size_and_offset.",
+      "num_chunks": "Num chunks argument for local_shard_size_and_offset.",
+      "rank": "Rank argument for local_shard_size_and_offset."
+    },
+    "returns": "tuple[~_RankTypeT, ~_RankTypeT]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types.Shard.local_shard_size_and_offset) or 'distributed.tensor.placement_types.Shard.local_shard_size_and_offset(curr_local_size, num_chunks, rank)\\nGiven the size of the current local tensor (which may already be sharded on some dimensions), computes the new local shard size and offset given the desired number of chunks (num_chunks is generally equal to the…\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Shard.local_shard_size_and_offset')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types.Shard.local_shard_size_and_offset')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types._MaskPartial": {
+    "signature": "distributed.tensor.placement_types._MaskPartial(reduce_op=None, mask_buffer=None, offset_shape=None, offset_dim=0, *args, **kwargs)",
+    "description": "A partial mask placement devised for rowwise sharded embedding op, where we need to mask and adjust the indices to the local embedding shard, embedding masking is a special type of the Partial placement",
+    "parameters": {
+      "reduce_op": "Reduce op argument for _MaskPartial.",
+      "mask_buffer": "Mask buffer argument for _MaskPartial.",
+      "offset_shape": "Offset shape argument for _MaskPartial.",
+      "offset_dim": "Offset dim argument for _MaskPartial.",
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword options."
+    },
+    "returns": "distributed.tensor.placement_types._MaskPartial",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.placement_types.Partial",
+      "torch.distributed.tensor.placement_types.Placement"
+    ],
+    "resultType": "torch.distributed.tensor.placement_types._MaskPartial",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types._MaskPartial) or 'distributed.tensor.placement_types._MaskPartial(reduce_op=None, mask_buffer=None, offset_shape=None, offset_dim=0, *args, **kwargs)\\nA partial mask placement devised for rowwise sharded embedding op, where we need to mask and adjust the indices to the local embedding shard, embedding masking is a special type of the Partial placement\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._MaskPartial')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._MaskPartial')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types._MaskPartial.mask_buffer": {
+    "signature": "distributed.tensor.placement_types._MaskPartial.mask_buffer",
+    "description": "PyTorch attribute mask_buffer in torch.distributed.tensor.placement_types._MaskPartial.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(torch.distributed.tensor.placement_types._MaskPartial.mask_buffer)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._MaskPartial.mask_buffer')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types._MaskPartial.offset_dim": {
+    "signature": "distributed.tensor.placement_types._MaskPartial.offset_dim",
+    "description": "PyTorch attribute offset_dim in torch.distributed.tensor.placement_types._MaskPartial.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(torch.distributed.tensor.placement_types._MaskPartial.offset_dim)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._MaskPartial.offset_dim')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types._MaskPartial.offset_shape": {
+    "signature": "distributed.tensor.placement_types._MaskPartial.offset_shape",
+    "description": "PyTorch attribute offset_shape in torch.distributed.tensor.placement_types._MaskPartial.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(torch.distributed.tensor.placement_types._MaskPartial.offset_shape)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._MaskPartial.offset_shape')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types._StridedShard": {
+    "signature": "distributed.tensor.placement_types._StridedShard(dim, *, split_factor=1, sf=None)",
+    "description": "_StridedShard was originally introduced to support 2D FSDP2 + TP sharding where the tensor is sharded on the TP mesh dimension first, then sharded on the FSDP mesh dimension.",
+    "parameters": {
+      "dim": "Dimension to operate on. Negative indices count from the last dimension.",
+      "split_factor": "Split factor argument for _StridedShard.",
+      "sf": "Sf argument for _StridedShard."
+    },
+    "returns": "distributed.tensor.placement_types._StridedShard",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.distributed.tensor.placement_types.Placement"
+    ],
+    "resultType": "torch.distributed.tensor.placement_types._StridedShard",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types._StridedShard) or 'distributed.tensor.placement_types._StridedShard(dim, *, split_factor=1, sf=None)\\n_StridedShard was originally introduced to support 2D FSDP2 + TP sharding where the tensor is sharded on the TP mesh dimension first, then sharded on the FSDP mesh dimension.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._StridedShard')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._StridedShard')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types._StridedShard.local_shard_size_and_offset": {
+    "signature": "distributed.tensor.placement_types._StridedShard.local_shard_size_and_offset(curr_local_size, num_chunks, rank, offset_mode=...)",
+    "description": "Compute the local shard size and offset(s) for a _StridedShard placement.",
+    "parameters": {
+      "curr_local_size": "The current size of the tensor dimension to be sharded.",
+      "num_chunks": "Number of chunks to split the dimension into (typically the mesh dimension size).",
+      "rank": "The rank index to compute the shard for.",
+      "offset_mode": "Controls offset materialization. FIRST returns only the first offset as an int, ALL returns all offsets as a list, and NONE skips offset materialization. Defaults to FIRST."
+    },
+    "returns": "tuple[int, list[int] | int | None]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(inspect.getdoc(torch.distributed.tensor.placement_types._StridedShard.local_shard_size_and_offset) or 'distributed.tensor.placement_types._StridedShard.local_shard_size_and_offset(curr_local_size, num_chunks, rank, offset_mode=...)\\nCompute the local shard size and offset(s) for a _StridedShard placement.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._StridedShard.local_shard_size_and_offset')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._StridedShard.local_shard_size_and_offset')",
+    "inspection": true
+  },
+  "distributed.tensor.placement_types._StridedShard.split_factor": {
+    "signature": "distributed.tensor.placement_types._StridedShard.split_factor",
+    "description": "PyTorch attribute split_factor in torch.distributed.tensor.placement_types._StridedShard.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor.placement_types\n    print(torch.distributed.tensor.placement_types._StridedShard.split_factor)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.placement_types._StridedShard.split_factor')",
+    "inspection": true
+  },
+  "distributed.tensor.rand": {
+    "signature": "distributed.tensor.rand(*size, requires_grad=False, dtype=None, layout=torch.strided, device_mesh=None, placements=None)",
+    "description": "Returns a DTensor filled with random numbers from a uniform distribution on the interval [0, 1). The shape of the tensor is defined by the variable argument size.",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output DTensor. Can be a variable number of arguments or a collection like a list or tuple. E.g.: ones(1,2,3..) or ones([1,2,3..]) or ones((1,2,3..))",
+      "requires_grad": "If autograd should record operations on the returned DTensor. Default: False.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device_mesh": "DeviceMesh type, contains the mesh info of ranks.",
+      "placements": "a sequence of Placement type: Shard, Replicate"
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.rand) or 'distributed.tensor.rand(*size, requires_grad=False, dtype=None, layout=torch.strided, device_mesh=None, placements=None)\\nReturns a DTensor filled with random numbers from a uniform distribution on the interval [0, 1). The shape of the tensor is defined by the variable argument size.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.rand')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.rand')",
+    "inspection": true
+  },
+  "distributed.tensor.randn": {
+    "signature": "distributed.tensor.randn(*size, requires_grad=False, dtype=None, layout=torch.strided, device_mesh=None, placements=None)",
+    "description": "Returns a DTensor filled with random numbers from a normal distribution with mean 0 and variance 1. The shape of the tensor is defined by the variable argument size.",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output DTensor. Can be a variable number of arguments or a collection like a list or tuple. E.g.: ones(1,2,3..) or ones([1,2,3..]) or ones((1,2,3..))",
+      "requires_grad": "If autograd should record operations on the returned DTensor. Default: False.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device_mesh": "DeviceMesh type, contains the mesh info of ranks.",
+      "placements": "a sequence of Placement type: Shard, Replicate"
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.randn) or 'distributed.tensor.randn(*size, requires_grad=False, dtype=None, layout=torch.strided, device_mesh=None, placements=None)\\nReturns a DTensor filled with random numbers from a normal distribution with mean 0 and variance 1. The shape of the tensor is defined by the variable argument size.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.randn')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.randn')",
+    "inspection": true
+  },
+  "distributed.tensor.zeros": {
+    "signature": "distributed.tensor.zeros(*size, requires_grad=False, dtype=None, layout=torch.strided, device_mesh=None, placements=None)",
+    "description": "Returns a DTensor filled with the scalar value 0.",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output DTensor. Can be a variable number of arguments or a collection like a list or tuple. E.g.: zeros(1,2,3..) or zeros([1,2,3..]) or zeros((1,2,3..))",
+      "requires_grad": "If autograd should record operations on the returned DTensor. Default: False.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device_mesh": "DeviceMesh type, contains the mesh info of ranks",
+      "placements": "a sequence of Placement type: Shard, Replicate"
+    },
+    "returns": "distributed.tensor.DTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.tensor\n    print(inspect.getdoc(torch.distributed.tensor.zeros) or 'distributed.tensor.zeros(*size, requires_grad=False, dtype=None, layout=torch.strided, device_mesh=None, placements=None)\\nReturns a DTensor filled with the scalar value 0.\\nhttps://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.zeros')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed/tensor.html#torch.distributed.tensor.zeros')",
+    "inspection": true
+  }
+}

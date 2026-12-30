@@ -1,0 +1,95 @@
+{
+  "ExcelFile.book": {
+    "signature": "ExcelFile.book",
+    "description": "Gets the Excel workbook.",
+    "returns": "Excel Workbook",
+    "parameters": {},
+    "note": "Workbook is the top-level container for all document information.",
+    "attribute": true,
+    "example": "import pandas as pd\nfrom io import BytesIO\nbuf = BytesIO()\npd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).to_excel(buf, index=False)\nbuf.seek(0)\nbook = pd.ExcelFile(buf)\nprint(book.book)",
+    "playground": {
+      "template": "import pandas as pd\nfrom io import BytesIO\nbuf = BytesIO()\npd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).to_excel(buf, index=False)\nbuf.seek(0)\nbook = pd.ExcelFile(buf)\nprint(book.book)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "ExcelFile.parse": {
+    "signature": "ExcelFile.parse(sheet_name=0, header=0, names=None, index_col=None, usecols=None, converters=None, true_values=None, false_values=None, skiprows=None, nrows=None, na_values=None, parse_dates=False, date_format=None, thousands=None, comment=None, skipfooter=0, dtype_backend=..., **kwds)",
+    "description": "Parse specified sheet(s) into a DataFrame.",
+    "returns": "DataFrame or dict of DataFrames",
+    "parameters": {
+      "sheet_name": "Strings are used for sheet names.",
+      "header": "Row (0-indexed) to use for the column labels of the parsed DataFrame. If a list of integers is passed those row positions will be combined into a MultiIndex. Use None if there is no header.",
+      "names": "List of column names to use. If file contains no header row, then you should explicitly pass header=None.",
+      "index_col": "Column (0-indexed) to use as the row labels of the DataFrame.",
+      "usecols": "* If None, then parse all columns.",
+      "converters": "Dict of functions for converting values in certain columns.",
+      "true_values": "Values to consider as True.",
+      "false_values": "Values to consider as False.",
+      "skiprows": "Line numbers to skip (0-indexed) or number of lines to skip (int) at the start of the file.",
+      "nrows": "Number of rows to parse.",
+      "na_values": "Additional strings to recognize as NA/NaN. If dict passed, specific per-column NA values.",
+      "parse_dates": "The behavior is as follows: * bool.",
+      "date_format": "If used in conjunction with parse_dates, will parse dates according to this format. For anything more complex, please read in as object and then apply to_datetime as-needed.",
+      "thousands": "Thousands separator for parsing string columns to numeric.",
+      "comment": "Comments out remainder of line. Pass a character or characters to this argument to indicate comments in the input file. Any data between the comment string and the end of the current line is ignored.",
+      "skipfooter": "Rows at the end to skip (0-indexed).",
+      "dtype_backend": "Back-end data type applied to the resultant DataFrame (still experimental).",
+      "kwds": "Arbitrary keyword arguments passed to excel engine."
+    },
+    "note": "Equivalent to read_excel(ExcelFile, ...) See the read_excel docstring for more info on accepted parameters.",
+    "example": "import pandas as pd\nfrom io import BytesIO\nbuf = BytesIO()\npd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).to_excel(buf, index=False)\nbuf.seek(0)\nbook = pd.ExcelFile(buf)\nprint(book.parse())",
+    "playground": {
+      "template": "import pandas as pd\nfrom io import BytesIO\nbuf = BytesIO()\npd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).to_excel(buf, index=False)\nbuf.seek(0)\nbook = pd.ExcelFile(buf)\nprint(book.parse())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "ExcelFile.sheet_names": {
+    "signature": "ExcelFile.sheet_names",
+    "description": "Names of the sheets in the document.",
+    "returns": "list of str",
+    "parameters": {},
+    "note": "This is particularly useful for loading a specific sheet into a DataFrame when you do not know the sheet names beforehand.",
+    "attribute": true,
+    "example": "import pandas as pd\nfrom io import BytesIO\nbuf = BytesIO()\npd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).to_excel(buf, index=False)\nbuf.seek(0)\nbook = pd.ExcelFile(buf)\nprint(book.sheet_names)",
+    "playground": {
+      "template": "import pandas as pd\nfrom io import BytesIO\nbuf = BytesIO()\npd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).to_excel(buf, index=False)\nbuf.seek(0)\nbook = pd.ExcelFile(buf)\nprint(book.sheet_names)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  }
+}

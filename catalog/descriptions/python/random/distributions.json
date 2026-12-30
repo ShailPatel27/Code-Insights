@@ -1,0 +1,519 @@
+{
+  "uniform": {
+    "signature": "uniform(a, b)",
+    "description": "Draw a uniformly distributed value between two endpoints.",
+    "returns": "float",
+    "parameters": {
+      "a": "First endpoint.",
+      "b": "Second endpoint."
+    },
+    "note": "Floating-point rounding determines whether the second endpoint can occur. Reversed endpoints are allowed.",
+    "example": "import random\nrandom.seed(42)\nprint(random.uniform(1, 6))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.uniform({{lo}}, {{hi}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "lo",
+          "label": "First endpoint",
+          "default": 1,
+          "type": "integer"
+        },
+        {
+          "name": "hi",
+          "label": "Second endpoint",
+          "default": 6,
+          "type": "integer"
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "4.197133992289419"
+  },
+  "triangular": {
+    "signature": "triangular(low=0.0, high=1.0, mode=None)",
+    "description": "Draw a value from a triangular distribution with a specified peak.",
+    "returns": "float",
+    "parameters": {
+      "low": "Lower bound, default 0.",
+      "high": "Upper bound, default 1.",
+      "mode": "Most likely value between the bounds."
+    },
+    "note": "Omitting mode places the peak halfway between the endpoints.",
+    "example": "import random\nrandom.seed(42)\nprint(random.triangular(1, 6, 4))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.triangular({{lo}}, {{hi}}, {{mode}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "lo",
+          "label": "First endpoint",
+          "default": 1,
+          "type": "integer"
+        },
+        {
+          "name": "hi",
+          "label": "Second endpoint",
+          "default": 6,
+          "type": "integer"
+        },
+        {
+          "name": "mode",
+          "label": "Peak",
+          "default": 4,
+          "type": "integer"
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "4.101123485999903"
+  },
+  "binomialvariate": {
+    "signature": "binomialvariate(n=1, p=0.5)",
+    "description": "Count successes in n independent trials with the same probability.",
+    "returns": "int",
+    "parameters": {
+      "n": "Nonnegative integer number of trials.",
+      "p": "Per-trial probability of success from 0 to 1."
+    },
+    "note": "Available from Python 3.12. The expected number of successes is n times p.",
+    "example": "import random\nrandom.seed(42)\nif hasattr(random, \"binomialvariate\"):\n    print(random.binomialvariate(10, 0.5))\nelse:\n    print(\"Requires Python 3.12 or later\")",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nif hasattr(random, \"binomialvariate\"):\n    print(random.binomialvariate({{trials}}, {{prob}}))\nelse:\n    print(\"Requires Python 3.12 or later\")",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "trials",
+          "label": "Trials",
+          "default": 10,
+          "type": "select",
+          "options": [
+            1,
+            5,
+            10,
+            20,
+            100
+          ]
+        },
+        {
+          "name": "prob",
+          "label": "Success probability",
+          "default": 0.5,
+          "type": "select",
+          "options": [
+            0,
+            0.25,
+            0.5,
+            0.75,
+            1
+          ]
+        }
+      ]
+    },
+    "resultType": "int"
+  },
+  "betavariate": {
+    "signature": "betavariate(alpha, beta)",
+    "description": "Draw a proportion between 0 and 1 from a beta distribution.",
+    "returns": "float",
+    "parameters": {
+      "alpha": "Positive first shape parameter, controlling behavior near zero.",
+      "beta": "Positive second shape parameter, controlling behavior near one."
+    },
+    "note": "Equal shape parameters give a symmetric distribution around 0.5.",
+    "example": "import random\nrandom.seed(42)\nprint(random.betavariate(2, 3))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.betavariate({{alpha}}, {{beta}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "alpha",
+          "label": "Alpha",
+          "default": 2,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "name": "beta",
+          "label": "Beta",
+          "default": 3,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "0.19393072669653844"
+  },
+  "gammavariate": {
+    "signature": "gammavariate(alpha, beta)",
+    "description": "Draw a positive value from a gamma distribution.",
+    "returns": "float",
+    "parameters": {
+      "alpha": "Positive shape parameter.",
+      "beta": "Positive scale parameter, the reciprocal of the rate."
+    },
+    "note": "Python uses a scale parameter here. The mean is alpha times beta.",
+    "example": "import random\nrandom.seed(42)\nprint(random.gammavariate(2, 3))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.gammavariate({{alpha}}, {{beta}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "alpha",
+          "label": "Alpha",
+          "default": 2,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "name": "beta",
+          "label": "Beta",
+          "default": 3,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "3.4286297581052714"
+  },
+  "expovariate": {
+    "signature": "expovariate(lambd=1.0)",
+    "description": "Draw an exponentially distributed value, often used to model waiting times.",
+    "returns": "float",
+    "parameters": {
+      "lambd": "Nonzero rate, equal to the reciprocal of the desired mean."
+    },
+    "note": "A negative rate produces nonpositive values. Python 3.12 added the default rate of 1.",
+    "example": "import random\nrandom.seed(42)\nprint(random.expovariate(2))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.expovariate({{rate}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "rate",
+          "label": "Rate",
+          "default": 2,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "0.5100301436374005"
+  },
+  "gauss": {
+    "signature": "gauss(mu=0.0, sigma=1.0)",
+    "description": "Draw a value from a normal distribution with a chosen mean and standard deviation.",
+    "returns": "float",
+    "parameters": {
+      "mu": "Mean of the underlying normal distribution.",
+      "sigma": "Standard deviation of the underlying normal distribution."
+    },
+    "note": "Simultaneous calls on one generator can return the same cached value. Use separate instances per thread or normalvariate.",
+    "example": "import random\nrandom.seed(42)\nprint(random.gauss(0, 1))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.gauss({{mean}}, {{sd}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "mean",
+          "label": "Mean",
+          "default": 0,
+          "type": "integer"
+        },
+        {
+          "name": "sd",
+          "label": "Standard deviation",
+          "default": 1,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "-0.14409032957792836"
+  },
+  "normalvariate": {
+    "signature": "normalvariate(mu=0.0, sigma=1.0)",
+    "description": "Draw a value from a normal distribution with a chosen mean and standard deviation.",
+    "returns": "float",
+    "parameters": {
+      "mu": "Mean of the underlying normal distribution.",
+      "sigma": "Standard deviation of the underlying normal distribution."
+    },
+    "note": "This alternative to gauss avoids its shared cached sample. Python 3.11 added defaults for both arguments.",
+    "example": "import random\nrandom.seed(42)\nprint(random.normalvariate(0, 1))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.normalvariate({{mean}}, {{sd}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "mean",
+          "label": "Mean",
+          "default": 0,
+          "type": "integer"
+        },
+        {
+          "name": "sd",
+          "label": "Standard deviation",
+          "default": 1,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "0.2453263417078634"
+  },
+  "lognormvariate": {
+    "signature": "lognormvariate(mu, sigma)",
+    "description": "Exponentiate a normal draw to obtain a log-normal value.",
+    "returns": "float",
+    "parameters": {
+      "mu": "Mean of the underlying normal distribution.",
+      "sigma": "Standard deviation of the underlying normal distribution."
+    },
+    "note": "The parameters describe the natural logarithm of the result. The result itself is positive.",
+    "example": "import random\nrandom.seed(42)\nprint(random.lognormvariate(0, 1))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.lognormvariate({{mean}}, {{sd}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "mean",
+          "label": "Mean",
+          "default": 0,
+          "type": "integer"
+        },
+        {
+          "name": "sd",
+          "label": "Standard deviation",
+          "default": 1,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "1.2780383223662806"
+  },
+  "paretovariate": {
+    "signature": "paretovariate(alpha)",
+    "description": "Draw a Pareto-distributed value with minimum 1.",
+    "returns": "float",
+    "parameters": {
+      "alpha": "Positive shape parameter controlling the tail."
+    },
+    "note": "Smaller shape values make very large draws more likely. The mean is infinite when alpha is at most 1.",
+    "example": "import random\nrandom.seed(42)\nprint(random.paretovariate(2))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.paretovariate({{alpha}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "alpha",
+          "label": "Alpha",
+          "default": 2,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "1.6653413936364148"
+  },
+  "weibullvariate": {
+    "signature": "weibullvariate(alpha, beta)",
+    "description": "Draw a value from a Weibull distribution, commonly used for lifetimes.",
+    "returns": "float",
+    "parameters": {
+      "alpha": "Positive scale parameter in the units of the result.",
+      "beta": "Positive shape parameter controlling how the failure rate changes over time."
+    },
+    "note": "A shape of 1 gives an exponential distribution with mean alpha.",
+    "example": "import random\nrandom.seed(42)\nprint(random.weibullvariate(2, 3))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.weibullvariate({{alpha}}, {{beta}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "alpha",
+          "label": "Alpha",
+          "default": 2,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "name": "beta",
+          "label": "Beta",
+          "default": 3,
+          "type": "select",
+          "options": [
+            0.5,
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "2.0132850827439657"
+  },
+  "vonmisesvariate": {
+    "signature": "vonmisesvariate(mu, kappa)",
+    "description": "Draw an angle in radians from a circular distribution.",
+    "returns": "float",
+    "parameters": {
+      "mu": "Center angle in radians.",
+      "kappa": "Nonnegative concentration. Larger values cluster draws more tightly around mu."
+    },
+    "note": "With zero concentration the angle is uniform over a full turn.",
+    "example": "import random\nrandom.seed(42)\nprint(random.vonmisesvariate(1.5, 2))",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.vonmisesvariate({{angle}}, {{concentration}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        },
+        {
+          "name": "angle",
+          "label": "Center in radians",
+          "default": 1.5,
+          "type": "number"
+        },
+        {
+          "name": "concentration",
+          "label": "Concentration",
+          "default": 2,
+          "type": "select",
+          "options": [
+            0,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "resultType": "float",
+    "output": "0.4915906794915914"
+  }
+}

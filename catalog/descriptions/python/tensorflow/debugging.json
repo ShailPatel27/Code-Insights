@@ -1,0 +1,637 @@
+{
+  "debugging.Assert": {
+    "signature": "debugging.Assert(condition, data, summarize=None, name=None)",
+    "description": "Asserts that the given condition is true.",
+    "returns": "assert_op: An Operation that, when executed, raises a",
+    "parameters": {
+      "condition": "The condition to evaluate.",
+      "data": "The tensors to print out when condition is false.",
+      "summarize": "Print this many entries of each tensor.",
+      "name": "A name for this operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.Assert) or 'debugging.Assert(condition, data, summarize=None, name=None)\\nAsserts that the given condition is true.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_all_finite": {
+    "signature": "debugging.assert_all_finite(x, message, name=None)",
+    "description": "Assert that the tensor does not contain any NaN's or Inf's.",
+    "returns": "Same tensor as x.",
+    "parameters": {
+      "x": "Tensor to check.",
+      "message": "Message to log on failure.",
+      "name": "A name for this operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_all_finite(x, \"Nonfinite\"))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_all_finite(x, \"Nonfinite\"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.assert_equal": {
+    "signature": "debugging.assert_equal(x, y, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x == y holds element-wise.",
+    "returns": "Op that raises InvalidArgumentError if x == y is False. This can",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "y": "Numeric Tensor, same dtype as and broadcastable to x.",
+      "message": "A string to prefix to the default message. (optional)",
+      "summarize": "Print this many entries of each tensor. (optional)",
+      "name": "A name for this operation (optional). Defaults to \"assert_equal\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_equal(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_equal(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.assert_greater": {
+    "signature": "debugging.assert_greater(x, y, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x > y holds element-wise.",
+    "returns": "Op that raises InvalidArgumentError if x > y is False. This can",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "y": "Numeric Tensor, same dtype as and broadcastable to x.",
+      "message": "A string to prefix to the default message. (optional)",
+      "summarize": "Print this many entries of each tensor. (optional)",
+      "name": "A name for this operation (optional). Defaults to \"assert_greater\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_greater) or 'debugging.assert_greater(x, y, message=None, summarize=None, name=None)\\nAssert the condition x > y holds element-wise.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_greater_equal": {
+    "signature": "debugging.assert_greater_equal(x, y, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x >= y holds element-wise.",
+    "returns": "Op that raises InvalidArgumentError if x >= y is False. This can",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "y": "Numeric Tensor, same dtype as and broadcastable to x.",
+      "message": "A string to prefix to the default message. (optional)",
+      "summarize": "Print this many entries of each tensor. (optional)",
+      "name": "A name for this operation (optional). Defaults to \"assert_greater_equal\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_greater_equal(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_greater_equal(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.assert_integer": {
+    "signature": "debugging.assert_integer(x, message=None, name=None)",
+    "description": "Assert that x is of integer dtype.",
+    "returns": "Depends on input",
+    "parameters": {
+      "x": "A Tensor.",
+      "message": "A string to prefix to the default message.",
+      "name": "A name for this operation (optional). Defaults to \"assert_integer\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_integer) or 'debugging.assert_integer(x, message=None, name=None)\\nAssert that x is of integer dtype.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_less": {
+    "signature": "debugging.assert_less(x, y, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x < y holds element-wise.",
+    "returns": "Op that raises InvalidArgumentError if x < y is False. This can",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "y": "Numeric Tensor, same dtype as and broadcastable to x.",
+      "message": "A string to prefix to the default message. (optional)",
+      "summarize": "Print this many entries of each tensor. (optional)",
+      "name": "A name for this operation (optional). Defaults to \"assert_less\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_less) or 'debugging.assert_less(x, y, message=None, summarize=None, name=None)\\nAssert the condition x < y holds element-wise.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_less_equal": {
+    "signature": "debugging.assert_less_equal(x, y, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x <= y holds element-wise.",
+    "returns": "Op that raises InvalidArgumentError if x <= y is False. This can",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "y": "Numeric Tensor, same dtype as and broadcastable to x.",
+      "message": "A string to prefix to the default message. (optional)",
+      "summarize": "Print this many entries of each tensor. (optional)",
+      "name": "A name for this operation (optional). Defaults to \"assert_less_equal\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_less_equal(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_less_equal(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.assert_near": {
+    "signature": "debugging.assert_near(x, y, rtol=None, atol=None, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x and y are close element-wise.",
+    "returns": "Op that raises InvalidArgumentError if x and y are not close enough.",
+    "parameters": {
+      "x": "Float or complex Tensor.",
+      "y": "Float or complex Tensor, same dtype as and broadcastable to x.",
+      "rtol": "Tensor. Same dtype as, and broadcastable to, x. The relative tolerance. Default is 10 * eps.",
+      "atol": "Tensor. Same dtype as, and broadcastable to, x. The absolute tolerance. Default is 10 * eps.",
+      "message": "A string to prefix to the default message.",
+      "summarize": "Print this many entries of each tensor.",
+      "name": "A name for this operation (optional). Defaults to \"assert_near\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_near(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_near(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.assert_negative": {
+    "signature": "debugging.assert_negative(x, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x < 0 holds element-wise.",
+    "returns": "Op raising InvalidArgumentError unless x is all negative. This can be",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "message": "A string to prefix to the default message.",
+      "summarize": "Print this many entries of each tensor.",
+      "name": "A name for this operation (optional). Defaults to \"assert_negative\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_negative) or 'debugging.assert_negative(x, message=None, summarize=None, name=None)\\nAssert the condition x < 0 holds element-wise.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_non_negative": {
+    "signature": "debugging.assert_non_negative(x, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x >= 0 holds element-wise.",
+    "returns": "Op raising InvalidArgumentError unless x is all non-negative. This can",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "message": "A string to prefix to the default message.",
+      "summarize": "Print this many entries of each tensor.",
+      "name": "A name for this operation (optional). Defaults to \"assert_non_negative\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_non_negative(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_non_negative(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.assert_non_positive": {
+    "signature": "debugging.assert_non_positive(x, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x <= 0 holds element-wise.",
+    "returns": "Op raising InvalidArgumentError unless x is all non-positive. This can",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "message": "A string to prefix to the default message.",
+      "summarize": "Print this many entries of each tensor.",
+      "name": "A name for this operation (optional). Defaults to \"assert_non_positive\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_non_positive) or 'debugging.assert_non_positive(x, message=None, summarize=None, name=None)\\nAssert the condition x <= 0 holds element-wise.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_none_equal": {
+    "signature": "debugging.assert_none_equal(x, y, summarize=None, message=None, name=None)",
+    "description": "Assert the condition x != y holds element-wise.",
+    "returns": "Op that raises InvalidArgumentError if x != y is False. This can",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "y": "Numeric Tensor, same dtype as and broadcastable to x.",
+      "summarize": "Print this many entries of each tensor. (optional)",
+      "message": "A string to prefix to the default message. (optional)",
+      "name": "A name for this operation (optional). Defaults to \"assert_none_equal\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_none_equal) or 'debugging.assert_none_equal(x, y, summarize=None, message=None, name=None)\\nAssert the condition x != y holds element-wise.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_positive": {
+    "signature": "debugging.assert_positive(x, message=None, summarize=None, name=None)",
+    "description": "Assert the condition x > 0 holds element-wise.",
+    "returns": "Op raising InvalidArgumentError unless x is all positive. This can be",
+    "parameters": {
+      "x": "Numeric Tensor.",
+      "message": "A string to prefix to the default message.",
+      "summarize": "Print this many entries of each tensor.",
+      "name": "A name for this operation (optional). Defaults to \"assert_positive\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_positive(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_positive(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.assert_proper_iterable": {
+    "signature": "debugging.assert_proper_iterable(values)",
+    "description": "Static assert that values is a \"proper\" iterable.",
+    "returns": "Depends on input",
+    "parameters": {
+      "values": "Object to be checked."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_proper_iterable) or 'debugging.assert_proper_iterable(values)\\nStatic assert that values is a \"proper\" iterable.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_rank": {
+    "signature": "debugging.assert_rank(x, rank, message=None, name=None)",
+    "description": "Assert that x has rank equal to rank.",
+    "returns": "Op raising InvalidArgumentError unless x has specified rank.",
+    "parameters": {
+      "x": "Tensor.",
+      "rank": "Scalar integer Tensor.",
+      "message": "A string to prefix to the default message.",
+      "name": "A name for this operation (optional). Defaults to \"assert_rank\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_rank(x, 2))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_rank(x, 2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.assert_rank_at_least": {
+    "signature": "debugging.assert_rank_at_least(x, rank, message=None, name=None)",
+    "description": "Assert that x has rank of at least rank.",
+    "returns": "Op raising InvalidArgumentError unless x has specified rank or higher.",
+    "parameters": {
+      "x": "Tensor.",
+      "rank": "Scalar integer Tensor.",
+      "message": "A string to prefix to the default message.",
+      "name": "A name for this operation (optional). Defaults to \"assert_rank_at_least\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_rank_at_least) or 'debugging.assert_rank_at_least(x, rank, message=None, name=None)\\nAssert that x has rank of at least rank.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_rank_in": {
+    "signature": "debugging.assert_rank_in(x, ranks, message=None, name=None)",
+    "description": "Assert that x has a rank in ranks.",
+    "returns": "Op raising InvalidArgumentError unless rank of x is in ranks.",
+    "parameters": {
+      "x": "Tensor.",
+      "ranks": "Iterable of scalar Tensor objects.",
+      "message": "A string to prefix to the default message.",
+      "name": "A name for this operation (optional). Defaults to \"assert_rank_in\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_rank_in) or 'debugging.assert_rank_in(x, ranks, message=None, name=None)\\nAssert that x has a rank in ranks.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_same_float_dtype": {
+    "signature": "debugging.assert_same_float_dtype(tensors=None, dtype=None)",
+    "description": "Validate and return float type based on tensors and dtype.",
+    "returns": "Validated type.",
+    "parameters": {
+      "tensors": "Tensors of input values. Can include None elements, which will be ignored.",
+      "dtype": "Expected type."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_same_float_dtype) or 'debugging.assert_same_float_dtype(tensors=None, dtype=None)\\nValidate and return float type based on tensors and dtype.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_scalar": {
+    "signature": "debugging.assert_scalar(tensor, message=None, name=None)",
+    "description": "Asserts that the given tensor is a scalar.",
+    "returns": "Depends on input",
+    "parameters": {
+      "tensor": "A Tensor.",
+      "message": "A string to prefix to the default message.",
+      "name": "A name for this operation. Defaults to \"assert_scalar\""
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.assert_scalar) or 'debugging.assert_scalar(tensor, message=None, name=None)\\nAsserts that the given tensor is a scalar.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.assert_shapes": {
+    "signature": "debugging.assert_shapes(shapes, data=None, summarize=None, message=None, name=None)",
+    "description": "Assert tensor shapes and dimension size relationships between tensors.",
+    "returns": "Depends on input",
+    "parameters": {
+      "shapes": "dictionary with (Tensor to shape) items, or a list of (Tensor, shape) tuples. A shape must be an iterable.",
+      "data": "The tensors to print out if the condition is False. Defaults to error message and first few entries of the violating tensor.",
+      "summarize": "Print this many entries of the tensor.",
+      "message": "A string to prefix to the default message.",
+      "name": "A name for this operation (optional). Defaults to \"assert_shapes\"."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_shapes([(x, (2, 2))]))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_shapes([(x, (2, 2))]))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.assert_type": {
+    "signature": "debugging.assert_type(tensor, tf_type, message=None, name=None)",
+    "description": "Asserts that the given Tensor is of the specified type.",
+    "returns": "Depends on input",
+    "parameters": {
+      "tensor": "A Tensor, SparseTensor or tf.Variable .",
+      "tf_type": "A tensorflow type (dtypes.float32, tf.int64, dtypes.bool, etc).",
+      "message": "A string to prefix to the default message.",
+      "name": "A name for this operation. Defaults to \"assert_type\""
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.assert_type(x, tf.float32))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.assert_type(x, tf.float32))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.check_numerics": {
+    "signature": "debugging.check_numerics(tensor, message, name=None)",
+    "description": "Checks a tensor for NaN and Inf values.",
+    "returns": "Annotated[Any, ~TV_CheckNumerics_T]",
+    "parameters": {
+      "tensor": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64.",
+      "message": "A string. Prefix of the error message.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.debugging.check_numerics(x, \"sample\"))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.debugging.check_numerics(x, \"sample\"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "debugging.disable_check_numerics": {
+    "signature": "debugging.disable_check_numerics()",
+    "description": "Disable the eager/graph unified numerics checking mechanism.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.disable_check_numerics) or 'debugging.disable_check_numerics()\\nDisable the eager/graph unified numerics checking mechanism.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.disable_traceback_filtering": {
+    "signature": "debugging.disable_traceback_filtering()",
+    "description": "Disable filtering out TensorFlow-internal frames in exception stack traces.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.disable_traceback_filtering) or 'debugging.disable_traceback_filtering()\\nDisable filtering out TensorFlow-internal frames in exception stack traces.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.enable_check_numerics": {
+    "signature": "debugging.enable_check_numerics(stack_height_limit=30, path_length_limit=50)",
+    "description": "Enable tensor numerics checking in an eager/graph unified fashion.",
+    "returns": "Depends on input",
+    "parameters": {
+      "stack_height_limit": "Limit to the height of the printed stack trace. Applicable only to ops in tf.functions (graphs).",
+      "path_length_limit": "Limit to the file path included in the printed stack trace. Applicable only to ops in tf.functions (graphs)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.enable_check_numerics) or 'debugging.enable_check_numerics(stack_height_limit=30, path_length_limit=50)\\nEnable tensor numerics checking in an eager/graph unified fashion.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.enable_traceback_filtering": {
+    "signature": "debugging.enable_traceback_filtering()",
+    "description": "Enable filtering out TensorFlow-internal frames in exception stack traces.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.enable_traceback_filtering) or 'debugging.enable_traceback_filtering()\\nEnable filtering out TensorFlow-internal frames in exception stack traces.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.experimental.disable_dump_debug_info": {
+    "signature": "debugging.experimental.disable_dump_debug_info()",
+    "description": "Disable the currently-enabled debugging dumping.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.experimental.disable_dump_debug_info) or 'debugging.experimental.disable_dump_debug_info()\\nDisable the currently-enabled debugging dumping.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.experimental.enable_dump_debug_info": {
+    "signature": "debugging.experimental.enable_dump_debug_info(dump_root, tensor_debug_mode='NO_TENSOR', circular_buffer_size=1000, op_regex=None, tensor_dtypes=None)",
+    "description": "Enable dumping debugging information from a TensorFlow program.",
+    "returns": "A DebugEventsWriter instance used by the dumping callback. The caller",
+    "parameters": {
+      "dump_root": "The directory path where the dumping information will be written.",
+      "tensor_debug_mode": "Debug mode for tensor values, as a string.",
+      "circular_buffer_size": "Size of the circular buffers for execution events.",
+      "op_regex": "Dump data from only the tensors from op types that matches to the regular expression (through Python's re.match()).",
+      "tensor_dtypes": "Dump data from only the tensors of which the specified dtypes."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.experimental.enable_dump_debug_info) or \"debugging.experimental.enable_dump_debug_info(dump_root, tensor_debug_mode='NO_TENSOR', circular_buffer_size=1000, op_regex=None, tensor_dtypes=None)\\nEnable dumping debugging information from a TensorFlow program.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.get_log_device_placement": {
+    "signature": "debugging.get_log_device_placement()",
+    "description": "Get if device placements are logged.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.get_log_device_placement) or 'debugging.get_log_device_placement()\\nGet if device placements are logged.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.is_numeric_tensor": {
+    "signature": "debugging.is_numeric_tensor(tensor)",
+    "description": "Returns True if the elements of tensor are numbers.",
+    "returns": "bool",
+    "parameters": {
+      "tensor": "Tensor argument for is_numeric_tensor."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.is_numeric_tensor) or 'debugging.is_numeric_tensor(tensor)\\nReturns True if the elements of tensor are numbers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.is_traceback_filtering_enabled": {
+    "signature": "debugging.is_traceback_filtering_enabled()",
+    "description": "Check whether traceback filtering is currently enabled.",
+    "returns": "True if traceback filtering is enabled",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.is_traceback_filtering_enabled) or 'debugging.is_traceback_filtering_enabled()\\nCheck whether traceback filtering is currently enabled.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "debugging.set_log_device_placement": {
+    "signature": "debugging.set_log_device_placement(enabled)",
+    "description": "Turns logging for device placement decisions on or off.",
+    "returns": "Depends on input",
+    "parameters": {
+      "enabled": "Whether to enabled device placement logging."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.debugging.set_log_device_placement) or 'debugging.set_log_device_placement(enabled)\\nTurns logging for device placement decisions on or off.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

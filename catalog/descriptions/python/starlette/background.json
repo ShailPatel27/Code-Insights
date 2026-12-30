@@ -1,0 +1,71 @@
+{
+  "background.BackgroundTask": {
+    "signature": "BackgroundTask(func, *args, **kwargs)",
+    "description": "Call a function after the response has been sent.",
+    "returns": "BackgroundTask",
+    "parameters": {
+      "func": "Func (Callable[P, Any]).",
+      "args": "Args (P.args).",
+      "kwargs": "Kwargs (P.kwargs)."
+    },
+    "resultType": "starlette.background.BackgroundTask",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.background import BackgroundTask\nimport asyncio\n\nasync def demo():\n    tasks = BackgroundTask(print, \"Ada\")\n    await tasks()\n\nasyncio.run(demo())",
+    "playground": {
+      "template": "from starlette.background import BackgroundTask\nimport asyncio\n\nasync def demo():\n    tasks = BackgroundTask(print, {{text}})\n    await tasks()\n\nasyncio.run(demo())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "background.BackgroundTasks": {
+    "signature": "BackgroundTasks(tasks=None)",
+    "description": "Run multiple background tasks in order after sending the response.",
+    "returns": "BackgroundTasks",
+    "parameters": {
+      "tasks": "Tasks (Sequence[BackgroundTask] | None)."
+    },
+    "resultType": "starlette.background.BackgroundTasks",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.background import BackgroundTasks\nimport asyncio\n\nasync def demo():\n    tasks = BackgroundTasks()\n    tasks.add_task(print, \"Ada\")\n    await tasks()\n\nasyncio.run(demo())",
+    "playground": {
+      "template": "from starlette.background import BackgroundTasks\nimport asyncio\n\nasync def demo():\n    tasks = BackgroundTasks()\n    tasks.add_task(print, {{text}})\n    await tasks()\n\nasyncio.run(demo())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "background.BackgroundTasks.add_task": {
+    "signature": "BackgroundTasks.add_task(func, *args, **kwargs)",
+    "description": "Queue a callable to run after the response is sent.",
+    "returns": "None",
+    "parameters": {
+      "func": "Func (Callable[P, Any]).",
+      "args": "Args (P.args).",
+      "kwargs": "Kwargs (P.kwargs)."
+    },
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.background import BackgroundTasks\nimport asyncio\n\nasync def demo():\n    tasks = BackgroundTasks()\n    tasks.add_task(print, \"Ada\")\n    await tasks()\n\nasyncio.run(demo())",
+    "playground": {
+      "template": "from starlette.background import BackgroundTasks\nimport asyncio\n\nasync def demo():\n    tasks = BackgroundTasks()\n    tasks.add_task(print, {{text}})\n    await tasks()\n\nasyncio.run(demo())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  }
+}

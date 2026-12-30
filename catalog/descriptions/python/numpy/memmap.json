@@ -1,0 +1,671 @@
+{
+  "memmap.all": {
+    "signature": "memmap.all(axis=None, out=None, keepdims=False, *, where=True)",
+    "description": "Returns True if all elements evaluate to True.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result.",
+      "keepdims": "Keepdims argument for all.",
+      "where": "Where argument for all."
+    },
+    "returns": "ndarray, bool",
+    "note": "Refer to numpy.all for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.all())"
+  },
+  "memmap.any": {
+    "signature": "memmap.any(axis=None, out=None, keepdims=False, *, where=True)",
+    "description": "Returns True if any of the elements of a evaluate to True.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result.",
+      "keepdims": "Keepdims argument for any.",
+      "where": "Where argument for any."
+    },
+    "returns": "bool or ndarray",
+    "note": "Refer to numpy.any for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.any())"
+  },
+  "memmap.argmax": {
+    "signature": "memmap.argmax(axis=None, out=None, *, keepdims=False)",
+    "description": "Return indices of the maximum values along the given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result.",
+      "keepdims": "Keepdims argument for argmax."
+    },
+    "returns": "ndarray of ints",
+    "note": "Refer to numpy.argmax for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.argmax())"
+  },
+  "memmap.argmin": {
+    "signature": "memmap.argmin(axis=None, out=None, *, keepdims=False)",
+    "description": "Return indices of the minimum values along the given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result.",
+      "keepdims": "Keepdims argument for argmin."
+    },
+    "returns": "ndarray of ints",
+    "note": "Refer to numpy.argmin for detailed documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.argmin())"
+  },
+  "memmap.argpartition": {
+    "signature": "memmap.argpartition(kth, /, axis=-1, kind='introselect', order=None, descending=None)",
+    "description": "Returns the indices that would partition this array.",
+    "parameters": {
+      "kth": "Kth argument for argpartition.",
+      "axis": "Dimension along which to operate.",
+      "kind": "Kind argument for argpartition.",
+      "order": "Order argument for argpartition.",
+      "descending": "Descending argument for argpartition."
+    },
+    "returns": "ndarray, int",
+    "note": "Refer to numpy.argpartition for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.argpartition(1))"
+  },
+  "memmap.argsort": {
+    "signature": "memmap.argsort(axis=-1, kind=None, order=None, *, stable=None, descending=None)",
+    "description": "Returns the indices that would sort this array.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "kind": "Kind argument for argsort.",
+      "order": "Order argument for argsort.",
+      "stable": "Stable argument for argsort.",
+      "descending": "Descending argument for argsort."
+    },
+    "returns": "ndarray, int",
+    "note": "Refer to numpy.argsort for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.argsort())"
+  },
+  "memmap.astype": {
+    "signature": "memmap.astype(dtype, order='K', casting='unsafe', subok=True, copy=True)",
+    "description": "Copy of the array, cast to a specified type.",
+    "parameters": {
+      "dtype": "Typecode or data-type to which the array is cast.",
+      "order": "Controls the memory layout order of the result.",
+      "casting": "Controls what kind of data casting may occur.",
+      "subok": "If True, then sub-classes will be passed-through (default), otherwise the returned array will be forced to be a base-class array.",
+      "copy": "By default, astype always returns a newly allocated array. If this is set to false, and the dtype, order, and subok requirements are satisfied, the input array is returned instead of a copy."
+    },
+    "returns": "ndarray",
+    "note": "Check the dtype when precision or integer overflow matters.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.astype(np.float32))"
+  },
+  "memmap.byteswap": {
+    "signature": "memmap.byteswap(inplace=False)",
+    "description": "Swap the bytes of the array elements",
+    "parameters": {
+      "inplace": "If True, swap bytes in-place, default is False."
+    },
+    "returns": "ndarray",
+    "note": "Toggle between low-endian and big-endian data representation by returning a byteswapped array, optionally swapped in-place.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.byteswap())"
+  },
+  "memmap.choose": {
+    "signature": "memmap.choose(choices, out=None, mode='raise')",
+    "description": "Use an index array to construct a new array from a set of choices.",
+    "parameters": {
+      "choices": "Choices argument for choose.",
+      "out": "Destination array for the result.",
+      "mode": "Mode argument for choose."
+    },
+    "returns": "array",
+    "note": "Refer to numpy.choose for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.choose([10, 20, 30, 40, 50]))"
+  },
+  "memmap.clip": {
+    "signature": "memmap.clip(min=None, max=None, out=None, **kwargs)",
+    "description": "Return an array whose values are limited to [min, max]. One of max or min must be given.",
+    "parameters": {
+      "min": "Min argument for clip.",
+      "max": "Max argument for clip.",
+      "out": "Destination array for the result.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.clip for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.clip(1, 3))"
+  },
+  "memmap.compress": {
+    "signature": "memmap.compress(condition, axis=None, out=None)",
+    "description": "Return selected slices of this array along given axis.",
+    "parameters": {
+      "condition": "Condition argument for compress.",
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.compress for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.compress([True, False], axis=0))"
+  },
+  "memmap.conj": {
+    "signature": "memmap.conj()",
+    "description": "Complex-conjugate all elements.",
+    "parameters": {},
+    "returns": "ndarray",
+    "note": "Refer to numpy.conjugate for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.conj())"
+  },
+  "memmap.conjugate": {
+    "signature": "memmap.conjugate()",
+    "description": "Return the complex conjugate, element-wise.",
+    "parameters": {},
+    "returns": "ndarray",
+    "note": "Refer to numpy.conjugate for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.conjugate())"
+  },
+  "memmap.copy": {
+    "signature": "memmap.copy(order='C')",
+    "description": "Return a copy of the array.",
+    "parameters": {
+      "order": "Controls the memory layout of the copy."
+    },
+    "returns": "ndarray",
+    "note": "This function is the preferred method for creating an array copy. The function numpy.copy is similar, but it defaults to using order 'K', and will not pass sub-classes through by default.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.copy())"
+  },
+  "memmap.cumprod": {
+    "signature": "memmap.cumprod(axis=None, dtype=None, out=None)",
+    "description": "Return the cumulative product of the elements along the given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "dtype": "Element type for the result.",
+      "out": "Destination array for the result."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.cumprod for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.cumprod())"
+  },
+  "memmap.cumsum": {
+    "signature": "memmap.cumsum(axis=None, dtype=None, out=None)",
+    "description": "Return the cumulative sum of the elements along the given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "dtype": "Element type for the result.",
+      "out": "Destination array for the result."
+    },
+    "returns": "ndarray.",
+    "note": "Refer to numpy.cumsum for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.cumsum())"
+  },
+  "memmap.diagonal": {
+    "signature": "memmap.diagonal(offset=0, axis1=0, axis2=1)",
+    "description": "Return specified diagonals. In NumPy 1.9 the returned array is a read-only view instead of a copy as in previous NumPy versions. In a future version the read-only restriction will be removed.",
+    "parameters": {
+      "offset": "Offset argument for diagonal.",
+      "axis1": "Axis1 argument for diagonal.",
+      "axis2": "Axis2 argument for diagonal."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.diagonal for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.diagonal())"
+  },
+  "memmap.dot": {
+    "signature": "memmap.dot(other, /, out=None)",
+    "description": "Refer to numpy.dot for full documentation.",
+    "parameters": {
+      "other": "Other argument for dot.",
+      "out": "Destination array for the result."
+    },
+    "returns": "ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.dot(np.array([[4, 1], [1, 3]])))",
+    "playground": {
+      "template": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.dot(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "memmap.dump": {
+    "signature": "memmap.dump(file)",
+    "description": "Dump a pickle of the array to the specified file. The array can be read back with pickle.load or numpy.load.",
+    "parameters": {
+      "file": "A string naming the dump file."
+    },
+    "returns": "None",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import inspect\nimport numpy as np\nprint(inspect.getdoc(np.memmap.dump) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "memmap.dumps": {
+    "signature": "memmap.dumps()",
+    "description": "Returns the pickle of the array as a string. pickle.loads will convert the string back to an array.",
+    "parameters": {
+      "None": "None"
+    },
+    "returns": "bytes",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.dumps())"
+  },
+  "memmap.fill": {
+    "signature": "memmap.fill(value)",
+    "description": "Fill the array with a scalar value.",
+    "parameters": {
+      "value": "All elements of a will be assigned this value."
+    },
+    "returns": "None",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nx.fill(7)\nprint(x)"
+  },
+  "memmap.flatten": {
+    "signature": "memmap.flatten(order='C')",
+    "description": "Return a copy of the array collapsed into one dimension.",
+    "parameters": {
+      "order": "'C' means to flatten in row-major (C-style) order."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.flatten())"
+  },
+  "memmap.flush": {
+    "signature": "memmap.flush()",
+    "description": "Write any changes in the array to the file on disk.",
+    "parameters": {
+      "None": "None"
+    },
+    "returns": "Depends on input",
+    "note": "For further information, see memmap.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nx.flush()\nprint(x)"
+  },
+  "memmap.getfield": {
+    "signature": "memmap.getfield(dtype, offset=0)",
+    "description": "Returns a field of the given array as a certain type.",
+    "parameters": {
+      "dtype": "The data type of the view. The dtype size of the view can not be larger than that of the array itself.",
+      "offset": "Number of bytes to skip before beginning the element view."
+    },
+    "returns": "ndarray",
+    "note": "Check the dtype when precision or integer overflow matters.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.getfield(np.int16))"
+  },
+  "memmap.item": {
+    "signature": "memmap.item(*args)",
+    "description": "Copy an element of an array to a standard Python scalar and return it.",
+    "parameters": {
+      "args": "Additional positional arguments."
+    },
+    "returns": "Standard Python scalar object",
+    "note": "When the data type of a is longdouble or clongdouble, item() returns a scalar array object because there is no available Python scalar that would not lose information.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.item(0))"
+  },
+  "memmap.max": {
+    "signature": "memmap.max(axis=None, out=None, **kwargs)",
+    "description": "Return the maximum along a given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray or scalar",
+    "note": "Refer to numpy.amax for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.max())"
+  },
+  "memmap.mean": {
+    "signature": "memmap.mean(axis=None, dtype=None, out=None, **kwargs)",
+    "description": "Returns the average of the array elements along given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "dtype": "Element type for the result.",
+      "out": "Destination array for the result.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray, see dtype parameter above",
+    "note": "Refer to numpy.mean for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.mean())"
+  },
+  "memmap.min": {
+    "signature": "memmap.min(axis=None, out=None, **kwargs)",
+    "description": "Return the minimum along a given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray or scalar",
+    "note": "Refer to numpy.amin for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.min())"
+  },
+  "memmap.nonzero": {
+    "signature": "memmap.nonzero()",
+    "description": "Return the indices of the elements that are non-zero.",
+    "parameters": {},
+    "returns": "tuple",
+    "note": "Refer to numpy.nonzero for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.nonzero())"
+  },
+  "memmap.partition": {
+    "signature": "memmap.partition(kth, /, axis=-1, kind='introselect', order=None, descending=None)",
+    "description": "Partially sorts the array in such a way that the value of the element in the k-th position is in the position it would be in a sorted array.",
+    "parameters": {
+      "kth": "Element index to partition by.",
+      "axis": "Axis along which to sort. Default is -1, which means sort along the last axis.",
+      "kind": "NumPy currently offers only one selection algorithm, 'introselect', and this parameter provides no additional functionality. Default is None.",
+      "order": "When a is an array with fields defined, this argument specifies which fields to compare first, second, etc.",
+      "descending": "Sort order."
+    },
+    "returns": "None",
+    "note": "See np.partition for notes on the different algorithms.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nx.partition(1)\nprint(x)"
+  },
+  "memmap.prod": {
+    "signature": "memmap.prod(axis=None, dtype=None, out=None, **kwargs)",
+    "description": "Return the product of the array elements over the given axis",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "dtype": "Element type for the result.",
+      "out": "Destination array for the result.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray, see dtype parameter above.",
+    "note": "Refer to numpy.prod for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.prod())"
+  },
+  "memmap.put": {
+    "signature": "memmap.put(indices, values, /, mode='raise')",
+    "description": "Set a.flat[n] = values[n] for all n in indices.",
+    "parameters": {
+      "indices": "Indices argument for put.",
+      "values": "Values argument for put.",
+      "mode": "Mode argument for put."
+    },
+    "returns": "None",
+    "note": "Refer to numpy.put for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nx.put([0], [8])\nprint(x)"
+  },
+  "memmap.ravel": {
+    "signature": "memmap.ravel(order='C')",
+    "description": "Return a flattened array.",
+    "parameters": {
+      "order": "Order argument for ravel."
+    },
+    "returns": "array_like",
+    "note": "Refer to numpy.ravel for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.ravel())"
+  },
+  "memmap.repeat": {
+    "signature": "memmap.repeat(repeats, /, axis=None)",
+    "description": "Repeat elements of an array.",
+    "parameters": {
+      "repeats": "Repeats argument for repeat.",
+      "axis": "Dimension along which to operate."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.repeat for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.repeat(2))"
+  },
+  "memmap.reshape": {
+    "signature": "memmap.reshape(*shape, order='C', copy=None)",
+    "description": "Returns an array containing the same data with a new shape.",
+    "parameters": {
+      "shape": "Shape argument for reshape.",
+      "order": "Order argument for reshape.",
+      "copy": "Copy argument for reshape."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.reshape for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.reshape(4))"
+  },
+  "memmap.resize": {
+    "signature": "memmap.resize(*new_shape, refcheck=True)",
+    "description": "Change shape and size of array in-place.",
+    "parameters": {
+      "new_shape": "Shape of resized array.",
+      "refcheck": "If False, reference count will not be checked. Default is True. See Notes below for more explanation."
+    },
+    "returns": "None",
+    "note": "This reallocates space for the data area if necessary.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nx.resize((4,))\nprint(x)"
+  },
+  "memmap.round": {
+    "signature": "memmap.round(decimals=0, out=None)",
+    "description": "Return a with each element rounded to the given number of decimals.",
+    "parameters": {
+      "decimals": "Decimals argument for round.",
+      "out": "Destination array for the result."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.around for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.round())"
+  },
+  "memmap.searchsorted": {
+    "signature": "memmap.searchsorted(v, /, side='left', sorter=None)",
+    "description": "Find indices where elements of v should be inserted in a to maintain order.",
+    "parameters": {
+      "v": "V argument for searchsorted.",
+      "side": "Side argument for searchsorted.",
+      "sorter": "Sorter argument for searchsorted."
+    },
+    "returns": "int or array of ints",
+    "note": "For full documentation, see numpy.searchsorted.",
+    "example": "import inspect\nimport numpy as np\nprint(inspect.getdoc(np.memmap.searchsorted) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "memmap.setfield": {
+    "signature": "memmap.setfield(val, /, dtype, offset=0)",
+    "description": "Put a value into a specified place in a field defined by a data-type.",
+    "parameters": {
+      "val": "Value to be placed in field.",
+      "dtype": "Data-type of the field in which to place val.",
+      "offset": "The number of bytes into the field at which to place val."
+    },
+    "returns": "None",
+    "note": "Place val into a's field defined by dtype and beginning offset bytes into the field.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nx.setfield(3, np.int16)\nprint(x)"
+  },
+  "memmap.setflags": {
+    "signature": "memmap.setflags(*, write=None, align=None, uic=None)",
+    "description": "Set array flags WRITEABLE, ALIGNED, WRITEBACKIFCOPY, respectively.",
+    "parameters": {
+      "write": "Describes whether or not a can be written to.",
+      "align": "Describes whether or not a is aligned properly for its type.",
+      "uic": "Describes whether or not a is a copy of another \"base\" array."
+    },
+    "returns": "None",
+    "note": "Array flags provide information about how the memory area used for the array is to be interpreted.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nx.setflags(write=False)\nprint(x)"
+  },
+  "memmap.sort": {
+    "signature": "memmap.sort(axis=-1, kind=None, order=None, *, stable=None, descending=None)",
+    "description": "Sort an array in-place. Refer to numpy.sort for full documentation.",
+    "parameters": {
+      "axis": "Axis along which to sort. Default is -1, which means sort along the last axis.",
+      "kind": "Sorting algorithm.",
+      "order": "When a is an array with fields defined, this argument specifies which fields to compare first, second, etc.",
+      "stable": "Sort stability. If True, the returned array will maintain the relative order of a values which compare as equal. If False or None, this is not guaranteed. Internally, this option selects kind='stable'. Default: None.",
+      "descending": "Descending argument for sort."
+    },
+    "returns": "None",
+    "note": "See numpy.sort for notes on the different sorting algorithms.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nx.sort()\nprint(x)"
+  },
+  "memmap.squeeze": {
+    "signature": "memmap.squeeze(axis=None)",
+    "description": "Remove axes of length one from a.",
+    "parameters": {
+      "axis": "Dimension along which to operate."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.squeeze for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.squeeze())"
+  },
+  "memmap.std": {
+    "signature": "memmap.std(axis=None, dtype=None, out=None, ddof=0, **kwargs)",
+    "description": "Returns the standard deviation of the array elements along given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "dtype": "Element type for the result.",
+      "out": "Destination array for the result.",
+      "ddof": "Ddof argument for std.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray, see dtype parameter above.",
+    "note": "Refer to numpy.std for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.std())"
+  },
+  "memmap.sum": {
+    "signature": "memmap.sum(axis=None, dtype=None, out=None, **kwargs)",
+    "description": "Return the sum of the array elements over the given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "dtype": "Element type for the result.",
+      "out": "Destination array for the result.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.sum for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.sum())"
+  },
+  "memmap.swapaxes": {
+    "signature": "memmap.swapaxes(axis1, axis2, /)",
+    "description": "Return a view of the array with axis1 and axis2 interchanged.",
+    "parameters": {
+      "axis1": "Axis1 argument for swapaxes.",
+      "axis2": "Axis2 argument for swapaxes."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.swapaxes for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.swapaxes(0, 1))"
+  },
+  "memmap.take": {
+    "signature": "memmap.take(indices, /, axis=None, out=None, mode='raise')",
+    "description": "Return an array formed from the elements of a at the given indices.",
+    "parameters": {
+      "indices": "Indices argument for take.",
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result.",
+      "mode": "Mode argument for take."
+    },
+    "returns": "ndarray (Ni..., Nj..., Nk...)",
+    "note": "Refer to numpy.take for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.take([0, 2]))"
+  },
+  "memmap.to_device": {
+    "signature": "memmap.to_device(device, /, *, stream=None)",
+    "description": "For Array API compatibility. Since NumPy only supports CPU arrays, this method is a no-op that returns the same array.",
+    "parameters": {
+      "device": "Must be \"cpu\".",
+      "stream": "Currently unsupported."
+    },
+    "returns": "Self",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.to_device(\"cpu\"))"
+  },
+  "memmap.tobytes": {
+    "signature": "memmap.tobytes(order='C')",
+    "description": "Construct Python bytes containing the raw data bytes in the array.",
+    "parameters": {
+      "order": "Controls the memory layout of the bytes object. 'C' means C-order, 'F' means F-order, 'A' (short for *Any*) means 'F' if a is Fortran contiguous, 'C' otherwise. Default is 'C'."
+    },
+    "returns": "bytes",
+    "note": "Constructs Python bytes showing a copy of the raw contents of data memory. The bytes object is produced in C-order by default. This behavior is controlled by the order parameter.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.tobytes())"
+  },
+  "memmap.tofile": {
+    "signature": "memmap.tofile(fid, /, sep='', format='%s')",
+    "description": "Write array to a file as text or binary (default).",
+    "parameters": {
+      "fid": "An open file object, or a string containing a filename.",
+      "sep": "Separator between array items for text output. If \"\" (empty), a binary file is written, equivalent to file.write(a.tobytes()).",
+      "format": "Format string for text file output. Each entry in the array is formatted to text by first converting it to the closest Python type, and then using \"format\" % item."
+    },
+    "returns": "None",
+    "note": "Data is always written in 'C' order, independent of the order of a. The data produced by this method can be recovered using the function fromfile().",
+    "example": "import inspect\nimport numpy as np\nprint(inspect.getdoc(np.memmap.tofile) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "memmap.tolist": {
+    "signature": "memmap.tolist()",
+    "description": "Return the array as an a.ndim-levels deep nested list of Python scalars.",
+    "parameters": {
+      "none": "none"
+    },
+    "returns": "object, or list of object, or list of list of object, or ...",
+    "note": "Return a copy of the array data as a (nested) Python list. Data items are converted to the nearest compatible builtin Python type, via the ~numpy.ndarray.item method.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.tolist())"
+  },
+  "memmap.trace": {
+    "signature": "memmap.trace(offset=0, axis1=0, axis2=1, dtype=None, out=None)",
+    "description": "Return the sum along diagonals of the array.",
+    "parameters": {
+      "offset": "Offset argument for trace.",
+      "axis1": "Axis1 argument for trace.",
+      "axis2": "Axis2 argument for trace.",
+      "dtype": "Element type for the result.",
+      "out": "Destination array for the result."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.trace for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.trace())"
+  },
+  "memmap.transpose": {
+    "signature": "memmap.transpose(*axes)",
+    "description": "Returns a view of the array with axes transposed.",
+    "parameters": {
+      "axes": "* None or no argument: reverses the order of the axes."
+    },
+    "returns": "ndarray",
+    "note": "Refer to numpy.transpose for full documentation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.transpose())"
+  },
+  "memmap.var": {
+    "signature": "memmap.var(axis=None, dtype=None, out=None, ddof=0, **kwargs)",
+    "description": "Returns the variance of the array elements, along given axis.",
+    "parameters": {
+      "axis": "Dimension along which to operate.",
+      "dtype": "Element type for the result.",
+      "out": "Destination array for the result.",
+      "ddof": "Ddof argument for var.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray, see dtype parameter above",
+    "note": "Refer to numpy.var for full documentation.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.var())"
+  },
+  "memmap.view": {
+    "signature": "memmap.view(dtype , type)",
+    "description": "New view of array with the same data.",
+    "parameters": {
+      "dtype": "Data-type descriptor of the returned view, e.g., float32 or int16.",
+      "type": "Type of the returned view, e.g., ndarray or matrix. Again, omission of the parameter results in type preservation."
+    },
+    "returns": "array view",
+    "note": "For a.view(some_dtype), if some_dtype has a different number of bytes per entry than the previous dtype (for example, converting a regular array to a structured array), then the last axis of a must be contiguous.",
+    "example": "import numpy as np\nimport tempfile\nf = tempfile.TemporaryFile()\nf.write(bytes(16))\nf.seek(0)\nx: np.memmap = np.memmap(f, dtype=\"int32\", mode=\"w+\", shape=(2, 2))\nprint(x.view())"
+  }
+}

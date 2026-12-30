@@ -1,0 +1,2054 @@
+{
+  "multiclass.OneVsOneClassifier": {
+    "signature": "multiclass.OneVsOneClassifier(estimator, *, n_jobs=None)",
+    "description": "One-vs-one multiclass strategy.",
+    "returns": "OneVsOneClassifier instance",
+    "parameters": {
+      "estimator": "A regressor or a classifier that implements fit.",
+      "n_jobs": "The number of jobs to use for the computation: the n_classes * ( n_classes - 1) / 2 OVO problems are computed in parallel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.multiclass.OneVsOneClassifier",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nprint(model)"
+  },
+  "multiclass.OneVsOneClassifier.classes_": {
+    "signature": "multiclass.OneVsOneClassifier.classes_",
+    "description": "Array containing labels.",
+    "returns": "numpy array of shape [n_classes]",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.classes_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsOneClassifier.decision_function": {
+    "signature": "multiclass.OneVsOneClassifier.decision_function(X)",
+    "description": "Decision function for the OneVsOneClassifier.",
+    "returns": "Y : array-like of shape (n_samples, n_classes) or (n_samples,)",
+    "parameters": {
+      "X": "Input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.decision_function(X))",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.decision_function(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsOneClassifier.estimators_": {
+    "signature": "multiclass.OneVsOneClassifier.estimators_",
+    "description": "Estimators used for predictions.",
+    "returns": "list of n_classes * (n_classes - 1) / 2 estimators",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.estimators_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.estimators_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsOneClassifier.feature_names_in_": {
+    "signature": "multiclass.OneVsOneClassifier.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nimport inspect\n\ndef read_after_fit(model: OneVsOneClassifier):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(OneVsOneClassifier).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "multiclass.OneVsOneClassifier.fit": {
+    "signature": "multiclass.OneVsOneClassifier.fit(X, y, **fit_params)",
+    "description": "Fit underlying estimators.",
+    "returns": "OneVsOneClassifier instance",
+    "parameters": {
+      "X": "Data.",
+      "y": "Multi-class targets.",
+      "fit_params": "Parameters passed to the estimator.fit method of each sub-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.multiclass.OneVsOneClassifier",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsOneClassifier.get_metadata_routing": {
+    "signature": "multiclass.OneVsOneClassifier.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRouter",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nprint(model.get_metadata_routing())"
+  },
+  "multiclass.OneVsOneClassifier.get_params": {
+    "signature": "multiclass.OneVsOneClassifier.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nprint(model.get_params(deep=False))"
+  },
+  "multiclass.OneVsOneClassifier.n_classes_": {
+    "signature": "multiclass.OneVsOneClassifier.n_classes_",
+    "description": "Number of classes.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_classes_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsOneClassifier.n_features_in_": {
+    "signature": "multiclass.OneVsOneClassifier.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsOneClassifier.pairwise_indices_": {
+    "signature": "multiclass.OneVsOneClassifier.pairwise_indices_",
+    "description": "Indices of samples used when training the estimators. None when estimator's pairwise tag is False.",
+    "returns": "list, length = len(estimators_), or None",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.pairwise_indices_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.pairwise_indices_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsOneClassifier.partial_fit": {
+    "signature": "multiclass.OneVsOneClassifier.partial_fit(X, y, classes=None, **partial_fit_params)",
+    "description": "Partially fit underlying estimators.",
+    "returns": "OneVsOneClassifier instance",
+    "parameters": {
+      "X": "Data.",
+      "y": "Multi-class targets.",
+      "classes": "Classes across all calls to partial_fit.",
+      "partial_fit_params": "Parameters passed to the estimator.partial_fit method of each sub-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.multiclass.OneVsOneClassifier",
+    "inspection": true,
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nimport inspect\nprint(inspect.getdoc(OneVsOneClassifier.partial_fit) or OneVsOneClassifier.partial_fit)"
+  },
+  "multiclass.OneVsOneClassifier.predict": {
+    "signature": "multiclass.OneVsOneClassifier.predict(X)",
+    "description": "Estimate the best class label for each sample in X.",
+    "returns": "y : numpy array of shape [n_samples]",
+    "parameters": {
+      "X": "Data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsOneClassifier.score": {
+    "signature": "multiclass.OneVsOneClassifier.score(X, y, sample_weight=None)",
+    "description": "Return accuracy <accuracy_score> on provided data and labels.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True labels for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsOneClassifier.set_params": {
+    "signature": "multiclass.OneVsOneClassifier.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "OneVsOneClassifier instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.multiclass.OneVsOneClassifier",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nprint(model.set_params())"
+  },
+  "multiclass.OneVsOneClassifier.set_partial_fit_request": {
+    "signature": "multiclass.OneVsOneClassifier.set_partial_fit_request(*, classes='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the partial_fit method.",
+    "returns": "OneVsOneClassifier instance",
+    "parameters": {
+      "classes": "Metadata routing for classes parameter in partial_fit."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.multiclass.OneVsOneClassifier",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_partial_fit_request(classes=True)\n    print(model.get_metadata_routing())"
+  },
+  "multiclass.OneVsOneClassifier.set_score_request": {
+    "signature": "multiclass.OneVsOneClassifier.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "OneVsOneClassifier instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.multiclass.OneVsOneClassifier",
+    "example": "from sklearn.multiclass import OneVsOneClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsOneClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "multiclass.OneVsRestClassifier": {
+    "signature": "multiclass.OneVsRestClassifier(estimator, *, n_jobs=None, verbose=0)",
+    "description": "One-vs-the-rest (OvR) multiclass strategy.",
+    "returns": "OneVsRestClassifier instance",
+    "parameters": {
+      "estimator": "A regressor or a classifier that implements fit.",
+      "n_jobs": "The number of jobs to use for the computation: the n_classes one-vs-rest problems are computed in parallel.",
+      "verbose": "The verbosity level, if non zero, progress messages are printed."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.multiclass.OneVsRestClassifier",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nprint(model)"
+  },
+  "multiclass.OneVsRestClassifier.classes_": {
+    "signature": "multiclass.OneVsRestClassifier.classes_",
+    "description": "Class labels.",
+    "returns": "array, shape = [n_classes]",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.classes_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.decision_function": {
+    "signature": "multiclass.OneVsRestClassifier.decision_function(X)",
+    "description": "Decision function for the OneVsRestClassifier.",
+    "returns": "T : array-like of shape (n_samples, n_classes) or (n_samples,) for binary classification.",
+    "parameters": {
+      "X": "Input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "inspection": true,
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nimport inspect\nprint(inspect.getdoc(OneVsRestClassifier.decision_function) or OneVsRestClassifier.decision_function)"
+  },
+  "multiclass.OneVsRestClassifier.estimators_": {
+    "signature": "multiclass.OneVsRestClassifier.estimators_",
+    "description": "Estimators used for predictions.",
+    "returns": "list of n_classes estimators",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.estimators_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.estimators_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.feature_names_in_": {
+    "signature": "multiclass.OneVsRestClassifier.feature_names_in_",
+    "description": "Names of features seen during fit. Only defined if the underlying estimator exposes such an attribute when fit.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nimport inspect\n\ndef read_after_fit(model: OneVsRestClassifier):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(OneVsRestClassifier).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "multiclass.OneVsRestClassifier.fit": {
+    "signature": "multiclass.OneVsRestClassifier.fit(X, y, **fit_params)",
+    "description": "Fit underlying estimators.",
+    "returns": "OneVsRestClassifier instance",
+    "parameters": {
+      "X": "Data.",
+      "y": "Multi-class targets. An indicator matrix turns on multilabel classification.",
+      "fit_params": "Parameters passed to the estimator.fit method of each sub-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.multiclass.OneVsRestClassifier",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.get_metadata_routing": {
+    "signature": "multiclass.OneVsRestClassifier.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRouter",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nprint(model.get_metadata_routing())"
+  },
+  "multiclass.OneVsRestClassifier.get_params": {
+    "signature": "multiclass.OneVsRestClassifier.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nprint(model.get_params(deep=False))"
+  },
+  "multiclass.OneVsRestClassifier.label_binarizer_": {
+    "signature": "multiclass.OneVsRestClassifier.label_binarizer_",
+    "description": "Object used to transform multiclass labels to binary labels and vice-versa.",
+    "returns": "LabelBinarizer object",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.label_binarizer_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.label_binarizer_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.multilabel_": {
+    "signature": "multiclass.OneVsRestClassifier.multilabel_",
+    "description": "Whether a OneVsRestClassifier is a multilabel classifier.",
+    "returns": "boolean",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.multilabel_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.multilabel_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.n_classes_": {
+    "signature": "multiclass.OneVsRestClassifier.n_classes_",
+    "description": "Number of classes.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_classes_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.n_features_in_": {
+    "signature": "multiclass.OneVsRestClassifier.n_features_in_",
+    "description": "Number of features seen during fit. Only defined if the underlying estimator exposes such an attribute when fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.partial_fit": {
+    "signature": "multiclass.OneVsRestClassifier.partial_fit(X, y, classes=None, **partial_fit_params)",
+    "description": "Partially fit underlying estimators.",
+    "returns": "OneVsRestClassifier instance",
+    "parameters": {
+      "X": "Data.",
+      "y": "Multi-class targets. An indicator matrix turns on multilabel classification.",
+      "classes": "Classes across all calls to partial_fit.",
+      "partial_fit_params": "Parameters passed to the estimator.partial_fit method of each sub-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.multiclass.OneVsRestClassifier",
+    "inspection": true,
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nimport inspect\nprint(inspect.getdoc(OneVsRestClassifier.partial_fit) or OneVsRestClassifier.partial_fit)"
+  },
+  "multiclass.OneVsRestClassifier.predict": {
+    "signature": "multiclass.OneVsRestClassifier.predict(X)",
+    "description": "Predict multi-class targets using underlying estimators.",
+    "returns": "y : {array-like, sparse matrix} of shape (n_samples,) or (n_samples, n_classes)",
+    "parameters": {
+      "X": "Data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.predict_proba": {
+    "signature": "multiclass.OneVsRestClassifier.predict_proba(X)",
+    "description": "Probability estimates.",
+    "returns": "T : array-like of shape (n_samples, n_classes)",
+    "parameters": {
+      "X": "Input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.score": {
+    "signature": "multiclass.OneVsRestClassifier.score(X, y, sample_weight=None)",
+    "description": "Return accuracy <accuracy_score> on provided data and labels.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True labels for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OneVsRestClassifier.set_params": {
+    "signature": "multiclass.OneVsRestClassifier.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "OneVsRestClassifier instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.multiclass.OneVsRestClassifier",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nprint(model.set_params())"
+  },
+  "multiclass.OneVsRestClassifier.set_partial_fit_request": {
+    "signature": "multiclass.OneVsRestClassifier.set_partial_fit_request(*, classes='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the partial_fit method.",
+    "returns": "OneVsRestClassifier instance",
+    "parameters": {
+      "classes": "Metadata routing for classes parameter in partial_fit."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.multiclass.OneVsRestClassifier",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_partial_fit_request(classes=True)\n    print(model.get_metadata_routing())"
+  },
+  "multiclass.OneVsRestClassifier.set_score_request": {
+    "signature": "multiclass.OneVsRestClassifier.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "OneVsRestClassifier instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.multiclass.OneVsRestClassifier",
+    "example": "from sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OneVsRestClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42))\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "multiclass.OutputCodeClassifier": {
+    "signature": "multiclass.OutputCodeClassifier(estimator, *, code_size=1.5, random_state=None, n_jobs=None)",
+    "description": "(Error-Correcting) Output-Code multiclass strategy.",
+    "returns": "OutputCodeClassifier instance",
+    "parameters": {
+      "estimator": "An estimator object implementing fit and one of decision_function or predict_proba.",
+      "code_size": "Percentage of the number of classes to be used to create the code book.",
+      "random_state": "The generator used to initialize the codebook. Pass an int for reproducible output across multiple function calls. See Glossary <random_state>.",
+      "n_jobs": "The number of jobs to use for the computation: the multiclass problems are computed in parallel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.multiclass.OutputCodeClassifier",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nprint(model)"
+  },
+  "multiclass.OutputCodeClassifier.classes_": {
+    "signature": "multiclass.OutputCodeClassifier.classes_",
+    "description": "Array containing labels.",
+    "returns": "ndarray of shape (n_classes,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.classes_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OutputCodeClassifier.code_book_": {
+    "signature": "multiclass.OutputCodeClassifier.code_book_",
+    "description": "Binary array containing the code of each class.",
+    "returns": "ndarray of shape (n_classes, len(estimators_))",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.code_book_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.code_book_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OutputCodeClassifier.estimators_": {
+    "signature": "multiclass.OutputCodeClassifier.estimators_",
+    "description": "Estimators used for predictions.",
+    "returns": "list of int(n_classes * code_size) estimators",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.estimators_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.estimators_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OutputCodeClassifier.feature_names_in_": {
+    "signature": "multiclass.OutputCodeClassifier.feature_names_in_",
+    "description": "Names of features seen during fit. Only defined if the underlying estimator exposes such an attribute when fit.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nimport inspect\n\ndef read_after_fit(model: OutputCodeClassifier):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(OutputCodeClassifier).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "multiclass.OutputCodeClassifier.fit": {
+    "signature": "multiclass.OutputCodeClassifier.fit(X, y, **fit_params)",
+    "description": "Fit underlying estimators.",
+    "returns": "OutputCodeClassifier instance",
+    "parameters": {
+      "X": "Data.",
+      "y": "Multi-class targets.",
+      "fit_params": "Parameters passed to the estimator.fit method of each sub-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.multiclass.OutputCodeClassifier",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OutputCodeClassifier.get_metadata_routing": {
+    "signature": "multiclass.OutputCodeClassifier.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRouter",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nprint(model.get_metadata_routing())"
+  },
+  "multiclass.OutputCodeClassifier.get_params": {
+    "signature": "multiclass.OutputCodeClassifier.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nprint(model.get_params(deep=False))"
+  },
+  "multiclass.OutputCodeClassifier.n_features_in_": {
+    "signature": "multiclass.OutputCodeClassifier.n_features_in_",
+    "description": "Number of features seen during fit. Only defined if the underlying estimator exposes such an attribute when fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OutputCodeClassifier.predict": {
+    "signature": "multiclass.OutputCodeClassifier.predict(X)",
+    "description": "Predict multi-class targets using underlying estimators.",
+    "returns": "y : ndarray of shape (n_samples,)",
+    "parameters": {
+      "X": "Data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OutputCodeClassifier.score": {
+    "signature": "multiclass.OutputCodeClassifier.score(X, y, sample_weight=None)",
+    "description": "Return accuracy <accuracy_score> on provided data and labels.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True labels for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "multiclass.OutputCodeClassifier.set_params": {
+    "signature": "multiclass.OutputCodeClassifier.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "OutputCodeClassifier instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.multiclass.OutputCodeClassifier",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nprint(model.set_params())"
+  },
+  "multiclass.OutputCodeClassifier.set_score_request": {
+    "signature": "multiclass.OutputCodeClassifier.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "OutputCodeClassifier instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.multiclass.OutputCodeClassifier",
+    "example": "from sklearn.multiclass import OutputCodeClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = OutputCodeClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=42), random_state=42)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  }
+}

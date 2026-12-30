@@ -1,0 +1,147 @@
+{
+  "arrays.IntervalArray.closed": {
+    "signature": "arrays.IntervalArray.closed",
+    "description": "String describing the inclusive side the intervals.",
+    "returns": "str or None",
+    "parameters": {},
+    "note": "Either left, right, both or neither.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.closed)"
+  },
+  "arrays.IntervalArray.contains": {
+    "signature": "arrays.IntervalArray.contains(other)",
+    "description": "Check elementwise if the Intervals contain the value.",
+    "returns": "boolean array",
+    "parameters": {
+      "other": "The value to check whether it is contained in the Intervals."
+    },
+    "note": "Return a boolean mask whether the value is contained in the Intervals of the IntervalArray.",
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.contains(1))"
+  },
+  "arrays.IntervalArray.from_arrays": {
+    "signature": "arrays.IntervalArray.from_arrays(left, right, closed='right', copy=False, dtype=None)",
+    "description": "Construct from two arrays defining the left and right bounds.",
+    "returns": "IntervalArray",
+    "parameters": {
+      "left": "Left bounds for each interval.",
+      "right": "Right bounds for each interval.",
+      "closed": "Whether the intervals are closed on the left-side, right-side, both or neither.",
+      "copy": "Copy the data.",
+      "dtype": "If None, dtype will be inferred."
+    },
+    "note": "This method creates an IntervalArray from two arrays of equal length, where the i-th interval spans from left[i] to right[i].",
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.from_arrays([0, 1], [1, 2]))"
+  },
+  "arrays.IntervalArray.from_breaks": {
+    "signature": "arrays.IntervalArray.from_breaks(breaks, closed='right', copy=False, dtype=None)",
+    "description": "Construct an IntervalArray from an array of splits.",
+    "returns": "IntervalArray",
+    "parameters": {
+      "breaks": "Left and right bounds for each interval.",
+      "closed": "Whether the intervals are closed on the left-side, right-side, both or neither.",
+      "copy": "Copy the data.",
+      "dtype": "If None, dtype will be inferred."
+    },
+    "note": "This method creates intervals from consecutive pairs of break points, where each break point is the right edge of one interval and the left edge of the next.",
+    "resultType": "pandas.arrays.IntervalArray",
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.from_breaks([0, 1, 2]))"
+  },
+  "arrays.IntervalArray.from_tuples": {
+    "signature": "arrays.IntervalArray.from_tuples(data, closed='right', copy=False, dtype=None)",
+    "description": "Construct an IntervalArray from an array-like of tuples.",
+    "returns": "IntervalArray",
+    "parameters": {
+      "data": "Array of tuples.",
+      "closed": "Whether the intervals are closed on the left-side, right-side, both or neither.",
+      "copy": "By-default copy the data, this is compat only and ignored.",
+      "dtype": "If None, dtype will be inferred."
+    },
+    "note": "This method creates an IntervalArray from a sequence of (left, right) tuples, where each tuple defines the bounds of an interval.",
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.from_tuples([(0, 1)]))"
+  },
+  "arrays.IntervalArray.is_empty": {
+    "signature": "arrays.IntervalArray.is_empty",
+    "description": "Indicates if an interval is empty, meaning it contains no points.",
+    "returns": "bool or ndarray",
+    "parameters": {},
+    "note": "An interval is considered empty if its left and right endpoints are equal, and it is not closed on both sides.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.is_empty)"
+  },
+  "arrays.IntervalArray.is_non_overlapping_monotonic": {
+    "signature": "arrays.IntervalArray.is_non_overlapping_monotonic",
+    "description": "Return a boolean whether the IntervalArray/IntervalIndex is non-overlapping and monotonic.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Non-overlapping means (no Intervals share points), and monotonic means either monotonic increasing or monotonic decreasing.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.is_non_overlapping_monotonic)"
+  },
+  "arrays.IntervalArray.left": {
+    "signature": "arrays.IntervalArray.left",
+    "description": "Return the left endpoints of each Interval in the IntervalArray as an Index.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.left)"
+  },
+  "arrays.IntervalArray.length": {
+    "signature": "arrays.IntervalArray.length",
+    "description": "Return an Index with entries denoting the length of each Interval.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "The length of an interval is calculated as the difference between its right and left bounds.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.length)"
+  },
+  "arrays.IntervalArray.mid": {
+    "signature": "arrays.IntervalArray.mid",
+    "description": "Return the midpoint of each Interval in the IntervalArray as an Index.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "The midpoint of an interval is calculated as the average of its left and right bounds. This property returns a pandas.Index object containing the midpoint for each interval.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.mid)"
+  },
+  "arrays.IntervalArray.overlaps": {
+    "signature": "arrays.IntervalArray.overlaps(other)",
+    "description": "Check elementwise if an Interval overlaps the values in the IntervalArray.",
+    "returns": "ndarray",
+    "parameters": {
+      "other": "Interval to check against for an overlap."
+    },
+    "note": "Two intervals overlap if they share a common point, including closed endpoints.",
+    "resultType": "numpy.ndarray",
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.overlaps(pd.Interval(0, 1)))"
+  },
+  "arrays.IntervalArray.right": {
+    "signature": "arrays.IntervalArray.right",
+    "description": "Return the right endpoints of each Interval in the IntervalArray as an Index.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "This property extracts the right endpoints from each interval contained within the IntervalArray.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.right)"
+  },
+  "arrays.IntervalArray.set_closed": {
+    "signature": "arrays.IntervalArray.set_closed(closed)",
+    "description": "Return an identical IntervalArray closed on the specified side.",
+    "returns": "IntervalArray",
+    "parameters": {
+      "closed": "Whether the intervals are closed on the left-side, right-side, both or neither."
+    },
+    "note": "This method creates a new IntervalArray with the same bounds but with a different closure specification.",
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.set_closed(\"left\"))"
+  },
+  "arrays.IntervalArray.to_tuples": {
+    "signature": "arrays.IntervalArray.to_tuples(na_tuple=True)",
+    "description": "Return an ndarray (if self is IntervalArray) or Index (if self is IntervalIndex) of tuples of the form (left, right).",
+    "returns": "ndarray or Index",
+    "parameters": {
+      "na_tuple": "If True, return NA as a tuple (nan, nan). If False, just return NA as nan."
+    },
+    "note": "This method extracts the bounds of each interval as a tuple, useful for iteration or conversion to other data structures.",
+    "example": "import pandas as pd\nx = pd.arrays.IntervalArray.from_breaks([0, 1, 2])\nprint(x.to_tuples())"
+  }
+}

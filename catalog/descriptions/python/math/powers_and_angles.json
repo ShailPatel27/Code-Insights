@@ -1,6 +1,6 @@
 {
   "sqrt": {
-    "signature": "sqrt(x)",
+    "signature": "sqrt(x, /)",
     "description": "Computes the nonnegative square root of a real value.",
     "returns": "float",
     "note": "Negative arguments raise ValueError in math.",
@@ -23,7 +23,7 @@
     }
   },
   "exp": {
-    "signature": "exp(x)",
+    "signature": "exp(x, /)",
     "description": "Raises Euler’s number to the power x.",
     "returns": "float",
     "note": "A sufficiently large positive exponent raises OverflowError.",
@@ -42,11 +42,11 @@
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
+      "x": "Exponent applied to the natural base e."
     }
   },
   "expm1": {
-    "signature": "expm1(x)",
+    "signature": "expm1(x, /)",
     "description": "Computes e raised to x minus one.",
     "returns": "float",
     "note": "Retains precision when x is close to zero.",
@@ -65,11 +65,11 @@
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
+      "x": "Exponent in e raised to x minus one. Small values benefit from the extra precision."
     }
   },
   "log": {
-    "signature": "log(x[, base])",
+    "signature": "log(x[, base], /)",
     "description": "Computes a logarithm in the chosen base.",
     "returns": "float",
     "note": "Omitting the base gives the natural logarithm.",
@@ -77,13 +77,19 @@
     "output": "3.0",
     "resultType": "float",
     "playground": {
-      "template": "import math\nprint(math.log({{x}}))",
+      "template": "import math\nprint(math.log({{x}}, {{base}}))",
       "inputs": [
         {
           "name": "x",
-          "label": "Number",
+          "label": "Value",
           "type": "number",
-          "default": 3.5
+          "default": 8.0
+        },
+        {
+          "name": "base",
+          "label": "Base",
+          "type": "number",
+          "default": 2.0
         }
       ]
     },
@@ -93,7 +99,7 @@
     }
   },
   "log1p": {
-    "signature": "log1p(x)",
+    "signature": "log1p(x, /)",
     "description": "Calculates the natural logarithm of one plus x.",
     "returns": "float",
     "note": "Small increments retain more precision than adding one first.",
@@ -116,7 +122,7 @@
     }
   },
   "log2": {
-    "signature": "log2(x)",
+    "signature": "log2(x, /)",
     "description": "Calculates the base-two logarithm.",
     "returns": "float",
     "note": "The real-valued input must be positive.",
@@ -139,7 +145,7 @@
     }
   },
   "log10": {
-    "signature": "log10(x)",
+    "signature": "log10(x, /)",
     "description": "Computes a base-ten logarithm.",
     "returns": "float",
     "note": "Each tenfold increase adds one to the result.",
@@ -162,7 +168,7 @@
     }
   },
   "pow": {
-    "signature": "pow(x, y)",
+    "signature": "pow(x, y, /)",
     "description": "Raises x to y using floating-point arithmetic.",
     "returns": "float",
     "note": "Use the built-in pow for exact nonnegative integer powers.",
@@ -192,7 +198,7 @@
     }
   },
   "degrees": {
-    "signature": "degrees(x)",
+    "signature": "degrees(x, /)",
     "description": "Converts radians to degrees.",
     "returns": "float",
     "note": "A full turn is two times pi radians.",
@@ -215,7 +221,7 @@
     }
   },
   "radians": {
-    "signature": "radians(x)",
+    "signature": "radians(x, /)",
     "description": "Converts degrees to radians.",
     "returns": "float",
     "note": "Use before calling trigonometric functions on angles measured in degrees.",
@@ -238,7 +244,7 @@
     }
   },
   "sin": {
-    "signature": "sin(x)",
+    "signature": "sin(x, /)",
     "description": "Computes the sine of an angle in radians.",
     "returns": "float",
     "note": "Floating-point rounding can leave a small residual at pi.",
@@ -261,7 +267,7 @@
     }
   },
   "cos": {
-    "signature": "cos(x)",
+    "signature": "cos(x, /)",
     "description": "Computes the cosine of an angle in radians.",
     "returns": "float",
     "note": "Use a tolerance when testing for a zero result.",
@@ -284,7 +290,7 @@
     }
   },
   "tan": {
-    "signature": "tan(x)",
+    "signature": "tan(x, /)",
     "description": "Computes the tangent of an angle in radians.",
     "returns": "float",
     "note": "Values grow rapidly near odd multiples of pi over two.",
@@ -307,7 +313,7 @@
     }
   },
   "atan2": {
-    "signature": "atan2(y, x)",
+    "signature": "atan2(y, x, /)",
     "description": "Finds the signed angle from the positive x axis to a point.",
     "returns": "float",
     "note": "The vertical coordinate comes first.",
@@ -315,19 +321,19 @@
     "output": "135.0",
     "resultType": "float",
     "playground": {
-      "template": "import math\nprint(math.atan2({{x}}, {{y}}))",
+      "template": "import math\nprint(math.atan2({{y}}, {{x}}))",
       "inputs": [
         {
-          "name": "x",
-          "label": "Number",
+          "name": "y",
+          "label": "Vertical (y)",
           "type": "number",
-          "default": 3.5
+          "default": 1.0
         },
         {
-          "name": "y",
-          "label": "Second number",
+          "name": "x",
+          "label": "Horizontal (x)",
           "type": "number",
-          "default": 2
+          "default": -1.0
         }
       ]
     },
@@ -345,19 +351,16 @@
     "output": "5.0",
     "resultType": "float",
     "playground": {
-      "template": "import math\nprint(math.hypot({{x}}, {{y}}))",
+      "template": "import math\nprint(math.hypot(*{{coords}}))",
       "inputs": [
         {
-          "name": "x",
-          "label": "Number",
-          "type": "number",
-          "default": 3.5
-        },
-        {
-          "name": "y",
-          "label": "Second number",
-          "type": "number",
-          "default": 2
+          "name": "coords",
+          "label": "Coordinates",
+          "type": "array",
+          "default": [
+            3,
+            4
+          ]
         }
       ]
     },
@@ -366,7 +369,7 @@
     }
   },
   "dist": {
-    "signature": "dist(p, q)",
+    "signature": "dist(p, q, /)",
     "description": "Measures Euclidean distance between points.",
     "returns": "float",
     "note": "Both points must have the same number of coordinates.",
@@ -400,5 +403,120 @@
       "p": "Coordinates of the first point.",
       "q": "Coordinates of the second point, in the same number of dimensions as p."
     }
+  },
+  "acos": {
+    "description": "Returns the inverse cosine in radians.",
+    "returns": "float",
+    "note": "The principal angle lies between zero and pi. Use degrees() to convert it.",
+    "parameters": {
+      "x": "Cosine between -1 and 1, inclusive."
+    },
+    "resultType": "float",
+    "example": "import math\nprint(round(math.acos(0.5), 8))",
+    "playground": {
+      "template": "import math\nprint(math.acos({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Input",
+          "type": "number",
+          "default": 0.5
+        }
+      ]
+    },
+    "signature": "acos(x, /)",
+    "output": "1.04719755"
+  },
+  "asin": {
+    "description": "Returns the inverse sine in radians.",
+    "returns": "float",
+    "note": "The principal angle is between -pi/2 and pi/2.",
+    "parameters": {
+      "x": "Sine between -1 and 1, inclusive."
+    },
+    "resultType": "float",
+    "example": "import math\nprint(round(math.asin(0.5), 8))",
+    "playground": {
+      "template": "import math\nprint(math.asin({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Input",
+          "type": "number",
+          "default": 0.5
+        }
+      ]
+    },
+    "signature": "asin(x, /)",
+    "output": "0.52359878"
+  },
+  "atan": {
+    "description": "Returns the inverse tangent in radians.",
+    "returns": "float",
+    "note": "Use atan2(y, x) when the signs of both coordinates matter.",
+    "parameters": {
+      "x": "Slope or tangent of the angle."
+    },
+    "resultType": "float",
+    "example": "import math\nprint(round(math.atan(1.0), 8))",
+    "playground": {
+      "template": "import math\nprint(math.atan({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Input",
+          "type": "number",
+          "default": 1.0
+        }
+      ]
+    },
+    "signature": "atan(x, /)",
+    "output": "0.78539816"
+  },
+  "exp2": {
+    "description": "Raises two to a real power.",
+    "returns": "float",
+    "note": "Available since Python 3.11. For an exact nonnegative integer power, use 1 << n.",
+    "parameters": {
+      "x": "Exponent applied to the base two."
+    },
+    "resultType": "float",
+    "example": "import math\nprint(round(math.exp2(5.0), 8))",
+    "playground": {
+      "template": "import math\nprint(math.exp2({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Input",
+          "type": "number",
+          "default": 5.0
+        }
+      ]
+    },
+    "signature": "exp2(x, /)",
+    "output": "32.0"
+  },
+  "cbrt": {
+    "description": "Computes the real cube root.",
+    "returns": "float",
+    "note": "Available since Python 3.11. Negative inputs give negative real roots.",
+    "parameters": {
+      "x": "Real number, including negative values."
+    },
+    "resultType": "float",
+    "example": "import math\nprint(round(math.cbrt(-27.0), 8))",
+    "playground": {
+      "template": "import math\nprint(math.cbrt({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Input",
+          "type": "number",
+          "default": -27.0
+        }
+      ]
+    },
+    "signature": "cbrt(x, /)",
+    "output": "-3.0"
   }
 }

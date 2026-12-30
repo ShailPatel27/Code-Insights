@@ -1,0 +1,1072 @@
+{
+  "store.base.BaseStore": {
+    "signature": "BaseStore()",
+    "description": "Abstract base class for persistent key-value stores.",
+    "returns": "BaseStore",
+    "parameters": {},
+    "resultType": "langgraph.store.base.BaseStore",
+    "note": "This preview reads the installed documentation without invoking BaseStore.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore, \"__doc__\", None) or \"BaseStore\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.abatch": {
+    "signature": "BaseStore.abatch(ops)",
+    "description": "Execute multiple operations asynchronously in a single batch.",
+    "returns": "list[Result]",
+    "parameters": {
+      "ops": "An iterable of operations to execute."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.abatch, \"__doc__\", None) or \"BaseStore.abatch\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.adelete": {
+    "signature": "BaseStore.adelete(namespace, key)",
+    "description": "Asynchronously delete an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.adelete, \"__doc__\", None) or \"BaseStore.adelete\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.aget": {
+    "signature": "BaseStore.aget(namespace, key, refresh_ttl=None)",
+    "description": "Asynchronously retrieve a single item.",
+    "returns": "Item | None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace.",
+      "refresh_ttl": "Refresh ttl (bool | None)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.aget, \"__doc__\", None) or \"BaseStore.aget\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.alist_namespaces": {
+    "signature": "BaseStore.alist_namespaces(prefix=None, suffix=None, max_depth=None, limit=100, offset=0)",
+    "description": "List and filter namespaces in the store asynchronously.",
+    "returns": "list[tuple[str, ...]]",
+    "parameters": {
+      "prefix": "Filter namespaces that start with this path.",
+      "suffix": "Filter namespaces that end with this path.",
+      "max_depth": "Return namespaces up to this depth in the hierarchy. Namespaces deeper than this level will be truncated to this depth.",
+      "limit": "Maximum number of namespaces to return.",
+      "offset": "Number of namespaces to skip for pagination."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.alist_namespaces, \"__doc__\", None) or \"BaseStore.alist_namespaces\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.aput": {
+    "signature": "BaseStore.aput(namespace, key, value, index=None, ttl=NOT_GIVEN)",
+    "description": "Asynchronously store or update an item in the store.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item, represented as a tuple of strings.",
+      "key": "Unique identifier within the namespace. Together with namespace forms the complete path to the item.",
+      "value": "Mapping containing the item's data. Must contain string keys and JSON-serializable values.",
+      "index": "Controls how the item's fields are indexed for search:",
+      "ttl": "Time to live in minutes."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.aput, \"__doc__\", None) or \"BaseStore.aput\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.asearch": {
+    "signature": "BaseStore.asearch(namespace_prefix, query=None, filter=None, limit=10, offset=0, refresh_ttl=None)",
+    "description": "Asynchronously search for items within a namespace prefix.",
+    "returns": "list[SearchItem]",
+    "parameters": {
+      "namespace_prefix": "Hierarchical path prefix to search within.",
+      "query": "Optional query for natural language search.",
+      "filter": "Key-value pairs to filter results.",
+      "limit": "Maximum number of items to return.",
+      "offset": "Number of items to skip before returning results.",
+      "refresh_ttl": "Whether to refresh TTLs for the returned items. If None, uses the store's TTLConfig.refresh_default setting. If TTLConfig is not provided or no TTL is specified, this argument is ignored."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.asearch, \"__doc__\", None) or \"BaseStore.asearch\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.batch": {
+    "signature": "BaseStore.batch(ops)",
+    "description": "Execute multiple operations synchronously in a single batch.",
+    "returns": "list[Result]",
+    "parameters": {
+      "ops": "An iterable of operations to execute."
+    },
+    "note": "This preview reads the installed documentation without invoking batch.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.batch, \"__doc__\", None) or \"BaseStore.batch\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.delete": {
+    "signature": "BaseStore.delete(namespace, key)",
+    "description": "Delete an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace."
+    },
+    "note": "This preview reads the installed documentation without invoking delete.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.delete, \"__doc__\", None) or \"BaseStore.delete\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.get": {
+    "signature": "BaseStore.get(namespace, key, refresh_ttl=None)",
+    "description": "Retrieve a single item.",
+    "returns": "Item | None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace.",
+      "refresh_ttl": "Whether to refresh TTLs for the returned item. If None, uses the store's default refresh_ttl setting. If no TTL is specified, this argument is ignored."
+    },
+    "note": "This preview reads the installed documentation without invoking get.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.get, \"__doc__\", None) or \"BaseStore.get\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.list_namespaces": {
+    "signature": "BaseStore.list_namespaces(prefix=None, suffix=None, max_depth=None, limit=100, offset=0)",
+    "description": "List and filter namespaces in the store.",
+    "returns": "list[tuple[str, ...]]",
+    "parameters": {
+      "prefix": "Filter namespaces that start with this path.",
+      "suffix": "Filter namespaces that end with this path.",
+      "max_depth": "Return namespaces up to this depth in the hierarchy. Namespaces deeper than this level will be truncated.",
+      "limit": "Maximum number of namespaces to return.",
+      "offset": "Number of namespaces to skip for pagination."
+    },
+    "note": "This preview reads the installed documentation without invoking list_namespaces.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.list_namespaces, \"__doc__\", None) or \"BaseStore.list_namespaces\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.put": {
+    "signature": "BaseStore.put(namespace, key, value, index=None, ttl=NOT_GIVEN)",
+    "description": "Store or update an item in the store.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item, represented as a tuple of strings.",
+      "key": "Unique identifier within the namespace. Together with namespace forms the complete path to the item.",
+      "value": "Mapping containing the item's data. Must contain string keys and JSON-serializable values.",
+      "index": "Controls how the item's fields are indexed for search:",
+      "ttl": "Time to live in minutes."
+    },
+    "note": "This preview reads the installed documentation without invoking put.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.put, \"__doc__\", None) or \"BaseStore.put\")",
+    "inspection": true
+  },
+  "store.base.BaseStore.search": {
+    "signature": "BaseStore.search(namespace_prefix, query=None, filter=None, limit=10, offset=0, refresh_ttl=None)",
+    "description": "Search for items within a namespace prefix.",
+    "returns": "list[SearchItem]",
+    "parameters": {
+      "namespace_prefix": "Hierarchical path prefix to search within.",
+      "query": "Optional query for natural language search.",
+      "filter": "Key-value pairs to filter results.",
+      "limit": "Maximum number of items to return.",
+      "offset": "Number of items to skip before returning results.",
+      "refresh_ttl": "Whether to refresh TTLs for the returned items. If no TTL is specified, this argument is ignored."
+    },
+    "note": "This preview reads the installed documentation without invoking search.",
+    "example": "from langgraph.store.base import BaseStore\nprint(getattr(BaseStore.search, \"__doc__\", None) or \"BaseStore.search\")",
+    "inspection": true
+  },
+  "store.base.Embeddings": {
+    "signature": "Embeddings()",
+    "description": "Interface for embedding models.",
+    "returns": "Embeddings",
+    "parameters": {},
+    "resultType": "langgraph.store.base.Embeddings",
+    "note": "This preview reads the installed documentation without invoking Embeddings.",
+    "example": "from langgraph.store.base import Embeddings\nprint(getattr(Embeddings, \"__doc__\", None) or \"Embeddings\")",
+    "inspection": true
+  },
+  "store.base.Embeddings.aembed_documents": {
+    "signature": "Embeddings.aembed_documents(texts)",
+    "description": "Asynchronous Embed search docs.",
+    "returns": "list[list[float]]",
+    "parameters": {
+      "texts": "List of text to embed."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base import Embeddings\nprint(getattr(Embeddings.aembed_documents, \"__doc__\", None) or \"Embeddings.aembed_documents\")",
+    "inspection": true
+  },
+  "store.base.Embeddings.aembed_query": {
+    "signature": "Embeddings.aembed_query(text)",
+    "description": "Asynchronous Embed query text.",
+    "returns": "list[float]",
+    "parameters": {
+      "text": "Text to embed."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base import Embeddings\nprint(getattr(Embeddings.aembed_query, \"__doc__\", None) or \"Embeddings.aembed_query\")",
+    "inspection": true
+  },
+  "store.base.Embeddings.embed_documents": {
+    "signature": "Embeddings.embed_documents(texts)",
+    "description": "Embed search docs.",
+    "returns": "list[list[float]]",
+    "parameters": {
+      "texts": "List of text to embed."
+    },
+    "note": "This preview reads the installed documentation without invoking embed_documents.",
+    "example": "from langgraph.store.base import Embeddings\nprint(getattr(Embeddings.embed_documents, \"__doc__\", None) or \"Embeddings.embed_documents\")",
+    "inspection": true
+  },
+  "store.base.Embeddings.embed_query": {
+    "signature": "Embeddings.embed_query(text)",
+    "description": "Embed query text.",
+    "returns": "list[float]",
+    "parameters": {
+      "text": "Text to embed."
+    },
+    "note": "This preview reads the installed documentation without invoking embed_query.",
+    "example": "from langgraph.store.base import Embeddings\nprint(getattr(Embeddings.embed_query, \"__doc__\", None) or \"Embeddings.embed_query\")",
+    "inspection": true
+  },
+  "store.base.GetOp": {
+    "signature": "GetOp(namespace, key, refresh_ttl=True)",
+    "description": "Operation to retrieve a specific item by its namespace and key.",
+    "returns": "GetOp",
+    "parameters": {
+      "namespace": "Namespace (tuple[str, ...]).",
+      "key": "Key (str).",
+      "refresh_ttl": "Refresh ttl (bool)."
+    },
+    "resultType": "langgraph.store.base.GetOp",
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.base import GetOp\nprint(GetOp((\"demo\",), \"Hello graph\"))",
+    "playground": {
+      "template": "from langgraph.store.base import GetOp\nprint(GetOp((\"demo\",), {{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.base.IndexConfig": {
+    "signature": "IndexConfig(dims=..., embed=..., fields=...)",
+    "description": "Configuration for indexing documents for semantic search in the store.",
+    "returns": "IndexConfig",
+    "parameters": {
+      "dims": "Dims (int).",
+      "embed": "Embed (Embeddings | EmbeddingsFunc | AEmbeddingsFunc | str).",
+      "fields": "Fields (list[str] | None)."
+    },
+    "resultType": "langgraph.store.base.IndexConfig",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph.store.base import IndexConfig\nprint(getattr(IndexConfig, \"__doc__\", None) or \"IndexConfig\")",
+    "inspection": true
+  },
+  "store.base.InvalidNamespaceError": {
+    "signature": "InvalidNamespaceError()",
+    "description": "Provided namespace is invalid.",
+    "returns": "InvalidNamespaceError",
+    "parameters": {},
+    "resultType": "langgraph.store.base.InvalidNamespaceError",
+    "note": "This preview reads the installed documentation without invoking InvalidNamespaceError.",
+    "example": "from langgraph.store.base import InvalidNamespaceError\nprint(getattr(InvalidNamespaceError, \"__doc__\", None) or \"InvalidNamespaceError\")",
+    "inspection": true
+  },
+  "store.base.Item": {
+    "signature": "Item(value, key, namespace, created_at, updated_at)",
+    "description": "Represents a stored item with metadata.",
+    "returns": "Item",
+    "parameters": {
+      "value": "The stored data as a dictionary. Keys are filterable.",
+      "key": "Unique identifier within the namespace.",
+      "namespace": "Hierarchical path defining the collection in which this document resides. Represented as a tuple of strings, allowing for nested categorization. For example: (\"documents\", 'user123')",
+      "created_at": "Timestamp of item creation.",
+      "updated_at": "Timestamp of last update."
+    },
+    "resultType": "langgraph.store.base.Item",
+    "note": "This preview reads the installed documentation without invoking Item.",
+    "example": "from langgraph.store.base import Item\nprint(getattr(Item, \"__doc__\", None) or \"Item\")",
+    "inspection": true
+  },
+  "store.base.Item.dict": {
+    "signature": "Item.dict()",
+    "description": "Dict for Item.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking dict.",
+    "example": "from langgraph.store.base import Item\nprint(getattr(Item.dict, \"__doc__\", None) or \"Item.dict\")",
+    "inspection": true
+  },
+  "store.base.ListNamespacesOp": {
+    "signature": "ListNamespacesOp(match_conditions=None, max_depth=None, limit=100, offset=0)",
+    "description": "Operation to list and filter namespaces in the store.",
+    "returns": "ListNamespacesOp",
+    "parameters": {
+      "match_conditions": "Match conditions (tuple[MatchCondition, ...] | None).",
+      "max_depth": "Max depth (int | None).",
+      "limit": "Limit (int).",
+      "offset": "Offset (int)."
+    },
+    "resultType": "langgraph.store.base.ListNamespacesOp",
+    "note": "This preview reads the installed documentation without invoking ListNamespacesOp.",
+    "example": "from langgraph.store.base import ListNamespacesOp\nprint(getattr(ListNamespacesOp, \"__doc__\", None) or \"ListNamespacesOp\")",
+    "inspection": true
+  },
+  "store.base.MatchCondition": {
+    "signature": "MatchCondition(match_type, path)",
+    "description": "Represents a pattern for matching namespaces in the store.",
+    "returns": "MatchCondition",
+    "parameters": {
+      "match_type": "Match type (NamespaceMatchType).",
+      "path": "Path (NamespacePath)."
+    },
+    "resultType": "langgraph.store.base.MatchCondition",
+    "note": "This preview reads the installed documentation without invoking MatchCondition.",
+    "example": "from langgraph.store.base import MatchCondition\nprint(getattr(MatchCondition, \"__doc__\", None) or \"MatchCondition\")",
+    "inspection": true
+  },
+  "store.base.NotProvided": {
+    "signature": "NotProvided()",
+    "description": "Sentinel singleton.",
+    "returns": "NotProvided",
+    "parameters": {},
+    "resultType": "langgraph.store.base.NotProvided",
+    "note": "This preview reads the installed documentation without invoking NotProvided.",
+    "example": "from langgraph.store.base import NotProvided\nprint(getattr(NotProvided, \"__doc__\", None) or \"NotProvided\")",
+    "inspection": true
+  },
+  "store.base.PutOp": {
+    "signature": "PutOp(namespace, key, value, index=None, ttl=None)",
+    "description": "Operation to store, update, or delete an item in the store.",
+    "returns": "PutOp",
+    "parameters": {
+      "namespace": "Namespace (tuple[str, ...]).",
+      "key": "Key (str).",
+      "value": "Value (Mapping[str, Any] | None).",
+      "index": "Index (Literal[False] | list[str] | None).",
+      "ttl": "Ttl (float | None)."
+    },
+    "resultType": "langgraph.store.base.PutOp",
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.base import PutOp\nprint(PutOp((\"demo\",), \"a\", {\"text\": \"Hello graph\"}))",
+    "playground": {
+      "template": "from langgraph.store.base import PutOp\nprint(PutOp((\"demo\",), \"a\", {\"text\": {{text}}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.base.SearchItem": {
+    "signature": "SearchItem(namespace, key, value, created_at, updated_at, score=None)",
+    "description": "Represents an item returned from a search operation with additional metadata.",
+    "returns": "SearchItem",
+    "parameters": {
+      "namespace": "Namespace (tuple[str, ...]).",
+      "key": "Key (str).",
+      "value": "Value (dict[str, Any]).",
+      "created_at": "Created at (datetime).",
+      "updated_at": "Updated at (datetime).",
+      "score": "Score (float | None)."
+    },
+    "resultType": "langgraph.store.base.SearchItem",
+    "note": "This preview reads the installed documentation without invoking SearchItem.",
+    "example": "from langgraph.store.base import SearchItem\nprint(getattr(SearchItem, \"__doc__\", None) or \"SearchItem\")",
+    "inspection": true
+  },
+  "store.base.SearchItem.dict": {
+    "signature": "SearchItem.dict()",
+    "description": "Dict for SearchItem.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking dict.",
+    "example": "from langgraph.store.base import SearchItem\nprint(getattr(SearchItem.dict, \"__doc__\", None) or \"SearchItem.dict\")",
+    "inspection": true
+  },
+  "store.base.SearchOp": {
+    "signature": "SearchOp(namespace_prefix, filter=None, limit=10, offset=0, query=None, refresh_ttl=True)",
+    "description": "Operation to search for items within a specified namespace hierarchy.",
+    "returns": "SearchOp",
+    "parameters": {
+      "namespace_prefix": "Namespace prefix (tuple[str, ...]).",
+      "filter": "Filter (dict[str, Any] | None).",
+      "limit": "Limit (int).",
+      "offset": "Offset (int).",
+      "query": "Query (str | None).",
+      "refresh_ttl": "Refresh ttl (bool)."
+    },
+    "resultType": "langgraph.store.base.SearchOp",
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.base import SearchOp\nprint(SearchOp((\"demo\",), query=\"Hello graph\"))",
+    "playground": {
+      "template": "from langgraph.store.base import SearchOp\nprint(SearchOp((\"demo\",), query={{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.base.TTLConfig": {
+    "signature": "TTLConfig(refresh_on_read=..., omit_expired=..., default_ttl=..., sweep_interval_minutes=...)",
+    "description": "Configuration for TTL (time-to-live) behavior in the store.",
+    "returns": "TTLConfig",
+    "parameters": {
+      "refresh_on_read": "Refresh on read (bool).",
+      "omit_expired": "Omit expired (bool).",
+      "default_ttl": "Default ttl (float | None).",
+      "sweep_interval_minutes": "Sweep interval minutes (int | None)."
+    },
+    "resultType": "langgraph.store.base.TTLConfig",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph.store.base import TTLConfig\nprint(getattr(TTLConfig, \"__doc__\", None) or \"TTLConfig\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore": {
+    "signature": "AsyncBatchedBaseStore()",
+    "description": "Efficiently batch operations in a background task.",
+    "returns": "AsyncBatchedBaseStore",
+    "parameters": {},
+    "resultType": "langgraph.store.base.batch.AsyncBatchedBaseStore",
+    "note": "This preview reads the installed documentation without invoking AsyncBatchedBaseStore.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore, \"__doc__\", None) or \"AsyncBatchedBaseStore\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.abatch": {
+    "signature": "AsyncBatchedBaseStore.abatch(ops)",
+    "description": "Execute multiple operations asynchronously in a single batch.",
+    "returns": "list[Result]",
+    "parameters": {
+      "ops": "An iterable of operations to execute."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.abatch, \"__doc__\", None) or \"AsyncBatchedBaseStore.abatch\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.adelete": {
+    "signature": "AsyncBatchedBaseStore.adelete(namespace, key)",
+    "description": "Asynchronously delete an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.adelete, \"__doc__\", None) or \"AsyncBatchedBaseStore.adelete\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.aget": {
+    "signature": "AsyncBatchedBaseStore.aget(namespace, key, refresh_ttl=None)",
+    "description": "Asynchronously retrieve a single item.",
+    "returns": "Item | None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace.",
+      "refresh_ttl": "Refresh ttl (bool | None)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.aget, \"__doc__\", None) or \"AsyncBatchedBaseStore.aget\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.alist_namespaces": {
+    "signature": "AsyncBatchedBaseStore.alist_namespaces(prefix=None, suffix=None, max_depth=None, limit=100, offset=0)",
+    "description": "List and filter namespaces in the store asynchronously.",
+    "returns": "list[tuple[str, ...]]",
+    "parameters": {
+      "prefix": "Filter namespaces that start with this path.",
+      "suffix": "Filter namespaces that end with this path.",
+      "max_depth": "Return namespaces up to this depth in the hierarchy. Namespaces deeper than this level will be truncated to this depth.",
+      "limit": "Maximum number of namespaces to return.",
+      "offset": "Number of namespaces to skip for pagination."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.alist_namespaces, \"__doc__\", None) or \"AsyncBatchedBaseStore.alist_namespaces\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.aput": {
+    "signature": "AsyncBatchedBaseStore.aput(namespace, key, value, index=None, ttl=NOT_GIVEN)",
+    "description": "Asynchronously store or update an item in the store.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item, represented as a tuple of strings.",
+      "key": "Unique identifier within the namespace. Together with namespace forms the complete path to the item.",
+      "value": "Mapping containing the item's data. Must contain string keys and JSON-serializable values.",
+      "index": "Controls how the item's fields are indexed for search:",
+      "ttl": "Time to live in minutes."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.aput, \"__doc__\", None) or \"AsyncBatchedBaseStore.aput\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.asearch": {
+    "signature": "AsyncBatchedBaseStore.asearch(namespace_prefix, query=None, filter=None, limit=10, offset=0, refresh_ttl=None)",
+    "description": "Asynchronously search for items within a namespace prefix.",
+    "returns": "list[SearchItem]",
+    "parameters": {
+      "namespace_prefix": "Hierarchical path prefix to search within.",
+      "query": "Optional query for natural language search.",
+      "filter": "Key-value pairs to filter results.",
+      "limit": "Maximum number of items to return.",
+      "offset": "Number of items to skip before returning results.",
+      "refresh_ttl": "Whether to refresh TTLs for the returned items. If None, uses the store's TTLConfig.refresh_default setting. If TTLConfig is not provided or no TTL is specified, this argument is ignored."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.asearch, \"__doc__\", None) or \"AsyncBatchedBaseStore.asearch\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.batch": {
+    "signature": "AsyncBatchedBaseStore.batch(ops)",
+    "description": "Execute multiple operations synchronously in a single batch.",
+    "returns": "list[Result]",
+    "parameters": {
+      "ops": "An iterable of operations to execute."
+    },
+    "note": "This preview reads the installed documentation without invoking batch.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.batch, \"__doc__\", None) or \"AsyncBatchedBaseStore.batch\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.delete": {
+    "signature": "AsyncBatchedBaseStore.delete(namespace, key)",
+    "description": "Delete an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace."
+    },
+    "note": "This preview reads the installed documentation without invoking delete.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.delete, \"__doc__\", None) or \"AsyncBatchedBaseStore.delete\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.get": {
+    "signature": "AsyncBatchedBaseStore.get(namespace, key, refresh_ttl=None)",
+    "description": "Retrieve a single item.",
+    "returns": "Item | None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace.",
+      "refresh_ttl": "Whether to refresh TTLs for the returned item. If None, uses the store's default refresh_ttl setting. If no TTL is specified, this argument is ignored."
+    },
+    "note": "This preview reads the installed documentation without invoking get.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.get, \"__doc__\", None) or \"AsyncBatchedBaseStore.get\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.list_namespaces": {
+    "signature": "AsyncBatchedBaseStore.list_namespaces(prefix=None, suffix=None, max_depth=None, limit=100, offset=0)",
+    "description": "List and filter namespaces in the store.",
+    "returns": "list[tuple[str, ...]]",
+    "parameters": {
+      "prefix": "Filter namespaces that start with this path.",
+      "suffix": "Filter namespaces that end with this path.",
+      "max_depth": "Return namespaces up to this depth in the hierarchy. Namespaces deeper than this level will be truncated.",
+      "limit": "Maximum number of namespaces to return.",
+      "offset": "Number of namespaces to skip for pagination."
+    },
+    "note": "This preview reads the installed documentation without invoking list_namespaces.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.list_namespaces, \"__doc__\", None) or \"AsyncBatchedBaseStore.list_namespaces\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.put": {
+    "signature": "AsyncBatchedBaseStore.put(namespace, key, value, index=None, ttl=NOT_GIVEN)",
+    "description": "Store or update an item in the store.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item, represented as a tuple of strings.",
+      "key": "Unique identifier within the namespace. Together with namespace forms the complete path to the item.",
+      "value": "Mapping containing the item's data. Must contain string keys and JSON-serializable values.",
+      "index": "Controls how the item's fields are indexed for search:",
+      "ttl": "Time to live in minutes."
+    },
+    "note": "This preview reads the installed documentation without invoking put.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.put, \"__doc__\", None) or \"AsyncBatchedBaseStore.put\")",
+    "inspection": true
+  },
+  "store.base.batch.AsyncBatchedBaseStore.search": {
+    "signature": "AsyncBatchedBaseStore.search(namespace_prefix, query=None, filter=None, limit=10, offset=0, refresh_ttl=None)",
+    "description": "Search for items within a namespace prefix.",
+    "returns": "list[SearchItem]",
+    "parameters": {
+      "namespace_prefix": "Hierarchical path prefix to search within.",
+      "query": "Optional query for natural language search.",
+      "filter": "Key-value pairs to filter results.",
+      "limit": "Maximum number of items to return.",
+      "offset": "Number of items to skip before returning results.",
+      "refresh_ttl": "Whether to refresh TTLs for the returned items. If no TTL is specified, this argument is ignored."
+    },
+    "note": "This preview reads the installed documentation without invoking search.",
+    "example": "from langgraph.store.base.batch import AsyncBatchedBaseStore\nprint(getattr(AsyncBatchedBaseStore.search, \"__doc__\", None) or \"AsyncBatchedBaseStore.search\")",
+    "inspection": true
+  },
+  "store.base.embed.EmbeddingsLambda": {
+    "signature": "EmbeddingsLambda(func)",
+    "description": "Wrapper to convert embedding functions into LangChain's Embeddings interface.",
+    "returns": "EmbeddingsLambda",
+    "parameters": {
+      "func": "Function that converts text to embeddings. Can be sync or async. If async, it will be used for async operations, but sync operations will raise an error. If sync, it will be used for both sync and async operations."
+    },
+    "resultType": "langgraph.store.base.embed.EmbeddingsLambda",
+    "note": "This preview reads the installed documentation without invoking EmbeddingsLambda.",
+    "example": "from langgraph.store.base.embed import EmbeddingsLambda\nprint(getattr(EmbeddingsLambda, \"__doc__\", None) or \"EmbeddingsLambda\")",
+    "inspection": true
+  },
+  "store.base.embed.EmbeddingsLambda.aembed_documents": {
+    "signature": "EmbeddingsLambda.aembed_documents(texts)",
+    "description": "Asynchronously embed a list of texts into vectors.",
+    "returns": "list[list[float]]",
+    "parameters": {
+      "texts": "list of texts to convert to embeddings."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base.embed import EmbeddingsLambda\nprint(getattr(EmbeddingsLambda.aembed_documents, \"__doc__\", None) or \"EmbeddingsLambda.aembed_documents\")",
+    "inspection": true
+  },
+  "store.base.embed.EmbeddingsLambda.aembed_query": {
+    "signature": "EmbeddingsLambda.aembed_query(text)",
+    "description": "Asynchronously embed a single piece of text.",
+    "returns": "list[float]",
+    "parameters": {
+      "text": "Text to convert to an embedding."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.base.embed import EmbeddingsLambda\nprint(getattr(EmbeddingsLambda.aembed_query, \"__doc__\", None) or \"EmbeddingsLambda.aembed_query\")",
+    "inspection": true
+  },
+  "store.base.embed.EmbeddingsLambda.embed_documents": {
+    "signature": "EmbeddingsLambda.embed_documents(texts)",
+    "description": "Embed a list of texts into vectors.",
+    "returns": "list[list[float]]",
+    "parameters": {
+      "texts": "list of texts to convert to embeddings."
+    },
+    "note": "This preview reads the installed documentation without invoking embed_documents.",
+    "example": "from langgraph.store.base.embed import EmbeddingsLambda\nprint(getattr(EmbeddingsLambda.embed_documents, \"__doc__\", None) or \"EmbeddingsLambda.embed_documents\")",
+    "inspection": true
+  },
+  "store.base.embed.EmbeddingsLambda.embed_query": {
+    "signature": "EmbeddingsLambda.embed_query(text)",
+    "description": "Embed a single piece of text.",
+    "returns": "list[float]",
+    "parameters": {
+      "text": "Text to convert to an embedding."
+    },
+    "note": "This preview reads the installed documentation without invoking embed_query.",
+    "example": "from langgraph.store.base.embed import EmbeddingsLambda\nprint(getattr(EmbeddingsLambda.embed_query, \"__doc__\", None) or \"EmbeddingsLambda.embed_query\")",
+    "inspection": true
+  },
+  "store.base.embed.ensure_embeddings": {
+    "signature": "ensure_embeddings(embed)",
+    "description": "Ensure that an embedding function conforms to LangChain's Embeddings interface.",
+    "returns": "Embeddings",
+    "parameters": {
+      "embed": "Either an existing Embeddings instance, or a function that converts text to embeddings. If the function is async, it will be used for both sync and async operations."
+    },
+    "resultType": "langgraph.store.base.Embeddings",
+    "note": "This preview reads the installed documentation without invoking ensure_embeddings.",
+    "example": "from langgraph.store.base.embed import ensure_embeddings\nprint(getattr(ensure_embeddings, \"__doc__\", None) or \"ensure_embeddings\")",
+    "inspection": true
+  },
+  "store.base.embed.get_text_at_path": {
+    "signature": "get_text_at_path(obj, path)",
+    "description": "Extract text from an object using a path expression or pre-tokenized path.",
+    "returns": "list[str]",
+    "parameters": {
+      "obj": "The object to extract text from",
+      "path": "Either a path string or pre-tokenized path list."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.base.embed import get_text_at_path\nprint(get_text_at_path({\"text\": \"Hello graph\"}, \"text\"))",
+    "playground": {
+      "template": "from langgraph.store.base.embed import get_text_at_path\nprint(get_text_at_path({\"text\": {{text}}}, \"text\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.base.embed.tokenize_path": {
+    "signature": "tokenize_path(path)",
+    "description": "Tokenize a path into components.",
+    "returns": "list[str]",
+    "parameters": {
+      "path": "Path (str)."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.base.embed import tokenize_path\nprint(tokenize_path(\"Hello graph\"))",
+    "playground": {
+      "template": "from langgraph.store.base.embed import tokenize_path\nprint(tokenize_path({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.base.ensure_embeddings": {
+    "signature": "ensure_embeddings(embed)",
+    "description": "Ensure that an embedding function conforms to LangChain's Embeddings interface.",
+    "returns": "Embeddings",
+    "parameters": {
+      "embed": "Either an existing Embeddings instance, or a function that converts text to embeddings. If the function is async, it will be used for both sync and async operations."
+    },
+    "resultType": "langgraph.store.base.Embeddings",
+    "note": "This preview reads the installed documentation without invoking ensure_embeddings.",
+    "example": "from langgraph.store.base import ensure_embeddings\nprint(getattr(ensure_embeddings, \"__doc__\", None) or \"ensure_embeddings\")",
+    "inspection": true
+  },
+  "store.base.get_text_at_path": {
+    "signature": "get_text_at_path(obj, path)",
+    "description": "Extract text from an object using a path expression or pre-tokenized path.",
+    "returns": "list[str]",
+    "parameters": {
+      "obj": "The object to extract text from",
+      "path": "Either a path string or pre-tokenized path list."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.base import get_text_at_path\nprint(get_text_at_path({\"text\": \"Hello graph\"}, \"text\"))",
+    "playground": {
+      "template": "from langgraph.store.base import get_text_at_path\nprint(get_text_at_path({\"text\": {{text}}}, \"text\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.base.tokenize_path": {
+    "signature": "tokenize_path(path)",
+    "description": "Tokenize a path into components.",
+    "returns": "list[str]",
+    "parameters": {
+      "path": "Path (str)."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.base import tokenize_path\nprint(tokenize_path(\"Hello graph\"))",
+    "playground": {
+      "template": "from langgraph.store.base import tokenize_path\nprint(tokenize_path({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.base.validate_op_namespace": {
+    "signature": "validate_op_namespace(op)",
+    "description": "Validate the namespace labels an op carries before a store executes it.",
+    "returns": "None",
+    "parameters": {
+      "op": "Op (Op)."
+    },
+    "note": "This preview reads the installed documentation without invoking validate_op_namespace.",
+    "example": "from langgraph.store.base import validate_op_namespace\nprint(getattr(validate_op_namespace, \"__doc__\", None) or \"validate_op_namespace\")",
+    "inspection": true
+  },
+  "store.memory.InMemoryStore": {
+    "signature": "InMemoryStore(index=None)",
+    "description": "In-memory dictionary-backed store with optional vector search.",
+    "returns": "InMemoryStore",
+    "parameters": {
+      "index": "Index (IndexConfig | None)."
+    },
+    "resultType": "langgraph.store.memory.InMemoryStore",
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": \"Hello graph\"})\nprint(store.get(ns, \"a\"))",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": {{text}}})\nprint(store.get(ns, \"a\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.abatch": {
+    "signature": "InMemoryStore.abatch(ops)",
+    "description": "Execute multiple operations asynchronously in a single batch.",
+    "returns": "list[Result]",
+    "parameters": {
+      "ops": "An iterable of operations to execute."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph.store.memory import InMemoryStore\nprint(getattr(InMemoryStore.abatch, \"__doc__\", None) or \"InMemoryStore.abatch\")",
+    "inspection": true
+  },
+  "store.memory.InMemoryStore.adelete": {
+    "signature": "InMemoryStore.adelete(namespace, key)",
+    "description": "Asynchronously delete an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": \"Hello graph\"})\n    await store.adelete(ns, \"a\")\n    print(await store.aget(ns, \"a\"))\n\nasyncio.run(demo())",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": {{text}}})\n    await store.adelete(ns, \"a\")\n    print(await store.aget(ns, \"a\"))\n\nasyncio.run(demo())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.aget": {
+    "signature": "InMemoryStore.aget(namespace, key, refresh_ttl=None)",
+    "description": "Asynchronously retrieve a single item.",
+    "returns": "Item | None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace.",
+      "refresh_ttl": "Refresh ttl (bool | None)."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": \"Hello graph\"})\n    print(await store.aget(ns, \"a\"))\n\nasyncio.run(demo())",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": {{text}}})\n    print(await store.aget(ns, \"a\"))\n\nasyncio.run(demo())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.alist_namespaces": {
+    "signature": "InMemoryStore.alist_namespaces(prefix=None, suffix=None, max_depth=None, limit=100, offset=0)",
+    "description": "List and filter namespaces in the store asynchronously.",
+    "returns": "list[tuple[str, ...]]",
+    "parameters": {
+      "prefix": "Filter namespaces that start with this path.",
+      "suffix": "Filter namespaces that end with this path.",
+      "max_depth": "Return namespaces up to this depth in the hierarchy. Namespaces deeper than this level will be truncated to this depth.",
+      "limit": "Maximum number of namespaces to return.",
+      "offset": "Number of namespaces to skip for pagination."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": \"Hello graph\"})\n    print(await store.alist_namespaces())\n\nasyncio.run(demo())",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": {{text}}})\n    print(await store.alist_namespaces())\n\nasyncio.run(demo())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.aput": {
+    "signature": "InMemoryStore.aput(namespace, key, value, index=None, ttl=NOT_GIVEN)",
+    "description": "Asynchronously store or update an item in the store.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item, represented as a tuple of strings.",
+      "key": "Unique identifier within the namespace. Together with namespace forms the complete path to the item.",
+      "value": "Mapping containing the item's data. Must contain string keys and JSON-serializable values.",
+      "index": "Controls how the item's fields are indexed for search:",
+      "ttl": "Time to live in minutes."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": \"Hello graph\"})\n    print(await store.aget(ns, \"a\"))\n\nasyncio.run(demo())",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": {{text}}})\n    print(await store.aget(ns, \"a\"))\n\nasyncio.run(demo())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.asearch": {
+    "signature": "InMemoryStore.asearch(namespace_prefix, query=None, filter=None, limit=10, offset=0, refresh_ttl=None)",
+    "description": "Asynchronously search for items within a namespace prefix.",
+    "returns": "list[SearchItem]",
+    "parameters": {
+      "namespace_prefix": "Hierarchical path prefix to search within.",
+      "query": "Optional query for natural language search.",
+      "filter": "Key-value pairs to filter results.",
+      "limit": "Maximum number of items to return.",
+      "offset": "Number of items to skip before returning results.",
+      "refresh_ttl": "Whether to refresh TTLs for the returned items. If None, uses the store's TTLConfig.refresh_default setting. If TTLConfig is not provided or no TTL is specified, this argument is ignored."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": \"Hello graph\"})\n    print(await store.asearch(ns))\n\nasyncio.run(demo())",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nimport asyncio\nasync def demo():\n    await store.aput(ns, \"a\", {\"text\": {{text}}})\n    print(await store.asearch(ns))\n\nasyncio.run(demo())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.batch": {
+    "signature": "InMemoryStore.batch(ops)",
+    "description": "Execute multiple operations synchronously in a single batch.",
+    "returns": "list[Result]",
+    "parameters": {
+      "ops": "An iterable of operations to execute."
+    },
+    "note": "This preview reads the installed documentation without invoking batch.",
+    "example": "from langgraph.store.memory import InMemoryStore\nprint(getattr(InMemoryStore.batch, \"__doc__\", None) or \"InMemoryStore.batch\")",
+    "inspection": true
+  },
+  "store.memory.InMemoryStore.delete": {
+    "signature": "InMemoryStore.delete(namespace, key)",
+    "description": "Delete an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": \"Hello graph\"})\nstore.delete(ns, \"a\")\nprint(store.get(ns, \"a\"))",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": {{text}}})\nstore.delete(ns, \"a\")\nprint(store.get(ns, \"a\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.get": {
+    "signature": "InMemoryStore.get(namespace, key, refresh_ttl=None)",
+    "description": "Retrieve a single item.",
+    "returns": "Item | None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item.",
+      "key": "Unique identifier within the namespace.",
+      "refresh_ttl": "Whether to refresh TTLs for the returned item. If None, uses the store's default refresh_ttl setting. If no TTL is specified, this argument is ignored."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": \"Hello graph\"})\nprint(store.get(ns, \"a\"))",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": {{text}}})\nprint(store.get(ns, \"a\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.list_namespaces": {
+    "signature": "InMemoryStore.list_namespaces(prefix=None, suffix=None, max_depth=None, limit=100, offset=0)",
+    "description": "List and filter namespaces in the store.",
+    "returns": "list[tuple[str, ...]]",
+    "parameters": {
+      "prefix": "Filter namespaces that start with this path.",
+      "suffix": "Filter namespaces that end with this path.",
+      "max_depth": "Return namespaces up to this depth in the hierarchy. Namespaces deeper than this level will be truncated.",
+      "limit": "Maximum number of namespaces to return.",
+      "offset": "Number of namespaces to skip for pagination."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": \"Hello graph\"})\nprint(store.list_namespaces())",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": {{text}}})\nprint(store.list_namespaces())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.put": {
+    "signature": "InMemoryStore.put(namespace, key, value, index=None, ttl=NOT_GIVEN)",
+    "description": "Store or update an item in the store.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Hierarchical path for the item, represented as a tuple of strings.",
+      "key": "Unique identifier within the namespace. Together with namespace forms the complete path to the item.",
+      "value": "Mapping containing the item's data. Must contain string keys and JSON-serializable values.",
+      "index": "Controls how the item's fields are indexed for search:",
+      "ttl": "Time to live in minutes."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": \"Hello graph\"})\nprint(store.get(ns, \"a\"))",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": {{text}}})\nprint(store.get(ns, \"a\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "store.memory.InMemoryStore.search": {
+    "signature": "InMemoryStore.search(namespace_prefix, query=None, filter=None, limit=10, offset=0, refresh_ttl=None)",
+    "description": "Search for items within a namespace prefix.",
+    "returns": "list[SearchItem]",
+    "parameters": {
+      "namespace_prefix": "Hierarchical path prefix to search within.",
+      "query": "Optional query for natural language search.",
+      "filter": "Key-value pairs to filter results.",
+      "limit": "Maximum number of items to return.",
+      "offset": "Number of items to skip before returning results.",
+      "refresh_ttl": "Whether to refresh TTLs for the returned items. If no TTL is specified, this argument is ignored."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": \"Hello graph\"})\nprint(store.search(ns))",
+    "playground": {
+      "template": "from langgraph.store.memory import InMemoryStore\nstore = InMemoryStore()\nns = (\"notes\",)\nstore.put(ns, \"a\", {\"text\": {{text}}})\nprint(store.search(ns))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "fx.passes.utils.common.compare_graphs": {
+    "signature": "fx.passes.utils.common.compare_graphs(left, right)",
+    "description": "Return True if two graphs are identical, i.e they - have the same number of outputs in the same order - have the same number of inputs in the same order - have the same set of nodes, and identical connectivity",
+    "parameters": {
+      "left": "Left argument for compare_graphs.",
+      "right": "Right argument for compare_graphs."
+    },
+    "returns": "bool",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.common\n    print(inspect.getdoc(torch.fx.passes.utils.common.compare_graphs) or 'fx.passes.utils.common.compare_graphs(left, right)\\nReturn True if two graphs are identical, i.e they - have the same number of outputs in the same order - have the same number of inputs in the same order - have the same set of nodes, and identical connectivity\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.common.compare_graphs.html#torch.fx.passes.utils.common.compare_graphs')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.common.compare_graphs.html#torch.fx.passes.utils.common.compare_graphs')",
+    "inspection": true
+  },
+  "fx.passes.utils.common.lift_subgraph_as_module": {
+    "signature": "fx.passes.utils.common.lift_subgraph_as_module(gm, subgraph, comp_name='', class_name='GraphModule')",
+    "description": "Create a GraphModule for subgraph, which copies the necessary attributes from the original parent graph_module.",
+    "parameters": {
+      "gm": "parent graph module subgraph (torch.fx.Graph): a valid subgraph that contains copied nodes from the parent graph comp_name (str): name for the new component class_name (str): name for the submodule",
+      "subgraph": "Subgraph argument for lift_subgraph_as_module.",
+      "comp_name": "Comp name argument for lift_subgraph_as_module.",
+      "class_name": "Class name argument for lift_subgraph_as_module."
+    },
+    "returns": "tuple[fx.graph_module.GraphModule, dict[str, str]]",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.common\n    print(inspect.getdoc(torch.fx.passes.utils.common.lift_subgraph_as_module) or \"fx.passes.utils.common.lift_subgraph_as_module(gm, subgraph, comp_name='', class_name='GraphModule')\\nCreate a GraphModule for subgraph, which copies the necessary attributes from the original parent graph_module.\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.passes.utils.common.lift_subgraph_as_module\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.passes.utils.common.lift_subgraph_as_module')",
+    "inspection": true
+  },
+  "fx.passes.utils.fuser_utils.erase_nodes": {
+    "signature": "fx.passes.utils.fuser_utils.erase_nodes(gm, nodes)",
+    "description": "PyTorch operation erase_nodes in torch.fx.passes.utils.fuser_utils.",
+    "parameters": {
+      "gm": "Gm argument for erase_nodes.",
+      "nodes": "Nodes argument for erase_nodes."
+    },
+    "returns": "None",
+    "note": "API reference for this version: https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.fuser_utils.erase_nodes.html#torch.fx.passes.utils.fuser_utils.erase_nodes",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.fuser_utils\n    print(inspect.getdoc(torch.fx.passes.utils.fuser_utils.erase_nodes) or 'fx.passes.utils.fuser_utils.erase_nodes(gm, nodes)\\nPyTorch operation erase_nodes in torch.fx.passes.utils.fuser_utils.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.fuser_utils.erase_nodes.html#torch.fx.passes.utils.fuser_utils.erase_nodes')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.fuser_utils.erase_nodes.html#torch.fx.passes.utils.fuser_utils.erase_nodes')",
+    "inspection": true
+  },
+  "fx.passes.utils.fuser_utils.fuse_as_graphmodule": {
+    "signature": "fx.passes.utils.fuser_utils.fuse_as_graphmodule(gm, nodes, module_name, partition_lookup_table=None, *, always_return_tuple=False)",
+    "description": "Fuse nodes in graph_module into a GraphModule.",
+    "parameters": {
+      "gm": "target graph_module",
+      "nodes": "list of nodes in gm to fuse, where the node must be topologically sorted",
+      "module_name": "class name for the fused GraphModule",
+      "partition_lookup_table": "optional dict of nodes to speed up lookup",
+      "always_return_tuple": "whether to always return a tuple, even if there is only one output"
+    },
+    "returns": "tuple[fx.graph_module.GraphModule, tuple[fx.node.Node, ...], tuple[fx.node.Node, ...]]",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.fuser_utils\n    print(inspect.getdoc(torch.fx.passes.utils.fuser_utils.fuse_as_graphmodule) or 'fx.passes.utils.fuser_utils.fuse_as_graphmodule(gm, nodes, module_name, partition_lookup_table=None, *, always_return_tuple=False)\\nFuse nodes in graph_module into a GraphModule.\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.passes.utils.fuser_utils.fuse_as_graphmodule')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.passes.utils.fuser_utils.fuse_as_graphmodule')",
+    "inspection": true
+  },
+  "fx.passes.utils.fuser_utils.topo_sort": {
+    "signature": "fx.passes.utils.fuser_utils.topo_sort(nodes)",
+    "description": "PyTorch operation topo_sort in torch.fx.passes.utils.fuser_utils.",
+    "parameters": {
+      "nodes": "Nodes argument for topo_sort."
+    },
+    "returns": "list[fx.node.Node]",
+    "note": "API reference for this version: https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.fuser_utils.topo_sort.html#torch.fx.passes.utils.fuser_utils.topo_sort",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.fuser_utils\n    print(inspect.getdoc(torch.fx.passes.utils.fuser_utils.topo_sort) or 'fx.passes.utils.fuser_utils.topo_sort(nodes)\\nPyTorch operation topo_sort in torch.fx.passes.utils.fuser_utils.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.fuser_utils.topo_sort.html#torch.fx.passes.utils.fuser_utils.topo_sort')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.fuser_utils.topo_sort.html#torch.fx.passes.utils.fuser_utils.topo_sort')",
+    "inspection": true
+  },
+  "fx.passes.utils.fuser_utils.validate_partition": {
+    "signature": "fx.passes.utils.fuser_utils.validate_partition(partition)",
+    "description": "PyTorch operation validate_partition in torch.fx.passes.utils.fuser_utils.",
+    "parameters": {
+      "partition": "Partition argument for validate_partition."
+    },
+    "returns": "bool",
+    "note": "API reference for this version: https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.fuser_utils.validate_partition.html#torch.fx.passes.utils.fuser_utils.validate_partition",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.fuser_utils\n    print(inspect.getdoc(torch.fx.passes.utils.fuser_utils.validate_partition) or 'fx.passes.utils.fuser_utils.validate_partition(partition)\\nPyTorch operation validate_partition in torch.fx.passes.utils.fuser_utils.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.fuser_utils.validate_partition.html#torch.fx.passes.utils.fuser_utils.validate_partition')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.fuser_utils.validate_partition.html#torch.fx.passes.utils.fuser_utils.validate_partition')",
+    "inspection": true
+  },
+  "fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap": {
+    "signature": "fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap(pattern_gm, match_output=False, match_placeholder=False, remove_overlapping_matches=True, ignore_literals=False)",
+    "description": "Extends SubgraphMatcher to support querying the matched subgraph nodes through node name, this requires pattern to have specific format (returning and additional dictionary at the output, that has node name as key,…",
+    "parameters": {
+      "pattern_gm": "Pattern gm argument for SubgraphMatcherWithNameNodeMap.",
+      "match_output": "Match output argument for SubgraphMatcherWithNameNodeMap.",
+      "match_placeholder": "Match placeholder argument for SubgraphMatcherWithNameNodeMap.",
+      "remove_overlapping_matches": "Remove overlapping matches argument for SubgraphMatcherWithNameNodeMap.",
+      "ignore_literals": "Ignore literals argument for SubgraphMatcherWithNameNodeMap."
+    },
+    "returns": "fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.matcher_with_name_node_map_utils\n    print(inspect.getdoc(torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap) or 'fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap(pattern_gm, match_output=False, match_placeholder=False, remove_overlapping_matches=True, ignore_literals=False)\\nExtends SubgraphMatcher to support querying the matched subgraph nodes through node name, this requires pattern to have specific format (returning and additional dictionary at the output, that has node name as key,…\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.html#torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.html#torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap')",
+    "inspection": true
+  },
+  "fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.match": {
+    "signature": "fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.match(graph, node_name_match='')",
+    "description": "The returned InternalMatch will have name_node_map populated with a map from node name (str) to the target node, e.g. {\"conv\": target_conv_node, \"relu\": target_relu_node}",
+    "parameters": {
+      "graph": "Graph argument for match.",
+      "node_name_match": "Node name match argument for match."
+    },
+    "returns": "list[fx.passes.utils.matcher_utils.InternalMatch]",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.matcher_with_name_node_map_utils\n    print(inspect.getdoc(torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.match) or 'fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.match(graph, node_name_match=\\'\\')\\nThe returned InternalMatch will have name_node_map populated with a map from node name (str) to the target node, e.g. {\"conv\": target_conv_node, \"relu\": target_relu_node}\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.html#torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.match')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.html#torch.fx.passes.utils.matcher_with_name_node_map_utils.SubgraphMatcherWithNameNodeMap.match')",
+    "inspection": true
+  },
+  "fx.passes.utils.source_matcher_utils.check_subgraphs_connected": {
+    "signature": "fx.passes.utils.source_matcher_utils.check_subgraphs_connected(subgraph1, subgraph2)",
+    "description": "Given two subgraphs A and B (in the form of a list of nodes), checks if A has nodes connecting to at least one node in B -- aka there exists a node in B that uses a node in A (not the other way around).",
+    "parameters": {
+      "subgraph1": "Subgraph1 argument for check_subgraphs_connected.",
+      "subgraph2": "Subgraph2 argument for check_subgraphs_connected."
+    },
+    "returns": "bool",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.source_matcher_utils\n    print(inspect.getdoc(torch.fx.passes.utils.source_matcher_utils.check_subgraphs_connected) or 'fx.passes.utils.source_matcher_utils.check_subgraphs_connected(subgraph1, subgraph2)\\nGiven two subgraphs A and B (in the form of a list of nodes), checks if A has nodes connecting to at least one node in B -- aka there exists a node in B that uses a node in A (not the other way around).\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.source_matcher_utils.check_subgraphs_connected.html#torch.fx.passes.utils.source_matcher_utils.check_subgraphs_connected')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.fx.passes.utils.source_matcher_utils.check_subgraphs_connected.html#torch.fx.passes.utils.source_matcher_utils.check_subgraphs_connected')",
+    "inspection": true
+  },
+  "fx.passes.utils.source_matcher_utils.get_source_partitions": {
+    "signature": "fx.passes.utils.source_matcher_utils.get_source_partitions(graph, wanted_sources, filter_fn=None)",
+    "description": "Returns the source partitions setting for fx.passes.utils.source_matcher_utils.",
+    "parameters": {
+      "graph": "The graph we want to partition",
+      "wanted_sources": "List of sources of nodes that were decomposed from this source. This can be a function (ex. torch.nn.functional.linear) or a leaf module type (ex. torch.nn.Linear).",
+      "filter_fn": "Filter fn argument for get_source_partitions."
+    },
+    "returns": "dict[typing.Any, list[fx.passes.utils.source_matcher_utils.SourcePartition]]",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.fx.passes.utils.source_matcher_utils\n    print(inspect.getdoc(torch.fx.passes.utils.source_matcher_utils.get_source_partitions) or 'fx.passes.utils.source_matcher_utils.get_source_partitions(graph, wanted_sources, filter_fn=None)\\nReturns the source partitions setting for fx.passes.utils.source_matcher_utils.\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.passes.utils.source_matcher_utils.get_source_partitions')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.passes.utils.source_matcher_utils.get_source_partitions')",
+    "inspection": true
+  }
+}

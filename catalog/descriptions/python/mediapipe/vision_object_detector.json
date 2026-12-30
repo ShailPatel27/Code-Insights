@@ -1,0 +1,213 @@
+{
+  "tasks.vision.ObjectDetector": {
+    "signature": "tasks.vision.ObjectDetector(lib, handle, dispatcher, async_callback)",
+    "description": "Class that performs object detection on images.",
+    "returns": "ObjectDetector instance",
+    "parameters": {
+      "lib": "Internal native API dispatcher. Use the public factory method.",
+      "handle": "Internal native task handle. Use a factory method.",
+      "dispatcher": "Dispatcher (AsyncResultDispatcher).",
+      "async_callback": "Internal callback supplied by the task factory."
+    },
+    "note": "Use create_from_options to initialize this task with a compatible model.",
+    "resultType": "mediapipe.tasks.vision.ObjectDetector",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.ObjectDetector) or mp.tasks.vision.ObjectDetector)"
+  },
+  "tasks.vision.ObjectDetector.close": {
+    "signature": "tasks.vision.ObjectDetector.close()",
+    "description": "Shuts down the MediaPipe task instance.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Finish processing before closing. Do not reuse a closed task.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.ObjectDetector.close) or mp.tasks.vision.ObjectDetector.close)"
+  },
+  "tasks.vision.ObjectDetector.create_from_model_path": {
+    "signature": "tasks.vision.ObjectDetector.create_from_model_path(model_path)",
+    "description": "Creates an `ObjectDetector` object from a TensorFlow Lite model and the default `ObjectDetectorOptions`.",
+    "returns": "ObjectDetector",
+    "parameters": {
+      "model_path": "Path to the model."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.ObjectDetector",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.ObjectDetector.create_from_model_path) or mp.tasks.vision.ObjectDetector.create_from_model_path)"
+  },
+  "tasks.vision.ObjectDetector.create_from_options": {
+    "signature": "tasks.vision.ObjectDetector.create_from_options(options)",
+    "description": "Creates the `ObjectDetector` object from object detector options.",
+    "returns": "ObjectDetector",
+    "parameters": {
+      "options": "Options for the object detector task."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.ObjectDetector",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.ObjectDetector.create_from_options) or mp.tasks.vision.ObjectDetector.create_from_options)"
+  },
+  "tasks.vision.ObjectDetector.detect": {
+    "signature": "tasks.vision.ObjectDetector.detect(image, image_processing_options=None)",
+    "description": "Performs object detection on the provided MediaPipe Image.",
+    "returns": "ObjectDetectorResult",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.ObjectDetectorResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.ObjectDetector.detect) or mp.tasks.vision.ObjectDetector.detect)"
+  },
+  "tasks.vision.ObjectDetector.detect_async": {
+    "signature": "tasks.vision.ObjectDetector.detect_async(image, timestamp_ms, image_processing_options=None)",
+    "description": "Sends live image data (an Image with a unique timestamp) to perform object detection.",
+    "returns": "None",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "timestamp_ms": "The timestamp of the input image in milliseconds.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use the matching running mode and strictly increasing timestamps in milliseconds.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.ObjectDetector.detect_async) or mp.tasks.vision.ObjectDetector.detect_async)"
+  },
+  "tasks.vision.ObjectDetector.detect_for_video": {
+    "signature": "tasks.vision.ObjectDetector.detect_for_video(image, timestamp_ms, image_processing_options=None)",
+    "description": "Performs object detection on the provided video frames.",
+    "returns": "ObjectDetectorResult",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "timestamp_ms": "The timestamp of the input video frame in milliseconds.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use the matching running mode and strictly increasing timestamps in milliseconds.",
+    "resultType": "mediapipe.tasks.vision.ObjectDetectorResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.ObjectDetector.detect_for_video) or mp.tasks.vision.ObjectDetector.detect_for_video)"
+  },
+  "tasks.vision.ObjectDetectorOptions": {
+    "signature": "tasks.vision.ObjectDetectorOptions(base_options, running_mode=VisionTaskRunningMode.IMAGE, display_names_locale=None, max_results=-1, score_threshold=0.0, category_allowlist=None, category_denylist=None, result_callback=None)",
+    "description": "Options for the object detector task.",
+    "returns": "ObjectDetectorOptions instance",
+    "parameters": {
+      "base_options": "Base options for the object detector task.",
+      "running_mode": "The running mode of the task.",
+      "display_names_locale": "The locale to use for display names specified through the TFLite Model Metadata.",
+      "max_results": "The maximum number of top-scored classification results to return.",
+      "score_threshold": "Overrides the ones provided in the model metadata. Results below this value are rejected.",
+      "category_allowlist": "Allowlist of category names. If non-empty, detection results whose category name is not in this set will be filtered out. Duplicate or unknown category names are ignored. Mutually exclusive with `category_denylist`.",
+      "category_denylist": "Denylist of category names. If non-empty, detection results whose category name is in this set will be filtered out. Duplicate or unknown category names are ignored. Mutually exclusive with `category_allowlist`.",
+      "result_callback": "The user-defined result callback for processing livestream data. The result callback should only be specified when the running mode is set to the livestream mode."
+    },
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "resultType": "mediapipe.tasks.vision.ObjectDetectorOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item)"
+  },
+  "tasks.vision.ObjectDetectorOptions.base_options": {
+    "signature": "tasks.vision.ObjectDetectorOptions.base_options",
+    "description": "Base options for the object detector task.",
+    "returns": "BaseOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.BaseOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.base_options)"
+  },
+  "tasks.vision.ObjectDetectorOptions.category_allowlist": {
+    "signature": "tasks.vision.ObjectDetectorOptions.category_allowlist",
+    "description": "Allowlist of category names. If non-empty, detection results whose category name is not in this set will be filtered out. Duplicate or unknown category names are ignored. Mutually exclusive with `category_denylist`.",
+    "returns": "Optional[List[str]]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.category_allowlist)"
+  },
+  "tasks.vision.ObjectDetectorOptions.category_denylist": {
+    "signature": "tasks.vision.ObjectDetectorOptions.category_denylist",
+    "description": "Denylist of category names. If non-empty, detection results whose category name is in this set will be filtered out. Duplicate or unknown category names are ignored. Mutually exclusive with `category_allowlist`.",
+    "returns": "Optional[List[str]]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.category_denylist)"
+  },
+  "tasks.vision.ObjectDetectorOptions.display_names_locale": {
+    "signature": "tasks.vision.ObjectDetectorOptions.display_names_locale",
+    "description": "The locale to use for display names specified through the TFLite Model Metadata.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.display_names_locale)"
+  },
+  "tasks.vision.ObjectDetectorOptions.max_results": {
+    "signature": "tasks.vision.ObjectDetectorOptions.max_results",
+    "description": "The maximum number of top-scored classification results to return.",
+    "returns": "Optional[int]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.max_results)"
+  },
+  "tasks.vision.ObjectDetectorOptions.result_callback": {
+    "signature": "tasks.vision.ObjectDetectorOptions.result_callback",
+    "description": "The user-defined result callback for processing livestream data. The result callback should only be specified when the running mode is set to the livestream mode.",
+    "returns": "Optional[Callable[[DetectionResult, Image, int], NoneType]]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.result_callback)"
+  },
+  "tasks.vision.ObjectDetectorOptions.running_mode": {
+    "signature": "tasks.vision.ObjectDetectorOptions.running_mode",
+    "description": "The running mode of the task.",
+    "returns": "RunningMode",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.vision.RunningMode",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.running_mode)"
+  },
+  "tasks.vision.ObjectDetectorOptions.score_threshold": {
+    "signature": "tasks.vision.ObjectDetectorOptions.score_threshold",
+    "description": "Overrides the ones provided in the model metadata. Results below this value are rejected.",
+    "returns": "Optional[float]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.score_threshold)"
+  },
+  "tasks.vision.ObjectDetectorResult": {
+    "signature": "tasks.vision.ObjectDetectorResult(detections)",
+    "description": "Represents the list of detected objects.",
+    "returns": "ObjectDetectorResult instance",
+    "parameters": {
+      "detections": "A list of `Detection` objects."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.vision.ObjectDetectorResult",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorResult(detections=[])\nprint(item)"
+  },
+  "tasks.vision.ObjectDetectorResult.detections": {
+    "signature": "tasks.vision.ObjectDetectorResult.detections",
+    "description": "A list of `Detection` objects.",
+    "returns": "List[Detection]",
+    "parameters": {},
+    "note": "Read this value from the matching ObjectDetectorResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.ObjectDetectorResult(detections=[])\nprint(item.detections)"
+  },
+  "tasks.vision.ObjectDetectorResult.from_ctypes": {
+    "signature": "tasks.vision.ObjectDetectorResult.from_ctypes(c_obj)",
+    "description": "Creates a `DetectionResult` object from a `MpDetectionResultC` object.",
+    "returns": "DetectionResult",
+    "parameters": {
+      "c_obj": "C obj (MpDetectionResultC)."
+    },
+    "note": "Native conversion requires correctly owned memory. Use the high-level Python API for ordinary tasks.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.ObjectDetectorResult.from_ctypes) or mp.tasks.vision.ObjectDetectorResult.from_ctypes)"
+  }
+}

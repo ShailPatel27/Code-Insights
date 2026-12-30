@@ -1,0 +1,142 @@
+{
+  "Operation.call": {
+    "signature": "Operation.call(*args, **kwargs)",
+    "description": "Runs the computation on the provided inputs.",
+    "returns": "Depends on input",
+    "parameters": {
+      "args": "Positional arguments forwarded to this operation.",
+      "kwargs": "Additional keyword options."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nmodel: keras.Operation = keras.Sequential([keras.Input(shape=(2,)), keras.layers.Dense(1, kernel_initializer=\"ones\")])\nmodel.compile(optimizer=\"sgd\", loss=\"mse\")\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\ny = keras.ops.ones((2, 1))\nprint(model.call(x))",
+    "playground": {
+      "template": "import keras\nmodel: keras.Operation = keras.Sequential([keras.Input(shape=(2,)), keras.layers.Dense(1, kernel_initializer=\"ones\")])\nmodel.compile(optimizer=\"sgd\", loss=\"mse\")\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\ny = keras.ops.ones((2, 1))\nprint(model.call(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Operation.compute_output_spec": {
+    "signature": "Operation.compute_output_spec(*args, **kwargs)",
+    "description": "Provides compute output spec for Operation.",
+    "returns": "Depends on input",
+    "parameters": {
+      "args": "Positional arguments forwarded to this operation.",
+      "kwargs": "Additional keyword options."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.Operation.compute_output_spec) or 'Operation.compute_output_spec(*args, **kwargs)\\nProvides compute output spec for Operation.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "Operation.from_config": {
+    "signature": "Operation.from_config(config)",
+    "description": "Creates an operation from its config.",
+    "returns": "Operation",
+    "parameters": {
+      "config": "A Python dictionary, typically the output of get_config."
+    },
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "resultType": "keras.Operation",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.Operation.from_config) or 'Operation.from_config(config)\\nCreates an operation from its config.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "Operation.get_config": {
+    "signature": "Operation.get_config()",
+    "description": "Returns the config of the object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "example": "import keras\nmodel: keras.Operation = keras.Sequential([keras.Input(shape=(2,)), keras.layers.Dense(1, kernel_initializer=\"ones\")])\nmodel.compile(optimizer=\"sgd\", loss=\"mse\")\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\ny = keras.ops.ones((2, 1))\nprint(model.get_config())",
+    "playground": {
+      "template": "import keras\nmodel: keras.Operation = keras.Sequential([keras.Input(shape=(2,)), keras.layers.Dense(1, kernel_initializer=\"ones\")])\nmodel.compile(optimizer=\"sgd\", loss=\"mse\")\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\ny = keras.ops.ones((2, 1))\nprint(model.get_config())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Operation.input": {
+    "signature": "Operation.input",
+    "description": "Retrieves the input tensor(s) of a symbolic operation.",
+    "returns": "Input tensor or list of input tensors.",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.Operation.input)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "Operation.output": {
+    "signature": "Operation.output",
+    "description": "Retrieves the output tensor(s) of a layer.",
+    "returns": "Output tensor or list of output tensors.",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.Operation.output)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "Operation.quantized_call": {
+    "signature": "Operation.quantized_call(*args, **kwargs)",
+    "description": "Provides quantized call for Operation.",
+    "returns": "Depends on input",
+    "parameters": {
+      "args": "Positional arguments forwarded to this operation.",
+      "kwargs": "Additional keyword options."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.Operation.quantized_call) or 'Operation.quantized_call(*args, **kwargs)\\nProvides quantized call for Operation.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "Operation.rematerialized_call": {
+    "signature": "Operation.rematerialized_call(fn, *args, **kwargs)",
+    "description": "Enable rematerialization dynamically for an operation's call method.",
+    "returns": "Rematerialized method.",
+    "parameters": {
+      "fn": "The original call or quantized_call method of an operation.",
+      "args": "Positional arguments forwarded to this operation.",
+      "kwargs": "Additional keyword options."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.Operation.rematerialized_call) or \"Operation.rematerialized_call(fn, *args, **kwargs)\\nEnable rematerialization dynamically for an operation's call method.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "Operation.symbolic_call": {
+    "signature": "Operation.symbolic_call(*args, **kwargs)",
+    "description": "Provides symbolic call for Operation.",
+    "returns": "Depends on input",
+    "parameters": {
+      "args": "Positional arguments forwarded to this operation.",
+      "kwargs": "Additional keyword options."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.Operation.symbolic_call) or 'Operation.symbolic_call(*args, **kwargs)\\nProvides symbolic call for Operation.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

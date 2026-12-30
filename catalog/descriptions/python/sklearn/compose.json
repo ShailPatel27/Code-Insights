@@ -1,0 +1,1218 @@
+{
+  "compose.ColumnTransformer": {
+    "signature": "compose.ColumnTransformer(transformers, *, remainder='drop', sparse_threshold=0.3, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True)",
+    "description": "Applies transformers to columns of an array or pandas DataFrame.",
+    "returns": "ColumnTransformer instance",
+    "parameters": {
+      "transformers": "List of (name, transformer, columns) tuples specifying the transformer objects to be applied to subsets of the data.",
+      "remainder": "By default, only the specified columns in transformers are transformed and combined in the output, and the non-specified columns are dropped.",
+      "sparse_threshold": "If the output of the different transformers contains sparse matrices, these will be stacked as a sparse matrix if the overall density is lower than this value.",
+      "n_jobs": "Number of jobs to run in parallel. None means 1 unless in a joblib.parallel_backend context. -1 means using all processors. See Glossary <n_jobs> for more details.",
+      "transformer_weights": "Multiplicative weights for features per transformer. The output of the transformer is multiplied by these weights. Keys are transformer names, values the weights.",
+      "verbose": "If True, the time elapsed while fitting each transformer will be printed as it is completed.",
+      "verbose_feature_names_out": "- If True, ColumnTransformer.get_feature_names_out will prefix all feature names with the name of the transformer that generated that feature."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.compose.ColumnTransformer",
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nprint(model)"
+  },
+  "compose.ColumnTransformer.feature_names_in_": {
+    "signature": "compose.ColumnTransformer.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.compose import ColumnTransformer\nimport inspect\n\ndef read_after_fit(model: ColumnTransformer):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(ColumnTransformer).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "compose.ColumnTransformer.fit": {
+    "signature": "compose.ColumnTransformer.fit(X, y=None, **params)",
+    "description": "Fit all transformers using X.",
+    "returns": "ColumnTransformer instance",
+    "parameters": {
+      "X": "Input data, of which specified subsets are used to fit the transformers.",
+      "y": "Targets for supervised learning.",
+      "params": "Parameters to be passed to the underlying transformers' fit and transform methods."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.compose.ColumnTransformer",
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.ColumnTransformer.fit_transform": {
+    "signature": "compose.ColumnTransformer.fit_transform(X, y=None, **params)",
+    "description": "Fit all transformers, transform the data and concatenate results.",
+    "returns": "X_t : {array-like, sparse matrix} of shape (n_samples, sum_n_components)",
+    "parameters": {
+      "X": "Input data, of which specified subsets are used to fit the transformers.",
+      "y": "Targets for supervised learning.",
+      "params": "Parameters to be passed to the underlying transformers' fit and transform methods."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit_transform(X, y))",
+    "playground": {
+      "template": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = {{samples}}\ny = {{labels}}\nprint(model.fit_transform(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.ColumnTransformer.get_feature_names_out": {
+    "signature": "compose.ColumnTransformer.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Input features."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.ColumnTransformer.get_metadata_routing": {
+    "signature": "compose.ColumnTransformer.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRouter",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nprint(model.get_metadata_routing())"
+  },
+  "compose.ColumnTransformer.get_params": {
+    "signature": "compose.ColumnTransformer.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nprint(model.get_params(deep=False))"
+  },
+  "compose.ColumnTransformer.n_features_in_": {
+    "signature": "compose.ColumnTransformer.n_features_in_",
+    "description": "Number of features seen during fit. Only defined if the underlying transformers expose such an attribute when fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.ColumnTransformer.named_transformers_": {
+    "signature": "compose.ColumnTransformer.named_transformers_",
+    "description": "Read-only attribute to access any transformer by given name. Keys are transformer names and values are the fitted transformer objects.",
+    "returns": "sklearn.utils.Bunch",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.named_transformers_)",
+    "playground": {
+      "template": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.named_transformers_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.ColumnTransformer.output_indices_": {
+    "signature": "compose.ColumnTransformer.output_indices_",
+    "description": "A dictionary from each transformer name to a slice, where the slice corresponds to indices in the transformed output. This is useful to inspect which transformer is responsible for which transformed feature(s).",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.output_indices_)",
+    "playground": {
+      "template": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.output_indices_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.ColumnTransformer.set_output": {
+    "signature": "compose.ColumnTransformer.set_output(*, transform=None)",
+    "description": "Set the output container when \"transform\" and \"fit_transform\" are called.",
+    "returns": "ColumnTransformer instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.compose.ColumnTransformer",
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nprint(model.set_output(transform=\"default\"))"
+  },
+  "compose.ColumnTransformer.set_params": {
+    "signature": "compose.ColumnTransformer.set_params(**kwargs)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "ColumnTransformer instance",
+    "parameters": {
+      "kwargs": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.compose.ColumnTransformer",
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nprint(model.set_params())"
+  },
+  "compose.ColumnTransformer.sparse_output_": {
+    "signature": "compose.ColumnTransformer.sparse_output_",
+    "description": "Boolean flag indicating whether the output of transform is a sparse matrix or a dense numpy array, which depends on the output of the individual transformers and the sparse_threshold keyword.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.sparse_output_)",
+    "playground": {
+      "template": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.sparse_output_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.ColumnTransformer.transform": {
+    "signature": "compose.ColumnTransformer.transform(X, **params)",
+    "description": "Transform X separately by each transformer, concatenate results.",
+    "returns": "X_t : {array-like, sparse matrix} of shape (n_samples, sum_n_components)",
+    "parameters": {
+      "X": "The data to be transformed by subset.",
+      "params": "Parameters to be passed to the underlying transformers' transform method."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.ColumnTransformer.transformers_": {
+    "signature": "compose.ColumnTransformer.transformers_",
+    "description": "The collection of fitted transformers as tuples of (name, fitted_transformer, column).",
+    "returns": "list",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.transformers_)",
+    "playground": {
+      "template": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler\nmodel = ColumnTransformer([(\"scale\", StandardScaler(), [0])])\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.transformers_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.TransformedTargetRegressor": {
+    "signature": "compose.TransformedTargetRegressor(regressor=None, *, transformer=None, func=None, inverse_func=None, check_inverse=True)",
+    "description": "Meta-estimator to regress on a transformed target.",
+    "returns": "TransformedTargetRegressor instance",
+    "parameters": {
+      "regressor": "Regressor object such as derived from sklearn.base.RegressorMixin.",
+      "transformer": "Estimator object such as derived from sklearn.base.TransformerMixin.",
+      "func": "Function to apply to y before passing to fit.",
+      "inverse_func": "Function to apply to the prediction of the regressor.",
+      "check_inverse": "Whether to check that transform followed by inverse_transform or func followed by inverse_func leads to the original targets."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.compose.TransformedTargetRegressor",
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nprint(model)"
+  },
+  "compose.TransformedTargetRegressor.feature_names_in_": {
+    "signature": "compose.TransformedTargetRegressor.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.compose import TransformedTargetRegressor\nimport inspect\n\ndef read_after_fit(model: TransformedTargetRegressor):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(TransformedTargetRegressor).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "compose.TransformedTargetRegressor.fit": {
+    "signature": "compose.TransformedTargetRegressor.fit(X, y, **fit_params)",
+    "description": "Fit the model according to the given training data.",
+    "returns": "TransformedTargetRegressor instance",
+    "parameters": {
+      "X": "Training vector, where n_samples is the number of samples and n_features is the number of features.",
+      "y": "Target values.",
+      "fit_params": "- If enable_metadata_routing=False (default): Parameters directly passed to the fit method of the underlying regressor."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.compose.TransformedTargetRegressor",
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.TransformedTargetRegressor.get_metadata_routing": {
+    "signature": "compose.TransformedTargetRegressor.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRouter",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nprint(model.get_metadata_routing())"
+  },
+  "compose.TransformedTargetRegressor.get_params": {
+    "signature": "compose.TransformedTargetRegressor.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nprint(model.get_params(deep=False))"
+  },
+  "compose.TransformedTargetRegressor.n_features_in_": {
+    "signature": "compose.TransformedTargetRegressor.n_features_in_",
+    "description": "Number of features seen during fit. Only defined if the underlying regressor exposes such an attribute when fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.TransformedTargetRegressor.predict": {
+    "signature": "compose.TransformedTargetRegressor.predict(X, **predict_params)",
+    "description": "Predict using the base regressor, applying inverse.",
+    "returns": "y_hat : ndarray of shape (n_samples,)",
+    "parameters": {
+      "X": "Samples.",
+      "predict_params": "- If enable_metadata_routing=False (default): Parameters directly passed to the predict method of the underlying regressor."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.TransformedTargetRegressor.regressor_": {
+    "signature": "compose.TransformedTargetRegressor.regressor_",
+    "description": "Fitted regressor.",
+    "returns": "object",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.regressor_)",
+    "playground": {
+      "template": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.regressor_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.TransformedTargetRegressor.score": {
+    "signature": "compose.TransformedTargetRegressor.score(X, y, sample_weight=None)",
+    "description": "Return coefficient of determination <r2_score> on test data.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True values for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.TransformedTargetRegressor.set_params": {
+    "signature": "compose.TransformedTargetRegressor.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "TransformedTargetRegressor instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.compose.TransformedTargetRegressor",
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nprint(model.set_params())"
+  },
+  "compose.TransformedTargetRegressor.set_score_request": {
+    "signature": "compose.TransformedTargetRegressor.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "TransformedTargetRegressor instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.compose.TransformedTargetRegressor",
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "compose.TransformedTargetRegressor.transformer_": {
+    "signature": "compose.TransformedTargetRegressor.transformer_",
+    "description": "Transformer used in fit and predict.",
+    "returns": "object",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.transformer_)",
+    "playground": {
+      "template": "from sklearn.compose import TransformedTargetRegressor\nmodel = TransformedTargetRegressor()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.transformer_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "compose.make_column_selector": {
+    "signature": "compose.make_column_selector(pattern=None, *, dtype_include=None, dtype_exclude=None)",
+    "description": "Create a callable to select columns to be used with ColumnTransformer.",
+    "returns": "make_column_selector instance",
+    "parameters": {
+      "pattern": "Name of columns containing this regex pattern will be included. If None, column selection will not be selected based on pattern.",
+      "dtype_include": "A selection of dtypes to include. For more details, see pandas.DataFrame.select_dtypes.",
+      "dtype_exclude": "A selection of dtypes to exclude. For more details, see pandas.DataFrame.select_dtypes."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.compose.make_column_selector",
+    "example": "from sklearn.compose import make_column_selector\nmodel = make_column_selector()\nprint(model)"
+  },
+  "compose.make_column_selector.__call__": {
+    "signature": "compose.make_column_selector.__call__(df)",
+    "description": "Callable for column selection to be used by a ColumnTransformer.",
+    "returns": "None",
+    "parameters": {
+      "df": "DataFrame to select columns from."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.compose import make_column_selector\nimport inspect\nprint(inspect.getdoc(make_column_selector.__call__) or make_column_selector.__call__)"
+  },
+  "compose.make_column_transformer": {
+    "signature": "compose.make_column_transformer(*transformers, remainder='drop', sparse_threshold=0.3, n_jobs=None, verbose=False, verbose_feature_names_out=True)",
+    "description": "Construct a ColumnTransformer from the given transformers.",
+    "returns": "ct : ColumnTransformer",
+    "parameters": {
+      "transformers": "Tuples of the form (transformer, columns) specifying the transformer objects to be applied to subsets of the data.",
+      "remainder": "By default, only the specified columns in transformers are transformed and combined in the output, and the non-specified columns are dropped.",
+      "sparse_threshold": "If the transformed output consists of a mix of sparse and dense data, it will be stacked as a sparse matrix if the density is lower than this value.",
+      "n_jobs": "Number of jobs to run in parallel. None means 1 unless in a joblib.parallel_backend context. -1 means using all processors. See Glossary <n_jobs> for more details.",
+      "verbose": "If True, the time elapsed while fitting each transformer will be printed as it is completed.",
+      "verbose_feature_names_out": "If True, ColumnTransformer.get_feature_names_out will prefix all feature names with the name of the transformer that generated that feature."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "resultType": "sklearn.compose.ColumnTransformer",
+    "inspection": true,
+    "example": "from sklearn.compose import make_column_transformer\nimport inspect\nprint(inspect.getdoc(make_column_transformer) or make_column_transformer)"
+  }
+}

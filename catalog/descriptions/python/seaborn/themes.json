@@ -1,0 +1,216 @@
+{
+  "set_theme": {
+    "signature": "set_theme(context='notebook', style='darkgrid', palette='deep', font='sans-serif', font_scale=1, color_codes=True, rc=None)",
+    "description": "Set aspects of the visual theme for all matplotlib and seaborn plots.",
+    "returns": "None",
+    "parameters": {
+      "context": "Scaling parameters, see plotting_context.",
+      "style": "Axes style parameters, see axes_style.",
+      "palette": "Color palette, see color_palette.",
+      "font": "Font family, see matplotlib font manager.",
+      "font_scale": "Separate scaling factor to independently scale the size of the font elements.",
+      "color_codes": "If True and palette is a seaborn palette, remap the shorthand color codes (e.g. \"b\", \"g\", \"r\", etc.) to the colors from this palette.",
+      "rc": "Dictionary of rc parameter mappings to override the above."
+    },
+    "note": "Theme changes affect later plots in the same Python process.",
+    "example": "import seaborn as sns\nprint(sns.set_theme(style=\"whitegrid\"))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.set_theme(style={{style}}))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+      "inputs": [
+        {
+          "name": "style",
+          "label": "Plot style",
+          "type": "select",
+          "default": "whitegrid",
+          "options": [
+            "whitegrid",
+            "darkgrid",
+            "ticks",
+            "white"
+          ]
+        }
+      ]
+    }
+  },
+  "set": {
+    "signature": "set(*args, **kwargs)",
+    "description": "Alias for set_theme, which is the preferred interface.",
+    "returns": "None",
+    "parameters": {
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Use set_theme in new code to make the styling intent clear.",
+    "example": "import seaborn as sns\nprint(sns.set(style=\"whitegrid\"))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.set(style={{style}}))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+      "inputs": [
+        {
+          "name": "style",
+          "label": "Plot style",
+          "type": "select",
+          "default": "whitegrid",
+          "options": [
+            "whitegrid",
+            "darkgrid",
+            "ticks",
+            "white"
+          ]
+        }
+      ]
+    }
+  },
+  "reset_defaults": {
+    "signature": "reset_defaults()",
+    "description": "Restore all RC params to default settings.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Theme changes affect later plots in the same Python process.",
+    "example": "import seaborn as sns\nprint(sns.reset_defaults())\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])"
+  },
+  "reset_orig": {
+    "signature": "reset_orig()",
+    "description": "Restore all RC params to original settings (respects custom rc).",
+    "returns": "None",
+    "parameters": {},
+    "note": "Theme changes affect later plots in the same Python process.",
+    "example": "import seaborn as sns\nprint(sns.reset_orig())\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])"
+  },
+  "axes_style": {
+    "signature": "axes_style(style=None, rc=None)",
+    "description": "Get the parameters that control the general style of the plots.",
+    "returns": "Style dictionary and context manager",
+    "parameters": {
+      "style": "A dictionary of parameters or the name of a preconfigured style.",
+      "rc": "Parameter mappings to override the values in the preset seaborn style dictionaries. This only updates parameters that are considered part of the style definition."
+    },
+    "note": "Theme changes affect later plots in the same Python process.",
+    "example": "import seaborn as sns\nprint(sns.axes_style(\"whitegrid\"))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.axes_style({{style}}))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+      "inputs": [
+        {
+          "name": "style",
+          "label": "Plot style",
+          "type": "select",
+          "default": "whitegrid",
+          "options": [
+            "whitegrid",
+            "darkgrid",
+            "ticks",
+            "white"
+          ]
+        }
+      ]
+    }
+  },
+  "set_style": {
+    "signature": "set_style(style=None, rc=None)",
+    "description": "Set the parameters that control the general style of the plots.",
+    "returns": "None",
+    "parameters": {
+      "style": "A dictionary of parameters or the name of a preconfigured style.",
+      "rc": "Parameter mappings to override the values in the preset seaborn style dictionaries. This only updates parameters that are considered part of the style definition."
+    },
+    "note": "Theme changes affect later plots in the same Python process.",
+    "example": "import seaborn as sns\nprint(sns.set_style(\"whitegrid\"))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.set_style({{style}}))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+      "inputs": [
+        {
+          "name": "style",
+          "label": "Plot style",
+          "type": "select",
+          "default": "whitegrid",
+          "options": [
+            "whitegrid",
+            "darkgrid",
+            "ticks",
+            "white"
+          ]
+        }
+      ]
+    }
+  },
+  "plotting_context": {
+    "signature": "plotting_context(context=None, font_scale=1, rc=None)",
+    "description": "Get the parameters that control the scaling of plot elements.",
+    "returns": "Context dictionary and context manager",
+    "parameters": {
+      "context": "A dictionary of parameters or the name of a preconfigured set.",
+      "font_scale": "Separate scaling factor to independently scale the size of the font elements.",
+      "rc": "Parameter mappings to override the values in the preset seaborn context dictionaries. This only updates parameters that are considered part of the context definition."
+    },
+    "note": "Theme changes affect later plots in the same Python process.",
+    "example": "import seaborn as sns\nprint(sns.plotting_context(\"talk\"))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])"
+  },
+  "set_context": {
+    "signature": "set_context(context=None, font_scale=1, rc=None)",
+    "description": "Set the parameters that control the scaling of plot elements.",
+    "returns": "None",
+    "parameters": {
+      "context": "A dictionary of parameters or the name of a preconfigured set.",
+      "font_scale": "Separate scaling factor to independently scale the size of the font elements.",
+      "rc": "Parameter mappings to override the values in the preset seaborn context dictionaries. This only updates parameters that are considered part of the context definition."
+    },
+    "note": "Theme changes affect later plots in the same Python process.",
+    "example": "import seaborn as sns\nprint(sns.set_context(\"talk\"))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])"
+  },
+  "set_palette": {
+    "signature": "set_palette(palette, n_colors=None, desat=None, color_codes=False)",
+    "description": "Set the matplotlib color cycle using a seaborn palette.",
+    "returns": "None",
+    "parameters": {
+      "palette": "Palette definition. Should be something color_palette can process.",
+      "n_colors": "Number of colors in the cycle. The default number of colors will depend on the format of palette, see the color_palette documentation for more information.",
+      "desat": "Proportion to desaturate each color by.",
+      "color_codes": "If True and palette is a seaborn palette, remap the shorthand color codes (e.g. \"b\", \"g\", \"r\", etc.) to the colors from this palette."
+    },
+    "note": "Theme changes affect later plots in the same Python process.",
+    "example": "import seaborn as sns\nprint(sns.set_palette(\"deep\"))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.set_palette({{palette}}))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+      "inputs": [
+        {
+          "name": "palette",
+          "label": "Palette",
+          "type": "select",
+          "default": "deep",
+          "options": [
+            "deep",
+            "muted",
+            "bright",
+            "pastel"
+          ]
+        }
+      ]
+    }
+  },
+  "set_color_codes": {
+    "signature": "set_color_codes(palette='deep')",
+    "description": "Change how matplotlib color shorthands are interpreted.",
+    "returns": "None",
+    "parameters": {
+      "palette": "Named seaborn palette to use as the source of colors."
+    },
+    "note": "Theme changes affect later plots in the same Python process.",
+    "example": "import seaborn as sns\nprint(sns.set_color_codes(\"deep\"))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.set_color_codes({{palette}}))\nsns.lineplot(x=[1, 2, 3], y=[2, 1, 4])",
+      "inputs": [
+        {
+          "name": "palette",
+          "label": "Palette",
+          "type": "select",
+          "default": "deep",
+          "options": [
+            "deep",
+            "muted",
+            "bright",
+            "pastel"
+          ]
+        }
+      ]
+    }
+  }
+}

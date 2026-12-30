@@ -1,0 +1,115 @@
+{
+  "clock_getres": {
+    "signature": "clock_getres(clk_id, /)",
+    "description": "Read the resolution of a system clock in seconds.",
+    "returns": "float",
+    "parameters": {
+      "clk_id": "Platform clock identifier such as time.CLOCK_MONOTONIC or time.CLOCK_REALTIME."
+    },
+    "note": "Clock IDs and their reference points depend on the operating system.",
+    "example": "import time\nname = \"CLOCK_MONOTONIC\"\nif hasattr(time, \"clock_getres\") and hasattr(time, name):\n    print(time.clock_getres(getattr(time, name)))\nelse:\n    print(\"Clock unavailable on this platform\")",
+    "resultType": "float",
+    "playground": {
+      "template": "import time\nname = {{cid}}\nif hasattr(time, \"clock_getres\") and hasattr(time, name):\n    print(time.clock_getres(getattr(time, name)))\nelse:\n    print(\"Clock unavailable on this platform\")",
+      "inputs": [
+        {
+          "name": "cid",
+          "type": "select",
+          "label": "Clock name",
+          "default": "CLOCK_MONOTONIC",
+          "options": [
+            "CLOCK_MONOTONIC",
+            "CLOCK_REALTIME"
+          ]
+        }
+      ]
+    }
+  },
+  "clock_gettime": {
+    "signature": "clock_gettime(clk_id, /)",
+    "description": "Read a system clock in seconds.",
+    "returns": "float",
+    "parameters": {
+      "clk_id": "Platform clock identifier such as time.CLOCK_MONOTONIC or time.CLOCK_REALTIME."
+    },
+    "note": "Clock IDs and their reference points depend on the operating system.",
+    "example": "import time\nname = \"CLOCK_MONOTONIC\"\nif hasattr(time, \"clock_gettime\") and hasattr(time, name):\n    print(time.clock_gettime(getattr(time, name)))\nelse:\n    print(\"Clock unavailable on this platform\")",
+    "resultType": "float",
+    "playground": {
+      "template": "import time\nname = {{cid}}\nif hasattr(time, \"clock_gettime\") and hasattr(time, name):\n    print(time.clock_gettime(getattr(time, name)))\nelse:\n    print(\"Clock unavailable on this platform\")",
+      "inputs": [
+        {
+          "name": "cid",
+          "type": "select",
+          "label": "Clock name",
+          "default": "CLOCK_MONOTONIC",
+          "options": [
+            "CLOCK_MONOTONIC",
+            "CLOCK_REALTIME"
+          ]
+        }
+      ]
+    }
+  },
+  "clock_gettime_ns": {
+    "signature": "clock_gettime_ns(clk_id, /)",
+    "description": "Read a system clock in integer nanoseconds.",
+    "returns": "int",
+    "parameters": {
+      "clk_id": "Platform clock identifier such as time.CLOCK_MONOTONIC or time.CLOCK_REALTIME."
+    },
+    "note": "Clock IDs and their reference points depend on the operating system.",
+    "example": "import time\nname = \"CLOCK_MONOTONIC\"\nif hasattr(time, \"clock_gettime_ns\") and hasattr(time, name):\n    print(time.clock_gettime_ns(getattr(time, name)))\nelse:\n    print(\"Clock unavailable on this platform\")",
+    "resultType": "int",
+    "playground": {
+      "template": "import time\nname = {{cid}}\nif hasattr(time, \"clock_gettime_ns\") and hasattr(time, name):\n    print(time.clock_gettime_ns(getattr(time, name)))\nelse:\n    print(\"Clock unavailable on this platform\")",
+      "inputs": [
+        {
+          "name": "cid",
+          "type": "select",
+          "label": "Clock name",
+          "default": "CLOCK_MONOTONIC",
+          "options": [
+            "CLOCK_MONOTONIC",
+            "CLOCK_REALTIME"
+          ]
+        }
+      ]
+    }
+  },
+  "clock_settime": {
+    "signature": "clock_settime(clk_id, time, /)",
+    "description": "Set the system real-time clock using seconds since the epoch.",
+    "returns": "None",
+    "parameters": {
+      "clk_id": "Only time.CLOCK_REALTIME is accepted.",
+      "time": "Absolute timestamp in seconds."
+    },
+    "note": "Requires privileges and can affect the entire operating system. The example only displays documentation.",
+    "example": "import time\nif hasattr(time, \"clock_settime\"):\n    import inspect\n    print(inspect.getdoc(time.clock_settime))\nelse:\n    print(\"time.clock_settime is unavailable on this platform\")",
+    "inspection": true
+  },
+  "clock_settime_ns": {
+    "signature": "clock_settime_ns(clk_id, time, /)",
+    "description": "Set the system real-time clock using integer nanoseconds since the epoch.",
+    "returns": "None",
+    "parameters": {
+      "clk_id": "Only time.CLOCK_REALTIME is accepted.",
+      "time": "Absolute timestamp in integer nanoseconds."
+    },
+    "note": "Requires privileges and can affect the entire operating system. The example only displays documentation.",
+    "example": "import time\nif hasattr(time, \"clock_settime_ns\"):\n    import inspect\n    print(inspect.getdoc(time.clock_settime_ns))\nelse:\n    print(\"time.clock_settime_ns is unavailable on this platform\")",
+    "inspection": true
+  },
+  "pthread_getcpuclockid": {
+    "signature": "pthread_getcpuclockid(thread_id, /)",
+    "description": "Look up the CPU clock ID for a live thread in this process.",
+    "returns": "int",
+    "parameters": {
+      "thread_id": "Identifier from threading.get_ident() for the current thread."
+    },
+    "note": "An invalid or expired ID can crash the interpreter. The example uses the current running thread.",
+    "example": "import time\nif hasattr(time, \"pthread_getcpuclockid\"):\n    import threading\n    print(time.pthread_getcpuclockid(threading.get_ident()))\nelse:\n    print(\"time.pthread_getcpuclockid is unavailable on this platform\")",
+    "resultType": "int"
+  }
+}

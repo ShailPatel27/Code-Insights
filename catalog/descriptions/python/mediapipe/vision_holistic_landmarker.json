@@ -1,0 +1,363 @@
+{
+  "tasks.vision.HolisticLandmarker": {
+    "signature": "tasks.vision.HolisticLandmarker(lib, handle, dispatcher, async_callback)",
+    "description": "Class that performs holistic landmarks detection on images.",
+    "returns": "HolisticLandmarker instance",
+    "parameters": {
+      "lib": "Internal native API dispatcher. Use the public factory method.",
+      "handle": "Internal native task handle. Use a factory method.",
+      "dispatcher": "Dispatcher (AsyncResultDispatcher).",
+      "async_callback": "Internal callback supplied by the task factory."
+    },
+    "note": "Use create_from_options to initialize this task with a compatible model.",
+    "resultType": "mediapipe.tasks.vision.HolisticLandmarker",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.HolisticLandmarker) or mp.tasks.vision.HolisticLandmarker)"
+  },
+  "tasks.vision.HolisticLandmarker.close": {
+    "signature": "tasks.vision.HolisticLandmarker.close()",
+    "description": "Closes the HolisticLandmarker.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Finish processing before closing. Do not reuse a closed task.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.HolisticLandmarker.close) or mp.tasks.vision.HolisticLandmarker.close)"
+  },
+  "tasks.vision.HolisticLandmarker.create_from_model_path": {
+    "signature": "tasks.vision.HolisticLandmarker.create_from_model_path(model_path)",
+    "description": "Creates an `HolisticLandmarker` object from a TensorFlow Lite model and the default `HolisticLandmarkerOptions`.",
+    "returns": "HolisticLandmarker",
+    "parameters": {
+      "model_path": "Path to the model."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.HolisticLandmarker",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.HolisticLandmarker.create_from_model_path) or mp.tasks.vision.HolisticLandmarker.create_from_model_path)"
+  },
+  "tasks.vision.HolisticLandmarker.create_from_options": {
+    "signature": "tasks.vision.HolisticLandmarker.create_from_options(options)",
+    "description": "Creates the `HolisticLandmarker` object from holistic landmarker options.",
+    "returns": "HolisticLandmarker",
+    "parameters": {
+      "options": "Options for the holistic landmarker task."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.HolisticLandmarker",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.HolisticLandmarker.create_from_options) or mp.tasks.vision.HolisticLandmarker.create_from_options)"
+  },
+  "tasks.vision.HolisticLandmarker.detect": {
+    "signature": "tasks.vision.HolisticLandmarker.detect(image, image_processing_options=None)",
+    "description": "Performs holistic landmarks detection on the given image.",
+    "returns": "HolisticLandmarkerResult",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.HolisticLandmarkerResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.HolisticLandmarker.detect) or mp.tasks.vision.HolisticLandmarker.detect)"
+  },
+  "tasks.vision.HolisticLandmarker.detect_async": {
+    "signature": "tasks.vision.HolisticLandmarker.detect_async(image, timestamp_ms, image_processing_options=None)",
+    "description": "Sends live image data to perform holistic landmarks detection.",
+    "returns": "None",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "timestamp_ms": "The timestamp of the input image in milliseconds.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use the matching running mode and strictly increasing timestamps in milliseconds.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.HolisticLandmarker.detect_async) or mp.tasks.vision.HolisticLandmarker.detect_async)"
+  },
+  "tasks.vision.HolisticLandmarker.detect_for_video": {
+    "signature": "tasks.vision.HolisticLandmarker.detect_for_video(image, timestamp_ms, image_processing_options=None)",
+    "description": "Performs holistic landmarks detection on the provided video frame.",
+    "returns": "HolisticLandmarkerResult",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "timestamp_ms": "The timestamp of the input video frame in milliseconds.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use the matching running mode and strictly increasing timestamps in milliseconds.",
+    "resultType": "mediapipe.tasks.vision.HolisticLandmarkerResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.HolisticLandmarker.detect_for_video) or mp.tasks.vision.HolisticLandmarker.detect_for_video)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions(base_options, running_mode=VisionTaskRunningMode.IMAGE, min_face_detection_confidence=0.5, min_face_suppression_threshold=0.3, min_face_presence_confidence=None, min_pose_detection_confidence=0.5, min_pose_suppression_threshold=0.3, min_pose_presence_confidence=None, min_hand_landmarks_confidence=0.5, output_face_blendshapes=False, output_pose_segmentation_masks=None, result_callback=None, *, min_face_landmarks_confidence=None, min_pose_landmarks_confidence=None, output_segmentation_mask=None)",
+    "description": "Options for the holistic landmarker task.",
+    "returns": "HolisticLandmarkerOptions instance",
+    "parameters": {
+      "base_options": "Base options for the holistic landmarker task.",
+      "running_mode": "The running mode of the task.",
+      "min_face_detection_confidence": "The minimum confidence score for the face detection to be considered successful.",
+      "min_face_suppression_threshold": "The minimum non-maximum-suppression threshold for face detection to be considered overlapped.",
+      "min_face_presence_confidence": "The minimum confidence score for the face landmark detection to be considered successful.",
+      "min_pose_detection_confidence": "The minimum confidence score for the pose detection to be considered successful.",
+      "min_pose_suppression_threshold": "The minimum non-maximum-suppression threshold for pose detection to be considered overlapped.",
+      "min_pose_presence_confidence": "The minimum confidence score for the pose landmark detection to be considered successful.",
+      "min_hand_landmarks_confidence": "The minimum confidence score for the hand landmark detection to be considered successful.",
+      "output_face_blendshapes": "Whether HolisticLandmarker outputs face blendshapes classification. Face blendshapes are used for rendering the 3D face model.",
+      "output_pose_segmentation_masks": "Whether to output pose segmentation masks.",
+      "result_callback": "The user-defined result callback for processing livestream data. The result callback should only be specified when the running mode is set to the livestream mode.",
+      "min_face_landmarks_confidence": "Min face landmarks confidence (Optional[float]).",
+      "min_pose_landmarks_confidence": "Min pose landmarks confidence (Optional[float]).",
+      "output_segmentation_mask": "Output segmentation mask (Optional[bool])."
+    },
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "resultType": "mediapipe.tasks.vision.HolisticLandmarkerOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.base_options": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.base_options",
+    "description": "Base options for the holistic landmarker task.",
+    "returns": "BaseOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.BaseOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.base_options)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.min_face_detection_confidence": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.min_face_detection_confidence",
+    "description": "The minimum confidence score for the face detection to be considered successful.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_face_detection_confidence)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.min_face_landmarks_confidence": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.min_face_landmarks_confidence",
+    "description": "Deprecated alias for `min_face_presence_confidence`.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_face_landmarks_confidence)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.min_face_presence_confidence": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.min_face_presence_confidence",
+    "description": "The minimum confidence score for the face landmark detection to be considered successful.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_face_presence_confidence)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.min_face_suppression_threshold": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.min_face_suppression_threshold",
+    "description": "The minimum non-maximum-suppression threshold for face detection to be considered overlapped.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_face_suppression_threshold)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.min_hand_landmarks_confidence": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.min_hand_landmarks_confidence",
+    "description": "The minimum confidence score for the hand landmark detection to be considered successful.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_hand_landmarks_confidence)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.min_pose_detection_confidence": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.min_pose_detection_confidence",
+    "description": "The minimum confidence score for the pose detection to be considered successful.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_pose_detection_confidence)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.min_pose_landmarks_confidence": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.min_pose_landmarks_confidence",
+    "description": "Deprecated alias for `min_pose_presence_confidence`.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_pose_landmarks_confidence)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.min_pose_presence_confidence": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.min_pose_presence_confidence",
+    "description": "The minimum confidence score for the pose landmark detection to be considered successful.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_pose_presence_confidence)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.min_pose_suppression_threshold": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.min_pose_suppression_threshold",
+    "description": "The minimum non-maximum-suppression threshold for pose detection to be considered overlapped.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_pose_suppression_threshold)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.output_face_blendshapes": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.output_face_blendshapes",
+    "description": "Whether HolisticLandmarker outputs face blendshapes classification. Face blendshapes are used for rendering the 3D face model.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.output_face_blendshapes)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.output_pose_segmentation_masks": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.output_pose_segmentation_masks",
+    "description": "Whether to output pose segmentation masks.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.output_pose_segmentation_masks)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.output_segmentation_mask": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.output_segmentation_mask",
+    "description": "Deprecated alias for `output_pose_segmentation_masks`.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.output_segmentation_mask)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.result_callback": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.result_callback",
+    "description": "The user-defined result callback for processing livestream data. The result callback should only be specified when the running mode is set to the livestream mode.",
+    "returns": "Optional[Callable[[HolisticLandmarkerResult, Image, int], NoneType]]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.result_callback)"
+  },
+  "tasks.vision.HolisticLandmarkerOptions.running_mode": {
+    "signature": "tasks.vision.HolisticLandmarkerOptions.running_mode",
+    "description": "The running mode of the task.",
+    "returns": "RunningMode",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.vision.RunningMode",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.running_mode)"
+  },
+  "tasks.vision.HolisticLandmarkerResult": {
+    "signature": "tasks.vision.HolisticLandmarkerResult(face_landmarks, pose_landmarks, pose_world_landmarks, left_hand_landmarks, left_hand_world_landmarks, right_hand_landmarks, right_hand_world_landmarks, face_blendshapes=None, segmentation_mask=None)",
+    "description": "The holistic landmarks result from HolisticLandmarker, where each vector element represents a single holistic detected in the image.",
+    "returns": "HolisticLandmarkerResult instance",
+    "parameters": {
+      "face_landmarks": "Detected face landmarks in normalized image coordinates.",
+      "pose_landmarks": "Detected pose landmarks in normalized image coordinates.",
+      "pose_world_landmarks": "Detected pose world landmarks in image coordinates.",
+      "left_hand_landmarks": "Detected left hand landmarks in normalized image coordinates.",
+      "left_hand_world_landmarks": "Detected left hand landmarks in image coordinates.",
+      "right_hand_landmarks": "Detected right hand landmarks in normalized image coordinates.",
+      "right_hand_world_landmarks": "Detected right hand landmarks in image coordinates.",
+      "face_blendshapes": "Optional face blendshapes.",
+      "segmentation_mask": "Optional segmentation mask for pose."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.vision.HolisticLandmarkerResult",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.face_blendshapes": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.face_blendshapes",
+    "description": "Optional face blendshapes.",
+    "returns": "Optional[List[Category]]",
+    "parameters": {},
+    "note": "Read this value from the matching HolisticLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item.face_blendshapes)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.face_landmarks": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.face_landmarks",
+    "description": "Detected face landmarks in normalized image coordinates.",
+    "returns": "List[NormalizedLandmark]",
+    "parameters": {},
+    "note": "Read this value from the matching HolisticLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item.face_landmarks)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.from_ctypes": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.from_ctypes(c_struct)",
+    "description": "Creates a `HolisticLandmarkerResult` object from the given ctypes struct.",
+    "returns": "HolisticLandmarkerResult",
+    "parameters": {
+      "c_struct": "C struct (MpHolisticLandmarkerResultC)."
+    },
+    "note": "Native conversion requires correctly owned memory. Use the high-level Python API for ordinary tasks.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.HolisticLandmarkerResult.from_ctypes) or mp.tasks.vision.HolisticLandmarkerResult.from_ctypes)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.left_hand_landmarks": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.left_hand_landmarks",
+    "description": "Detected left hand landmarks in normalized image coordinates.",
+    "returns": "List[NormalizedLandmark]",
+    "parameters": {},
+    "note": "Read this value from the matching HolisticLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item.left_hand_landmarks)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.left_hand_world_landmarks": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.left_hand_world_landmarks",
+    "description": "Detected left hand landmarks in image coordinates.",
+    "returns": "List[Landmark]",
+    "parameters": {},
+    "note": "Read this value from the matching HolisticLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item.left_hand_world_landmarks)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.pose_landmarks": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.pose_landmarks",
+    "description": "Detected pose landmarks in normalized image coordinates.",
+    "returns": "List[NormalizedLandmark]",
+    "parameters": {},
+    "note": "Read this value from the matching HolisticLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item.pose_landmarks)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.pose_world_landmarks": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.pose_world_landmarks",
+    "description": "Detected pose world landmarks in image coordinates.",
+    "returns": "List[Landmark]",
+    "parameters": {},
+    "note": "Read this value from the matching HolisticLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item.pose_world_landmarks)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.right_hand_landmarks": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.right_hand_landmarks",
+    "description": "Detected right hand landmarks in normalized image coordinates.",
+    "returns": "List[NormalizedLandmark]",
+    "parameters": {},
+    "note": "Read this value from the matching HolisticLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item.right_hand_landmarks)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.right_hand_world_landmarks": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.right_hand_world_landmarks",
+    "description": "Detected right hand landmarks in image coordinates.",
+    "returns": "List[Landmark]",
+    "parameters": {},
+    "note": "Read this value from the matching HolisticLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item.right_hand_world_landmarks)"
+  },
+  "tasks.vision.HolisticLandmarkerResult.segmentation_mask": {
+    "signature": "tasks.vision.HolisticLandmarkerResult.segmentation_mask",
+    "description": "Optional segmentation mask for pose.",
+    "returns": "Optional[Image]",
+    "parameters": {},
+    "note": "Read this value from the matching HolisticLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.HolisticLandmarkerResult(face_landmarks=[], pose_landmarks=[], pose_world_landmarks=[], left_hand_landmarks=[], left_hand_world_landmarks=[], right_hand_landmarks=[], right_hand_world_landmarks=[])\nprint(item.segmentation_mask)"
+  }
+}

@@ -1,0 +1,539 @@
+{
+  "middleware.cache.CacheMiddleware": {
+    "signature": "CacheMiddleware(get_response, cache_timeout=None, page_timeout=None, **kwargs)",
+    "description": "Cache middleware that provides basic behavior for many simple sites.",
+    "returns": "CacheMiddleware",
+    "parameters": {
+      "get_response": "Get response for CacheMiddleware.",
+      "cache_timeout": "Cache timeout for CacheMiddleware.",
+      "page_timeout": "Page timeout for CacheMiddleware.",
+      "kwargs": "Additional named options."
+    },
+    "resultType": "django.middleware.cache.CacheMiddleware",
+    "note": "This preview reads the installed documentation without invoking CacheMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import CacheMiddleware\nprint(getattr(CacheMiddleware, \"__doc__\", None) or \"CacheMiddleware\")",
+    "inspection": true
+  },
+  "middleware.cache.CacheMiddleware.cache": {
+    "signature": "CacheMiddleware.cache",
+    "description": "Cache for CacheMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import CacheMiddleware\nprint(getattr(CacheMiddleware.cache, \"__doc__\", None) or \"CacheMiddleware.cache\")",
+    "inspection": true
+  },
+  "middleware.cache.CacheMiddleware.process_request": {
+    "signature": "CacheMiddleware.process_request(request)",
+    "description": "Check whether the page is already cached and return the cached version if available.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking process_request.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import CacheMiddleware\nprint(getattr(CacheMiddleware.process_request, \"__doc__\", None) or \"CacheMiddleware.process_request\")",
+    "inspection": true
+  },
+  "middleware.cache.CacheMiddleware.process_response": {
+    "signature": "CacheMiddleware.process_response(request, response)",
+    "description": "Set the cache, if needed.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import CacheMiddleware\nprint(getattr(CacheMiddleware.process_response, \"__doc__\", None) or \"CacheMiddleware.process_response\")",
+    "inspection": true
+  },
+  "middleware.cache.FetchFromCacheMiddleware": {
+    "signature": "FetchFromCacheMiddleware(get_response)",
+    "description": "Request-phase cache middleware that fetches a page from the cache.",
+    "returns": "FetchFromCacheMiddleware",
+    "parameters": {
+      "get_response": "Get response for FetchFromCacheMiddleware."
+    },
+    "resultType": "django.middleware.cache.FetchFromCacheMiddleware",
+    "note": "This preview reads the installed documentation without invoking FetchFromCacheMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import FetchFromCacheMiddleware\nprint(getattr(FetchFromCacheMiddleware, \"__doc__\", None) or \"FetchFromCacheMiddleware\")",
+    "inspection": true
+  },
+  "middleware.cache.FetchFromCacheMiddleware.cache": {
+    "signature": "FetchFromCacheMiddleware.cache",
+    "description": "Cache for FetchFromCacheMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import FetchFromCacheMiddleware\nprint(getattr(FetchFromCacheMiddleware.cache, \"__doc__\", None) or \"FetchFromCacheMiddleware.cache\")",
+    "inspection": true
+  },
+  "middleware.cache.FetchFromCacheMiddleware.process_request": {
+    "signature": "FetchFromCacheMiddleware.process_request(request)",
+    "description": "Check whether the page is already cached and return the cached version if available.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking process_request.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import FetchFromCacheMiddleware\nprint(getattr(FetchFromCacheMiddleware.process_request, \"__doc__\", None) or \"FetchFromCacheMiddleware.process_request\")",
+    "inspection": true
+  },
+  "middleware.cache.UpdateCacheMiddleware": {
+    "signature": "UpdateCacheMiddleware(get_response)",
+    "description": "Response-phase cache middleware that updates the cache if the response is cacheable.",
+    "returns": "UpdateCacheMiddleware",
+    "parameters": {
+      "get_response": "Get response for UpdateCacheMiddleware."
+    },
+    "resultType": "django.middleware.cache.UpdateCacheMiddleware",
+    "note": "This preview reads the installed documentation without invoking UpdateCacheMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import UpdateCacheMiddleware\nprint(getattr(UpdateCacheMiddleware, \"__doc__\", None) or \"UpdateCacheMiddleware\")",
+    "inspection": true
+  },
+  "middleware.cache.UpdateCacheMiddleware.cache": {
+    "signature": "UpdateCacheMiddleware.cache",
+    "description": "Cache for UpdateCacheMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import UpdateCacheMiddleware\nprint(getattr(UpdateCacheMiddleware.cache, \"__doc__\", None) or \"UpdateCacheMiddleware.cache\")",
+    "inspection": true
+  },
+  "middleware.cache.UpdateCacheMiddleware.process_response": {
+    "signature": "UpdateCacheMiddleware.process_response(request, response)",
+    "description": "Set the cache, if needed.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.cache import UpdateCacheMiddleware\nprint(getattr(UpdateCacheMiddleware.process_response, \"__doc__\", None) or \"UpdateCacheMiddleware.process_response\")",
+    "inspection": true
+  },
+  "middleware.clickjacking.XFrameOptionsMiddleware": {
+    "signature": "XFrameOptionsMiddleware(get_response)",
+    "description": "Set the X-Frame-Options HTTP header in HTTP responses.",
+    "returns": "XFrameOptionsMiddleware",
+    "parameters": {
+      "get_response": "Get response for XFrameOptionsMiddleware."
+    },
+    "resultType": "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "note": "This preview reads the installed documentation without invoking XFrameOptionsMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.clickjacking import XFrameOptionsMiddleware\nprint(getattr(XFrameOptionsMiddleware, \"__doc__\", None) or \"XFrameOptionsMiddleware\")",
+    "inspection": true
+  },
+  "middleware.clickjacking.XFrameOptionsMiddleware.get_xframe_options_value": {
+    "signature": "XFrameOptionsMiddleware.get_xframe_options_value(request, response)",
+    "description": "Get the value to set for the X_FRAME_OPTIONS header. Use the value from the X_FRAME_OPTIONS setting, or 'DENY' if not set.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking get_xframe_options_value.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.clickjacking import XFrameOptionsMiddleware\nprint(getattr(XFrameOptionsMiddleware.get_xframe_options_value, \"__doc__\", None) or \"XFrameOptionsMiddleware.get_xframe_options_value\")",
+    "inspection": true
+  },
+  "middleware.clickjacking.XFrameOptionsMiddleware.process_response": {
+    "signature": "XFrameOptionsMiddleware.process_response(request, response)",
+    "description": "Process response for XFrameOptionsMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.clickjacking import XFrameOptionsMiddleware\nprint(getattr(XFrameOptionsMiddleware.process_response, \"__doc__\", None) or \"XFrameOptionsMiddleware.process_response\")",
+    "inspection": true
+  },
+  "middleware.common.BrokenLinkEmailsMiddleware": {
+    "signature": "BrokenLinkEmailsMiddleware(get_response)",
+    "description": "Defines the broken link emails middleware type for django.middleware.common.",
+    "returns": "BrokenLinkEmailsMiddleware",
+    "parameters": {
+      "get_response": "Get response for BrokenLinkEmailsMiddleware."
+    },
+    "resultType": "django.middleware.common.BrokenLinkEmailsMiddleware",
+    "note": "This preview reads the installed documentation without invoking BrokenLinkEmailsMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import BrokenLinkEmailsMiddleware\nprint(getattr(BrokenLinkEmailsMiddleware, \"__doc__\", None) or \"BrokenLinkEmailsMiddleware\")",
+    "inspection": true
+  },
+  "middleware.common.BrokenLinkEmailsMiddleware.is_ignorable_request": {
+    "signature": "BrokenLinkEmailsMiddleware.is_ignorable_request(request, uri, domain, referer)",
+    "description": "Return True if the given request *shouldn't* notify the site managers according to project settings or in situations outlined by the inline comments.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "uri": "Uri for is_ignorable_request.",
+      "domain": "Domain for is_ignorable_request.",
+      "referer": "Referer for is_ignorable_request."
+    },
+    "note": "This preview reads the installed documentation without invoking is_ignorable_request.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import BrokenLinkEmailsMiddleware\nprint(getattr(BrokenLinkEmailsMiddleware.is_ignorable_request, \"__doc__\", None) or \"BrokenLinkEmailsMiddleware.is_ignorable_request\")",
+    "inspection": true
+  },
+  "middleware.common.BrokenLinkEmailsMiddleware.is_internal_request": {
+    "signature": "BrokenLinkEmailsMiddleware.is_internal_request(domain, referer)",
+    "description": "Return True if the referring URL is the same domain as the current request.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "domain": "Domain for is_internal_request.",
+      "referer": "Referer for is_internal_request."
+    },
+    "note": "This preview reads the installed documentation without invoking is_internal_request.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import BrokenLinkEmailsMiddleware\nprint(getattr(BrokenLinkEmailsMiddleware.is_internal_request, \"__doc__\", None) or \"BrokenLinkEmailsMiddleware.is_internal_request\")",
+    "inspection": true
+  },
+  "middleware.common.BrokenLinkEmailsMiddleware.process_response": {
+    "signature": "BrokenLinkEmailsMiddleware.process_response(request, response)",
+    "description": "Send broken link emails for relevant 404 NOT FOUND responses.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import BrokenLinkEmailsMiddleware\nprint(getattr(BrokenLinkEmailsMiddleware.process_response, \"__doc__\", None) or \"BrokenLinkEmailsMiddleware.process_response\")",
+    "inspection": true
+  },
+  "middleware.common.BrokenLinkEmailsMiddleware.send_mail": {
+    "signature": "BrokenLinkEmailsMiddleware.send_mail(subject, message, *args, **kwargs)",
+    "description": "Send mail for BrokenLinkEmailsMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "subject": "Subject for send_mail.",
+      "message": "Message to display.",
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional named options."
+    },
+    "note": "This preview reads the installed documentation without invoking send_mail.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import BrokenLinkEmailsMiddleware\nprint(getattr(BrokenLinkEmailsMiddleware.send_mail, \"__doc__\", None) or \"BrokenLinkEmailsMiddleware.send_mail\")",
+    "inspection": true
+  },
+  "middleware.common.CommonMiddleware": {
+    "signature": "CommonMiddleware(get_response)",
+    "description": "\"Common\" middleware for taking care of some basic operations:",
+    "returns": "CommonMiddleware",
+    "parameters": {
+      "get_response": "Get response for CommonMiddleware."
+    },
+    "resultType": "django.middleware.common.CommonMiddleware",
+    "note": "This preview reads the installed documentation without invoking CommonMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import CommonMiddleware\nprint(getattr(CommonMiddleware, \"__doc__\", None) or \"CommonMiddleware\")",
+    "inspection": true
+  },
+  "middleware.common.CommonMiddleware.get_full_path_with_slash": {
+    "signature": "CommonMiddleware.get_full_path_with_slash(request)",
+    "description": "Return the full path of the request with a trailing slash appended.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking get_full_path_with_slash.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import CommonMiddleware\nprint(getattr(CommonMiddleware.get_full_path_with_slash, \"__doc__\", None) or \"CommonMiddleware.get_full_path_with_slash\")",
+    "inspection": true
+  },
+  "middleware.common.CommonMiddleware.process_request": {
+    "signature": "CommonMiddleware.process_request(request)",
+    "description": "Check for denied User-Agents and rewrite the URL based on settings.APPEND_SLASH and settings.PREPEND_WWW",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking process_request.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import CommonMiddleware\nprint(getattr(CommonMiddleware.process_request, \"__doc__\", None) or \"CommonMiddleware.process_request\")",
+    "inspection": true
+  },
+  "middleware.common.CommonMiddleware.process_response": {
+    "signature": "CommonMiddleware.process_response(request, response)",
+    "description": "When the status code of the response is 404, it may redirect to a path with an appended slash if should_redirect_with_slash() returns True.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import CommonMiddleware\nprint(getattr(CommonMiddleware.process_response, \"__doc__\", None) or \"CommonMiddleware.process_response\")",
+    "inspection": true
+  },
+  "middleware.common.CommonMiddleware.should_redirect_with_slash": {
+    "signature": "CommonMiddleware.should_redirect_with_slash(request)",
+    "description": "Return True if settings.APPEND_SLASH is True and appending a slash to the request path turns an invalid path into a valid one.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking should_redirect_with_slash.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.common import CommonMiddleware\nprint(getattr(CommonMiddleware.should_redirect_with_slash, \"__doc__\", None) or \"CommonMiddleware.should_redirect_with_slash\")",
+    "inspection": true
+  },
+  "middleware.csp.ContentSecurityPolicyMiddleware": {
+    "signature": "ContentSecurityPolicyMiddleware(get_response)",
+    "description": "Defines the content security policy middleware type for django.middleware.csp.",
+    "returns": "ContentSecurityPolicyMiddleware",
+    "parameters": {
+      "get_response": "Get response for ContentSecurityPolicyMiddleware."
+    },
+    "resultType": "django.middleware.csp.ContentSecurityPolicyMiddleware",
+    "note": "This preview reads the installed documentation without invoking ContentSecurityPolicyMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csp import ContentSecurityPolicyMiddleware\nprint(getattr(ContentSecurityPolicyMiddleware, \"__doc__\", None) or \"ContentSecurityPolicyMiddleware\")",
+    "inspection": true
+  },
+  "middleware.csp.ContentSecurityPolicyMiddleware.process_request": {
+    "signature": "ContentSecurityPolicyMiddleware.process_request(request)",
+    "description": "Process request for ContentSecurityPolicyMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking process_request.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csp import ContentSecurityPolicyMiddleware\nprint(getattr(ContentSecurityPolicyMiddleware.process_request, \"__doc__\", None) or \"ContentSecurityPolicyMiddleware.process_request\")",
+    "inspection": true
+  },
+  "middleware.csp.ContentSecurityPolicyMiddleware.process_response": {
+    "signature": "ContentSecurityPolicyMiddleware.process_response(request, response)",
+    "description": "Process response for ContentSecurityPolicyMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csp import ContentSecurityPolicyMiddleware\nprint(getattr(ContentSecurityPolicyMiddleware.process_response, \"__doc__\", None) or \"ContentSecurityPolicyMiddleware.process_response\")",
+    "inspection": true
+  },
+  "middleware.csp.get_nonce": {
+    "signature": "get_nonce(request)",
+    "description": "Get nonce for django.middleware.csp.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking get_nonce.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csp import get_nonce\nprint(getattr(get_nonce, \"__doc__\", None) or \"get_nonce\")",
+    "inspection": true
+  },
+  "middleware.csrf.CsrfViewMiddleware": {
+    "signature": "CsrfViewMiddleware(get_response)",
+    "description": "Require a present and correct csrfmiddlewaretoken for POST requests that have a CSRF cookie, and set an outgoing CSRF cookie.",
+    "returns": "CsrfViewMiddleware",
+    "parameters": {
+      "get_response": "Get response for CsrfViewMiddleware."
+    },
+    "resultType": "django.middleware.csrf.CsrfViewMiddleware",
+    "note": "This preview reads the installed documentation without invoking CsrfViewMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import CsrfViewMiddleware\nprint(getattr(CsrfViewMiddleware, \"__doc__\", None) or \"CsrfViewMiddleware\")",
+    "inspection": true
+  },
+  "middleware.csrf.CsrfViewMiddleware.allowed_origin_subdomains": {
+    "signature": "CsrfViewMiddleware.allowed_origin_subdomains",
+    "description": "A mapping of allowed schemes to list of allowed netlocs, where all subdomains of the netloc are allowed.",
+    "returns": "Depends on the implementation",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import CsrfViewMiddleware\nprint(getattr(CsrfViewMiddleware.allowed_origin_subdomains, \"__doc__\", None) or \"CsrfViewMiddleware.allowed_origin_subdomains\")",
+    "inspection": true
+  },
+  "middleware.csrf.CsrfViewMiddleware.allowed_origins_exact": {
+    "signature": "CsrfViewMiddleware.allowed_origins_exact",
+    "description": "Allowed origins exact for CsrfViewMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import CsrfViewMiddleware\nprint(getattr(CsrfViewMiddleware.allowed_origins_exact, \"__doc__\", None) or \"CsrfViewMiddleware.allowed_origins_exact\")",
+    "inspection": true
+  },
+  "middleware.csrf.CsrfViewMiddleware.csrf_trusted_origins_hosts": {
+    "signature": "CsrfViewMiddleware.csrf_trusted_origins_hosts",
+    "description": "Csrf trusted origins hosts for CsrfViewMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import CsrfViewMiddleware\nprint(getattr(CsrfViewMiddleware.csrf_trusted_origins_hosts, \"__doc__\", None) or \"CsrfViewMiddleware.csrf_trusted_origins_hosts\")",
+    "inspection": true
+  },
+  "middleware.csrf.CsrfViewMiddleware.process_request": {
+    "signature": "CsrfViewMiddleware.process_request(request)",
+    "description": "Process request for CsrfViewMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking process_request.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import CsrfViewMiddleware\nprint(getattr(CsrfViewMiddleware.process_request, \"__doc__\", None) or \"CsrfViewMiddleware.process_request\")",
+    "inspection": true
+  },
+  "middleware.csrf.CsrfViewMiddleware.process_response": {
+    "signature": "CsrfViewMiddleware.process_response(request, response)",
+    "description": "Process response for CsrfViewMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import CsrfViewMiddleware\nprint(getattr(CsrfViewMiddleware.process_response, \"__doc__\", None) or \"CsrfViewMiddleware.process_response\")",
+    "inspection": true
+  },
+  "middleware.csrf.CsrfViewMiddleware.process_view": {
+    "signature": "CsrfViewMiddleware.process_view(request, callback, callback_args, callback_kwargs)",
+    "description": "Process view for CsrfViewMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "callback": "Callback for process_view.",
+      "callback_args": "Callback args for process_view.",
+      "callback_kwargs": "Callback kwargs for process_view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_view.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import CsrfViewMiddleware\nprint(getattr(CsrfViewMiddleware.process_view, \"__doc__\", None) or \"CsrfViewMiddleware.process_view\")",
+    "inspection": true
+  },
+  "middleware.csrf.InvalidTokenFormat": {
+    "signature": "InvalidTokenFormat(reason)",
+    "description": "Defines the invalid token format type for django.middleware.csrf.",
+    "returns": "InvalidTokenFormat",
+    "parameters": {
+      "reason": "Reason for InvalidTokenFormat."
+    },
+    "resultType": "django.middleware.csrf.InvalidTokenFormat",
+    "note": "This preview reads the installed documentation without invoking InvalidTokenFormat.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import InvalidTokenFormat\nprint(getattr(InvalidTokenFormat, \"__doc__\", None) or \"InvalidTokenFormat\")",
+    "inspection": true
+  },
+  "middleware.csrf.RejectRequest": {
+    "signature": "RejectRequest(reason)",
+    "description": "Defines the reject request type for django.middleware.csrf.",
+    "returns": "RejectRequest",
+    "parameters": {
+      "reason": "Reason for RejectRequest."
+    },
+    "resultType": "django.middleware.csrf.RejectRequest",
+    "note": "This preview reads the installed documentation without invoking RejectRequest.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import RejectRequest\nprint(getattr(RejectRequest, \"__doc__\", None) or \"RejectRequest\")",
+    "inspection": true
+  },
+  "middleware.csrf.get_token": {
+    "signature": "get_token(request)",
+    "description": "Return the CSRF token required for a POST form. The token is an alphanumeric value. A new token is created if one is not already set.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking get_token.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import get_token\nprint(getattr(get_token, \"__doc__\", None) or \"get_token\")",
+    "inspection": true
+  },
+  "middleware.csrf.rotate_token": {
+    "signature": "rotate_token(request)",
+    "description": "Change the CSRF token in use for a request - should be done on login for security purposes.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking rotate_token.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.csrf import rotate_token\nprint(getattr(rotate_token, \"__doc__\", None) or \"rotate_token\")",
+    "inspection": true
+  },
+  "middleware.gzip.GZipMiddleware": {
+    "signature": "GZipMiddleware(get_response)",
+    "description": "Compress content if the browser allows gzip compression. Set the Vary header accordingly, so that caches will base their storage on the Accept-Encoding header.",
+    "returns": "GZipMiddleware",
+    "parameters": {
+      "get_response": "Get response for GZipMiddleware."
+    },
+    "resultType": "django.middleware.gzip.GZipMiddleware",
+    "note": "This preview reads the installed documentation without invoking GZipMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.gzip import GZipMiddleware\nprint(getattr(GZipMiddleware, \"__doc__\", None) or \"GZipMiddleware\")",
+    "inspection": true
+  },
+  "middleware.gzip.GZipMiddleware.process_response": {
+    "signature": "GZipMiddleware.process_response(request, response)",
+    "description": "Process response for GZipMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.gzip import GZipMiddleware\nprint(getattr(GZipMiddleware.process_response, \"__doc__\", None) or \"GZipMiddleware.process_response\")",
+    "inspection": true
+  },
+  "middleware.http.ConditionalGetMiddleware": {
+    "signature": "ConditionalGetMiddleware(get_response)",
+    "description": "Handle conditional GET operations. If the response has an ETag or Last-Modified header and the request has If-None-Match or If-Modified-Since, replace the response with HttpNotModified. Add an ETag header if needed.",
+    "returns": "ConditionalGetMiddleware",
+    "parameters": {
+      "get_response": "Get response for ConditionalGetMiddleware."
+    },
+    "resultType": "django.middleware.http.ConditionalGetMiddleware",
+    "note": "This preview reads the installed documentation without invoking ConditionalGetMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.http import ConditionalGetMiddleware\nprint(getattr(ConditionalGetMiddleware, \"__doc__\", None) or \"ConditionalGetMiddleware\")",
+    "inspection": true
+  },
+  "middleware.http.ConditionalGetMiddleware.needs_etag": {
+    "signature": "ConditionalGetMiddleware.needs_etag(response)",
+    "description": "Return True if an ETag header should be added to response.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking needs_etag.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.http import ConditionalGetMiddleware\nprint(getattr(ConditionalGetMiddleware.needs_etag, \"__doc__\", None) or \"ConditionalGetMiddleware.needs_etag\")",
+    "inspection": true
+  },
+  "middleware.http.ConditionalGetMiddleware.process_response": {
+    "signature": "ConditionalGetMiddleware.process_response(request, response)",
+    "description": "Process response for ConditionalGetMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.http import ConditionalGetMiddleware\nprint(getattr(ConditionalGetMiddleware.process_response, \"__doc__\", None) or \"ConditionalGetMiddleware.process_response\")",
+    "inspection": true
+  },
+  "middleware.security.SecurityMiddleware": {
+    "signature": "SecurityMiddleware(get_response)",
+    "description": "Defines the security middleware type for django.middleware.security.",
+    "returns": "SecurityMiddleware",
+    "parameters": {
+      "get_response": "Get response for SecurityMiddleware."
+    },
+    "resultType": "django.middleware.security.SecurityMiddleware",
+    "note": "This preview reads the installed documentation without invoking SecurityMiddleware.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.security import SecurityMiddleware\nprint(getattr(SecurityMiddleware, \"__doc__\", None) or \"SecurityMiddleware\")",
+    "inspection": true
+  },
+  "middleware.security.SecurityMiddleware.process_request": {
+    "signature": "SecurityMiddleware.process_request(request)",
+    "description": "Process request for SecurityMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request."
+    },
+    "note": "This preview reads the installed documentation without invoking process_request.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.security import SecurityMiddleware\nprint(getattr(SecurityMiddleware.process_request, \"__doc__\", None) or \"SecurityMiddleware.process_request\")",
+    "inspection": true
+  },
+  "middleware.security.SecurityMiddleware.process_response": {
+    "signature": "SecurityMiddleware.process_response(request, response)",
+    "description": "Process response for SecurityMiddleware.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "request": "Incoming HTTP request.",
+      "response": "HTTP response returned by the view."
+    },
+    "note": "This preview reads the installed documentation without invoking process_response.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.middleware.security import SecurityMiddleware\nprint(getattr(SecurityMiddleware.process_response, \"__doc__\", None) or \"SecurityMiddleware.process_response\")",
+    "inspection": true
+  }
+}

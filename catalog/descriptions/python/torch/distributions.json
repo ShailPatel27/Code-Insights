@@ -1,0 +1,1448 @@
+{
+  "distributions.AbsTransform": {
+    "signature": "distributions.AbsTransform(cache_size=0)",
+    "description": "Transform via the mapping y = |x|.",
+    "parameters": {
+      "cache_size": "Cache size argument for AbsTransform."
+    },
+    "returns": "distributions.AbsTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.AbsTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.AbsTransform) or 'distributions.AbsTransform(cache_size=0)\\nTransform via the mapping y = |x|.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.AffineTransform": {
+    "signature": "distributions.AffineTransform(loc, scale, event_dim=0, cache_size=0)",
+    "description": "Transform via the pointwise affine mapping y = {loc} + {scale} \\times x.",
+    "parameters": {
+      "loc": "Location parameter.",
+      "scale": "Scale parameter.",
+      "event_dim": "Optional size of event_shape. This should be zero for univariate random variables, 1 for distributions over vectors, 2 for distributions over matrices, etc.",
+      "cache_size": "Cache size argument for AffineTransform."
+    },
+    "returns": "distributions.AffineTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.AffineTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.AffineTransform) or 'distributions.AffineTransform(loc, scale, event_dim=0, cache_size=0)\\nTransform via the pointwise affine mapping y = {loc} + {scale} \\\\times x.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.Bernoulli": {
+    "signature": "distributions.Bernoulli(probs=None, logits=None, validate_args=None)",
+    "description": "Creates a Bernoulli distribution parameterized by probs or logits (but not both).",
+    "parameters": {
+      "probs": "the probability of sampling 1",
+      "logits": "the log-odds of sampling 1",
+      "validate_args": "whether to validate arguments, None by default"
+    },
+    "returns": "distributions.Bernoulli",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Bernoulli",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Bernoulli(0.4)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Bernoulli(0.4)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Beta": {
+    "signature": "distributions.Beta(concentration1, concentration0, validate_args=None)",
+    "description": "Beta distribution parameterized by concentration1 and concentration0.",
+    "parameters": {
+      "concentration1": "1st concentration parameter of the distribution (often referred to as alpha)",
+      "concentration0": "2nd concentration parameter of the distribution (often referred to as beta)",
+      "validate_args": "Validate args argument for Beta."
+    },
+    "returns": "distributions.Beta",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Beta",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Beta(2., 3.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Beta(2., 3.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Binomial": {
+    "signature": "distributions.Binomial(total_count=1, probs=None, logits=None, validate_args=None)",
+    "description": "Creates a Binomial distribution parameterized by total_count and either probs or logits (but not both). total_count must be broadcastable with probs/logits.",
+    "parameters": {
+      "total_count": "number of Bernoulli trials",
+      "probs": "Event probabilities",
+      "logits": "Event log-odds",
+      "validate_args": "Validate args argument for Binomial."
+    },
+    "returns": "distributions.Binomial",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Binomial",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Binomial(4, 0.5)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Binomial(4, 0.5)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.CatTransform": {
+    "signature": "distributions.CatTransform(tseq, dim=0, lengths=None, cache_size=0)",
+    "description": "Transform functor that applies a sequence of transforms tseq component-wise to each submatrix at dim, of length lengths[dim], in a way compatible with torch.cat.",
+    "parameters": {
+      "tseq": "Tseq argument for CatTransform.",
+      "dim": "Dimension to operate on. Negative indices count from the last dimension.",
+      "lengths": "Lengths argument for CatTransform.",
+      "cache_size": "Cache size argument for CatTransform."
+    },
+    "returns": "distributions.CatTransform",
+    "note": "A negative dimension counts back from the final axis.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.CatTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.CatTransform) or 'distributions.CatTransform(tseq, dim=0, lengths=None, cache_size=0)\\nTransform functor that applies a sequence of transforms tseq component-wise to each submatrix at dim, of length lengths[dim], in a way compatible with torch.cat.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.Categorical": {
+    "signature": "distributions.Categorical(probs=None, logits=None, validate_args=None)",
+    "description": "Creates a categorical distribution parameterized by either probs or logits (but not both).",
+    "parameters": {
+      "probs": "event probabilities",
+      "logits": "event log probabilities (unnormalized)",
+      "validate_args": "Validate args argument for Categorical."
+    },
+    "returns": "distributions.Categorical",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Categorical",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Categorical(torch.tensor([0.25, 0.75]))\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Categorical(torch.tensor([0.25, 0.75]))\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Cauchy": {
+    "signature": "distributions.Cauchy(loc, scale, validate_args=None)",
+    "description": "Samples from a Cauchy (Lorentz) distribution. The distribution of the ratio of independent normally distributed random variables with means 0 follows a Cauchy distribution.",
+    "parameters": {
+      "loc": "mode or median of the distribution.",
+      "scale": "half width at half maximum.",
+      "validate_args": "Validate args argument for Cauchy."
+    },
+    "returns": "distributions.Cauchy",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Cauchy",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Cauchy(0., 1.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Cauchy(0., 1.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Chi2": {
+    "signature": "distributions.Chi2(df, validate_args=None)",
+    "description": "Creates a Chi-squared distribution parameterized by shape parameter df. This is exactly equivalent to Gamma(alpha=0.5*df, beta=0.5)",
+    "parameters": {
+      "df": "shape parameter of the distribution",
+      "validate_args": "Validate args argument for Chi2."
+    },
+    "returns": "distributions.Chi2",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.gamma.Gamma",
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Chi2",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Chi2(2.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Chi2(2.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.ComposeTransform": {
+    "signature": "distributions.ComposeTransform(parts, cache_size=0)",
+    "description": "Composes multiple transforms in a chain. The transforms being composed are responsible for caching.",
+    "parameters": {
+      "parts": "Parts argument for ComposeTransform.",
+      "cache_size": "Size of cache. If zero, no caching is done. If one, the latest single value is cached. Only 0 and 1 are supported."
+    },
+    "returns": "distributions.ComposeTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.ComposeTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.ComposeTransform) or 'distributions.ComposeTransform(parts, cache_size=0)\\nComposes multiple transforms in a chain. The transforms being composed are responsible for caching.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.ContinuousBernoulli": {
+    "signature": "distributions.ContinuousBernoulli(probs=None, logits=None, lims=..., validate_args=None)",
+    "description": "Creates a continuous Bernoulli distribution parameterized by probs or logits (but not both).",
+    "parameters": {
+      "probs": "(0,1) valued parameters logits (Number, Tensor): real valued parameters whose sigmoid matches 'probs'",
+      "logits": "Logits argument for ContinuousBernoulli.",
+      "lims": "Lims argument for ContinuousBernoulli.",
+      "validate_args": "Validate args argument for ContinuousBernoulli.",
+      "https": "//arxiv.org/abs/1907.06845"
+    },
+    "returns": "distributions.ContinuousBernoulli",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.ContinuousBernoulli",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.ContinuousBernoulli(0.4)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.ContinuousBernoulli(0.4)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.CorrCholeskyTransform": {
+    "signature": "distributions.CorrCholeskyTransform(cache_size=0)",
+    "description": "Transforms an unconstrained real vector x with length D*(D-1)/2 into the Cholesky factor of a D-dimension correlation matrix.",
+    "parameters": {
+      "cache_size": "Cache size argument for CorrCholeskyTransform."
+    },
+    "returns": "distributions.CorrCholeskyTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.CorrCholeskyTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.CorrCholeskyTransform) or 'distributions.CorrCholeskyTransform(cache_size=0)\\nTransforms an unconstrained real vector x with length D*(D-1)/2 into the Cholesky factor of a D-dimension correlation matrix.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.CumulativeDistributionTransform": {
+    "signature": "distributions.CumulativeDistributionTransform(distribution, cache_size=0)",
+    "description": "Transform via the cumulative distribution function of a probability distribution.",
+    "parameters": {
+      "distribution": "Distribution whose cumulative distribution function to use for the transformation.",
+      "cache_size": "Cache size argument for CumulativeDistributionTransform."
+    },
+    "returns": "distributions.CumulativeDistributionTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.CumulativeDistributionTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.CumulativeDistributionTransform) or 'distributions.CumulativeDistributionTransform(distribution, cache_size=0)\\nTransform via the cumulative distribution function of a probability distribution.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.Dirichlet": {
+    "signature": "distributions.Dirichlet(concentration, validate_args=None)",
+    "description": "Creates a Dirichlet distribution parameterized by concentration concentration.",
+    "parameters": {
+      "concentration": "concentration parameter of the distribution (often referred to as alpha)",
+      "validate_args": "Validate args argument for Dirichlet."
+    },
+    "returns": "distributions.Dirichlet",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Dirichlet",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Dirichlet(torch.ones(3))\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Dirichlet(torch.ones(3))\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Distribution": {
+    "signature": "distributions.Distribution(batch_shape=torch.Size([]), event_shape=torch.Size([]), validate_args=None)",
+    "description": "Distribution is the abstract base class for probability distributions.",
+    "parameters": {
+      "batch_shape": "The shape over which parameters are batched.",
+      "event_shape": "The shape of a single sample (without batching).",
+      "validate_args": "Whether to validate arguments. Default: None."
+    },
+    "returns": "distributions.Distribution",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "resultType": "torch.distributions.Distribution",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.Distribution) or 'distributions.Distribution(batch_shape=torch.Size([]), event_shape=torch.Size([]), validate_args=None)\\nDistribution is the abstract base class for probability distributions.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.ExpTransform": {
+    "signature": "distributions.ExpTransform(cache_size=0)",
+    "description": "Transform via the mapping y = \\exp(x).",
+    "parameters": {
+      "cache_size": "Cache size argument for ExpTransform."
+    },
+    "returns": "distributions.ExpTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.ExpTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.ExpTransform) or 'distributions.ExpTransform(cache_size=0)\\nTransform via the mapping y = \\\\exp(x).\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.Exponential": {
+    "signature": "distributions.Exponential(rate, validate_args=None)",
+    "description": "Creates an Exponential distribution parameterized by rate.",
+    "parameters": {
+      "rate": "rate = 1 / scale of the distribution",
+      "validate_args": "Validate args argument for Exponential."
+    },
+    "returns": "distributions.Exponential",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Exponential",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Exponential(2.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Exponential(2.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.ExponentialFamily": {
+    "signature": "distributions.ExponentialFamily(batch_shape=torch.Size([]), event_shape=torch.Size([]), validate_args=None)",
+    "description": "ExponentialFamily is the abstract base class for probability distributions belonging to an exponential family, whose probability mass/density function is defined below",
+    "parameters": {
+      "batch_shape": "Batch shape argument for ExponentialFamily.",
+      "event_shape": "Event shape argument for ExponentialFamily.",
+      "validate_args": "Validate args argument for ExponentialFamily."
+    },
+    "returns": "distributions.ExponentialFamily",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.ExponentialFamily",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.ExponentialFamily) or 'distributions.ExponentialFamily(batch_shape=torch.Size([]), event_shape=torch.Size([]), validate_args=None)\\nExponentialFamily is the abstract base class for probability distributions belonging to an exponential family, whose probability mass/density function is defined below\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.FisherSnedecor": {
+    "signature": "distributions.FisherSnedecor(df1, df2, validate_args=None)",
+    "description": "Creates a Fisher-Snedecor distribution parameterized by df1 and df2.",
+    "parameters": {
+      "df1": "degrees of freedom parameter 1",
+      "df2": "degrees of freedom parameter 2",
+      "validate_args": "Validate args argument for FisherSnedecor."
+    },
+    "returns": "distributions.FisherSnedecor",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.FisherSnedecor",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.FisherSnedecor(2., 3.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.FisherSnedecor(2., 3.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Gamma": {
+    "signature": "distributions.Gamma(concentration, rate, validate_args=None)",
+    "description": "Creates a Gamma distribution parameterized by shape concentration and rate.",
+    "parameters": {
+      "concentration": "shape parameter of the distribution (often referred to as alpha)",
+      "rate": "rate parameter of the distribution (often referred to as beta), rate = 1 / scale",
+      "validate_args": "Validate args argument for Gamma."
+    },
+    "returns": "distributions.Gamma",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Gamma",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Gamma(2., 3.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Gamma(2., 3.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.GeneralizedPareto": {
+    "signature": "distributions.GeneralizedPareto(loc, scale, concentration, validate_args=None)",
+    "description": "Creates a Generalized Pareto distribution parameterized by loc, scale, and concentration.",
+    "parameters": {
+      "loc": "Location parameter of the distribution",
+      "scale": "Scale parameter of the distribution",
+      "concentration": "Concentration parameter of the distribution",
+      "validate_args": "Validate args argument for GeneralizedPareto."
+    },
+    "returns": "distributions.GeneralizedPareto",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.GeneralizedPareto",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.GeneralizedPareto) or 'distributions.GeneralizedPareto(loc, scale, concentration, validate_args=None)\\nCreates a Generalized Pareto distribution parameterized by loc, scale, and concentration.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.Geometric": {
+    "signature": "distributions.Geometric(probs=None, logits=None, validate_args=None)",
+    "description": "Creates a Geometric distribution parameterized by probs, where probs is the probability of success of Bernoulli trials.",
+    "parameters": {
+      "probs": "the probability of sampling 1. Must be in range (0, 1]",
+      "logits": "the log-odds of sampling 1.",
+      "validate_args": "Validate args argument for Geometric."
+    },
+    "returns": "distributions.Geometric",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Geometric",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Geometric(0.4)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Geometric(0.4)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Gumbel": {
+    "signature": "distributions.Gumbel(loc, scale, validate_args=None)",
+    "description": "Samples from a Gumbel Distribution.",
+    "parameters": {
+      "loc": "Location parameter of the distribution",
+      "scale": "Scale parameter of the distribution",
+      "validate_args": "Validate args argument for Gumbel."
+    },
+    "returns": "distributions.Gumbel",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Gumbel",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Gumbel(0., 1.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Gumbel(0., 1.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.HalfCauchy": {
+    "signature": "distributions.HalfCauchy(scale, validate_args=None)",
+    "description": "Creates a half-Cauchy distribution parameterized by scale where::",
+    "parameters": {
+      "scale": "scale of the full Cauchy distribution",
+      "validate_args": "Validate args argument for HalfCauchy."
+    },
+    "returns": "distributions.HalfCauchy",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.HalfCauchy",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.HalfCauchy(2.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.HalfCauchy(2.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.HalfNormal": {
+    "signature": "distributions.HalfNormal(scale, validate_args=None)",
+    "description": "Creates a half-normal distribution parameterized by scale where::",
+    "parameters": {
+      "scale": "scale of the full Normal distribution",
+      "validate_args": "Validate args argument for HalfNormal."
+    },
+    "returns": "distributions.HalfNormal",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.HalfNormal",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.HalfNormal(2.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.HalfNormal(2.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Independent": {
+    "signature": "distributions.Independent(base_distribution, reinterpreted_batch_ndims, validate_args=None)",
+    "description": "Reinterprets some of the batch dims of a distribution as event dims.",
+    "parameters": {
+      "base_distribution": "a base distribution",
+      "reinterpreted_batch_ndims": "the number of batch dims to reinterpret as event dims",
+      "validate_args": "Validate args argument for Independent."
+    },
+    "returns": "distributions.Independent",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Independent",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.Independent) or 'distributions.Independent(base_distribution, reinterpreted_batch_ndims, validate_args=None)\\nReinterprets some of the batch dims of a distribution as event dims.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.IndependentTransform": {
+    "signature": "distributions.IndependentTransform(base_transform, reinterpreted_batch_ndims, cache_size=0)",
+    "description": "Wrapper around another transform to treat reinterpreted_batch_ndims-many extra of the right most dimensions as dependent.",
+    "parameters": {
+      "base_transform": "Base transform argument for IndependentTransform.",
+      "reinterpreted_batch_ndims": "The number of extra rightmost dimensions to treat as dependent.",
+      "cache_size": "Cache size argument for IndependentTransform."
+    },
+    "returns": "distributions.IndependentTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.IndependentTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.IndependentTransform) or 'distributions.IndependentTransform(base_transform, reinterpreted_batch_ndims, cache_size=0)\\nWrapper around another transform to treat reinterpreted_batch_ndims-many extra of the right most dimensions as dependent.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.InverseGamma": {
+    "signature": "distributions.InverseGamma(concentration, rate, validate_args=None)",
+    "description": "Creates an inverse gamma distribution parameterized by concentration and rate where::",
+    "parameters": {
+      "concentration": "shape parameter of the distribution (often referred to as alpha)",
+      "rate": "rate = 1 / scale of the distribution (often referred to as beta)",
+      "validate_args": "Validate args argument for InverseGamma."
+    },
+    "returns": "distributions.InverseGamma",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.InverseGamma",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.InverseGamma(2., 3.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.InverseGamma(2., 3.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Kumaraswamy": {
+    "signature": "distributions.Kumaraswamy(concentration1, concentration0, validate_args=None)",
+    "description": "Samples from a Kumaraswamy distribution.",
+    "parameters": {
+      "concentration1": "1st concentration parameter of the distribution (often referred to as alpha)",
+      "concentration0": "2nd concentration parameter of the distribution (often referred to as beta)",
+      "validate_args": "Validate args argument for Kumaraswamy."
+    },
+    "returns": "distributions.Kumaraswamy",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Kumaraswamy",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Kumaraswamy(2., 3.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Kumaraswamy(2., 3.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.LKJCholesky": {
+    "signature": "distributions.LKJCholesky(dim, concentration=1.0, validate_args=None)",
+    "description": "LKJ distribution for lower Cholesky factor of correlation matrices.",
+    "parameters": {
+      "dim": "Dimension to operate on. Negative indices count from the last dimension.",
+      "concentration": "Concentration argument for LKJCholesky.",
+      "validate_args": "Validate args argument for LKJCholesky.",
+      "dimension": "dimension of the matrices concentration (float or Tensor): concentration/shape parameter of the distribution (often referred to as eta)"
+    },
+    "returns": "distributions.LKJCholesky",
+    "note": "A negative dimension counts back from the final axis.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.LKJCholesky",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.LKJCholesky) or 'distributions.LKJCholesky(dim, concentration=1.0, validate_args=None)\\nLKJ distribution for lower Cholesky factor of correlation matrices.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.Laplace": {
+    "signature": "distributions.Laplace(loc, scale, validate_args=None)",
+    "description": "Creates a Laplace distribution parameterized by loc and scale.",
+    "parameters": {
+      "loc": "mean of the distribution",
+      "scale": "scale of the distribution",
+      "validate_args": "Validate args argument for Laplace."
+    },
+    "returns": "distributions.Laplace",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Laplace",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Laplace(0., 1.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Laplace(0., 1.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.LogNormal": {
+    "signature": "distributions.LogNormal(loc, scale, validate_args=None)",
+    "description": "Creates a log-normal distribution parameterized by loc and scale where::",
+    "parameters": {
+      "loc": "mean of log of distribution",
+      "scale": "standard deviation of log of the distribution",
+      "validate_args": "Validate args argument for LogNormal."
+    },
+    "returns": "distributions.LogNormal",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.LogNormal",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.LogNormal(0., 1.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.LogNormal(0., 1.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.LogisticNormal": {
+    "signature": "distributions.LogisticNormal(loc, scale, validate_args=None)",
+    "description": "Creates a logistic-normal distribution parameterized by loc and scale that define the base Normal distribution transformed with the StickBreakingTransform such that::",
+    "parameters": {
+      "loc": "mean of the base distribution scale (float or Tensor): standard deviation of the base distribution",
+      "scale": "Scale argument for LogisticNormal.",
+      "validate_args": "Validate args argument for LogisticNormal."
+    },
+    "returns": "distributions.LogisticNormal",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.LogisticNormal",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.LogisticNormal) or 'distributions.LogisticNormal(loc, scale, validate_args=None)\\nCreates a logistic-normal distribution parameterized by loc and scale that define the base Normal distribution transformed with the StickBreakingTransform such that::\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.LowRankMultivariateNormal": {
+    "signature": "distributions.LowRankMultivariateNormal(loc, cov_factor, cov_diag, validate_args=None)",
+    "description": "Creates a multivariate normal distribution with covariance matrix having a low-rank form parameterized by cov_factor and cov_diag::",
+    "parameters": {
+      "loc": "mean of the distribution with shape batch_shape + event_shape",
+      "cov_factor": "factor part of low-rank form of covariance matrix with shape batch_shape + event_shape + (rank,)",
+      "cov_diag": "diagonal part of low-rank form of covariance matrix with shape batch_shape + event_shape",
+      "validate_args": "Validate args argument for LowRankMultivariateNormal."
+    },
+    "returns": "distributions.LowRankMultivariateNormal",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.LowRankMultivariateNormal",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.LowRankMultivariateNormal) or 'distributions.LowRankMultivariateNormal(loc, cov_factor, cov_diag, validate_args=None)\\nCreates a multivariate normal distribution with covariance matrix having a low-rank form parameterized by cov_factor and cov_diag::\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.LowerCholeskyTransform": {
+    "signature": "distributions.LowerCholeskyTransform(cache_size=0)",
+    "description": "Transform from unconstrained matrices to lower-triangular matrices with nonnegative diagonal entries.",
+    "parameters": {
+      "cache_size": "Cache size argument for LowerCholeskyTransform."
+    },
+    "returns": "distributions.LowerCholeskyTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.LowerCholeskyTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.LowerCholeskyTransform) or 'distributions.LowerCholeskyTransform(cache_size=0)\\nTransform from unconstrained matrices to lower-triangular matrices with nonnegative diagonal entries.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.MixtureSameFamily": {
+    "signature": "distributions.MixtureSameFamily(mixture_distribution, component_distribution, validate_args=None)",
+    "description": "The MixtureSameFamily distribution implements a (batch of) mixture distribution where all components are from different parameterizations of the same distribution type.",
+    "parameters": {
+      "mixture_distribution": "torch.distributions.Categorical-like instance.",
+      "component_distribution": "torch.distributions.Distribution-like instance. Right-most batch dimension indexes component.",
+      "validate_args": "Validate args argument for MixtureSameFamily."
+    },
+    "returns": "distributions.MixtureSameFamily",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.MixtureSameFamily",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.MixtureSameFamily) or 'distributions.MixtureSameFamily(mixture_distribution, component_distribution, validate_args=None)\\nThe MixtureSameFamily distribution implements a (batch of) mixture distribution where all components are from different parameterizations of the same distribution type.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.Multinomial": {
+    "signature": "distributions.Multinomial(total_count=1, probs=None, logits=None, validate_args=None)",
+    "description": "Creates a Multinomial distribution parameterized by total_count and either probs or logits (but not both). The innermost dimension of probs indexes over categories. All other dimensions index over batches.",
+    "parameters": {
+      "total_count": "number of trials",
+      "probs": "event probabilities",
+      "logits": "event log probabilities (unnormalized)",
+      "validate_args": "Validate args argument for Multinomial."
+    },
+    "returns": "distributions.Multinomial",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Multinomial",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Multinomial(4, torch.tensor([0.25, 0.75]))\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Multinomial(4, torch.tensor([0.25, 0.75]))\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.MultivariateNormal": {
+    "signature": "distributions.MultivariateNormal(loc, covariance_matrix=None, precision_matrix=None, scale_tril=None, validate_args=None)",
+    "description": "Creates a multivariate normal (also called Gaussian) distribution parameterized by a mean vector and a covariance matrix.",
+    "parameters": {
+      "loc": "mean of the distribution",
+      "covariance_matrix": "positive-definite covariance matrix",
+      "precision_matrix": "positive-definite precision matrix",
+      "scale_tril": "lower-triangular factor of covariance, with positive-valued diagonal",
+      "validate_args": "Validate args argument for MultivariateNormal."
+    },
+    "returns": "distributions.MultivariateNormal",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.MultivariateNormal",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.MultivariateNormal(torch.zeros(2), torch.eye(2))\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.MultivariateNormal(torch.zeros(2), torch.eye(2))\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.NegativeBinomial": {
+    "signature": "distributions.NegativeBinomial(total_count, probs=None, logits=None, validate_args=None)",
+    "description": "Creates a Negative Binomial distribution, i.e.",
+    "parameters": {
+      "total_count": "non-negative number of negative Bernoulli trials to stop, although the distribution is still valid for real valued count",
+      "probs": "Event probabilities of success in the half open interval [0, 1)",
+      "logits": "Event log-odds for probabilities of success",
+      "validate_args": "Validate args argument for NegativeBinomial."
+    },
+    "returns": "distributions.NegativeBinomial",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.NegativeBinomial",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.NegativeBinomial(4, 0.5)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.NegativeBinomial(4, 0.5)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Normal": {
+    "signature": "distributions.Normal(loc, scale, validate_args=None)",
+    "description": "Creates a normal (also called Gaussian) distribution parameterized by loc and scale.",
+    "parameters": {
+      "loc": "mean of the distribution (often referred to as mu)",
+      "scale": "standard deviation of the distribution (often referred to as sigma)",
+      "validate_args": "Validate args argument for Normal."
+    },
+    "returns": "distributions.Normal",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Normal",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Normal(0., 1.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Normal(0., 1.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.OneHotCategorical": {
+    "signature": "distributions.OneHotCategorical(probs=None, logits=None, validate_args=None)",
+    "description": "Creates a one-hot categorical distribution parameterized by probs or logits.",
+    "parameters": {
+      "probs": "event probabilities",
+      "logits": "event log probabilities (unnormalized)",
+      "validate_args": "Validate args argument for OneHotCategorical."
+    },
+    "returns": "distributions.OneHotCategorical",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.OneHotCategorical",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.OneHotCategorical(torch.tensor([0.25, 0.75]))\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.OneHotCategorical(torch.tensor([0.25, 0.75]))\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.OneHotCategoricalStraightThrough": {
+    "signature": "distributions.OneHotCategoricalStraightThrough(probs=None, logits=None, validate_args=None)",
+    "description": "Creates a reparameterizable OneHotCategorical distribution based on the straight- through gradient estimator from [1].",
+    "parameters": {
+      "probs": "Probs argument for OneHotCategoricalStraightThrough.",
+      "logits": "Logits argument for OneHotCategoricalStraightThrough.",
+      "validate_args": "Validate args argument for OneHotCategoricalStraightThrough."
+    },
+    "returns": "distributions.OneHotCategoricalStraightThrough",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.one_hot_categorical.OneHotCategorical",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.OneHotCategoricalStraightThrough",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.OneHotCategoricalStraightThrough(torch.tensor([0.25, 0.75]))\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.OneHotCategoricalStraightThrough(torch.tensor([0.25, 0.75]))\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Pareto": {
+    "signature": "distributions.Pareto(scale, alpha, validate_args=None)",
+    "description": "Samples from a Pareto Type 1 distribution.",
+    "parameters": {
+      "scale": "Scale parameter of the distribution",
+      "alpha": "Shape parameter of the distribution",
+      "validate_args": "Validate args argument for Pareto."
+    },
+    "returns": "distributions.Pareto",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Pareto",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Pareto(2., 3.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Pareto(2., 3.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Poisson": {
+    "signature": "distributions.Poisson(rate, validate_args=None)",
+    "description": "Creates a Poisson distribution parameterized by rate, the rate parameter.",
+    "parameters": {
+      "rate": "the rate parameter",
+      "validate_args": "Validate args argument for Poisson."
+    },
+    "returns": "distributions.Poisson",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Poisson",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Poisson(2.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Poisson(2.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.PositiveDefiniteTransform": {
+    "signature": "distributions.PositiveDefiniteTransform(cache_size=0)",
+    "description": "Transform from unconstrained matrices to positive-definite matrices.",
+    "parameters": {
+      "cache_size": "Cache size argument for PositiveDefiniteTransform."
+    },
+    "returns": "distributions.PositiveDefiniteTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.PositiveDefiniteTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.PositiveDefiniteTransform) or 'distributions.PositiveDefiniteTransform(cache_size=0)\\nTransform from unconstrained matrices to positive-definite matrices.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.PowerTransform": {
+    "signature": "distributions.PowerTransform(exponent, cache_size=0)",
+    "description": "Transform via the mapping y = x^{{exponent}}.",
+    "parameters": {
+      "exponent": "Exponent argument for PowerTransform.",
+      "cache_size": "Cache size argument for PowerTransform."
+    },
+    "returns": "distributions.PowerTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.PowerTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.PowerTransform) or 'distributions.PowerTransform(exponent, cache_size=0)\\nTransform via the mapping y = x^{{exponent}}.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.RelaxedBernoulli": {
+    "signature": "distributions.RelaxedBernoulli(temperature, probs=None, logits=None, validate_args=None)",
+    "description": "Creates a RelaxedBernoulli distribution, parameterized by temperature, and either probs or logits (but not both).",
+    "parameters": {
+      "temperature": "relaxation temperature",
+      "probs": "the probability of sampling 1",
+      "logits": "the log-odds of sampling 1",
+      "validate_args": "Validate args argument for RelaxedBernoulli."
+    },
+    "returns": "distributions.RelaxedBernoulli",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.RelaxedBernoulli",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.RelaxedBernoulli(torch.tensor(1.), probs=0.5)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.RelaxedBernoulli(torch.tensor(1.), probs=0.5)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.RelaxedOneHotCategorical": {
+    "signature": "distributions.RelaxedOneHotCategorical(temperature, probs=None, logits=None, validate_args=None)",
+    "description": "Creates a RelaxedOneHotCategorical distribution parameterized by temperature, and either probs or logits.",
+    "parameters": {
+      "temperature": "relaxation temperature",
+      "probs": "event probabilities",
+      "logits": "unnormalized log probability for each event",
+      "validate_args": "Validate args argument for RelaxedOneHotCategorical."
+    },
+    "returns": "distributions.RelaxedOneHotCategorical",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.RelaxedOneHotCategorical",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.RelaxedOneHotCategorical(torch.tensor(1.), probs=torch.tensor([0.3, 0.7]))\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.RelaxedOneHotCategorical(torch.tensor(1.), probs=torch.tensor([0.3, 0.7]))\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.ReshapeTransform": {
+    "signature": "distributions.ReshapeTransform(in_shape, out_shape, cache_size=0)",
+    "description": "Unit Jacobian transform to reshape the rightmost part of a tensor.",
+    "parameters": {
+      "in_shape": "The input event shape.",
+      "out_shape": "The output event shape.",
+      "cache_size": "Size of cache. If zero, no caching is done. If one, the latest single value is cached. Only 0 and 1 are supported. (Default 0.)"
+    },
+    "returns": "distributions.ReshapeTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.ReshapeTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.ReshapeTransform) or 'distributions.ReshapeTransform(in_shape, out_shape, cache_size=0)\\nUnit Jacobian transform to reshape the rightmost part of a tensor.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.SigmoidTransform": {
+    "signature": "distributions.SigmoidTransform(cache_size=0)",
+    "description": "Transform via the mapping y = \\frac{1}{1 + \\exp(-x)} and x = {logit}(y).",
+    "parameters": {
+      "cache_size": "Cache size argument for SigmoidTransform."
+    },
+    "returns": "distributions.SigmoidTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.SigmoidTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.SigmoidTransform) or 'distributions.SigmoidTransform(cache_size=0)\\nTransform via the mapping y = \\\\frac{1}{1 + \\\\exp(-x)} and x = {logit}(y).\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.SoftmaxTransform": {
+    "signature": "distributions.SoftmaxTransform(cache_size=0)",
+    "description": "Transform from unconstrained space to the simplex via y = \\exp(x) then normalizing.",
+    "parameters": {
+      "cache_size": "Cache size argument for SoftmaxTransform."
+    },
+    "returns": "distributions.SoftmaxTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.SoftmaxTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.SoftmaxTransform) or 'distributions.SoftmaxTransform(cache_size=0)\\nTransform from unconstrained space to the simplex via y = \\\\exp(x) then normalizing.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.SoftplusTransform": {
+    "signature": "distributions.SoftplusTransform(cache_size=0)",
+    "description": "Transform via the mapping {Softplus}(x) = \\log(1 + \\exp(x)). The implementation reverts to the linear function when x > 20.",
+    "parameters": {
+      "cache_size": "Cache size argument for SoftplusTransform."
+    },
+    "returns": "distributions.SoftplusTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.SoftplusTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.SoftplusTransform) or 'distributions.SoftplusTransform(cache_size=0)\\nTransform via the mapping {Softplus}(x) = \\\\log(1 + \\\\exp(x)). The implementation reverts to the linear function when x > 20.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.StackTransform": {
+    "signature": "distributions.StackTransform(tseq, dim=0, cache_size=0)",
+    "description": "Transform functor that applies a sequence of transforms tseq component-wise to each submatrix at dim in a way compatible with torch.stack.",
+    "parameters": {
+      "tseq": "Tseq argument for StackTransform.",
+      "dim": "Dimension to operate on. Negative indices count from the last dimension.",
+      "cache_size": "Cache size argument for StackTransform."
+    },
+    "returns": "distributions.StackTransform",
+    "note": "A negative dimension counts back from the final axis.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.StackTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.StackTransform) or 'distributions.StackTransform(tseq, dim=0, cache_size=0)\\nTransform functor that applies a sequence of transforms tseq component-wise to each submatrix at dim in a way compatible with torch.stack.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.StickBreakingTransform": {
+    "signature": "distributions.StickBreakingTransform(cache_size=0)",
+    "description": "Transform from unconstrained space to the simplex of one additional dimension via a stick-breaking process.",
+    "parameters": {
+      "cache_size": "Cache size argument for StickBreakingTransform."
+    },
+    "returns": "distributions.StickBreakingTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.StickBreakingTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.StickBreakingTransform) or 'distributions.StickBreakingTransform(cache_size=0)\\nTransform from unconstrained space to the simplex of one additional dimension via a stick-breaking process.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.StudentT": {
+    "signature": "distributions.StudentT(df, loc=0.0, scale=1.0, validate_args=None)",
+    "description": "Creates a Student's t-distribution parameterized by degree of freedom df, mean loc and scale scale.",
+    "parameters": {
+      "df": "degrees of freedom",
+      "loc": "mean of the distribution",
+      "scale": "scale of the distribution",
+      "validate_args": "Validate args argument for StudentT."
+    },
+    "returns": "distributions.StudentT",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.StudentT",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.StudentT(2.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.StudentT(2.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.TanhTransform": {
+    "signature": "distributions.TanhTransform(cache_size=0)",
+    "description": "Transform via the mapping y = \\tanh(x).",
+    "parameters": {
+      "cache_size": "Cache size argument for TanhTransform."
+    },
+    "returns": "distributions.TanhTransform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transforms.Transform"
+    ],
+    "resultType": "torch.distributions.TanhTransform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.TanhTransform) or 'distributions.TanhTransform(cache_size=0)\\nTransform via the mapping y = \\\\tanh(x).\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.Transform": {
+    "signature": "distributions.Transform(cache_size=0)",
+    "description": "Abstract class for invertible transformations with computable log det jacobians. They are primarily used in torch.distributions.TransformedDistribution.",
+    "parameters": {
+      "cache_size": "Size of cache. If zero, no caching is done. If one, the latest single value is cached. Only 0 and 1 are supported."
+    },
+    "returns": "distributions.Transform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "resultType": "torch.distributions.Transform",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.Transform) or 'distributions.Transform(cache_size=0)\\nAbstract class for invertible transformations with computable log det jacobians. They are primarily used in torch.distributions.TransformedDistribution.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.TransformedDistribution": {
+    "signature": "distributions.TransformedDistribution(base_distribution, transforms, validate_args=None)",
+    "description": "Extension of the Distribution class, which applies a sequence of Transforms to a base distribution. Let f be the composition of transforms applied::",
+    "parameters": {
+      "base_distribution": "Base distribution argument for TransformedDistribution.",
+      "transforms": "Transforms argument for TransformedDistribution.",
+      "validate_args": "Validate args argument for TransformedDistribution."
+    },
+    "returns": "distributions.TransformedDistribution",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.TransformedDistribution",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.TransformedDistribution) or 'distributions.TransformedDistribution(base_distribution, transforms, validate_args=None)\\nExtension of the Distribution class, which applies a sequence of Transforms to a base distribution. Let f be the composition of transforms applied::\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.Uniform": {
+    "signature": "distributions.Uniform(low, high, validate_args=None)",
+    "description": "Generates uniformly distributed random samples from the half-open interval [low, high).",
+    "parameters": {
+      "low": "lower range (inclusive).",
+      "high": "upper range (exclusive).",
+      "validate_args": "Validate args argument for Uniform."
+    },
+    "returns": "distributions.Uniform",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Uniform",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Uniform(0., 1.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Uniform(0., 1.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.VonMises": {
+    "signature": "distributions.VonMises(loc, concentration, validate_args=None)",
+    "description": "A circular von Mises distribution.",
+    "parameters": {
+      "loc": "Loc argument for VonMises.",
+      "concentration": "Concentration argument for VonMises.",
+      "validate_args": "Validate args argument for VonMises."
+    },
+    "returns": "distributions.VonMises",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.VonMises",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.VonMises(0., 1.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.VonMises(0., 1.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Weibull": {
+    "signature": "distributions.Weibull(scale, concentration, validate_args=None)",
+    "description": "Samples from a two-parameter Weibull distribution.",
+    "parameters": {
+      "scale": "Scale parameter of distribution (lambda).",
+      "concentration": "Concentration parameter of distribution (k/shape).",
+      "validate_args": "Whether to validate arguments. Default: None."
+    },
+    "returns": "distributions.Weibull",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.transformed_distribution.TransformedDistribution",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Weibull",
+    "example": "import torch\ntorch.manual_seed(7)\nd = torch.distributions.Weibull(2., 3.)\nprint(d.sample((3,)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nd = torch.distributions.Weibull(2., 3.)\nprint(d.sample((3,)))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "distributions.Wishart": {
+    "signature": "distributions.Wishart(df, covariance_matrix=None, precision_matrix=None, scale_tril=None, validate_args=None)",
+    "description": "Creates a Wishart distribution parameterized by a symmetric positive definite matrix \\Sigma, or its Cholesky decomposition \\mathbf{\\Sigma} = \\mathbf{L}\\mathbf{L}^\\top",
+    "parameters": {
+      "df": "real-valued parameter larger than the (dimension of Square matrix) - 1",
+      "covariance_matrix": "positive-definite covariance matrix",
+      "precision_matrix": "positive-definite precision matrix",
+      "scale_tril": "lower-triangular factor of covariance, with positive-valued diagonal",
+      "validate_args": "Validate args argument for Wishart."
+    },
+    "returns": "distributions.Wishart",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "bases": [
+      "torch.distributions.exp_family.ExponentialFamily",
+      "torch.distributions.distribution.Distribution"
+    ],
+    "resultType": "torch.distributions.Wishart",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.Wishart) or 'distributions.Wishart(df, covariance_matrix=None, precision_matrix=None, scale_tril=None, validate_args=None)\\nCreates a Wishart distribution parameterized by a symmetric positive definite matrix \\\\Sigma, or its Cholesky decomposition \\\\mathbf{\\\\Sigma} = \\\\mathbf{L}\\\\mathbf{L}^\\\\top\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.biject_to": {
+    "signature": "distributions.biject_to(constraint)",
+    "description": "Registry to link constraints to transforms.",
+    "parameters": {
+      "constraint": "Constraint argument for biject_to."
+    },
+    "returns": "Depends on input",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.biject_to) or 'distributions.biject_to(constraint)\\nRegistry to link constraints to transforms.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.identity_transform": {
+    "signature": "distributions.identity_transform(x)",
+    "description": "Composes multiple transforms in a chain. The transforms being composed are responsible for caching.",
+    "parameters": {
+      "x": "X argument for identity_transform.",
+      "cache_size": "Size of cache. If zero, no caching is done. If one, the latest single value is cached. Only 0 and 1 are supported."
+    },
+    "returns": "Depends on input",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.identity_transform) or 'distributions.identity_transform(x)\\nComposes multiple transforms in a chain. The transforms being composed are responsible for caching.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.kl_divergence": {
+    "signature": "distributions.kl_divergence(p, q)",
+    "description": "Compute Kullback-Leibler divergence KL(p \\| q) between two distributions.",
+    "parameters": {
+      "p": "A torch.distributions.Distribution object.",
+      "q": "A torch.distributions.Distribution object."
+    },
+    "returns": "Tensor",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.kl_divergence) or 'distributions.kl_divergence(p, q)\\nCompute Kullback-Leibler divergence KL(p \\\\| q) between two distributions.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.register_kl": {
+    "signature": "distributions.register_kl(type_p, type_q)",
+    "description": "Decorator to register a pairwise function with kl_divergence. Usage::",
+    "parameters": {
+      "type_p": "A subclass of torch.distributions.Distribution.",
+      "type_q": "A subclass of torch.distributions.Distribution."
+    },
+    "returns": "Depends on input",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.register_kl) or 'distributions.register_kl(type_p, type_q)\\nDecorator to register a pairwise function with kl_divergence. Usage::\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "distributions.transform_to": {
+    "signature": "distributions.transform_to(constraint)",
+    "description": "Registry to link constraints to transforms.",
+    "parameters": {
+      "constraint": "Constraint argument for transform_to."
+    },
+    "returns": "Depends on input",
+    "note": "Batch dimensions and event dimensions have different meanings when computing log probabilities.",
+    "example": "import inspect\ntry:\n    import torch.distributions\n    print(inspect.getdoc(torch.distributions.transform_to) or 'distributions.transform_to(constraint)\\nRegistry to link constraints to transforms.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  }
+}

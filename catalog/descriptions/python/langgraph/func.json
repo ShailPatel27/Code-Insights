@@ -1,0 +1,57 @@
+{
+  "func.entrypoint": {
+    "signature": "entrypoint(checkpointer=None, store=None, cache=None, context_schema=None, cache_policy=None, retry_policy=None, timeout=None, **kwargs)",
+    "description": "Define a LangGraph workflow using the entrypoint decorator.",
+    "returns": "entrypoint",
+    "parameters": {
+      "checkpointer": "Specify a checkpointer to create a workflow that can persist its state across runs.",
+      "store": "A generalized key-value store. Some implementations may support semantic search capabilities through an optional index configuration.",
+      "cache": "A cache to use for caching the results of the workflow.",
+      "context_schema": "Specifies the schema for the context object that will be passed to the workflow.",
+      "cache_policy": "A cache policy to use for caching the results of the workflow.",
+      "retry_policy": "A retry policy (or list of policies) to use for the workflow in case of a failure.",
+      "timeout": "Timeout for each workflow attempt.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langgraph.func.entrypoint",
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.func import entrypoint, task\n\n@task\ndef clean(text: str) -> str:\n    return text.strip().upper()\n\n@entrypoint()\ndef workflow(text: str) -> str:\n    return clean(text).result()\n\nprint(workflow.invoke(\"Hello graph\"))",
+    "playground": {
+      "template": "from langgraph.func import entrypoint, task\n\n@task\ndef clean(text: str) -> str:\n    return text.strip().upper()\n\n@entrypoint()\ndef workflow(text: str) -> str:\n    return clean(text).result()\n\nprint(workflow.invoke({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  },
+  "func.task": {
+    "signature": "task(__func_or_none__=None, name=None, retry_policy=None, cache_policy=None, timeout=None, **kwargs)",
+    "description": "Define a LangGraph task using the task decorator.",
+    "returns": "Callable[[Callable[P, Awaitable[T]] | Callable[P, T]], _TaskFunction[P, T]] | _TaskFunction[P, T]",
+    "parameters": {
+      "__func_or_none__": "func or none (Callable[P, Awaitable[T]] | Callable[P, T] | None).",
+      "name": "An optional name for the task. If not provided, the function name will be used.",
+      "retry_policy": "An optional retry policy (or list of policies) to use for the task in case of a failure.",
+      "cache_policy": "An optional cache policy to use for the task. This allows caching of the task results.",
+      "timeout": "Timeout for each task attempt.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This example runs locally and keeps its state in memory.",
+    "example": "from langgraph.func import entrypoint, task\n\n@task\ndef clean(text: str) -> str:\n    return text.strip().upper()\n\n@entrypoint()\ndef workflow(text: str) -> str:\n    return clean(text).result()\n\nprint(workflow.invoke(\"Hello graph\"))",
+    "playground": {
+      "template": "from langgraph.func import entrypoint, task\n\n@task\ndef clean(text: str) -> str:\n    return text.strip().upper()\n\n@entrypoint()\ndef workflow(text: str) -> str:\n    return clean(text).result()\n\nprint(workflow.invoke({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello graph"
+        }
+      ]
+    }
+  }
+}

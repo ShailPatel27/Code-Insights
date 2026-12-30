@@ -1,0 +1,147 @@
+{
+  "ForwardRef": {
+    "signature": "ForwardRef(arg, *, module=None, owner=None, is_argument=True, is_class=False)",
+    "description": "Represent an annotation that refers to a type by name.",
+    "returns": "ForwardRef",
+    "parameters": {
+      "arg": "Input value or annotation to process.",
+      "module": "Module where the reference was defined.",
+      "owner": "Object whose annotations contain the reference.",
+      "is_argument": "Whether this describes a function argument.",
+      "is_class": "Whether this reference occurs in a class body."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import ForwardRef\nitem = ForwardRef(\"int\")\nprint(item)",
+    "resultType": "typing.ForwardRef"
+  },
+  "NamedTuple": {
+    "signature": "NamedTuple(typename, fields, /)",
+    "description": "Create an immutable tuple subclass with named, typed fields.",
+    "returns": "type[tuple]",
+    "parameters": {
+      "typename": "Name of the generated class.",
+      "fields": "Field names and their types."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import NamedTuple\nMovie = NamedTuple(\"Movie\", [(\"title\", str)])\nprint(Movie(title=\"Arrival\"))",
+    "resultType": "typing.NamedTuple",
+    "playground": {
+      "template": "from typing import NamedTuple\nMovie = NamedTuple(\"Movie\", [(\"title\", str)])\nprint(Movie(title={{value}}))",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Arrival"
+        }
+      ]
+    }
+  },
+  "NewType": {
+    "signature": "NewType(name, tp)",
+    "description": "Define a distinct static type backed by an existing runtime type.",
+    "returns": "NewType",
+    "parameters": {
+      "name": "Name of the new type or parameter.",
+      "tp": "Type to inspect or use."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import NewType\nUserId = NewType(\"UserId\", int)\nprint(UserId(7))",
+    "resultType": "typing.NewType",
+    "playground": {
+      "template": "from typing import NewType\nUserId = NewType(\"UserId\", int)\nprint(UserId({{value}}))",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "ParamSpec": {
+    "signature": "ParamSpec(name, *, bound=None, covariant=False, contravariant=False, infer_variance=False, default=NoDefault)",
+    "description": "Capture a callable signature so a decorator can preserve its parameters.",
+    "returns": "ParamSpec",
+    "parameters": {
+      "name": "Name of the new type or parameter.",
+      "bound": "Upper bound for accepted types.",
+      "covariant": "Preserve subtype direction when comparing specializations.",
+      "contravariant": "Reverse subtype direction when comparing specializations.",
+      "infer_variance": "Let the type checker infer variance.",
+      "default": "Default type argument when omitted."
+    },
+    "note": "Python 3.10 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import ParamSpec\nitem = ParamSpec(\"P\")\nprint(item)",
+    "resultType": "typing.ParamSpec"
+  },
+  "TypeAliasType": {
+    "signature": "TypeAliasType(name, value, *, type_params=())",
+    "description": "Build a named type alias, optionally parameterized by type variables.",
+    "returns": "TypeAliasType",
+    "parameters": {
+      "name": "Name of the new type or parameter.",
+      "value": "Type expression represented by this alias.",
+      "type_params": "Type parameters in scope for this definition."
+    },
+    "note": "Python 3.12 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import TypeAliasType\nitem = TypeAliasType(\"Point\", tuple[int, int])\nprint(item)",
+    "resultType": "typing.TypeAliasType"
+  },
+  "TypeVar": {
+    "signature": "TypeVar(name, *constraints, bound=None, covariant=False, contravariant=False, infer_variance=False, default=NoDefault)",
+    "description": "Link related types across a generic definition.",
+    "returns": "TypeVar",
+    "parameters": {
+      "name": "Name of the new type or parameter.",
+      "constraints": "Permitted type alternatives. Do not combine with bound.",
+      "bound": "Upper bound for accepted types.",
+      "covariant": "Preserve subtype direction when comparing specializations.",
+      "contravariant": "Reverse subtype direction when comparing specializations.",
+      "infer_variance": "Let the type checker infer variance.",
+      "default": "Default type argument when omitted."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import TypeVar\nitem = TypeVar(\"T\", bound=int)\nprint(item)",
+    "resultType": "typing.TypeVar"
+  },
+  "TypeVarTuple": {
+    "signature": "TypeVarTuple(name, *, default=NoDefault)",
+    "description": "Capture a variable-length sequence of type arguments.",
+    "returns": "TypeVarTuple",
+    "parameters": {
+      "name": "Name of the new type or parameter.",
+      "default": "Default type argument when omitted."
+    },
+    "note": "Python 3.11 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import TypeVarTuple\nitem = TypeVarTuple(\"Ts\")\nprint(item)",
+    "resultType": "typing.TypeVarTuple"
+  },
+  "TypedDict": {
+    "signature": "TypedDict(typename, fields, /, *, total=True, closed=None, extra_items=NoExtraItems)",
+    "description": "Describe a dictionary with a separate type for each named key.",
+    "returns": "TypedDict",
+    "parameters": {
+      "typename": "Name of the generated class.",
+      "fields": "Field names and their types.",
+      "total": "Require all keys by default.",
+      "closed": "Whether extra keys are forbidden.",
+      "extra_items": "Type permitted for additional keys."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import TypedDict\nMovie = TypedDict(\"Movie\", {\"title\": str})\nprint(Movie(title=\"Arrival\"))",
+    "resultType": "typing.TypedDict",
+    "playground": {
+      "template": "from typing import TypedDict\nMovie = TypedDict(\"Movie\", {\"title\": str})\nprint(Movie(title={{value}}))",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Arrival"
+        }
+      ]
+    }
+  }
+}

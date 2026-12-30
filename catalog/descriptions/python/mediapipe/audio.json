@@ -1,0 +1,989 @@
+{
+  "tasks.audio.AudioClassifier": {
+    "signature": "tasks.audio.AudioClassifier(lib, handle, dispatcher, async_callback)",
+    "description": "Class that performs audio classification on audio data.",
+    "returns": "AudioClassifier instance",
+    "parameters": {
+      "lib": "Internal native API dispatcher. Use the public factory method.",
+      "handle": "Internal native task handle. Use a factory method.",
+      "dispatcher": "Dispatcher (AsyncResultDispatcher).",
+      "async_callback": "Internal callback supplied by the task factory."
+    },
+    "note": "Use create_from_options to initialize this task with a compatible model.",
+    "resultType": "mediapipe.tasks.audio.AudioClassifier",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioClassifier) or mp.tasks.audio.AudioClassifier)"
+  },
+  "tasks.audio.AudioClassifier.classify": {
+    "signature": "tasks.audio.AudioClassifier.classify(audio_clip)",
+    "description": "Performs audio classification on the provided audio clip.",
+    "returns": "list[ClassificationResult]",
+    "parameters": {
+      "audio_clip": "MediaPipe AudioData."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioClassifier.classify) or mp.tasks.audio.AudioClassifier.classify)"
+  },
+  "tasks.audio.AudioClassifier.classify_async": {
+    "signature": "tasks.audio.AudioClassifier.classify_async(audio_block, timestamp_ms)",
+    "description": "Sends audio data (a block in a continuous audio stream) to perform audio classification.",
+    "returns": "None",
+    "parameters": {
+      "audio_block": "MediaPipe AudioData.",
+      "timestamp_ms": "The timestamp of the input audio data in milliseconds."
+    },
+    "note": "Use the matching running mode and strictly increasing timestamps in milliseconds.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioClassifier.classify_async) or mp.tasks.audio.AudioClassifier.classify_async)"
+  },
+  "tasks.audio.AudioClassifier.close": {
+    "signature": "tasks.audio.AudioClassifier.close()",
+    "description": "Shuts down the MediaPipe task instance.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Finish processing before closing. Do not reuse a closed task.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioClassifier.close) or mp.tasks.audio.AudioClassifier.close)"
+  },
+  "tasks.audio.AudioClassifier.create_audio_record": {
+    "signature": "tasks.audio.AudioClassifier.create_audio_record(num_channels, sample_rate, required_input_buffer_size)",
+    "description": "Creates an AudioRecord instance to record audio stream.",
+    "returns": "AudioRecord",
+    "parameters": {
+      "num_channels": "The number of audio channels.",
+      "sample_rate": "The audio sample rate.",
+      "required_input_buffer_size": "The required input buffer size in number of float elements."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioClassifier.create_audio_record) or mp.tasks.audio.AudioClassifier.create_audio_record)"
+  },
+  "tasks.audio.AudioClassifier.create_from_model_path": {
+    "signature": "tasks.audio.AudioClassifier.create_from_model_path(model_path)",
+    "description": "Creates an `AudioClassifier` object from a TensorFlow Lite model and the default `AudioClassifierOptions`.",
+    "returns": "AudioClassifier",
+    "parameters": {
+      "model_path": "Path to the model."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.AudioClassifier",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioClassifier.create_from_model_path) or mp.tasks.audio.AudioClassifier.create_from_model_path)"
+  },
+  "tasks.audio.AudioClassifier.create_from_options": {
+    "signature": "tasks.audio.AudioClassifier.create_from_options(options)",
+    "description": "Creates the `AudioClassifier` object from audio classifier options.",
+    "returns": "AudioClassifier",
+    "parameters": {
+      "options": "Options for the audio classifier task."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.AudioClassifier",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioClassifier.create_from_options) or mp.tasks.audio.AudioClassifier.create_from_options)"
+  },
+  "tasks.audio.AudioClassifierOptions": {
+    "signature": "tasks.audio.AudioClassifierOptions(base_options, running_mode=AudioTaskRunningMode.AUDIO_CLIPS, display_names_locale=None, max_results=None, score_threshold=None, category_allowlist=None, category_denylist=None, result_callback=None)",
+    "description": "Options for the audio classifier task.",
+    "returns": "AudioClassifierOptions instance",
+    "parameters": {
+      "base_options": "Base options for the audio classifier task.",
+      "running_mode": "The running mode of the task.",
+      "display_names_locale": "The locale to use for display names specified through the TFLite Model Metadata.",
+      "max_results": "The maximum number of top-scored classification results to return.",
+      "score_threshold": "Overrides the ones provided in the model metadata. Results below this value are rejected.",
+      "category_allowlist": "Allowlist of category names. If non-empty, classification results whose category name is not in this set will be filtered out. Duplicate or unknown category names are ignored. Mutually exclusive with `category_denylist`.",
+      "category_denylist": "Denylist of category names. If non-empty, classification results whose category name is in this set will be filtered out. Duplicate or unknown category names are ignored. Mutually exclusive with `category_allowlist`.",
+      "result_callback": "The user-defined result callback for processing audio stream data. The result callback should only be specified when the running mode is set to the audio stream mode."
+    },
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "resultType": "mediapipe.tasks.audio.AudioClassifierOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item)"
+  },
+  "tasks.audio.AudioClassifierOptions.base_options": {
+    "signature": "tasks.audio.AudioClassifierOptions.base_options",
+    "description": "Base options for the audio classifier task.",
+    "returns": "BaseOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.BaseOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.base_options)"
+  },
+  "tasks.audio.AudioClassifierOptions.category_allowlist": {
+    "signature": "tasks.audio.AudioClassifierOptions.category_allowlist",
+    "description": "Allowlist of category names. If non-empty, classification results whose category name is not in this set will be filtered out. Duplicate or unknown category names are ignored. Mutually exclusive with `category_denylist`.",
+    "returns": "Optional[list[str]]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.category_allowlist)"
+  },
+  "tasks.audio.AudioClassifierOptions.category_denylist": {
+    "signature": "tasks.audio.AudioClassifierOptions.category_denylist",
+    "description": "Denylist of category names. If non-empty, classification results whose category name is in this set will be filtered out. Duplicate or unknown category names are ignored. Mutually exclusive with `category_allowlist`.",
+    "returns": "Optional[list[str]]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.category_denylist)"
+  },
+  "tasks.audio.AudioClassifierOptions.display_names_locale": {
+    "signature": "tasks.audio.AudioClassifierOptions.display_names_locale",
+    "description": "The locale to use for display names specified through the TFLite Model Metadata.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.display_names_locale)"
+  },
+  "tasks.audio.AudioClassifierOptions.max_results": {
+    "signature": "tasks.audio.AudioClassifierOptions.max_results",
+    "description": "The maximum number of top-scored classification results to return.",
+    "returns": "Optional[int]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.max_results)"
+  },
+  "tasks.audio.AudioClassifierOptions.result_callback": {
+    "signature": "tasks.audio.AudioClassifierOptions.result_callback",
+    "description": "The user-defined result callback for processing audio stream data. The result callback should only be specified when the running mode is set to the audio stream mode.",
+    "returns": "Optional[Callable[[ClassificationResult, int], NoneType]]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.result_callback)"
+  },
+  "tasks.audio.AudioClassifierOptions.running_mode": {
+    "signature": "tasks.audio.AudioClassifierOptions.running_mode",
+    "description": "The running mode of the task.",
+    "returns": "RunningMode",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.audio.RunningMode",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.running_mode)"
+  },
+  "tasks.audio.AudioClassifierOptions.score_threshold": {
+    "signature": "tasks.audio.AudioClassifierOptions.score_threshold",
+    "description": "Overrides the ones provided in the model metadata. Results below this value are rejected.",
+    "returns": "Optional[float]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.score_threshold)"
+  },
+  "tasks.audio.AudioClassifierResult": {
+    "signature": "tasks.audio.AudioClassifierResult(classifications, timestamp_ms=None)",
+    "description": "Contains the classification results of a model.",
+    "returns": "AudioClassifierResult instance",
+    "parameters": {
+      "classifications": "A list of `Classifications` objects, each for a head of the model.",
+      "timestamp_ms": "The optional timestamp (in milliseconds) of the start of the chunk of data corresponding to these results."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.audio.AudioClassifierResult",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierResult(classifications=[])\nprint(item)"
+  },
+  "tasks.audio.AudioClassifierResult.classifications": {
+    "signature": "tasks.audio.AudioClassifierResult.classifications",
+    "description": "A list of `Classifications` objects, each for a head of the model.",
+    "returns": "List[Classifications]",
+    "parameters": {},
+    "note": "Read this value from the matching AudioClassifierResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierResult(classifications=[])\nprint(item.classifications)"
+  },
+  "tasks.audio.AudioClassifierResult.from_ctypes": {
+    "signature": "tasks.audio.AudioClassifierResult.from_ctypes(c_struct)",
+    "description": "Creates a `ClassificationResult` object from a ctypes struct.",
+    "returns": "ClassificationResult",
+    "parameters": {
+      "c_struct": "C struct (MpClassificationResultC)."
+    },
+    "note": "Native conversion requires correctly owned memory. Use the high-level Python API for ordinary tasks.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioClassifierResult.from_ctypes) or mp.tasks.audio.AudioClassifierResult.from_ctypes)"
+  },
+  "tasks.audio.AudioClassifierResult.timestamp_ms": {
+    "signature": "tasks.audio.AudioClassifierResult.timestamp_ms",
+    "description": "The optional timestamp (in milliseconds) of the start of the chunk of data corresponding to these results.",
+    "returns": "Optional[int]",
+    "parameters": {},
+    "note": "Read this value from the matching AudioClassifierResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioClassifierResult(classifications=[])\nprint(item.timestamp_ms)"
+  },
+  "tasks.audio.AudioTranscriber": {
+    "signature": "tasks.audio.AudioTranscriber(handle)",
+    "description": "Performs streaming and unary speech-to-text transcription.",
+    "returns": "AudioTranscriber instance",
+    "parameters": {
+      "handle": "Internal native task handle. Use a factory method."
+    },
+    "note": "Use create_from_options to initialize this task with a compatible model.",
+    "resultType": "mediapipe.tasks.audio.AudioTranscriber",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioTranscriber) or mp.tasks.audio.AudioTranscriber)"
+  },
+  "tasks.audio.AudioTranscriber.close": {
+    "signature": "tasks.audio.AudioTranscriber.close()",
+    "description": "Closes the transcriber and releases native C++ resources.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Finish processing before closing. Do not reuse a closed task.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioTranscriber.close) or mp.tasks.audio.AudioTranscriber.close)"
+  },
+  "tasks.audio.AudioTranscriber.create_from_model_path": {
+    "signature": "tasks.audio.AudioTranscriber.create_from_model_path(model_path, delegate=Delegate.CPU, sample_rate_hz=16000, language=None)",
+    "description": "Creates an AudioTranscriber from a `.litertlm` model path.",
+    "returns": "AudioTranscriber",
+    "parameters": {
+      "model_path": "Path to the `.litertlm` model file.",
+      "delegate": "Execution delegate (CPU or GPU).",
+      "sample_rate_hz": "Input audio sample rate in Hz.",
+      "language": "Optional BCP-47 language tag (e.g. `\"en-US\"`) to pin ASR decoding to a specific language. When `None`, uses automatic multilingual mode."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.AudioTranscriber",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioTranscriber.create_from_model_path) or mp.tasks.audio.AudioTranscriber.create_from_model_path)"
+  },
+  "tasks.audio.AudioTranscriber.create_from_options": {
+    "signature": "tasks.audio.AudioTranscriber.create_from_options(options)",
+    "description": "Creates an AudioTranscriber instance from `AudioTranscriberOptions`.",
+    "returns": "AudioTranscriber",
+    "parameters": {
+      "options": "Configuration for this task."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.AudioTranscriber",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioTranscriber.create_from_options) or mp.tasks.audio.AudioTranscriber.create_from_options)"
+  },
+  "tasks.audio.AudioTranscriber.finish_stream": {
+    "signature": "tasks.audio.AudioTranscriber.finish_stream()",
+    "description": "Flushes any buffered audio and finalizes the current stream.",
+    "returns": "AudioTranscriberResult",
+    "parameters": {},
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.AudioTranscriberResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioTranscriber.finish_stream) or mp.tasks.audio.AudioTranscriber.finish_stream)"
+  },
+  "tasks.audio.AudioTranscriber.prewarm": {
+    "signature": "tasks.audio.AudioTranscriber.prewarm()",
+    "description": "Runs a dummy warm-up pass to initialize execution kernels.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioTranscriber.prewarm) or mp.tasks.audio.AudioTranscriber.prewarm)"
+  },
+  "tasks.audio.AudioTranscriber.transcribe": {
+    "signature": "tasks.audio.AudioTranscriber.transcribe(audio_samples, end_of_stream=True)",
+    "description": "Transcribes mono PCM float32 audio samples in `[-1.0, 1.0]`.",
+    "returns": "AudioTranscriberResult",
+    "parameters": {
+      "audio_samples": "Sequence or 1D NumPy array of mono float32 PCM samples.",
+      "end_of_stream": "Whether this audio chunk concludes the current stream."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.AudioTranscriberResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.AudioTranscriber.transcribe) or mp.tasks.audio.AudioTranscriber.transcribe)"
+  },
+  "tasks.audio.AudioTranscriberOptions": {
+    "signature": "tasks.audio.AudioTranscriberOptions(base_options, sample_rate_hz=16000, enable_interim_results=False, model_architecture=ModelArchitecture.AUTO, prompt=None, cache_dir=None, language=None)",
+    "description": "Options for MediaPipe AudioTranscriber task.",
+    "returns": "AudioTranscriberOptions instance",
+    "parameters": {
+      "base_options": "Base options for the MediaPipe task (model path and delegate).",
+      "sample_rate_hz": "Input PCM audio sample rate in Hz.",
+      "enable_interim_results": "Whether to emit interim hypotheses during streaming.",
+      "model_architecture": "ASR model family routing (see `ModelArchitecture`).",
+      "prompt": "Optional decoding prompt override; `None` uses the model default. Mutually exclusive with `language`.",
+      "cache_dir": "Optional directory path for compiled weight/program caches; `None` disables disk caching.",
+      "language": "Optional BCP-47 language tag (e.g. `'en-US'`, `'fr'`, `'ja-JP'`) to pin generative ASR decoding to a specific spoken language. Mutually exclusive with `prompt`. Ignored on Omni models."
+    },
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "resultType": "mediapipe.tasks.audio.AudioTranscriberOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item)"
+  },
+  "tasks.audio.AudioTranscriberOptions.base_options": {
+    "signature": "tasks.audio.AudioTranscriberOptions.base_options",
+    "description": "Base options for the MediaPipe task (model path and delegate).",
+    "returns": "BaseOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.BaseOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.base_options)"
+  },
+  "tasks.audio.AudioTranscriberOptions.cache_dir": {
+    "signature": "tasks.audio.AudioTranscriberOptions.cache_dir",
+    "description": "Optional directory path for compiled weight/program caches; `None` disables disk caching.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.cache_dir)"
+  },
+  "tasks.audio.AudioTranscriberOptions.enable_interim_results": {
+    "signature": "tasks.audio.AudioTranscriberOptions.enable_interim_results",
+    "description": "Whether to emit interim hypotheses during streaming.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.enable_interim_results)"
+  },
+  "tasks.audio.AudioTranscriberOptions.language": {
+    "signature": "tasks.audio.AudioTranscriberOptions.language",
+    "description": "Optional BCP-47 language tag (e.g. `'en-US'`, `'fr'`, `'ja-JP'`) to pin generative ASR decoding to a specific spoken language. Mutually exclusive with `prompt`. Ignored on Omni models.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.language)"
+  },
+  "tasks.audio.AudioTranscriberOptions.model_architecture": {
+    "signature": "tasks.audio.AudioTranscriberOptions.model_architecture",
+    "description": "ASR model family routing (see `ModelArchitecture`).",
+    "returns": "ModelArchitecture",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.audio.ModelArchitecture",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.model_architecture)"
+  },
+  "tasks.audio.AudioTranscriberOptions.prompt": {
+    "signature": "tasks.audio.AudioTranscriberOptions.prompt",
+    "description": "Optional decoding prompt override; `None` uses the model default. Mutually exclusive with `language`.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.prompt)"
+  },
+  "tasks.audio.AudioTranscriberOptions.sample_rate_hz": {
+    "signature": "tasks.audio.AudioTranscriberOptions.sample_rate_hz",
+    "description": "Input PCM audio sample rate in Hz.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.sample_rate_hz)"
+  },
+  "tasks.audio.AudioTranscriberResult": {
+    "signature": "tasks.audio.AudioTranscriberResult(segments)",
+    "description": "Transcription result returned by `AudioTranscriber`.",
+    "returns": "AudioTranscriberResult instance",
+    "parameters": {
+      "segments": "Ordered list of transcribed segments produced for the input audio."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.audio.AudioTranscriberResult",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberResult(segments=[mp.tasks.audio.TranscriptionSegment(\"Hello\", True, 0, 500)])\nprint(item)"
+  },
+  "tasks.audio.AudioTranscriberResult.segments": {
+    "signature": "tasks.audio.AudioTranscriberResult.segments",
+    "description": "Ordered list of transcribed segments produced for the input audio.",
+    "returns": "list[TranscriptionSegment]",
+    "parameters": {},
+    "note": "Read this value from the matching AudioTranscriberResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberResult(segments=[mp.tasks.audio.TranscriptionSegment(\"Hello\", True, 0, 500)])\nprint(item.segments)"
+  },
+  "tasks.audio.AudioTranscriberResult.text": {
+    "signature": "tasks.audio.AudioTranscriberResult.text",
+    "description": "Returns the concatenated transcript across all non-empty segments.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Read this value from the matching AudioTranscriberResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.AudioTranscriberResult(segments=[mp.tasks.audio.TranscriptionSegment(\"Hello\", True, 0, 500)])\nprint(item.text)"
+  },
+  "tasks.audio.ModelArchitecture": {
+    "signature": "tasks.audio.ModelArchitecture(value)",
+    "description": "Enum where members are also (and must be) ints",
+    "returns": "ModelArchitecture instance",
+    "parameters": {
+      "value": "Underlying value of the enum member."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.ModelArchitecture",
+    "example": "import mediapipe as mp\nprint(list(mp.tasks.audio.ModelArchitecture))"
+  },
+  "tasks.audio.ModelArchitecture.AUTO": {
+    "signature": "tasks.audio.ModelArchitecture.AUTO",
+    "description": "Auto value of ModelArchitecture.",
+    "returns": "ModelArchitecture",
+    "parameters": {},
+    "note": "Read this value from the matching ModelArchitecture type or instance.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.audio.ModelArchitecture",
+    "example": "import mediapipe as mp\nprint(mp.tasks.audio.ModelArchitecture.AUTO)"
+  },
+  "tasks.audio.ModelArchitecture.OMNI": {
+    "signature": "tasks.audio.ModelArchitecture.OMNI",
+    "description": "Omni value of ModelArchitecture.",
+    "returns": "ModelArchitecture",
+    "parameters": {},
+    "note": "Read this value from the matching ModelArchitecture type or instance.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.audio.ModelArchitecture",
+    "example": "import mediapipe as mp\nprint(mp.tasks.audio.ModelArchitecture.OMNI)"
+  },
+  "tasks.audio.RunningMode": {
+    "signature": "tasks.audio.RunningMode(value)",
+    "description": "MediaPipe audio task running mode.",
+    "returns": "RunningMode instance",
+    "parameters": {
+      "value": "Underlying value of the enum member."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.RunningMode",
+    "example": "import mediapipe as mp\nprint(list(mp.tasks.audio.RunningMode))"
+  },
+  "tasks.audio.RunningMode.AUDIO_CLIPS": {
+    "signature": "tasks.audio.RunningMode.AUDIO_CLIPS",
+    "description": "Audio clips value of RunningMode.",
+    "returns": "RunningMode",
+    "parameters": {},
+    "note": "Read this value from the matching RunningMode type or instance.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.audio.RunningMode",
+    "example": "import mediapipe as mp\nprint(mp.tasks.audio.RunningMode.AUDIO_CLIPS)"
+  },
+  "tasks.audio.RunningMode.AUDIO_STREAM": {
+    "signature": "tasks.audio.RunningMode.AUDIO_STREAM",
+    "description": "Audio stream value of RunningMode.",
+    "returns": "RunningMode",
+    "parameters": {},
+    "note": "Read this value from the matching RunningMode type or instance.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.audio.RunningMode",
+    "example": "import mediapipe as mp\nprint(mp.tasks.audio.RunningMode.AUDIO_STREAM)"
+  },
+  "tasks.audio.TextToSpeech": {
+    "signature": "tasks.audio.TextToSpeech(handle)",
+    "description": "On-device speech synthesis via MediaPipe CalculatorGraph.",
+    "returns": "TextToSpeech instance",
+    "parameters": {
+      "handle": "Internal native task handle. Use a factory method."
+    },
+    "note": "Use create_from_options to initialize this task with a compatible model.",
+    "resultType": "mediapipe.tasks.audio.TextToSpeech",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech) or mp.tasks.audio.TextToSpeech)"
+  },
+  "tasks.audio.TextToSpeech.cancel": {
+    "signature": "tasks.audio.TextToSpeech.cancel()",
+    "description": "Cancels any in-flight synthesis or streaming session.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech.cancel) or mp.tasks.audio.TextToSpeech.cancel)"
+  },
+  "tasks.audio.TextToSpeech.close": {
+    "signature": "tasks.audio.TextToSpeech.close()",
+    "description": "Closes the synthesizer and releases native C++ resources.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Finish processing before closing. Do not reuse a closed task.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech.close) or mp.tasks.audio.TextToSpeech.close)"
+  },
+  "tasks.audio.TextToSpeech.create_from_model_path": {
+    "signature": "tasks.audio.TextToSpeech.create_from_model_path(model_path, delegate=Delegate.CPU, default_voice_id='', speaking_rate=1.0)",
+    "description": "Creates a TextToSpeech instance from a `.litertlm` model path.",
+    "returns": "TextToSpeech",
+    "parameters": {
+      "model_path": "Path to a compatible local model.",
+      "delegate": "Delegate (Delegate).",
+      "default_voice_id": "Default voice id (str).",
+      "speaking_rate": "Speaking rate (float)."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.TextToSpeech",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech.create_from_model_path) or mp.tasks.audio.TextToSpeech.create_from_model_path)"
+  },
+  "tasks.audio.TextToSpeech.create_from_options": {
+    "signature": "tasks.audio.TextToSpeech.create_from_options(options)",
+    "description": "Creates a TextToSpeech instance from `TextToSpeechOptions`.",
+    "returns": "TextToSpeech",
+    "parameters": {
+      "options": "Configuration for this task."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.TextToSpeech",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech.create_from_options) or mp.tasks.audio.TextToSpeech.create_from_options)"
+  },
+  "tasks.audio.TextToSpeech.list_voices": {
+    "signature": "tasks.audio.TextToSpeech.list_voices()",
+    "description": "Lists all voices available in the loaded model bundle.",
+    "returns": "list[VoiceInfo]",
+    "parameters": {},
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech.list_voices) or mp.tasks.audio.TextToSpeech.list_voices)"
+  },
+  "tasks.audio.TextToSpeech.open_stream": {
+    "signature": "tasks.audio.TextToSpeech.open_stream(initial_text='', voice_id=None, locale=None, finish_input=False)",
+    "description": "Opens an incremental or single-utterance streaming synthesis session.",
+    "returns": "TtsStream",
+    "parameters": {
+      "initial_text": "Optional initial text fragment to enqueue immediately.",
+      "voice_id": "Optional speaker voice ID override.",
+      "locale": "Optional BCP-47 locale override.",
+      "finish_input": "If `False`, additional tokens/words can be appended via `TtsStream.push_text()` followed by `TtsStream.finish_input()`."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech.open_stream) or mp.tasks.audio.TextToSpeech.open_stream)"
+  },
+  "tasks.audio.TextToSpeech.start_stream": {
+    "signature": "tasks.audio.TextToSpeech.start_stream(initial_text='', voice_id=None, locale=None, finish_input=False)",
+    "description": "Deprecated alias for `open_stream`.",
+    "returns": "TtsStream",
+    "parameters": {
+      "initial_text": "Initial text (str).",
+      "voice_id": "Voice id (Optional[str]).",
+      "locale": "Locale (Optional[str]).",
+      "finish_input": "Finish input (bool)."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech.start_stream) or mp.tasks.audio.TextToSpeech.start_stream)"
+  },
+  "tasks.audio.TextToSpeech.synthesize": {
+    "signature": "tasks.audio.TextToSpeech.synthesize(text, voice_id=None, locale=None)",
+    "description": "Synthesizes `text` synchronously and returns mono float32 PCM audio.",
+    "returns": "TtsAudioResult",
+    "parameters": {
+      "text": "Input text to synthesize.",
+      "voice_id": "Optional speaker voice ID override; if `None`, falls back to `default_voice_id` configured in `TextToSpeechOptions`.",
+      "locale": "Optional BCP-47 locale override; if `None`, falls back to `default_locale` configured in `TextToSpeechOptions`."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.TtsAudioResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech.synthesize) or mp.tasks.audio.TextToSpeech.synthesize)"
+  },
+  "tasks.audio.TextToSpeech.synthesize_stream": {
+    "signature": "tasks.audio.TextToSpeech.synthesize_stream(text, voice_id=None, locale=None)",
+    "description": "Streams synthesized audio chunk-by-chunk.",
+    "returns": "Iterator[TtsAudioResult]",
+    "parameters": {
+      "text": "Input text to synthesize into clause-level audio chunks.",
+      "voice_id": "Optional speaker voice ID override; if `None`, falls back to `default_voice_id` configured in `TextToSpeechOptions`.",
+      "locale": "Optional BCP-47 locale override; if `None`, falls back to `default_locale` configured in `TextToSpeechOptions`."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TextToSpeech.synthesize_stream) or mp.tasks.audio.TextToSpeech.synthesize_stream)"
+  },
+  "tasks.audio.TextToSpeechOptions": {
+    "signature": "tasks.audio.TextToSpeechOptions(base_options, default_voice_id='', default_locale=None, speaking_rate=1.0, target_bucket=0, cache_dir=None, *, cache_directory=None)",
+    "description": "Options for MediaPipe TextToSpeech task.",
+    "returns": "TextToSpeechOptions instance",
+    "parameters": {
+      "base_options": "Base options for the MediaPipe task (model path and delegate).",
+      "default_voice_id": "Default speaker voice ID when not overridden per call.",
+      "default_locale": "Default BCP-47 locale tag when not overridden per call; when `None`, the language is inferred from the selected voice.",
+      "speaking_rate": "Playback speaking rate multiplier (`1.0` is normal speed).",
+      "target_bucket": "Fixed phoneme token bucket length (`0` selects adaptive bucketing).",
+      "cache_dir": "Optional directory path for compiled weight/program caches; `None` disables disk caching.",
+      "cache_directory": "Cache directory (Optional[str])."
+    },
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "resultType": "mediapipe.tasks.audio.TextToSpeechOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TextToSpeechOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), default_voice_id=\"example\")\nprint(item)"
+  },
+  "tasks.audio.TextToSpeechOptions.base_options": {
+    "signature": "tasks.audio.TextToSpeechOptions.base_options",
+    "description": "Base options for the MediaPipe task (model path and delegate).",
+    "returns": "BaseOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.BaseOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TextToSpeechOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), default_voice_id=\"example\")\nprint(item.base_options)"
+  },
+  "tasks.audio.TextToSpeechOptions.cache_dir": {
+    "signature": "tasks.audio.TextToSpeechOptions.cache_dir",
+    "description": "Optional directory path for compiled weight/program caches; `None` disables disk caching.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TextToSpeechOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), default_voice_id=\"example\")\nprint(item.cache_dir)"
+  },
+  "tasks.audio.TextToSpeechOptions.cache_directory": {
+    "signature": "tasks.audio.TextToSpeechOptions.cache_directory",
+    "description": "Deprecated alias for `cache_dir`.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TextToSpeechOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), default_voice_id=\"example\")\nprint(item.cache_directory)"
+  },
+  "tasks.audio.TextToSpeechOptions.default_locale": {
+    "signature": "tasks.audio.TextToSpeechOptions.default_locale",
+    "description": "Default BCP-47 locale tag when not overridden per call; when `None`, the language is inferred from the selected voice.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TextToSpeechOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), default_voice_id=\"example\")\nprint(item.default_locale)"
+  },
+  "tasks.audio.TextToSpeechOptions.default_voice_id": {
+    "signature": "tasks.audio.TextToSpeechOptions.default_voice_id",
+    "description": "Default speaker voice ID when not overridden per call.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TextToSpeechOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), default_voice_id=\"example\")\nprint(item.default_voice_id)"
+  },
+  "tasks.audio.TextToSpeechOptions.speaking_rate": {
+    "signature": "tasks.audio.TextToSpeechOptions.speaking_rate",
+    "description": "Playback speaking rate multiplier (`1.0` is normal speed).",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TextToSpeechOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), default_voice_id=\"example\")\nprint(item.speaking_rate)"
+  },
+  "tasks.audio.TextToSpeechOptions.target_bucket": {
+    "signature": "tasks.audio.TextToSpeechOptions.target_bucket",
+    "description": "Fixed phoneme token bucket length (`0` selects adaptive bucketing).",
+    "returns": "int",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TextToSpeechOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), default_voice_id=\"example\")\nprint(item.target_bucket)"
+  },
+  "tasks.audio.TranscriptionSegment": {
+    "signature": "tasks.audio.TranscriptionSegment(transcript, is_final, from_timestamp_ms, to_timestamp_ms)",
+    "description": "A single transcribed segment with start and end timestamps.",
+    "returns": "TranscriptionSegment instance",
+    "parameters": {
+      "transcript": "The recognized text for this audio segment.",
+      "is_final": "Whether this segment is finalized or an interim hypothesis.",
+      "from_timestamp_ms": "Segment start time in milliseconds relative to stream start.",
+      "to_timestamp_ms": "Segment end time in milliseconds relative to stream start."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.audio.TranscriptionSegment",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TranscriptionSegment(transcript=\"Hello\", is_final=True, from_timestamp_ms=0, to_timestamp_ms=500)\nprint(item)"
+  },
+  "tasks.audio.TranscriptionSegment.from_timestamp_ms": {
+    "signature": "tasks.audio.TranscriptionSegment.from_timestamp_ms",
+    "description": "Segment start time in milliseconds relative to stream start.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this value from the matching TranscriptionSegment type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TranscriptionSegment(transcript=\"Hello\", is_final=True, from_timestamp_ms=0, to_timestamp_ms=500)\nprint(item.from_timestamp_ms)"
+  },
+  "tasks.audio.TranscriptionSegment.is_final": {
+    "signature": "tasks.audio.TranscriptionSegment.is_final",
+    "description": "Whether this segment is finalized or an interim hypothesis.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Read this value from the matching TranscriptionSegment type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TranscriptionSegment(transcript=\"Hello\", is_final=True, from_timestamp_ms=0, to_timestamp_ms=500)\nprint(item.is_final)"
+  },
+  "tasks.audio.TranscriptionSegment.to_timestamp_ms": {
+    "signature": "tasks.audio.TranscriptionSegment.to_timestamp_ms",
+    "description": "Segment end time in milliseconds relative to stream start.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this value from the matching TranscriptionSegment type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TranscriptionSegment(transcript=\"Hello\", is_final=True, from_timestamp_ms=0, to_timestamp_ms=500)\nprint(item.to_timestamp_ms)"
+  },
+  "tasks.audio.TranscriptionSegment.transcript": {
+    "signature": "tasks.audio.TranscriptionSegment.transcript",
+    "description": "The recognized text for this audio segment.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Read this value from the matching TranscriptionSegment type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.TranscriptionSegment(transcript=\"Hello\", is_final=True, from_timestamp_ms=0, to_timestamp_ms=500)\nprint(item.transcript)"
+  },
+  "tasks.audio.TtsAudioResult": {
+    "signature": "tasks.audio.TtsAudioResult(samples, sample_rate_hz, chunk_index=0, is_final=True, word_timestamps=())",
+    "description": "Synthesized audio chunk or full clip returned by `TextToSpeech`.",
+    "returns": "TtsAudioResult instance",
+    "parameters": {
+      "samples": "1D NumPy array of mono float32 PCM samples in `[-1.0, 1.0]`.",
+      "sample_rate_hz": "Output PCM sample rate in Hz.",
+      "chunk_index": "Zero-based clause/chunk index in a streaming session.",
+      "is_final": "Whether this chunk is the final output in the stream.",
+      "word_timestamps": "Word-level timing alignments for read-along highlighting."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.audio.TtsAudioResult",
+    "example": "import mediapipe as mp\nimport numpy as np\nitem = mp.tasks.audio.TtsAudioResult(samples=np.zeros(8, dtype=np.float32), sample_rate_hz=16000)\nprint(item)"
+  },
+  "tasks.audio.TtsAudioResult.chunk_index": {
+    "signature": "tasks.audio.TtsAudioResult.chunk_index",
+    "description": "Zero-based clause/chunk index in a streaming session.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this value from the matching TtsAudioResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nimport numpy as np\nitem = mp.tasks.audio.TtsAudioResult(samples=np.zeros(8, dtype=np.float32), sample_rate_hz=16000)\nprint(item.chunk_index)"
+  },
+  "tasks.audio.TtsAudioResult.duration_seconds": {
+    "signature": "tasks.audio.TtsAudioResult.duration_seconds",
+    "description": "Returns the duration of `samples` in seconds.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Read this value from the matching TtsAudioResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nimport numpy as np\nitem = mp.tasks.audio.TtsAudioResult(samples=np.zeros(8, dtype=np.float32), sample_rate_hz=16000)\nprint(item.duration_seconds)"
+  },
+  "tasks.audio.TtsAudioResult.is_final": {
+    "signature": "tasks.audio.TtsAudioResult.is_final",
+    "description": "Whether this chunk is the final output in the stream.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Read this value from the matching TtsAudioResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nimport numpy as np\nitem = mp.tasks.audio.TtsAudioResult(samples=np.zeros(8, dtype=np.float32), sample_rate_hz=16000)\nprint(item.is_final)"
+  },
+  "tasks.audio.TtsAudioResult.sample_rate_hz": {
+    "signature": "tasks.audio.TtsAudioResult.sample_rate_hz",
+    "description": "Output PCM sample rate in Hz.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this value from the matching TtsAudioResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nimport numpy as np\nitem = mp.tasks.audio.TtsAudioResult(samples=np.zeros(8, dtype=np.float32), sample_rate_hz=16000)\nprint(item.sample_rate_hz)"
+  },
+  "tasks.audio.TtsAudioResult.samples": {
+    "signature": "tasks.audio.TtsAudioResult.samples",
+    "description": "1D NumPy array of mono float32 PCM samples in `[-1.0, 1.0]`.",
+    "returns": "ndarray",
+    "parameters": {},
+    "note": "Read this value from the matching TtsAudioResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nimport numpy as np\nitem = mp.tasks.audio.TtsAudioResult(samples=np.zeros(8, dtype=np.float32), sample_rate_hz=16000)\nprint(item.samples)"
+  },
+  "tasks.audio.TtsAudioResult.word_timestamps": {
+    "signature": "tasks.audio.TtsAudioResult.word_timestamps",
+    "description": "Word-level timing alignments for read-along highlighting.",
+    "returns": "tuple[WordTimestamp, ...]",
+    "parameters": {},
+    "note": "Read this value from the matching TtsAudioResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nimport numpy as np\nitem = mp.tasks.audio.TtsAudioResult(samples=np.zeros(8, dtype=np.float32), sample_rate_hz=16000)\nprint(item.word_timestamps)"
+  },
+  "tasks.audio.TtsStream": {
+    "signature": "tasks.audio.TtsStream(tts, stream_handle)",
+    "description": "Bidirectional streaming synthesis session supporting `push_text()`.",
+    "returns": "TtsStream instance",
+    "parameters": {
+      "tts": "Tts (TextToSpeech).",
+      "stream_handle": "Stream handle (c_void_p)."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.audio.TtsStream",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TtsStream) or mp.tasks.audio.TtsStream)"
+  },
+  "tasks.audio.TtsStream.cancel": {
+    "signature": "tasks.audio.TtsStream.cancel()",
+    "description": "Cancels this stream immediately.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TtsStream.cancel) or mp.tasks.audio.TtsStream.cancel)"
+  },
+  "tasks.audio.TtsStream.close": {
+    "signature": "tasks.audio.TtsStream.close()",
+    "description": "Releases native stream resources.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Finish processing before closing. Do not reuse a closed task.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TtsStream.close) or mp.tasks.audio.TtsStream.close)"
+  },
+  "tasks.audio.TtsStream.finish_input": {
+    "signature": "tasks.audio.TtsStream.finish_input()",
+    "description": "Marks the end of incremental text input and flushes clauses.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TtsStream.finish_input) or mp.tasks.audio.TtsStream.finish_input)"
+  },
+  "tasks.audio.TtsStream.push_text": {
+    "signature": "tasks.audio.TtsStream.push_text(text_delta)",
+    "description": "Appends an incremental text fragment to the stream.",
+    "returns": "None",
+    "parameters": {
+      "text_delta": "Text delta (str)."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.audio.TtsStream.push_text) or mp.tasks.audio.TtsStream.push_text)"
+  },
+  "tasks.audio.VoiceInfo": {
+    "signature": "tasks.audio.VoiceInfo(voice_id, display_name, locale, sample_rate_hz, is_downloaded=True)",
+    "description": "Metadata for a speaker voice available in a TTS model bundle.",
+    "returns": "VoiceInfo instance",
+    "parameters": {
+      "voice_id": "Unique identifier of the voice (e.g. `af_heart`).",
+      "display_name": "Human-readable display name of the voice.",
+      "locale": "BCP-47 locale tag supported by the voice (e.g. `en-US`).",
+      "sample_rate_hz": "Native output PCM sample rate in Hz.",
+      "is_downloaded": "Whether the voice weights are locally resident in the bundle."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.audio.VoiceInfo",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.VoiceInfo(voice_id=\"sample\", display_name=\"Demo\", locale=\"en-US\", sample_rate_hz=16000)\nprint(item)"
+  },
+  "tasks.audio.VoiceInfo.display_name": {
+    "signature": "tasks.audio.VoiceInfo.display_name",
+    "description": "Human-readable display name of the voice.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Read this value from the matching VoiceInfo type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.VoiceInfo(voice_id=\"sample\", display_name=\"Demo\", locale=\"en-US\", sample_rate_hz=16000)\nprint(item.display_name)"
+  },
+  "tasks.audio.VoiceInfo.is_downloaded": {
+    "signature": "tasks.audio.VoiceInfo.is_downloaded",
+    "description": "Whether the voice weights are locally resident in the bundle.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Read this value from the matching VoiceInfo type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.VoiceInfo(voice_id=\"sample\", display_name=\"Demo\", locale=\"en-US\", sample_rate_hz=16000)\nprint(item.is_downloaded)"
+  },
+  "tasks.audio.VoiceInfo.locale": {
+    "signature": "tasks.audio.VoiceInfo.locale",
+    "description": "BCP-47 locale tag supported by the voice (e.g. `en-US`).",
+    "returns": "str",
+    "parameters": {},
+    "note": "Read this value from the matching VoiceInfo type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.VoiceInfo(voice_id=\"sample\", display_name=\"Demo\", locale=\"en-US\", sample_rate_hz=16000)\nprint(item.locale)"
+  },
+  "tasks.audio.VoiceInfo.sample_rate_hz": {
+    "signature": "tasks.audio.VoiceInfo.sample_rate_hz",
+    "description": "Native output PCM sample rate in Hz.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this value from the matching VoiceInfo type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.VoiceInfo(voice_id=\"sample\", display_name=\"Demo\", locale=\"en-US\", sample_rate_hz=16000)\nprint(item.sample_rate_hz)"
+  },
+  "tasks.audio.VoiceInfo.voice_id": {
+    "signature": "tasks.audio.VoiceInfo.voice_id",
+    "description": "Unique identifier of the voice (e.g. `af_heart`).",
+    "returns": "str",
+    "parameters": {},
+    "note": "Read this value from the matching VoiceInfo type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.VoiceInfo(voice_id=\"sample\", display_name=\"Demo\", locale=\"en-US\", sample_rate_hz=16000)\nprint(item.voice_id)"
+  },
+  "tasks.audio.WordTimestamp": {
+    "signature": "tasks.audio.WordTimestamp(word, start_char, end_char, start_sec, end_sec)",
+    "description": "Word-level timing alignment mapping an input word to audio seconds.",
+    "returns": "WordTimestamp instance",
+    "parameters": {
+      "word": "Original surface word token from the input text.",
+      "start_char": "Zero-based character start offset in the input text.",
+      "end_char": "Zero-based character end offset (exclusive) in the input text.",
+      "start_sec": "Estimated start time in seconds within the synthesized audio.",
+      "end_sec": "Estimated end time in seconds within the synthesized audio."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.audio.WordTimestamp",
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.WordTimestamp(word=\"Hello\", start_char=0, end_char=5, start_sec=0.0, end_sec=0.5)\nprint(item)"
+  },
+  "tasks.audio.WordTimestamp.end_char": {
+    "signature": "tasks.audio.WordTimestamp.end_char",
+    "description": "Zero-based character end offset (exclusive) in the input text.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this value from the matching WordTimestamp type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.WordTimestamp(word=\"Hello\", start_char=0, end_char=5, start_sec=0.0, end_sec=0.5)\nprint(item.end_char)"
+  },
+  "tasks.audio.WordTimestamp.end_sec": {
+    "signature": "tasks.audio.WordTimestamp.end_sec",
+    "description": "Estimated end time in seconds within the synthesized audio.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Read this value from the matching WordTimestamp type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.WordTimestamp(word=\"Hello\", start_char=0, end_char=5, start_sec=0.0, end_sec=0.5)\nprint(item.end_sec)"
+  },
+  "tasks.audio.WordTimestamp.start_char": {
+    "signature": "tasks.audio.WordTimestamp.start_char",
+    "description": "Zero-based character start offset in the input text.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this value from the matching WordTimestamp type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.WordTimestamp(word=\"Hello\", start_char=0, end_char=5, start_sec=0.0, end_sec=0.5)\nprint(item.start_char)"
+  },
+  "tasks.audio.WordTimestamp.start_sec": {
+    "signature": "tasks.audio.WordTimestamp.start_sec",
+    "description": "Estimated start time in seconds within the synthesized audio.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Read this value from the matching WordTimestamp type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.WordTimestamp(word=\"Hello\", start_char=0, end_char=5, start_sec=0.0, end_sec=0.5)\nprint(item.start_sec)"
+  },
+  "tasks.audio.WordTimestamp.word": {
+    "signature": "tasks.audio.WordTimestamp.word",
+    "description": "Original surface word token from the input text.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Read this value from the matching WordTimestamp type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.audio.WordTimestamp(word=\"Hello\", start_char=0, end_char=5, start_sec=0.0, end_sec=0.5)\nprint(item.word)"
+  },
+  "tasks.audio.compute_word_timestamps": {
+    "signature": "tasks.audio.compute_word_timestamps(text, num_samples, sample_rate_hz, time_offset_sec=0.0, samples=None)",
+    "description": "Computes prosody- and waveform-aligned word timestamps via the C API.",
+    "returns": "tuple[WordTimestamp, ...]",
+    "parameters": {
+      "text": "Text (str).",
+      "num_samples": "Num samples (int).",
+      "sample_rate_hz": "Sample rate hz (int).",
+      "time_offset_sec": "Time offset sec (float).",
+      "samples": "Samples (Optional[ndarray])."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "example": "import mediapipe as mp\nprint(mp.tasks.audio.compute_word_timestamps(\"Hello world\", num_samples=16000, sample_rate_hz=16000))",
+    "playground": {
+      "template": "import mediapipe as mp\nprint(mp.tasks.audio.compute_word_timestamps({{text}}, num_samples=16000, sample_rate_hz=16000))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello world"
+        }
+      ]
+    }
+  }
+}

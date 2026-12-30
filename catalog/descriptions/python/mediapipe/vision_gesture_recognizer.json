@@ -1,0 +1,409 @@
+{
+  "tasks.vision.GestureRecognizer": {
+    "signature": "tasks.vision.GestureRecognizer(lib, handle, dispatcher, async_callback)",
+    "description": "Class that performs gesture recognition on images.",
+    "returns": "GestureRecognizer instance",
+    "parameters": {
+      "lib": "Internal native API dispatcher. Use the public factory method.",
+      "handle": "Internal native task handle. Use a factory method.",
+      "dispatcher": "Dispatcher (AsyncResultDispatcher).",
+      "async_callback": "Internal callback supplied by the task factory."
+    },
+    "note": "Use create_from_options to initialize this task with a compatible model.",
+    "resultType": "mediapipe.tasks.vision.GestureRecognizer",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.GestureRecognizer) or mp.tasks.vision.GestureRecognizer)"
+  },
+  "tasks.vision.GestureRecognizer.close": {
+    "signature": "tasks.vision.GestureRecognizer.close()",
+    "description": "Closes GestureRecognizer.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Finish processing before closing. Do not reuse a closed task.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.GestureRecognizer.close) or mp.tasks.vision.GestureRecognizer.close)"
+  },
+  "tasks.vision.GestureRecognizer.create_from_model_path": {
+    "signature": "tasks.vision.GestureRecognizer.create_from_model_path(model_path)",
+    "description": "Creates an `GestureRecognizer` object from a TensorFlow Lite model and the default `GestureRecognizerOptions`.",
+    "returns": "GestureRecognizer",
+    "parameters": {
+      "model_path": "Path to the model."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.GestureRecognizer",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.GestureRecognizer.create_from_model_path) or mp.tasks.vision.GestureRecognizer.create_from_model_path)"
+  },
+  "tasks.vision.GestureRecognizer.create_from_options": {
+    "signature": "tasks.vision.GestureRecognizer.create_from_options(options)",
+    "description": "Creates the `GestureRecognizer` object from gesture recognizer options.",
+    "returns": "GestureRecognizer",
+    "parameters": {
+      "options": "Options for the gesture recognizer task."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.GestureRecognizer",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.GestureRecognizer.create_from_options) or mp.tasks.vision.GestureRecognizer.create_from_options)"
+  },
+  "tasks.vision.GestureRecognizer.recognize": {
+    "signature": "tasks.vision.GestureRecognizer.recognize(image, image_processing_options=None)",
+    "description": "Performs hand gesture recognition on the given image.",
+    "returns": "GestureRecognizerResult",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.GestureRecognizerResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.GestureRecognizer.recognize) or mp.tasks.vision.GestureRecognizer.recognize)"
+  },
+  "tasks.vision.GestureRecognizer.recognize_async": {
+    "signature": "tasks.vision.GestureRecognizer.recognize_async(image, timestamp_ms, image_processing_options=None)",
+    "description": "Sends live image data to perform gesture recognition.",
+    "returns": "None",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "timestamp_ms": "The timestamp of the input image in milliseconds.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use the matching running mode and strictly increasing timestamps in milliseconds.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.GestureRecognizer.recognize_async) or mp.tasks.vision.GestureRecognizer.recognize_async)"
+  },
+  "tasks.vision.GestureRecognizer.recognize_for_video": {
+    "signature": "tasks.vision.GestureRecognizer.recognize_for_video(image, timestamp_ms, image_processing_options=None)",
+    "description": "Performs gesture recognition on the provided video frame.",
+    "returns": "GestureRecognizerResult",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "timestamp_ms": "The timestamp of the input video frame in milliseconds.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use the matching running mode and strictly increasing timestamps in milliseconds.",
+    "resultType": "mediapipe.tasks.vision.GestureRecognizerResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.GestureRecognizer.recognize_for_video) or mp.tasks.vision.GestureRecognizer.recognize_for_video)"
+  },
+  "tasks.vision.GestureRecognizerOptions": {
+    "signature": "tasks.vision.GestureRecognizerOptions(base_options, running_mode=VisionTaskRunningMode.IMAGE, num_hands=1, min_hand_detection_confidence=0.5, min_hand_presence_confidence=0.5, min_tracking_confidence=0.5, canned_gestures_classifier_options=None, custom_gestures_classifier_options=None, result_callback=None, *, canned_gesture_classifier_options=None, custom_gesture_classifier_options=None)",
+    "description": "Options for the gesture recognizer task.",
+    "returns": "GestureRecognizerOptions instance",
+    "parameters": {
+      "base_options": "Base options for the hand gesture recognizer task.",
+      "running_mode": "The running mode of the task.",
+      "num_hands": "The maximum number of hands can be detected by the recognizer.",
+      "min_hand_detection_confidence": "The minimum confidence score for the hand detection to be considered successful.",
+      "min_hand_presence_confidence": "The minimum confidence score of hand presence score in the hand landmark detection.",
+      "min_tracking_confidence": "The minimum confidence score for the hand tracking to be considered successful.",
+      "canned_gestures_classifier_options": "Options for configuring the canned gestures classifier, such as score threshold, allow list and deny list of gestures.",
+      "custom_gestures_classifier_options": "Options for configuring the custom gestures classifier, such as score threshold, allow list and deny list of gestures. Note this option is subject to change.",
+      "result_callback": "The user-defined result callback for processing livestream data. The result callback should only be specified when the running mode is set to the livestream mode.",
+      "canned_gesture_classifier_options": "Canned gesture classifier options (Optional[ClassifierOptions]).",
+      "custom_gesture_classifier_options": "Custom gesture classifier options (Optional[ClassifierOptions])."
+    },
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "resultType": "mediapipe.tasks.vision.GestureRecognizerOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.base_options": {
+    "signature": "tasks.vision.GestureRecognizerOptions.base_options",
+    "description": "Base options for the hand gesture recognizer task.",
+    "returns": "BaseOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.BaseOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.base_options)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.base_options)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.canned_gesture_classifier_options": {
+    "signature": "tasks.vision.GestureRecognizerOptions.canned_gesture_classifier_options",
+    "description": "Deprecated alias for `canned_gestures_classifier_options`.",
+    "returns": "ClassifierOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.components.processors.ClassifierOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.canned_gesture_classifier_options)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.canned_gesture_classifier_options)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.canned_gestures_classifier_options": {
+    "signature": "tasks.vision.GestureRecognizerOptions.canned_gestures_classifier_options",
+    "description": "Options for configuring the canned gestures classifier, such as score threshold, allow list and deny list of gestures.",
+    "returns": "ClassifierOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.components.processors.ClassifierOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.canned_gestures_classifier_options)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.canned_gestures_classifier_options)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.custom_gesture_classifier_options": {
+    "signature": "tasks.vision.GestureRecognizerOptions.custom_gesture_classifier_options",
+    "description": "Deprecated alias for `custom_gestures_classifier_options`.",
+    "returns": "ClassifierOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.components.processors.ClassifierOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.custom_gesture_classifier_options)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.custom_gesture_classifier_options)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.custom_gestures_classifier_options": {
+    "signature": "tasks.vision.GestureRecognizerOptions.custom_gestures_classifier_options",
+    "description": "Options for configuring the custom gestures classifier, such as score threshold, allow list and deny list of gestures. Note this option is subject to change.",
+    "returns": "ClassifierOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.components.processors.ClassifierOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.custom_gestures_classifier_options)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.custom_gestures_classifier_options)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.min_hand_detection_confidence": {
+    "signature": "tasks.vision.GestureRecognizerOptions.min_hand_detection_confidence",
+    "description": "The minimum confidence score for the hand detection to be considered successful.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.min_hand_detection_confidence)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.min_hand_detection_confidence)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.min_hand_presence_confidence": {
+    "signature": "tasks.vision.GestureRecognizerOptions.min_hand_presence_confidence",
+    "description": "The minimum confidence score of hand presence score in the hand landmark detection.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.min_hand_presence_confidence)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.min_hand_presence_confidence)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.min_tracking_confidence": {
+    "signature": "tasks.vision.GestureRecognizerOptions.min_tracking_confidence",
+    "description": "The minimum confidence score for the hand tracking to be considered successful.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.min_tracking_confidence)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.min_tracking_confidence)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.num_hands": {
+    "signature": "tasks.vision.GestureRecognizerOptions.num_hands",
+    "description": "The maximum number of hands can be detected by the recognizer.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.num_hands)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.num_hands)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.result_callback": {
+    "signature": "tasks.vision.GestureRecognizerOptions.result_callback",
+    "description": "The user-defined result callback for processing livestream data. The result callback should only be specified when the running mode is set to the livestream mode.",
+    "returns": "Optional[Callable[[GestureRecognizerResult, Image, int], NoneType]]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.result_callback)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.result_callback)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerOptions.running_mode": {
+    "signature": "tasks.vision.GestureRecognizerOptions.running_mode",
+    "description": "The running mode of the task.",
+    "returns": "RunningMode",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.vision.RunningMode",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands=2)\nprint(item.running_mode)",
+    "playground": {
+      "template": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"), num_hands={{num_hands}})\nprint(item.running_mode)",
+      "inputs": [
+        {
+          "name": "num_hands",
+          "label": "Maximum hands",
+          "type": "integer",
+          "default": 2
+        }
+      ]
+    }
+  },
+  "tasks.vision.GestureRecognizerResult": {
+    "signature": "tasks.vision.GestureRecognizerResult(gestures, handedness, hand_landmarks, hand_world_landmarks)",
+    "description": "The gesture recognition result from GestureRecognizer.",
+    "returns": "GestureRecognizerResult instance",
+    "parameters": {
+      "gestures": "Recognized hand gestures of detected hands. Note that the index of the gesture is always -1, because the raw indices from multiple gesture classifiers cannot consolidate to a meaningful index.",
+      "handedness": "Classification of handedness. Left and Right handedness correspond to the subject's hands, not the viewer. Passing a horizontally mirrored image will invert these outputs.",
+      "hand_landmarks": "Detected hand landmarks in normalized image coordinates.",
+      "hand_world_landmarks": "Detected hand landmarks in world coordinates."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.vision.GestureRecognizerResult",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerResult(gestures=[], handedness=[], hand_landmarks=[], hand_world_landmarks=[])\nprint(item)"
+  },
+  "tasks.vision.GestureRecognizerResult.from_ctypes": {
+    "signature": "tasks.vision.GestureRecognizerResult.from_ctypes(c_result)",
+    "description": "Creates a `GestureRecognizerResult` object from the given ctypes struct.",
+    "returns": "GestureRecognizerResult",
+    "parameters": {
+      "c_result": "C result (MpGestureRecognizerResultC)."
+    },
+    "note": "Native conversion requires correctly owned memory. Use the high-level Python API for ordinary tasks.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.GestureRecognizerResult.from_ctypes) or mp.tasks.vision.GestureRecognizerResult.from_ctypes)"
+  },
+  "tasks.vision.GestureRecognizerResult.gestures": {
+    "signature": "tasks.vision.GestureRecognizerResult.gestures",
+    "description": "Recognized hand gestures of detected hands. Note that the index of the gesture is always -1, because the raw indices from multiple gesture classifiers cannot consolidate to a meaningful index.",
+    "returns": "list[list[Category]]",
+    "parameters": {},
+    "note": "Read this value from the matching GestureRecognizerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerResult(gestures=[], handedness=[], hand_landmarks=[], hand_world_landmarks=[])\nprint(item.gestures)"
+  },
+  "tasks.vision.GestureRecognizerResult.hand_landmarks": {
+    "signature": "tasks.vision.GestureRecognizerResult.hand_landmarks",
+    "description": "Detected hand landmarks in normalized image coordinates.",
+    "returns": "list[list[NormalizedLandmark]]",
+    "parameters": {},
+    "note": "Read this value from the matching GestureRecognizerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerResult(gestures=[], handedness=[], hand_landmarks=[], hand_world_landmarks=[])\nprint(item.hand_landmarks)"
+  },
+  "tasks.vision.GestureRecognizerResult.hand_world_landmarks": {
+    "signature": "tasks.vision.GestureRecognizerResult.hand_world_landmarks",
+    "description": "Detected hand landmarks in world coordinates.",
+    "returns": "list[list[Landmark]]",
+    "parameters": {},
+    "note": "Read this value from the matching GestureRecognizerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerResult(gestures=[], handedness=[], hand_landmarks=[], hand_world_landmarks=[])\nprint(item.hand_world_landmarks)"
+  },
+  "tasks.vision.GestureRecognizerResult.handedness": {
+    "signature": "tasks.vision.GestureRecognizerResult.handedness",
+    "description": "Classification of handedness. Left and Right handedness correspond to the subject's hands, not the viewer. Passing a horizontally mirrored image will invert these outputs.",
+    "returns": "list[list[Category]]",
+    "parameters": {},
+    "note": "Read this value from the matching GestureRecognizerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.GestureRecognizerResult(gestures=[], handedness=[], hand_landmarks=[], hand_world_landmarks=[])\nprint(item.handedness)"
+  }
+}

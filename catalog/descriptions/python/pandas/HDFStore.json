@@ -1,0 +1,266 @@
+{
+  "HDFStore.append": {
+    "signature": "HDFStore.append(key, value, format=None, axes=None, index=True, append=True, complib=None, complevel=None, columns=None, min_itemsize=None, nan_rep=None, chunksize=None, expectedrows=None, dropna=..., data_columns=None, encoding=None, errors='strict')",
+    "description": "Append to Table in file.",
+    "returns": "Depends on input",
+    "parameters": {
+      "key": "Key of object to append.",
+      "value": "Value of object to append.",
+      "format": "Format to use when storing object in HDFStore.",
+      "axes": "Single-element list selecting the axis to store as the table's indexed (appendable) axis: [0] for the index (the default) or [1] for the columns.",
+      "index": "Write DataFrame index as a column.",
+      "append": "Append the input data to the existing.",
+      "complib": "Compression library to use; None disables compression. See the complib parameter of HDFStore for the full list of supported compressors.",
+      "complevel": "Specifies a compression level for data. A value of 0 or None disables compression.",
+      "columns": "This parameter is currently not accepted, try data_columns.",
+      "min_itemsize": "Minimum number of bytes reserved for object columns.",
+      "nan_rep": "String used on disk to represent missing values in string columns.",
+      "chunksize": "Number of rows to write in each chunk.",
+      "expectedrows": "Expected TOTAL row size of this table.",
+      "dropna": "Do not write an ALL nan row to the store settable by the option 'io.hdf.dropna_table'.",
+      "data_columns": "List of columns to create as indexed data columns for on-disk queries, or True to use all columns.",
+      "encoding": "Provide an encoding for str.",
+      "errors": "The error handling scheme to use for encoding errors."
+    },
+    "note": "Node must already exist and be Table format.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.append) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.append_to_multiple": {
+    "signature": "HDFStore.append_to_multiple(d, value, selector, data_columns=None, axes=None, dropna=..., **kwargs)",
+    "description": "Append to multiple tables.",
+    "returns": "Depends on input",
+    "parameters": {
+      "d": "Mapping of table_name to table_columns. None is acceptable as the values for one node (that table will get all the remaining columns).",
+      "value": "Pandas object to split across the tables.",
+      "selector": "Designates the indexable table; all of its columns will be made data_columns unless data_columns is passed, in which case those are used.",
+      "data_columns": "Columns to create as data columns, or True to use all columns.",
+      "axes": "This parameter is currently not accepted.",
+      "dropna": "If True, drop rows from all tables if any single row in each table has all NaN.",
+      "kwargs": "Additional keyword arguments forwarded to HDFStore.append."
+    },
+    "note": "Splits value column-wise according to d and appends each slice to the corresponding table. The selector table is the one you query against; its columns are made data_columns so they can be used in where clauses.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.append_to_multiple) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.copy": {
+    "signature": "HDFStore.copy(file, mode='w', propindexes=True, keys=None, complib=None, complevel=None, fletcher32=False, overwrite=True)",
+    "description": "Copy the existing store to a new file, updating in place.",
+    "returns": "HDFStore",
+    "parameters": {
+      "file": "Destination file to write to.",
+      "mode": "File mode for the destination, see HDFStore.",
+      "propindexes": "Restore indexes in copied file.",
+      "keys": "List of keys to include in the copy (defaults to all).",
+      "complib": "Compression library, see HDFStore.",
+      "complevel": "Compression level, see HDFStore.",
+      "fletcher32": "Whether to use the Fletcher32 checksum, see HDFStore.",
+      "overwrite": "Whether to overwrite (remove and replace) existing nodes in the new store."
+    },
+    "note": "Each object stored in the current HDFStore is read and re-written to the destination file, which can be useful for repacking (to reclaim space after deletes), changing compression options, or cloning a subset of keys.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.copy) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.create_table_index": {
+    "signature": "HDFStore.create_table_index(key, columns=None, optlevel=None, kind=None)",
+    "description": "Create a pytables index on the table.",
+    "returns": "Depends on input",
+    "parameters": {
+      "key": "Object stored in the file to index.",
+      "columns": "Indicate which columns to create an index on. * False : Do not create any indexes. * True : Create indexes on all columns. * None : Create indexes on all columns. * listlike : Create indexes on the given columns.",
+      "optlevel": "Optimization level, if None, pytables defaults to 6.",
+      "kind": "Kind of index, if None, pytables defaults to \"medium\"."
+    },
+    "note": "Indexes are automatically created on indexable axes and data_columns during append/put when index=True (the default).",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.create_table_index) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.flush": {
+    "signature": "HDFStore.flush(fsync=False)",
+    "description": "Force all buffered modifications to be written to disk.",
+    "returns": "Depends on input",
+    "parameters": {
+      "fsync": "Call os.fsync() on the file handle to force writing to disk."
+    },
+    "note": "Useful when sharing access between processes -- call flush (with fsync=True if needed) before releasing a write lock so that readers see the latest data.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.flush) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.get": {
+    "signature": "HDFStore.get(key)",
+    "description": "Retrieve pandas object stored in file.",
+    "returns": "object",
+    "parameters": {
+      "key": "Object to retrieve from file. Raises KeyError if not found."
+    },
+    "note": "The object is read from the HDF5 file and returned as the same type that was stored (e.g., DataFrame, Series).",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.get) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.get_storer": {
+    "signature": "HDFStore.get_storer(key)",
+    "description": "Return the storer object for a key.",
+    "returns": "GenericFixed or Table",
+    "parameters": {
+      "key": "Object stored in the file."
+    },
+    "note": "The storer is the low-level wrapper around the stored pandas object.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.get_storer) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.groups": {
+    "signature": "HDFStore.groups()",
+    "description": "Return a list of all the top-level nodes.",
+    "returns": "list",
+    "parameters": {},
+    "note": "Each node returned is not a pandas storage object.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.groups) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.info": {
+    "signature": "HDFStore.info()",
+    "description": "Print detailed information on the store.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The information includes the file path, class name, and a listing of all stored object keys with their types and shapes.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.info) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.is_open": {
+    "signature": "HDFStore.is_open",
+    "description": "Return a boolean indicating whether the file is open.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.is_open) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.keys": {
+    "signature": "HDFStore.keys(include='pandas')",
+    "description": "Return a list of keys corresponding to objects stored in HDFStore.",
+    "returns": "list",
+    "parameters": {
+      "include": "When kind equals 'pandas' return pandas objects. When kind equals 'native' return native HDF5 Table objects."
+    },
+    "note": "The keys are absolute path-names within the HDF5 file hierarchy. By default only pandas objects are returned, but native HDF5 table objects can be included as well.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.keys) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.put": {
+    "signature": "HDFStore.put(key, value, format=None, index=True, append=False, complib=None, complevel=None, min_itemsize=None, nan_rep=None, data_columns=None, encoding=None, errors='strict', track_times=..., dropna=...)",
+    "description": "Store object in HDFStore.",
+    "returns": "Depends on input",
+    "parameters": {
+      "key": "Key of object to store in file.",
+      "value": "Value of object to store in file.",
+      "format": "Format to use when storing object in HDFStore.",
+      "index": "Write DataFrame index as a column.",
+      "append": "This will force Table format, append the input data to the existing.",
+      "complib": "Compression library to use, only applied with format='table'. None disables compression. See the complib parameter of HDFStore for the full list of supported compressors.",
+      "complevel": "Specifies a compression level for data. A value of 0 or None disables compression.",
+      "min_itemsize": "Minimum number of bytes reserved for object columns.",
+      "nan_rep": "String used on disk to represent missing values in string columns (format=\"table\" only).",
+      "data_columns": "List of columns to create as data columns, or True to use all columns. See here <https://pandas.pydata.org/pandas-docs/stable/user_guide/io.html#query-via-data-columns>__.",
+      "encoding": "Provide an encoding for strings.",
+      "errors": "The error handling scheme to use for encoding errors.",
+      "track_times": "Parameter is propagated to 'create_table' method of 'PyTables'. If set to False it enables to have the same h5 files (same hashes) independent on creation time.",
+      "dropna": "Remove missing values."
+    },
+    "note": "This method writes a pandas DataFrame or Series into an HDF5 file using either the fixed or table format.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.put) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.remove": {
+    "signature": "HDFStore.remove(key, where=None, start=None, stop=None)",
+    "description": "Remove pandas object partially by specifying the where condition.",
+    "returns": "int or None",
+    "parameters": {
+      "key": "Node to remove or delete rows from.",
+      "where": "Conditions selecting which rows to remove.",
+      "start": "Row number to start selection.",
+      "stop": "Row number to stop selection."
+    },
+    "note": "If where is not provided, the entire object stored at key (and any of its child nodes) is removed. When where is given, only matching rows are deleted, which requires the object to be in table format.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.remove) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.select": {
+    "signature": "HDFStore.select(key, where=None, start=None, stop=None, columns=None, iterator=False, chunksize=None, auto_close=False)",
+    "description": "Retrieve pandas object stored in file, optionally based on where criteria.",
+    "returns": "object",
+    "parameters": {
+      "key": "Object being retrieved from file.",
+      "where": "List of Term (or convertible) objects, optional.",
+      "start": "Row number to start selection.",
+      "stop": "Row number to stop selection.",
+      "columns": "A list of columns that if not None, will limit the return columns.",
+      "iterator": "Returns an iterator.",
+      "chunksize": "Number or rows to include in iteration, return an iterator.",
+      "auto_close": "Should automatically close the store when finished."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.select) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.select_as_coordinates": {
+    "signature": "HDFStore.select_as_coordinates(key, where=None, start=None, stop=None)",
+    "description": "Return the selection as an Index.",
+    "returns": "Index",
+    "parameters": {
+      "key": "Object being retrieved from file.",
+      "where": "Conditions to apply to the selection. start and stop are applied to the table before where.",
+      "start": "Row number to start selection.",
+      "stop": "Row number to stop selection."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "resultType": "pandas.Index",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.select_as_coordinates) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.select_as_multiple": {
+    "signature": "HDFStore.select_as_multiple(keys, where=None, selector=None, columns=None, start=None, stop=None, iterator=False, chunksize=None, auto_close=False)",
+    "description": "Retrieve pandas objects from multiple tables.",
+    "returns": "DataFrame or TableIterator",
+    "parameters": {
+      "keys": "Names of the tables to read.",
+      "where": "List of Term (or convertible) objects.",
+      "selector": "The table to apply the where criteria to. Defaults to keys[0].",
+      "columns": "Columns to return.",
+      "start": "Row number to start selection. Applied to each table before where is evaluated.",
+      "stop": "Row number to stop selection. Applied to each table before where is evaluated.",
+      "iterator": "Return an iterator.",
+      "chunksize": "Number of rows to include in each iteration; implies iterator=True.",
+      "auto_close": "Should automatically close the store when finished."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.select_as_multiple) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.select_column": {
+    "signature": "HDFStore.select_column(key, column, start=None, stop=None)",
+    "description": "Return a single column from the table.",
+    "returns": "Series",
+    "parameters": {
+      "key": "Object being retrieved from file.",
+      "column": "The column of interest.",
+      "start": "Row number to start selection.",
+      "stop": "Row number to stop selection."
+    },
+    "note": "This is generally only useful to select an indexable.",
+    "resultType": "pandas.Series",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.select_column) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "HDFStore.walk": {
+    "signature": "HDFStore.walk(where='/')",
+    "description": "Walk the pytables group hierarchy for pandas objects.",
+    "returns": "str",
+    "parameters": {
+      "where": "Group where to start walking."
+    },
+    "note": "This generator will yield the group path, subgroups and pandas object names for each group.",
+    "example": "import inspect\nimport pandas as pd\nprint(inspect.getdoc(pd.HDFStore.walk) or \"No local docstring.\")",
+    "inspection": true
+  }
+}

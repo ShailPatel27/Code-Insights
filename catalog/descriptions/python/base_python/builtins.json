@@ -73,7 +73,8 @@
           ]
         }
       ]
-    }
+    },
+    "resultType": "int"
   },
   "sorted": {
     "signature": "sorted(iterable, *, key=None, reverse=False)",
@@ -149,7 +150,8 @@
     "parameters": {
       "iterable": "Values to compare. You can also pass two or more candidates as separate arguments.",
       "key": "Function applied to each item to obtain its comparison value.",
-      "default": "Fallback for an empty iterable. Only available with the single-iterable form."
+      "default": "Fallback for an empty iterable. Only available with the single-iterable form.",
+      "args": "Alternatively pass two or more separate values. The default argument only applies to an iterable."
     },
     "playground": {
       "template": "print(min({{items}}))",
@@ -178,7 +180,8 @@
     "parameters": {
       "iterable": "Values to compare. You can also pass two or more candidates as separate arguments.",
       "key": "Function applied to each item to obtain its comparison value.",
-      "default": "Fallback for an empty iterable. Only available with the single-iterable form."
+      "default": "Fallback for an empty iterable. Only available with the single-iterable form.",
+      "args": "Alternatively pass two or more separate values. The default argument only applies to an iterable."
     },
     "playground": {
       "template": "print(max({{items}}))",
@@ -231,7 +234,8 @@
       "start": "First integer, included. With one argument the sequence starts at zero.",
       "stop": "Exclusive bound. The sequence never includes this value.",
       "step": "Distance between positions. A negative step goes backwards and zero is invalid."
-    }
+    },
+    "resultType": "range"
   },
   "enumerate": {
     "signature": "enumerate(iterable, start=0)",
@@ -308,7 +312,7 @@
     }
   },
   "map": {
-    "signature": "map(function, iterable, *iterables)",
+    "signature": "map(function, iterable, *iterables, strict=False)",
     "description": "Applies a function as values are consumed.",
     "returns": "iterator",
     "note": "An exhausted map produces no more items.",
@@ -358,7 +362,8 @@
     },
     "parameters": {
       "iterable": "Values to test. Iteration stops at the first truthy item."
-    }
+    },
+    "resultType": "bool"
   },
   "all": {
     "signature": "all(iterable)",
@@ -385,7 +390,8 @@
     },
     "parameters": {
       "iterable": "Values to test. Iteration stops at the first falsy item."
-    }
+    },
+    "resultType": "bool"
   },
   "reversed": {
     "signature": "reversed(seq)",
@@ -615,7 +621,8 @@
     },
     "parameters": {
       "x": "Object whose truth value is requested. Omission produces False."
-    }
+    },
+    "resultType": "bool"
   },
   "abs": {
     "signature": "abs(x)",
@@ -711,7 +718,8 @@
     "output": "True False",
     "parameters": {
       "object": "Value to check for support for function-call syntax."
-    }
+    },
+    "resultType": "bool"
   },
   "chr": {
     "signature": "chr(i)",
@@ -746,7 +754,8 @@
     "parameters": {
       "real": "Real component, or a string representing the entire complex number.",
       "imag": "Imaginary component. Omit when parsing a string."
-    }
+    },
+    "resultType": "complex"
   },
   "delattr": {
     "signature": "delattr(object, name)",
@@ -867,7 +876,8 @@
     "parameters": {
       "object": "Object on which to look up the named attribute.",
       "name": "Attribute name as a string, without a leading dot."
-    }
+    },
+    "resultType": "bool"
   },
   "hash": {
     "signature": "hash(object)",
@@ -926,7 +936,8 @@
     "parameters": {
       "object": "Value whose type and base classes to check.",
       "classinfo": "One type or a tuple of acceptable types."
-    }
+    },
+    "resultType": "bool"
   },
   "issubclass": {
     "signature": "issubclass(cls, classinfo)",
@@ -938,7 +949,8 @@
     "parameters": {
       "cls": "Class whose inheritance is being tested.",
       "classinfo": "One type or a tuple of acceptable types."
-    }
+    },
+    "resultType": "bool"
   },
   "iter": {
     "signature": "iter(iterable[, sentinel])",
@@ -961,7 +973,8 @@
     "output": "b'ac'",
     "parameters": {
       "object": "Buffer provider such as bytes or bytearray. The view shares its storage."
-    }
+    },
+    "resultType": "memoryview"
   },
   "next": {
     "signature": "next(iterator[, default])",
@@ -1014,7 +1027,8 @@
       "newline": "Controls how line endings are recognized and translated in text mode.",
       "closefd": "Set False to leave a supplied file descriptor open when the file object closes.",
       "opener": "Callable accepting a path and flags and returning a file descriptor."
-    }
+    },
+    "resultType": "file"
   },
   "ord": {
     "signature": "ord(c)",
@@ -1106,18 +1120,24 @@
       "start": "First position to consider, inclusive. Negative indices count from the end.",
       "stop": "First position to exclude. Omit it to continue to the end.",
       "step": "Distance between positions. A negative step goes backwards and zero is invalid."
-    }
+    },
+    "resultType": "slice"
   },
   "type": {
     "signature": "type(object)",
-    "description": "Returns the concrete class of a value.",
+    "description": "Returns an object’s class, or creates a class from a name, base classes and namespace.",
     "returns": "type",
-    "note": "Use isinstance when subclasses should also qualify.",
+    "note": "Use isinstance for subclass checks. The class creation form is type(name, bases, namespace, **kwds).",
     "example": "print(type(True).__name__)",
     "output": "bool",
     "parameters": {
-      "object": "Value whose runtime class to retrieve."
-    }
+      "object": "Value whose runtime class to retrieve.",
+      "name": "Name for a newly created class.",
+      "bases": "Tuple of parent classes.",
+      "namespace": "Dictionary of class attributes and methods.",
+      "kwds": "Extra keywords passed through class creation hooks."
+    },
+    "resultType": "type"
   },
   "vars": {
     "signature": "vars([object])",
@@ -1130,5 +1150,241 @@
     "parameters": {
       "object": "Object with a __dict__ attribute. Omit to inspect local variables."
     }
+  },
+  "aiter": {
+    "signature": "aiter(async_iterable, /)",
+    "description": "Obtains the asynchronous iterator used by async for.",
+    "returns": "async iterator",
+    "note": "Python 3.10+. Only the single-argument form exists. Advance it using await anext(iterator).",
+    "example": "import sys\nif sys.version_info >= (3, 10):\n    import asyncio\n    async def events():\n        yield 42\n    async def main():\n        stream = aiter(events())\n        print(await anext(stream))\n    asyncio.run(main())\nelse:\n    print(\"Requires Python 3.10+\")",
+    "output": "42",
+    "parameters": {
+      "async_iterable": "Object that supplies an asynchronous iterator via __aiter__."
+    }
+  },
+  "anext": {
+    "signature": "anext(async_iterator[, default])",
+    "description": "Creates an awaitable for the next item of an asynchronous iterator.",
+    "returns": "awaitable",
+    "note": "Python 3.10+. Without a default, awaiting an exhausted iterator raises StopAsyncIteration.",
+    "example": "import sys\nif sys.version_info >= (3, 10):\n    import asyncio\n    async def events():\n        yield 42\n    async def main():\n        stream = events()\n        print(await anext(stream))\n        print(await anext(stream, \"done\"))\n    asyncio.run(main())\nelse:\n    print(\"Requires Python 3.10+\")",
+    "output": "42\ndone",
+    "parameters": {
+      "async_iterator": "An iterator with an __anext__ method.",
+      "default": "Fallback returned on exhaustion, including an explicit None."
+    }
+  },
+  "breakpoint": {
+    "signature": "breakpoint(*args, **kwargs)",
+    "description": "Calls the active debugging hook at this point in execution.",
+    "returns": "hook result",
+    "note": "The normal hook can pause for input. This example temporarily substitutes a reporting hook.",
+    "example": "import sys\noriginal = sys.breakpointhook\ntry:\n    sys.breakpointhook = lambda: print(\"Hook reached\")\n    breakpoint()\nfinally:\n    sys.breakpointhook = original",
+    "output": "Hook reached",
+    "parameters": {
+      "args": "Positional arguments forwarded to sys.breakpointhook.",
+      "kwargs": "Named arguments accepted by the active hook."
+    }
+  },
+  "classmethod": {
+    "signature": "classmethod(function)",
+    "description": "Binds a method to the class used to access it.",
+    "returns": "classmethod descriptor",
+    "note": "A subclass receives its own class as cls. This is useful for alternative constructors.",
+    "example": "class Label:\n    @classmethod\n    def name(cls):\n        return cls.__name__\nprint(Label.name())",
+    "output": "Label",
+    "parameters": {
+      "function": "Function receiving the class as its first argument."
+    }
+  },
+  "staticmethod": {
+    "signature": "staticmethod(function)",
+    "description": "Keeps a function on a class without passing an implicit self or cls.",
+    "returns": "staticmethod descriptor",
+    "note": "A static method can be called through either a class or an instance.",
+    "example": "class Score:\n    @staticmethod\n    def double(n):\n        return n * 2\nprint(Score.double(4))",
+    "output": "8",
+    "parameters": {
+      "function": "Callable whose arguments should be passed unchanged."
+    }
+  },
+  "super": {
+    "signature": "super([type[, object_or_type]])",
+    "description": "Finds methods after a specified class in the method resolution order.",
+    "returns": "super proxy",
+    "note": "The zero-argument form uses the enclosing class and the first method argument.",
+    "example": "class Parent:\n    def name(self): return \"Ada\"\nclass Child(Parent):\n    def name(self): return super().name().upper()\nprint(Child().name())",
+    "output": "ADA",
+    "parameters": {
+      "type": "Start after this class when searching the hierarchy.",
+      "object_or_type": "Instance or subclass that supplies the resolution order."
+    }
+  },
+  "object": {
+    "signature": "object()",
+    "description": "Creates a fresh instance of the base class of Python objects.",
+    "returns": "object",
+    "note": "Use identity checks when a unique marker must differ from every possible input.",
+    "example": "missing = object()\nprint({}.get(\"name\", missing) is missing)",
+    "output": "True",
+    "parameters": {}
+  },
+  "property": {
+    "signature": "property(fget=None, fset=None, fdel=None, doc=None)",
+    "description": "Exposes accessor functions as a managed attribute.",
+    "returns": "property",
+    "note": "Define the property on the class. Without a setter, assignment raises AttributeError.",
+    "example": "class Box:\n    @property\n    def area(self): return 12\nprint(Box().area)",
+    "output": "12",
+    "parameters": {
+      "fget": "Called on attribute lookup.",
+      "fset": "Called with the instance and the new value.",
+      "fdel": "Called when deleting the attribute.",
+      "doc": "Documentation for the property. Defaults to the getter docstring."
+    },
+    "resultType": "property"
+  },
+  "compile": {
+    "signature": "compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, *, module=None)",
+    "description": "Translates Python source into a code object or syntax tree.",
+    "returns": "code object or AST",
+    "note": "Compilation can fail with SyntaxError. Only execute code you trust.",
+    "example": "expr = compile(\"2 + 3\", \"<demo>\", \"eval\")\nprint(eval(expr))",
+    "output": "5",
+    "parameters": {
+      "source": "Python text, bytes or a syntax tree.",
+      "filename": "Label or path shown in tracebacks.",
+      "mode": "Use 'eval' for one expression, 'exec' for statements or 'single' for interactive input.",
+      "flags": "Bit mask of compiler options such as ast.PyCF_ONLY_AST.",
+      "dont_inherit": "Ignore compiler flags inherited from the calling scope.",
+      "optimize": "Use -1 for the current setting, 0 for no optimization, 1 to omit assertions or 2 to omit docstrings as well.",
+      "module": "Module name used for compiler context on Python 3.15+."
+    }
+  },
+  "eval": {
+    "signature": "eval(source, /, globals=None, locals=None)",
+    "description": "Evaluates one Python expression and returns its result.",
+    "returns": "expression result",
+    "note": "Expressions can call arbitrary code. Never evaluate untrusted text.",
+    "example": "print(eval(\"price * 2\", {\"price\": 7}))",
+    "output": "14",
+    "parameters": {
+      "source": "Expression string or a compiled code object.",
+      "globals": "Dictionary for global lookups. Python may supply __builtins__ automatically.",
+      "locals": "Mapping for local names. Defaults to globals when only globals is given."
+    }
+  },
+  "exec": {
+    "signature": "exec(source, /, globals=None, locals=None, *, closure=None)",
+    "description": "Executes Python statements in the supplied namespaces.",
+    "returns": "None",
+    "note": "Use an explicit dictionary to retrieve assignments. Never execute untrusted source.",
+    "example": "scope = {}\nexec(\"answer = 6 * 7\", scope)\nprint(scope[\"answer\"])",
+    "output": "42",
+    "parameters": {
+      "source": "Statement string or compiled code object.",
+      "globals": "Dictionary for global lookups. Python may supply __builtins__ automatically.",
+      "locals": "Mapping for local names. Defaults to globals when only globals is given.",
+      "closure": "Tuple of cells matching a code object’s free variables, supported since 3.11."
+    }
+  },
+  "globals": {
+    "signature": "globals()",
+    "description": "Returns the live dictionary of the current module’s global names.",
+    "returns": "dict",
+    "note": "A function uses the module where it was defined, even when imported elsewhere.",
+    "example": "price = 9\nprint(globals()[\"price\"])",
+    "output": "9",
+    "parameters": {},
+    "resultType": "dict"
+  },
+  "locals": {
+    "signature": "locals()",
+    "description": "Provides the names and values in the current local scope.",
+    "returns": "mapping",
+    "note": "In optimized function scopes, editing the returned mapping does not reliably change local variables.",
+    "example": "def label(x):\n    return locals()[\"x\"]\nprint(label(5))",
+    "output": "5",
+    "parameters": {}
+  },
+  "help": {
+    "signature": "help([object])",
+    "description": "Shows documentation for a name or object through the interactive help system.",
+    "returns": "None",
+    "note": "Calling help without an argument enters an interactive session. The site module normally installs it.",
+    "example": "from contextlib import redirect_stdout\nfrom io import StringIO\ntext = StringIO()\nwith redirect_stdout(text):\n    help(len)\nprint(\"len\" in text.getvalue())",
+    "output": "True",
+    "parameters": {
+      "object": "A Python object or a string naming a help topic."
+    }
+  },
+  "__import__": {
+    "signature": "__import__(name, globals=None, locals=None, fromlist=(), level=0)",
+    "description": "Runs the import machinery for a module name.",
+    "returns": "module",
+    "note": "Prefer an import statement. Importing can execute module code.",
+    "example": "math = __import__(\"math\")\nprint(math.isqrt(81))",
+    "output": "9",
+    "parameters": {
+      "name": "Dotted module path.",
+      "globals": "Namespace supplying package context for relative imports.",
+      "locals": "Local namespace retained for import hook compatibility.",
+      "fromlist": "Names requested from the target. An empty tuple usually returns the top package.",
+      "level": "Zero for absolute lookup, positive for relative imports."
+    }
+  },
+  "__lazy_import__": {
+    "signature": "__lazy_import__(name, globals=None, locals=None, fromlist=(), level=0)",
+    "description": "Requests a deferred module import when Python permits it.",
+    "returns": "module or deferred import",
+    "note": "Python 3.15+. Prefer an import statement. Importing can execute module code.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    module = __lazy_import__(\"math\", globals())\n    print(module is not None)\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "True",
+    "parameters": {
+      "name": "Dotted module path.",
+      "globals": "Namespace supplying package context for relative imports.",
+      "locals": "Local namespace retained for import hook compatibility.",
+      "fromlist": "Names requested from the target. An empty tuple usually returns the top package.",
+      "level": "Zero for absolute lookup, positive for relative imports."
+    }
+  },
+  "__build_class__": {
+    "signature": "__build_class__(func, name, /, *bases, metaclass=type, **kwds)",
+    "description": "Constructs a class from a class body and its bases.",
+    "returns": "type",
+    "note": "This is a CPython implementation hook. Use a class statement for normal definitions.",
+    "example": "def body(): pass\nExample = __build_class__(body, \"Example\")\nprint(Example.__name__)",
+    "output": "Example",
+    "parameters": {
+      "func": "Function containing the class body.",
+      "name": "Class name.",
+      "bases": "Parent classes.",
+      "metaclass": "Class factory. When omitted Python selects one from the bases.",
+      "kwds": "Remaining class creation keywords."
+    }
+  },
+  "sentinel": {
+    "signature": "sentinel(name, /)",
+    "description": "Creates a named marker for a missing or otherwise special value.",
+    "returns": "sentinel",
+    "note": "Python 3.15+. Compare using is. Two sentinels created with the same name are distinct.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    MISSING = sentinel(\"MISSING\")\n    print({}.get(\"key\", MISSING) is MISSING)\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "True",
+    "parameters": {
+      "name": "Readable name for the marker."
+    }
+  },
+  "frozendict": {
+    "signature": "frozendict(mapping_or_pairs=(), **kwargs)",
+    "description": "Builds an immutable mapping from keys to values.",
+    "returns": "frozendict",
+    "note": "Python 3.15+. Values can still be mutable. Hashing the mapping requires hashable values.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    options = frozendict(color=\"blue\")\n    print(options[\"color\"])\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "blue",
+    "parameters": {
+      "mapping_or_pairs": "Mapping or iterable of key-value pairs.",
+      "kwargs": "Additional string keys and values."
+    },
+    "resultType": "frozendict"
   }
 }

@@ -1,0 +1,50 @@
+{
+  "PatternError": {
+    "signature": "PatternError(msg, pattern=None, pos=None)",
+    "description": "Reports a malformed regular expression.",
+    "returns": "PatternError",
+    "note": "Python 3.13+. The error alias works on older Python releases.",
+    "example": "import sys\nif sys.version_info >= (3, 13):\n    import re\n    try:\n        re.compile(\"[\")\n    except re.PatternError as err:\n        print(err.msg)\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+    "parameters": {
+      "msg": "Explanation of the compilation failure.",
+      "pattern": "Expression that caused the error.",
+      "pos": "Position of the failure in the pattern."
+    },
+    "resultType": "re.PatternError",
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 13):\n    import re\n    try:\n        re.compile({{pattern}})\n    except re.PatternError as err:\n        print(err.msg)\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+      "inputs": [
+        {
+          "name": "pattern",
+          "label": "Pattern",
+          "type": "string",
+          "default": "["
+        }
+      ]
+    }
+  },
+  "error": {
+    "signature": "error(msg, pattern=None, pos=None)",
+    "description": "Reports a malformed regular expression.",
+    "returns": "PatternError",
+    "note": "The error alias works on older Python releases.",
+    "example": "import re\ntry:\n    re.compile(\"[\")\nexcept re.error as err:\n    print(err.msg)",
+    "parameters": {
+      "msg": "Explanation of the compilation failure.",
+      "pattern": "Expression that caused the error.",
+      "pos": "Position of the failure in the pattern."
+    },
+    "resultType": "re.PatternError",
+    "playground": {
+      "template": "import re\ntry:\n    re.compile({{pattern}})\nexcept re.error as err:\n    print(err.msg)",
+      "inputs": [
+        {
+          "name": "pattern",
+          "label": "Pattern",
+          "type": "string",
+          "default": "["
+        }
+      ]
+    }
+  }
+}

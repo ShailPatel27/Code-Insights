@@ -1,0 +1,243 @@
+{
+  "tasks.vision.FaceLandmarker": {
+    "signature": "tasks.vision.FaceLandmarker(lib, handle, dispatcher, async_callback)",
+    "description": "Class that performs face landmark detection on images.",
+    "returns": "FaceLandmarker instance",
+    "parameters": {
+      "lib": "Internal native API dispatcher. Use the public factory method.",
+      "handle": "Internal native task handle. Use a factory method.",
+      "dispatcher": "Dispatcher (AsyncResultDispatcher).",
+      "async_callback": "Internal callback supplied by the task factory."
+    },
+    "note": "Use create_from_options to initialize this task with a compatible model.",
+    "resultType": "mediapipe.tasks.vision.FaceLandmarker",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.FaceLandmarker) or mp.tasks.vision.FaceLandmarker)"
+  },
+  "tasks.vision.FaceLandmarker.close": {
+    "signature": "tasks.vision.FaceLandmarker.close()",
+    "description": "Closes the FaceLandmarker.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Finish processing before closing. Do not reuse a closed task.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.FaceLandmarker.close) or mp.tasks.vision.FaceLandmarker.close)"
+  },
+  "tasks.vision.FaceLandmarker.create_from_model_path": {
+    "signature": "tasks.vision.FaceLandmarker.create_from_model_path(model_path)",
+    "description": "Creates an `FaceLandmarker` object from a TensorFlow Lite model and the default `FaceLandmarkerOptions`.",
+    "returns": "FaceLandmarker",
+    "parameters": {
+      "model_path": "Path to the model."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.FaceLandmarker",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.FaceLandmarker.create_from_model_path) or mp.tasks.vision.FaceLandmarker.create_from_model_path)"
+  },
+  "tasks.vision.FaceLandmarker.create_from_options": {
+    "signature": "tasks.vision.FaceLandmarker.create_from_options(options)",
+    "description": "Creates the `FaceLandmarker` object from face landmarker options.",
+    "returns": "FaceLandmarker",
+    "parameters": {
+      "options": "Options for the face landmarker task."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.FaceLandmarker",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.FaceLandmarker.create_from_options) or mp.tasks.vision.FaceLandmarker.create_from_options)"
+  },
+  "tasks.vision.FaceLandmarker.detect": {
+    "signature": "tasks.vision.FaceLandmarker.detect(image, image_processing_options=None)",
+    "description": "Performs face landmark detection on the provided MediaPipe Image.",
+    "returns": "FaceLandmarkerResult",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use a compatible local model and close the task when finished.",
+    "resultType": "mediapipe.tasks.vision.FaceLandmarkerResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.FaceLandmarker.detect) or mp.tasks.vision.FaceLandmarker.detect)"
+  },
+  "tasks.vision.FaceLandmarker.detect_async": {
+    "signature": "tasks.vision.FaceLandmarker.detect_async(image, timestamp_ms, image_processing_options=None)",
+    "description": "Sends live image data to perform face landmarks detection.",
+    "returns": "None",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "timestamp_ms": "The timestamp of the input image in milliseconds.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use the matching running mode and strictly increasing timestamps in milliseconds.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.FaceLandmarker.detect_async) or mp.tasks.vision.FaceLandmarker.detect_async)"
+  },
+  "tasks.vision.FaceLandmarker.detect_for_video": {
+    "signature": "tasks.vision.FaceLandmarker.detect_for_video(image, timestamp_ms, image_processing_options=None)",
+    "description": "Performs face landmarks detection on the provided video frame.",
+    "returns": "FaceLandmarkerResult",
+    "parameters": {
+      "image": "MediaPipe Image.",
+      "timestamp_ms": "The timestamp of the input video frame in milliseconds.",
+      "image_processing_options": "Options for image processing."
+    },
+    "note": "Use the matching running mode and strictly increasing timestamps in milliseconds.",
+    "resultType": "mediapipe.tasks.vision.FaceLandmarkerResult",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.FaceLandmarker.detect_for_video) or mp.tasks.vision.FaceLandmarker.detect_for_video)"
+  },
+  "tasks.vision.FaceLandmarkerOptions": {
+    "signature": "tasks.vision.FaceLandmarkerOptions(base_options, running_mode=VisionTaskRunningMode.IMAGE, num_faces=1, min_face_detection_confidence=0.5, min_face_presence_confidence=0.5, min_tracking_confidence=0.5, output_face_blendshapes=False, output_facial_transformation_matrixes=False, result_callback=None)",
+    "description": "Options for the face landmarker task.",
+    "returns": "FaceLandmarkerOptions instance",
+    "parameters": {
+      "base_options": "Base options for the face landmarker task.",
+      "running_mode": "The running mode of the task.",
+      "num_faces": "The maximum number of faces that can be detected by the FaceLandmarker.",
+      "min_face_detection_confidence": "The minimum confidence score for the face detection to be considered successful.",
+      "min_face_presence_confidence": "The minimum confidence score of face presence score in the face landmark detection.",
+      "min_tracking_confidence": "The minimum confidence score for the face tracking to be considered successful.",
+      "output_face_blendshapes": "Whether FaceLandmarker outputs face blendshapes classification. Face blendshapes are used for rendering the 3D face model.",
+      "output_facial_transformation_matrixes": "Whether FaceLandmarker outputs facial transformation_matrix. Facial transformation matrix is used to transform the face landmarks in canonical face to the detected face, so that users can apply face effects on the detected landmarks.",
+      "result_callback": "The user-defined result callback for processing livestream data. The result callback should only be specified when the running mode is set to the livestream mode."
+    },
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "resultType": "mediapipe.tasks.vision.FaceLandmarkerOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item)"
+  },
+  "tasks.vision.FaceLandmarkerOptions.base_options": {
+    "signature": "tasks.vision.FaceLandmarkerOptions.base_options",
+    "description": "Base options for the face landmarker task.",
+    "returns": "BaseOptions",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.BaseOptions",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.base_options)"
+  },
+  "tasks.vision.FaceLandmarkerOptions.min_face_detection_confidence": {
+    "signature": "tasks.vision.FaceLandmarkerOptions.min_face_detection_confidence",
+    "description": "The minimum confidence score for the face detection to be considered successful.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_face_detection_confidence)"
+  },
+  "tasks.vision.FaceLandmarkerOptions.min_face_presence_confidence": {
+    "signature": "tasks.vision.FaceLandmarkerOptions.min_face_presence_confidence",
+    "description": "The minimum confidence score of face presence score in the face landmark detection.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_face_presence_confidence)"
+  },
+  "tasks.vision.FaceLandmarkerOptions.min_tracking_confidence": {
+    "signature": "tasks.vision.FaceLandmarkerOptions.min_tracking_confidence",
+    "description": "The minimum confidence score for the face tracking to be considered successful.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.min_tracking_confidence)"
+  },
+  "tasks.vision.FaceLandmarkerOptions.num_faces": {
+    "signature": "tasks.vision.FaceLandmarkerOptions.num_faces",
+    "description": "The maximum number of faces that can be detected by the FaceLandmarker.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.num_faces)"
+  },
+  "tasks.vision.FaceLandmarkerOptions.output_face_blendshapes": {
+    "signature": "tasks.vision.FaceLandmarkerOptions.output_face_blendshapes",
+    "description": "Whether FaceLandmarker outputs face blendshapes classification. Face blendshapes are used for rendering the 3D face model.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.output_face_blendshapes)"
+  },
+  "tasks.vision.FaceLandmarkerOptions.output_facial_transformation_matrixes": {
+    "signature": "tasks.vision.FaceLandmarkerOptions.output_facial_transformation_matrixes",
+    "description": "Whether FaceLandmarker outputs facial transformation_matrix. Facial transformation matrix is used to transform the face landmarks in canonical face to the detected face, so that users can apply face effects on the detected landmarks.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.output_facial_transformation_matrixes)"
+  },
+  "tasks.vision.FaceLandmarkerOptions.result_callback": {
+    "signature": "tasks.vision.FaceLandmarkerOptions.result_callback",
+    "description": "The user-defined result callback for processing livestream data. The result callback should only be specified when the running mode is set to the livestream mode.",
+    "returns": "Optional[Callable[[FaceLandmarkerResult, Image, int], NoneType]]",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.result_callback)"
+  },
+  "tasks.vision.FaceLandmarkerOptions.running_mode": {
+    "signature": "tasks.vision.FaceLandmarkerOptions.running_mode",
+    "description": "The running mode of the task.",
+    "returns": "RunningMode",
+    "parameters": {},
+    "note": "Creating options does not load the model. Supply a compatible model before creating a task.",
+    "attribute": true,
+    "resultType": "mediapipe.tasks.vision.RunningMode",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=\"example.task\"))\nprint(item.running_mode)"
+  },
+  "tasks.vision.FaceLandmarkerResult": {
+    "signature": "tasks.vision.FaceLandmarkerResult(face_landmarks, face_blendshapes, facial_transformation_matrixes)",
+    "description": "The face landmarks detection result from FaceLandmarker, where each vector element represents a single face detected in the image.",
+    "returns": "FaceLandmarkerResult instance",
+    "parameters": {
+      "face_landmarks": "Detected face landmarks in normalized image coordinates.",
+      "face_blendshapes": "Optional face blendshapes results.",
+      "facial_transformation_matrixes": "Optional facial transformation matrix."
+    },
+    "note": "Check for empty or missing values before indexing results.",
+    "resultType": "mediapipe.tasks.vision.FaceLandmarkerResult",
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerResult(face_landmarks=[], face_blendshapes=[], facial_transformation_matrixes=[])\nprint(item)"
+  },
+  "tasks.vision.FaceLandmarkerResult.face_blendshapes": {
+    "signature": "tasks.vision.FaceLandmarkerResult.face_blendshapes",
+    "description": "Optional face blendshapes results.",
+    "returns": "List[List[Category]]",
+    "parameters": {},
+    "note": "Read this value from the matching FaceLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerResult(face_landmarks=[], face_blendshapes=[], facial_transformation_matrixes=[])\nprint(item.face_blendshapes)"
+  },
+  "tasks.vision.FaceLandmarkerResult.face_landmarks": {
+    "signature": "tasks.vision.FaceLandmarkerResult.face_landmarks",
+    "description": "Detected face landmarks in normalized image coordinates.",
+    "returns": "List[List[NormalizedLandmark]]",
+    "parameters": {},
+    "note": "Read this value from the matching FaceLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerResult(face_landmarks=[], face_blendshapes=[], facial_transformation_matrixes=[])\nprint(item.face_landmarks)"
+  },
+  "tasks.vision.FaceLandmarkerResult.facial_transformation_matrixes": {
+    "signature": "tasks.vision.FaceLandmarkerResult.facial_transformation_matrixes",
+    "description": "Optional facial transformation matrix.",
+    "returns": "List[ndarray]",
+    "parameters": {},
+    "note": "Read this value from the matching FaceLandmarkerResult type or instance.",
+    "attribute": true,
+    "example": "import mediapipe as mp\nitem = mp.tasks.vision.FaceLandmarkerResult(face_landmarks=[], face_blendshapes=[], facial_transformation_matrixes=[])\nprint(item.facial_transformation_matrixes)"
+  },
+  "tasks.vision.FaceLandmarkerResult.from_ctypes": {
+    "signature": "tasks.vision.FaceLandmarkerResult.from_ctypes(c_struct)",
+    "description": "Creates a FaceLandmarkerResult from a ctypes struct.",
+    "returns": "FaceLandmarkerResult",
+    "parameters": {
+      "c_struct": "C struct (MpFaceLandmarkerResultC)."
+    },
+    "note": "Native conversion requires correctly owned memory. Use the high-level Python API for ordinary tasks.",
+    "inspection": true,
+    "example": "import mediapipe as mp\nimport inspect\nprint(inspect.getdoc(mp.tasks.vision.FaceLandmarkerResult.from_ctypes) or mp.tasks.vision.FaceLandmarkerResult.from_ctypes)"
+  }
+}

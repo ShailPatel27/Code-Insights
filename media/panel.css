@@ -243,6 +243,30 @@ section,
 .spread {
   justify-content: space-between;
 }
+.compare-form {
+  margin: clamp(12px, 5cqw, 36px) auto;
+  padding: clamp(14px, 4cqw, 24px);
+  width: min(92%, 540px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.compare-field {
+  margin: 20px 0;
+}
+.function-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  text-align: left;
+  font-family: var(--vscode-editor-font-family);
+  background: var(--vscode-dropdown-background);
+  border-color: var(--border);
+}
+.compare-actions {
+  padding: 12px 18px 0;
+}
 .comparison {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -283,20 +307,71 @@ section,
   padding: 4px;
   font-weight: 500;
 }
-.history {
-  max-height: 25vh;
-  overflow: auto;
-  margin-top: 6px;
+.history-pane {
+  padding: 16px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-.history button,
+.chat:has(.history-pane) > :not(.history-pane) {
+  display: none;
+}
+.history-pane h2 {
+  margin: 0;
+}
+.history-pane input {
+  border-color: var(--border);
+}
+.history {
+  overflow: auto;
+  min-height: 0;
+}
+.period {
+  margin: 16px 10px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vscode-descriptionForeground);
+}
+.period:first-child {
+  margin-top: 4px;
+}
+.conversation-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding-right: 6px;
+  border-radius: 7px;
+}
+.conversation-row:hover,
+.conversation-row:focus-within {
+  background: var(--soft);
+}
+.conversation-row.current {
+  background: var(--tint);
+}
+.conversation-row button {
+  background: transparent;
+  text-align: left;
+}
+.conversation span,
+.conversation small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.remove {
+  color: var(--vscode-descriptionForeground);
+}
+.remove:hover {
+  color: var(--vscode-errorForeground);
+}
 .starter {
   display: block;
   text-align: left;
   width: 100%;
   margin: 4px 0;
-}
-.history small {
-  display: block;
 }
 .messages {
   flex: 1;

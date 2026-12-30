@@ -1,0 +1,407 @@
+{
+  "Path.stat": {
+    "signature": "Path.stat(*, follow_symlinks=True)",
+    "description": "Reads filesystem metadata for the path.",
+    "returns": "os.stat_result",
+    "note": "Call stat again to refresh size or modification time.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.stat().st_size)",
+    "parameters": {
+      "follow_symlinks": "Follow a symbolic link to its target when True."
+    },
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.stat().st_size)",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.lstat": {
+    "signature": "Path.lstat()",
+    "description": "Reads filesystem metadata for the path.",
+    "returns": "os.stat_result",
+    "note": "Reports the link itself when the path is a symlink.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.lstat().st_size)",
+    "parameters": {},
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.lstat().st_size)",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.samefile": {
+    "signature": "Path.samefile(other_path)",
+    "description": "Checks whether two names point at the same filesystem object.",
+    "returns": "bool",
+    "note": "Both paths must be accessible. Hard links can refer to the same file.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.samefile(p.resolve()))",
+    "parameters": {
+      "other_path": "Second path to compare."
+    },
+    "resultType": "bool",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.samefile(p.resolve()))",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.owner": {
+    "signature": "Path.owner(*, follow_symlinks=True)",
+    "description": "Looks up the owner name of a path.",
+    "returns": "str",
+    "note": "Requires platform account lookup support. follow_symlinks was added in Python 3.13.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    try:\n        print(p.owner())\n    except (NotImplementedError, KeyError):\n        print(\"Account lookup unavailable.\")",
+    "parameters": {
+      "follow_symlinks": "Follow a symbolic link to its target when True."
+    },
+    "resultType": "str",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    try:\n        print(p.owner())\n    except (NotImplementedError, KeyError):\n        print(\"Account lookup unavailable.\")",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.group": {
+    "signature": "Path.group(*, follow_symlinks=True)",
+    "description": "Looks up the owning group name of a path.",
+    "returns": "str",
+    "note": "Requires platform account lookup support. follow_symlinks was added in Python 3.13.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    try:\n        print(p.group())\n    except (NotImplementedError, KeyError):\n        print(\"Account lookup unavailable.\")",
+    "parameters": {
+      "follow_symlinks": "Follow a symbolic link to its target when True."
+    },
+    "resultType": "str",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    try:\n        print(p.group())\n    except (NotImplementedError, KeyError):\n        print(\"Account lookup unavailable.\")",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.info": {
+    "signature": "Path.info",
+    "description": "Exposes cached file type queries for this path.",
+    "returns": "PathInfo",
+    "note": "Python 3.14+. Create a fresh Path to discard cached metadata.",
+    "example": "import sys\nif sys.version_info >= (3, 14):\n    import pathlib\n    from tempfile import TemporaryDirectory\n    with TemporaryDirectory() as folder:\n        root = pathlib.Path(folder)\n        p = root.joinpath(\"demo.txt\")\n        p.write_text(\"Hello\", encoding=\"utf-8\")\n        print(p.info.is_file())\nelse:\n    print(\"Requires Python 3.14 or later.\")",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "pathlib.types.PathInfo",
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 14):\n    import pathlib\n    from tempfile import TemporaryDirectory\n    with TemporaryDirectory() as folder:\n        root = pathlib.Path(folder)\n        p = root.joinpath({{name}})\n        p.write_text(\"Hello\", encoding=\"utf-8\")\n        print(p.info.is_file())\nelse:\n    print(\"Requires Python 3.14 or later.\")",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.open": {
+    "signature": "Path.open(mode='r', buffering=-1, encoding=None, errors=None, newline=None)",
+    "description": "Opens a file and returns its stream.",
+    "returns": "file",
+    "note": "Use a with block to close the stream even when reading fails.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    with p.open(encoding=\"utf-8\") as stream:\n        print(stream.read())",
+    "parameters": {
+      "mode": "Access mode, such as r for reading or wb for binary writing.",
+      "buffering": "Buffer size policy. -1 selects the default.",
+      "encoding": "Character encoding such as utf-8.",
+      "errors": "Error handling policy for encoding or decoding.",
+      "newline": "Line ending translation policy."
+    },
+    "resultType": "file",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    with p.open(encoding=\"utf-8\") as stream:\n        print(stream.read())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.write_bytes": {
+    "signature": "Path.write_bytes(data)",
+    "description": "Writes and closes a file, returning the number of bytes written.",
+    "returns": "int",
+    "note": "Existing content is overwritten.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    print(p.write_bytes(b\"hello\"))",
+    "parameters": {
+      "data": "Content to write."
+    },
+    "resultType": "int",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    print(p.write_bytes(b\"hello\"))",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.read_bytes": {
+    "signature": "Path.read_bytes()",
+    "description": "Reads the entire file as bytes.",
+    "returns": "bytes",
+    "note": "For large files, stream chunks with open instead.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.read_bytes())",
+    "parameters": {},
+    "resultType": "bytes",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.read_bytes())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.write_text": {
+    "signature": "Path.write_text(data, encoding=None, errors=None, newline=None)",
+    "description": "Writes and closes a file, returning the number of characters written.",
+    "returns": "int",
+    "note": "Existing content is overwritten.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    print(p.write_text(\"hello\", encoding=\"utf-8\"))",
+    "parameters": {
+      "data": "Content to write.",
+      "encoding": "Character encoding such as utf-8.",
+      "errors": "Error handling policy for encoding or decoding.",
+      "newline": "Line ending translation policy."
+    },
+    "resultType": "int",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    print(p.write_text(\"hello\", encoding=\"utf-8\"))",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.read_text": {
+    "signature": "Path.read_text(encoding=None, errors=None, newline=None)",
+    "description": "Reads the entire file as decoded text.",
+    "returns": "str",
+    "note": "For large files, stream chunks with open instead. The newline option requires Python 3.13+.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.read_text(encoding=\"utf-8\"))",
+    "parameters": {
+      "encoding": "Character encoding such as utf-8.",
+      "errors": "Error handling policy for encoding or decoding.",
+      "newline": "Line ending translation policy."
+    },
+    "resultType": "str",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.read_text(encoding=\"utf-8\"))",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.touch": {
+    "signature": "Path.touch(mode=0o666, exist_ok=True)",
+    "description": "Creates an empty file or updates its modification time.",
+    "returns": "None",
+    "note": "The example operates only inside a temporary directory.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.touch()\n    print(p.exists())",
+    "parameters": {
+      "mode": "Permissions for a newly created file, filtered by the process umask.",
+      "exist_ok": "Allow updating an existing file."
+    },
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.touch()\n    print(p.exists())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.mkdir": {
+    "signature": "Path.mkdir(mode=0o777, parents=False, exist_ok=False, *, parent_mode=None)",
+    "description": "Creates a directory at the path.",
+    "returns": "None",
+    "note": "The example operates only inside a temporary directory.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.mkdir()\n    print(p.is_dir())",
+    "parameters": {
+      "mode": "Permissions for the final directory.",
+      "parents": "Create missing ancestors.",
+      "exist_ok": "Accept an existing directory.",
+      "parent_mode": "Permissions for intermediate directories, added in Python 3.15."
+    },
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.mkdir()\n    print(p.is_dir())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.rmdir": {
+    "signature": "Path.rmdir()",
+    "description": "Removes an empty directory.",
+    "returns": "None",
+    "note": "The example operates only inside a temporary directory.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.mkdir()\n    p.rmdir()\n    print(p.exists())",
+    "parameters": {},
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.mkdir()\n    p.rmdir()\n    print(p.exists())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.unlink": {
+    "signature": "Path.unlink(missing_ok=False)",
+    "description": "Removes a file or symbolic link.",
+    "returns": "None",
+    "note": "The example operates only inside a temporary directory.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    p.unlink()\n    print(p.exists())",
+    "parameters": {
+      "missing_ok": "Ignore a missing file when True."
+    },
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    p.unlink()\n    print(p.exists())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  }
+}

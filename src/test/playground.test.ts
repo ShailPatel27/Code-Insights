@@ -21,7 +21,41 @@ suite('Guided playground', () => {
       const matches = analyze(generate(schema), catalog.index).map((m) => m.key);
       assert.ok(matches.includes(key), key);
     }
-    assert.ok(count >= 219);
+    assert.ok(count >= 12807);
+  });
+  test('math includes guides for functions, integer aliases and constants', () => {
+    const keys = [...catalog.index.keys()].filter((key) => key.startsWith('math.'));
+    assert.ok(keys.length >= 73);
+    for (const key of keys) {
+      assert.ok(catalog.get(key).playground, key);
+    }
+    assert.match(generate(catalog.get('math.atan2').playground, { y: 3, x: 4 }), /atan2\(3, 4\)/);
+    assert.match(generate(catalog.get('math.isclose').playground, { abs: 0.1 }), /abs_tol=0.1/);
+  });
+  test('JSON guides support version-aware array conversion and literal input', () => {
+    const keys = [...catalog.index.keys()].filter((key) => key.startsWith('json.'));
+    assert.ok(keys.length >= 15);
+    for (const key of keys) {
+      assert.ok(catalog.get(key).playground, key);
+    }
+    const text = '{"id": [1, 2]}';
+    const code = generate(catalog.get('json.loads').playground, { text, tuples: true });
+    assert.ok(code.includes('text = ' + JSON.stringify(text)));
+    assert.ok(code.includes('sys.version_info >= (3, 15)'));
+    assert.ok(code.includes('options["array_hook"] = tuple'));
+  });
+  test('itertools guides cover every public call and bound infinite streams', () => {
+    const keys = [...catalog.index.keys()].filter((key) => key.startsWith('itertools.'));
+    assert.ok(keys.length >= 21);
+    for (const key of keys) {
+      assert.ok(catalog.get(key).playground, key);
+    }
+    for (const key of ['itertools.count', 'itertools.cycle']) {
+      const guide = catalog.get(key).playground;
+      assert.match(generate(guide), /itertools\.islice/);
+      assert.throws(() => generate(guide, { limit: -1 }));
+    }
+    assert.match(generate(catalog.get('itertools.batched').playground, { strict: true }), /"strict": True/);
   });
   test('accepts literals only and rejects missing or invalid fields', () => {
     const schema = catalog.get('numpy.mean').playground;
@@ -52,6 +86,24 @@ suite('Guided playground', () => {
   });
   test('rejects arbitrary pip packages and omits host credentials', async () => {
     assert.equal(missingPackage("No module named 'numpy.random'"), 'numpy');
+    assert.equal(missingPackage("No module named 'fastapi'"), 'fastapi');
+    assert.equal(missingPackage("No module named 'streamlit'"), 'streamlit');
+    assert.equal(missingPackage("No module named 'psycopg2'"), 'psycopg2-binary');
+    assert.equal(missingPackage("No module named 'django'"), 'django');
+    assert.equal(missingPackage("No module named 'starlette'"), 'starlette');
+    assert.equal(missingPackage("No module named 'pydantic'"), 'pydantic');
+    assert.equal(missingPackage("No module named 'pydantic_core'"), 'pydantic-core');
+    assert.equal(missingPackage("No module named 'pydantic_settings'"), 'pydantic-settings');
+    assert.equal(missingPackage("No module named 'langsmith'"), 'langsmith');
+    assert.equal(missingPackage("No module named 'langgraph'"), 'langgraph');
+    assert.equal(missingPackage("No module named 'langgraph_sdk'"), 'langgraph-sdk');
+    assert.equal(missingPackage("No module named 'langchain'"), 'langchain');
+    assert.equal(missingPackage("No module named 'langchain_core'"), 'langchain-core');
+    assert.equal(missingPackage("No module named 'ultralytics'"), 'ultralytics');
+    assert.equal(missingPackage("No module named 'cv2'"), 'opencv-contrib-python');
+    assert.equal(missingPackage("No module named 'mediapipe.tasks'"), 'mediapipe');
+    assert.equal(missingPackage("No module named 'sklearn.linear_model'"), 'scikit-learn');
+    assert.equal(missingPackage("No module named 'torch'"), 'torch');
     assert.equal(missingPackage("Missing optional dependency 'pyarrow'."), 'pyarrow');
     assert.equal(missingPackage("No module named 'untrusted'"), undefined);
     process.env.CI_TEST_API_KEY = 'secret';

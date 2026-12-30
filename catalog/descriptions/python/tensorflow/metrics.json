@@ -1,0 +1,2423 @@
+{
+  "metrics.AUC": {
+    "signature": "metrics.AUC(num_thresholds=200, curve='ROC', summation_method='interpolation', name=None, dtype=None, thresholds=None, multi_label=False, num_labels=None, label_weights=None, from_logits=False)",
+    "description": "Approximates the AUC (Area under the curve) of the ROC or PR curves.",
+    "returns": "metrics.AUC",
+    "parameters": {
+      "num_thresholds": "(Optional) The number of thresholds to use when discretizing the roc curve. Values must be > 1. Defaults to 200.",
+      "curve": "(Optional) Specifies the name of the curve to be computed, 'ROC' (default) or 'PR' for the Precision-Recall-curve.",
+      "summation_method": "(Optional) Specifies the Riemann summation method used.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "thresholds": "(Optional) A list of floating point values to use as the thresholds for discretizing the curve.",
+      "multi_label": "boolean indicating whether multilabel data should be treated as such, wherein AUC is computed separately for each label and then averaged across labels, or (when False) if the data should be flattened into a single label before AUC computation.",
+      "num_labels": "(Optional) The number of labels, used when multi_label is True. If num_labels is not specified, then state variables get created on the first call to update_state.",
+      "label_weights": "(Optional) list, array, or tensor of non-negative weights used to compute AUCs for multilabel data.",
+      "from_logits": "boolean indicating whether the predictions (y_pred in"
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.AUC",
+    "bases": [
+      "keras.metrics.AUC",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.AUC()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.AUC()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Accuracy": {
+    "signature": "metrics.Accuracy(name='accuracy', dtype=None)",
+    "description": "Calculates how often predictions equal labels.",
+    "returns": "metrics.Accuracy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.Accuracy",
+    "bases": [
+      "keras.metrics.Accuracy",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.Accuracy()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.Accuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.BinaryAccuracy": {
+    "signature": "metrics.BinaryAccuracy(name='binary_accuracy', dtype=None, threshold=0.5)",
+    "description": "Calculates how often predictions match binary labels.",
+    "returns": "metrics.BinaryAccuracy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "threshold": "(Optional) Float representing the threshold for deciding"
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.BinaryAccuracy",
+    "bases": [
+      "keras.metrics.BinaryAccuracy",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.BinaryAccuracy()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.BinaryAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.BinaryCrossentropy": {
+    "signature": "metrics.BinaryCrossentropy(name='binary_crossentropy', dtype=None, from_logits=False, label_smoothing=0)",
+    "description": "Computes the crossentropy metric between the labels and predictions.",
+    "returns": "metrics.BinaryCrossentropy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "from_logits": "(Optional) Whether output is expected to be a logits tensor. By default, we consider that output encodes a probability distribution.",
+      "label_smoothing": "(Optional) Float in [0, 1]."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.BinaryCrossentropy",
+    "bases": [
+      "keras.metrics.BinaryCrossentropy",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.BinaryCrossentropy()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.BinaryCrossentropy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.BinaryIoU": {
+    "signature": "metrics.BinaryIoU(target_class_ids=(0, 1), threshold=0.5, name=None, dtype=None)",
+    "description": "Computes the Intersection-Over-Union metric for class 0 and/or 1.",
+    "returns": "metrics.BinaryIoU",
+    "parameters": {
+      "target_class_ids": "A tuple or list of target class ids for which the metric is returned.",
+      "threshold": "A threshold that applies to the prediction logits to convert them to either predicted class 0 if the logit is below threshold or predicted class 1 if the logit is above threshold.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.BinaryIoU",
+    "bases": [
+      "keras.metrics.BinaryIoU",
+      "keras.metrics.IoU",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.BinaryIoU()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.BinaryIoU()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.CategoricalAccuracy": {
+    "signature": "metrics.CategoricalAccuracy(name='categorical_accuracy', dtype=None)",
+    "description": "Calculates how often predictions match one-hot labels.",
+    "returns": "metrics.CategoricalAccuracy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.CategoricalAccuracy",
+    "bases": [
+      "keras.metrics.CategoricalAccuracy",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.CategoricalAccuracy()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.CategoricalAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.CategoricalCrossentropy": {
+    "signature": "metrics.CategoricalCrossentropy(name='categorical_crossentropy', dtype=None, from_logits=False, label_smoothing=0, axis=-1)",
+    "description": "Computes the crossentropy metric between the labels and predictions.",
+    "returns": "metrics.CategoricalCrossentropy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "from_logits": "(Optional) Whether output is expected to be a logits tensor. By default, we consider that output encodes a probability distribution.",
+      "label_smoothing": "(Optional) Float in [0, 1].",
+      "axis": "(Optional) Defaults to -1. The dimension along which entropy is computed."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.metrics.CategoricalCrossentropy",
+    "bases": [
+      "keras.metrics.CategoricalCrossentropy",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.CategoricalCrossentropy()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.CategoricalCrossentropy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.CategoricalHinge": {
+    "signature": "metrics.CategoricalHinge(name='categorical_hinge', dtype=None)",
+    "description": "Computes the categorical hinge metric between y_true and y_pred.",
+    "returns": "metrics.CategoricalHinge",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.CategoricalHinge",
+    "bases": [
+      "keras.metrics.CategoricalHinge",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.CategoricalHinge()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.CategoricalHinge()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.ConcordanceCorrelation": {
+    "signature": "metrics.ConcordanceCorrelation(name='concordance_correlation', dtype=None, axis=-1)",
+    "description": "Calculates the Concordance Correlation Coefficient (CCC).",
+    "returns": "metrics.ConcordanceCorrelation",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "axis": "(Optional) integer or tuple of integers of the axis/axes along which to compute the metric. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.metrics.ConcordanceCorrelation",
+    "bases": [
+      "keras.metrics.ConcordanceCorrelation",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.ConcordanceCorrelation()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.ConcordanceCorrelation()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.CosineSimilarity": {
+    "signature": "metrics.CosineSimilarity(name='cosine_similarity', dtype=None, axis=-1)",
+    "description": "Computes the cosine similarity between the labels and predictions.",
+    "returns": "metrics.CosineSimilarity",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "axis": "(Optional) Defaults to -1. The dimension along which the cosine similarity is computed."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.metrics.CosineSimilarity",
+    "bases": [
+      "keras.metrics.CosineSimilarity",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.CosineSimilarity()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.CosineSimilarity()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.F1Score": {
+    "signature": "metrics.F1Score(average=None, threshold=None, name='f1_score', dtype=None)",
+    "description": "Computes F-1 Score.",
+    "returns": "metrics.F1Score",
+    "parameters": {
+      "average": "Type of averaging to be performed on data.",
+      "threshold": "Elements of y_pred greater than threshold are converted to be 1, and the rest 0. If threshold is None, the argmax of y_pred is converted to 1, and the rest to 0.",
+      "name": "Optional. String name of the metric instance.",
+      "dtype": "Optional. Data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.F1Score",
+    "bases": [
+      "keras.metrics.F1Score",
+      "keras.metrics.FBetaScore",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.F1Score()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.F1Score()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.FBetaScore": {
+    "signature": "metrics.FBetaScore(average=None, beta=1.0, threshold=None, name='fbeta_score', dtype=None)",
+    "description": "Computes F-Beta score.",
+    "returns": "metrics.FBetaScore",
+    "parameters": {
+      "average": "Type of averaging to be performed across per-class results in the multi-class case.",
+      "beta": "Determines the weight of given to recall in the harmonic mean between precision and recall (see pseudocode equation above). Defaults to 1.",
+      "threshold": "Elements of y_pred greater than threshold are converted to be 1, and the rest 0. If threshold is None, the argmax of y_pred is converted to 1, and the rest to 0.",
+      "name": "Optional. String name of the metric instance.",
+      "dtype": "Optional. Data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.FBetaScore",
+    "bases": [
+      "keras.metrics.FBetaScore",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.FBetaScore(beta=1.0)(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.FBetaScore(beta=1.0)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.FalseNegatives": {
+    "signature": "metrics.FalseNegatives(thresholds=None, name=None, dtype=None)",
+    "description": "Calculates the number of false negatives.",
+    "returns": "metrics.FalseNegatives",
+    "parameters": {
+      "thresholds": "(Optional) Defaults to 0.5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.FalseNegatives",
+    "bases": [
+      "keras.metrics.FalseNegatives",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.FalseNegatives()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.FalseNegatives()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.FalsePositives": {
+    "signature": "metrics.FalsePositives(thresholds=None, name=None, dtype=None)",
+    "description": "Calculates the number of false positives.",
+    "returns": "metrics.FalsePositives",
+    "parameters": {
+      "thresholds": "(Optional) Defaults to 0.5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.FalsePositives",
+    "bases": [
+      "keras.metrics.FalsePositives",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.FalsePositives()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.FalsePositives()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Hinge": {
+    "signature": "metrics.Hinge(name='hinge', dtype=None)",
+    "description": "Computes the hinge metric between y_true and y_pred.",
+    "returns": "metrics.Hinge",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.Hinge",
+    "bases": [
+      "keras.metrics.Hinge",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.Hinge()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.Hinge()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.IoU": {
+    "signature": "metrics.IoU(num_classes, target_class_ids, name=None, dtype=None, ignore_class=None, sparse_y_true=True, sparse_y_pred=True, axis=-1)",
+    "description": "Computes the Intersection-Over-Union metric for specific target classes.",
+    "returns": "metrics.IoU",
+    "parameters": {
+      "num_classes": "The possible number of labels the prediction task can have.",
+      "target_class_ids": "A tuple or list of target class ids for which the metric is returned. To compute IoU for a specific class, a list (or tuple) of a single id value should be provided.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "ignore_class": "Optional integer.",
+      "sparse_y_true": "Whether labels are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "sparse_y_pred": "Whether predictions are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "axis": "(Optional) -1 is the dimension containing the logits. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.metrics.IoU",
+    "bases": [
+      "keras.metrics.IoU",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.IoU(2, [1])(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.IoU(2, [1])(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.KLD": {
+    "signature": "metrics.KLD(y_true, y_pred)",
+    "description": "Computes Kullback-Leibler divergence loss between y_true & y_pred.",
+    "returns": "KL Divergence loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Tensor of true targets.",
+      "y_pred": "Tensor of predicted targets."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.KLD) or 'metrics.KLD(y_true, y_pred)\\nComputes Kullback-Leibler divergence loss between y_true & y_pred.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.KLDivergence": {
+    "signature": "metrics.KLDivergence(name='kl_divergence', dtype=None)",
+    "description": "Computes Kullback-Leibler divergence metric between y_true and y_pred.",
+    "returns": "metrics.KLDivergence",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.KLDivergence",
+    "bases": [
+      "keras.metrics.KLDivergence",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.KLDivergence()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.KLDivergence()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.LogCoshError": {
+    "signature": "metrics.LogCoshError(name='logcosh', dtype=None)",
+    "description": "Computes the logarithm of the hyperbolic cosine of the prediction error.",
+    "returns": "metrics.LogCoshError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.LogCoshError",
+    "bases": [
+      "keras.metrics.LogCoshError",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.LogCoshError()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.LogCoshError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MAE": {
+    "signature": "metrics.MAE(y_true, y_pred)",
+    "description": "Computes the mean absolute error between labels and predictions.",
+    "returns": "Mean absolute error values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.MAE) or 'metrics.MAE(y_true, y_pred)\\nComputes the mean absolute error between labels and predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MAPE": {
+    "signature": "metrics.MAPE(y_true, y_pred)",
+    "description": "Computes the mean absolute percentage error between y_true & y_pred.",
+    "returns": "Mean absolute percentage error values with shape = [batch_size, d0, ..",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.MAPE) or 'metrics.MAPE(y_true, y_pred)\\nComputes the mean absolute percentage error between y_true & y_pred.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MSE": {
+    "signature": "metrics.MSE(y_true, y_pred)",
+    "description": "Computes the mean squared error between labels and predictions.",
+    "returns": "Mean squared error values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.MSE) or 'metrics.MSE(y_true, y_pred)\\nComputes the mean squared error between labels and predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MSLE": {
+    "signature": "metrics.MSLE(y_true, y_pred)",
+    "description": "Computes the mean squared logarithmic error between y_true & y_pred.",
+    "returns": "Mean squared logarithmic error values with shape = [batch_size, d0, ..",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.MSLE) or 'metrics.MSLE(y_true, y_pred)\\nComputes the mean squared logarithmic error between y_true & y_pred.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Mean": {
+    "signature": "metrics.Mean(name='mean', dtype=None)",
+    "description": "Compute the (weighted) mean of the given values.",
+    "returns": "metrics.Mean",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.Mean",
+    "bases": [
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.Mean()(p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.Mean()(p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanAbsoluteError": {
+    "signature": "metrics.MeanAbsoluteError(name='mean_absolute_error', dtype=None)",
+    "description": "Computes the mean absolute error between the labels and predictions.",
+    "returns": "metrics.MeanAbsoluteError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.MeanAbsoluteError",
+    "bases": [
+      "keras.metrics.MeanAbsoluteError",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanAbsoluteError()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanAbsoluteError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanAbsolutePercentageError": {
+    "signature": "metrics.MeanAbsolutePercentageError(name='mean_absolute_percentage_error', dtype=None)",
+    "description": "Computes mean absolute percentage error between y_true and y_pred.",
+    "returns": "metrics.MeanAbsolutePercentageError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.MeanAbsolutePercentageError",
+    "bases": [
+      "keras.metrics.MeanAbsolutePercentageError",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanAbsolutePercentageError()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanAbsolutePercentageError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanIoU": {
+    "signature": "metrics.MeanIoU(num_classes, name=None, dtype=None, ignore_class=None, sparse_y_true=True, sparse_y_pred=True, axis=-1)",
+    "description": "Computes the mean Intersection-Over-Union metric.",
+    "returns": "metrics.MeanIoU",
+    "parameters": {
+      "num_classes": "The possible number of labels the prediction task can have. This value must be provided, since a confusion matrix of dimension = [num_classes, num_classes] will be allocated.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "ignore_class": "Optional integer.",
+      "sparse_y_true": "Whether labels are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "sparse_y_pred": "Whether predictions are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "axis": "(Optional) The dimension containing the logits. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.metrics.MeanIoU",
+    "bases": [
+      "keras.metrics.MeanIoU",
+      "keras.metrics.IoU",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanIoU(2)(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanIoU(2)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanMetricWrapper": {
+    "signature": "metrics.MeanMetricWrapper(fn, name=None, dtype=None, **kwargs)",
+    "description": "Wrap a stateless metric function with the Mean metric.",
+    "returns": "metrics.MeanMetricWrapper",
+    "parameters": {
+      "fn": "The metric function to wrap, with signature fn(y_true, y_pred, kwargs).",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "kwargs": "Keyword arguments to pass on to fn."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.MeanMetricWrapper",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.MeanMetricWrapper) or 'metrics.MeanMetricWrapper(fn, name=None, dtype=None, **kwargs)\\nWrap a stateless metric function with the Mean metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanSquaredError": {
+    "signature": "metrics.MeanSquaredError(name='mean_squared_error', dtype=None)",
+    "description": "Computes the mean squared error between y_true and y_pred.",
+    "returns": "metrics.MeanSquaredError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.MeanSquaredError",
+    "bases": [
+      "keras.metrics.MeanSquaredError",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanSquaredError()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanSquaredError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanSquaredLogarithmicError": {
+    "signature": "metrics.MeanSquaredLogarithmicError(name='mean_squared_logarithmic_error', dtype=None)",
+    "description": "Computes mean squared logarithmic error between y_true and y_pred.",
+    "returns": "metrics.MeanSquaredLogarithmicError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.MeanSquaredLogarithmicError",
+    "bases": [
+      "keras.metrics.MeanSquaredLogarithmicError",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanSquaredLogarithmicError()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.MeanSquaredLogarithmicError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Metric": {
+    "signature": "metrics.Metric(dtype=None, name=None)",
+    "description": "Encapsulates metric logic and state.",
+    "returns": "metrics.Metric",
+    "parameters": {
+      "dtype": "The dtype of the metric's computations.",
+      "name": "Optional name for the metric instance."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.Metric",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.Metric) or 'metrics.Metric(dtype=None, name=None)\\nEncapsulates metric logic and state.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.OneHotIoU": {
+    "signature": "metrics.OneHotIoU(num_classes, target_class_ids, name=None, dtype=None, ignore_class=None, sparse_y_pred=False, axis=-1)",
+    "description": "Computes the Intersection-Over-Union metric for one-hot encoded labels.",
+    "returns": "metrics.OneHotIoU",
+    "parameters": {
+      "num_classes": "The possible number of labels the prediction task can have.",
+      "target_class_ids": "A tuple or list of target class ids for which the metric is returned. To compute IoU for a specific class, a list (or tuple) of a single id value should be provided.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "ignore_class": "Optional integer.",
+      "sparse_y_pred": "Whether predictions are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "axis": "(Optional) The dimension containing the logits. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.metrics.OneHotIoU",
+    "bases": [
+      "keras.metrics.OneHotIoU",
+      "keras.metrics.IoU",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.OneHotIoU(2, [1])(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.OneHotIoU(2, [1])(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.OneHotMeanIoU": {
+    "signature": "metrics.OneHotMeanIoU(num_classes, name=None, dtype=None, ignore_class=None, sparse_y_pred=False, axis=-1)",
+    "description": "Computes mean Intersection-Over-Union metric for one-hot encoded labels.",
+    "returns": "metrics.OneHotMeanIoU",
+    "parameters": {
+      "num_classes": "The possible number of labels the prediction task can have.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "ignore_class": "Optional integer.",
+      "sparse_y_pred": "Whether predictions are encoded using natural numbers or probability distribution vectors. If False, the argmax function will be used to determine each sample's most likely associated label.",
+      "axis": "(Optional) The dimension containing the logits. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.metrics.OneHotMeanIoU",
+    "bases": [
+      "keras.metrics.OneHotMeanIoU",
+      "keras.metrics.MeanIoU",
+      "keras.metrics.IoU",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.OneHotMeanIoU(2)(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.OneHotMeanIoU(2)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.PearsonCorrelation": {
+    "signature": "metrics.PearsonCorrelation(name='pearson_correlation', dtype=None, axis=-1)",
+    "description": "Calculates the Pearson Correlation Coefficient (PCC).",
+    "returns": "metrics.PearsonCorrelation",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "axis": "(Optional) integer or tuple of integers of the axis/axes along which to compute the metric. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.metrics.PearsonCorrelation",
+    "bases": [
+      "keras.metrics.PearsonCorrelation",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.PearsonCorrelation()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.PearsonCorrelation()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Poisson": {
+    "signature": "metrics.Poisson(name='poisson', dtype=None)",
+    "description": "Computes the Poisson metric between y_true and y_pred.",
+    "returns": "metrics.Poisson",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.Poisson",
+    "bases": [
+      "keras.metrics.Poisson",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.Poisson()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.Poisson()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Precision": {
+    "signature": "metrics.Precision(thresholds=None, top_k=None, class_id=None, name=None, dtype=None)",
+    "description": "Computes the precision of the predictions with respect to the labels.",
+    "returns": "metrics.Precision",
+    "parameters": {
+      "thresholds": "(Optional) A float value, or a Python list/tuple of float threshold values in [0, 1].",
+      "top_k": "(Optional) Unset by default. An int value specifying the top-k predictions to consider when calculating precision.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.Precision",
+    "bases": [
+      "keras.metrics.Precision",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.Precision()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.Precision()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.PrecisionAtRecall": {
+    "signature": "metrics.PrecisionAtRecall(recall, num_thresholds=200, class_id=None, name=None, dtype=None)",
+    "description": "Computes best precision where recall is >= specified value.",
+    "returns": "metrics.PrecisionAtRecall",
+    "parameters": {
+      "recall": "A scalar value in range [0, 1].",
+      "num_thresholds": "(Optional) Defaults to 200. The number of thresholds to use for matching the given recall.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.PrecisionAtRecall",
+    "bases": [
+      "keras.metrics.PrecisionAtRecall",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.PrecisionAtRecall(0.5)(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.PrecisionAtRecall(0.5)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.R2Score": {
+    "signature": "metrics.R2Score(class_aggregation='uniform_average', num_regressors=0, name='r2_score', dtype=None)",
+    "description": "Computes R2 score.",
+    "returns": "metrics.R2Score",
+    "parameters": {
+      "class_aggregation": "Specifies how to aggregate scores corresponding to different output classes (or target dimensions), i.e.",
+      "num_regressors": "Number of independent regressors used (\"Adjusted R2\" score). 0 is the standard R2 score. Defaults to 0.",
+      "name": "Optional. string name of the metric instance.",
+      "dtype": "Optional. data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.R2Score",
+    "bases": [
+      "keras.metrics.R2Score",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.R2Score()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.R2Score()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Recall": {
+    "signature": "metrics.Recall(thresholds=None, top_k=None, class_id=None, name=None, dtype=None)",
+    "description": "Computes the recall of the predictions with respect to the labels.",
+    "returns": "metrics.Recall",
+    "parameters": {
+      "thresholds": "(Optional) A float value, or a Python list/tuple of float threshold values in [0, 1].",
+      "top_k": "(Optional) Unset by default. An int value specifying the top-k predictions to consider when calculating recall.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.Recall",
+    "bases": [
+      "keras.metrics.Recall",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.Recall()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.Recall()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.RecallAtPrecision": {
+    "signature": "metrics.RecallAtPrecision(precision, num_thresholds=200, class_id=None, name=None, dtype=None)",
+    "description": "Computes best recall where precision is >= specified value.",
+    "returns": "metrics.RecallAtPrecision",
+    "parameters": {
+      "precision": "A scalar value in range [0, 1].",
+      "num_thresholds": "(Optional) Defaults to 200. The number of thresholds to use for matching the given precision.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.RecallAtPrecision",
+    "bases": [
+      "keras.metrics.RecallAtPrecision",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.RecallAtPrecision(0.5)(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.RecallAtPrecision(0.5)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.RootMeanSquaredError": {
+    "signature": "metrics.RootMeanSquaredError(name='root_mean_squared_error', dtype=None)",
+    "description": "Computes root mean squared error metric between y_true and y_pred.",
+    "returns": "metrics.RootMeanSquaredError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.RootMeanSquaredError",
+    "bases": [
+      "keras.metrics.RootMeanSquaredError",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.RootMeanSquaredError()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.RootMeanSquaredError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SensitivityAtSpecificity": {
+    "signature": "metrics.SensitivityAtSpecificity(specificity, num_thresholds=200, class_id=None, name=None, dtype=None)",
+    "description": "Computes best sensitivity where specificity is >= specified value.",
+    "returns": "metrics.SensitivityAtSpecificity",
+    "parameters": {
+      "specificity": "A scalar value in range [0, 1].",
+      "num_thresholds": "(Optional) Defaults to 200. The number of thresholds to use for matching the given specificity.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.SensitivityAtSpecificity",
+    "bases": [
+      "keras.metrics.SensitivityAtSpecificity",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.SensitivityAtSpecificity(0.5)(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.SensitivityAtSpecificity(0.5)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SparseCategoricalAccuracy": {
+    "signature": "metrics.SparseCategoricalAccuracy(name='sparse_categorical_accuracy', dtype=None)",
+    "description": "Calculates how often predictions match integer labels.",
+    "returns": "metrics.SparseCategoricalAccuracy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.SparseCategoricalAccuracy",
+    "bases": [
+      "keras.metrics.SparseCategoricalAccuracy",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\ny = [0, 1]\nprint(tf.metrics.SparseCategoricalAccuracy()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\ny = [0, 1]\nprint(tf.metrics.SparseCategoricalAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SparseCategoricalCrossentropy": {
+    "signature": "metrics.SparseCategoricalCrossentropy(name='sparse_categorical_crossentropy', dtype=None, from_logits=False, ignore_class=None, axis=-1)",
+    "description": "Computes the crossentropy metric between the labels and predictions.",
+    "returns": "metrics.SparseCategoricalCrossentropy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "from_logits": "(Optional) Whether output is expected to be a logits tensor. By default, we consider that output encodes a probability distribution.",
+      "ignore_class": "(Optional) Integer. Class to ignore. If None, no class is ignored.",
+      "axis": "(Optional) Defaults to -1. The dimension along which entropy is computed."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.metrics.SparseCategoricalCrossentropy",
+    "bases": [
+      "keras.metrics.SparseCategoricalCrossentropy",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.SparseCategoricalCrossentropy) or \"metrics.SparseCategoricalCrossentropy(name='sparse_categorical_crossentropy', dtype=None, from_logits=False, ignore_class=None, axis=-1)\\nComputes the crossentropy metric between the labels and predictions.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SparseTopKCategoricalAccuracy": {
+    "signature": "metrics.SparseTopKCategoricalAccuracy(k=5, name='sparse_top_k_categorical_accuracy', dtype=None, from_sorted_ids=False)",
+    "description": "Computes how often integer targets are in the top K predictions.",
+    "returns": "metrics.SparseTopKCategoricalAccuracy",
+    "parameters": {
+      "k": "(Optional) Number of top elements to look at for computing accuracy. Defaults to 5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "from_sorted_ids": "(Optional) When False, the default, the tensor passed in y_pred contains the unsorted scores of all possible categories."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.SparseTopKCategoricalAccuracy",
+    "bases": [
+      "keras.metrics.SparseTopKCategoricalAccuracy",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\ny = [0, 1]\nprint(tf.metrics.SparseTopKCategoricalAccuracy()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\ny = [0, 1]\nprint(tf.metrics.SparseTopKCategoricalAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SpecificityAtSensitivity": {
+    "signature": "metrics.SpecificityAtSensitivity(sensitivity, num_thresholds=200, class_id=None, name=None, dtype=None)",
+    "description": "Computes best specificity where sensitivity is >= specified value.",
+    "returns": "metrics.SpecificityAtSensitivity",
+    "parameters": {
+      "sensitivity": "A scalar value in range [0, 1].",
+      "num_thresholds": "(Optional) Defaults to 200. The number of thresholds to use for matching the given sensitivity.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.SpecificityAtSensitivity",
+    "bases": [
+      "keras.metrics.SpecificityAtSensitivity",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.SpecificityAtSensitivity(0.5)(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.SpecificityAtSensitivity(0.5)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SquaredHinge": {
+    "signature": "metrics.SquaredHinge(name='squared_hinge', dtype=None)",
+    "description": "Computes the hinge metric between y_true and y_pred.",
+    "returns": "metrics.SquaredHinge",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.SquaredHinge",
+    "bases": [
+      "keras.metrics.SquaredHinge",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.SquaredHinge()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.SquaredHinge()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Sum": {
+    "signature": "metrics.Sum(name='sum', dtype=None)",
+    "description": "Compute the (weighted) sum of the given values.",
+    "returns": "metrics.Sum",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.Sum",
+    "bases": [
+      "keras.metrics.Sum",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.Sum()(p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.Sum()(p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.TopKCategoricalAccuracy": {
+    "signature": "metrics.TopKCategoricalAccuracy(k=5, name='top_k_categorical_accuracy', dtype=None)",
+    "description": "Computes how often targets are in the top K predictions.",
+    "returns": "metrics.TopKCategoricalAccuracy",
+    "parameters": {
+      "k": "(Optional) Number of top elements to look at for computing accuracy. Defaults to 5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.TopKCategoricalAccuracy",
+    "bases": [
+      "keras.metrics.TopKCategoricalAccuracy",
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.TopKCategoricalAccuracy()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.TopKCategoricalAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.TrueNegatives": {
+    "signature": "metrics.TrueNegatives(thresholds=None, name=None, dtype=None)",
+    "description": "Calculates the number of true negatives.",
+    "returns": "metrics.TrueNegatives",
+    "parameters": {
+      "thresholds": "(Optional) Defaults to 0.5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.TrueNegatives",
+    "bases": [
+      "keras.metrics.TrueNegatives",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.TrueNegatives()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.TrueNegatives()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.TruePositives": {
+    "signature": "metrics.TruePositives(thresholds=None, name=None, dtype=None)",
+    "description": "Calculates the number of true positives.",
+    "returns": "metrics.TruePositives",
+    "parameters": {
+      "thresholds": "(Optional) Defaults to 0.5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.metrics.TruePositives",
+    "bases": [
+      "keras.metrics.TruePositives",
+      "keras.Metric"
+    ],
+    "example": "import tensorflow as tf\ny = tf.constant([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(tf.metrics.TruePositives()(y, p))",
+    "playground": {
+      "template": "import tensorflow as tf\ny = tf.constant({{data}}, dtype=tf.float32)\np = y * 0.6 + 0.2\nprint(tf.metrics.TruePositives()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.binary_accuracy": {
+    "signature": "metrics.binary_accuracy(y_true, y_pred, threshold=0.5)",
+    "description": "Provides binary accuracy for metrics.",
+    "returns": "Depends on input",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions.",
+      "threshold": "Threshold argument for binary_accuracy."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[0.2, 0.8], [0.7, 0.3]])\nprint(tf.metrics.binary_accuracy(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.binary_accuracy(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.binary_crossentropy": {
+    "signature": "metrics.binary_crossentropy(y_true, y_pred, from_logits=False, label_smoothing=0.0, axis=-1)",
+    "description": "Computes the binary crossentropy loss.",
+    "returns": "Binary crossentropy loss value. shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values. shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values. shape = [batch_size, d0, .. dN].",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "label_smoothing": "Float in [0, 1].",
+      "axis": "The axis along which the mean is computed. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.constant([[0.2, 0.8], [0.7, 0.3]])\nprint(tf.metrics.binary_crossentropy(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.binary_crossentropy(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.binary_focal_crossentropy": {
+    "signature": "metrics.binary_focal_crossentropy(y_true, y_pred, apply_class_balancing=False, alpha=0.25, gamma=2.0, from_logits=False, label_smoothing=0.0, axis=-1)",
+    "description": "Computes the binary focal crossentropy loss.",
+    "returns": "Binary focal crossentropy loss value",
+    "parameters": {
+      "y_true": "Ground truth values, of shape (batch_size, d0, .. dN).",
+      "y_pred": "The predicted values, of shape (batch_size, d0, .. dN).",
+      "apply_class_balancing": "A bool, whether to apply weight balancing on the binary classes 0 and 1.",
+      "alpha": "A weight balancing factor for class 1, default is 0.25 as mentioned in the reference. The weight for class 0 is 1.0 - alpha.",
+      "gamma": "A focusing parameter, default is 2.0 as mentioned in the reference.",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "label_smoothing": "Float in [0, 1].",
+      "axis": "The axis along which the mean is computed. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.binary_focal_crossentropy) or 'metrics.binary_focal_crossentropy(y_true, y_pred, apply_class_balancing=False, alpha=0.25, gamma=2.0, from_logits=False, label_smoothing=0.0, axis=-1)\\nComputes the binary focal crossentropy loss.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.categorical_accuracy": {
+    "signature": "metrics.categorical_accuracy(y_true, y_pred)",
+    "description": "Provides categorical accuracy for metrics.",
+    "returns": "Depends on input",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[0.2, 0.8], [0.7, 0.3]])\nprint(tf.metrics.categorical_accuracy(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.categorical_accuracy(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.categorical_crossentropy": {
+    "signature": "metrics.categorical_crossentropy(y_true, y_pred, from_logits=False, label_smoothing=0.0, axis=-1)",
+    "description": "Computes the categorical crossentropy loss.",
+    "returns": "Categorical crossentropy loss value.",
+    "parameters": {
+      "y_true": "Tensor of one-hot true targets.",
+      "y_pred": "Tensor of predicted targets.",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "label_smoothing": "Float in [0, 1]. If > 0 then smooth the labels. For example, if 0.1, use 0.1 / num_classes for non-target labels and 0.9 + 0.1 / num_classes for target labels.",
+      "axis": "Defaults to -1. The dimension along which the entropy is computed."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.constant([[0.2, 0.8], [0.7, 0.3]])\nprint(tf.metrics.categorical_crossentropy(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.categorical_crossentropy(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.categorical_focal_crossentropy": {
+    "signature": "metrics.categorical_focal_crossentropy(y_true, y_pred, alpha=0.25, gamma=2.0, from_logits=False, label_smoothing=0.0, axis=-1)",
+    "description": "Computes the categorical focal crossentropy loss.",
+    "returns": "Categorical focal crossentropy loss value.",
+    "parameters": {
+      "y_true": "Tensor of one-hot true targets.",
+      "y_pred": "Tensor of predicted targets.",
+      "alpha": "A weight balancing factor for all classes, default is 0.25 as mentioned in the reference.",
+      "gamma": "A focusing parameter, default is 2.0 as mentioned in the reference.",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "label_smoothing": "Float in [0, 1]. If > 0 then smooth the labels. For example, if 0.1, use 0.1 / num_classes for non-target labels and 0.9 + 0.1 / num_classes for target labels.",
+      "axis": "Defaults to -1. The dimension along which the entropy is computed."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.categorical_focal_crossentropy) or 'metrics.categorical_focal_crossentropy(y_true, y_pred, alpha=0.25, gamma=2.0, from_logits=False, label_smoothing=0.0, axis=-1)\\nComputes the categorical focal crossentropy loss.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.categorical_hinge": {
+    "signature": "metrics.categorical_hinge(y_true, y_pred)",
+    "description": "Computes the categorical hinge loss between y_true & y_pred.",
+    "returns": "Categorical hinge loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "The ground truth values. y_true values are expected to be either {-1, +1} or {0, 1} (i.e. a one-hot-encoded tensor) with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.categorical_hinge(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.categorical_hinge(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.concordance_correlation": {
+    "signature": "metrics.concordance_correlation(y_true, y_pred, axis=-1)",
+    "description": "Computes the Concordance coefficient between labels and predictions.",
+    "returns": "Concordance Correlation Coefficient tensor.",
+    "parameters": {
+      "y_true": "Tensor of true targets.",
+      "y_pred": "Tensor of predicted targets.",
+      "axis": "Axis along which to determine similarity. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.concordance_correlation) or 'metrics.concordance_correlation(y_true, y_pred, axis=-1)\\nComputes the Concordance coefficient between labels and predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.deserialize": {
+    "signature": "metrics.deserialize(config, custom_objects=None)",
+    "description": "Deserializes a serialized metric class/function instance.",
+    "returns": "A Keras Metric instance or a metric function.",
+    "parameters": {
+      "config": "Metric configuration.",
+      "custom_objects": "Optional dictionary mapping names (strings) to custom objects (classes and functions) to be considered during deserialization."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.deserialize) or 'metrics.deserialize(config, custom_objects=None)\\nDeserializes a serialized metric class/function instance.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.get": {
+    "signature": "metrics.get(identifier)",
+    "description": "Retrieves a Keras metric as a function/Metric class instance.",
+    "returns": "A Keras metric as a function/ Metric class instance.",
+    "parameters": {
+      "identifier": "A metric identifier. One of None or string name of a metric function/class or metric configuration dictionary or a metric function or a metric class instance"
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.get) or 'metrics.get(identifier)\\nRetrieves a Keras metric as a function/Metric class instance.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.hinge": {
+    "signature": "metrics.hinge(y_true, y_pred)",
+    "description": "Computes the hinge loss between y_true & y_pred.",
+    "returns": "Hinge loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "The ground truth values. y_true values are expected to be -1 or 1. If binary (0 or 1) labels are provided they will be converted to -1 or 1 with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.hinge(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.hinge(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.huber": {
+    "signature": "metrics.huber(y_true, y_pred, delta=1.0)",
+    "description": "Computes Huber loss value.",
+    "returns": "Tensor with one scalar loss entry per sample.",
+    "parameters": {
+      "y_true": "tensor of true targets.",
+      "y_pred": "tensor of predicted targets.",
+      "delta": "A float, the point where the Huber loss function changes from a quadratic to linear. Defaults to 1.0."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.huber(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.huber(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.kld": {
+    "signature": "metrics.kld(y_true, y_pred)",
+    "description": "Computes Kullback-Leibler divergence loss between y_true & y_pred.",
+    "returns": "KL Divergence loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Tensor of true targets.",
+      "y_pred": "Tensor of predicted targets."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.kld) or 'metrics.kld(y_true, y_pred)\\nComputes Kullback-Leibler divergence loss between y_true & y_pred.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.kullback_leibler_divergence": {
+    "signature": "metrics.kullback_leibler_divergence(y_true, y_pred)",
+    "description": "Computes Kullback-Leibler divergence loss between y_true & y_pred.",
+    "returns": "KL Divergence loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Tensor of true targets.",
+      "y_pred": "Tensor of predicted targets."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[0.2, 0.8], [0.7, 0.3]])\nprint(tf.metrics.kullback_leibler_divergence(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.kullback_leibler_divergence(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.logcosh": {
+    "signature": "metrics.logcosh(y_true, y_pred)",
+    "description": "Logarithm of the hyperbolic cosine of the prediction error.",
+    "returns": "Logcosh error values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.logcosh) or 'metrics.logcosh(y_true, y_pred)\\nLogarithm of the hyperbolic cosine of the prediction error.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.mae": {
+    "signature": "metrics.mae(y_true, y_pred)",
+    "description": "Computes the mean absolute error between labels and predictions.",
+    "returns": "Mean absolute error values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.mae(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.mae(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.mape": {
+    "signature": "metrics.mape(y_true, y_pred)",
+    "description": "Computes the mean absolute percentage error between y_true & y_pred.",
+    "returns": "Mean absolute percentage error values with shape = [batch_size, d0, ..",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.mape(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.mape(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.mse": {
+    "signature": "metrics.mse(y_true, y_pred)",
+    "description": "Computes the mean squared error between labels and predictions.",
+    "returns": "Mean squared error values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.mse(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.mse(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.msle": {
+    "signature": "metrics.msle(y_true, y_pred)",
+    "description": "Computes the mean squared logarithmic error between y_true & y_pred.",
+    "returns": "Mean squared logarithmic error values with shape = [batch_size, d0, ..",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.msle(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.msle(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.pearson_correlation": {
+    "signature": "metrics.pearson_correlation(y_true, y_pred, axis=-1)",
+    "description": "Computes the Pearson coefficient between labels and predictions.",
+    "returns": "Pearson Correlation Coefficient tensor.",
+    "parameters": {
+      "y_true": "Tensor of true targets.",
+      "y_pred": "Tensor of predicted targets.",
+      "axis": "Axis along which to determine similarity. Defaults to -1."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.pearson_correlation) or 'metrics.pearson_correlation(y_true, y_pred, axis=-1)\\nComputes the Pearson coefficient between labels and predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.poisson": {
+    "signature": "metrics.poisson(y_true, y_pred)",
+    "description": "Computes the Poisson loss between y_true and y_pred.",
+    "returns": "Poisson loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values. shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values. shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.poisson(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.poisson(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.serialize": {
+    "signature": "metrics.serialize(metric)",
+    "description": "Serializes metric function or Metric instance.",
+    "returns": "Metric configuration dictionary.",
+    "parameters": {
+      "metric": "A Keras Metric instance or a metric function."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.serialize) or 'metrics.serialize(metric)\\nSerializes metric function or Metric instance.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.sparse_categorical_accuracy": {
+    "signature": "metrics.sparse_categorical_accuracy(y_true, y_pred)",
+    "description": "Provides sparse categorical accuracy for metrics.",
+    "returns": "Depends on input",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.sparse_categorical_accuracy([0, 1], x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.sparse_categorical_accuracy([0, 1], x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.sparse_categorical_crossentropy": {
+    "signature": "metrics.sparse_categorical_crossentropy(y_true, y_pred, from_logits=False, ignore_class=None, axis=-1, label_smoothing=0.0)",
+    "description": "Computes the sparse categorical crossentropy loss.",
+    "returns": "Sparse categorical crossentropy loss value.",
+    "parameters": {
+      "y_true": "Ground truth values.",
+      "y_pred": "The predicted values.",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "ignore_class": "Optional integer.",
+      "axis": "Defaults to -1. The dimension along which the entropy is computed.",
+      "label_smoothing": "Float in [0, 1]. If > 0 then smooth the labels. For example, if 0.1, use 0.1 / num_classes for non-target labels and 0.9 + 0.1 / num_classes for target labels. Defaults to 0.0."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.sparse_categorical_crossentropy) or 'metrics.sparse_categorical_crossentropy(y_true, y_pred, from_logits=False, ignore_class=None, axis=-1, label_smoothing=0.0)\\nComputes the sparse categorical crossentropy loss.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.sparse_top_k_categorical_accuracy": {
+    "signature": "metrics.sparse_top_k_categorical_accuracy(y_true, y_pred, k=5, from_sorted_ids=False)",
+    "description": "Computes how often integer targets are in the top K predictions.",
+    "returns": "A tensor with the same shape as y_true containing ones where y_true",
+    "parameters": {
+      "y_true": "A tensor of shape (batch_size) representing indices or IDs of true categories.",
+      "y_pred": "If from_sorted_ids=False, a tensor of shape (batch_size, num_categories) containing the scores for each sample for all possible categories.",
+      "k": "(Optional) Number of top elements to look at for computing accuracy. Defaults to 5.",
+      "from_sorted_ids": "(Optional) Whether y_pred is sorted category IDs or scores for all categories (the default)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.sparse_top_k_categorical_accuracy) or 'metrics.sparse_top_k_categorical_accuracy(y_true, y_pred, k=5, from_sorted_ids=False)\\nComputes how often integer targets are in the top K predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.squared_hinge": {
+    "signature": "metrics.squared_hinge(y_true, y_pred)",
+    "description": "Computes the squared hinge loss between y_true & y_pred.",
+    "returns": "Squared hinge loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "The ground truth values. y_true values are expected to be -1 or 1. If binary (0 or 1) labels are provided we will convert them to -1 or 1 with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.metrics.squared_hinge(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.metrics.squared_hinge(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.top_k_categorical_accuracy": {
+    "signature": "metrics.top_k_categorical_accuracy(y_true, y_pred, k=5)",
+    "description": "Provides top k categorical accuracy for metrics.",
+    "returns": "Depends on input",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions.",
+      "k": "K argument for top_k_categorical_accuracy."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.metrics.top_k_categorical_accuracy) or 'metrics.top_k_categorical_accuracy(y_true, y_pred, k=5)\\nProvides top k categorical accuracy for metrics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

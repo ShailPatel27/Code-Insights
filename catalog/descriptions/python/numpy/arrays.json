@@ -1,0 +1,4750 @@
+{
+  "amax": {
+    "signature": "amax(a, axis=None, out=None, keepdims=..., initial=..., where=...)",
+    "description": "Return the maximum of an array or maximum along an axis.",
+    "parameters": {
+      "a": "Input array or sequence.",
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result.",
+      "keepdims": "Keepdims argument for amax.",
+      "initial": "Initial argument for amax.",
+      "where": "Where argument for amax."
+    },
+    "returns": "scalar or ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "example": "import numpy as np\nprint(np.amax(np.array([[4, 1], [1, 3]])))",
+    "output": "4",
+    "playground": {
+      "template": "import numpy as np\nprint(np.amax(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "amin": {
+    "signature": "amin(a, axis=None, out=None, keepdims=..., initial=..., where=...)",
+    "description": "Return the minimum of an array or minimum along an axis.",
+    "parameters": {
+      "a": "Input array or sequence.",
+      "axis": "Dimension along which to operate.",
+      "out": "Destination array for the result.",
+      "keepdims": "Keepdims argument for amin.",
+      "initial": "Initial argument for amin.",
+      "where": "Where argument for amin."
+    },
+    "returns": "scalar or ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "example": "import numpy as np\nprint(np.amin(np.array([[4, 1], [1, 3]])))",
+    "output": "1",
+    "playground": {
+      "template": "import numpy as np\nprint(np.amin(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "angle": {
+    "signature": "angle(z, deg=False)",
+    "description": "Return the angle of the complex argument.",
+    "parameters": {
+      "z": "A complex number or sequence of complex numbers.",
+      "deg": "Return angle in degrees if True, radians if False (default)."
+    },
+    "returns": "ndarray or scalar",
+    "note": "This function passes the imaginary and real parts of the argument to arctan2 to compute the result; consequently, it follows the convention of arctan2 when the magnitude of the argument is zero. See example.",
+    "example": "import numpy as np\nprint(np.angle(np.array([[4, 1], [1, 3]])))",
+    "output": "[[0. 0.]\n [0. 0.]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.angle(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "append": {
+    "signature": "append(arr, values, axis=None)",
+    "description": "Append values to the end of an array.",
+    "parameters": {
+      "arr": "Values are appended to a copy of this array.",
+      "values": "These values are appended to a copy of arr. It must be of the correct shape (the same shape as arr, excluding axis). If axis is not specified, values can be any shape and will be flattened before use.",
+      "axis": "The axis along which values are appended. If axis is not given, both arr and values are flattened before use."
+    },
+    "returns": "ndarray",
+    "note": "Axis 0 is the first dimension. Negative axes count from the last dimension.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.append([1, 2, 3], [3, 2, 1]))",
+    "output": "[1 2 3 3 2 1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.append({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "apply_along_axis": {
+    "signature": "apply_along_axis(func1d, axis, arr, *args, **kwargs)",
+    "description": "Apply a function to 1-D slices along the given axis.",
+    "parameters": {
+      "func1d": "This function should accept 1-D arrays. It is applied to 1-D slices of arr along the specified axis.",
+      "axis": "Axis along which arr is sliced.",
+      "arr": "Input array.",
+      "args": "Additional arguments to func1d.",
+      "kwargs": "Additional named arguments to func1d."
+    },
+    "returns": "ndarray (Ni..., Nj..., Nk...)",
+    "note": "Execute func1d(a, *args, kwargs) where func1d operates on 1-D arrays and a is a 1-D slice of arr along axis.",
+    "example": "import numpy as np\nprint(np.apply_along_axis(np.sum, 1, np.array([[4, 1], [1, 3]])))",
+    "output": "[5 4]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.apply_along_axis(np.sum, 1, np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "apply_over_axes": {
+    "signature": "apply_over_axes(func, a, axes)",
+    "description": "Apply a function repeatedly over multiple axes.",
+    "parameters": {
+      "func": "This function must take two arguments, func(a, axis).",
+      "a": "Input array.",
+      "axes": "Axes over which func is applied; the elements must be integers."
+    },
+    "returns": "ndarray",
+    "note": "This function is equivalent to tuple axis arguments to reorderable ufuncs with keepdims=True. Tuple axis arguments to ufuncs have been available since version 1.7.0.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.apply_over_axes(np.sum, np.array([[4, 1], [1, 3]]), [0, 1]))",
+    "output": "[[9]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.apply_over_axes(np.sum, np.array({{matrix}}), [0, 1]))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "argpartition": {
+    "signature": "argpartition(a, kth, axis=-1, kind=..., order=None, descending=...)",
+    "description": "Perform an indirect partition along the given axis using the algorithm specified by the kind keyword. It returns an array of indices of the same shape as a that index data along the given axis in partitioned order.",
+    "parameters": {
+      "a": "Array to sort.",
+      "kth": "Element index to partition by.",
+      "axis": "Axis along which to sort. The default is -1 (the last axis). If None, the flattened array is used.",
+      "kind": "NumPy currently offers only one selection algorithm, 'introselect', and this parameter provides no additional functionality. Default is None.",
+      "order": "When a is an array with fields defined, this argument specifies which fields to compare first, second, etc.",
+      "descending": "Sort order."
+    },
+    "returns": "ndarray, int",
+    "note": "The returned indices are not guaranteed to be sorted according to the values.",
+    "example": "import numpy as np\nprint(np.argpartition([1, 2, 3], 1))",
+    "output": "[0 1 2]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.argpartition({{values}}, 1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "around": {
+    "signature": "around(a, decimals=0, out=None)",
+    "description": "Round an array to the given number of decimals.",
+    "parameters": {
+      "a": "Input array or sequence.",
+      "decimals": "Decimals argument for around.",
+      "out": "Destination array for the result."
+    },
+    "returns": "scalar or ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "example": "import numpy as np\nprint(np.around(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.around(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "array2string": {
+    "signature": "array2string(a, max_line_width=None, precision=None, suppress_small=None, separator=' ', prefix='', *, formatter=None, threshold=None, edgeitems=None, sign=None, floatmode=None, suffix='', legacy=None)",
+    "description": "Return a string representation of an array.",
+    "parameters": {
+      "a": "Input array.",
+      "max_line_width": "Inserts newlines if text is longer than max_line_width. Defaults to numpy.get_printoptions()['linewidth'].",
+      "precision": "Floating point precision. Defaults to numpy.get_printoptions()['precision'].",
+      "suppress_small": "Represent numbers \"very close\" to zero as zero; default is False.",
+      "separator": "Inserted between elements.",
+      "prefix": "str, optional",
+      "suffix": "The length of the prefix and suffix strings are used to respectively align and wrap the output.",
+      "formatter": "If not None, the keys should indicate the type(s) that the respective formatting function applies to.",
+      "threshold": "Total number of array elements which trigger summarization rather than full repr. Defaults to numpy.get_printoptions()['threshold'].",
+      "edgeitems": "Number of array items in summary at beginning and end of each dimension. Defaults to numpy.get_printoptions()['edgeitems'].",
+      "sign": "Controls printing of the sign of floating-point types.",
+      "floatmode": "Controls the interpretation of the precision option for floating-point types.",
+      "legacy": "If set to the string '1.13' enables 1.13 legacy printing mode."
+    },
+    "returns": "str",
+    "note": "If a formatter is specified for a certain type, the precision keyword is ignored for that type.",
+    "example": "import numpy as np\nprint(np.array2string(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.array2string(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "array_equiv": {
+    "signature": "array_equiv(a1, a2)",
+    "description": "Returns True if input arrays are shape consistent and all elements equal.",
+    "parameters": {
+      "a1": "Input arrays.",
+      "a2": "Input arrays."
+    },
+    "returns": "bool",
+    "note": "Shape consistent means they are either the same shape, or one input array can be broadcasted to create the same shape as the other one.",
+    "example": "import numpy as np\nprint(np.array_equiv([1, 2, 3], [3, 2, 1]))",
+    "output": "False",
+    "playground": {
+      "template": "import numpy as np\nprint(np.array_equiv({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "array_repr": {
+    "signature": "array_repr(arr, max_line_width=None, precision=None, suppress_small=None)",
+    "description": "Return the string representation of an array.",
+    "parameters": {
+      "arr": "Input array.",
+      "max_line_width": "Inserts newlines if text is longer than max_line_width. Defaults to numpy.get_printoptions()['linewidth'].",
+      "precision": "Floating point precision. Defaults to numpy.get_printoptions()['precision'].",
+      "suppress_small": "Represent numbers \"very close\" to zero as zero; default is False."
+    },
+    "returns": "str",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.array_repr(np.array([[4, 1], [1, 3]])))",
+    "output": "array([[4, 1],\n       [1, 3]])",
+    "playground": {
+      "template": "import numpy as np\nprint(np.array_repr(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "array_str": {
+    "signature": "array_str(a, max_line_width=None, precision=None, suppress_small=None)",
+    "description": "Return a string representation of the data in an array.",
+    "parameters": {
+      "a": "Input array.",
+      "max_line_width": "Inserts newlines if text is longer than max_line_width. Defaults to numpy.get_printoptions()['linewidth'].",
+      "precision": "Floating point precision. Defaults to numpy.get_printoptions()['precision'].",
+      "suppress_small": "Represent numbers \"very close\" to zero as zero; default is False."
+    },
+    "returns": "str",
+    "note": "The data in the array is returned as a single string. This function is similar to array_repr, the difference being that array_repr also returns information on the kind of array and its data type.",
+    "example": "import numpy as np\nprint(np.array_str(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.array_str(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "asanyarray": {
+    "signature": "asanyarray(a, dtype=None, order=None, *, device=None, copy=None, like=None)",
+    "description": "Convert the input to an ndarray, but pass ndarray subclasses through.",
+    "parameters": {
+      "a": "Input data, in any form that can be converted to an array. This includes scalars, lists, lists of tuples, tuples, tuples of tuples, tuples of lists, and ndarrays.",
+      "dtype": "By default, the data-type is inferred from the input data.",
+      "order": "The memory layout of the output.",
+      "device": "The device on which to place the created array. Default: None. For Array-API interoperability only, so must be \"cpu\" if passed.",
+      "copy": "If True, then the object is copied.",
+      "like": "Reference object to allow the creation of arrays which are not NumPy arrays."
+    },
+    "returns": "ndarray or an ndarray subclass",
+    "note": "Check the dtype when precision or integer overflow matters.",
+    "example": "import numpy as np\nprint(np.asanyarray(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.asanyarray(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "asarray_chkfinite": {
+    "signature": "asarray_chkfinite(a, dtype=None, order=None)",
+    "description": "Convert the input to an array, checking for NaNs or Infs.",
+    "parameters": {
+      "a": "Input data, in any form that can be converted to an array. This includes lists, lists of tuples, tuples, tuples of tuples, tuples of lists and ndarrays. Success requires no NaNs or Infs.",
+      "dtype": "By default, the data-type is inferred from the input data.",
+      "order": "The memory layout of the output."
+    },
+    "returns": "ndarray",
+    "note": "Check the dtype when precision or integer overflow matters.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.asarray_chkfinite(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.asarray_chkfinite(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "ascontiguousarray": {
+    "signature": "ascontiguousarray(a, dtype=None, *, like=None)",
+    "description": "Return a contiguous array (ndim >= 1) in memory (C order).",
+    "parameters": {
+      "a": "Input array.",
+      "dtype": "Data-type of returned array.",
+      "like": "Reference object to allow the creation of arrays which are not NumPy arrays."
+    },
+    "returns": "ndarray",
+    "note": "Check the dtype when precision or integer overflow matters.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.ascontiguousarray(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.ascontiguousarray(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "asfortranarray": {
+    "signature": "asfortranarray(a, dtype=None, *, like=None)",
+    "description": "Return an array (ndim >= 1) laid out in Fortran order in memory.",
+    "parameters": {
+      "a": "Input array.",
+      "dtype": "By default, the data-type is inferred from the input data.",
+      "like": "Reference object to allow the creation of arrays which are not NumPy arrays."
+    },
+    "returns": "ndarray",
+    "note": "Check the dtype when precision or integer overflow matters.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.asfortranarray(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.asfortranarray(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "asmatrix": {
+    "signature": "asmatrix(data, dtype=None)",
+    "description": "Interpret the input as a matrix.",
+    "parameters": {
+      "data": "Input data.",
+      "dtype": "Data-type of the output matrix."
+    },
+    "returns": "matrix",
+    "note": "Unlike matrix, asmatrix does not make a copy if the input is already a matrix or an ndarray. Equivalent to matrix(data, copy=False).",
+    "example": "import numpy as np\nprint(np.asmatrix(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.asmatrix(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "astype": {
+    "signature": "astype(x, dtype, /, *, copy=True, device=None)",
+    "description": "Copies an array to a specified data type.",
+    "parameters": {
+      "x": "Input NumPy array to cast. array_likes are explicitly not supported here.",
+      "dtype": "Data type of the result.",
+      "copy": "Specifies whether to copy an array when the specified dtype matches the data type of the input array x.",
+      "device": "The device on which to place the returned array. Default: None. For Array-API interoperability only, so must be \"cpu\" if passed."
+    },
+    "returns": "ndarray",
+    "note": "This function is an Array API compatible alternative to numpy.ndarray.astype.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.astype(np.array([[4, 1], [1, 3]]), np.float32))",
+    "output": "[[4. 1.]\n [1. 3.]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.astype(np.array({{matrix}}), np.float32))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "atleast_1d": {
+    "signature": "atleast_1d(*arys)",
+    "description": "Convert inputs to arrays with at least one dimension.",
+    "parameters": {
+      "arys1": "One or more input arrays.",
+      "arys2": "One or more input arrays.",
+      "arys": "Arys argument for atleast_1d."
+    },
+    "returns": "ndarray",
+    "note": "Scalar inputs are converted to 1-dimensional arrays, whilst higher-dimensional inputs are preserved.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.atleast_1d(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.atleast_1d(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "atleast_2d": {
+    "signature": "atleast_2d(*arys)",
+    "description": "View inputs as arrays with at least two dimensions.",
+    "parameters": {
+      "arys1": "One or more array-like sequences. Non-array inputs are converted to arrays. Arrays that already have two or more dimensions are preserved.",
+      "arys2": "One or more array-like sequences. Non-array inputs are converted to arrays. Arrays that already have two or more dimensions are preserved.",
+      "arys": "Arys argument for atleast_2d."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.atleast_2d(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.atleast_2d(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "atleast_3d": {
+    "signature": "atleast_3d(*arys)",
+    "description": "View inputs as arrays with at least three dimensions.",
+    "parameters": {
+      "arys1": "One or more array-like sequences. Non-array inputs are converted to arrays. Arrays that already have three or more dimensions are preserved.",
+      "arys2": "One or more array-like sequences. Non-array inputs are converted to arrays. Arrays that already have three or more dimensions are preserved.",
+      "arys": "Arys argument for atleast_3d."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.atleast_3d(np.array([[4, 1], [1, 3]])))",
+    "output": "[[[4]\n  [1]]\n\n [[1]\n  [3]]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.atleast_3d(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "bartlett": {
+    "signature": "bartlett(M)",
+    "description": "Return the Bartlett window.",
+    "parameters": {
+      "M": "Number of points in the output window. If zero or less, an empty array is returned."
+    },
+    "returns": "array",
+    "note": "The Bartlett window is very similar to a triangular window, except that the end points are at zero. It is often used in signal processing for tapering a signal, without generating too much ripple in the frequency domain.",
+    "example": "import numpy as np\nprint(np.bartlett(5))",
+    "output": "[0.  0.5 1.  0.5 0. ]"
+  },
+  "base_repr": {
+    "signature": "base_repr(number, base=2, padding=0)",
+    "description": "Return a string representation of a number in the given base system.",
+    "parameters": {
+      "number": "The value to convert. Positive and negative values are handled.",
+      "base": "Convert number to the base number system. The valid range is 2-36, the default value is 2.",
+      "padding": "Number of zeros padded on the left. Default is 0 (no padding)."
+    },
+    "returns": "str",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.base_repr(5))",
+    "output": "101"
+  },
+  "binary_repr": {
+    "signature": "binary_repr(num, width=None)",
+    "description": "Return the binary representation of the input number as a string.",
+    "parameters": {
+      "num": "Only an integer decimal number can be used.",
+      "width": "The length of the returned string if num is positive, or the length of the two's complement if num is negative, provided that width is at least a sufficient number of bits for num to be represented in the designated form."
+    },
+    "returns": "str",
+    "note": "For negative numbers, if width is not given, a minus sign is added to the front. If width is given, the two's complement of the number is returned, with respect to that width.",
+    "example": "import numpy as np\nprint(np.binary_repr(5))",
+    "output": "101"
+  },
+  "bincount": {
+    "signature": "bincount(x, /, weights=None, minlength=0)",
+    "description": "Count number of occurrences of each value in array of non-negative ints.",
+    "parameters": {
+      "x": "Input array.",
+      "weights": "Weights, array of the same shape as x.",
+      "minlength": "A minimum number of bins for the output array."
+    },
+    "returns": "ndarray of ints",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.bincount([1, 2, 3]))",
+    "output": "[0 1 1 1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.bincount({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "blackman": {
+    "signature": "blackman(M)",
+    "description": "Return the Blackman window.",
+    "parameters": {
+      "M": "Number of points in the output window. If zero or less, an empty array is returned."
+    },
+    "returns": "ndarray",
+    "note": "The Blackman window is a taper formed by using the first three terms of a summation of cosines.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.blackman(5))",
+    "output": "[-1.38777878e-17  3.40000000e-01  1.00000000e+00  3.40000000e-01\n -1.38777878e-17]"
+  },
+  "block": {
+    "signature": "block(arrays)",
+    "description": "Assemble an nd-array from nested lists of blocks.",
+    "parameters": {
+      "arrays": "If passed a single ndarray or scalar (a nested list of depth 0), this is returned unmodified (and not copied)."
+    },
+    "returns": "ndarray",
+    "note": "Blocks in the innermost lists are concatenated (see concatenate) along the last dimension (-1), then these are concatenated along the second-last dimension (-2), and so on until the outermost list is reached.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.block([[4, 1], [1, 3]]))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.block({{matrix}}))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "bmat": {
+    "signature": "bmat(obj, ldict=None, gdict=None)",
+    "description": "Build a matrix object from a string, nested sequence, or array.",
+    "parameters": {
+      "obj": "Input data. If a string, variables in the current scope may be referenced by name.",
+      "ldict": "A dictionary that replaces local operands in current frame. Ignored if obj is not a string or gdict is None.",
+      "gdict": "A dictionary that replaces global operands in current frame. Ignored if obj is not a string."
+    },
+    "returns": "matrix",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.bmat([[np.array([[4, 1], [1, 3]]), np.array([[4, 1], [1, 3]])]]))",
+    "output": "[[4 1 4 1]\n [1 3 1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.bmat([[np.array({{matrix}}), np.array({{matrix}})]]))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "broadcast_arrays": {
+    "signature": "broadcast_arrays(*args, subok=False)",
+    "description": "Broadcast any number of arrays against each other.",
+    "parameters": {
+      "args": "The arrays to broadcast.",
+      "subok": "If True, then sub-classes will be passed-through, otherwise the returned arrays will be forced to be a base-class array (default)."
+    },
+    "returns": "tuple of arrays",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.broadcast_arrays(([1, 2, 3], [3, 2, 1])))",
+    "output": "(array([[1, 2, 3],\n       [3, 2, 1]]),)",
+    "playground": {
+      "template": "import numpy as np\nprint(np.broadcast_arrays(({{values}}, {{other}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "broadcast_shapes": {
+    "signature": "broadcast_shapes(args)",
+    "description": "Broadcast the input shapes into a single shape.",
+    "parameters": {
+      "args": "The shapes to be broadcast against each other."
+    },
+    "returns": "tuple",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.broadcast_shapes((3, 1), (1, 4)))",
+    "output": "(3, 4)"
+  },
+  "busday_count": {
+    "signature": "busday_count(begindates, enddates, weekmask='1111100', holidays=(), busdaycal=None, out=None)",
+    "description": "Counts the number of valid days between begindates and enddates, not including the day of enddates.",
+    "parameters": {
+      "begindates": "The array of the first dates for counting.",
+      "enddates": "The array of the end dates for counting, which are excluded from the count themselves.",
+      "weekmask": "A seven-element array indicating which of Monday through Sunday are valid days.",
+      "holidays": "An array of dates to consider as invalid dates. They may be specified in any order, and NaT (not-a-time) dates are ignored. This list is saved in a normalized form that is suited for fast calculations of valid days.",
+      "busdaycal": "A busdaycalendar object which specifies the valid days. If this parameter is provided, neither weekmask nor holidays may be provided.",
+      "out": "If provided, this array is filled with the result."
+    },
+    "returns": "array of int",
+    "note": "If enddates specifies a date value that is earlier than the corresponding begindates date value, the count will be negative.",
+    "example": "import numpy as np\nprint(np.busday_count(\"2025-01-01\", \"2025-01-08\"))",
+    "output": "5"
+  },
+  "busday_offset": {
+    "signature": "busday_offset(dates, offsets, roll='raise', weekmask='1111100', holidays=None, busdaycal=None, out=None)",
+    "description": "First adjusts the date to fall on a valid day according to the roll rule, then applies offsets to the given dates counted in valid days.",
+    "parameters": {
+      "dates": "The array of dates to process.",
+      "offsets": "The array of offsets, which is broadcast with dates.",
+      "roll": "How to treat dates that do not fall on a valid day.",
+      "weekmask": "A seven-element array indicating which of Monday through Sunday are valid days.",
+      "holidays": "An array of dates to consider as invalid dates. They may be specified in any order, and NaT (not-a-time) dates are ignored. This list is saved in a normalized form that is suited for fast calculations of valid days.",
+      "busdaycal": "A busdaycalendar object which specifies the valid days. If this parameter is provided, neither weekmask nor holidays may be provided.",
+      "out": "If provided, this array is filled with the result."
+    },
+    "returns": "array of datetime64[D]",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "example": "import numpy as np\nprint(np.busday_offset(\"2025-01-01\", 2))",
+    "output": "2025-01-03"
+  },
+  "can_cast": {
+    "signature": "can_cast(from_, to, casting='safe')",
+    "description": "Returns True if cast between data types can occur according to the casting rule.",
+    "parameters": {
+      "from_": "Data type, NumPy scalar, or array to cast from.",
+      "to": "Data type to cast to.",
+      "casting": "Controls what kind of data casting may occur."
+    },
+    "returns": "bool",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.can_cast(np.int32, np.float64))",
+    "output": "True"
+  },
+  "choose": {
+    "signature": "choose(a, choices, out=None, mode='raise')",
+    "description": "Construct an array from an index array and a list of arrays to choose from.",
+    "parameters": {
+      "a": "This array must contain integers in [0, n-1], where n is the number of choices, unless mode=wrap or mode=clip, in which cases any integers are permissible.",
+      "choices": "Choice arrays.",
+      "out": "If provided, the result will be inserted into this array. It should be of the appropriate shape and dtype. Note that out is always buffered if mode='raise'; use other modes for better performance.",
+      "mode": "Specifies how indices outside [0, n-1] will be treated: * 'raise' : an exception is raised * 'wrap' : value becomes value mod n * 'clip' : values < 0 are mapped to 0, values > n-1 are mapped to n-1"
+    },
+    "returns": "array",
+    "note": "To reduce the chance of misinterpretation, even though the following \"abuse\" is nominally supported, choices should neither be, nor be thought of as, a single array, i.e., the outermost sequence-like container should be either a list…",
+    "example": "import numpy as np\nprint(np.choose([False, True, True], [1, 2, 3]))",
+    "output": "[1 2 2]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.choose([False, True, True], {{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "common_type": {
+    "signature": "common_type(*arrays)",
+    "description": "Return a scalar type which is common to the input arrays.",
+    "parameters": {
+      "array1": "Input arrays.",
+      "array2": "Input arrays.",
+      "arrays": "Arrays argument for common_type."
+    },
+    "returns": "data type code",
+    "note": "The return type will always be an inexact (i.e.",
+    "example": "import numpy as np\nprint(np.common_type(np.array([[4, 1], [1, 3]])))",
+    "output": "<class 'numpy.float64'>",
+    "playground": {
+      "template": "import numpy as np\nprint(np.common_type(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compress": {
+    "signature": "compress(condition, a, axis=None, out=None)",
+    "description": "Return selected slices of an array along given axis.",
+    "parameters": {
+      "condition": "Array that selects which entries to return. If len(condition) is less than the size of a along the given axis, then output is truncated to the length of the condition array.",
+      "a": "Array from which to extract a part.",
+      "axis": "Axis along which to take slices. If None (default), work on the flattened array.",
+      "out": "Output array. Its type is preserved and it must be of the right shape to hold the output."
+    },
+    "returns": "ndarray",
+    "note": "When working along a given axis, a slice along that axis is returned in output for each index where condition evaluates to True. When working on a 1-D array, compress is equivalent to extract.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.compress([False, True, True], [1, 2, 3]))",
+    "output": "[2 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.compress([False, True, True], {{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "concat": {
+    "signature": "concat(arrays, /, axis=0, out=None, *, dtype=None, casting='same_kind')",
+    "description": "Join a sequence of arrays along an existing axis.",
+    "parameters": {
+      "a1": "The arrays must have the same shape, except in the dimension corresponding to axis (the first, by default).",
+      "a2": "The arrays must have the same shape, except in the dimension corresponding to axis (the first, by default).",
+      "axis": "The axis along which the arrays will be joined. If axis is None, arrays are flattened before use. Default is 0.",
+      "out": "If provided, the destination to place the result. The shape must be correct, matching that of what concatenate would have returned if no out argument were specified.",
+      "dtype": "If provided, the destination array will have this dtype. Cannot be provided together with out.",
+      "casting": "Controls what kind of data casting may occur. Defaults to 'same_kind'. For a description of the options, please see casting.",
+      "arrays": "Arrays argument for concat."
+    },
+    "returns": "ndarray",
+    "note": "When one or more of the arrays to be concatenated is a MaskedArray, this function will return a MaskedArray object instead of an ndarray, but the input masks are *not* preserved.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.concat(([1, 2, 3], [3, 2, 1])))",
+    "output": "[1 2 3 3 2 1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.concat(({{values}}, {{other}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "convolve": {
+    "signature": "convolve(a, v, mode='full')",
+    "description": "Returns the discrete, linear convolution of two one-dimensional sequences.",
+    "parameters": {
+      "a": "First one-dimensional input array.",
+      "v": "Second one-dimensional input array.",
+      "mode": "'full': By default, mode is 'full'."
+    },
+    "returns": "ndarray",
+    "note": "The convolution operator is often seen in signal processing, where it models the effect of a linear time-invariant system on a signal [1]_.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.convolve([1, 2, 3], [3, 2, 1]))",
+    "output": "[ 3  8 14  8  3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.convolve({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "copyto": {
+    "signature": "copyto(dst, src, casting='same_kind', where=True)",
+    "description": "Copies values from one array to another, broadcasting as necessary.",
+    "parameters": {
+      "dst": "The array into which values are copied.",
+      "src": "The array from which values are copied.",
+      "casting": "Controls what kind of data casting may occur when copying.",
+      "where": "A boolean array which is broadcasted to match the dimensions of dst, and selects elements to copy from src to dst wherever it contains the value True."
+    },
+    "returns": "None",
+    "note": "Raises a TypeError if the casting rule is violated, and if where is provided, it selects which elements to copy.",
+    "example": "import numpy as np\nx = np.array([[4, 1], [1, 3]])\nnp.copyto(x, 7)\nprint(x)",
+    "output": "[[7 7]\n [7 7]]",
+    "playground": {
+      "template": "import numpy as np\nx = np.array({{matrix}})\nnp.copyto(x, 7)\nprint(x)",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "mutates": true
+  },
+  "corrcoef": {
+    "signature": "corrcoef(x, y=None, rowvar=True, *, dtype=None)",
+    "description": "Return Pearson product-moment correlation coefficients.",
+    "parameters": {
+      "x": "A 1-D or 2-D array containing multiple variables and observations. Each row of x represents a variable, and each column a single observation of all those variables. Also see rowvar below.",
+      "y": "An additional set of variables and observations. y has the same shape as x.",
+      "rowvar": "If rowvar is True (default), then each row represents a variable, with observations in the columns. Otherwise, the relationship is transposed: each column represents a variable, while the rows contain observations.",
+      "dtype": "Data-type of the result. By default, the return data-type will have at least numpy.float64 precision."
+    },
+    "returns": "ndarray",
+    "note": "The values of R are between -1 and 1, inclusive.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.corrcoef([1, 2, 3], [3, 2, 1]))",
+    "output": "[[ 1. -1.]\n [-1.  1.]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.corrcoef({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "correlate": {
+    "signature": "correlate(a, v, mode='valid')",
+    "description": "Cross-correlation of two 1-dimensional sequences.",
+    "parameters": {
+      "a": "Input sequences.",
+      "v": "Input sequences.",
+      "mode": "Refer to the convolve docstring. Note that the default is 'valid', unlike convolve, which uses 'full'."
+    },
+    "returns": "ndarray",
+    "note": "Using NumPy's definition, the valid correlation values correspond to the lags -4, -3, -2, -1, and 0, so the returned values correspond to [c_{-4}, c_{-3}, c_{-2}, c_{-1}, c_0].",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.correlate([1, 2, 3], [3, 2, 1]))",
+    "output": "[10]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.correlate({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "cov": {
+    "signature": "cov(m, y=None, rowvar=True, bias=False, ddof=None, fweights=None, aweights=None, *, dtype=None)",
+    "description": "Estimate a covariance matrix, given data and weights.",
+    "parameters": {
+      "m": "A 1-D or 2-D array containing multiple variables and observations. Each row of m represents a variable, and each column a single observation of all those variables. Also see rowvar below.",
+      "y": "An additional set of variables and observations. y has the same form as that of m.",
+      "rowvar": "If rowvar is True (default), then each row represents a variable, with observations in the columns. Otherwise, the relationship is transposed: each column represents a variable, while the rows contain observations.",
+      "bias": "Default normalization (False) is by (N - 1), where N is the number of observations given (unbiased estimate).",
+      "ddof": "If not None the default value implied by bias is overridden.",
+      "fweights": "1-D array of integer frequency weights; the number of times each observation vector should be repeated.",
+      "aweights": "1-D array of observation vector weights.",
+      "dtype": "Data-type of the result. By default, the return data-type will have at least numpy.float64 precision."
+    },
+    "returns": "ndarray",
+    "note": "See the notes for an outline of the algorithm.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.cov([1, 2, 3], [3, 2, 1]))",
+    "output": "[[ 1. -1.]\n [-1.  1.]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.cov({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "cross": {
+    "signature": "cross(a, b, axisa=-1, axisb=-1, axisc=-1, axis=None)",
+    "description": "Return the cross product of two (arrays of) vectors.",
+    "parameters": {
+      "a": "Components of the first vector(s).",
+      "b": "Components of the second vector(s).",
+      "axisa": "Axis of a that defines the vector(s). By default, the last axis.",
+      "axisb": "Axis of b that defines the vector(s). By default, the last axis.",
+      "axisc": "Axis of c containing the cross product vector(s). By default, the last axis.",
+      "axis": "If defined, the axis of a, b and c that defines the vector(s) and cross product(s). Overrides axisa, axisb and axisc."
+    },
+    "returns": "ndarray",
+    "note": "The cross product of a and b in R^3 is a vector perpendicular to both a and b. If a and b are arrays of vectors, the vectors are defined by the last axis of a and b by default, and these axes must have 3 dimensions.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.cross([1, 2, 3], [3, 2, 1]))",
+    "output": "[-4  8 -4]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.cross({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "cumulative_prod": {
+    "signature": "cumulative_prod(x, /, *, axis=None, dtype=None, out=None, include_initial=False)",
+    "description": "Return the cumulative product of elements along a given axis.",
+    "parameters": {
+      "x": "Input array.",
+      "axis": "Axis along which the cumulative product is computed. The default (None) is only allowed for one-dimensional arrays. For arrays with more than one dimension axis is required.",
+      "dtype": "Type of the returned array, as well as of the accumulator in which the elements are multiplied.",
+      "out": "Alternative output array in which to place the result.",
+      "include_initial": "Boolean indicating whether to include the initial value (ones) as the first value in the output. With include_initial=True the shape of the output is different than the shape of the input. Default: False."
+    },
+    "returns": "ndarray",
+    "note": "This function is an Array API compatible alternative to numpy.cumprod.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.cumulative_prod([1, 2, 3]))",
+    "output": "[1 2 6]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.cumulative_prod({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "cumulative_sum": {
+    "signature": "cumulative_sum(x, /, *, axis=None, dtype=None, out=None, include_initial=False)",
+    "description": "Return the cumulative sum of the elements along a given axis.",
+    "parameters": {
+      "x": "Input array.",
+      "axis": "Axis along which the cumulative sum is computed. The default (None) is only allowed for one-dimensional arrays. For arrays with more than one dimension axis is required.",
+      "dtype": "Type of the returned array and of the accumulator in which the elements are summed.",
+      "out": "Alternative output array in which to place the result. It must have the same shape and buffer length as the expected output but the type will be cast if necessary. See ufuncs-output-type for more details.",
+      "include_initial": "Boolean indicating whether to include the initial value (zeros) as the first value in the output. With include_initial=True the shape of the output is different than the shape of the input. Default: False."
+    },
+    "returns": "ndarray",
+    "note": "This function is an Array API compatible alternative to numpy.cumsum.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.cumulative_sum([1, 2, 3]))",
+    "output": "[1 3 6]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.cumulative_sum({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "datetime_as_string": {
+    "signature": "datetime_as_string(arr, unit=None, timezone='naive', casting='same_kind')",
+    "description": "Convert an array of datetimes into an array of strings.",
+    "parameters": {
+      "arr": "The array of UTC timestamps to format.",
+      "unit": "One of None, 'auto', or a datetime unit <arrays.dtypes.dateunits>.",
+      "timezone": "Timezone information to use when displaying the datetime.",
+      "casting": "Casting to allow when changing between datetime units."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.datetime_as_string(np.datetime64(\"2025-01-01\")))",
+    "output": "2025-01-01"
+  },
+  "datetime_data": {
+    "signature": "datetime_data(dtype, /)",
+    "description": "Get information about the step size of a date or time type.",
+    "parameters": {
+      "dtype": "The dtype object, which must be a datetime64 or timedelta64 type."
+    },
+    "returns": "str",
+    "note": "The returned tuple can be passed as the second argument of numpy.datetime64 and numpy.timedelta64.",
+    "example": "import numpy as np\nprint(np.datetime_data(\"datetime64[D]\"))",
+    "output": "('D', 1)"
+  },
+  "delete": {
+    "signature": "delete(arr, obj, axis=None)",
+    "description": "Return a new array with sub-arrays along an axis deleted. For a one dimensional array, this returns those entries not returned by arr[obj].",
+    "parameters": {
+      "arr": "Input array.",
+      "obj": "Indicate indices of sub-arrays to remove along the specified axis. Boolean arrays are treated as a mask of elements to remove.",
+      "axis": "The axis along which to delete the subarray defined by obj. If axis is None, obj is applied to the flattened array."
+    },
+    "returns": "ndarray",
+    "note": "Is equivalent to np.delete(arr, [0,2,4], axis=0), but allows further use of mask.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.delete([1, 2, 3], 1))",
+    "output": "[1 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.delete({{values}}, 1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "diag_indices": {
+    "signature": "diag_indices(n, ndim=2)",
+    "description": "Return the indices to access the main diagonal of an array.",
+    "parameters": {
+      "n": "The size, along each dimension, of the arrays for which the returned indices can be used.",
+      "ndim": "The number of dimensions."
+    },
+    "returns": "tuple of index arrays",
+    "note": "This returns a tuple of indices that can be used to access the main diagonal of an array a with a.ndim >= 2 dimensions and shape (n, n, ..., n).",
+    "example": "import numpy as np\nprint(np.diag_indices(5))",
+    "output": "(array([0, 1, 2, 3, 4]), array([0, 1, 2, 3, 4]))"
+  },
+  "diag_indices_from": {
+    "signature": "diag_indices_from(arr)",
+    "description": "Return the indices to access the main diagonal of an n-dimensional array.",
+    "parameters": {
+      "arr": "array, at least 2-D"
+    },
+    "returns": "tuple of index arrays",
+    "note": "See diag_indices for full details.",
+    "example": "import numpy as np\nprint(np.diag_indices_from(np.array([[4, 1], [1, 3]])))",
+    "output": "(array([0, 1]), array([0, 1]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.diag_indices_from(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "diagflat": {
+    "signature": "diagflat(v, k=0)",
+    "description": "Create a two-dimensional array with the flattened input as a diagonal.",
+    "parameters": {
+      "v": "Input data, which is flattened and set as the k-th diagonal of the output.",
+      "k": "Diagonal to set; 0, the default, corresponds to the \"main\" diagonal, a positive (negative) k giving the number of the diagonal above (below) the main."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.diagflat(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 0 0 0]\n [0 1 0 0]\n [0 0 1 0]\n [0 0 0 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.diagflat(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "diagonal": {
+    "signature": "diagonal(a, offset=0, axis1=0, axis2=1)",
+    "description": "Return specified diagonals.",
+    "parameters": {
+      "a": "Array from which the diagonals are taken.",
+      "offset": "Offset of the diagonal from the main diagonal. Can be positive or negative. Defaults to main diagonal (0).",
+      "axis1": "Axis to be used as the first axis of the 2-D sub-arrays from which the diagonals should be taken. Defaults to first axis (0).",
+      "axis2": "Axis to be used as the second axis of the 2-D sub-arrays from which the diagonals should be taken. Defaults to second axis (1)."
+    },
+    "returns": "ndarray",
+    "note": "In versions of NumPy prior to 1.7, this function always returned a new, independent array containing a copy of the values in the diagonal.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.diagonal(np.array([[4, 1], [1, 3]])))",
+    "output": "[4 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.diagonal(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "digitize": {
+    "signature": "digitize(x, bins, right=False)",
+    "description": "Return the indices of the bins to which each value in input array belongs.",
+    "parameters": {
+      "x": "Input array to be binned. Prior to NumPy 1.10.0, this array had to be 1-dimensional, but can now have any shape.",
+      "bins": "Array of bins. It has to be 1-dimensional and monotonic.",
+      "right": "Indicating whether the intervals include the right or the left bin edge."
+    },
+    "returns": "ndarray of ints",
+    "note": "If values in x are beyond the bounds of bins, 0 or len(bins) is returned as appropriate.",
+    "example": "import numpy as np\nprint(np.digitize([1, 2, 3], [3, 2, 1]))",
+    "output": "[2 1 0]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.digitize({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "dsplit": {
+    "signature": "dsplit(ary, indices_or_sections)",
+    "description": "Split array into multiple sub-arrays along the 3rd axis (depth).",
+    "parameters": {
+      "ary": "Ary argument for dsplit.",
+      "indices_or_sections": "Indices or sections argument for dsplit."
+    },
+    "returns": "list of arrays",
+    "note": "Please refer to the split documentation. dsplit is equivalent to split with axis=2, the array is always split along the third axis provided the array dimension is greater than or equal to 3.",
+    "example": "import numpy as np\nprint(np.dsplit(np.ones((2, 2, 2)), 2))",
+    "output": "[array([[[1.],\n        [1.]],\n\n       [[1.],\n        [1.]]]), array([[[1.],\n        [1.]],\n\n       [[1.],\n        [1.]]])]"
+  },
+  "dstack": {
+    "signature": "dstack(tup)",
+    "description": "Stack arrays in sequence depth wise (along third axis).",
+    "parameters": {
+      "tup": "The arrays must have the same shape along all but the third axis. 1-D or 2-D arrays must have the same shape."
+    },
+    "returns": "ndarray",
+    "note": "This is equivalent to concatenation along the third axis after 2-D arrays of shape (M,N) have been reshaped to (M,N,1) and 1-D arrays of shape (N,) have been reshaped to (1,N,1). Rebuilds arrays divided by dsplit.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.dstack(([1, 2, 3], [3, 2, 1])))",
+    "output": "[[[1 3]\n  [2 2]\n  [3 1]]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.dstack(({{values}}, {{other}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "ediff1d": {
+    "signature": "ediff1d(ary, to_end=None, to_begin=None)",
+    "description": "The differences between consecutive elements of an array.",
+    "parameters": {
+      "ary": "If necessary, will be flattened before the differences are taken.",
+      "to_end": "Number(s) to append at the end of the returned differences.",
+      "to_begin": "Number(s) to prepend at the beginning of the returned differences."
+    },
+    "returns": "ndarray",
+    "note": "When applied to masked arrays, this function drops the mask information if the to_begin and/or to_end parameters are used.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.ediff1d(np.array([[4, 1], [1, 3]])))",
+    "output": "[-3  0  2]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.ediff1d(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "einsum": {
+    "signature": "einsum(*operands, out=None, optimize=False, **kwargs)",
+    "description": "Evaluates the Einstein summation convention on the operands.",
+    "parameters": {
+      "subscripts": "Specifies the subscripts for summation as comma separated list of subscript labels.",
+      "operands": "These are the arrays for the operation.",
+      "out": "If provided, the calculation is done into this array.",
+      "dtype": "If provided, forces the calculation to use the data type specified. Note that you may have to also give a more liberal casting parameter to allow the conversions. Default is None.",
+      "order": "Controls the memory layout of the output.",
+      "casting": "Controls what kind of data casting may occur.",
+      "optimize": "Controls if intermediate optimization should occur.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray or scalar",
+    "note": "Using the Einstein summation convention, many common multi-dimensional, linear algebraic array operations can be represented in a simple fashion. In *implicit* mode einsum computes these values.",
+    "example": "import numpy as np\nprint(np.einsum(\"ij,ji->i\", np.array([[4, 1], [1, 3]]), np.array([[4, 1], [1, 3]])))",
+    "output": "[17 10]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.einsum(\"ij,ji->i\", np.array({{matrix}}), np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "einsum_path": {
+    "signature": "einsum_path(*operands, optimize='greedy', einsum_call=False)",
+    "description": "Evaluates the lowest cost contraction order for an einsum expression by considering the creation of intermediate arrays.",
+    "parameters": {
+      "subscripts": "Specifies the subscripts for summation.",
+      "operands": "These are the arrays for the operation.",
+      "optimize": "Choose the type of path.",
+      "einsum_call": "Einsum call argument for einsum_path."
+    },
+    "returns": "list of tuples",
+    "note": "The resulting path indicates which terms of the input contraction should be contracted first, the result of this contraction is then appended to the end of the contraction list.",
+    "example": "import numpy as np\nprint(np.einsum_path(\"ij,ji->i\", np.array([[4, 1], [1, 3]]), np.array([[4, 1], [1, 3]])))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.einsum_path(\"ij,ji->i\", np.array({{matrix}}), np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "extract": {
+    "signature": "extract(condition, arr)",
+    "description": "Return the elements of an array that satisfy some condition.",
+    "parameters": {
+      "condition": "An array whose nonzero or True entries indicate the elements of arr to extract.",
+      "arr": "Input array of the same size as condition."
+    },
+    "returns": "ndarray",
+    "note": "This is equivalent to np.compress(ravel(condition), ravel(arr)). If condition is boolean np.extract is equivalent to arr[condition].",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.extract([False, True, True], [1, 2, 3]))",
+    "output": "[2 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.extract([False, True, True], {{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "fill_diagonal": {
+    "signature": "fill_diagonal(a, val, wrap=False)",
+    "description": "Fill the main diagonal of the given array of any dimensionality.",
+    "parameters": {
+      "a": "Array whose diagonal is to be filled in-place.",
+      "val": "Value(s) to write on the diagonal. If val is scalar, the value is written along the diagonal. If array-like, the flattened val is written along the diagonal, repeating if necessary to fill all diagonal entries.",
+      "wrap": "For tall matrices in NumPy version up to 1.6.2, the diagonal \"wrapped\" after N columns. You can have this behavior with this option. This affects only tall matrices."
+    },
+    "returns": "None",
+    "note": "For an array a with a.ndim >= 2, the diagonal is the list of values a[i, ..., i] with indices i all identical. This function modifies the input array in-place without returning a value.",
+    "example": "import numpy as np\nx = np.array([[4, 1], [1, 3]])\nnp.fill_diagonal(x, 0)\nprint(x)",
+    "output": "[[0 1]\n [1 0]]",
+    "playground": {
+      "template": "import numpy as np\nx = np.array({{matrix}})\nnp.fill_diagonal(x, 0)\nprint(x)",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "mutates": true
+  },
+  "fix": {
+    "signature": "fix(x, out=None)",
+    "description": "Round to nearest integer towards zero.",
+    "parameters": {
+      "x": "An array to be rounded",
+      "out": "A location into which the result is stored. If provided, it must have a shape that the input broadcasts to. If not provided or None, a freshly-allocated array is returned."
+    },
+    "returns": "ndarray of floats",
+    "note": "Round an array of floats element-wise to nearest integer towards zero. The rounded values have the same data-type as the input.",
+    "example": "import numpy as np\nprint(np.fix(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.fix(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "flatnonzero": {
+    "signature": "flatnonzero(a)",
+    "description": "Return indices that are non-zero in the flattened version of a.",
+    "parameters": {
+      "a": "Input data."
+    },
+    "returns": "ndarray",
+    "note": "This is equivalent to np.nonzero(np.ravel(a))[0].",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.flatnonzero(np.array([[4, 1], [1, 3]])))",
+    "output": "[0 1 2 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.flatnonzero(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fliplr": {
+    "signature": "fliplr(m)",
+    "description": "Reverse the order of elements along axis 1 (left/right).",
+    "parameters": {
+      "m": "Input array, must be at least 2-D."
+    },
+    "returns": "ndarray",
+    "note": "For a 2-D array, this flips the entries in each row in the left/right direction. Columns are preserved, but appear in a different order than before.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.fliplr(np.array([[4, 1], [1, 3]])))",
+    "output": "[[1 4]\n [3 1]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.fliplr(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "flipud": {
+    "signature": "flipud(m)",
+    "description": "Reverse the order of elements along axis 0 (up/down).",
+    "parameters": {
+      "m": "Input array."
+    },
+    "returns": "array_like",
+    "note": "For a 2-D array, this flips the entries in each column in the up/down direction. Rows are preserved, but appear in a different order than before.",
+    "example": "import numpy as np\nprint(np.flipud(np.array([[4, 1], [1, 3]])))",
+    "output": "[[1 3]\n [4 1]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.flipud(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "format_float_positional": {
+    "signature": "format_float_positional(x, precision=None, unique=True, fractional=True, trim='k', sign=False, pad_left=None, pad_right=None, min_digits=None)",
+    "description": "Format a floating-point scalar as a decimal string in positional notation.",
+    "parameters": {
+      "x": "Value to format.",
+      "precision": "Maximum number of digits to print. May be None if unique is True, but must be an integer if unique is False.",
+      "unique": "If True, use a digit-generation strategy which gives the shortest representation which uniquely identifies the floating-point number from other values of the same type, by judicious rounding.",
+      "fractional": "If True, the cutoffs of precision and min_digits refer to the total number of digits after the decimal point, including leading zeros.",
+      "trim": "Controls post-processing trimming of trailing digits, as follows: * 'k' : keep trailing zeros, keep decimal point (no trimming) * '.' : trim all trailing zeros, leave decimal point * '0' : trim all but the zero before the decimal point.",
+      "sign": "Whether to show the sign for positive values.",
+      "pad_left": "Pad the left side of the string with whitespace until at least that many characters are to the left of the decimal point.",
+      "pad_right": "Pad the right side of the string with whitespace until at least that many characters are to the right of the decimal point.",
+      "min_digits": "Minimum number of digits to print. Only has an effect if unique=True in which case additional digits past those necessary to uniquely identify the value may be printed, rounding the last additional digit."
+    },
+    "returns": "string",
+    "note": "Provides control over rounding, trimming and padding. Uses and assumes IEEE unbiased rounding. Uses the \"Dragon4\" algorithm.",
+    "example": "import numpy as np\nprint(np.format_float_positional(0.000125))",
+    "output": "0.000125"
+  },
+  "format_float_scientific": {
+    "signature": "format_float_scientific(x, precision=None, unique=True, trim='k', sign=False, pad_left=None, exp_digits=None, min_digits=None)",
+    "description": "Format a floating-point scalar as a decimal string in scientific notation.",
+    "parameters": {
+      "x": "Value to format.",
+      "precision": "Maximum number of digits to print. May be None if unique is True, but must be an integer if unique is False.",
+      "unique": "If True, use a digit-generation strategy which gives the shortest representation which uniquely identifies the floating-point number from other values of the same type, by judicious rounding.",
+      "trim": "Controls post-processing trimming of trailing digits, as follows: * 'k' : keep trailing zeros, keep decimal point (no trimming) * '.' : trim all trailing zeros, leave decimal point * '0' : trim all but the zero before the decimal point.",
+      "sign": "Whether to show the sign for positive values.",
+      "pad_left": "Pad the left side of the string with whitespace until at least that many characters are to the left of the decimal point.",
+      "exp_digits": "Pad the exponent with zeros until it contains at least this many digits. If omitted, the exponent will be at least 2 digits.",
+      "min_digits": "Minimum number of digits to print. This only has an effect for unique=True. In that case more digits than necessary to uniquely identify the value may be printed and rounded unbiased."
+    },
+    "returns": "string",
+    "note": "Provides control over rounding, trimming and padding. Uses and assumes IEEE unbiased rounding. Uses the \"Dragon4\" algorithm.",
+    "example": "import numpy as np\nprint(np.format_float_scientific(0.000125))",
+    "output": "1.25e-04"
+  },
+  "from_dlpack": {
+    "signature": "from_dlpack(x, /, *, device=None, copy=None)",
+    "description": "Create a NumPy array from an object implementing the __dlpack__ protocol. Generally, the returned NumPy array is a view of the input object. See [1]_ and [2]_ for more details.",
+    "parameters": {
+      "x": "A Python object that implements the __dlpack__ and __dlpack_device__ methods.",
+      "device": "Device on which to place the created array. Default: None. Must be \"cpu\" if passed which may allow importing an array that is not already CPU available.",
+      "copy": "Boolean indicating whether or not to copy the input."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.from_dlpack(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.from_dlpack(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fromfunction": {
+    "signature": "fromfunction(function, shape, *, dtype=..., like=None, **kwargs)",
+    "description": "Construct an array by executing a function over each coordinate.",
+    "parameters": {
+      "function": "The function is called once with N coordinate arrays as parameters, where N is the length of shape.",
+      "shape": "Shape of the coordinate arrays passed to function. The shape of the output is determined by the value returned by function and may be different from shape",
+      "dtype": "Data-type of the coordinate arrays passed to function. By default, dtype is float.",
+      "like": "Reference object to allow the creation of arrays which are not NumPy arrays.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "any",
+    "note": "The function is called once with one coordinate array for each dimension of shape instead of once per coordinate.",
+    "example": "import numpy as np\nprint(np.fromfunction(lambda i, j: i+j, (2, 3)))",
+    "output": "[[0. 1. 2.]\n [1. 2. 3.]]"
+  },
+  "frompyfunc": {
+    "signature": "frompyfunc(func, /, nin, nout, **kwargs)",
+    "description": "Takes an arbitrary Python function and returns a NumPy ufunc.",
+    "parameters": {
+      "func": "An arbitrary Python function.",
+      "nin": "The number of input arguments.",
+      "nout": "The number of objects returned by func.",
+      "identity": "The value to use for the ~numpy.ufunc.identity attribute of the resulting object.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ufunc",
+    "note": "Can be used, for example, to add broadcasting to a built-in Python function (see Examples section).",
+    "example": "import numpy as np\ndouble = np.frompyfunc(lambda x: x * 2, 1, 1)\nprint(double([1, 2, 3]))",
+    "output": "[2 4 6]",
+    "playground": {
+      "template": "import numpy as np\ndouble = np.frompyfunc(lambda x: x * 2, 1, 1)\nprint(double({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "get_include": {
+    "signature": "get_include()",
+    "description": "Return the directory that contains the NumPy \\*.h header files.",
+    "parameters": {},
+    "returns": "str",
+    "note": "Extension modules that need to compile against NumPy may need to use this function to locate the appropriate include directory.",
+    "example": "import numpy as np\nprint(np.get_include())"
+  },
+  "get_printoptions": {
+    "signature": "get_printoptions()",
+    "description": "Return the current print options.",
+    "parameters": {},
+    "returns": "dict",
+    "note": "These print options apply only to NumPy ndarrays, not to scalars.",
+    "example": "import numpy as np\nprint(np.get_printoptions())"
+  },
+  "getbufsize": {
+    "signature": "getbufsize()",
+    "description": "Return the size of the buffer used in ufuncs.",
+    "parameters": {},
+    "returns": "int",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.getbufsize())"
+  },
+  "geterr": {
+    "signature": "geterr()",
+    "description": "Get the current way of handling floating-point errors.",
+    "parameters": {},
+    "returns": "dict",
+    "note": "For complete documentation of the types of floating-point exceptions and treatment options, see seterr.",
+    "example": "import numpy as np\nprint(np.geterr())"
+  },
+  "geterrcall": {
+    "signature": "geterrcall()",
+    "description": "Return the current callback function used on floating-point errors.",
+    "parameters": {},
+    "returns": "callable, log instance or None",
+    "note": "When the error handling for a floating-point error (one of \"divide\", \"over\", \"under\", or \"invalid\") is set to 'call' or 'log', the function that is called or the log instance that is written to is returned by geterrcall.",
+    "example": "import numpy as np\nprint(np.geterrcall())"
+  },
+  "gradient": {
+    "signature": "gradient(f, *varargs, axis=None, edge_order=1)",
+    "description": "Return the gradient of an N-dimensional array.",
+    "parameters": {
+      "f": "An N-dimensional array containing samples of a scalar function.",
+      "varargs": "Spacing between f values.",
+      "edge_order": "Gradient is calculated using N-th order accurate differences at the boundaries. Default: 1.",
+      "axis": "Gradient is calculated only along the given axis or axes."
+    },
+    "returns": "ndarray or tuple of ndarray",
+    "note": "The gradient is computed using second order accurate central differences in the interior points and either first or second order accurate one-sides (forward or backwards) differences at the boundaries.",
+    "example": "import numpy as np\nprint(np.gradient(np.array([[4, 1], [1, 3]])))",
+    "output": "(array([[-3.,  2.],\n       [-3.,  2.]]), array([[-3., -3.],\n       [ 2.,  2.]]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.gradient(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "hamming": {
+    "signature": "hamming(M)",
+    "description": "Return the Hamming window.",
+    "parameters": {
+      "M": "Number of points in the output window. If zero or less, an empty array is returned."
+    },
+    "returns": "ndarray",
+    "note": "The Hamming window is a taper formed by using a weighted cosine.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.hamming(5))",
+    "output": "[0.08 0.54 1.   0.54 0.08]"
+  },
+  "hanning": {
+    "signature": "hanning(M)",
+    "description": "Return the Hanning window.",
+    "parameters": {
+      "M": "Number of points in the output window. If zero or less, an empty array is returned."
+    },
+    "returns": "ndarray, shape(M,)",
+    "note": "The Hanning window is a taper formed by using a weighted cosine.",
+    "example": "import numpy as np\nprint(np.hanning(5))",
+    "output": "[0.  0.5 1.  0.5 0. ]"
+  },
+  "histogram2d": {
+    "signature": "histogram2d(x, y, bins=10, range=None, density=None, weights=None)",
+    "description": "Compute the bi-dimensional histogram of two data samples.",
+    "parameters": {
+      "x": "An array containing the x coordinates of the points to be histogrammed.",
+      "y": "An array containing the y coordinates of the points to be histogrammed.",
+      "bins": "The bin specification: * If int, the number of bins for the two dimensions (nx=ny=bins).",
+      "range": "The leftmost and rightmost edges of the bins along each dimension (if not specified explicitly in the bins parameters): [[xmin, xmax], [ymin, ymax]].",
+      "density": "If False, the default, returns the number of samples in each bin. If True, returns the probability *density* function at the bin, bin_count / sample_count / bin_area.",
+      "weights": "An array of values w_i weighing each sample (x_i, y_i)."
+    },
+    "returns": "ndarray, shape(nx, ny)",
+    "note": "When density is True, then the returned histogram is the sample density, defined such that the sum over bins of the product bin_value * bin_area is 1.",
+    "example": "import numpy as np\nprint(np.histogram2d([1, 2, 3], [3, 2, 1]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.histogram2d({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "histogram_bin_edges": {
+    "signature": "histogram_bin_edges(a, bins=10, range=None, weights=None)",
+    "description": "Function to calculate only the edges of the bins used by the histogram function.",
+    "parameters": {
+      "a": "Input data. The histogram is computed over the flattened array.",
+      "bins": "If bins is an int, it defines the number of equal-width bins in the given range (10, by default).",
+      "range": "The lower and upper range of the bins.",
+      "weights": "An array of weights, of the same shape as a. Each value in a only contributes its associated weight towards the bin count (instead of 1). This is currently not used by any of the bin estimators, but may be in the future."
+    },
+    "returns": "array of dtype float",
+    "note": "Additionally, if the data is of integer dtype, then the binwidth will never be less than 1.",
+    "example": "import numpy as np\nprint(np.histogram_bin_edges(np.array([[4, 1], [1, 3]])))",
+    "output": "[1.  1.3 1.6 1.9 2.2 2.5 2.8 3.1 3.4 3.7 4. ]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.histogram_bin_edges(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "histogramdd": {
+    "signature": "histogramdd(sample, bins=10, range=None, density=None, weights=None)",
+    "description": "Compute the multidimensional histogram of some data.",
+    "parameters": {
+      "sample": "The data to be histogrammed.",
+      "bins": "The bin specification: * A sequence of arrays describing the monotonically increasing bin edges along each dimension.",
+      "range": "A sequence of length D, each an optional (lower, upper) tuple giving the outer bin edges to be used if the edges are not given explicitly in bins.",
+      "density": "If False, the default, returns the number of samples in each bin. If True, returns the probability *density* function at the bin, bin_count / sample_count / bin_volume.",
+      "weights": "An array of values w_i weighing each sample (x_i, y_i, z_i, ...)."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.histogramdd(np.array([[4, 1], [1, 3]])))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.histogramdd(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "hsplit": {
+    "signature": "hsplit(ary, indices_or_sections)",
+    "description": "Split an array into multiple sub-arrays horizontally (column-wise).",
+    "parameters": {
+      "ary": "Ary argument for hsplit.",
+      "indices_or_sections": "Indices or sections argument for hsplit."
+    },
+    "returns": "list of arrays",
+    "note": "Please refer to the split documentation. hsplit is equivalent to split with axis=1, the array is always split along the second axis except for 1-D arrays, where it is split at axis=0.",
+    "example": "import numpy as np\nprint(np.hsplit(np.array([[4, 1], [1, 3]]), 2))",
+    "output": "[array([[4],\n       [1]]), array([[1],\n       [3]])]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.hsplit(np.array({{matrix}}), 2))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "i0": {
+    "signature": "i0(x)",
+    "description": "Modified Bessel function of the first kind, order 0.",
+    "parameters": {
+      "x": "Argument of the Bessel function."
+    },
+    "returns": "ndarray, shape = x.shape, dtype = float",
+    "note": "Usually denoted I_0.",
+    "example": "import numpy as np\nprint(np.i0(np.array([[4, 1], [1, 3]])))",
+    "output": "[[11.30192195  1.26606588]\n [ 1.26606588  4.88079259]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.i0(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "imag": {
+    "signature": "imag(val)",
+    "description": "Return the imaginary part of the complex argument.",
+    "parameters": {
+      "val": "Input array."
+    },
+    "returns": "ndarray or scalar",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.imag(np.array([[4, 1], [1, 3]])))",
+    "output": "[[0 0]\n [0 0]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.imag(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "indices": {
+    "signature": "indices(dimensions, dtype=..., sparse=False)",
+    "description": "Return an array representing the indices of a grid.",
+    "parameters": {
+      "dimensions": "The shape of the grid.",
+      "dtype": "Data type of the result.",
+      "sparse": "Return a sparse representation of the grid instead of a dense representation. Default is False."
+    },
+    "returns": "one ndarray or tuple of ndarrays",
+    "note": "Compute an array where the subarrays contain index values 0, 1, ... varying only along the corresponding axis.",
+    "example": "import numpy as np\nprint(np.indices((2, 3)))",
+    "output": "[[[0 0 0]\n  [1 1 1]]\n\n [[0 1 2]\n  [0 1 2]]]"
+  },
+  "info": {
+    "signature": "info(object=None, maxwidth=76, output=None, toplevel='numpy')",
+    "description": "Get help information for an array, function, class, or module.",
+    "parameters": {
+      "object": "Input object or name to get information about.",
+      "maxwidth": "Printing width.",
+      "output": "File like object that the output is written to, default is None, in which case sys.stdout will be used. The object has to be opened in 'w' or 'a' mode.",
+      "toplevel": "Start search at this level."
+    },
+    "returns": "None",
+    "note": "When used interactively with an object, np.info(obj) is equivalent to help(obj) on the Python prompt or obj? on the IPython prompt.",
+    "example": "import numpy as np\nnp.info(np.arange)"
+  },
+  "inner": {
+    "signature": "inner(a, b, /)",
+    "description": "Inner product of two arrays.",
+    "parameters": {
+      "a": "If a and b are nonscalar, their last dimensions must match.",
+      "b": "If a and b are nonscalar, their last dimensions must match."
+    },
+    "returns": "ndarray",
+    "note": "Ordinary inner product of vectors for 1-D arrays (without complex conjugation), in higher dimensions a sum product over the last axes.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.inner([1, 2, 3], [3, 2, 1]))",
+    "output": "10",
+    "playground": {
+      "template": "import numpy as np\nprint(np.inner({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "insert": {
+    "signature": "insert(arr, obj, values, axis=None)",
+    "description": "Insert values along the given axis before the given indices.",
+    "parameters": {
+      "arr": "Input array.",
+      "obj": "Object that defines the index or indices before which values is inserted.",
+      "values": "Values to insert into arr. If the type of values is different from that of arr, values is converted to the type of arr. values should be shaped so that arr[...,obj,...] = values is legal.",
+      "axis": "Axis along which to insert values. If axis is None then arr is flattened first."
+    },
+    "returns": "ndarray",
+    "note": "Note that for higher dimensional inserts obj=0 behaves very different from obj=[0] just like arr[:,0,:] = values is different from arr[:,[0],:] = values.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.insert([1, 2, 3], 1, 9))",
+    "output": "[1 9 2 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.insert({{values}}, 1, 9))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "interp": {
+    "signature": "interp(x, xp, fp, left=None, right=None, period=None)",
+    "description": "One-dimensional linear interpolation for monotonically increasing sample points.",
+    "parameters": {
+      "x": "The x-coordinates at which to evaluate the interpolated values.",
+      "xp": "The x-coordinates of the data points, must be increasing if argument period is not specified. Otherwise, xp is internally sorted after normalizing the periodic boundaries with xp = xp % period.",
+      "fp": "The y-coordinates of the data points, same length as xp.",
+      "left": "Value to return for x < xp[0], default is fp[0].",
+      "right": "Value to return for x > xp[-1], default is fp[-1].",
+      "period": "A period for the x-coordinates. This parameter allows the proper interpolation of angular x-coordinates. Parameters left and right are ignored if period is specified."
+    },
+    "returns": "float or complex (corresponding to fp) or ndarray",
+    "note": "Returns the one-dimensional piecewise linear interpolant to a function with given discrete data points (xp, fp), evaluated at x.",
+    "example": "import numpy as np\nprint(np.interp(1.5, [1, 2], [10, 20]))",
+    "output": "15.0"
+  },
+  "intersect1d": {
+    "signature": "intersect1d(ar1, ar2, assume_unique=False, return_indices=False)",
+    "description": "Find the intersection of two arrays.",
+    "parameters": {
+      "ar1": "Input arrays. Will be flattened if not already 1D.",
+      "ar2": "Input arrays. Will be flattened if not already 1D.",
+      "assume_unique": "If True, the input arrays are both assumed to be unique, which can speed up the calculation. If True but ar1 or ar2 are not unique, incorrect results and out-of-bounds indices could result. Default is False.",
+      "return_indices": "If True, the indices which correspond to the intersection of the two arrays are returned. The first instance of a value is used if there are multiple. Default is False."
+    },
+    "returns": "ndarray",
+    "note": "Return the sorted, unique values that are in both of the input arrays.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.intersect1d([1, 2, 3], [3, 2, 1]))",
+    "output": "[1 2 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.intersect1d({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "is_busday": {
+    "signature": "is_busday(dates, weekmask='1111100', holidays=None, busdaycal=None, out=None)",
+    "description": "Calculates which of the given dates are valid days, and which are not.",
+    "parameters": {
+      "dates": "The array of dates to process.",
+      "weekmask": "A seven-element array indicating which of Monday through Sunday are valid days.",
+      "holidays": "An array of dates to consider as invalid dates. They may be specified in any order, and NaT (not-a-time) dates are ignored. This list is saved in a normalized form that is suited for fast calculations of valid days.",
+      "busdaycal": "A busdaycalendar object which specifies the valid days. If this parameter is provided, neither weekmask nor holidays may be provided.",
+      "out": "If provided, this array is filled with the result."
+    },
+    "returns": "array of bool",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "example": "import numpy as np\nprint(np.is_busday(\"2025-01-01\"))",
+    "output": "True"
+  },
+  "iscomplex": {
+    "signature": "iscomplex(x)",
+    "description": "Returns a bool array, where True if input element is complex.",
+    "parameters": {
+      "x": "Input array."
+    },
+    "returns": "ndarray of bools",
+    "note": "What is tested is whether the input has a non-zero imaginary part, not if the input type is complex.",
+    "example": "import numpy as np\nprint(np.iscomplex(np.array([[4, 1], [1, 3]])))",
+    "output": "[[False False]\n [False False]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.iscomplex(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "iscomplexobj": {
+    "signature": "iscomplexobj(x)",
+    "description": "Check for a complex type or an array of complex numbers.",
+    "parameters": {
+      "x": "The input can be of any type and shape."
+    },
+    "returns": "bool",
+    "note": "The type of the input is checked, not the value. Even if the input has an imaginary part equal to zero, iscomplexobj evaluates to True.",
+    "example": "import numpy as np\nprint(np.iscomplexobj(np.array([[4, 1], [1, 3]])))",
+    "output": "False",
+    "playground": {
+      "template": "import numpy as np\nprint(np.iscomplexobj(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "isdtype": {
+    "signature": "isdtype(dtype, kind)",
+    "description": "Determine if a provided dtype is of a specified data type kind.",
+    "parameters": {
+      "dtype": "The input dtype.",
+      "kind": "The supported strings kinds are: * 'bool' : boolean DType * 'signed integer' : signed integer data types * 'unsigned integer' : unsigned integer data types * 'integral' : integer data types * 'real floating' : real-valued…"
+    },
+    "returns": "bool",
+    "note": "After normalization of the input arguments, this function is equivalent to isinstance(dtype, np.dtypes.<kind>).",
+    "example": "import numpy as np\nprint(np.isdtype(np.dtype(\"int32\"), \"integral\"))",
+    "output": "True"
+  },
+  "isfortran": {
+    "signature": "isfortran(a)",
+    "description": "Check if the array is Fortran contiguous but *not* C contiguous.",
+    "parameters": {
+      "a": "Input array."
+    },
+    "returns": "bool",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.isfortran(np.array([[4, 1], [1, 3]])))",
+    "output": "False",
+    "playground": {
+      "template": "import numpy as np\nprint(np.isfortran(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "isin": {
+    "signature": "isin(element, test_elements, assume_unique=False, invert=False, *, kind=None)",
+    "description": "Calculates element in test_elements, broadcasting over element only. Returns a boolean array of the same shape as element that is True where an element of element is in test_elements and False otherwise.",
+    "parameters": {
+      "element": "Input array.",
+      "test_elements": "The values against which to test each value of element. This argument is flattened if it is an array or array_like. See notes for behavior with non-array-like parameters.",
+      "assume_unique": "If True, the input arrays are both assumed to be unique, which can speed up the calculation. Default is False.",
+      "invert": "If True, the values in the returned array are inverted, as if calculating element not in test_elements. Default is False. np.isin(a, b, invert=True) is equivalent to (but faster than) np.invert(np.isin(a, b)).",
+      "kind": "The algorithm to use."
+    },
+    "returns": "ndarray, bool",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.isin([1, 2, 3], [3, 2, 1]))",
+    "output": "[ True  True  True]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.isin({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "isneginf": {
+    "signature": "isneginf(x, out=None)",
+    "description": "Test element-wise for negative infinity, return result as bool array.",
+    "parameters": {
+      "x": "The input array.",
+      "out": "A location into which the result is stored. If provided, it must have a shape that the input broadcasts to. If not provided or None, a freshly-allocated boolean array is returned."
+    },
+    "returns": "ndarray",
+    "note": "NumPy uses the IEEE Standard for Binary Floating-Point for Arithmetic (IEEE 754).",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.isneginf(np.array([[4, 1], [1, 3]])))",
+    "output": "[[False False]\n [False False]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.isneginf(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "isposinf": {
+    "signature": "isposinf(x, out=None)",
+    "description": "Test element-wise for positive infinity, return result as bool array.",
+    "parameters": {
+      "x": "The input array.",
+      "out": "A location into which the result is stored. If provided, it must have a shape that the input broadcasts to. If not provided or None, a freshly-allocated boolean array is returned."
+    },
+    "returns": "ndarray",
+    "note": "NumPy uses the IEEE Standard for Binary Floating-Point for Arithmetic (IEEE 754).",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.isposinf(np.array([[4, 1], [1, 3]])))",
+    "output": "[[False False]\n [False False]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.isposinf(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "isreal": {
+    "signature": "isreal(x)",
+    "description": "Returns a bool array, where True if input element is real.",
+    "parameters": {
+      "x": "Input array."
+    },
+    "returns": "ndarray, bool",
+    "note": "If element has complex type with zero imaginary part, the return value for that element is True.",
+    "example": "import numpy as np\nprint(np.isreal(np.array([[4, 1], [1, 3]])))",
+    "output": "[[ True  True]\n [ True  True]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.isreal(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "isrealobj": {
+    "signature": "isrealobj(x)",
+    "description": "Return True if x is a not complex type or an array of complex numbers.",
+    "parameters": {
+      "x": "The input can be of any type and shape."
+    },
+    "returns": "bool",
+    "note": "The type of the input is checked, not the value. So even if the input has an imaginary part equal to zero, isrealobj evaluates to False if the data type is complex.",
+    "example": "import numpy as np\nprint(np.isrealobj(np.array([[4, 1], [1, 3]])))",
+    "output": "True",
+    "playground": {
+      "template": "import numpy as np\nprint(np.isrealobj(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "isscalar": {
+    "signature": "isscalar(element)",
+    "description": "Returns True if the type of element is a scalar type.",
+    "parameters": {
+      "element": "Input argument, can be of any type and shape."
+    },
+    "returns": "bool",
+    "note": "If you need a stricter way to identify a *numerical* scalar, use isinstance(x, numbers.Number), as that returns False for most non-numerical elements such as strings.",
+    "example": "import numpy as np\nprint(np.isscalar(np.array([[4, 1], [1, 3]])))",
+    "output": "False",
+    "playground": {
+      "template": "import numpy as np\nprint(np.isscalar(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "issubdtype": {
+    "signature": "issubdtype(arg1, arg2)",
+    "description": "Returns True if first argument is a typecode lower/equal in type hierarchy.",
+    "parameters": {
+      "arg1": "dtype or object coercible to one",
+      "arg2": "dtype or object coercible to one"
+    },
+    "returns": "bool",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.issubdtype(np.int32, np.integer))",
+    "output": "True"
+  },
+  "iterable": {
+    "signature": "iterable(y)",
+    "description": "Check whether or not an object can be iterated over.",
+    "parameters": {
+      "y": "Input object."
+    },
+    "returns": "bool",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.iterable(np.array([[4, 1], [1, 3]])))",
+    "output": "True",
+    "playground": {
+      "template": "import numpy as np\nprint(np.iterable(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "ix_": {
+    "signature": "ix_(args)",
+    "description": "Construct an open mesh from multiple sequences.",
+    "parameters": {
+      "args": "Each sequence should be of integer or boolean type. Boolean sequences will be interpreted as boolean masks for the corresponding dimension (equivalent to passing in np.nonzero(boolean_sequence))."
+    },
+    "returns": "tuple of ndarrays",
+    "note": "This function takes N 1-D sequences and returns N outputs with N dimensions each, such that the shape is 1 in all but one dimension and the dimension with the non-unit shape value cycles through all N dimensions.",
+    "example": "import numpy as np\nprint(np.ix_([1, 2, 3], [3, 2, 1]))",
+    "output": "(array([[1],\n       [2],\n       [3]]), array([[3, 2, 1]]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.ix_({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "kaiser": {
+    "signature": "kaiser(M, beta)",
+    "description": "Return the Kaiser window.",
+    "parameters": {
+      "M": "Number of points in the output window. If zero or less, an empty array is returned.",
+      "beta": "Shape parameter for window."
+    },
+    "returns": "array",
+    "note": "The Kaiser window is a taper formed by using a Bessel function.",
+    "example": "import numpy as np\nprint(np.kaiser(5, 2))",
+    "output": "[0.43867628 0.83476143 1.         0.83476143 0.43867628]"
+  },
+  "kron": {
+    "signature": "kron(a, b)",
+    "description": "Kronecker product of two arrays.",
+    "parameters": {
+      "a": "array_like",
+      "b": "array_like"
+    },
+    "returns": "ndarray",
+    "note": "Computes the Kronecker product, a composite array made of blocks of the second array scaled by the first.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.kron([1, 2, 3], [3, 2, 1]))",
+    "output": "[3 2 1 6 4 2 9 6 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.kron({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "lexsort": {
+    "signature": "lexsort(keys, axis=-1)",
+    "description": "Perform an indirect stable sort using a sequence of keys.",
+    "parameters": {
+      "keys": "The k keys to be sorted. The *last* key (e.g, the last row if keys is a 2D array) is the primary sort key. Each element of keys along the zeroth axis must be an array-like object of the same shape.",
+      "axis": "Axis to be indirectly sorted. By default, sort over the last axis of each sequence. Separate slices along axis sorted over independently; see last example."
+    },
+    "returns": "(m, n, ...) ndarray of ints",
+    "note": "Given multiple sorting keys, lexsort returns an array of integer indices that describes the sort order by multiple keys.",
+    "example": "import numpy as np\nprint(np.lexsort(([1, 2, 3], [3, 2, 1])))",
+    "output": "[2 1 0]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.lexsort(({{values}}, {{other}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "mask_indices": {
+    "signature": "mask_indices(n, mask_func, k=0)",
+    "description": "Return the indices to access (n, n) arrays, given a masking function.",
+    "parameters": {
+      "n": "The returned indices will be valid to access arrays of shape (n, n).",
+      "mask_func": "A function whose call signature is similar to that of triu, tril. That is, mask_func(x, k) returns a boolean array, shaped like x. k is an optional argument to the function.",
+      "k": "An optional argument which is passed through to mask_func. Functions like triu, tril take a second argument that is interpreted as an offset."
+    },
+    "returns": "tuple of arrays.",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.mask_indices(3, np.triu))",
+    "output": "(array([0, 0, 0, 1, 1, 2]), array([0, 1, 2, 1, 2, 2]))"
+  },
+  "matrix_transpose": {
+    "signature": "matrix_transpose(x, /)",
+    "description": "Transposes a matrix (or a stack of matrices) x.",
+    "parameters": {
+      "x": "Input array having shape (..., M, N) and whose two innermost dimensions form MxN matrices."
+    },
+    "returns": "ndarray",
+    "note": "This function is Array API compatible.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.matrix_transpose(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.matrix_transpose(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "may_share_memory": {
+    "signature": "may_share_memory(a, b, /, max_work=0)",
+    "description": "Determine if two arrays might share memory",
+    "parameters": {
+      "a": "Input arrays",
+      "b": "Input arrays",
+      "max_work": "Effort to spend on solving the overlap problem. See shares_memory for details. Default for may_share_memory is to do a bounds check."
+    },
+    "returns": "bool",
+    "note": "A return of True does not necessarily mean that the two arrays share any element. It just means that they *might*.",
+    "example": "import numpy as np\nprint(np.may_share_memory(np.array([[4, 1], [1, 3]]), np.array([[4, 1], [1, 3]]).copy()))",
+    "output": "False",
+    "playground": {
+      "template": "import numpy as np\nprint(np.may_share_memory(np.array({{matrix}}), np.array({{matrix}}).copy()))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "min_scalar_type": {
+    "signature": "min_scalar_type(a, /)",
+    "description": "For scalar a, returns the data type with the smallest size and smallest scalar kind which can hold its value. For non-scalar array a, returns the vector's dtype unmodified.",
+    "parameters": {
+      "a": "The value whose minimal data type is to be found."
+    },
+    "returns": "dtype",
+    "note": "Floating point values are not demoted to integers, and complex values are not demoted to floats.",
+    "example": "import numpy as np\nprint(np.min_scalar_type(42))",
+    "output": "uint8"
+  },
+  "minmax": {
+    "signature": "minmax(a, axis=None, out=None, keepdims=..., initial=..., where=...)",
+    "description": "Return the minimum and maximum of an array or along an axis.",
+    "parameters": {
+      "a": "Input data.",
+      "axis": "Axis or axes along which to operate. By default, flattened input is used. If this is a tuple of ints, the reduction is performed over multiple axes, instead of a single axis or all the axes as before.",
+      "out": "A tuple (min, max) of two arrays in which to place the result. Must be of the same shape and buffer length as the expected output. See ufuncs-output-type for more details.",
+      "keepdims": "If this is set to True, the axes which are reduced are left in the result as dimensions with size one. With this option, the result will broadcast correctly against the input array.",
+      "initial": "If a tuple, the first entry is the maximum value for the minimum result and the second entry is the minimum value for the maximum result.",
+      "where": "Elements to compare for the minimum and maximum. See ~numpy.ufunc.reduce for details."
+    },
+    "returns": "tuple of ndarray or scalar",
+    "note": "This is equivalent to (np.min(a, ...), np.max(a, ...)) but computes both the minimum and the maximum in a single pass over a.",
+    "example": "import numpy as np\nprint(np.minmax(np.array([[4, 1], [1, 3]])))",
+    "output": "(np.int64(1), np.int64(4))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.minmax(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "mintypecode": {
+    "signature": "mintypecode(typechars, typeset='GDFgdf', default='d')",
+    "description": "Return the character for the minimum-size type to which given types can be safely cast.",
+    "parameters": {
+      "typechars": "If a list of strings, each string should represent a dtype. If array_like, the character representation of the array dtype is used.",
+      "typeset": "The set of characters that the returned character is chosen from. The default set is 'GDFgdf'.",
+      "default": "The default character, this is returned if none of the characters in typechars matches a character in typeset."
+    },
+    "returns": "str",
+    "note": "The returned type character must represent the smallest size dtype such that an array of the returned type can handle the data from an array of all types in typechars (or if typechars is an array, then its dtype.char).",
+    "example": "import numpy as np\nprint(np.mintypecode(\"ifd\"))",
+    "output": "d"
+  },
+  "ndim": {
+    "signature": "ndim(a)",
+    "description": "Return the number of dimensions of an array.",
+    "parameters": {
+      "a": "Input array. If it is not already an ndarray, a conversion is attempted."
+    },
+    "returns": "int",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.ndim(np.array([[4, 1], [1, 3]])))",
+    "output": "2",
+    "playground": {
+      "template": "import numpy as np\nprint(np.ndim(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "nested_iters": {
+    "signature": "nested_iters(op, axes, flags=None, op_flags=None, op_dtypes=None, order='K', casting='safe', buffersize=0)",
+    "description": "Create nditers for use in nested loops",
+    "parameters": {
+      "op": "The array(s) to iterate over.",
+      "axes": "Each item is used as an \"op_axes\" argument to an nditer",
+      "flags": "See nditer parameters of the same name",
+      "op_flags": "See nditer parameters of the same name",
+      "op_dtypes": "See nditer parameters of the same name",
+      "order": "See nditer parameters of the same name",
+      "casting": "See nditer parameters of the same name",
+      "buffersize": "Buffersize argument for nested_iters."
+    },
+    "returns": "tuple of nditer",
+    "note": "Create a tuple of nditer objects which iterate in nested loops over different axes of the op argument.",
+    "example": "import numpy as np\nprint(np.nested_iters(np.array([[4, 1], [1, 3]]), [[0], [1]]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.nested_iters(np.array({{matrix}}), [[0], [1]]))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "packbits": {
+    "signature": "packbits(a, /, axis=None, bitorder='big')",
+    "description": "Packs the elements of a binary-valued array into bits in a uint8 array.",
+    "parameters": {
+      "a": "An array of integers or booleans whose elements should be packed to bits.",
+      "axis": "The dimension over which bit-packing is done. None implies packing the flattened array.",
+      "bitorder": "The order of the input bits. 'big' will mimic bin(val), [0, 0, 0, 0, 0, 0, 1, 1] => 3 = 0b00000011, 'little' will reverse the order so [1, 1, 0, 0, 0, 0, 0, 0] => 3. Defaults to 'big'."
+    },
+    "returns": "ndarray",
+    "note": "The result is padded to full bytes by inserting zero bits at the end.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.packbits([1, 0, -1]))",
+    "output": "[160]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.packbits({{coeff}}))",
+      "inputs": [
+        {
+          "name": "coeff",
+          "label": "Coefficients",
+          "type": "array",
+          "default": [
+            1,
+            0,
+            -1
+          ]
+        }
+      ]
+    }
+  },
+  "partition": {
+    "signature": "partition(a, kth, axis=-1, kind=..., order=None, descending=...)",
+    "description": "Return a partitioned copy of an array.",
+    "parameters": {
+      "a": "Array to be sorted.",
+      "kth": "Element index to partition by.",
+      "axis": "Axis along which to sort. If None, the array is flattened before sorting. The default is -1, which sorts along the last axis.",
+      "kind": "NumPy currently offers only one selection algorithm, 'introselect', and this parameter provides no additional functionality. Default is None.",
+      "order": "When a is an array with fields defined, this argument specifies which fields to compare first, second, etc.",
+      "descending": "Sort order."
+    },
+    "returns": "ndarray",
+    "note": "All the partition algorithms make temporary copies of the data when partitioning along any but the last axis.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.partition([1, 2, 3], 1))",
+    "output": "[1 2 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.partition({{values}}, 1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "permute_dims": {
+    "signature": "permute_dims(a, axes=None)",
+    "description": "Returns an array with axes transposed.",
+    "parameters": {
+      "a": "Input array.",
+      "axes": "If specified, it must be a tuple or list which contains a permutation of [0, 1, ..., N-1] where N is the number of axes of a."
+    },
+    "returns": "ndarray",
+    "note": "Use transpose(a, argsort(axes)) to invert the transposition of tensors when using the axes keyword argument.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.permute_dims(np.array([[4, 1], [1, 3]]), (1, 0)))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.permute_dims(np.array({{matrix}}), (1, 0)))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "piecewise": {
+    "signature": "piecewise(x, condlist, funclist, *args, **kw)",
+    "description": "Evaluate a piecewise-defined function.",
+    "parameters": {
+      "x": "The input domain.",
+      "condlist": "Each boolean array corresponds to a function in funclist.",
+      "funclist": "Each function is evaluated over x wherever its corresponding condition is True.",
+      "args": "Any further arguments given to piecewise are passed to the functions upon execution, i.e., if called piecewise(..., ..., 1, 'a'), then each function is called as f(x, 1, 'a').",
+      "kw": "Keyword arguments used in calling piecewise are passed to the functions upon execution, i.e., if called piecewise(..., ..., alpha=1), then each function is called as f(x, alpha=1)."
+    },
+    "returns": "ndarray",
+    "note": "Given a set of conditions and corresponding functions, evaluate each function on the input data wherever its condition is true.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.piecewise(np.arange(4), [np.arange(4) < 2], [0, 1]))",
+    "output": "[0 0 1 1]"
+  },
+  "place": {
+    "signature": "place(arr, mask, vals)",
+    "description": "Change elements of an array based on conditional and input values.",
+    "parameters": {
+      "arr": "Array to put data into.",
+      "mask": "Boolean mask array. Must have the same size as arr.",
+      "vals": "Values to put into arr."
+    },
+    "returns": "None",
+    "note": "Similar to np.copyto(arr, vals, where=mask), the difference is that place uses the first N elements of vals, where N is the number of True values in mask, while copyto uses the elements where mask is True.",
+    "example": "import numpy as np\nx = np.array([[4, 1], [1, 3]])\nnp.place(x, x > 2, [0])\nprint(x)",
+    "output": "[[0 1]\n [1 0]]",
+    "playground": {
+      "template": "import numpy as np\nx = np.array({{matrix}})\nnp.place(x, x > 2, [0])\nprint(x)",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "mutates": true
+  },
+  "printoptions": {
+    "signature": "printoptions(**kwargs)",
+    "description": "Context manager for setting print options.",
+    "parameters": {
+      "kwargs": "Temporary display settings such as precision, suppress and linewidth."
+    },
+    "returns": "context manager",
+    "note": "Set print options for the scope of the with block, and restore the old options at the end. See set_printoptions for the full description of available options.",
+    "example": "import numpy as np\nwith np.printoptions(precision=2):\n    print(np.array([1.2345]))",
+    "output": "[1.23]"
+  },
+  "promote_types": {
+    "signature": "promote_types(type1, type2, /)",
+    "description": "Returns the data type with the smallest size and smallest scalar kind to which both type1 and type2 may be safely cast.",
+    "parameters": {
+      "type1": "First data type.",
+      "type2": "Second data type."
+    },
+    "returns": "dtype",
+    "note": "This function is symmetric, but rarely associative.",
+    "example": "import numpy as np\nprint(np.promote_types(np.int32, np.float32))",
+    "output": "float64"
+  },
+  "ptp": {
+    "signature": "ptp(a, axis=None, out=None, keepdims=...)",
+    "description": "Range of values (maximum - minimum) along an axis.",
+    "parameters": {
+      "a": "Input values.",
+      "axis": "Axis along which to find the peaks.",
+      "out": "Alternative output array in which to place the result. It must have the same shape and buffer length as the expected output, but the type of the output values will be cast if necessary.",
+      "keepdims": "If this is set to True, the axes which are reduced are left in the result as dimensions with size one. With this option, the result will broadcast correctly against the input array."
+    },
+    "returns": "ndarray or scalar",
+    "note": "The name of the function comes from the acronym for 'peak to peak'.",
+    "example": "import numpy as np\nprint(np.ptp(np.array([[4, 1], [1, 3]])))",
+    "output": "3",
+    "playground": {
+      "template": "import numpy as np\nprint(np.ptp(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "put": {
+    "signature": "put(a, ind, v, mode='raise')",
+    "description": "Replaces specified elements of an array with given values.",
+    "parameters": {
+      "a": "Target array.",
+      "ind": "Target indices, interpreted as integers.",
+      "v": "Values to place in a at target indices. If v is shorter than ind it will be repeated as necessary.",
+      "mode": "Specifies how out-of-bounds indices will behave."
+    },
+    "returns": "None",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nx = np.array([[4, 1], [1, 3]])\nnp.put(x, [0, 1], 7)\nprint(x)",
+    "output": "[[7 7]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nx = np.array({{matrix}})\nnp.put(x, [0, 1], 7)\nprint(x)",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "mutates": true
+  },
+  "put_along_axis": {
+    "signature": "put_along_axis(arr, indices, values, axis)",
+    "description": "Put values into the destination array by matching 1d index and data slices.",
+    "parameters": {
+      "arr": "Destination array.",
+      "indices": "Indices to change along each 1d slice of arr. This must match the dimension of arr, but dimensions in Ni and Nj may be 1 to broadcast against arr.",
+      "values": "values to insert at those indices. Its shape and dimension are broadcast to match that of indices.",
+      "axis": "The axis to take 1d slices along. If axis is None, the destination array is treated as if a flattened 1d view had been created of it."
+    },
+    "returns": "None",
+    "note": "This iterates over matching 1d slices oriented along the specified axis in the index and data arrays, and uses the former to place values into the latter. These slices can be different lengths.",
+    "example": "import numpy as np\nx = np.array([[4, 1], [1, 3]])\nnp.put_along_axis(x, np.array([[0], [1]]), 7, axis=1)\nprint(x)",
+    "output": "[[7 1]\n [1 7]]",
+    "playground": {
+      "template": "import numpy as np\nx = np.array({{matrix}})\nnp.put_along_axis(x, np.array([[0], [1]]), 7, axis=1)\nprint(x)",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "mutates": true
+  },
+  "putmask": {
+    "signature": "putmask(a, /, mask, values)",
+    "description": "Changes elements of an array based on conditional and input values.",
+    "parameters": {
+      "a": "Target array.",
+      "mask": "Boolean mask array. It has to be the same shape as a.",
+      "values": "Values to put into a where mask is True. If values is smaller than a it will be repeated."
+    },
+    "returns": "None",
+    "note": "Sets a.flat[n] = values[n] for each n where mask.flat[n]==True.",
+    "example": "import numpy as np\nx = np.array([[4, 1], [1, 3]])\nnp.putmask(x, x > 2, 0)\nprint(x)",
+    "output": "[[0 1]\n [1 0]]",
+    "playground": {
+      "template": "import numpy as np\nx = np.array({{matrix}})\nnp.putmask(x, x > 2, 0)\nprint(x)",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "mutates": true
+  },
+  "ravel_multi_index": {
+    "signature": "ravel_multi_index(multi_index, dims, mode='raise', order='C')",
+    "description": "Converts a tuple of index arrays into an array of flat indices, applying boundary modes to the multi-index.",
+    "parameters": {
+      "multi_index": "A tuple of integer arrays, one array for each dimension.",
+      "dims": "The shape of array into which the indices from multi_index apply.",
+      "mode": "Specifies how out-of-bounds indices are handled.",
+      "order": "Determines whether the multi-index should be viewed as indexing in row-major (C-style) or column-major (Fortran-style) order."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.ravel_multi_index(([0, 1], [1, 0]), (2, 2)))",
+    "output": "[1 2]"
+  },
+  "real": {
+    "signature": "real(val)",
+    "description": "Return the real part of the complex argument.",
+    "parameters": {
+      "val": "Input array."
+    },
+    "returns": "ndarray or scalar",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.real(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.real(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "real_if_close": {
+    "signature": "real_if_close(a, tol=100)",
+    "description": "If input is complex with all imaginary parts close to zero, return real parts.",
+    "parameters": {
+      "a": "Input array.",
+      "tol": "Tolerance in machine epsilons for the complex part of the elements in the array. If the tolerance is <=1, then the absolute tolerance is used."
+    },
+    "returns": "ndarray",
+    "note": "Machine epsilon varies from machine to machine and between data types but Python floats on most platforms have a machine epsilon equal to 2.2204460492503131e-16.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.real_if_close(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.real_if_close(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "require": {
+    "signature": "require(a, dtype=None, requirements=None, *, like=None)",
+    "description": "Return an ndarray of the provided type that satisfies requirements.",
+    "parameters": {
+      "a": "The object to be converted to a type-and-requirement-satisfying array.",
+      "dtype": "The required data-type. If None preserve the current dtype. If your application requires the data to be in native byteorder, include a byteorder specification as a part of the dtype specification.",
+      "requirements": "The requirements list can be any of the following * 'F_CONTIGUOUS' ('F') - ensure a Fortran-contiguous array * 'C_CONTIGUOUS' ('C') - ensure a C-contiguous array * 'ALIGNED' ('A') - ensure a data-type aligned array * 'WRITEABLE' ('W')…",
+      "like": "Reference object to allow the creation of arrays which are not NumPy arrays."
+    },
+    "returns": "ndarray",
+    "note": "This function is useful to be sure that an array with the correct flags is returned for passing to compiled code (perhaps through ctypes).",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.require(np.array([[4, 1], [1, 3]]), requirements=[\"C\"]))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.require(np.array({{matrix}}), requirements=[\"C\"]))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "resize": {
+    "signature": "resize(a, new_shape)",
+    "description": "Return a new array with the specified shape.",
+    "parameters": {
+      "a": "Array to be resized.",
+      "new_shape": "Shape of resized array."
+    },
+    "returns": "ndarray",
+    "note": "If the new array is larger than the original array, then the new array is filled with repeated copies of a.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.resize([1, 2, 3], 1))",
+    "output": "[1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.resize({{values}}, 1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "result_type": {
+    "signature": "result_type(*arrays_and_dtypes)",
+    "description": "Returns the type that results from applying the NumPy type promotion <arrays.promotion> rules to the arguments.",
+    "parameters": {
+      "arrays_and_dtypes": "The operands of some operation whose result type is needed."
+    },
+    "returns": "dtype",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.result_type(np.int16, np.float32))",
+    "output": "float32"
+  },
+  "rollaxis": {
+    "signature": "rollaxis(a, axis, start=0)",
+    "description": "Roll the specified axis backwards, until it lies in a given position.",
+    "parameters": {
+      "a": "Input array.",
+      "axis": "The axis to be rolled. The positions of the other axes do not change relative to one another.",
+      "start": "When start <= axis, the axis is rolled back until it lies in this position."
+    },
+    "returns": "ndarray",
+    "note": "This function continues to be supported for backward compatibility, but you should prefer moveaxis. The moveaxis function was added in NumPy 1.11.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.rollaxis(np.array([[4, 1], [1, 3]]), 1))",
+    "output": "[[4 1]\n [1 3]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.rollaxis(np.array({{matrix}}), 1))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "roots": {
+    "signature": "roots(p)",
+    "description": "Return the roots of a polynomial with coefficients given in p.",
+    "parameters": {
+      "p": "Rank-1 array of polynomial coefficients."
+    },
+    "returns": "ndarray",
+    "note": "The algorithm relies on computing the eigenvalues of the companion matrix [1]_.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.roots([1, 0, -1]))",
+    "output": "[-1.  1.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.roots({{coeff}}))",
+      "inputs": [
+        {
+          "name": "coeff",
+          "label": "Coefficients",
+          "type": "array",
+          "default": [
+            1,
+            0,
+            -1
+          ]
+        }
+      ]
+    }
+  },
+  "rot90": {
+    "signature": "rot90(m, k=1, axes=(0, 1))",
+    "description": "Rotate an array by 90 degrees in the plane specified by axes.",
+    "parameters": {
+      "m": "Array of two or more dimensions.",
+      "k": "Number of times the array is rotated by 90 degrees.",
+      "axes": "The array is rotated in the plane defined by the axes. Axes must be different.",
+      "1": "1 argument for rot90."
+    },
+    "returns": "ndarray",
+    "note": "Rotation direction is from the first towards the second axis. This means for a 2D array with the default k and axes, the rotation will be counterclockwise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.rot90(np.array([[4, 1], [1, 3]])))",
+    "output": "[[1 3]\n [4 1]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.rot90(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "select": {
+    "signature": "select(condlist, choicelist, default=0)",
+    "description": "Return an array drawn from elements in choicelist, depending on conditions.",
+    "parameters": {
+      "condlist": "The list of conditions which determine from which array in choicelist the output elements are taken. When multiple conditions are satisfied, the first one encountered in condlist is used.",
+      "choicelist": "The list of arrays from which the output elements are taken. It has to be of the same length as condlist.",
+      "default": "The element inserted in output when all conditions evaluate to False."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.select([np.arange(3) > 0], [1]))",
+    "output": "[0 1 1]"
+  },
+  "set_printoptions": {
+    "signature": "set_printoptions(precision=None, threshold=None, edgeitems=None, linewidth=None, suppress=None, nanstr=None, infstr=None, formatter=None, sign=None, floatmode=None, *, legacy=None, override_repr=None)",
+    "description": "Set printing options.",
+    "parameters": {
+      "precision": "Number of digits of precision for floating point output (default 8). May be None if floatmode is not fixed, to print as many digits as necessary to uniquely specify the value.",
+      "threshold": "Total number of array elements which trigger summarization rather than full repr (default 1000). To always use the full repr without summarization, pass sys.maxsize.",
+      "edgeitems": "Number of array items in summary at beginning and end of each dimension (default 3).",
+      "linewidth": "The number of characters per line for the purpose of inserting line breaks (default 75).",
+      "suppress": "If True, always print floating point numbers using fixed point notation, in which case numbers equal to zero in the current precision will print as zero.",
+      "nanstr": "String representation of floating point not-a-number (default nan).",
+      "infstr": "String representation of floating point infinity (default inf).",
+      "sign": "Controls printing of the sign of floating-point types.",
+      "formatter": "If not None, the keys should indicate the type(s) that the respective formatting function applies to.",
+      "floatmode": "Controls the interpretation of the precision option for floating-point types.",
+      "legacy": "If set to the string '1.13' enables 1.13 legacy printing mode.",
+      "override_repr": "If set a passed function will be used for generating arrays' repr. Other options will be ignored."
+    },
+    "returns": "None",
+    "note": "These options determine the way floating point numbers, arrays and other NumPy objects are displayed.",
+    "example": "import numpy as np\nold = np.get_printoptions()\ntry:\n    np.set_printoptions(precision=2)\n    print(np.get_printoptions())\nfinally:\n    np.set_printoptions(**old)"
+  },
+  "setbufsize": {
+    "signature": "setbufsize(size)",
+    "description": "Set the size of the buffer used in ufuncs.",
+    "parameters": {
+      "size": "Size of buffer."
+    },
+    "returns": "int",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nold = np.getbufsize()\ntry:\n    np.setbufsize(4096)\n    print(np.getbufsize())\nfinally:\n    np.setbufsize(old)"
+  },
+  "setdiff1d": {
+    "signature": "setdiff1d(ar1, ar2, assume_unique=False)",
+    "description": "Find the set difference of two arrays.",
+    "parameters": {
+      "ar1": "Input array.",
+      "ar2": "Input comparison array.",
+      "assume_unique": "If True, the input arrays are both assumed to be unique, which can speed up the calculation. Default is False."
+    },
+    "returns": "ndarray",
+    "note": "Return the unique values in ar1 that are not in ar2.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.setdiff1d([1, 2, 3], [3, 2, 1]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.setdiff1d({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "seterr": {
+    "signature": "seterr(all=None, divide=None, over=None, under=None, invalid=None)",
+    "description": "Set how floating-point errors are handled.",
+    "parameters": {
+      "all": "Set treatment for all types of floating-point errors at once: - ignore: Take no action when the exception occurs.",
+      "divide": "Treatment for division by zero.",
+      "over": "Treatment for floating-point overflow.",
+      "under": "Treatment for floating-point underflow.",
+      "invalid": "Treatment for invalid floating-point operation."
+    },
+    "returns": "dict",
+    "note": "Note that operations on integer scalar types (such as int16) are handled like floating point, and are affected by these settings.",
+    "example": "import numpy as np\nold = np.geterr()\ntry:\n    np.seterr(divide=\"raise\")\n    print(np.geterr())\nfinally:\n    np.seterr(**old)"
+  },
+  "seterrcall": {
+    "signature": "seterrcall(func)",
+    "description": "Set the floating-point error callback function or log object.",
+    "parameters": {
+      "func": "Function to call upon floating-point errors ('call'-mode) or object whose 'write' method is used to log such message ('log'-mode)."
+    },
+    "returns": "callable, log instance or None",
+    "note": "There are two ways to capture floating-point error messages. The first is to set the error-handler to 'call', using seterr. Then, set the function to call using this function.",
+    "example": "import numpy as np\nold = np.geterrcall()\ntry:\n    np.seterrcall(print)\n    print(np.geterrcall())\nfinally:\n    np.seterrcall(old)"
+  },
+  "setxor1d": {
+    "signature": "setxor1d(ar1, ar2, assume_unique=False)",
+    "description": "Find the set exclusive-or of two arrays.",
+    "parameters": {
+      "ar1": "Input arrays.",
+      "ar2": "Input arrays.",
+      "assume_unique": "If True, the input arrays are both assumed to be unique, which can speed up the calculation. Default is False."
+    },
+    "returns": "ndarray",
+    "note": "Return the sorted, unique values that are in only one (not both) of the input arrays.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.setxor1d([1, 2, 3], [3, 2, 1]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.setxor1d({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "shape": {
+    "signature": "shape(a)",
+    "description": "Return the shape of an array.",
+    "parameters": {
+      "a": "Input array."
+    },
+    "returns": "tuple of ints",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.shape(np.array([[4, 1], [1, 3]])))",
+    "output": "(2, 2)",
+    "playground": {
+      "template": "import numpy as np\nprint(np.shape(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "shares_memory": {
+    "signature": "shares_memory(a, b, /, max_work=-1)",
+    "description": "Determine if two arrays share memory.",
+    "parameters": {
+      "a": "Input arrays",
+      "b": "Input arrays",
+      "max_work": "Effort to spend on solving the overlap problem (maximum number of candidate solutions to consider)."
+    },
+    "returns": "bool",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.shares_memory(np.array([[4, 1], [1, 3]]), np.array([[4, 1], [1, 3]]).copy()))",
+    "output": "False",
+    "playground": {
+      "template": "import numpy as np\nprint(np.shares_memory(np.array({{matrix}}), np.array({{matrix}}).copy()))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "show_config": {
+    "signature": "show_config(mode='stdout')",
+    "description": "Show libraries and system information on which NumPy was built and is being used",
+    "parameters": {
+      "mode": "Indicates how to display the config information. 'stdout' prints to console, 'dicts' returns a dictionary of the configuration."
+    },
+    "returns": "{dict, None}",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.show_config())"
+  },
+  "show_runtime": {
+    "signature": "show_runtime(mode='stdout')",
+    "description": "Print information about various resources in the system including available intrinsic support and BLAS/LAPACK library in use",
+    "parameters": {
+      "mode": "Indicates how to display the config information. 'stdout' prints to console, 'dicts' returns a dictionary of the configuration."
+    },
+    "returns": "{dict, None}",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.show_runtime())"
+  },
+  "sinc": {
+    "signature": "sinc(x)",
+    "description": "Return the normalized sinc function.",
+    "parameters": {
+      "x": "Array (possibly multi-dimensional) of values for which to calculate sinc(x)."
+    },
+    "returns": "ndarray",
+    "note": "The name sinc is short for \"sine cardinal\" or \"sinus cardinalis\".",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.sinc(np.array([[4, 1], [1, 3]])))",
+    "output": "[[-3.89817183e-17  3.89817183e-17]\n [ 3.89817183e-17  3.89817183e-17]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.sinc(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "size": {
+    "signature": "size(a, axis=None)",
+    "description": "Return the number of elements along a given axis.",
+    "parameters": {
+      "a": "Input data.",
+      "axis": "Axis or axes along which the elements are counted. By default, give the total number of elements."
+    },
+    "returns": "int",
+    "note": "Axis 0 is the first dimension. Negative axes count from the last dimension.",
+    "example": "import numpy as np\nprint(np.size(np.array([[4, 1], [1, 3]])))",
+    "output": "4",
+    "playground": {
+      "template": "import numpy as np\nprint(np.size(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sort_complex": {
+    "signature": "sort_complex(a)",
+    "description": "Sort a complex array using the real part first, then the imaginary part.",
+    "parameters": {
+      "a": "Input array"
+    },
+    "returns": "complex ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.sort_complex(np.array([[4, 1], [1, 3]])))",
+    "output": "[[1.+0.j 4.+0.j]\n [1.+0.j 3.+0.j]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.sort_complex(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "take": {
+    "signature": "take(a, indices, axis=None, out=None, mode='raise')",
+    "description": "Take elements from an array along an axis.",
+    "parameters": {
+      "a": "The source array.",
+      "indices": "The indices of the values to extract. Also allow scalars for indices.",
+      "axis": "The axis over which to select values. By default, the flattened input array is used.",
+      "out": "If provided, the result will be placed in this array. It should be of the appropriate shape and dtype. Note that out is always buffered if mode='raise'; use other modes for better performance.",
+      "mode": "Specifies how out-of-bounds indices will behave."
+    },
+    "returns": "ndarray (Ni..., Nj..., Nk...)",
+    "note": "When axis is not None, this function does the same thing as \"fancy\" indexing (indexing arrays using arrays); however, it can be easier to use if you need elements along a given axis.",
+    "example": "import numpy as np\nprint(np.take([1, 2, 3], 1))",
+    "output": "2",
+    "playground": {
+      "template": "import numpy as np\nprint(np.take({{values}}, 1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "take_along_axis": {
+    "signature": "take_along_axis(arr, indices, axis=-1)",
+    "description": "Take values from the input array by matching 1d index and data slices.",
+    "parameters": {
+      "arr": "Source array",
+      "indices": "Indices to take along each 1d slice of arr. This must match the dimension of arr, but dimensions Ni and Nj only need to broadcast against arr.",
+      "axis": "The axis to take 1d slices along. If axis is None, the input array is treated as if it had first been flattened to 1d, for consistency with sort and argsort."
+    },
+    "returns": "ndarray (Ni..., J, Nk...)",
+    "note": "This iterates over matching 1d slices oriented along the specified axis in the index and data arrays, and uses the former to look up values in the latter. These slices can be different lengths.",
+    "example": "import numpy as np\nprint(np.take_along_axis(np.array([[4, 1], [1, 3]]), np.array([[1], [0]]), axis=1))",
+    "output": "[[1]\n [1]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.take_along_axis(np.array({{matrix}}), np.array([[1], [0]]), axis=1))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "tensordot": {
+    "signature": "tensordot(a, b, axes=2)",
+    "description": "Compute tensor dot product along specified axes.",
+    "parameters": {
+      "a": "Tensors to \"dot\".",
+      "b": "Tensors to \"dot\".",
+      "axes": "* integer_like If an int N, sum over the last N axes of a and the first N axes of b in order."
+    },
+    "returns": "ndarray",
+    "note": "For example, if a.shape == (2, 3, 4) and b.shape == (3, 4, 5), then axes=([1, 2], [0, 1]) sums over the (3, 4) dimensions of both arrays and produces an output of shape (2, 5).",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.tensordot([1, 2, 3], [3, 2, 1], axes=1))",
+    "output": "10",
+    "playground": {
+      "template": "import numpy as np\nprint(np.tensordot({{values}}, {{other}}, axes=1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "test": {
+    "signature": "test(label='fast', verbose=1, extra_argv=None, doctests=False, coverage=False, durations=-1, tests=None)",
+    "description": "Pytest test runner.",
+    "parameters": {
+      "module_name": "The name of the module to test.",
+      "label": "Label argument for test.",
+      "verbose": "Verbose argument for test.",
+      "extra_argv": "Extra argv argument for test.",
+      "doctests": "Doctests argument for test.",
+      "coverage": "Coverage argument for test.",
+      "durations": "Durations argument for test.",
+      "tests": "Tests argument for test."
+    },
+    "returns": "bool",
+    "note": "Calling this test function finds and runs all tests associated with the module and all its sub-modules.",
+    "example": "import inspect\nimport numpy as np\nprint(inspect.getdoc(np.test) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "top_k": {
+    "signature": "top_k(a, k, /, *, axis=-1, mode='largest', sorted=True)",
+    "description": "Returns the k largest or smallest elements and their indices along an axis.",
+    "parameters": {
+      "a": "The source array",
+      "k": "The number of largest/smallest elements to return. k must be a non-negative integer and within indexable range specified by axis.",
+      "axis": "Axis along which to find the largest/smallest elements. If None, the flattened array is used. The default is -1 (the last axis).",
+      "mode": "If \"largest\", the largest elements are returned.",
+      "sorted": "If True, the top k elements are returned in sorted order. If False, sorted order is not guaranteed. The default is True."
+    },
+    "returns": "tuple",
+    "note": "A tuple of (values, indices) is returned, where values and indices are the values and indices, respectively, of the largest/smallest elements of each row of the input array in the given axis.",
+    "example": "import numpy as np\nprint(np.top_k([1, 2, 3], 1))",
+    "output": "(array([3]), array([2]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.top_k({{values}}, 1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "trapezoid": {
+    "signature": "trapezoid(y, x=None, dx=1.0, axis=-1)",
+    "description": "Integrate along the given axis using the composite trapezoidal rule.",
+    "parameters": {
+      "y": "Input array to integrate.",
+      "x": "The sample points corresponding to the y values. If x is None, the sample points are assumed to be evenly spaced dx apart. The default is None.",
+      "dx": "The spacing between sample points when x is None. The default is 1.",
+      "axis": "The axis along which to integrate."
+    },
+    "returns": "float or ndarray",
+    "note": "If x is provided, the integration happens in sequence along its elements - they are not sorted.",
+    "example": "import numpy as np\nprint(np.trapezoid([1, 2, 3]))",
+    "output": "4.0",
+    "playground": {
+      "template": "import numpy as np\nprint(np.trapezoid({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "tril_indices": {
+    "signature": "tril_indices(n, k=0, m=None)",
+    "description": "Return the indices for the lower-triangle of an (n, m) array.",
+    "parameters": {
+      "n": "The row dimension of the arrays for which the returned indices will be valid.",
+      "k": "Diagonal offset (see tril for details).",
+      "m": "The column dimension of the arrays for which the returned arrays will be valid. By default m is taken equal to n."
+    },
+    "returns": "tuple of arrays",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.tril_indices(5))",
+    "output": "(array([0, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4]), array([0, 0, 1, 0, 1, 2, 0, 1, 2, 3, 0, 1, 2, 3, 4]))"
+  },
+  "tril_indices_from": {
+    "signature": "tril_indices_from(arr, k=0)",
+    "description": "Return the indices for the lower-triangle of arr.",
+    "parameters": {
+      "arr": "The indices will be valid for square arrays whose dimensions are the same as arr.",
+      "k": "Diagonal offset (see tril for details)."
+    },
+    "returns": "tuple of index arrays",
+    "note": "See tril_indices for full details.",
+    "example": "import numpy as np\nprint(np.tril_indices_from(np.array([[4, 1], [1, 3]])))",
+    "output": "(array([0, 1, 1]), array([0, 0, 1]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.tril_indices_from(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "trim_zeros": {
+    "signature": "trim_zeros(filt, trim='fb', axis=None)",
+    "description": "Remove values along a dimension which are zero along all other.",
+    "parameters": {
+      "filt": "Input array.",
+      "trim": "A string with 'f' representing trim from front and 'b' to trim from back.",
+      "axis": "If None, filt is cropped such that the smallest bounding box is returned that still contains all values which are not zero."
+    },
+    "returns": "ndarray or sequence",
+    "note": "For all-zero arrays, the first axis is trimmed first.",
+    "example": "import numpy as np\nprint(np.trim_zeros([1, 0, -1]))",
+    "output": "[1, 0, -1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.trim_zeros({{coeff}}))",
+      "inputs": [
+        {
+          "name": "coeff",
+          "label": "Coefficients",
+          "type": "array",
+          "default": [
+            1,
+            0,
+            -1
+          ]
+        }
+      ]
+    }
+  },
+  "triu_indices": {
+    "signature": "triu_indices(n, k=0, m=None)",
+    "description": "Return the indices for the upper-triangle of an (n, m) array.",
+    "parameters": {
+      "n": "The size of the arrays for which the returned indices will be valid.",
+      "k": "Diagonal offset (see triu for details).",
+      "m": "The column dimension of the arrays for which the returned arrays will be valid. By default m is taken equal to n."
+    },
+    "returns": "tuple, shape(2) of ndarrays, shape(n)",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.triu_indices(5))",
+    "output": "(array([0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4]), array([0, 1, 2, 3, 4, 1, 2, 3, 4, 2, 3, 4, 3, 4, 4]))"
+  },
+  "triu_indices_from": {
+    "signature": "triu_indices_from(arr, k=0)",
+    "description": "Return the indices for the upper-triangle of arr.",
+    "parameters": {
+      "arr": "The indices will be valid for square arrays.",
+      "k": "Diagonal offset (see triu for details)."
+    },
+    "returns": "tuple, shape(2) of ndarray, shape(N)",
+    "note": "See triu_indices for full details.",
+    "example": "import numpy as np\nprint(np.triu_indices_from(np.array([[4, 1], [1, 3]])))",
+    "output": "(array([0, 0, 1]), array([0, 1, 1]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.triu_indices_from(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "typename": {
+    "signature": "typename(char)",
+    "description": "Return a description for the given data type code.",
+    "parameters": {
+      "char": "Data type code."
+    },
+    "returns": "str",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.typename(\"d\"))",
+    "output": "double precision"
+  },
+  "union1d": {
+    "signature": "union1d(ar1, ar2)",
+    "description": "Find the union of two arrays.",
+    "parameters": {
+      "ar1": "Input arrays. They are flattened if they are not already 1D.",
+      "ar2": "Input arrays. They are flattened if they are not already 1D."
+    },
+    "returns": "ndarray",
+    "note": "Return the unique, sorted array of values that are in either of the two input arrays.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.union1d([1, 2, 3], [3, 2, 1]))",
+    "output": "[1 2 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.union1d({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "unique_all": {
+    "signature": "unique_all(x)",
+    "description": "Find the unique elements of an array, and counts, inverse, and indices.",
+    "parameters": {
+      "x": "Input array. It will be flattened if it is not already 1-D."
+    },
+    "returns": "namedtuple",
+    "note": "but returns a namedtuple for easier access to each output.",
+    "example": "import numpy as np\nprint(np.unique_all(np.array([[4, 1], [1, 3]])))",
+    "output": "UniqueAllResult(values=array([1, 3, 4]), indices=array([1, 3, 0]), inverse_indices=array([[2, 0],\n       [0, 1]]), counts=array([2, 1, 1]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.unique_all(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "unique_counts": {
+    "signature": "unique_counts(x)",
+    "description": "Find the unique elements and counts of an input array x.",
+    "parameters": {
+      "x": "Input array. It will be flattened if it is not already 1-D."
+    },
+    "returns": "namedtuple",
+    "note": "but returns a namedtuple for easier access to each output.",
+    "example": "import numpy as np\nprint(np.unique_counts(np.array([[4, 1], [1, 3]])))",
+    "output": "UniqueCountsResult(values=array([1, 3, 4]), counts=array([2, 1, 1]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.unique_counts(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "unique_inverse": {
+    "signature": "unique_inverse(x)",
+    "description": "Find the unique elements of x and indices to reconstruct x.",
+    "parameters": {
+      "x": "Input array. It will be flattened if it is not already 1-D."
+    },
+    "returns": "namedtuple",
+    "note": "but returns a namedtuple for easier access to each output.",
+    "example": "import numpy as np\nprint(np.unique_inverse(np.array([[4, 1], [1, 3]])))",
+    "output": "UniqueInverseResult(values=array([1, 3, 4]), inverse_indices=array([[2, 0],\n       [0, 1]]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.unique_inverse(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "unique_values": {
+    "signature": "unique_values(x)",
+    "description": "Returns the unique elements of an input array x.",
+    "parameters": {
+      "x": "Input array. It will be flattened if it is not already 1-D."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.unique_values(np.array([[4, 1], [1, 3]])))",
+    "output": "[4 1 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.unique_values(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "unpackbits": {
+    "signature": "unpackbits(a, /, axis=None, count=None, bitorder='big')",
+    "description": "Unpacks elements of a uint8 array into a binary-valued output array.",
+    "parameters": {
+      "a": "Input array.",
+      "axis": "The dimension over which bit-unpacking is done. None implies unpacking the flattened array.",
+      "count": "The number of elements to unpack along axis, provided as a way of undoing the effect of packing a size that is not a multiple of eight.",
+      "bitorder": "The order of the returned bits. 'big' will mimic bin(val), 3 = 0b00000011 => [0, 0, 0, 0, 0, 0, 1, 1], 'little' will reverse the order to [1, 1, 0, 0, 0, 0, 0, 0]. Defaults to 'big'."
+    },
+    "returns": "ndarray, uint8 type",
+    "note": "Each element of a represents a bit-field that should be unpacked into a binary-valued output array.",
+    "example": "import numpy as np\nprint(np.unpackbits(np.array([5], dtype=np.uint8)))",
+    "output": "[0 0 0 0 0 1 0 1]"
+  },
+  "unravel_index": {
+    "signature": "unravel_index(indices, shape, order='C')",
+    "description": "Converts a flat index or array of flat indices into a tuple of coordinate arrays.",
+    "parameters": {
+      "indices": "An integer array whose elements are indices into the flattened version of an array of dimensions shape. Before version 1.6.0, this function accepted just one index value.",
+      "shape": "The shape of the array to use for unraveling indices.",
+      "order": "Determines whether the indices should be viewed as indexing in row-major (C-style) or column-major (Fortran-style) order."
+    },
+    "returns": "tuple of ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.unravel_index(5, (2, 3)))",
+    "output": "(np.int64(1), np.int64(2))"
+  },
+  "unstack": {
+    "signature": "unstack(x, /, *, axis=0)",
+    "description": "Split an array into a sequence of arrays along the given axis.",
+    "parameters": {
+      "x": "The array to be unstacked.",
+      "axis": "Axis along which the array will be split. Default: 0."
+    },
+    "returns": "tuple of ndarrays",
+    "note": "The axis parameter specifies the dimension along which the array will be split. For example, if axis=0 (the default) it will be the first dimension and if axis=-1 it will be the last dimension.",
+    "example": "import numpy as np\nprint(np.unstack(np.array([[4, 1], [1, 3]])))",
+    "output": "(array([4, 1]), array([1, 3]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.unstack(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "unwrap": {
+    "signature": "unwrap(p, discont=None, axis=-1, *, period=6.283185307179586)",
+    "description": "Unwrap by taking the complement of large deltas with respect to the period.",
+    "parameters": {
+      "p": "Input array.",
+      "discont": "Maximum discontinuity between values, default is period/2. Values below period/2 are treated as if they were period/2. To have an effect different from the default, discont should be larger than period/2.",
+      "axis": "Axis along which unwrap will operate, default is the last axis.",
+      "period": "Size of the range over which the input wraps. By default, it is 2 pi."
+    },
+    "returns": "ndarray",
+    "note": "This unwraps a signal p by changing elements which have an absolute difference from their predecessor of more than max(discont, period/2) to their period-complementary values.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.unwrap(np.array([[4, 1], [1, 3]])))",
+    "output": "[[4. 1.]\n [1. 3.]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.unwrap(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "vander": {
+    "signature": "vander(x, N=None, increasing=False)",
+    "description": "Generate a Vandermonde matrix.",
+    "parameters": {
+      "x": "1-D input array.",
+      "N": "Number of columns in the output. If N is not specified, a square array is returned (N = len(x)).",
+      "increasing": "Order of the powers of the columns. If True, the powers increase from left to right, if False (the default) they are reversed."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.vander([1, 2, 3]))",
+    "output": "[[1 1 1]\n [4 2 1]\n [9 3 1]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.vander({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "vdot": {
+    "signature": "vdot(a, b, /)",
+    "description": "Return the dot product of two vectors.",
+    "parameters": {
+      "a": "If a is complex the complex conjugate is taken before calculation of the dot product.",
+      "b": "Second argument to the dot product."
+    },
+    "returns": "ndarray",
+    "note": "Consequently, when the arguments are 2-D arrays of the same shape, this function effectively returns their Frobenius inner product <https://en.wikipedia.org/wiki/Frobenius_inner_product>_ (also known as the *trace inner product* or…",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.vdot([1, 2, 3], [3, 2, 1]))",
+    "output": "10",
+    "playground": {
+      "template": "import numpy as np\nprint(np.vdot({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "vsplit": {
+    "signature": "vsplit(ary, indices_or_sections)",
+    "description": "Split an array into multiple sub-arrays vertically (row-wise).",
+    "parameters": {
+      "ary": "Ary argument for vsplit.",
+      "indices_or_sections": "Indices or sections argument for vsplit."
+    },
+    "returns": "list of arrays",
+    "note": "Please refer to the split documentation. vsplit is equivalent to split with axis=0 (default), the array is always split along the first axis regardless of the array dimension.",
+    "example": "import numpy as np\nprint(np.vsplit(np.array([[4, 1], [1, 3]]), 2))",
+    "output": "[array([[4, 1]]), array([[1, 3]])]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.vsplit(np.array({{matrix}}), 2))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

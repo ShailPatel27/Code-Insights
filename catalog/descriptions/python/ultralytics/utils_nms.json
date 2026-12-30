@@ -1,0 +1,91 @@
+{
+  "utils.nms.TorchNMS": {
+    "signature": "utils.nms.TorchNMS()",
+    "description": "Creates a TorchNMS object for nms.",
+    "returns": "TorchNMS instance",
+    "parameters": {},
+    "note": "Check the installed version for optional dependencies and task-specific settings.",
+    "resultType": "ultralytics.utils.nms.TorchNMS",
+    "inspection": true,
+    "example": "from ultralytics.utils.nms import TorchNMS\nimport inspect\nprint(inspect.getdoc(TorchNMS) or 'utils.nms.TorchNMS()')"
+  },
+  "utils.nms.TorchNMS.fast_nms": {
+    "signature": "utils.nms.TorchNMS.fast_nms(boxes, scores, iou_threshold, use_triu=True, iou_func=..., exit_early=True)",
+    "description": "Fast nms for TorchNMS.",
+    "returns": "torch.Tensor",
+    "parameters": {
+      "boxes": "Box coordinates, scores and class IDs in the expected layout.",
+      "scores": "Scores (torch.Tensor).",
+      "iou_threshold": "Iou threshold (float).",
+      "use_triu": "Use triu (bool).",
+      "iou_func": "Iou func.",
+      "exit_early": "Exit early (bool)."
+    },
+    "note": "Check the installed version for optional dependencies and task-specific settings.",
+    "inspection": true,
+    "example": "from ultralytics.utils.nms import TorchNMS\nimport inspect\nprint(inspect.getdoc(TorchNMS.fast_nms) or 'utils.nms.TorchNMS.fast_nms(boxes, scores, iou_threshold, use_triu=True, iou_func=..., exit_early=True)')"
+  },
+  "utils.nms.TorchNMS.nms": {
+    "signature": "utils.nms.TorchNMS.nms(boxes, scores, iou_threshold)",
+    "description": "Nms for TorchNMS.",
+    "returns": "torch.Tensor",
+    "parameters": {
+      "boxes": "Box coordinates, scores and class IDs in the expected layout.",
+      "scores": "Scores (torch.Tensor).",
+      "iou_threshold": "Iou threshold (float)."
+    },
+    "note": "Check the installed version for optional dependencies and task-specific settings.",
+    "inspection": true,
+    "example": "from ultralytics.utils.nms import TorchNMS\nimport inspect\nprint(inspect.getdoc(TorchNMS.nms) or 'utils.nms.TorchNMS.nms(boxes, scores, iou_threshold)')"
+  },
+  "utils.nms.nms_boxes": {
+    "signature": "utils.nms.nms_boxes(boxes, scores, iou, rotated=False, max_det=None)",
+    "description": "Nms boxes for utils.nms.",
+    "returns": "torch.Tensor",
+    "parameters": {
+      "boxes": "Box coordinates, scores and class IDs in the expected layout.",
+      "scores": "Scores (torch.Tensor).",
+      "iou": "Overlap threshold used during suppression.",
+      "rotated": "Rotated (bool).",
+      "max_det": "Maximum detections to retain per image."
+    },
+    "note": "Check the installed version for optional dependencies and task-specific settings.",
+    "inspection": true,
+    "example": "from ultralytics.utils.nms import nms_boxes\nimport inspect\nprint(inspect.getdoc(nms_boxes) or 'utils.nms.nms_boxes(boxes, scores, iou, rotated=False, max_det=None)')"
+  },
+  "utils.nms.non_max_suppression": {
+    "signature": "utils.nms.non_max_suppression(prediction, conf_thres=0.25, iou_thres=0.5, classes=None, agnostic=False, multi_label=False, max_det=1000, nc=0, max_time_img=0.05, max_nms=30000, max_wh=7680, rotated=False, end2end=False, return_idxs=False, candidates=None)",
+    "description": "Non max suppression for utils.nms.",
+    "returns": "See the installed API documentation.",
+    "parameters": {
+      "prediction": "Prediction.",
+      "conf_thres": "Conf thres (float).",
+      "iou_thres": "Iou thres (float).",
+      "classes": "Class indices to include.",
+      "agnostic": "Agnostic (bool).",
+      "multi_label": "Multi label (bool).",
+      "max_det": "Maximum detections to retain per image.",
+      "nc": "Nc (int).",
+      "max_time_img": "Max time img (float).",
+      "max_nms": "Max nms (int).",
+      "max_wh": "Max wh (int).",
+      "rotated": "Rotated (bool).",
+      "end2end": "End2end (bool).",
+      "return_idxs": "Return idxs (bool).",
+      "candidates": "Candidates."
+    },
+    "note": "Check the installed version for optional dependencies and task-specific settings.",
+    "example": "from ultralytics.utils.nms import non_max_suppression\nimport torch\nprint(non_max_suppression(torch.tensor([[[8.], [8.], [4.], [4.], [0.9]]]), nc=1))",
+    "playground": {
+      "template": "from ultralytics.utils.nms import non_max_suppression\nimport torch\nprint(non_max_suppression(torch.tensor([[[8.], [8.], [4.], [4.], [{{score}}]]]), nc=1))",
+      "inputs": [
+        {
+          "name": "score",
+          "label": "Detection confidence",
+          "type": "number",
+          "default": 0.9
+        }
+      ]
+    }
+  }
+}

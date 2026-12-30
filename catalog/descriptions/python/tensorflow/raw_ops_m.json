@@ -1,0 +1,1424 @@
+{
+  "raw_ops.MakeIterator": {
+    "signature": "raw_ops.MakeIterator(dataset, iterator, name=None)",
+    "description": "Makes a new iterator from the given dataset and stores it in iterator.",
+    "returns": "The created Operation.",
+    "parameters": {
+      "dataset": "A Tensor of type variant.",
+      "iterator": "A Tensor of type resource.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MakeIterator) or 'raw_ops.MakeIterator(dataset, iterator, name=None)\\nMakes a new iterator from the given dataset and stores it in iterator.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapAndBatchDataset": {
+    "signature": "raw_ops.MapAndBatchDataset(input_dataset, other_arguments, batch_size, num_parallel_calls, drop_remainder, f, output_types, output_shapes, preserve_cardinality=False, metadata='', name=None)",
+    "description": "Creates a dataset that fuses mapping with batching.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the input dataset.",
+      "other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for f.",
+      "batch_size": "A Tensor of type int64.",
+      "num_parallel_calls": "A Tensor of type int64.",
+      "drop_remainder": "A Tensor of type bool. A scalar representing whether the last batch should be dropped in case its size is smaller than desired.",
+      "f": "A function decorated with @Defun. A function to apply to the outputs of input_dataset.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "preserve_cardinality": "An optional bool. Defaults to False.",
+      "metadata": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapAndBatchDataset) or \"raw_ops.MapAndBatchDataset(input_dataset, other_arguments, batch_size, num_parallel_calls, drop_remainder, f, output_types, output_shapes, preserve_cardinality=False, metadata='', name=None)\\nCreates a dataset that fuses mapping with batching.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapClear": {
+    "signature": "raw_ops.MapClear(dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)",
+    "description": "Op removes all elements in the underlying container.",
+    "returns": "The created Operation.",
+    "parameters": {
+      "dtypes": "A list of tf.DTypes.",
+      "capacity": "An optional int that is >= 0. Defaults to 0.",
+      "memory_limit": "An optional int that is >= 0. Defaults to 0.",
+      "container": "An optional string. Defaults to \"\".",
+      "shared_name": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapClear) or \"raw_ops.MapClear(dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)\\nOp removes all elements in the underlying container.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapDataset": {
+    "signature": "raw_ops.MapDataset(input_dataset, other_arguments, f, output_types, output_shapes, use_inter_op_parallelism=True, preserve_cardinality=False, force_synchronous=False, metadata='', name=None)",
+    "description": "Creates a dataset that applies f to the outputs of input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "other_arguments": "A list of Tensor objects.",
+      "f": "A function decorated with @Defun.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "use_inter_op_parallelism": "An optional bool. Defaults to True.",
+      "preserve_cardinality": "An optional bool. Defaults to False.",
+      "force_synchronous": "An optional bool. Defaults to False.",
+      "metadata": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapDataset) or \"raw_ops.MapDataset(input_dataset, other_arguments, f, output_types, output_shapes, use_inter_op_parallelism=True, preserve_cardinality=False, force_synchronous=False, metadata='', name=None)\\nCreates a dataset that applies f to the outputs of input_dataset.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapDefun": {
+    "signature": "raw_ops.MapDefun(arguments, captured_inputs, output_types, output_shapes, f, max_intra_op_parallelism=1, name=None)",
+    "description": "Maps a function on the list of tensors unpacked from arguments on dimension 0.",
+    "returns": "A list of Tensor objects of type output_types.",
+    "parameters": {
+      "arguments": "A list of Tensor objects. A list of tensors whose types are Targuments, corresponding to the inputs the function should be mapped over.",
+      "captured_inputs": "A list of Tensor objects. A list of tensors whose types are Tcaptured, corresponding to the captured inputs of the defun.",
+      "output_types": "A list of tf.DTypes that has length >= 1. A list of types.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1. A list of shapes.",
+      "f": "A function decorated with @Defun.",
+      "max_intra_op_parallelism": "An optional int. Defaults to 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapDefun) or 'raw_ops.MapDefun(arguments, captured_inputs, output_types, output_shapes, f, max_intra_op_parallelism=1, name=None)\\nMaps a function on the list of tensors unpacked from arguments on dimension 0.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapIncompleteSize": {
+    "signature": "raw_ops.MapIncompleteSize(dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)",
+    "description": "Op returns the number of incomplete elements in the underlying container.",
+    "returns": "A Tensor of type int32.",
+    "parameters": {
+      "dtypes": "A list of tf.DTypes.",
+      "capacity": "An optional int that is >= 0. Defaults to 0.",
+      "memory_limit": "An optional int that is >= 0. Defaults to 0.",
+      "container": "An optional string. Defaults to \"\".",
+      "shared_name": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapIncompleteSize) or \"raw_ops.MapIncompleteSize(dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)\\nOp returns the number of incomplete elements in the underlying container.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapPeek": {
+    "signature": "raw_ops.MapPeek(key, indices, dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)",
+    "description": "Op peeks at the values at the specified key. If the",
+    "returns": "A list of Tensor objects of type dtypes.",
+    "parameters": {
+      "key": "A Tensor of type int64.",
+      "indices": "A Tensor of type int32.",
+      "dtypes": "A list of tf.DTypes that has length >= 1.",
+      "capacity": "An optional int that is >= 0. Defaults to 0.",
+      "memory_limit": "An optional int that is >= 0. Defaults to 0.",
+      "container": "An optional string. Defaults to \"\".",
+      "shared_name": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapPeek) or \"raw_ops.MapPeek(key, indices, dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)\\nOp peeks at the values at the specified key. If the\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapSize": {
+    "signature": "raw_ops.MapSize(dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)",
+    "description": "Op returns the number of elements in the underlying container.",
+    "returns": "A Tensor of type int32.",
+    "parameters": {
+      "dtypes": "A list of tf.DTypes.",
+      "capacity": "An optional int that is >= 0. Defaults to 0.",
+      "memory_limit": "An optional int that is >= 0. Defaults to 0.",
+      "container": "An optional string. Defaults to \"\".",
+      "shared_name": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapSize) or \"raw_ops.MapSize(dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)\\nOp returns the number of elements in the underlying container.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapStage": {
+    "signature": "raw_ops.MapStage(key, indices, values, dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)",
+    "description": "Stage (key, values) in the underlying container which behaves like a hashtable.",
+    "returns": "The created Operation.",
+    "parameters": {
+      "key": "A Tensor of type int64. int64",
+      "indices": "A Tensor of type int32.",
+      "values": "A list of Tensor objects. a list of tensors dtypes A list of data types that inserted values should adhere to.",
+      "dtypes": "A list of tf.DTypes.",
+      "capacity": "An optional int that is >= 0. Defaults to 0. Maximum number of elements in the Staging Area. If > 0, inserts on the container will block when the capacity is reached.",
+      "memory_limit": "An optional int that is >= 0. Defaults to 0.",
+      "container": "An optional string. Defaults to \"\". If non-empty, this queue is placed in the given container. Otherwise, a default container is used.",
+      "shared_name": "An optional string. Defaults to \"\". It is necessary to match this name to the matching Unstage Op.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapStage) or \"raw_ops.MapStage(key, indices, values, dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)\\nStage (key, values) in the underlying container which behaves like a hashtable.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapUnstage": {
+    "signature": "raw_ops.MapUnstage(key, indices, dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)",
+    "description": "Op removes and returns the values associated with the key",
+    "returns": "A list of Tensor objects of type dtypes.",
+    "parameters": {
+      "key": "A Tensor of type int64.",
+      "indices": "A Tensor of type int32.",
+      "dtypes": "A list of tf.DTypes that has length >= 1.",
+      "capacity": "An optional int that is >= 0. Defaults to 0.",
+      "memory_limit": "An optional int that is >= 0. Defaults to 0.",
+      "container": "An optional string. Defaults to \"\".",
+      "shared_name": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapUnstage) or \"raw_ops.MapUnstage(key, indices, dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)\\nOp removes and returns the values associated with the key\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MapUnstageNoKey": {
+    "signature": "raw_ops.MapUnstageNoKey(indices, dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)",
+    "description": "Op removes and returns a random (key, value)",
+    "returns": "A tuple of Tensor objects (key, values).",
+    "parameters": {
+      "indices": "A Tensor of type int32.",
+      "dtypes": "A list of tf.DTypes that has length >= 1.",
+      "capacity": "An optional int that is >= 0. Defaults to 0.",
+      "memory_limit": "An optional int that is >= 0. Defaults to 0.",
+      "container": "An optional string. Defaults to \"\".",
+      "shared_name": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MapUnstageNoKey) or \"raw_ops.MapUnstageNoKey(indices, dtypes, capacity=0, memory_limit=0, container='', shared_name='', name=None)\\nOp removes and returns a random (key, value)\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatMul": {
+    "signature": "raw_ops.MatMul(a, b, transpose_a=False, transpose_b=False, grad_a=False, grad_b=False, name=None)",
+    "description": "Multiply the matrix \"a\" by the matrix \"b\".",
+    "returns": "A Tensor. Has the same type as a.",
+    "parameters": {
+      "a": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64, int32, int64, uint8, uint16, uint32, uint64, complex64, complex128.",
+      "b": "A Tensor. Must have the same type as a.",
+      "transpose_a": "An optional bool. Defaults to False. If true, \"a\" is transposed before multiplication.",
+      "transpose_b": "An optional bool. Defaults to False. If true, \"b\" is transposed before multiplication.",
+      "grad_a": "An optional bool. Defaults to False.",
+      "grad_b": "An optional bool. Defaults to False.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.MatMul(a=x, b=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.MatMul(a=x, b=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.MatchingFiles": {
+    "signature": "raw_ops.MatchingFiles(pattern, name=None)",
+    "description": "Returns the set of files matching one or more glob patterns.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "pattern": "A Tensor of type string. Shell wildcard pattern(s). Scalar or vector of type string.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatchingFiles) or 'raw_ops.MatchingFiles(pattern, name=None)\\nReturns the set of files matching one or more glob patterns.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatchingFilesDataset": {
+    "signature": "raw_ops.MatchingFilesDataset(patterns, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "patterns": "A Tensor of type string.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatchingFilesDataset) or 'raw_ops.MatchingFilesDataset(patterns, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixBandPart": {
+    "signature": "raw_ops.MatrixBandPart(input, num_lower, num_upper, name=None)",
+    "description": "Copy a tensor setting everything outside a central band in each innermost matrix to zero.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Rank k tensor.",
+      "num_lower": "A Tensor. Must be one of the following types: int32, int64. 0-D tensor. Number of subdiagonals to keep. If negative, keep entire lower triangle.",
+      "num_upper": "A Tensor. Must have the same type as num_lower. 0-D tensor. Number of superdiagonals to keep. If negative, keep entire upper triangle.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixBandPart) or 'raw_ops.MatrixBandPart(input, num_lower, num_upper, name=None)\\nCopy a tensor setting everything outside a central band in each innermost matrix to zero.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixDeterminant": {
+    "signature": "raw_ops.MatrixDeterminant(input, name=None)",
+    "description": "Computes the determinant of one or more square matrices.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, float32, float64, complex64, complex128. Shape is [..., M, M].",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.MatrixDeterminant(input=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.MatrixDeterminant(input=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.MatrixDiag": {
+    "signature": "raw_ops.MatrixDiag(diagonal, name=None)",
+    "description": "Returns a batched diagonal tensor with a given batched diagonal values.",
+    "returns": "A Tensor. Has the same type as diagonal.",
+    "parameters": {
+      "diagonal": "A Tensor. Rank k, where k >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.MatrixDiag(diagonal=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.MatrixDiag(diagonal=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.MatrixDiagPart": {
+    "signature": "raw_ops.MatrixDiagPart(input, name=None)",
+    "description": "Returns the batched diagonal part of a batched tensor.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Rank k tensor where k >= 2.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixDiagPart) or 'raw_ops.MatrixDiagPart(input, name=None)\\nReturns the batched diagonal part of a batched tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixDiagPartV2": {
+    "signature": "raw_ops.MatrixDiagPartV2(input, k, padding_value, name=None)",
+    "description": "Returns the batched diagonal part of a batched tensor.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Rank r tensor where r >= 2.",
+      "k": "A Tensor of type int32.",
+      "padding_value": "A Tensor. Must have the same type as input. The value to fill the area outside the specified diagonal band with. Default is 0.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixDiagPartV2) or 'raw_ops.MatrixDiagPartV2(input, k, padding_value, name=None)\\nReturns the batched diagonal part of a batched tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixDiagPartV3": {
+    "signature": "raw_ops.MatrixDiagPartV3(input, k, padding_value, align='RIGHT_LEFT', name=None)",
+    "description": "Returns the batched diagonal part of a batched tensor.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Rank r tensor where r >= 2.",
+      "k": "A Tensor of type int32.",
+      "padding_value": "A Tensor. Must have the same type as input. The value to fill the area outside the specified diagonal band with. Default is 0.",
+      "align": "An optional string from: \"LEFT_RIGHT\", \"RIGHT_LEFT\", \"LEFT_LEFT\", \"RIGHT_RIGHT\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixDiagPartV3) or \"raw_ops.MatrixDiagPartV3(input, k, padding_value, align='RIGHT_LEFT', name=None)\\nReturns the batched diagonal part of a batched tensor.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixDiagV2": {
+    "signature": "raw_ops.MatrixDiagV2(diagonal, k, num_rows, num_cols, padding_value, name=None)",
+    "description": "Returns a batched diagonal tensor with given batched diagonal values.",
+    "returns": "A Tensor. Has the same type as diagonal.",
+    "parameters": {
+      "diagonal": "A Tensor. Rank r, where r >= 1",
+      "k": "A Tensor of type int32.",
+      "num_rows": "A Tensor of type int32.",
+      "num_cols": "A Tensor of type int32.",
+      "padding_value": "A Tensor. Must have the same type as diagonal. The number to fill the area outside the specified diagonal band with. Default is 0.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixDiagV2) or 'raw_ops.MatrixDiagV2(diagonal, k, num_rows, num_cols, padding_value, name=None)\\nReturns a batched diagonal tensor with given batched diagonal values.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixDiagV3": {
+    "signature": "raw_ops.MatrixDiagV3(diagonal, k, num_rows, num_cols, padding_value, align='RIGHT_LEFT', name=None)",
+    "description": "Returns a batched diagonal tensor with given batched diagonal values.",
+    "returns": "A Tensor. Has the same type as diagonal.",
+    "parameters": {
+      "diagonal": "A Tensor. Rank r, where r >= 1",
+      "k": "A Tensor of type int32.",
+      "num_rows": "A Tensor of type int32.",
+      "num_cols": "A Tensor of type int32.",
+      "padding_value": "A Tensor. Must have the same type as diagonal. The number to fill the area outside the specified diagonal band with. Default is 0.",
+      "align": "An optional string from: \"LEFT_RIGHT\", \"RIGHT_LEFT\", \"LEFT_LEFT\", \"RIGHT_RIGHT\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixDiagV3) or \"raw_ops.MatrixDiagV3(diagonal, k, num_rows, num_cols, padding_value, align='RIGHT_LEFT', name=None)\\nReturns a batched diagonal tensor with given batched diagonal values.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixExponential": {
+    "signature": "raw_ops.MatrixExponential(input, name=None)",
+    "description": "Deprecated, use python implementation tf.linalg.matrix_exponential.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: float64, float32, half, complex64, complex128.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixExponential) or 'raw_ops.MatrixExponential(input, name=None)\\nDeprecated, use python implementation tf.linalg.matrix_exponential.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixInverse": {
+    "signature": "raw_ops.MatrixInverse(input, adjoint=False, name=None)",
+    "description": "Computes the inverse of one or more square invertible matrices or their adjoints (conjugate transposes).",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: float64, float32, half, complex64, complex128. Shape is [..., M, M].",
+      "adjoint": "An optional bool. Defaults to False.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.MatrixInverse(input=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.MatrixInverse(input=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.MatrixLogarithm": {
+    "signature": "raw_ops.MatrixLogarithm(input, name=None)",
+    "description": "Computes the matrix logarithm of one or more square matrices:",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: complex64, complex128. Shape is [..., M, M].",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixLogarithm) or 'raw_ops.MatrixLogarithm(input, name=None)\\nComputes the matrix logarithm of one or more square matrices:')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixSetDiag": {
+    "signature": "raw_ops.MatrixSetDiag(input, diagonal, name=None)",
+    "description": "Returns a batched matrix tensor with new batched diagonal values.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Rank k+1, where k >= 1.",
+      "diagonal": "A Tensor. Must have the same type as input. Rank k, where k >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixSetDiag) or 'raw_ops.MatrixSetDiag(input, diagonal, name=None)\\nReturns a batched matrix tensor with new batched diagonal values.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixSetDiagV2": {
+    "signature": "raw_ops.MatrixSetDiagV2(input, diagonal, k, name=None)",
+    "description": "Returns a batched matrix tensor with new batched diagonal values.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Rank r+1, where r >= 1.",
+      "diagonal": "A Tensor. Must have the same type as input. Rank r when k is an integer or k[0] == k[1]. Otherwise, it has rank r+1. k >= 1.",
+      "k": "A Tensor of type int32.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixSetDiagV2) or 'raw_ops.MatrixSetDiagV2(input, diagonal, k, name=None)\\nReturns a batched matrix tensor with new batched diagonal values.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixSetDiagV3": {
+    "signature": "raw_ops.MatrixSetDiagV3(input, diagonal, k, align='RIGHT_LEFT', name=None)",
+    "description": "Returns a batched matrix tensor with new batched diagonal values.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Rank r+1, where r >= 1.",
+      "diagonal": "A Tensor. Must have the same type as input. Rank r when k is an integer or k[0] == k[1]. Otherwise, it has rank r+1. k >= 1.",
+      "k": "A Tensor of type int32.",
+      "align": "An optional string from: \"LEFT_RIGHT\", \"RIGHT_LEFT\", \"LEFT_LEFT\", \"RIGHT_RIGHT\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixSetDiagV3) or \"raw_ops.MatrixSetDiagV3(input, diagonal, k, align='RIGHT_LEFT', name=None)\\nReturns a batched matrix tensor with new batched diagonal values.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixSolve": {
+    "signature": "raw_ops.MatrixSolve(matrix, rhs, adjoint=False, name=None)",
+    "description": "Solves systems of linear equations.",
+    "returns": "A Tensor. Has the same type as matrix.",
+    "parameters": {
+      "matrix": "A Tensor. Must be one of the following types: float64, float32, half, complex64, complex128. Shape is [..., M, M].",
+      "rhs": "A Tensor. Must have the same type as matrix. Shape is [..., M, K].",
+      "adjoint": "An optional bool. Defaults to False. Boolean indicating whether to solve with matrix or its (block-wise) adjoint.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixSolve) or 'raw_ops.MatrixSolve(matrix, rhs, adjoint=False, name=None)\\nSolves systems of linear equations.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixSolveLs": {
+    "signature": "raw_ops.MatrixSolveLs(matrix, rhs, l2_regularizer, fast=True, name=None)",
+    "description": "Solves one or more linear least-squares problems.",
+    "returns": "A Tensor. Has the same type as matrix.",
+    "parameters": {
+      "matrix": "A Tensor. Must be one of the following types: float64, float32, half, complex64, complex128. Shape is [..., M, N].",
+      "rhs": "A Tensor. Must have the same type as matrix. Shape is [..., M, K].",
+      "l2_regularizer": "A Tensor of type float64. Scalar tensor. @compatibility(numpy) Equivalent to np.linalg.lstsq @end_compatibility",
+      "fast": "An optional bool. Defaults to True.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixSolveLs) or 'raw_ops.MatrixSolveLs(matrix, rhs, l2_regularizer, fast=True, name=None)\\nSolves one or more linear least-squares problems.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixSquareRoot": {
+    "signature": "raw_ops.MatrixSquareRoot(input, name=None)",
+    "description": "Computes the matrix square root of one or more square matrices:",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: float64, float32, half, complex64, complex128. Shape is [..., M, M].",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixSquareRoot) or 'raw_ops.MatrixSquareRoot(input, name=None)\\nComputes the matrix square root of one or more square matrices:')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MatrixTriangularSolve": {
+    "signature": "raw_ops.MatrixTriangularSolve(matrix, rhs, lower=True, adjoint=False, name=None)",
+    "description": "Solves systems of linear equations with upper or lower triangular matrices by backsubstitution.",
+    "returns": "A Tensor. Has the same type as matrix.",
+    "parameters": {
+      "matrix": "A Tensor. Must be one of the following types: bfloat16, float64, float32, half, complex64, complex128. Shape is [..., M, M].",
+      "rhs": "A Tensor. Must have the same type as matrix. Shape is [..., M, K].",
+      "lower": "An optional bool. Defaults to True. Boolean indicating whether the innermost matrices in matrix are lower or upper triangular.",
+      "adjoint": "An optional bool.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MatrixTriangularSolve) or 'raw_ops.MatrixTriangularSolve(matrix, rhs, lower=True, adjoint=False, name=None)\\nSolves systems of linear equations with upper or lower triangular matrices by backsubstitution.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Max": {
+    "signature": "raw_ops.Max(input, axis, keep_dims=False, name=None)",
+    "description": "Computes the maximum of elements across dimensions of a tensor.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "axis": "A Tensor. Must be one of the following types: int32, int64. The dimensions to reduce. Must be in the range [-rank(input), rank(input)).",
+      "keep_dims": "An optional bool. Defaults to False. If true, retain reduced dimensions with length 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Max(input=x, axis=0))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Max(input=x, axis=0))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.MaxIntraOpParallelismDataset": {
+    "signature": "raw_ops.MaxIntraOpParallelismDataset(input_dataset, max_intra_op_parallelism, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that overrides the maximum intra-op parallelism.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "max_intra_op_parallelism": "A Tensor of type int64. Identifies the maximum intra-op parallelism to use.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxIntraOpParallelismDataset) or 'raw_ops.MaxIntraOpParallelismDataset(input_dataset, max_intra_op_parallelism, output_types, output_shapes, name=None)\\nCreates a dataset that overrides the maximum intra-op parallelism.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPool": {
+    "signature": "raw_ops.MaxPool(input, ksize, strides, padding, explicit_paddings=[], data_format='NHWC', name=None)",
+    "description": "Performs max pooling on the input.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64, int32, int64, uint8, int16, int8, uint16, qint8. 4-D input to pool over.",
+      "ksize": "A list of ints that has length >= 4. The size of the window for each dimension of the input tensor.",
+      "strides": "A list of ints that has length >= 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\", \"EXPLICIT\". The type of padding algorithm to use.",
+      "explicit_paddings": "An optional list of ints. Defaults to [].",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\", \"NCHW_VECT_C\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPool) or \"raw_ops.MaxPool(input, ksize, strides, padding, explicit_paddings=[], data_format='NHWC', name=None)\\nPerforms max pooling on the input.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPool3D": {
+    "signature": "raw_ops.MaxPool3D(input, ksize, strides, padding, data_format='NDHWC', name=None)",
+    "description": "Performs 3D max pooling on the input.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, bfloat16, float32. Shape [batch, depth, rows, cols, channels] tensor to pool over.",
+      "ksize": "A list of ints that has length >= 5. 1-D tensor of length 5. The size of the window for each dimension of the input tensor. Must have ksize[0] = ksize[4] = 1.",
+      "strides": "A list of ints that has length >= 5. 1-D tensor of length 5. The stride of the sliding window for each dimension of input. Must have strides[0] = strides[4] = 1.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NDHWC\", \"NCDHW\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPool3D) or \"raw_ops.MaxPool3D(input, ksize, strides, padding, data_format='NDHWC', name=None)\\nPerforms 3D max pooling on the input.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPool3DGrad": {
+    "signature": "raw_ops.MaxPool3DGrad(orig_input, orig_output, grad, ksize, strides, padding, data_format='NDHWC', name=None)",
+    "description": "Computes gradients of 3D max pooling function.",
+    "returns": "A Tensor. Has the same type as grad.",
+    "parameters": {
+      "orig_input": "A Tensor. Must be one of the following types: half, bfloat16, float32. The original input tensor.",
+      "orig_output": "A Tensor. Must have the same type as orig_input. The original output tensor.",
+      "grad": "A Tensor. Must be one of the following types: half, bfloat16, float32. Output backprop of shape [batch, depth, rows, cols, channels].",
+      "ksize": "A list of ints that has length >= 5. 1-D tensor of length 5. The size of the window for each dimension of the input tensor. Must have ksize[0] = ksize[4] = 1.",
+      "strides": "A list of ints that has length >= 5. 1-D tensor of length 5. The stride of the sliding window for each dimension of input. Must have strides[0] = strides[4] = 1.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NDHWC\", \"NCDHW\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPool3DGrad) or \"raw_ops.MaxPool3DGrad(orig_input, orig_output, grad, ksize, strides, padding, data_format='NDHWC', name=None)\\nComputes gradients of 3D max pooling function.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPool3DGradGrad": {
+    "signature": "raw_ops.MaxPool3DGradGrad(orig_input, orig_output, grad, ksize, strides, padding, data_format='NDHWC', name=None)",
+    "description": "Computes second-order gradients of the maxpooling function.",
+    "returns": "A Tensor. Has the same type as orig_input.",
+    "parameters": {
+      "orig_input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64. The original input tensor.",
+      "orig_output": "A Tensor. Must have the same type as orig_input. The original output tensor.",
+      "grad": "A Tensor. Must have the same type as orig_input. Output backprop of shape [batch, depth, rows, cols, channels].",
+      "ksize": "A list of ints that has length >= 5. 1-D tensor of length 5. The size of the window for each dimension of the input tensor. Must have ksize[0] = ksize[4] = 1.",
+      "strides": "A list of ints that has length >= 5. 1-D tensor of length 5. The stride of the sliding window for each dimension of input. Must have strides[0] = strides[4] = 1.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NDHWC\", \"NCDHW\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPool3DGradGrad) or \"raw_ops.MaxPool3DGradGrad(orig_input, orig_output, grad, ksize, strides, padding, data_format='NDHWC', name=None)\\nComputes second-order gradients of the maxpooling function.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPoolGrad": {
+    "signature": "raw_ops.MaxPoolGrad(orig_input, orig_output, grad, ksize, strides, padding, explicit_paddings=[], data_format='NHWC', name=None)",
+    "description": "Computes gradients of the maxpooling function.",
+    "returns": "A Tensor. Has the same type as orig_input.",
+    "parameters": {
+      "orig_input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64. The original input tensor.",
+      "orig_output": "A Tensor. Must have the same type as orig_input. The original output tensor.",
+      "grad": "A Tensor. Must have the same type as orig_input. 4-D. Gradients w.r.t. the output of max_pool.",
+      "ksize": "A list of ints that has length >= 4. The size of the window for each dimension of the input tensor.",
+      "strides": "A list of ints that has length >= 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\", \"EXPLICIT\". The type of padding algorithm to use.",
+      "explicit_paddings": "An optional list of ints. Defaults to [].",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPoolGrad) or \"raw_ops.MaxPoolGrad(orig_input, orig_output, grad, ksize, strides, padding, explicit_paddings=[], data_format='NHWC', name=None)\\nComputes gradients of the maxpooling function.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPoolGradGrad": {
+    "signature": "raw_ops.MaxPoolGradGrad(orig_input, orig_output, grad, ksize, strides, padding, data_format='NHWC', name=None)",
+    "description": "Computes second-order gradients of the maxpooling function.",
+    "returns": "A Tensor. Has the same type as orig_input.",
+    "parameters": {
+      "orig_input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64. The original input tensor.",
+      "orig_output": "A Tensor. Must have the same type as orig_input. The original output tensor.",
+      "grad": "A Tensor. Must have the same type as orig_input. 4-D. Gradients of gradients w.r.t. the input of max_pool.",
+      "ksize": "A list of ints that has length >= 4. The size of the window for each dimension of the input tensor.",
+      "strides": "A list of ints that has length >= 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPoolGradGrad) or \"raw_ops.MaxPoolGradGrad(orig_input, orig_output, grad, ksize, strides, padding, data_format='NHWC', name=None)\\nComputes second-order gradients of the maxpooling function.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPoolGradGradV2": {
+    "signature": "raw_ops.MaxPoolGradGradV2(orig_input, orig_output, grad, ksize, strides, padding, data_format='NHWC', name=None)",
+    "description": "Computes second-order gradients of the maxpooling function.",
+    "returns": "A Tensor. Has the same type as orig_input.",
+    "parameters": {
+      "orig_input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64. The original input tensor.",
+      "orig_output": "A Tensor. Must have the same type as orig_input. The original output tensor.",
+      "grad": "A Tensor. Must have the same type as orig_input. 4-D. Gradients of gradients w.r.t. the input of max_pool.",
+      "ksize": "A Tensor of type int32. The size of the window for each dimension of the input tensor.",
+      "strides": "A Tensor of type int32. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPoolGradGradV2) or \"raw_ops.MaxPoolGradGradV2(orig_input, orig_output, grad, ksize, strides, padding, data_format='NHWC', name=None)\\nComputes second-order gradients of the maxpooling function.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPoolGradGradWithArgmax": {
+    "signature": "raw_ops.MaxPoolGradGradWithArgmax(input, grad, argmax, ksize, strides, padding, include_batch_in_index=False, name=None)",
+    "description": "Computes second-order gradients of the maxpooling function.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64. The original input.",
+      "grad": "A Tensor. Must have the same type as input. 4-D with shape [batch, height, width, channels]. Gradients w.r.t. the input of max_pool.",
+      "argmax": "A Tensor. Must be one of the following types: int32, int64. The indices of the maximum values chosen for each output of max_pool.",
+      "ksize": "A list of ints that has length >= 4. The size of the window for each dimension of the input tensor.",
+      "strides": "A list of ints that has length >= 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "include_batch_in_index": "An optional bool. Defaults to False. Whether to include batch dimension in flattened index of argmax.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPoolGradGradWithArgmax) or 'raw_ops.MaxPoolGradGradWithArgmax(input, grad, argmax, ksize, strides, padding, include_batch_in_index=False, name=None)\\nComputes second-order gradients of the maxpooling function.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPoolGradV2": {
+    "signature": "raw_ops.MaxPoolGradV2(orig_input, orig_output, grad, ksize, strides, padding, data_format='NHWC', name=None)",
+    "description": "Computes gradients of the maxpooling function.",
+    "returns": "A Tensor. Has the same type as orig_input.",
+    "parameters": {
+      "orig_input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64. The original input tensor.",
+      "orig_output": "A Tensor. Must have the same type as orig_input. The original output tensor.",
+      "grad": "A Tensor. Must have the same type as orig_input. 4-D. Gradients w.r.t. the output of max_pool.",
+      "ksize": "A Tensor of type int32. The size of the window for each dimension of the input tensor.",
+      "strides": "A Tensor of type int32. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPoolGradV2) or \"raw_ops.MaxPoolGradV2(orig_input, orig_output, grad, ksize, strides, padding, data_format='NHWC', name=None)\\nComputes gradients of the maxpooling function.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPoolGradWithArgmax": {
+    "signature": "raw_ops.MaxPoolGradWithArgmax(input, grad, argmax, ksize, strides, padding, include_batch_in_index=False, name=None)",
+    "description": "Computes gradients of the maxpooling function.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64. The original input.",
+      "grad": "A Tensor. Must have the same type as input. 4-D with shape [batch, height, width, channels]. Gradients w.r.t. the output of max_pool.",
+      "argmax": "A Tensor.",
+      "ksize": "A list of ints that has length >= 4. The size of the window for each dimension of the input tensor.",
+      "strides": "A list of ints that has length >= 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "include_batch_in_index": "An optional bool. Defaults to False. Whether to include batch dimension in flattened index of argmax.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPoolGradWithArgmax) or 'raw_ops.MaxPoolGradWithArgmax(input, grad, argmax, ksize, strides, padding, include_batch_in_index=False, name=None)\\nComputes gradients of the maxpooling function.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPoolV2": {
+    "signature": "raw_ops.MaxPoolV2(input, ksize, strides, padding, data_format='NHWC', name=None)",
+    "description": "Performs max pooling on the input.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64, int32, int64, uint8, int16, int8, uint16, qint8. 4-D input to pool over.",
+      "ksize": "A Tensor of type int32. The size of the window for each dimension of the input tensor.",
+      "strides": "A Tensor of type int32. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\", \"NCHW_VECT_C\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPoolV2) or \"raw_ops.MaxPoolV2(input, ksize, strides, padding, data_format='NHWC', name=None)\\nPerforms max pooling on the input.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MaxPoolWithArgmax": {
+    "signature": "raw_ops.MaxPoolWithArgmax(input, ksize, strides, padding, Targmax=tf.int64, include_batch_in_index=False, name=None)",
+    "description": "Performs max pooling on the input and outputs both max values and indices.",
+    "returns": "A tuple of Tensor objects (output, argmax).",
+    "parameters": {
+      "input": "A Tensor.",
+      "ksize": "A list of ints that has length >= 4. The size of the window for each dimension of the input tensor.",
+      "strides": "A list of ints that has length >= 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "Targmax": "An optional tf.DType from: tf.int32, tf.int64. Defaults to tf.int64.",
+      "include_batch_in_index": "An optional bool. Defaults to False. Whether to include batch dimension in flattened index of argmax.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MaxPoolWithArgmax) or 'raw_ops.MaxPoolWithArgmax(input, ksize, strides, padding, Targmax=tf.int64, include_batch_in_index=False, name=None)\\nPerforms max pooling on the input and outputs both max values and indices.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Maximum": {
+    "signature": "raw_ops.Maximum(x, y, name=None)",
+    "description": "Returns the max of x and y (i.e. x > y ? x : y) element-wise.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64, int8, uint8, int16, uint16, int32, uint32, int64, uint64.",
+      "y": "A Tensor. Must have the same type as x.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Maximum(x=x, y=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Maximum(x=x, y=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.Mean": {
+    "signature": "raw_ops.Mean(input, axis, keep_dims=False, name=None)",
+    "description": "Computes the mean of elements across dimensions of a tensor.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "axis": "A Tensor. Must be one of the following types: int32, int64. The dimensions to reduce. Must be in the range [-rank(input), rank(input)).",
+      "keep_dims": "An optional bool. Defaults to False. If true, retain reduced dimensions with length 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Mean(input=x, axis=0))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Mean(input=x, axis=0))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.Merge": {
+    "signature": "raw_ops.Merge(inputs, name=None)",
+    "description": "Forwards the value of an available tensor from inputs to output.",
+    "returns": "A tuple of Tensor objects (output, value_index).",
+    "parameters": {
+      "inputs": "A list of at least 1 Tensor objects with the same type. The input tensors, exactly one of which will become available.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Merge) or 'raw_ops.Merge(inputs, name=None)\\nForwards the value of an available tensor from inputs to output.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MergeSummary": {
+    "signature": "raw_ops.MergeSummary(inputs, name=None)",
+    "description": "Merges summaries.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "inputs": "A list of at least 1 Tensor objects with type string. Can be of any shape. Each must contain serialized Summary protocol buffers.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MergeSummary) or 'raw_ops.MergeSummary(inputs, name=None)\\nMerges summaries.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MergeV2Checkpoints": {
+    "signature": "raw_ops.MergeV2Checkpoints(checkpoint_prefixes, destination_prefix, delete_old_dirs=True, allow_missing_files=False, name=None)",
+    "description": "V2 format specific: merges the metadata files of sharded checkpoints. The",
+    "returns": "The created Operation.",
+    "parameters": {
+      "checkpoint_prefixes": "A Tensor of type string. prefixes of V2 checkpoints to merge.",
+      "destination_prefix": "A Tensor of type string. scalar. The desired final prefix. Allowed to be the same as one of the checkpoint_prefixes.",
+      "delete_old_dirs": "An optional bool. Defaults to True. see above.",
+      "allow_missing_files": "An optional bool. Defaults to False. see above.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MergeV2Checkpoints) or 'raw_ops.MergeV2Checkpoints(checkpoint_prefixes, destination_prefix, delete_old_dirs=True, allow_missing_files=False, name=None)\\nV2 format specific: merges the metadata files of sharded checkpoints. The')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Mfcc": {
+    "signature": "raw_ops.Mfcc(spectrogram, sample_rate, upper_frequency_limit=4000, lower_frequency_limit=20, filterbank_channel_count=40, dct_coefficient_count=13, name=None)",
+    "description": "Transforms a spectrogram into a form that's useful for speech recognition.",
+    "returns": "A Tensor of type float32.",
+    "parameters": {
+      "spectrogram": "A Tensor of type float32. Typically produced by the Spectrogram op, with magnitude_squared set to true.",
+      "sample_rate": "A Tensor of type int32. How many samples per second the source audio used.",
+      "upper_frequency_limit": "An optional float. Defaults to 4000. The highest frequency to use when calculating the ceptstrum.",
+      "lower_frequency_limit": "An optional float. Defaults to 20. The lowest frequency to use when calculating the ceptstrum.",
+      "filterbank_channel_count": "An optional int. Defaults to 40. Resolution of the Mel bank used internally.",
+      "dct_coefficient_count": "An optional int. Defaults to 13. How many output channels to produce per time slice.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Mfcc) or \"raw_ops.Mfcc(spectrogram, sample_rate, upper_frequency_limit=4000, lower_frequency_limit=20, filterbank_channel_count=40, dct_coefficient_count=13, name=None)\\nTransforms a spectrogram into a form that's useful for speech recognition.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Min": {
+    "signature": "raw_ops.Min(input, axis, keep_dims=False, name=None)",
+    "description": "Computes the minimum of elements across dimensions of a tensor.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "axis": "A Tensor. Must be one of the following types: int32, int64. The dimensions to reduce. Must be in the range [-rank(input), rank(input)).",
+      "keep_dims": "An optional bool. Defaults to False. If true, retain reduced dimensions with length 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Min(input=x, axis=0))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Min(input=x, axis=0))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.Minimum": {
+    "signature": "raw_ops.Minimum(x, y, name=None)",
+    "description": "Returns the min of x and y (i.e. x < y ? x : y) element-wise.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64, int8, uint8, int16, uint16, int32, uint32, int64, uint64.",
+      "y": "A Tensor. Must have the same type as x.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Minimum(x=x, y=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Minimum(x=x, y=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.MirrorPad": {
+    "signature": "raw_ops.MirrorPad(input, paddings, mode, name=None)",
+    "description": "Pads a tensor with mirrored values.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. The input tensor to be padded.",
+      "paddings": "A Tensor. Must be one of the following types: int32, int64. A two-column matrix specifying the padding sizes. The number of rows must be the same as the rank of input.",
+      "mode": "A string from: \"REFLECT\", \"SYMMETRIC\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MirrorPad) or 'raw_ops.MirrorPad(input, paddings, mode, name=None)\\nPads a tensor with mirrored values.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MirrorPadGrad": {
+    "signature": "raw_ops.MirrorPadGrad(input, paddings, mode, name=None)",
+    "description": "Gradient op for MirrorPad op. This op folds a mirror-padded tensor.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. The input tensor to be folded.",
+      "paddings": "A Tensor. Must be one of the following types: int32, int64. A two-column matrix specifying the padding sizes. The number of rows must be the same as the rank of input.",
+      "mode": "A string from: \"REFLECT\", \"SYMMETRIC\". The mode used in the MirrorPad op.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MirrorPadGrad) or 'raw_ops.MirrorPadGrad(input, paddings, mode, name=None)\\nGradient op for MirrorPad op. This op folds a mirror-padded tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Mod": {
+    "signature": "raw_ops.Mod(x, y, name=None)",
+    "description": "Returns element-wise remainder of division. This emulates C semantics in that",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: int32, int64, half, half, bfloat16, float32, float64.",
+      "y": "A Tensor. Must have the same type as x.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Mod(x=x, y=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Mod(x=x, y=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.ModelDataset": {
+    "signature": "raw_ops.ModelDataset(input_dataset, output_types, output_shapes, algorithm=0, cpu_budget=0, ram_budget=0, name=None)",
+    "description": "Identity transformation that models performance.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the input dataset.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "algorithm": "An optional int. Defaults to 0.",
+      "cpu_budget": "An optional int. Defaults to 0.",
+      "ram_budget": "An optional int. Defaults to 0.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ModelDataset) or 'raw_ops.ModelDataset(input_dataset, output_types, output_shapes, algorithm=0, cpu_budget=0, ram_budget=0, name=None)\\nIdentity transformation that models performance.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Mul": {
+    "signature": "raw_ops.Mul(x, y, name=None)",
+    "description": "Returns x * y element-wise.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64, uint8, int8, uint16, int16, int32, uint32, uint64, int64, complex64, complex128.",
+      "y": "A Tensor. Must have the same type as x.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Mul(x=x, y=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Mul(x=x, y=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.MulNoNan": {
+    "signature": "raw_ops.MulNoNan(x, y, name=None)",
+    "description": "Returns x * y element-wise. Returns zero if y is zero, even if x if infinite or NaN.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64, complex64, complex128.",
+      "y": "A Tensor. Must have the same type as x.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.MulNoNan(x=x, y=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.MulNoNan(x=x, y=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.MultiDeviceIterator": {
+    "signature": "raw_ops.MultiDeviceIterator(devices, shared_name, container, output_types, output_shapes, name=None)",
+    "description": "Creates a MultiDeviceIterator resource.",
+    "returns": "A Tensor of type resource.",
+    "parameters": {
+      "devices": "A list of strings that has length >= 1. A list of devices the iterator works across.",
+      "shared_name": "A string. If non-empty, this resource will be shared under the given name across multiple sessions.",
+      "container": "A string. If non-empty, this resource is placed in the given container. Otherwise, a default container is used.",
+      "output_types": "A list of tf.DTypes that has length >= 1. The type list for the return values.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1. The list of shapes being produced.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MultiDeviceIterator) or 'raw_ops.MultiDeviceIterator(devices, shared_name, container, output_types, output_shapes, name=None)\\nCreates a MultiDeviceIterator resource.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MultiDeviceIteratorFromStringHandle": {
+    "signature": "raw_ops.MultiDeviceIteratorFromStringHandle(string_handle, output_types=[], output_shapes=[], name=None)",
+    "description": "Generates a MultiDeviceIterator resource from its provided string handle.",
+    "returns": "A Tensor of type resource.",
+    "parameters": {
+      "string_handle": "A Tensor of type string. String representing the resource.",
+      "output_types": "An optional list of tf.DTypes. Defaults to []. The type list for the return values.",
+      "output_shapes": "An optional list of shapes (each a tf.TensorShape or list of ints). Defaults to []. The list of shapes being produced.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MultiDeviceIteratorFromStringHandle) or 'raw_ops.MultiDeviceIteratorFromStringHandle(string_handle, output_types=[], output_shapes=[], name=None)\\nGenerates a MultiDeviceIterator resource from its provided string handle.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MultiDeviceIteratorGetNextFromShard": {
+    "signature": "raw_ops.MultiDeviceIteratorGetNextFromShard(multi_device_iterator, shard_num, incarnation_id, output_types, output_shapes, name=None)",
+    "description": "Gets next element for the provided shard number.",
+    "returns": "A list of Tensor objects of type output_types.",
+    "parameters": {
+      "multi_device_iterator": "A Tensor of type resource. A MultiDeviceIterator resource.",
+      "shard_num": "A Tensor of type int32. Integer representing which shard to fetch data for.",
+      "incarnation_id": "A Tensor of type int64. Which incarnation of the MultiDeviceIterator is running.",
+      "output_types": "A list of tf.DTypes that has length >= 1. The type list for the return values.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1. The list of shapes being produced.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MultiDeviceIteratorGetNextFromShard) or 'raw_ops.MultiDeviceIteratorGetNextFromShard(multi_device_iterator, shard_num, incarnation_id, output_types, output_shapes, name=None)\\nGets next element for the provided shard number.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MultiDeviceIteratorInit": {
+    "signature": "raw_ops.MultiDeviceIteratorInit(dataset, multi_device_iterator, max_buffer_size, name=None)",
+    "description": "Initializes the multi device iterator with the given dataset.",
+    "returns": "A Tensor of type int64.",
+    "parameters": {
+      "dataset": "A Tensor of type variant. Dataset to be iterated upon.",
+      "multi_device_iterator": "A Tensor of type resource. A MultiDeviceIteratorResource.",
+      "max_buffer_size": "A Tensor of type int64. The maximum size of the host side per device buffer to keep.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MultiDeviceIteratorInit) or 'raw_ops.MultiDeviceIteratorInit(dataset, multi_device_iterator, max_buffer_size, name=None)\\nInitializes the multi device iterator with the given dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MultiDeviceIteratorToStringHandle": {
+    "signature": "raw_ops.MultiDeviceIteratorToStringHandle(multi_device_iterator, name=None)",
+    "description": "Produces a string handle for the given MultiDeviceIterator.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "multi_device_iterator": "A Tensor of type resource. A MultiDeviceIterator resource.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MultiDeviceIteratorToStringHandle) or 'raw_ops.MultiDeviceIteratorToStringHandle(multi_device_iterator, name=None)\\nProduces a string handle for the given MultiDeviceIterator.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Multinomial": {
+    "signature": "raw_ops.Multinomial(logits, num_samples, seed=0, seed2=0, output_dtype=tf.int64, name=None)",
+    "description": "Draws samples from a multinomial distribution.",
+    "returns": "A Tensor of type output_dtype.",
+    "parameters": {
+      "logits": "A Tensor.",
+      "num_samples": "A Tensor of type int32. 0-D. Number of independent samples to draw for each row slice.",
+      "seed": "An optional int. Defaults to 0. If either seed or seed2 is set to be non-zero, the internal random number generator is seeded by the given seed. Otherwise, a random seed is used.",
+      "seed2": "An optional int. Defaults to 0. A second seed to avoid seed collision.",
+      "output_dtype": "An optional tf.DType from: tf.int32, tf.int64. Defaults to tf.int64.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Multinomial) or 'raw_ops.Multinomial(logits, num_samples, seed=0, seed2=0, output_dtype=tf.int64, name=None)\\nDraws samples from a multinomial distribution.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MutableDenseHashTable": {
+    "signature": "raw_ops.MutableDenseHashTable(empty_key, value_dtype, container='', shared_name='', use_node_name_sharing=False, value_shape=[], initial_num_buckets=131072, max_load_factor=0.8, name=None)",
+    "description": "Creates an empty hash table that uses tensors as the backing store.",
+    "returns": "A Tensor of type mutable string.",
+    "parameters": {
+      "empty_key": "A Tensor. The key used to represent empty key buckets internally. Must not be used in insert or lookup operations.",
+      "value_dtype": "A tf.DType. Type of the table values.",
+      "container": "An optional string. Defaults to \"\". If non-empty, this table is placed in the given container. Otherwise, a default container is used.",
+      "shared_name": "An optional string. Defaults to \"\". If non-empty, this table is shared under the given name across multiple sessions.",
+      "use_node_name_sharing": "An optional bool. Defaults to False.",
+      "value_shape": "An optional tf.TensorShape or list of ints. Defaults to []. The shape of each value.",
+      "initial_num_buckets": "An optional int. Defaults to 131072. The initial number of hash table buckets. Must be a power to 2.",
+      "max_load_factor": "An optional float. Defaults to 0.8. The maximum ratio between number of entries and number of buckets before growing the table. Must be between 0 and 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MutableDenseHashTable) or \"raw_ops.MutableDenseHashTable(empty_key, value_dtype, container='', shared_name='', use_node_name_sharing=False, value_shape=[], initial_num_buckets=131072, max_load_factor=0.8, name=None)\\nCreates an empty hash table that uses tensors as the backing store.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MutableDenseHashTableV2": {
+    "signature": "raw_ops.MutableDenseHashTableV2(empty_key, deleted_key, value_dtype, container='', shared_name='', use_node_name_sharing=False, value_shape=[], initial_num_buckets=131072, max_load_factor=0.8, name=None)",
+    "description": "Creates an empty hash table that uses tensors as the backing store.",
+    "returns": "A Tensor of type resource.",
+    "parameters": {
+      "empty_key": "A Tensor. The key used to represent empty key buckets internally. Must not be used in insert or lookup operations.",
+      "deleted_key": "A Tensor. Must have the same type as empty_key.",
+      "value_dtype": "A tf.DType. Type of the table values.",
+      "container": "An optional string. Defaults to \"\". If non-empty, this table is placed in the given container. Otherwise, a default container is used.",
+      "shared_name": "An optional string. Defaults to \"\". If non-empty, this table is shared under the given name across multiple sessions.",
+      "use_node_name_sharing": "An optional bool. Defaults to False.",
+      "value_shape": "An optional tf.TensorShape or list of ints. Defaults to []. The shape of each value.",
+      "initial_num_buckets": "An optional int. Defaults to 131072. The initial number of hash table buckets. Must be a power to 2.",
+      "max_load_factor": "An optional float. Defaults to 0.8. The maximum ratio between number of entries and number of buckets before growing the table. Must be between 0 and 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MutableDenseHashTableV2) or \"raw_ops.MutableDenseHashTableV2(empty_key, deleted_key, value_dtype, container='', shared_name='', use_node_name_sharing=False, value_shape=[], initial_num_buckets=131072, max_load_factor=0.8, name=None)\\nCreates an empty hash table that uses tensors as the backing store.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MutableHashTable": {
+    "signature": "raw_ops.MutableHashTable(key_dtype, value_dtype, container='', shared_name='', use_node_name_sharing=False, name=None)",
+    "description": "Creates an empty hash table.",
+    "returns": "A Tensor of type mutable string.",
+    "parameters": {
+      "key_dtype": "A tf.DType. Type of the table keys.",
+      "value_dtype": "A tf.DType. Type of the table values.",
+      "container": "An optional string. Defaults to \"\". If non-empty, this table is placed in the given container. Otherwise, a default container is used.",
+      "shared_name": "An optional string. Defaults to \"\". If non-empty, this table is shared under the given name across multiple sessions.",
+      "use_node_name_sharing": "An optional bool. Defaults to False. If true and shared_name is empty, the table is shared using the node name.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MutableHashTable) or \"raw_ops.MutableHashTable(key_dtype, value_dtype, container='', shared_name='', use_node_name_sharing=False, name=None)\\nCreates an empty hash table.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MutableHashTableOfTensors": {
+    "signature": "raw_ops.MutableHashTableOfTensors(key_dtype, value_dtype, container='', shared_name='', use_node_name_sharing=False, value_shape=[], name=None)",
+    "description": "Creates an empty hash table.",
+    "returns": "A Tensor of type mutable string.",
+    "parameters": {
+      "key_dtype": "A tf.DType. Type of the table keys.",
+      "value_dtype": "A tf.DType. Type of the table values.",
+      "container": "An optional string. Defaults to \"\". If non-empty, this table is placed in the given container. Otherwise, a default container is used.",
+      "shared_name": "An optional string. Defaults to \"\". If non-empty, this table is shared under the given name across multiple sessions.",
+      "use_node_name_sharing": "An optional bool. Defaults to False.",
+      "value_shape": "An optional tf.TensorShape or list of ints. Defaults to [].",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MutableHashTableOfTensors) or \"raw_ops.MutableHashTableOfTensors(key_dtype, value_dtype, container='', shared_name='', use_node_name_sharing=False, value_shape=[], name=None)\\nCreates an empty hash table.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MutableHashTableOfTensorsV2": {
+    "signature": "raw_ops.MutableHashTableOfTensorsV2(key_dtype, value_dtype, container='', shared_name='', use_node_name_sharing=False, value_shape=[], name=None)",
+    "description": "Creates an empty hash table.",
+    "returns": "A Tensor of type resource.",
+    "parameters": {
+      "key_dtype": "A tf.DType. Type of the table keys.",
+      "value_dtype": "A tf.DType. Type of the table values.",
+      "container": "An optional string. Defaults to \"\". If non-empty, this table is placed in the given container. Otherwise, a default container is used.",
+      "shared_name": "An optional string. Defaults to \"\". If non-empty, this table is shared under the given name across multiple sessions.",
+      "use_node_name_sharing": "An optional bool. Defaults to False.",
+      "value_shape": "An optional tf.TensorShape or list of ints. Defaults to [].",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MutableHashTableOfTensorsV2) or \"raw_ops.MutableHashTableOfTensorsV2(key_dtype, value_dtype, container='', shared_name='', use_node_name_sharing=False, value_shape=[], name=None)\\nCreates an empty hash table.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MutableHashTableV2": {
+    "signature": "raw_ops.MutableHashTableV2(key_dtype, value_dtype, container='', shared_name='', use_node_name_sharing=False, name=None)",
+    "description": "Creates an empty hash table.",
+    "returns": "A Tensor of type resource.",
+    "parameters": {
+      "key_dtype": "A tf.DType. Type of the table keys.",
+      "value_dtype": "A tf.DType. Type of the table values.",
+      "container": "An optional string. Defaults to \"\". If non-empty, this table is placed in the given container. Otherwise, a default container is used.",
+      "shared_name": "An optional string. Defaults to \"\". If non-empty, this table is shared under the given name across multiple sessions.",
+      "use_node_name_sharing": "An optional bool. Defaults to False. If true and shared_name is empty, the table is shared using the node name.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MutableHashTableV2) or \"raw_ops.MutableHashTableV2(key_dtype, value_dtype, container='', shared_name='', use_node_name_sharing=False, name=None)\\nCreates an empty hash table.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MutexLock": {
+    "signature": "raw_ops.MutexLock(mutex, name=None)",
+    "description": "Locks a mutex resource. The output is the lock. So long as the lock tensor",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "mutex": "A Tensor of type resource. The mutex resource to lock.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MutexLock) or 'raw_ops.MutexLock(mutex, name=None)\\nLocks a mutex resource. The output is the lock. So long as the lock tensor')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.MutexV2": {
+    "signature": "raw_ops.MutexV2(container='', shared_name='', name=None)",
+    "description": "Creates a Mutex resource that can be locked by MutexLock.",
+    "returns": "A Tensor of type resource.",
+    "parameters": {
+      "container": "An optional string. Defaults to \"\". If non-empty, this variable is placed in the given container. Otherwise, a default container is used.",
+      "shared_name": "An optional string. Defaults to \"\". If non-empty, this variable is named in the given bucket with this shared_name. Otherwise, the node name is used instead.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.MutexV2) or \"raw_ops.MutexV2(container='', shared_name='', name=None)\\nCreates a Mutex resource that can be locked by MutexLock.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

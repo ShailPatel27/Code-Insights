@@ -1,0 +1,256 @@
+{
+  "run_helpers.LangSmithExtra": {
+    "signature": "LangSmithExtra(name=..., reference_example_id=..., run_extra=..., parent=..., run_tree=..., project_name=..., address=..., metadata=..., tags=..., run_id=..., client=..., replicas=..., _on_success=..., on_end=...)",
+    "description": "Any additional info to be injected into the run dynamically.",
+    "returns": "LangSmithExtra",
+    "parameters": {
+      "name": "Name used to identify this object.",
+      "reference_example_id": "Reference example id (Optional[ls_client.ID_TYPE]).",
+      "run_extra": "Run extra (Optional[dict]).",
+      "parent": "Parent (Optional[Union[run_trees.RunTree, str, Mapping]]).",
+      "run_tree": "Run tree (Optional[run_trees.RunTree]).",
+      "project_name": "Project name (Optional[str]).",
+      "address": "Address (Optional[AgentAddress]).",
+      "metadata": "Additional structured information.",
+      "tags": "Labels attached to this run.",
+      "run_id": "Identifier for this run.",
+      "client": "Client (Optional[ls_client.Client]).",
+      "replicas": "Replicas (Optional[Sequence[Union[WriteReplica, str]]]).",
+      "_on_success": "on success (Optional[Callable[[run_trees.RunTree], None]]).",
+      "on_end": "On end (Optional[Callable[[run_trees.RunTree], Any]])."
+    },
+    "resultType": "langsmith.run_helpers.LangSmithExtra",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.run_helpers import LangSmithExtra\nprint(getattr(LangSmithExtra, \"__doc__\", None) or \"LangSmithExtra\")",
+    "inspection": true
+  },
+  "run_helpers.SupportsLangsmithExtra": {
+    "signature": "SupportsLangsmithExtra(*args, **kwargs)",
+    "description": "Implementations of this Protocol accept an optional langsmith_extra parameter.",
+    "returns": "SupportsLangsmithExtra",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langsmith.run_helpers.SupportsLangsmithExtra",
+    "note": "This preview reads the installed documentation without invoking SupportsLangsmithExtra.",
+    "example": "from langsmith.run_helpers import SupportsLangsmithExtra\nprint(getattr(SupportsLangsmithExtra, \"__doc__\", None) or \"SupportsLangsmithExtra\")",
+    "inspection": true
+  },
+  "run_helpers.as_runnable": {
+    "signature": "as_runnable(traceable_fn)",
+    "description": "Convert a function wrapped by the LangSmith @traceable decorator to a Runnable.",
+    "returns": "Runnable",
+    "parameters": {
+      "traceable_fn": "The function wrapped by the @traceable decorator."
+    },
+    "note": "This preview reads the installed documentation without invoking as_runnable.",
+    "example": "from langsmith.run_helpers import as_runnable\nprint(getattr(as_runnable, \"__doc__\", None) or \"as_runnable\")",
+    "inspection": true
+  },
+  "run_helpers.ensure_traceable": {
+    "signature": "ensure_traceable(func, name=None, metadata=None, tags=None, client=None, reduce_fn=None, project_name=None, address=None, process_inputs=None, process_outputs=None, process_chunk=None)",
+    "description": "Ensure that a function is traceable.",
+    "returns": "SupportsLangsmithExtra[P, R]",
+    "parameters": {
+      "func": "Func (Callable[P, R]).",
+      "name": "Name used to identify this object.",
+      "metadata": "Additional structured information.",
+      "tags": "Labels attached to this run.",
+      "client": "Client (Optional[ls_client.Client]).",
+      "reduce_fn": "Reduce fn (Optional[Callable[[Sequence], Union[dict, str]]]).",
+      "project_name": "Project name (Optional[str]).",
+      "address": "Address (Optional[AgentAddress]).",
+      "process_inputs": "Process inputs (Optional[Callable[[dict], dict]]).",
+      "process_outputs": "Process outputs (Optional[Callable[..., dict]]).",
+      "process_chunk": "Process chunk (Optional[Callable])."
+    },
+    "note": "This preview reads the installed documentation without invoking ensure_traceable.",
+    "example": "from langsmith.run_helpers import ensure_traceable\nprint(getattr(ensure_traceable, \"__doc__\", None) or \"ensure_traceable\")",
+    "inspection": true
+  },
+  "run_helpers.get_current_run_tree": {
+    "signature": "get_current_run_tree()",
+    "description": "Get the current run tree.",
+    "returns": "Optional[run_trees.RunTree]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking get_current_run_tree.",
+    "example": "from langsmith.run_helpers import get_current_run_tree\nprint(getattr(get_current_run_tree, \"__doc__\", None) or \"get_current_run_tree\")",
+    "inspection": true
+  },
+  "run_helpers.get_run_tree_context": {
+    "signature": "get_run_tree_context()",
+    "description": "Get the current run tree.",
+    "returns": "Optional[run_trees.RunTree]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking get_run_tree_context.",
+    "example": "from langsmith.run_helpers import get_run_tree_context\nprint(getattr(get_run_tree_context, \"__doc__\", None) or \"get_run_tree_context\")",
+    "inspection": true
+  },
+  "run_helpers.get_tracing_context": {
+    "signature": "get_tracing_context(context=None)",
+    "description": "Get the current tracing context.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "context": "Context (Optional[contextvars.Context])."
+    },
+    "note": "This preview reads the installed documentation without invoking get_tracing_context.",
+    "example": "from langsmith.run_helpers import get_tracing_context\nprint(getattr(get_tracing_context, \"__doc__\", None) or \"get_tracing_context\")",
+    "inspection": true
+  },
+  "run_helpers.is_async": {
+    "signature": "is_async(func)",
+    "description": "Inspect function or wrapped function to see if it is async.",
+    "returns": "bool",
+    "parameters": {
+      "func": "Func (Callable)."
+    },
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.run_helpers import is_async\nfrom langsmith import traceable\n\n@traceable(enabled=False)\ndef echo(text):\n    return text\n\nprint(is_async(echo), echo(\"Hello LangSmith\"))",
+    "playground": {
+      "template": "from langsmith.run_helpers import is_async\nfrom langsmith import traceable\n\n@traceable(enabled=False)\ndef echo(text):\n    return text\n\nprint(is_async(echo), echo({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "run_helpers.is_traceable_function": {
+    "signature": "is_traceable_function(func)",
+    "description": "Check if a function is @traceable decorated.",
+    "returns": "TypeGuard[SupportsLangsmithExtra[P, R]]",
+    "parameters": {
+      "func": "Func (Any)."
+    },
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.run_helpers import is_traceable_function\nfrom langsmith import traceable\n\n@traceable(enabled=False)\ndef echo(text):\n    return text\n\nprint(is_traceable_function(echo), echo(\"Hello LangSmith\"))",
+    "playground": {
+      "template": "from langsmith.run_helpers import is_traceable_function\nfrom langsmith import traceable\n\n@traceable(enabled=False)\ndef echo(text):\n    return text\n\nprint(is_traceable_function(echo), echo({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "run_helpers.set_run_metadata": {
+    "signature": "set_run_metadata(**metadata)",
+    "description": "Update metadata on the current run tree.",
+    "returns": "None",
+    "parameters": {
+      "metadata": "Additional structured information."
+    },
+    "note": "This preview reads the installed documentation without invoking set_run_metadata.",
+    "example": "from langsmith.run_helpers import set_run_metadata\nprint(getattr(set_run_metadata, \"__doc__\", None) or \"set_run_metadata\")",
+    "inspection": true
+  },
+  "run_helpers.set_tracing_parent": {
+    "signature": "set_tracing_parent(run_tree)",
+    "description": "Set a RunTree as the active tracing parent within this block.",
+    "returns": "Generator[None, None, None]",
+    "parameters": {
+      "run_tree": "The RunTree to use as the active parent."
+    },
+    "note": "This preview reads the installed documentation without invoking set_tracing_parent.",
+    "example": "from langsmith.run_helpers import set_tracing_parent\nprint(getattr(set_tracing_parent, \"__doc__\", None) or \"set_tracing_parent\")",
+    "inspection": true
+  },
+  "run_helpers.trace": {
+    "signature": "trace(name, run_type='chain', inputs=None, extra=None, project_name=None, address=None, parent=None, tags=None, metadata=None, client=None, run_id=None, reference_example_id=None, exceptions_to_handle=None, attachments=None, **kwargs)",
+    "description": "Manage a LangSmith run in context.",
+    "returns": "trace",
+    "parameters": {
+      "name": "Name of the run.",
+      "run_type": "Type of run (e.g., 'chain', 'llm', 'tool').",
+      "inputs": "Initial input data for the run.",
+      "extra": "Extra data to send to LangSmith.",
+      "project_name": "Project name to associate the run with.",
+      "address": "An AgentAddress, such as ls.agent_address(id, environment), to log the run to instead of a project. Cannot be combined with a project in the same call. Defaults to the LANGSMITH_AGENT_* env vars.",
+      "parent": "Parent run.",
+      "tags": "List of tags for the run.",
+      "metadata": "Additional metadata for the run.",
+      "client": "LangSmith client for custom settings.",
+      "run_id": "Preset identifier for the run.",
+      "reference_example_id": "Associates run with a dataset example.",
+      "exceptions_to_handle": "Exception types to ignore.",
+      "attachments": "Attachments (Optional[schemas.Attachments]).",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langsmith.trace",
+    "note": "This preview reads the installed documentation without invoking trace.",
+    "example": "from langsmith.run_helpers import trace\nprint(getattr(trace, \"__doc__\", None) or \"trace\")",
+    "inspection": true
+  },
+  "run_helpers.traceable": {
+    "signature": "traceable(run_type='chain', *, name=None, metadata=None, tags=None, client=None, reduce_fn=None, project_name=None, address=None, process_inputs=None, process_outputs=None, process_chunk=None, dangerously_allow_filesystem=False, enabled=None, exceptions_to_handle=None)",
+    "description": "Trace a function with langsmith.",
+    "returns": "Decorated callable or decorator",
+    "parameters": {
+      "run_type": "Category for the run, such as chain, tool or llm.",
+      "name": "Display name for the run.",
+      "metadata": "Key-value pairs to associate with the run.",
+      "tags": "Labels used when filtering traces.",
+      "client": "LangSmith client that receives the trace.",
+      "reduce_fn": "Combine streaming chunks into a single output after iteration.",
+      "project_name": "Destination tracing project.",
+      "address": "Agent destination for the trace.",
+      "process_inputs": "Transform the inputs before recording them.",
+      "process_outputs": "Transform the output before recording it.",
+      "process_chunk": "Transform each streamed chunk before recording it.",
+      "dangerously_allow_filesystem": "Allow local file attachments. Keep disabled for untrusted paths.",
+      "enabled": "Override tracing for this function.",
+      "exceptions_to_handle": "Exceptions that should not mark this run as failed."
+    },
+    "note": "Tracing is explicitly disabled here. Review inputs and outputs for sensitive data before enabling tracing.",
+    "example": "from langsmith.run_helpers import traceable\nfrom langsmith import tracing_context\n\n@traceable(name=\"Normalize\", enabled=False)\ndef normalize(text):\n    return text.strip().lower()\n\nwith tracing_context(enabled=False):\n    print(normalize(\"Hello LangSmith\"))",
+    "playground": {
+      "template": "from langsmith.run_helpers import traceable\nfrom langsmith import tracing_context\n\n@traceable(name=\"Normalize\", enabled=False)\ndef normalize(text):\n    return text.strip().lower()\n\nwith tracing_context(enabled=False):\n    print(normalize({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "run_helpers.tracing_context": {
+    "signature": "tracing_context(project_name=None, address=None, tags=None, metadata=None, parent=None, enabled=None, client=None, replicas=None, distributed_parent_id=None, inherit_parent_tags_and_metadata=True, **kwargs)",
+    "description": "Set the tracing context for a block of code.",
+    "returns": "Generator[None, None, None]",
+    "parameters": {
+      "project_name": "The name of the project to log the run to.",
+      "address": "An AgentAddress, such as ls.agent_address(id, environment), to log the run to instead of a project. Cannot be combined with a project in the same call. Defaults to the LANGSMITH_AGENT_* env vars.",
+      "tags": "The tags to add to the run.",
+      "metadata": "The metadata to add to the run.",
+      "parent": "The parent run to use for the context.",
+      "enabled": "Whether tracing is enabled.",
+      "client": "The client to use for logging the run to LangSmith.",
+      "replicas": "A sequence of WriteReplica dictionaries or addresses to send runs to.",
+      "distributed_parent_id": "The distributed parent ID for distributed tracing. Defaults to None.",
+      "inherit_parent_tags_and_metadata": "Whether runs in this block also get the parent run's tags and metadata. Defaults to True.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.run_helpers import tracing_context\nwith tracing_context(enabled=False):\n    print(\"Hello LangSmith\".upper())",
+    "playground": {
+      "template": "from langsmith.run_helpers import tracing_context\nwith tracing_context(enabled=False):\n    print({{text}}.upper())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  }
+}

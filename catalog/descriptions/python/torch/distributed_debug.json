@@ -1,0 +1,29 @@
+{
+  "distributed.debug.start_debug_server": {
+    "signature": "distributed.debug.start_debug_server(port=25999, worker_port=0, start_method=None, dump_dir=None, dump_interval=60.0, enabled_dumps=None, handlers=None, fetch_timeout=60.0)",
+    "description": "Start the debug server stack on all workers. The frontend debug server is only started on rank0 while the per rank worker servers are started on all ranks.",
+    "parameters": {
+      "port": "The port to start the frontend debug server on.",
+      "worker_port": "The port to start the worker server on. Defaults to 0, which will cause the worker server to bind to an ephemeral port.",
+      "start_method": "The multiprocessing start method to use for the frontend server process.",
+      "dump_dir": "Directory to write periodic debug dumps to. If None, periodic dumping is disabled.",
+      "dump_interval": "Seconds between periodic dumps. Defaults to 60.",
+      "enabled_dumps": "Set of handler dump filenames to enable (e.g. {\"stacks\", \"fr_trace\", \"tcpstore\"}). If None, all handlers that implement dump() are enabled.",
+      "handlers": "List of debug handlers to use. If None, uses the default handlers. See torch.distributed.debug._handlers for the default handlers.",
+      "fetch_timeout": "Timeout in seconds for fetching data from individual workers. Defaults to 60. Workers that don't respond within this time will be reported as unavailable."
+    },
+    "returns": "None",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.debug\n    print(inspect.getdoc(torch.distributed.debug.start_debug_server) or 'distributed.debug.start_debug_server(port=25999, worker_port=0, start_method=None, dump_dir=None, dump_interval=60.0, enabled_dumps=None, handlers=None, fetch_timeout=60.0)\\nStart the debug server stack on all workers. The frontend debug server is only started on rank0 while the per rank worker servers are started on all ranks.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.debug.start_debug_server')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.debug.start_debug_server')",
+    "inspection": true
+  },
+  "distributed.debug.stop_debug_server": {
+    "signature": "distributed.debug.stop_debug_server()",
+    "description": "Shutdown the debug server and stop the frontend debug server process.",
+    "parameters": {},
+    "returns": "None",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.debug\n    print(inspect.getdoc(torch.distributed.debug.stop_debug_server) or 'distributed.debug.stop_debug_server()\\nShutdown the debug server and stop the frontend debug server process.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.debug.stop_debug_server')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.debug.stop_debug_server')",
+    "inspection": true
+  }
+}

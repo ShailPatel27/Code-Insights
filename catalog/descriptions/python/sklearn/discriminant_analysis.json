@@ -1,0 +1,2249 @@
+{
+  "discriminant_analysis.LinearDiscriminantAnalysis": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis(solver='svd', shrinkage=None, priors=None, n_components=None, store_covariance=False, tol=0.0001, covariance_estimator=None)",
+    "description": "Linear Discriminant Analysis.",
+    "returns": "LinearDiscriminantAnalysis instance",
+    "parameters": {
+      "solver": "Solver to use, possible values: - 'svd': Singular value decomposition (default).",
+      "shrinkage": "Shrinkage parameter, possible values: - None: no shrinkage (default). - 'auto': automatic shrinkage using the Ledoit-Wolf lemma. - float between 0 and 1: fixed shrinkage parameter.",
+      "priors": "The class prior probabilities. By default, the class proportions are inferred from the training data.",
+      "n_components": "Number of components (<= min(n_classes - 1, n_features)) for dimensionality reduction. If None, will be set to min(n_classes - 1, n_features). This parameter only affects the transform method.",
+      "store_covariance": "If True, explicitly compute the weighted within-class covariance matrix when solver is 'svd'. The matrix is always computed and stored for the other solvers.",
+      "tol": "Absolute threshold for a singular value of X to be considered significant, used to estimate the rank of X. Dimensions whose singular values are non-significant are discarded. Only used if solver is 'svd'.",
+      "covariance_estimator": "If not None, covariance_estimator is used to estimate the covariance matrices instead of relying on the empirical covariance estimator (with potential shrinkage)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.discriminant_analysis.LinearDiscriminantAnalysis",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nprint(model)"
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.classes_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.classes_",
+    "description": "Unique class labels.",
+    "returns": "array-like of shape (n_classes,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.classes_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.coef_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.coef_",
+    "description": "Weight vector(s).",
+    "returns": "ndarray of shape (n_features,) or (n_classes, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.coef_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.coef_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.covariance_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.covariance_",
+    "description": "Weighted within-class covariance matrix.",
+    "returns": "array-like of shape (n_features, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nimport inspect\n\ndef read_after_fit(model: LinearDiscriminantAnalysis):\n    return model.covariance_\n\nprint(inspect.getdoc(LinearDiscriminantAnalysis).split(\"covariance_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.decision_function": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.decision_function(X)",
+    "description": "Apply decision function to an array of samples.",
+    "returns": "y_scores : ndarray of shape (n_samples,) or (n_samples, n_classes)",
+    "parameters": {
+      "X": "Array of samples (test vectors)."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.decision_function(X))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.decision_function(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.explained_variance_ratio_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.explained_variance_ratio_",
+    "description": "Percentage of variance explained by each of the selected components.",
+    "returns": "ndarray of shape (n_components,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.explained_variance_ratio_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.explained_variance_ratio_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.feature_names_in_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nimport inspect\n\ndef read_after_fit(model: LinearDiscriminantAnalysis):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(LinearDiscriminantAnalysis).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.fit": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.fit(X, y)",
+    "description": "Fit the Linear Discriminant Analysis model.",
+    "returns": "LinearDiscriminantAnalysis instance",
+    "parameters": {
+      "X": "Training data.",
+      "y": "Target values."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.discriminant_analysis.LinearDiscriminantAnalysis",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.fit_transform": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.fit_transform(X, y=None, **fit_params)",
+    "description": "Fit to data, then transform it.",
+    "returns": "X_new : ndarray array of shape (n_samples, n_features_new)",
+    "parameters": {
+      "X": "Input samples.",
+      "y": "Target values (None for unsupervised transformations).",
+      "fit_params": "Additional fit parameters. Pass only if the estimator accepts additional params in its fit method."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit_transform(X, y))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit_transform(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.get_feature_names_out": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Only used to validate feature names with the names seen in fit."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.get_metadata_routing": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nprint(model.get_metadata_routing())"
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.get_params": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nprint(model.get_params(deep=False))"
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.intercept_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.intercept_",
+    "description": "Intercept term.",
+    "returns": "ndarray of shape (n_classes,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.intercept_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.intercept_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.means_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.means_",
+    "description": "Class-wise means.",
+    "returns": "array-like of shape (n_classes, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.means_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.means_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.n_features_in_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.predict": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.predict(X)",
+    "description": "Predict class labels for samples in X.",
+    "returns": "y_pred : ndarray of shape (n_samples,)",
+    "parameters": {
+      "X": "The data matrix for which we want to get the predictions."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.predict_log_proba": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.predict_log_proba(X)",
+    "description": "Estimate log probability.",
+    "returns": "C : ndarray of shape (n_samples, n_classes)",
+    "parameters": {
+      "X": "Input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict_log_proba(X))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict_log_proba(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.predict_proba": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.predict_proba(X)",
+    "description": "Estimate probability.",
+    "returns": "C : ndarray of shape (n_samples, n_classes)",
+    "parameters": {
+      "X": "Input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.priors_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.priors_",
+    "description": "Class priors (sum to 1).",
+    "returns": "array-like of shape (n_classes,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.priors_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.priors_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.scalings_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.scalings_",
+    "description": "Scaling of the features in the space spanned by the class centroids. Only available for 'svd' and 'eigen' solvers.",
+    "returns": "array-like of shape (rank, n_classes - 1)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.scalings_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.scalings_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.score": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.score(X, y, sample_weight=None)",
+    "description": "Return accuracy <accuracy_score> on provided data and labels.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True labels for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.set_output": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "LinearDiscriminantAnalysis instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.discriminant_analysis.LinearDiscriminantAnalysis",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nprint(model.set_output(transform=\"default\"))"
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.set_params": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "LinearDiscriminantAnalysis instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.discriminant_analysis.LinearDiscriminantAnalysis",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nprint(model.set_params())"
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.set_score_request": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "LinearDiscriminantAnalysis instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.discriminant_analysis.LinearDiscriminantAnalysis",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.transform": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.transform(X)",
+    "description": "Project data to maximize class separation.",
+    "returns": "X_new : ndarray of shape (n_samples, n_components) or (n_samples, min(rank, n_components))",
+    "parameters": {
+      "X": "Input data."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.LinearDiscriminantAnalysis.xbar_": {
+    "signature": "discriminant_analysis.LinearDiscriminantAnalysis.xbar_",
+    "description": "Overall mean. Only present if solver is 'svd'.",
+    "returns": "array-like of shape (n_features,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.xbar_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nmodel = LinearDiscriminantAnalysis(n_components=1)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.xbar_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis(*, solver='svd', shrinkage=None, priors=None, reg_param=0.0, store_covariance=False, tol=0.0001, covariance_estimator=None)",
+    "description": "Quadratic Discriminant Analysis.",
+    "returns": "QuadraticDiscriminantAnalysis instance",
+    "parameters": {
+      "solver": "Solver to use, possible values: - 'svd': Singular value decomposition (default).",
+      "shrinkage": "Shrinkage parameter, possible values: - None: no shrinkage (default). - 'auto': automatic shrinkage using the Ledoit-Wolf lemma. - float between 0 and 1: fixed shrinkage parameter.",
+      "priors": "Class priors. By default, the class proportions are inferred from the training data.",
+      "reg_param": "Regularizes the per-class covariance estimates by transforming S2 as S2 = (1 - reg_param) * S2 + reg_param * np.eye(n_features), where S2 corresponds to the scaling_ attribute of a given class.",
+      "store_covariance": "If True, the class covariance matrices are explicitly computed and stored in the self.covariance_ attribute.",
+      "tol": "Absolute threshold for the covariance matrix to be considered rank deficient after applying some regularization (see reg_param) to each Sk where Sk represents covariance matrix for k-th class.",
+      "covariance_estimator": "If not None, covariance_estimator is used to estimate the covariance matrices instead of relying on the empirical covariance estimator (with potential shrinkage)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.discriminant_analysis.QuadraticDiscriminantAnalysis",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nprint(model)"
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.classes_": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.classes_",
+    "description": "Unique class labels.",
+    "returns": "ndarray of shape (n_classes,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.classes_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.covariance_": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.covariance_",
+    "description": "For each class, gives the covariance matrix estimated using the samples of that class. The estimates use the maximum likelihood (biased) covariance estimator. Only present if store_covariance is True.",
+    "returns": "list of len n_classes of ndarray of shape (n_features, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nimport inspect\n\ndef read_after_fit(model: QuadraticDiscriminantAnalysis):\n    return model.covariance_\n\nprint(inspect.getdoc(QuadraticDiscriminantAnalysis).split(\"covariance_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.decision_function": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.decision_function(X)",
+    "description": "Apply decision function to an array of samples.",
+    "returns": "C : ndarray of shape (n_samples,) or (n_samples, n_classes)",
+    "parameters": {
+      "X": "Array of samples (test vectors)."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.decision_function(X))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.decision_function(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.feature_names_in_": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nimport inspect\n\ndef read_after_fit(model: QuadraticDiscriminantAnalysis):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(QuadraticDiscriminantAnalysis).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.fit": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.fit(X, y)",
+    "description": "Fit the model according to the given training data and parameters.",
+    "returns": "QuadraticDiscriminantAnalysis instance",
+    "parameters": {
+      "X": "Training vector, where n_samples is the number of samples and n_features is the number of features.",
+      "y": "Target values (integers)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.discriminant_analysis.QuadraticDiscriminantAnalysis",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.get_metadata_routing": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nprint(model.get_metadata_routing())"
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.get_params": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nprint(model.get_params(deep=False))"
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.means_": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.means_",
+    "description": "Class-wise means.",
+    "returns": "array-like of shape (n_classes, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.means_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.means_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.n_features_in_": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.predict": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.predict(X)",
+    "description": "Perform classification on an array of vectors X.",
+    "returns": "y_pred : ndarray of shape (n_samples,)",
+    "parameters": {
+      "X": "Input vectors, where n_samples is the number of samples and n_features is the number of features."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.predict_log_proba": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.predict_log_proba(X)",
+    "description": "Estimate log class probabilities.",
+    "returns": "y_log_proba : ndarray of shape (n_samples, n_classes)",
+    "parameters": {
+      "X": "Input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict_log_proba(X))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict_log_proba(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.predict_proba": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.predict_proba(X)",
+    "description": "Estimate class probabilities.",
+    "returns": "y_proba : ndarray of shape (n_samples, n_classes)",
+    "parameters": {
+      "X": "Input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.priors_": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.priors_",
+    "description": "Class priors (sum to 1).",
+    "returns": "array-like of shape (n_classes,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.priors_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.priors_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.rotations_": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.rotations_",
+    "description": "For each class k an array of shape (n_features, n_k), where n_k = min(n_features, number of elements in class k) It is the rotation of the Gaussian distribution, i.e.",
+    "returns": "list of len n_classes of ndarray of shape (n_features, n_k)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.rotations_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.rotations_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.scalings_": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.scalings_",
+    "description": "For each class, contains the scaling of the Gaussian distributions along its principal axes, i.e.",
+    "returns": "list of len n_classes of ndarray of shape (n_k,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.scalings_)",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.scalings_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.score": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.score(X, y, sample_weight=None)",
+    "description": "Return accuracy <accuracy_score> on provided data and labels.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True labels for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.set_params": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "QuadraticDiscriminantAnalysis instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.discriminant_analysis.QuadraticDiscriminantAnalysis",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nprint(model.set_params())"
+  },
+  "discriminant_analysis.QuadraticDiscriminantAnalysis.set_score_request": {
+    "signature": "discriminant_analysis.QuadraticDiscriminantAnalysis.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "QuadraticDiscriminantAnalysis instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.discriminant_analysis.QuadraticDiscriminantAnalysis",
+    "example": "from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nmodel = QuadraticDiscriminantAnalysis()\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  }
+}

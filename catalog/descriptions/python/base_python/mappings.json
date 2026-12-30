@@ -43,7 +43,8 @@
     "note": "Changing dictionary size during iteration can raise RuntimeError.",
     "example": "d = {\"x\": 2}\nprint(list(d.items()))",
     "output": "[('x', 2)]",
-    "parameters": {}
+    "parameters": {},
+    "resultType": "dict_items"
   },
   "dict.keys": {
     "signature": "dict.keys()",
@@ -52,7 +53,8 @@
     "note": "Changes to the mapping are reflected in the view.",
     "example": "d = {\"x\": 1}\nkeys = d.keys()\nd[\"y\"] = 2\nprint(list(keys))",
     "output": "['x', 'y']",
-    "parameters": {}
+    "parameters": {},
+    "resultType": "dict_keys"
   },
   "dict.values": {
     "signature": "dict.values()",
@@ -141,5 +143,29 @@
     "output": "('b', 2) {'a': 1}",
     "resultType": "tuple",
     "parameters": {}
+  },
+  "dict_keys.isdisjoint": {
+    "signature": "dict_keys.isdisjoint(other, /)",
+    "description": "Tests whether a dictionary’s keys share no elements with another iterable.",
+    "returns": "bool",
+    "note": "A view reflects later dictionary edits. Items are compared as key-value pairs.",
+    "example": "data = {\"a\": 1}\nprint(data.keys().isdisjoint([\"b\"]))",
+    "output": "True",
+    "parameters": {
+      "other": "Iterable to check for any common element."
+    },
+    "resultType": "bool"
+  },
+  "dict_items.isdisjoint": {
+    "signature": "dict_items.isdisjoint(other, /)",
+    "description": "Tests whether a dictionary’s items share no elements with another iterable.",
+    "returns": "bool",
+    "note": "A view reflects later dictionary edits. Items are compared as key-value pairs.",
+    "example": "data = {\"a\": 1}\nprint(data.items().isdisjoint([(\"a\", 2)]))",
+    "output": "True",
+    "parameters": {
+      "other": "Iterable to check for any common element."
+    },
+    "resultType": "bool"
   }
 }

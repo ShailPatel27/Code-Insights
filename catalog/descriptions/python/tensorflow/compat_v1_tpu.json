@@ -1,0 +1,406 @@
+{
+  "compat.v1.tpu.CrossShardOptimizer": {
+    "signature": "compat.v1.tpu.CrossShardOptimizer(opt, reduction='weighted_mean', name='CrossShardOptimizer', group_assignment=None)",
+    "description": "An optimizer that averages gradients across TPU shards.",
+    "returns": "compat.v1.tpu.CrossShardOptimizer",
+    "parameters": {
+      "opt": "Opt argument for CrossShardOptimizer.",
+      "reduction": "Reduction argument for CrossShardOptimizer.",
+      "name": "Optional name for this object or operation.",
+      "group_assignment": "Group assignment argument for CrossShardOptimizer."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "resultType": "tensorflow.compat.v1.tpu.CrossShardOptimizer",
+    "bases": [
+      "tensorflow.compat.v1.train.Optimizer"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.CrossShardOptimizer) or \"compat.v1.tpu.CrossShardOptimizer(opt, reduction='weighted_mean', name='CrossShardOptimizer', group_assignment=None)\\nAn optimizer that averages gradients across TPU shards.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec": {
+    "signature": "compat.v1.tpu.PaddingSpec(*values)",
+    "description": "Represents the type of padding policies for tpu.replicate.",
+    "returns": "compat.v1.tpu.PaddingSpec",
+    "parameters": {
+      "values": "Values argument for PaddingSpec."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "resultType": "tensorflow.compat.v1.tpu.PaddingSpec",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.PaddingSpec) or 'compat.v1.tpu.PaddingSpec(*values)\\nRepresents the type of padding policies for tpu.replicate.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.batch_parallel": {
+    "signature": "compat.v1.tpu.batch_parallel(computation, inputs=None, num_shards=1, infeed_queue=None, device_assignment=None, name=None, xla_options=None)",
+    "description": "Shards computation along the batch dimension for parallel execution.",
+    "returns": "A list of output tensors.",
+    "parameters": {
+      "computation": "A Python function that builds a computation to apply to each shard of the input.",
+      "inputs": "A list of input tensors or None (equivalent to an empty list). The 0-th dimension of each Tensor must have size divisible by num_shards.",
+      "num_shards": "The number of shards.",
+      "infeed_queue": "If not None, the InfeedQueue from which to append a tuple of arguments as inputs to computation.",
+      "device_assignment": "If not None, a DeviceAssignment describing the mapping between logical cores in the computation with physical cores in the TPU topology.",
+      "name": "(Deprecated) Does nothing.",
+      "xla_options": "An instance of tpu.XLAOptions which indicates the options passed to XLA compiler. Use None for default options."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.batch_parallel) or 'compat.v1.tpu.batch_parallel(computation, inputs=None, num_shards=1, infeed_queue=None, device_assignment=None, name=None, xla_options=None)\\nShards computation along the batch dimension for parallel execution.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.bfloat16_scope": {
+    "signature": "compat.v1.tpu.bfloat16_scope(name=None)",
+    "description": "Scope class for bfloat16 variables so that the model uses custom getter.",
+    "returns": "Generator[tensorflow.python.ops.variable_scope.variable_scope, NoneType, NoneType]",
+    "parameters": {
+      "name": "Name to use for scope."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.bfloat16_scope) or 'compat.v1.tpu.bfloat16_scope(name=None)\\nScope class for bfloat16 variables so that the model uses custom getter.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.core": {
+    "signature": "compat.v1.tpu.core(num)",
+    "description": "Returns the device name for a core in a replicated TPU computation.",
+    "returns": "str",
+    "parameters": {
+      "num": "the virtual core number within each replica to which operators should"
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.core) or 'compat.v1.tpu.core(num)\\nReturns the device name for a core in a replicated TPU computation.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.cross_replica_sum": {
+    "signature": "compat.v1.tpu.cross_replica_sum(x, group_assignment=None, name=None)",
+    "description": "Sum the input tensor across replicas according to group_assignment.",
+    "returns": "A Tensor which is summed across replicas.",
+    "parameters": {
+      "x": "The local tensor to the sum.",
+      "group_assignment": "Optional 2d int32 lists with shape [num_groups, num_replicas_per_group]. group_assignment[i] represents the replica ids in the ith subgroup.",
+      "name": "Optional op name."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.cross_replica_sum) or 'compat.v1.tpu.cross_replica_sum(x, group_assignment=None, name=None)\\nSum the input tensor across replicas according to group_assignment.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.experimental.embedding_column": {
+    "signature": "compat.v1.tpu.experimental.embedding_column(categorical_column, dimension, combiner='mean', initializer=None, max_sequence_length=0, learning_rate_fn=None, embedding_lookup_device=None, tensor_core_shape=None, use_safe_embedding_lookup=True)",
+    "description": "TPU version of tf.compat.v1.feature_column.embedding_column.",
+    "returns": "A _TPUEmbeddingColumnV2.",
+    "parameters": {
+      "categorical_column": "A categorical column returned from categorical_column_with_identity, weighted_categorical_column, categorical_column_with_vocabulary_file, categorical_column_with_vocabulary_list, sequence_categorical_column_with_identity,…",
+      "dimension": "An integer specifying dimension of the embedding, must be > 0.",
+      "combiner": "A string specifying how to reduce if there are multiple entries in a single row for a non-sequence column. For more information, see tf.feature_column.embedding_column.",
+      "initializer": "A variable initializer function to be used in embedding variable initialization.",
+      "max_sequence_length": "An non-negative integer specifying the max sequence length.",
+      "learning_rate_fn": "A function that takes global step and returns learning rate for the embedding table.",
+      "embedding_lookup_device": "The device on which to run the embedding lookup.",
+      "tensor_core_shape": "If supplied, a list of integers which specifies the intended dense shape to run embedding lookup for this feature on TensorCore.",
+      "use_safe_embedding_lookup": "If true, uses safe_embedding_lookup_sparse instead of embedding_lookup_sparse."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.experimental.embedding_column) or \"compat.v1.tpu.experimental.embedding_column(categorical_column, dimension, combiner='mean', initializer=None, max_sequence_length=0, learning_rate_fn=None, embedding_lookup_device=None, tensor_core_shape=None, use_safe_embedding_lookup=True)\\nTPU version of tf.compat.v1.feature_column.embedding_column.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.experimental.shared_embedding_columns": {
+    "signature": "compat.v1.tpu.experimental.shared_embedding_columns(categorical_columns, dimension, combiner='mean', initializer=None, shared_embedding_collection_name=None, max_sequence_lengths=None, learning_rate_fn=None, embedding_lookup_device=None, tensor_core_shape=None, use_safe_embedding_lookup=True)",
+    "description": "TPU version of tf.compat.v1.feature_column.shared_embedding_columns.",
+    "returns": "A list of _TPUSharedEmbeddingColumnV2.",
+    "parameters": {
+      "categorical_columns": "A list of categorical columns returned from categorical_column_with_identity, weighted_categorical_column, categorical_column_with_vocabulary_file, categorical_column_with_vocabulary_list, sequence_categorical_column_with_identity,…",
+      "dimension": "An integer specifying dimension of the embedding, must be > 0.",
+      "combiner": "A string specifying how to reduce if there are multiple entries in a single row for a non-sequence column. For more information, see tf.feature_column.embedding_column.",
+      "initializer": "A variable initializer function to be used in embedding variable initialization.",
+      "shared_embedding_collection_name": "Optional name of the collection where shared embedding weights are added.",
+      "max_sequence_lengths": "An list of non-negative integers, either None or empty or the same length as the argument categorical_columns.",
+      "learning_rate_fn": "A function that takes global step and returns learning rate for the embedding table.",
+      "embedding_lookup_device": "The device on which to run the embedding lookup.",
+      "tensor_core_shape": "If supplied, a list of integers which specifies the intended dense shape to run embedding lookup for this feature on TensorCore.",
+      "use_safe_embedding_lookup": "If true, uses safe_embedding_lookup_sparse instead of embedding_lookup_sparse."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.experimental.shared_embedding_columns) or \"compat.v1.tpu.experimental.shared_embedding_columns(categorical_columns, dimension, combiner='mean', initializer=None, shared_embedding_collection_name=None, max_sequence_lengths=None, learning_rate_fn=None, embedding_lookup_device=None, tensor_core_shape=None, use_safe_embedding_lookup=True)\\nTPU version of tf.compat.v1.feature_column.shared_embedding_columns.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.initialize_system": {
+    "signature": "compat.v1.tpu.initialize_system(embedding_config=None, job=None, compilation_failure_closes_chips=True, tpu_cancellation_closes_chips=None)",
+    "description": "Initializes a distributed TPU system for use with TensorFlow.",
+    "returns": "tensorflow.python.types.core.Tensor",
+    "parameters": {
+      "embedding_config": "If not None, a TPUEmbeddingConfiguration proto describing the desired configuration of the hardware embedding lookup tables. If embedding_config is None, no hardware embeddings can be used.",
+      "job": "The job (the XXX in TensorFlow device specification /job:XXX) that contains the TPU devices that will be initialized.",
+      "compilation_failure_closes_chips": "Set the configuration whether we want to close TPU chips when there is a compilation failure.",
+      "tpu_cancellation_closes_chips": "Set the configuration whether we want to close TPU chips when a TPU execution is cancelled."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.initialize_system) or 'compat.v1.tpu.initialize_system(embedding_config=None, job=None, compilation_failure_closes_chips=True, tpu_cancellation_closes_chips=None)\\nInitializes a distributed TPU system for use with TensorFlow.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.outside_compilation": {
+    "signature": "compat.v1.tpu.outside_compilation(computation, *args, **kwargs)",
+    "description": "Builds part of a computation outside any current TPU replicate scope.",
+    "returns": "Any",
+    "parameters": {
+      "computation": "A Python function that builds the computation to place on the host.",
+      "args": "the positional arguments for the computation.",
+      "kwargs": "the keyword arguments for the computation."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.outside_compilation) or 'compat.v1.tpu.outside_compilation(computation, *args, **kwargs)\\nBuilds part of a computation outside any current TPU replicate scope.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.replicate": {
+    "signature": "compat.v1.tpu.replicate(computation, inputs=None, infeed_queue=None, device_assignment=None, name=None, maximum_shapes=None, padding_spec=None, xla_options=None)",
+    "description": "Builds a graph operator that runs a replicated TPU computation.",
+    "returns": "List[Any]",
+    "parameters": {
+      "computation": "A Python function that builds the computation to replicate.",
+      "inputs": "A list of lists of input tensors or None (equivalent to [[]]), indexed by [replica_num][input_num].",
+      "infeed_queue": "If not None, the InfeedQueue from which to append a tuple of arguments as inputs to computation.",
+      "device_assignment": "If not None, a DeviceAssignment describing the mapping between logical cores in the computation with physical cores in the TPU topology.",
+      "name": "(Deprecated) Does nothing.",
+      "maximum_shapes": "A nested structure of tf.TensorShape representing the shape to which the respective component of each input element in each replica should be padded.",
+      "padding_spec": "An enum specified by tpu.PaddingSpec.",
+      "xla_options": "An instance of tpu.XLAOptions which indicates the options passed to XLA compiler. Use None for default options."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.replicate) or 'compat.v1.tpu.replicate(computation, inputs=None, infeed_queue=None, device_assignment=None, name=None, maximum_shapes=None, padding_spec=None, xla_options=None)\\nBuilds a graph operator that runs a replicated TPU computation.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.rewrite": {
+    "signature": "compat.v1.tpu.rewrite(computation, inputs=None, infeed_queue=None, device_assignment=None, name=None, xla_options=None)",
+    "description": "Rewrites computation for execution on a TPU system.",
+    "returns": "Any",
+    "parameters": {
+      "computation": "A Python function that builds a computation to apply to the input.",
+      "inputs": "A list of input tensors or None (equivalent to an empty list).",
+      "infeed_queue": "If not None, the InfeedQueue from which to append a tuple of arguments as inputs to computation.",
+      "device_assignment": "if not None, a DeviceAssignment describing the mapping between logical cores in the computation with physical cores in the TPU topology.",
+      "name": "(Deprecated) Does nothing.",
+      "xla_options": "An instance of tpu.XLAOptions which indicates the options passed to XLA compiler. Use None for default options."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.rewrite) or 'compat.v1.tpu.rewrite(computation, inputs=None, infeed_queue=None, device_assignment=None, name=None, xla_options=None)\\nRewrites computation for execution on a TPU system.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.shard": {
+    "signature": "compat.v1.tpu.shard(computation, inputs=None, num_shards=1, input_shard_axes=None, outputs_from_all_shards=True, output_shard_axes=None, infeed_queue=None, device_assignment=None, name=None, xla_options=None)",
+    "description": "Shards computation for parallel execution.",
+    "returns": "List[tensorflow.python.types.core.Tensor]",
+    "parameters": {
+      "computation": "A Python function that builds a computation to apply to each shard of the input.",
+      "inputs": "A list of input tensors or None (equivalent to an empty list). Each input tensor has a corresponding shard axes, given by input_shard_axes, which must have size divisible by num_shards.",
+      "num_shards": "The number of shards.",
+      "input_shard_axes": "A list of dimensions along which to shard inputs, or None. None means \"shard all inputs along dimension 0\". If not None, there must be one dimension per input.",
+      "outputs_from_all_shards": "Boolean or list of boolean.",
+      "output_shard_axes": "A list of dimensions along which to concatenate the outputs of computation, or None.",
+      "infeed_queue": "If not None, the InfeedQueue to use to augment the inputs of computation.",
+      "device_assignment": "If not None, a DeviceAssignment describing the mapping between logical cores in the computation with physical cores in the TPU topology.",
+      "name": "(Deprecated) Does nothing.",
+      "xla_options": "An instance of tpu.XLAOptions which indicates the options passed to XLA compiler. Use None for default options."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.shard) or 'compat.v1.tpu.shard(computation, inputs=None, num_shards=1, input_shard_axes=None, outputs_from_all_shards=True, output_shard_axes=None, infeed_queue=None, device_assignment=None, name=None, xla_options=None)\\nShards computation for parallel execution.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.shutdown_system": {
+    "signature": "compat.v1.tpu.shutdown_system(job=None)",
+    "description": "Shuts down a running a distributed TPU system.",
+    "returns": "tensorflow.python.framework.ops.Operation",
+    "parameters": {
+      "job": "The job (the XXX in TensorFlow device specification /job:XXX) that contains the TPU devices that will be shutdown."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.shutdown_system) or 'compat.v1.tpu.shutdown_system(job=None)\\nShuts down a running a distributed TPU system.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.CrossShardOptimizer.apply_gradients": {
+    "signature": "compat.v1.tpu.CrossShardOptimizer.apply_gradients(grads_and_vars, global_step=None, name=None)",
+    "description": "Apply gradients to variables.",
+    "returns": "None",
+    "parameters": {
+      "grads_and_vars": "List of (gradient, variable) pairs as returned by compute_gradients().",
+      "global_step": "Optional Variable to increment by one after the variables have been updated.",
+      "name": "Optional name for the returned operation. Default to the name passed to the Optimizer constructor."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.CrossShardOptimizer.apply_gradients) or 'compat.v1.tpu.CrossShardOptimizer.apply_gradients(grads_and_vars, global_step=None, name=None)\\nApply gradients to variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.CrossShardOptimizer.compute_gradients": {
+    "signature": "compat.v1.tpu.CrossShardOptimizer.compute_gradients(loss, var_list=None, **kwargs)",
+    "description": "Compute gradients of \"loss\" for the variables in \"var_list\".",
+    "returns": "A list of (gradient, variable) pairs.",
+    "parameters": {
+      "loss": "A Tensor containing the value to minimize.",
+      "var_list": "Optional list or tuple of tf.Variable to update to minimize loss. Defaults to the list of variables collected in the graph under the key GraphKey.TRAINABLE_VARIABLES.",
+      "kwargs": "Keyword arguments for compute_gradients()."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.CrossShardOptimizer.compute_gradients) or 'compat.v1.tpu.CrossShardOptimizer.compute_gradients(loss, var_list=None, **kwargs)\\nCompute gradients of \"loss\" for the variables in \"var_list\".')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.CrossShardOptimizer.get_slot": {
+    "signature": "compat.v1.tpu.CrossShardOptimizer.get_slot(*args, **kwargs)",
+    "description": "Return a slot named \"name\" created for \"var\" by the Optimizer.",
+    "returns": "The Variable for the slot if it was created, None otherwise.",
+    "parameters": {
+      "args": "Arguments for get_slot().",
+      "kwargs": "Keyword arguments for get_slot()."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.CrossShardOptimizer.get_slot) or 'compat.v1.tpu.CrossShardOptimizer.get_slot(*args, **kwargs)\\nReturn a slot named \"name\" created for \"var\" by the Optimizer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.CrossShardOptimizer.get_slot_names": {
+    "signature": "compat.v1.tpu.CrossShardOptimizer.get_slot_names(*args, **kwargs)",
+    "description": "Return a list of the names of slots created by the Optimizer.",
+    "returns": "A list of strings.",
+    "parameters": {
+      "args": "Arguments for get_slot().",
+      "kwargs": "Keyword arguments for get_slot()."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.CrossShardOptimizer.get_slot_names) or 'compat.v1.tpu.CrossShardOptimizer.get_slot_names(*args, **kwargs)\\nReturn a list of the names of slots created by the Optimizer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.CrossShardOptimizer.variables": {
+    "signature": "compat.v1.tpu.CrossShardOptimizer.variables()",
+    "description": "Forwarding the variables from the underlying optimizer.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.CrossShardOptimizer.variables) or 'compat.v1.tpu.CrossShardOptimizer.variables()\\nForwarding the variables from the underlying optimizer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.AUTO": {
+    "signature": "compat.v1.tpu.PaddingSpec.AUTO",
+    "description": "The AUTO value exposed by PaddingSpec.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.compat.v1.tpu.PaddingSpec.AUTO)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.POWER_OF_TWO": {
+    "signature": "compat.v1.tpu.PaddingSpec.POWER_OF_TWO",
+    "description": "The POWER OF TWO value exposed by PaddingSpec.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.compat.v1.tpu.PaddingSpec.POWER_OF_TWO)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.as_integer_ratio": {
+    "signature": "compat.v1.tpu.PaddingSpec.as_integer_ratio()",
+    "description": "Return a pair of integers, whose ratio is equal to the original int.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.PaddingSpec.as_integer_ratio) or 'compat.v1.tpu.PaddingSpec.as_integer_ratio()\\nReturn a pair of integers, whose ratio is equal to the original int.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.bit_count": {
+    "signature": "compat.v1.tpu.PaddingSpec.bit_count()",
+    "description": "Number of ones in the binary representation of the absolute value of self.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.PaddingSpec.bit_count) or 'compat.v1.tpu.PaddingSpec.bit_count()\\nNumber of ones in the binary representation of the absolute value of self.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.bit_length": {
+    "signature": "compat.v1.tpu.PaddingSpec.bit_length()",
+    "description": "Number of bits necessary to represent self in binary.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.PaddingSpec.bit_length) or 'compat.v1.tpu.PaddingSpec.bit_length()\\nNumber of bits necessary to represent self in binary.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.conjugate": {
+    "signature": "compat.v1.tpu.PaddingSpec.conjugate()",
+    "description": "Returns self, the complex conjugate of any int.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.PaddingSpec.conjugate) or 'compat.v1.tpu.PaddingSpec.conjugate()\\nReturns self, the complex conjugate of any int.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.denominator": {
+    "signature": "compat.v1.tpu.PaddingSpec.denominator",
+    "description": "the denominator of a rational number in lowest terms",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.compat.v1.tpu.PaddingSpec.denominator)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.from_bytes": {
+    "signature": "compat.v1.tpu.PaddingSpec.from_bytes(type, /, bytes, byteorder='big', *, signed=False)",
+    "description": "Return the integer represented by the given array of bytes.",
+    "returns": "Depends on input",
+    "parameters": {
+      "type": "Type argument for from_bytes.",
+      "bytes": "Bytes argument for from_bytes.",
+      "byteorder": "Byteorder argument for from_bytes.",
+      "signed": "Signed argument for from_bytes."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.PaddingSpec.from_bytes) or \"compat.v1.tpu.PaddingSpec.from_bytes(type, /, bytes, byteorder='big', *, signed=False)\\nReturn the integer represented by the given array of bytes.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.imag": {
+    "signature": "compat.v1.tpu.PaddingSpec.imag",
+    "description": "the imaginary part of a complex number",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.compat.v1.tpu.PaddingSpec.imag)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.is_integer": {
+    "signature": "compat.v1.tpu.PaddingSpec.is_integer()",
+    "description": "Returns True. Exists for duck type compatibility with float.is_integer.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.PaddingSpec.is_integer) or 'compat.v1.tpu.PaddingSpec.is_integer()\\nReturns True. Exists for duck type compatibility with float.is_integer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.numerator": {
+    "signature": "compat.v1.tpu.PaddingSpec.numerator",
+    "description": "the numerator of a rational number in lowest terms",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.compat.v1.tpu.PaddingSpec.numerator)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.real": {
+    "signature": "compat.v1.tpu.PaddingSpec.real",
+    "description": "the real part of a complex number",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.compat.v1.tpu.PaddingSpec.real)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.tpu.PaddingSpec.to_bytes": {
+    "signature": "compat.v1.tpu.PaddingSpec.to_bytes(length=1, byteorder='big', *, signed=False)",
+    "description": "Return an array of bytes representing an integer.",
+    "returns": "Depends on input",
+    "parameters": {
+      "length": "Length argument for to_bytes.",
+      "byteorder": "Byteorder argument for to_bytes.",
+      "signed": "Signed argument for to_bytes."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.tpu.PaddingSpec.to_bytes) or \"compat.v1.tpu.PaddingSpec.to_bytes(length=1, byteorder='big', *, signed=False)\\nReturn an array of bytes representing an integer.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

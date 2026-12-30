@@ -1,0 +1,215 @@
+{
+  "layers.BatchNormalization.build": {
+    "signature": "layers.BatchNormalization.build(input_shape)",
+    "description": "Creates weights and state for the input shape.",
+    "returns": "None",
+    "parameters": {
+      "input_shape": "Input shape argument for build."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.BatchNormalization()\nlayer.build(x.shape)\nprint(layer.built)",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.BatchNormalization()\nlayer.build(x.shape)\nprint(layer.built)",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.BatchNormalization.call": {
+    "signature": "layers.BatchNormalization.call(inputs, training=None, mask=None)",
+    "description": "Runs the computation on the provided inputs.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors.",
+      "training": "Enable training behavior such as dropout.",
+      "mask": "Boolean mask indicating which input steps are valid."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.BatchNormalization()\nlayer(x)\nprint(layer.call(x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.BatchNormalization()\nlayer(x)\nprint(layer.call(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.BatchNormalization.compute_output_shape": {
+    "signature": "layers.BatchNormalization.compute_output_shape(input_shape)",
+    "description": "Infers output dimensions from the input shape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "input_shape": "Input shape argument for compute_output_shape."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.BatchNormalization()\nprint(layer.compute_output_shape(x.shape))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.BatchNormalization()\nprint(layer.compute_output_shape(x.shape))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.BatchNormalization.get_config": {
+    "signature": "layers.BatchNormalization.get_config()",
+    "description": "Returns the config of the object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.BatchNormalization()\nlayer(x)\nprint(layer.get_config())",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.BatchNormalization()\nlayer(x)\nprint(layer.get_config())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Bidirectional.build": {
+    "signature": "layers.Bidirectional.build(sequences_shape, initial_state_shape=None)",
+    "description": "Creates weights and state for the input shape.",
+    "returns": "None",
+    "parameters": {
+      "sequences_shape": "Sequences shape argument for build.",
+      "initial_state_shape": "Initial state shape argument for build."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 3))\nlayer = keras.layers.Bidirectional(keras.layers.LSTM(2))\nlayer.build(x.shape)\nprint(layer.built)"
+  },
+  "layers.Bidirectional.call": {
+    "signature": "layers.Bidirectional.call(sequences, initial_state=None, mask=None, training=None)",
+    "description": "Runs the computation on the provided inputs.",
+    "returns": "Depends on input",
+    "parameters": {
+      "sequences": "Sequences argument for call.",
+      "initial_state": "Initial state argument for call.",
+      "mask": "Boolean mask indicating which input steps are valid.",
+      "training": "Enable training behavior such as dropout."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 3))\nlayer = keras.layers.Bidirectional(keras.layers.LSTM(2))\nlayer(x)\nprint(layer.call(x))"
+  },
+  "layers.Bidirectional.compute_mask": {
+    "signature": "layers.Bidirectional.compute_mask(_, mask)",
+    "description": "Determines which output steps are valid.",
+    "returns": "Depends on input",
+    "parameters": {
+      "_": "  argument for compute_mask.",
+      "mask": "Boolean mask indicating which input steps are valid."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 3))\nlayer = keras.layers.Bidirectional(keras.layers.LSTM(2))\nlayer(x)\nprint(layer.compute_mask(x, None))"
+  },
+  "layers.Bidirectional.compute_output_shape": {
+    "signature": "layers.Bidirectional.compute_output_shape(sequences_shape, initial_state_shape=None)",
+    "description": "Infers output dimensions from the input shape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "sequences_shape": "Sequences shape argument for compute_output_shape.",
+      "initial_state_shape": "Initial state shape argument for compute_output_shape."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 3))\nlayer = keras.layers.Bidirectional(keras.layers.LSTM(2))\nprint(layer.compute_output_shape(x.shape))"
+  },
+  "layers.Bidirectional.from_config": {
+    "signature": "layers.Bidirectional.from_config(config, custom_objects=None)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "Bidirectional",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config().",
+      "custom_objects": "Custom objects argument for from_config."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "resultType": "keras.layers.Bidirectional",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 3))\nlayer = keras.layers.Bidirectional(keras.layers.LSTM(2))\nprint(keras.layers.Bidirectional.from_config(layer.get_config()).name)"
+  },
+  "layers.Bidirectional.get_config": {
+    "signature": "layers.Bidirectional.get_config()",
+    "description": "Returns the config of the object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 3))\nlayer = keras.layers.Bidirectional(keras.layers.LSTM(2))\nlayer(x)\nprint(layer.get_config())"
+  },
+  "layers.Bidirectional.reset_state": {
+    "signature": "layers.Bidirectional.reset_state()",
+    "description": "Clears the accumulated metric state.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Bidirectional.reset_state) or 'layers.Bidirectional.reset_state()\\nClears the accumulated metric state.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Bidirectional.reset_states": {
+    "signature": "layers.Bidirectional.reset_states()",
+    "description": "Provides reset states for Bidirectional.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Bidirectional.reset_states) or 'layers.Bidirectional.reset_states()\\nProvides reset states for Bidirectional.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Bidirectional.states": {
+    "signature": "layers.Bidirectional.states",
+    "description": "The states value exposed by Bidirectional.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "attribute": true,
+    "example": "import keras\nx = keras.ops.ones((1, 4, 3))\nlayer = keras.layers.Bidirectional(keras.layers.LSTM(2))\nlayer(x)\nprint(layer.states)"
+  }
+}

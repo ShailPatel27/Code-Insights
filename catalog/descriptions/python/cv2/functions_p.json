@@ -1,0 +1,475 @@
+{
+  "PCABackProject": {
+    "signature": "PCABackProject(data, mean, eigenvectors, result=...)",
+    "description": "wrap PCA::backProject",
+    "returns": "ndarray",
+    "parameters": {
+      "data": "Data (ndarray).",
+      "mean": "Mean (ndarray).",
+      "eigenvectors": "Eigenvectors (ndarray).",
+      "result": "Result (ndarray | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.PCABackProject) or 'PCABackProject(data, mean, eigenvectors, result=...) -> ndarray')"
+  },
+  "PCACompute": {
+    "signature": "PCACompute(data, mean, eigenvectors=..., maxComponents=...)",
+    "description": "Pcacompute for OpenCV.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "data": "Data (ndarray).",
+      "mean": "Mean (ndarray).",
+      "eigenvectors": "Eigenvectors (ndarray | None).",
+      "maxComponents": "Max components (int).",
+      "retainedVariance": "Retained variance (float)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.PCACompute(a, mean=None))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.PCACompute(a, mean=None))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "PCACompute2": {
+    "signature": "PCACompute2(data, mean, eigenvectors=..., eigenvalues=..., maxComponents=...)",
+    "description": "Pcacompute2 for OpenCV.",
+    "returns": "tuple[ndarray, ndarray, ndarray]",
+    "parameters": {
+      "data": "Data (ndarray).",
+      "mean": "Mean (ndarray).",
+      "eigenvectors": "Eigenvectors (ndarray | None).",
+      "eigenvalues": "Eigenvalues (ndarray | None).",
+      "maxComponents": "Max components (int).",
+      "retainedVariance": "Retained variance (float)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.PCACompute2(a, mean=None))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.PCACompute2(a, mean=None))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "PCAProject": {
+    "signature": "PCAProject(data, mean, eigenvectors, result=...)",
+    "description": "wrap PCA::project",
+    "returns": "ndarray",
+    "parameters": {
+      "data": "Data (ndarray).",
+      "mean": "Mean (ndarray).",
+      "eigenvectors": "Eigenvectors (ndarray).",
+      "result": "Result (ndarray | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.PCAProject) or 'PCAProject(data, mean, eigenvectors, result=...) -> ndarray')"
+  },
+  "PSNR": {
+    "signature": "PSNR(src1, src2, R=...)",
+    "description": "Computes the Peak Signal-to-Noise Ratio (PSNR) image quality metric.",
+    "returns": "float",
+    "parameters": {
+      "src1": "first input array.",
+      "src2": "second input array of the same size as src1.",
+      "R": "the maximum pixel value (255 by default)"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.PSNR) or 'PSNR(src1, src2, R=...) -> float')"
+  },
+  "patchNaNs": {
+    "signature": "patchNaNs(a, val=...)",
+    "description": "Replaces NaNs (Not-a-Number values) in a matrix with the specified value.",
+    "returns": "ndarray",
+    "parameters": {
+      "a": "Input/output matrix (CV_16F, CV_16BF, CV_32F or CV_64F type).",
+      "val": "Value used to replace NaNs (defaults to 0)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.patchNaNs) or 'patchNaNs(a, val=...) -> ndarray')"
+  },
+  "pencilSketch": {
+    "signature": "pencilSketch(src, dst1=..., dst2=..., sigma_s=..., sigma_r=..., shade_factor=...)",
+    "description": "Pencil-like non-photorealistic line drawing",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "src": "Input 8-bit 3-channel image.",
+      "dst1": "Output 8-bit 1-channel image.",
+      "dst2": "Output image with the same size and type as src.",
+      "sigma_s": "%Range between 0 to 200.",
+      "sigma_r": "%Range between 0 to 1.",
+      "shade_factor": "%Range between 0 to 0.1."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.pencilSketch) or 'pencilSketch(src, dst1=..., dst2=..., sigma_s=..., sigma_r=..., shade_factor=...) -> tuple[ndarray, ndarray]')"
+  },
+  "perspectiveTransform": {
+    "signature": "perspectiveTransform(src, m, dst=...)",
+    "description": "Performs the perspective matrix transformation of vectors.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input two-channel or three-channel floating-point array; each element is a 2D/3D vector to be transformed.",
+      "m": "3x3 or 4x4 floating-point transformation matrix.",
+      "dst": "output array of the same size and type as src."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\npoints = np.array([[0, 0], [4, 0], [4, 3], [0, 3]], dtype=np.float32)\nprint(cv2.perspectiveTransform(points[None], np.eye(3)))"
+  },
+  "phase": {
+    "signature": "phase(x, y, angle=..., angleInDegrees=...)",
+    "description": "Calculates the rotation angle of 2D vectors.",
+    "returns": "ndarray",
+    "parameters": {
+      "x": "input floating-point array of x-coordinates of 2D vectors.",
+      "y": "input array of y-coordinates of 2D vectors; it must have the same size and the same type as x.",
+      "angle": "output array of vector angles; it has the same size and same type as x .",
+      "angleInDegrees": "when true, the function calculates the angle in degrees, otherwise, they are measured in radians."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.phase(a, a.T))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.phase(a, a.T))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "phaseCorrelate": {
+    "signature": "phaseCorrelate(src1, src2, window=...)",
+    "description": "The function is used to detect translational shifts that occur between two images.",
+    "returns": "tuple[Point2d, float]",
+    "parameters": {
+      "src1": "Source floating point array (CV_32FC1 or CV_64FC1)",
+      "src2": "Source floating point array (CV_32FC1 or CV_64FC1)",
+      "window": "Floating point array with windowing coefficients to reduce edge effects (optional)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.phaseCorrelate) or 'phaseCorrelate(src1, src2, window=...) -> tuple[Point2d, float]')"
+  },
+  "phaseCorrelateIterative": {
+    "signature": "phaseCorrelateIterative(src1, src2, L2size=..., maxIters=...)",
+    "description": "Detects translational shifts between two images.",
+    "returns": "Point2d",
+    "parameters": {
+      "src1": "Source floating point array (CV_32FC1 or CV_64FC1)",
+      "src2": "Source floating point array (CV_32FC1 or CV_64FC1)",
+      "L2size": "The size of the correlation neighborhood used by the iterative shift refinement algorithm.",
+      "maxIters": "The maximum number of iterations the iterative refinement algorithm will run."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.phaseCorrelateIterative) or 'phaseCorrelateIterative(src1, src2, L2size=..., maxIters=...) -> Point2d')"
+  },
+  "pointPolygonTest": {
+    "signature": "pointPolygonTest(contour, pt, measureDist)",
+    "description": "Performs a point-in-contour test.",
+    "returns": "float",
+    "parameters": {
+      "contour": "Input contour.",
+      "pt": "Point tested against the contour.",
+      "measureDist": "If true, the function estimates the signed distance from the point to the nearest contour edge."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nimport numpy as np\npoints = np.array([[0, 0], [4, 0], [4, 3], [0, 3]], dtype=np.float32)\nprint(cv2.pointPolygonTest(points, (2, 1), False))"
+  },
+  "polarToCart": {
+    "signature": "polarToCart(magnitude, angle, x=..., y=..., angleInDegrees=...)",
+    "description": "Calculates x and y coordinates of 2D vectors from their magnitude and angle.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "magnitude": "input floating-point array of magnitudes of 2D vectors; it can be an empty matrix (=Mat()), in this case, the function assumes that all the magnitudes are =1; if it is not empty, it must have the same size and type as angle.",
+      "angle": "input floating-point array of angles of 2D vectors.",
+      "x": "output array of x-coordinates of 2D vectors; it has the same size and type as angle.",
+      "y": "output array of y-coordinates of 2D vectors; it has the same size and type as angle.",
+      "angleInDegrees": "when true, the input angles are measured in degrees, otherwise, they are measured in radians."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.polarToCart(a, a.T))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.polarToCart(a, a.T))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "pollKey": {
+    "signature": "pollKey()",
+    "description": "Polls for a pressed key.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.pollKey) or 'pollKey() -> int')"
+  },
+  "polylines": {
+    "signature": "polylines(img, pts, isClosed, color, thickness=..., lineType=..., shift=...)",
+    "description": "Draws several polygonal curves.",
+    "returns": "ndarray",
+    "parameters": {
+      "img": "Image.",
+      "pts": "Array of polygonal curves.",
+      "isClosed": "Flag indicating whether the drawn polylines are closed or not.",
+      "color": "Polyline color.",
+      "thickness": "Thickness of the polyline edges.",
+      "lineType": "Type of the line segments.",
+      "shift": "Number of fractional bits in the vertex coordinates."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\npts = np.array([[0, 0], [3, 0], [2, 3]], np.int32)\nprint(cv2.polylines(img, [pts], True, 255))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\npts = np.array([[0, 0], [3, 0], [2, 3]], np.int32)\nprint(cv2.polylines(img, [pts], True, 255))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "pow": {
+    "signature": "pow(src, power, dst=...)",
+    "description": "Raises every array element to a power.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input array.",
+      "power": "exponent of power.",
+      "dst": "output array of the same size and type as src."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.pow(a, 2))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.pow(a, 2))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "preCornerDetect": {
+    "signature": "preCornerDetect(src, ksize, dst=..., borderType=...)",
+    "description": "Calculates a feature map for corner detection.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "Source single-channel 8-bit of floating-point image.",
+      "ksize": "%Aperture size of the Sobel .",
+      "dst": "Output image that has the type CV_32F and the same size as src .",
+      "borderType": "Pixel extrapolation method."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.preCornerDetect) or 'preCornerDetect(src, ksize, dst=..., borderType=...) -> ndarray')"
+  },
+  "projectPoints": {
+    "signature": "projectPoints(objectPoints, rvec, tvec, cameraMatrix, distCoeffs, imagePoints=..., jacobian=..., aspectRatio=...)",
+    "description": "Projects 3D points to an image plane.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "objectPoints": "Array of object points expressed wrt.",
+      "rvec": "The rotation vector (",
+      "tvec": "The translation vector, see parameter description above.",
+      "cameraMatrix": "Camera intrinsic matrix",
+      "distCoeffs": "Input vector of distortion coefficients",
+      "imagePoints": "Output array of image points in **pixel coordinates**, 1xN/Nx1 2-channel, or vector\\<Point2f\\> .",
+      "jacobian": "Optional output 2Nx(10+\\<numDistCoeffs\\>) jacobian matrix of derivatives of image points with respect to components of the rotation vector, translation vector, focal lengths, coordinates of the principal point and the distortion coefficients.",
+      "aspectRatio": "Optional \"fixed aspect ratio\" parameter."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.projectPoints) or 'projectPoints(objectPoints, rvec, tvec, cameraMatrix, distCoeffs, imagePoints=..., jacobian=..., aspectRatio=...) -> tuple[ndarray, ndarray]')"
+  },
+  "projectPointsSepJ": {
+    "signature": "projectPointsSepJ(objectPoints, rvec, tvec, cameraMatrix, distCoeffs, imagePoints=..., dpdr=..., dpdt=..., dpdf=..., dpdc=..., dpdk=..., dpdo=..., aspectRatio=...)",
+    "description": "Project points sep j for OpenCV.",
+    "returns": "tuple[ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray]",
+    "parameters": {
+      "objectPoints": "Object points (ndarray).",
+      "rvec": "Rvec (ndarray).",
+      "tvec": "Tvec (ndarray).",
+      "cameraMatrix": "Camera matrix (ndarray).",
+      "distCoeffs": "Dist coeffs (ndarray).",
+      "imagePoints": "Image points (ndarray | None).",
+      "dpdr": "Dpdr (ndarray | None).",
+      "dpdt": "Dpdt (ndarray | None).",
+      "dpdf": "Dpdf (ndarray | None).",
+      "dpdc": "Dpdc (ndarray | None).",
+      "dpdk": "Dpdk (ndarray | None).",
+      "dpdo": "Dpdo (ndarray | None).",
+      "aspectRatio": "Aspect ratio (float)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.projectPointsSepJ) or 'projectPointsSepJ(objectPoints, rvec, tvec, cameraMatrix, distCoeffs, imagePoints=..., dpdr=..., dpdt=..., dpdf=..., dpdc=..., dpdk=..., dpdo=..., aspectRatio=...) -> tuple[ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray]')"
+  },
+  "putText": {
+    "signature": "putText(img, text, org, fontFace, fontScale, color, thickness=..., lineType=..., bottomLeftOrigin=...)",
+    "description": "Draws a text string.",
+    "returns": "ndarray",
+    "parameters": {
+      "img": "Image.",
+      "text": "Text string to be drawn.",
+      "org": "Bottom-left corner of the first character of the printed text (see PUT_TEXT_ALIGN_...",
+      "fontFace": "Font type, see HersheyFonts.",
+      "fontScale": "Font scale factor that is multiplied by the font-specific base size.",
+      "color": "Text color.",
+      "thickness": "Thickness of the lines used to draw a text.",
+      "lineType": "Line type.",
+      "bottomLeftOrigin": "When true, the image data origin is at the bottom-left corner.",
+      "fface": "The font to use for the text",
+      "size": "Font size in pixels (by default) or pts",
+      "weight": "Font weight, 100..1000, where 100 is \"thin\" font, 400 is \"regular\", 600 is \"semibold\", 800 is \"bold\" and beyond that is \"black\".",
+      "flags": "Various flags, see PUT_TEXT_...",
+      "wrap": "The optional text wrapping range: In the case of left-to-right (LTR) text if the printed character would cross wrap.end boundary, the \"cursor\" is set to wrap.start."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.zeros((32, 32), np.uint8)\nprint(np.count_nonzero(cv2.putText(img, \"A\", (2, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, 255)))"
+  },
+  "pyrDown": {
+    "signature": "pyrDown(src, dst=..., dstsize=..., borderType=...)",
+    "description": "Blurs an image and downsamples it.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input image.",
+      "dst": "output image; it has the specified size and the same type as src.",
+      "dstsize": "size of the output image.",
+      "borderType": "Pixel extrapolation method, see BorderTypes (BORDER_CONSTANT isn't supported)"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.pyrDown(img))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.pyrDown(img))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "pyrMeanShiftFiltering": {
+    "signature": "pyrMeanShiftFiltering(src, sp, sr, dst=..., maxLevel=..., termcrit=...)",
+    "description": "Performs initial step of meanshift segmentation of an image.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "The source 8-bit, 3-channel image.",
+      "sp": "The spatial window radius.",
+      "sr": "The color window radius.",
+      "dst": "The destination image of the same format and the same size as the source.",
+      "maxLevel": "Maximum level of the pyramid for the segmentation.",
+      "termcrit": "Termination criteria: when to stop meanshift iterations."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.pyrMeanShiftFiltering) or 'pyrMeanShiftFiltering(src, sp, sr, dst=..., maxLevel=..., termcrit=...) -> ndarray')"
+  },
+  "pyrUp": {
+    "signature": "pyrUp(src, dst=..., dstsize=..., borderType=...)",
+    "description": "Upsamples an image and then blurs it.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input image.",
+      "dst": "output image.",
+      "dstsize": "size of the output image.",
+      "borderType": "Pixel extrapolation method, see BorderTypes (only BORDER_DEFAULT is supported)"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.pyrUp(img).shape)",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.pyrUp(img).shape)",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  }
+}

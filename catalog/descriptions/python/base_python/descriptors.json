@@ -1,0 +1,50 @@
+{
+  "property.getter": {
+    "signature": "property.getter(func)",
+    "description": "Creates a property with a new hook for reading the attribute.",
+    "returns": "property",
+    "note": "The decorator returns a new property. Reuse the original attribute name to replace it.",
+    "example": "class Box:\n    def __init__(self): self._size = 2\n    @property\n    def size(self): return self._size\n    @size.getter\n    def size(self): return 4\nprint(Box().size)",
+    "output": "4",
+    "parameters": {
+      "func": "Function to install as the getter."
+    },
+    "resultType": "property"
+  },
+  "property.setter": {
+    "signature": "property.setter(func)",
+    "description": "Creates a property with a new hook for assigning the attribute.",
+    "returns": "property",
+    "note": "The decorator returns a new property. Reuse the original attribute name to replace it.",
+    "example": "class Box:\n    def __init__(self): self._size = 2\n    @property\n    def size(self): return self._size\n    @size.setter\n    def size(self, value): self._size = value\nbox = Box()\nbox.size = 6\nprint(box.size)",
+    "output": "6",
+    "parameters": {
+      "func": "Function to install as the setter."
+    },
+    "resultType": "property"
+  },
+  "property.deleter": {
+    "signature": "property.deleter(func)",
+    "description": "Creates a property with a new hook for deleting the attribute.",
+    "returns": "property",
+    "note": "The decorator returns a new property. Reuse the original attribute name to replace it.",
+    "example": "class Box:\n    def __init__(self): self._size = 2\n    @property\n    def size(self): return self._size\n    @size.deleter\n    def size(self): del self._size\nbox = Box()\ndel box.size\nprint(hasattr(box, \"_size\"))",
+    "output": "False",
+    "parameters": {
+      "func": "Function to install as the deleter."
+    },
+    "resultType": "property"
+  },
+  "type.mro": {
+    "signature": "type.mro(cls)",
+    "description": "Lists the classes Python searches when resolving an attribute.",
+    "returns": "list",
+    "note": "A class can also call its own mro() without an explicit argument.",
+    "example": "print([c.__name__ for c in type.mro(bool)])",
+    "output": "['bool', 'int', 'object']",
+    "parameters": {
+      "cls": "Class whose inheritance order is needed."
+    },
+    "resultType": "list"
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "Period.asfreq": {
+    "signature": "Period.asfreq(freq, how='E')",
+    "description": "Convert Period to desired frequency, at the start or end of the interval.",
+    "returns": "Period object with the specified frequency, aligned to the parameter.",
+    "parameters": {
+      "freq": "The target frequency to convert the Period object to. If a string is provided, it must be a valid period alias <timeseries.period_aliases>.",
+      "how": "Whether to align the period to the end or start of the interval. Case-insensitive."
+    },
+    "note": "This method converts the Period to a different frequency, aligning the result to either the start or end of the original interval.",
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.asfreq(\"D\"))"
+  },
+  "Period.day": {
+    "signature": "Period.day",
+    "description": "Get day of the month that a Period falls on.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The day property provides a simple way to access the day component of a Period object, which represents time spans in various frequencies (e.g., daily, hourly, monthly).",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.day)"
+  },
+  "Period.day_of_week": {
+    "signature": "Period.day_of_week",
+    "description": "Day of the week the period lies in, with Monday=0 and Sunday=6.",
+    "returns": "int",
+    "parameters": {},
+    "note": "If the period frequency is lower than daily (e.g. hourly), and the period spans over multiple days, the day at the start of the period is used.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.day_of_week)"
+  },
+  "Period.day_of_year": {
+    "signature": "Period.day_of_year",
+    "description": "Return the day of the year.",
+    "returns": "int",
+    "parameters": {},
+    "note": "This attribute returns the day of the year on which the particular date occurs. The return value ranges between 1 to 365 for regular years and 1 to 366 for leap years.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.day_of_year)"
+  },
+  "Period.dayofweek": {
+    "signature": "Period.dayofweek",
+    "description": "Return day of the week.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.dayofweek)"
+  },
+  "Period.dayofyear": {
+    "signature": "Period.dayofyear",
+    "description": "Return day of the year.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.dayofyear)"
+  },
+  "Period.days_in_month": {
+    "signature": "Period.days_in_month",
+    "description": "Get the total number of days in the month that this period falls on.",
+    "returns": "int",
+    "parameters": {},
+    "note": "This value depends on the month and whether the year is a leap year (e.g., February has 28 or 29 days).",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.days_in_month)"
+  },
+  "Period.daysinmonth": {
+    "signature": "Period.daysinmonth",
+    "description": "Get the total number of days of the month that this period falls on.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.daysinmonth)"
+  },
+  "Period.end_time": {
+    "signature": "Period.end_time",
+    "description": "Get the Timestamp for the end of the period.",
+    "returns": "Timestamp",
+    "parameters": {},
+    "note": "This property returns the exact end time of the period as a Timestamp. The returned timestamp represents the last possible moment within the period (e.g., 23:59:59.999999 for a daily period).",
+    "attribute": true,
+    "resultType": "pandas.Timestamp",
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.end_time)"
+  },
+  "Period.freq": {
+    "signature": "Period.freq",
+    "description": "Return the frequency object for this Period.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "The frequency object represents the span of time that this Period covers. It is a DateOffset that defines the interval type (e.g., daily, monthly).",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.freq)"
+  },
+  "Period.freqstr": {
+    "signature": "Period.freqstr",
+    "description": "Return a string representation of the frequency.",
+    "returns": "str",
+    "parameters": {},
+    "note": "This property provides the frequency string associated with the Period object.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.freqstr)"
+  },
+  "Period.hour": {
+    "signature": "Period.hour",
+    "description": "Get the hour of the day component of the Period.",
+    "returns": "int",
+    "parameters": {},
+    "note": "For periods with a frequency shorter than a day, this returns the hour portion of the time. For longer frequencies, it returns 0.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.hour)"
+  },
+  "Period.is_leap_year": {
+    "signature": "Period.is_leap_year",
+    "description": "Return True if the period's year is in a leap year.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "A leap year is a year with 366 days (instead of 365), including February 29 as an intercalary day. Leap years are years divisible by 4, except for years divisible by 100 but not by 400.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.is_leap_year)"
+  },
+  "Period.minute": {
+    "signature": "Period.minute",
+    "description": "Get minute of the hour component of the Period.",
+    "returns": "int",
+    "parameters": {},
+    "note": "For periods with a frequency shorter than an hour, this returns the minute portion of the time. For longer frequencies, it returns 0.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.minute)"
+  },
+  "Period.month": {
+    "signature": "Period.month",
+    "description": "Return the month this Period falls on.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Months are numbered from 1 (January) through 12 (December).",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.month)"
+  },
+  "Period.now": {
+    "signature": "Period.now(freq)",
+    "description": "Return the period of now's date.",
+    "returns": "Depends on input",
+    "parameters": {
+      "freq": "Frequency to use for the returned period."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.now(\"M\"))"
+  },
+  "Period.ordinal": {
+    "signature": "Period.ordinal",
+    "description": "Return the integer ordinal for this Period.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The ordinal is the internal integer representation of the Period, representing its position in the sequence of periods of the given frequency.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.ordinal)"
+  },
+  "Period.quarter": {
+    "signature": "Period.quarter",
+    "description": "Return the quarter this Period falls on.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Quarter 1 includes January through March, quarter 2 includes April through June, quarter 3 includes July through September, and quarter 4 includes October through December.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.quarter)"
+  },
+  "Period.qyear": {
+    "signature": "Period.qyear",
+    "description": "Fiscal year the Period lies in according to its starting-quarter.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The year and the qyear of the period will be the same if the fiscal and calendar years are the same. When they are not, the fiscal year can be different from the calendar year of the period.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.qyear)"
+  },
+  "Period.second": {
+    "signature": "Period.second",
+    "description": "Get the second component of the Period.",
+    "returns": "int",
+    "parameters": {},
+    "note": "For periods with a frequency shorter than a minute, this returns the second portion of the time. For longer frequencies, it returns 0.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.second)"
+  },
+  "Period.start_time": {
+    "signature": "Period.start_time",
+    "description": "Get the Timestamp for the start of the period.",
+    "returns": "Timestamp",
+    "parameters": {},
+    "note": "This property returns the exact start time of the period as a Timestamp. For example, a monthly period starting in January 2020 would return a Timestamp of '2020-01-01 00:00:00'.",
+    "attribute": true,
+    "resultType": "pandas.Timestamp",
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.start_time)"
+  },
+  "Period.strftime": {
+    "signature": "Period.strftime(fmt)",
+    "description": "Returns a formatted string representation of the Period.",
+    "returns": "Depends on input",
+    "parameters": {
+      "fmt": "String containing the desired format directives. If None, the format is determined based on the Period's frequency."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.strftime(\"%Y-%m-%d\"))"
+  },
+  "Period.to_timestamp": {
+    "signature": "Period.to_timestamp(freq=None, how='start')",
+    "description": "Return the Timestamp representation of the Period.",
+    "returns": "Timestamp",
+    "parameters": {
+      "freq": "Target frequency. Default is 'D' if self._freq is week or longer and 'S' otherwise.",
+      "how": "Whether to use the start or end of the period. Case-insensitive."
+    },
+    "note": "Uses the target frequency specified at the part of the period specified by how, which is either the start or the end.",
+    "resultType": "pandas.Timestamp",
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.to_timestamp())"
+  },
+  "Period.week": {
+    "signature": "Period.week",
+    "description": "Get the week of the year on the given Period.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Weeks are numbered according to ISO 8601, where the first week of the year contains the first Thursday of the year.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.week)"
+  },
+  "Period.weekday": {
+    "signature": "Period.weekday",
+    "description": "Day of the week the period lies in, with Monday=0 and Sunday=6.",
+    "returns": "int",
+    "parameters": {},
+    "note": "If the period frequency is lower than daily (e.g. hourly), and the period spans over multiple days, the day at the start of the period is used.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.weekday)"
+  },
+  "Period.weekofyear": {
+    "signature": "Period.weekofyear",
+    "description": "Get the week of the year on the given Period.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Weeks are numbered according to ISO 8601, where the first week of the year contains the first Thursday of the year.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.weekofyear)"
+  },
+  "Period.year": {
+    "signature": "Period.year",
+    "description": "Return the year this Period falls on.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The year is derived from the internal representation of the Period based on its ordinal value and frequency.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Period(\"2025-02\", freq=\"M\")\nprint(x.year)"
+  }
+}

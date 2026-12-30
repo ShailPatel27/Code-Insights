@@ -1,0 +1,11 @@
+{
+  "core.asgi.get_asgi_application": {
+    "signature": "get_asgi_application()",
+    "description": "The public interface to Django's ASGI support. Return an ASGI 3 callable.",
+    "returns": "Depends on the implementation",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking get_asgi_application.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.core.asgi import get_asgi_application\nprint(getattr(get_asgi_application, \"__doc__\", None) or \"get_asgi_application\")",
+    "inspection": true
+  }
+}

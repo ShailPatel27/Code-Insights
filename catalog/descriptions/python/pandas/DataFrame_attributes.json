@@ -1,0 +1,446 @@
+{
+  "DataFrame.T": {
+    "signature": "DataFrame.T",
+    "description": "The transpose of the DataFrame.",
+    "returns": "DataFrame",
+    "parameters": {},
+    "note": "This property returns a DataFrame with rows and columns interchanged, reflecting the data across the main diagonal.",
+    "attribute": true,
+    "resultType": "pandas.DataFrame",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.T)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.T)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "0  1  2  3\nx  2  4  3  7\ny  1  3  2  5"
+  },
+  "DataFrame.at": {
+    "signature": "DataFrame.at",
+    "description": "Select a single value by label using square brackets.",
+    "returns": "scalar",
+    "parameters": {},
+    "note": "Use one row label and, for a DataFrame, one column label. Missing labels can raise KeyError.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.at[0, \"x\"])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.at[0, \"x\"])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "2"
+  },
+  "DataFrame.attrs": {
+    "signature": "DataFrame.attrs",
+    "description": "Dictionary of global attributes of this dataset.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Many operations that create new datasets will copy attrs.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.attrs)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.attrs)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "{}"
+  },
+  "DataFrame.axes": {
+    "signature": "DataFrame.axes",
+    "description": "Return a list representing the axes of the DataFrame.",
+    "returns": "list of Index objects",
+    "parameters": {},
+    "note": "It has the row axis labels and column axis labels as the only members. They are returned in that order.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.axes)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.axes)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "[RangeIndex(start=0, stop=4, step=1), Index(['x', 'y'], dtype='str')]"
+  },
+  "DataFrame.columns": {
+    "signature": "DataFrame.columns",
+    "description": "The column labels of the DataFrame.",
+    "returns": "pandas.Index",
+    "parameters": {},
+    "note": "This property holds the column names as a pandas Index object. It provides an immutable sequence of column labels that can be used for data selection, renaming, and alignment in DataFrame operations.",
+    "attribute": true,
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.columns)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.columns)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "Index(['x', 'y'], dtype='str')"
+  },
+  "DataFrame.dtypes": {
+    "signature": "DataFrame.dtypes",
+    "description": "Return the dtypes in the DataFrame.",
+    "returns": "pandas.Series",
+    "parameters": {},
+    "note": "This returns a Series with the data type of each column.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.dtypes)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.dtypes)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "x    int64\ny    int64\ndtype: object"
+  },
+  "DataFrame.empty": {
+    "signature": "DataFrame.empty",
+    "description": "Indicator whether Series/DataFrame is empty.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "True if Series/DataFrame is entirely empty (no items), meaning any of the axes are of length 0.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.empty)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.empty)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "False"
+  },
+  "DataFrame.iat": {
+    "signature": "DataFrame.iat",
+    "description": "Select a single value by integer position using square brackets.",
+    "returns": "scalar",
+    "parameters": {},
+    "note": "Positions start at zero. A position outside the axis raises IndexError.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.iat[0, 0])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.iat[0, 0])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "2"
+  },
+  "DataFrame.iloc": {
+    "signature": "DataFrame.iloc",
+    "description": "Select data by integer position using square brackets.",
+    "returns": "scalar or Series or DataFrame",
+    "parameters": {},
+    "note": "Positions start at zero. The stop position of a slice is excluded.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.iloc[0, 0])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.iloc[0, 0])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "2"
+  },
+  "DataFrame.index": {
+    "signature": "DataFrame.index",
+    "description": "The index (row labels) of the DataFrame.",
+    "returns": "pandas.Index",
+    "parameters": {},
+    "note": "The index of a DataFrame is a series of labels that identify each row.",
+    "attribute": true,
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.index)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.index)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "RangeIndex(start=0, stop=4, step=1)"
+  },
+  "DataFrame.loc": {
+    "signature": "DataFrame.loc",
+    "description": "Select data by label using square brackets.",
+    "returns": "scalar or Series or DataFrame",
+    "parameters": {},
+    "note": "Label slices include the final label. Integer labels refer to labels even when the index is unsorted.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.loc[0, \"x\"])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.loc[0, \"x\"])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "2"
+  },
+  "DataFrame.ndim": {
+    "signature": "DataFrame.ndim",
+    "description": "Return an int representing the number of axes / array dimensions.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Return 1 if Series. Otherwise return 2 if DataFrame.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.ndim)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.ndim)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "2"
+  },
+  "DataFrame.shape": {
+    "signature": "DataFrame.shape",
+    "description": "Return a tuple representing the dimensionality of the DataFrame.",
+    "returns": "tuple of integers",
+    "parameters": {},
+    "note": "A Series has shape (rows,). A DataFrame has shape (rows, columns).",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.shape)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.shape)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "(4, 2)"
+  },
+  "DataFrame.size": {
+    "signature": "DataFrame.size",
+    "description": "Return an int representing the number of elements in this object.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Return the number of rows if Series. Otherwise return the number of rows times number of columns if DataFrame.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.size)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.size)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "8"
+  },
+  "DataFrame.sparse": {
+    "signature": "DataFrame.sparse",
+    "description": "DataFrame accessor for sparse data.",
+    "returns": "sparse accessor",
+    "parameters": {},
+    "note": "It allows users to interact with a DataFrame that contains sparse data types (SparseDtype).",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).astype(\"Sparse[int]\")\nprint(x.sparse)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).astype(\"Sparse[int]\")\nprint(x.sparse)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "DataFrame.style": {
+    "signature": "DataFrame.style",
+    "description": "Returns a Styler object.",
+    "returns": "Styler",
+    "parameters": {},
+    "note": "Contains methods for building a styled HTML representation of the DataFrame.",
+    "attribute": true,
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.style)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.style)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "DataFrame.values": {
+    "signature": "DataFrame.values",
+    "description": "Return a Numpy representation of the DataFrame.",
+    "returns": "ndarray or array-like",
+    "parameters": {},
+    "note": "Only the values in the DataFrame will be returned, the axes labels will be removed.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\nprint(x.values)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\nprint(x.values)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    },
+    "output": "[[2 1]\n [4 3]\n [3 2]\n [7 5]]"
+  }
+}

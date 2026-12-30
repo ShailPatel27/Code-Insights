@@ -1,0 +1,163 @@
+{
+  "anonymizer.CallableNodeProcessor": {
+    "signature": "CallableNodeProcessor(func)",
+    "description": "String node processor that uses a callable function to replace sensitive data.",
+    "returns": "CallableNodeProcessor",
+    "parameters": {
+      "func": "Func (Union[Callable[[str], str], Callable[[str, list[Union[str, int]]], str]])."
+    },
+    "resultType": "langsmith.anonymizer.CallableNodeProcessor",
+    "note": "This preview reads the installed documentation without invoking CallableNodeProcessor.",
+    "example": "from langsmith.anonymizer import CallableNodeProcessor\nprint(getattr(CallableNodeProcessor, \"__doc__\", None) or \"CallableNodeProcessor\")",
+    "inspection": true
+  },
+  "anonymizer.CallableNodeProcessor.mask_nodes": {
+    "signature": "CallableNodeProcessor.mask_nodes(nodes)",
+    "description": "Mask nodes using the callable function.",
+    "returns": "list[StringNode]",
+    "parameters": {
+      "nodes": "Nodes (list[StringNode])."
+    },
+    "note": "This preview reads the installed documentation without invoking mask_nodes.",
+    "example": "from langsmith.anonymizer import CallableNodeProcessor\nprint(getattr(CallableNodeProcessor.mask_nodes, \"__doc__\", None) or \"CallableNodeProcessor.mask_nodes\")",
+    "inspection": true
+  },
+  "anonymizer.ReplacerOptions": {
+    "signature": "ReplacerOptions(max_depth, deep_clone)",
+    "description": "Configuration options for replacing sensitive data.",
+    "returns": "ReplacerOptions",
+    "parameters": {
+      "max_depth": "Max depth (Optional[int]).",
+      "deep_clone": "Deep clone (Optional[bool])."
+    },
+    "resultType": "langsmith.anonymizer.ReplacerOptions",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.anonymizer import ReplacerOptions\nprint(getattr(ReplacerOptions, \"__doc__\", None) or \"ReplacerOptions\")",
+    "inspection": true
+  },
+  "anonymizer.RuleNodeProcessor": {
+    "signature": "RuleNodeProcessor(rules)",
+    "description": "String node processor that uses a list of rules to replace sensitive data.",
+    "returns": "RuleNodeProcessor",
+    "parameters": {
+      "rules": "Rules (list[StringNodeRule])."
+    },
+    "resultType": "langsmith.anonymizer.RuleNodeProcessor",
+    "note": "This preview reads the installed documentation without invoking RuleNodeProcessor.",
+    "example": "from langsmith.anonymizer import RuleNodeProcessor\nprint(getattr(RuleNodeProcessor, \"__doc__\", None) or \"RuleNodeProcessor\")",
+    "inspection": true
+  },
+  "anonymizer.RuleNodeProcessor.mask_nodes": {
+    "signature": "RuleNodeProcessor.mask_nodes(nodes)",
+    "description": "Mask nodes using the rules.",
+    "returns": "list[StringNode]",
+    "parameters": {
+      "nodes": "Nodes (list[StringNode])."
+    },
+    "note": "This preview reads the installed documentation without invoking mask_nodes.",
+    "example": "from langsmith.anonymizer import RuleNodeProcessor\nprint(getattr(RuleNodeProcessor.mask_nodes, \"__doc__\", None) or \"RuleNodeProcessor.mask_nodes\")",
+    "inspection": true
+  },
+  "anonymizer.StringNode": {
+    "signature": "StringNode(value, path)",
+    "description": "String node extracted from the data.",
+    "returns": "StringNode",
+    "parameters": {
+      "value": "Value (str).",
+      "path": "Path (list[Union[str, int]])."
+    },
+    "resultType": "langsmith.anonymizer.StringNode",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.anonymizer import StringNode\nprint(StringNode(value=\"Hello LangSmith\", path=[\"input\"]))",
+    "playground": {
+      "template": "from langsmith.anonymizer import StringNode\nprint(StringNode(value={{text}}, path=[\"input\"]))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "anonymizer.StringNodeProcessor": {
+    "signature": "StringNodeProcessor()",
+    "description": "Processes a list of string nodes for masking.",
+    "returns": "StringNodeProcessor",
+    "parameters": {},
+    "resultType": "langsmith.anonymizer.StringNodeProcessor",
+    "note": "This preview reads the installed documentation without invoking StringNodeProcessor.",
+    "example": "from langsmith.anonymizer import StringNodeProcessor\nprint(getattr(StringNodeProcessor, \"__doc__\", None) or \"StringNodeProcessor\")",
+    "inspection": true
+  },
+  "anonymizer.StringNodeProcessor.mask_nodes": {
+    "signature": "StringNodeProcessor.mask_nodes(nodes)",
+    "description": "Accept and return a list of string nodes to be masked.",
+    "returns": "list[StringNode]",
+    "parameters": {
+      "nodes": "Nodes (list[StringNode])."
+    },
+    "note": "This preview reads the installed documentation without invoking mask_nodes.",
+    "example": "from langsmith.anonymizer import StringNodeProcessor\nprint(getattr(StringNodeProcessor.mask_nodes, \"__doc__\", None) or \"StringNodeProcessor.mask_nodes\")",
+    "inspection": true
+  },
+  "anonymizer.StringNodeRule": {
+    "signature": "StringNodeRule(pattern, replace)",
+    "description": "Declarative rule used for replacing sensitive data.",
+    "returns": "StringNodeRule",
+    "parameters": {
+      "pattern": "Pattern (re.Pattern).",
+      "replace": "Replace (Optional[str])."
+    },
+    "resultType": "langsmith.anonymizer.StringNodeRule",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.anonymizer import StringNodeRule\nprint(StringNodeRule(pattern=\"Hello LangSmith\", replace=\"hidden\"))",
+    "playground": {
+      "template": "from langsmith.anonymizer import StringNodeRule\nprint(StringNodeRule(pattern={{text}}, replace=\"hidden\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "anonymizer.create_anonymizer": {
+    "signature": "create_anonymizer(replacer, max_depth=None)",
+    "description": "Create an anonymizer function.",
+    "returns": "Callable[[Any], Any]",
+    "parameters": {
+      "replacer": "Replacer (Union[Callable[[str, list[Union[str, int]]], str], list[StringNodeRule], StringNodeProcessor]).",
+      "max_depth": "Max depth (Optional[int])."
+    },
+    "note": "This rule replaces digits only. Check redacted values before sharing them.",
+    "example": "from langsmith.anonymizer import create_anonymizer\nredact = create_anonymizer([{\"pattern\": r\"\\d+\", \"replace\": \"[number]\"}])\nprint(redact({\"message\": \"Order 1234\"}))",
+    "playground": {
+      "template": "from langsmith.anonymizer import create_anonymizer\nredact = create_anonymizer([{\"pattern\": r\"\\d+\", \"replace\": \"[number]\"}])\nprint(redact({\"message\": {{text}}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Order 1234"
+        }
+      ]
+    }
+  },
+  "anonymizer.create_secret_anonymizer": {
+    "signature": "create_secret_anonymizer(extra_rules=None, max_depth=24, cache=True)",
+    "description": "Build an anonymizer pre-loaded with :data:DEFAULT_SECRET_RULES.",
+    "returns": "Callable[[Any], Any]",
+    "parameters": {
+      "extra_rules": "Additional rules appended after the defaults.",
+      "max_depth": "Max recursion depth (default 24; higher than create_anonymizer's default of 10 because traced payloads nest deeply, e.g. messages[].content[].args).",
+      "cache": "Reuse redaction results for repeated strings (default True)."
+    },
+    "note": "This preview reads the installed documentation without invoking create_secret_anonymizer.",
+    "example": "from langsmith.anonymizer import create_secret_anonymizer\nprint(getattr(create_secret_anonymizer, \"__doc__\", None) or \"create_secret_anonymizer\")",
+    "inspection": true
+  }
+}

@@ -1,0 +1,2096 @@
+{
+  "schemas.APIFeedbackSource": {
+    "signature": "APIFeedbackSource(type='api', metadata=..., user_id=None, user_name=None)",
+    "description": "API feedback source.",
+    "returns": "APIFeedbackSource",
+    "parameters": {
+      "type": "Type (Literal['api']).",
+      "metadata": "Additional structured information.",
+      "user_id": "User id (Union[uuid.UUID, str, NoneType]).",
+      "user_name": "User name (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.APIFeedbackSource",
+    "note": "This preview reads the installed documentation without invoking APIFeedbackSource.",
+    "example": "from langsmith.schemas import APIFeedbackSource\nprint(getattr(APIFeedbackSource, \"__doc__\", None) or \"APIFeedbackSource\")",
+    "inspection": true
+  },
+  "schemas.AgentContext": {
+    "signature": "AgentContext(commit_id, commit_hash, files)",
+    "description": "An agent pulled from hub.",
+    "returns": "AgentContext",
+    "parameters": {
+      "commit_id": "Commit id (uuid.UUID).",
+      "commit_hash": "Commit hash (str).",
+      "files": "Files (dict[str, Annotated[Union[FileEntry, AgentEntry, SkillEntry], FieldInfo(annotation=NoneType, required=True, discriminator='type')]])."
+    },
+    "resultType": "langsmith.schemas.AgentContext",
+    "note": "This preview reads the installed documentation without invoking AgentContext.",
+    "example": "from langsmith.schemas import AgentContext\nprint(getattr(AgentContext, \"__doc__\", None) or \"AgentContext\")",
+    "inspection": true
+  },
+  "schemas.AgentEntry": {
+    "signature": "AgentEntry(type='agent', repo_handle, commit_id=None, owner=None, commit_hash=None)",
+    "description": "A link to another agent repo.",
+    "returns": "AgentEntry",
+    "parameters": {
+      "type": "Type (Literal['agent']).",
+      "repo_handle": "Repo handle (str).",
+      "commit_id": "Commit id (Optional[uuid.UUID]).",
+      "owner": "Owner (Optional[str]).",
+      "commit_hash": "Commit hash (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.AgentEntry",
+    "note": "This preview reads the installed documentation without invoking AgentEntry.",
+    "example": "from langsmith.schemas import AgentEntry\nprint(getattr(AgentEntry, \"__doc__\", None) or \"AgentEntry\")",
+    "inspection": true
+  },
+  "schemas.AnnotationQueue": {
+    "signature": "AnnotationQueue(id, name, description=None, created_at=..., updated_at=..., tenant_id)",
+    "description": "Represents an annotation queue.",
+    "returns": "AnnotationQueue",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "name": "Name used to identify this object.",
+      "description": "Description (Optional[str]).",
+      "created_at": "Created at (datetime.datetime).",
+      "updated_at": "Updated at (datetime.datetime).",
+      "tenant_id": "Tenant id (uuid.UUID)."
+    },
+    "resultType": "langsmith.schemas.AnnotationQueue",
+    "note": "This preview reads the installed documentation without invoking AnnotationQueue.",
+    "example": "from langsmith.schemas import AnnotationQueue\nprint(getattr(AnnotationQueue, \"__doc__\", None) or \"AnnotationQueue\")",
+    "inspection": true
+  },
+  "schemas.AnnotationQueueRubricItem": {
+    "signature": "AnnotationQueueRubricItem(feedback_key=..., description=..., value_descriptions=..., score_descriptions=..., is_required=..., required_if=..., visible_if=..., is_assertion=..., regex_validator=..., feedback_config_id=..., feedback_config=...)",
+    "description": "Represents a rubric item assigned to an annotation queue.",
+    "returns": "AnnotationQueueRubricItem",
+    "parameters": {
+      "feedback_key": "Feedback key (str).",
+      "description": "Description (Optional[str]).",
+      "value_descriptions": "Value descriptions (Optional[dict[str, str]]).",
+      "score_descriptions": "Score descriptions (Optional[dict[str, str]]).",
+      "is_required": "Is required (Optional[bool]).",
+      "required_if": "Required if (Optional[RubricItemConditions]).",
+      "visible_if": "Visible if (Optional[RubricItemConditions]).",
+      "is_assertion": "Is assertion (Optional[bool]).",
+      "regex_validator": "Regex validator (Optional[str]).",
+      "feedback_config_id": "Feedback config id (Optional[UUID]).",
+      "feedback_config": "Feedback config (Optional[FeedbackConfigSchema])."
+    },
+    "resultType": "langsmith.schemas.AnnotationQueueRubricItem",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import AnnotationQueueRubricItem\nprint(getattr(AnnotationQueueRubricItem, \"__doc__\", None) or \"AnnotationQueueRubricItem\")",
+    "inspection": true
+  },
+  "schemas.AnnotationQueueWithDetails": {
+    "signature": "AnnotationQueueWithDetails(id, name, description=None, created_at=..., updated_at=..., tenant_id, rubric_instructions=None, rubric_items=None)",
+    "description": "Represents an annotation queue with details.",
+    "returns": "AnnotationQueueWithDetails",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "name": "Name used to identify this object.",
+      "description": "Description (Optional[str]).",
+      "created_at": "Created at (datetime.datetime).",
+      "updated_at": "Updated at (datetime.datetime).",
+      "tenant_id": "Tenant id (uuid.UUID).",
+      "rubric_instructions": "Rubric instructions (Optional[str]).",
+      "rubric_items": "Rubric items (Optional[list[AnnotationQueueRubricItem]])."
+    },
+    "resultType": "langsmith.schemas.AnnotationQueueWithDetails",
+    "note": "This preview reads the installed documentation without invoking AnnotationQueueWithDetails.",
+    "example": "from langsmith.schemas import AnnotationQueueWithDetails\nprint(getattr(AnnotationQueueWithDetails, \"__doc__\", None) or \"AnnotationQueueWithDetails\")",
+    "inspection": true
+  },
+  "schemas.Attachment": {
+    "signature": "Attachment(mime_type, data)",
+    "description": "Annotated type that will be stored as an attachment if used.",
+    "returns": "Attachment",
+    "parameters": {
+      "mime_type": "Mime type (str).",
+      "data": "Data (Union[bytes, Path])."
+    },
+    "resultType": "langsmith.schemas.Attachment",
+    "note": "This preview reads the installed documentation without invoking Attachment.",
+    "example": "from langsmith.schemas import Attachment\nprint(getattr(Attachment, \"__doc__\", None) or \"Attachment\")",
+    "inspection": true
+  },
+  "schemas.AttachmentInfo": {
+    "signature": "AttachmentInfo(presigned_url, reader, mime_type)",
+    "description": "Info for an attachment.",
+    "returns": "AttachmentInfo",
+    "parameters": {
+      "presigned_url": "Presigned url (str).",
+      "reader": "Reader (BinaryIOLike).",
+      "mime_type": "Mime type (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.AttachmentInfo",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import AttachmentInfo\nprint(getattr(AttachmentInfo, \"__doc__\", None) or \"AttachmentInfo\")",
+    "inspection": true
+  },
+  "schemas.AttachmentsOperations": {
+    "signature": "AttachmentsOperations(rename=..., retain=...)",
+    "description": "Operations to perform on attachments.",
+    "returns": "AttachmentsOperations",
+    "parameters": {
+      "rename": "Mapping of old attachment names to new names",
+      "retain": "List of attachment names to keep"
+    },
+    "resultType": "langsmith.schemas.AttachmentsOperations",
+    "note": "This preview reads the installed documentation without invoking AttachmentsOperations.",
+    "example": "from langsmith.schemas import AttachmentsOperations\nprint(getattr(AttachmentsOperations, \"__doc__\", None) or \"AttachmentsOperations\")",
+    "inspection": true
+  },
+  "schemas.BaseMessageLike": {
+    "signature": "BaseMessageLike(*args, **kwargs)",
+    "description": "A protocol representing objects similar to BaseMessage.",
+    "returns": "BaseMessageLike",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langsmith.schemas.BaseMessageLike",
+    "note": "This preview reads the installed documentation without invoking BaseMessageLike.",
+    "example": "from langsmith.schemas import BaseMessageLike\nprint(getattr(BaseMessageLike, \"__doc__\", None) or \"BaseMessageLike\")",
+    "inspection": true
+  },
+  "schemas.BaseMessageLike.type": {
+    "signature": "BaseMessageLike.type",
+    "description": "Type of the Message, used for serialization.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import BaseMessageLike\nprint(getattr(BaseMessageLike.type, \"__doc__\", None) or \"BaseMessageLike.type\")",
+    "inspection": true
+  },
+  "schemas.BatchIngestConfig": {
+    "signature": "BatchIngestConfig(use_multipart_endpoint=..., scale_up_qsize_trigger=..., scale_up_nthreads_limit=..., scale_down_nempty_trigger=..., size_limit=..., size_limit_bytes=...)",
+    "description": "Configuration for batch ingestion.",
+    "returns": "BatchIngestConfig",
+    "parameters": {
+      "use_multipart_endpoint": "Use multipart endpoint (bool).",
+      "scale_up_qsize_trigger": "Scale up qsize trigger (int).",
+      "scale_up_nthreads_limit": "Scale up nthreads limit (int).",
+      "scale_down_nempty_trigger": "Scale down nempty trigger (int).",
+      "size_limit": "Size limit (int).",
+      "size_limit_bytes": "Size limit bytes (Optional[int])."
+    },
+    "resultType": "langsmith.schemas.BatchIngestConfig",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import BatchIngestConfig\nprint(getattr(BatchIngestConfig, \"__doc__\", None) or \"BatchIngestConfig\")",
+    "inspection": true
+  },
+  "schemas.BinaryIOLike": {
+    "signature": "BinaryIOLike(*args, **kwargs)",
+    "description": "Protocol for binary IO-like objects.",
+    "returns": "BinaryIOLike",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langsmith.schemas.BinaryIOLike",
+    "note": "This preview reads the installed documentation without invoking BinaryIOLike.",
+    "example": "from langsmith.schemas import BinaryIOLike\nprint(getattr(BinaryIOLike, \"__doc__\", None) or \"BinaryIOLike\")",
+    "inspection": true
+  },
+  "schemas.BinaryIOLike.getvalue": {
+    "signature": "BinaryIOLike.getvalue()",
+    "description": "Get value function.",
+    "returns": "bytes",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking getvalue.",
+    "example": "from langsmith.schemas import BinaryIOLike\nprint(getattr(BinaryIOLike.getvalue, \"__doc__\", None) or \"BinaryIOLike.getvalue\")",
+    "inspection": true
+  },
+  "schemas.BinaryIOLike.read": {
+    "signature": "BinaryIOLike.read(size=-1)",
+    "description": "Read function.",
+    "returns": "bytes",
+    "parameters": {
+      "size": "Size (int)."
+    },
+    "note": "This preview reads the installed documentation without invoking read.",
+    "example": "from langsmith.schemas import BinaryIOLike\nprint(getattr(BinaryIOLike.read, \"__doc__\", None) or \"BinaryIOLike.read\")",
+    "inspection": true
+  },
+  "schemas.BinaryIOLike.seek": {
+    "signature": "BinaryIOLike.seek(offset, whence=0)",
+    "description": "Seek function.",
+    "returns": "int",
+    "parameters": {
+      "offset": "Offset (int).",
+      "whence": "Whence (int)."
+    },
+    "note": "This preview reads the installed documentation without invoking seek.",
+    "example": "from langsmith.schemas import BinaryIOLike\nprint(getattr(BinaryIOLike.seek, \"__doc__\", None) or \"BinaryIOLike.seek\")",
+    "inspection": true
+  },
+  "schemas.ComparativeExperiment": {
+    "signature": "ComparativeExperiment(id, name=None, description=None, tenant_id, created_at, modified_at, reference_dataset_id, extra=None, experiments_info=None, feedback_stats=None)",
+    "description": "Represents a comparative experiment.",
+    "returns": "ComparativeExperiment",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "name": "Name used to identify this object.",
+      "description": "Description (Optional[str]).",
+      "tenant_id": "Tenant id (uuid.UUID).",
+      "created_at": "Created at (datetime.datetime).",
+      "modified_at": "Modified at (datetime.datetime).",
+      "reference_dataset_id": "Reference dataset id (uuid.UUID).",
+      "extra": "Extra (Optional[dict[str, Any]]).",
+      "experiments_info": "Experiments info (Optional[list[dict]]).",
+      "feedback_stats": "Feedback stats (Optional[dict[str, Any]])."
+    },
+    "resultType": "langsmith.schemas.ComparativeExperiment",
+    "note": "This preview reads the installed documentation without invoking ComparativeExperiment.",
+    "example": "from langsmith.schemas import ComparativeExperiment\nprint(getattr(ComparativeExperiment, \"__doc__\", None) or \"ComparativeExperiment\")",
+    "inspection": true
+  },
+  "schemas.ComparativeExperiment.metadata": {
+    "signature": "ComparativeExperiment.metadata",
+    "description": "Retrieve the metadata (if any).",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import ComparativeExperiment\nprint(getattr(ComparativeExperiment.metadata, \"__doc__\", None) or \"ComparativeExperiment.metadata\")",
+    "inspection": true
+  },
+  "schemas.DataType": {
+    "signature": "DataType(*values)",
+    "description": "Enum for dataset data types.",
+    "returns": "DataType",
+    "parameters": {
+      "values": "Values for DataType."
+    },
+    "resultType": "langsmith.schemas.DataType",
+    "note": "This preview reads the installed documentation without invoking DataType.",
+    "example": "from langsmith.schemas import DataType\nprint(getattr(DataType, \"__doc__\", None) or \"DataType\")",
+    "inspection": true
+  },
+  "schemas.Dataset": {
+    "signature": "Dataset(_host_url=None, _tenant_id=None, _public_path=None, name, description=None, data_type=None, id, created_at, modified_at=None, example_count=None, session_count=None, last_session_start_time=None, inputs_schema=None, outputs_schema=None, transformations=None, metadata=None)",
+    "description": "Dataset ORM model.",
+    "returns": "Dataset",
+    "parameters": {
+      "_host_url": "host url (Optional[str]).",
+      "_tenant_id": "tenant id (Optional[UUID]).",
+      "_public_path": "public path (Optional[str]).",
+      "name": "Name used to identify this object.",
+      "description": "Description (Optional[str]).",
+      "data_type": "Data type (Optional[DataType]).",
+      "id": "Id (uuid.UUID).",
+      "created_at": "Created at (datetime.datetime).",
+      "modified_at": "Modified at (Optional[datetime.datetime]).",
+      "example_count": "Example count (Optional[int]).",
+      "session_count": "Session count (Optional[int]).",
+      "last_session_start_time": "Last session start time (Optional[datetime.datetime]).",
+      "inputs_schema": "Inputs schema (Optional[dict[str, Any]]).",
+      "outputs_schema": "Outputs schema (Optional[dict[str, Any]]).",
+      "transformations": "Transformations (Optional[list[DatasetTransformation]]).",
+      "metadata": "Additional structured information."
+    },
+    "resultType": "langsmith.schemas.Dataset",
+    "note": "This preview reads the installed documentation without invoking Dataset.",
+    "example": "from langsmith.schemas import Dataset\nprint(getattr(Dataset, \"__doc__\", None) or \"Dataset\")",
+    "inspection": true
+  },
+  "schemas.Dataset.model_post_init": {
+    "signature": "Dataset.model_post_init(context)",
+    "description": "This function is meant to behave like a BaseModel method to initialize private attributes.",
+    "returns": "None",
+    "parameters": {
+      "context": "The context."
+    },
+    "note": "This preview reads the installed documentation without invoking model_post_init.",
+    "example": "from langsmith.schemas import Dataset\nprint(getattr(Dataset.model_post_init, \"__doc__\", None) or \"Dataset.model_post_init\")",
+    "inspection": true
+  },
+  "schemas.Dataset.url": {
+    "signature": "Dataset.url",
+    "description": "URL of this run within the app.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Dataset\nprint(getattr(Dataset.url, \"__doc__\", None) or \"Dataset.url\")",
+    "inspection": true
+  },
+  "schemas.DatasetBase": {
+    "signature": "DatasetBase(name, description=None, data_type=None)",
+    "description": "Dataset base model.",
+    "returns": "DatasetBase",
+    "parameters": {
+      "name": "Name used to identify this object.",
+      "description": "Description (Optional[str]).",
+      "data_type": "Data type (Optional[DataType])."
+    },
+    "resultType": "langsmith.schemas.DatasetBase",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.schemas import DatasetBase\nprint(DatasetBase(name=\"Hello LangSmith\"))",
+    "playground": {
+      "template": "from langsmith.schemas import DatasetBase\nprint(DatasetBase(name={{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "schemas.DatasetDiffInfo": {
+    "signature": "DatasetDiffInfo(examples_modified, examples_added, examples_removed)",
+    "description": "Represents the difference information between two datasets.",
+    "returns": "DatasetDiffInfo",
+    "parameters": {
+      "examples_modified": "Examples modified (list[uuid.UUID]).",
+      "examples_added": "Examples added (list[uuid.UUID]).",
+      "examples_removed": "Examples removed (list[uuid.UUID])."
+    },
+    "resultType": "langsmith.schemas.DatasetDiffInfo",
+    "note": "This preview reads the installed documentation without invoking DatasetDiffInfo.",
+    "example": "from langsmith.schemas import DatasetDiffInfo\nprint(getattr(DatasetDiffInfo, \"__doc__\", None) or \"DatasetDiffInfo\")",
+    "inspection": true
+  },
+  "schemas.DatasetShareSchema": {
+    "signature": "DatasetShareSchema(dataset_id=..., share_token=..., url=...)",
+    "description": "Represents the schema for a dataset share.",
+    "returns": "DatasetShareSchema",
+    "parameters": {
+      "dataset_id": "Dataset id (UUID).",
+      "share_token": "Share token (UUID).",
+      "url": "Url (str)."
+    },
+    "resultType": "langsmith.schemas.DatasetShareSchema",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import DatasetShareSchema\nprint(getattr(DatasetShareSchema, \"__doc__\", None) or \"DatasetShareSchema\")",
+    "inspection": true
+  },
+  "schemas.DatasetTransformation": {
+    "signature": "DatasetTransformation(path=..., transformation_type=...)",
+    "description": "Schema for dataset transformations.",
+    "returns": "DatasetTransformation",
+    "parameters": {
+      "path": "Path (list[str]).",
+      "transformation_type": "Transformation type (Union[DatasetTransformationType, str])."
+    },
+    "resultType": "langsmith.schemas.DatasetTransformation",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import DatasetTransformation\nprint(getattr(DatasetTransformation, \"__doc__\", None) or \"DatasetTransformation\")",
+    "inspection": true
+  },
+  "schemas.DatasetVersion": {
+    "signature": "DatasetVersion(tags=None, as_of)",
+    "description": "Class representing a dataset version.",
+    "returns": "DatasetVersion",
+    "parameters": {
+      "tags": "Labels attached to this run.",
+      "as_of": "As of (datetime.datetime)."
+    },
+    "resultType": "langsmith.schemas.DatasetVersion",
+    "note": "This preview reads the installed documentation without invoking DatasetVersion.",
+    "example": "from langsmith.schemas import DatasetVersion\nprint(getattr(DatasetVersion, \"__doc__\", None) or \"DatasetVersion\")",
+    "inspection": true
+  },
+  "schemas.DirectoryCommitInfo": {
+    "signature": "DirectoryCommitInfo(id, commit_hash, created_at)",
+    "description": "Commit details returned from a directory commit.",
+    "returns": "DirectoryCommitInfo",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "commit_hash": "Commit hash (str).",
+      "created_at": "Created at (datetime.datetime)."
+    },
+    "resultType": "langsmith.schemas.DirectoryCommitInfo",
+    "note": "This preview reads the installed documentation without invoking DirectoryCommitInfo.",
+    "example": "from langsmith.schemas import DirectoryCommitInfo\nprint(getattr(DirectoryCommitInfo, \"__doc__\", None) or \"DirectoryCommitInfo\")",
+    "inspection": true
+  },
+  "schemas.DirectoryCommitResponse": {
+    "signature": "DirectoryCommitResponse(commit)",
+    "description": "Response body for POST /directories/commits.",
+    "returns": "DirectoryCommitResponse",
+    "parameters": {
+      "commit": "Commit (DirectoryCommitInfo)."
+    },
+    "resultType": "langsmith.schemas.DirectoryCommitResponse",
+    "note": "This preview reads the installed documentation without invoking DirectoryCommitResponse.",
+    "example": "from langsmith.schemas import DirectoryCommitResponse\nprint(getattr(DirectoryCommitResponse, \"__doc__\", None) or \"DirectoryCommitResponse\")",
+    "inspection": true
+  },
+  "schemas.Example": {
+    "signature": "Example(_host_url=None, _tenant_id=None, dataset_id=UUID('00000000-0000-0000-0000-000000000000'), inputs=None, outputs=None, metadata=None, id, created_at=..., modified_at=None, source_run_id=None, attachments=None)",
+    "description": "Example model.",
+    "returns": "Example",
+    "parameters": {
+      "_host_url": "host url (Optional[str]).",
+      "_tenant_id": "tenant id (Optional[UUID]).",
+      "dataset_id": "Dataset id (uuid.UUID).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict[str, Any]]).",
+      "metadata": "Additional structured information.",
+      "id": "Id (uuid.UUID).",
+      "created_at": "Created at (datetime.datetime).",
+      "modified_at": "Modified at (Optional[datetime.datetime]).",
+      "source_run_id": "Source run id (Optional[uuid.UUID]).",
+      "attachments": "Attachments (Optional[dict[str, AttachmentInfo]])."
+    },
+    "resultType": "langsmith.schemas.Example",
+    "note": "This preview reads the installed documentation without invoking Example.",
+    "example": "from langsmith.schemas import Example\nprint(getattr(Example, \"__doc__\", None) or \"Example\")",
+    "inspection": true
+  },
+  "schemas.Example.model_post_init": {
+    "signature": "Example.model_post_init(context)",
+    "description": "This function is meant to behave like a BaseModel method to initialize private attributes.",
+    "returns": "None",
+    "parameters": {
+      "context": "The context."
+    },
+    "note": "This preview reads the installed documentation without invoking model_post_init.",
+    "example": "from langsmith.schemas import Example\nprint(getattr(Example.model_post_init, \"__doc__\", None) or \"Example.model_post_init\")",
+    "inspection": true
+  },
+  "schemas.Example.url": {
+    "signature": "Example.url",
+    "description": "URL of this run within the app.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Example\nprint(getattr(Example.url, \"__doc__\", None) or \"Example.url\")",
+    "inspection": true
+  },
+  "schemas.ExampleBase": {
+    "signature": "ExampleBase(dataset_id, inputs=None, outputs=None, metadata=None)",
+    "description": "Example base model.",
+    "returns": "ExampleBase",
+    "parameters": {
+      "dataset_id": "Dataset id (uuid.UUID).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict[str, Any]]).",
+      "metadata": "Additional structured information."
+    },
+    "resultType": "langsmith.schemas.ExampleBase",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.schemas import ExampleBase\nprint(ExampleBase(dataset_id=\"00000000-0000-4000-8000-000000000001\", inputs={\"question\": \"Hello LangSmith\"}))",
+    "playground": {
+      "template": "from langsmith.schemas import ExampleBase\nprint(ExampleBase(dataset_id=\"00000000-0000-4000-8000-000000000001\", inputs={\"question\": {{text}}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "schemas.ExampleCreate": {
+    "signature": "ExampleCreate(id=None, created_at=..., inputs=None, reference_outputs=None, metadata=None, split=None, attachments=None, use_source_run_io=False, use_source_run_attachments=None, source_run_id=None)",
+    "description": "Example upload with attachments.",
+    "returns": "ExampleCreate",
+    "parameters": {
+      "id": "Id (Optional[uuid.UUID]).",
+      "created_at": "Created at (datetime.datetime).",
+      "inputs": "Input values to process.",
+      "reference_outputs": "Reference outputs (Optional[dict[str, Any]]).",
+      "metadata": "Additional structured information.",
+      "split": "Split (Union[str, list[str], NoneType]).",
+      "attachments": "Attachments (Optional[dict[str, Union[Attachment, _AttachmentDict, tuple[str, bytes], tuple[str, pathlib.Path]]]]).",
+      "use_source_run_io": "Use source run io (bool).",
+      "use_source_run_attachments": "Use source run attachments (Optional[list[str]]).",
+      "source_run_id": "Source run id (Optional[uuid.UUID])."
+    },
+    "resultType": "langsmith.schemas.ExampleCreate",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.schemas import ExampleCreate\nprint(ExampleCreate(inputs={\"question\": \"Hello LangSmith\"}))",
+    "playground": {
+      "template": "from langsmith.schemas import ExampleCreate\nprint(ExampleCreate(inputs={\"question\": {{text}}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "schemas.ExampleCreate.copy": {
+    "signature": "ExampleCreate.copy(include=None, exclude=None, update=None, deep=False)",
+    "description": "Copy the example, accepting the deprecated outputs update alias.",
+    "returns": "Self",
+    "parameters": {
+      "include": "Include (Optional[Union[AbstractSet[int], AbstractSet[str], Mapping[int, Any], Mapping[str, Any]]]).",
+      "exclude": "Exclude (Optional[Union[AbstractSet[int], AbstractSet[str], Mapping[int, Any], Mapping[str, Any]]]).",
+      "update": "Update (Optional[dict[str, Any]]).",
+      "deep": "Deep (bool)."
+    },
+    "resultType": "langsmith.schemas.ExampleCreate",
+    "note": "This preview reads the installed documentation without invoking copy.",
+    "example": "from langsmith.schemas import ExampleCreate\nprint(getattr(ExampleCreate.copy, \"__doc__\", None) or \"ExampleCreate.copy\")",
+    "inspection": true
+  },
+  "schemas.ExampleCreate.model_copy": {
+    "signature": "ExampleCreate.model_copy(update=None, deep=False)",
+    "description": "Copy the example, accepting the deprecated outputs update alias.",
+    "returns": "Self",
+    "parameters": {
+      "update": "Update (Optional[Mapping[str, Any]]).",
+      "deep": "Deep (bool)."
+    },
+    "resultType": "langsmith.schemas.ExampleCreate",
+    "note": "This preview reads the installed documentation without invoking model_copy.",
+    "example": "from langsmith.schemas import ExampleCreate\nprint(getattr(ExampleCreate.model_copy, \"__doc__\", None) or \"ExampleCreate.model_copy\")",
+    "inspection": true
+  },
+  "schemas.ExampleCreate.model_dump": {
+    "signature": "ExampleCreate.model_dump(**kwargs)",
+    "description": "Dump the example, accepting the deprecated outputs field selector.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking model_dump.",
+    "example": "from langsmith.schemas import ExampleCreate\nprint(getattr(ExampleCreate.model_dump, \"__doc__\", None) or \"ExampleCreate.model_dump\")",
+    "inspection": true
+  },
+  "schemas.ExampleCreate.model_dump_json": {
+    "signature": "ExampleCreate.model_dump_json(**kwargs)",
+    "description": "Dump the example as JSON, accepting the deprecated outputs field selector.",
+    "returns": "str",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking model_dump_json.",
+    "example": "from langsmith.schemas import ExampleCreate\nprint(getattr(ExampleCreate.model_dump_json, \"__doc__\", None) or \"ExampleCreate.model_dump_json\")",
+    "inspection": true
+  },
+  "schemas.ExampleCreate.outputs": {
+    "signature": "ExampleCreate.outputs",
+    "description": "Deprecated alias for reference_outputs.",
+    "returns": "Optional[dict[str, Any]]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import ExampleCreate\nprint(getattr(ExampleCreate.outputs, \"__doc__\", None) or \"ExampleCreate.outputs\")",
+    "inspection": true
+  },
+  "schemas.ExampleUpdate": {
+    "signature": "ExampleUpdate(id, dataset_id=None, inputs=None, outputs=None, metadata=None, split=None, attachments=None, attachments_operations=None)",
+    "description": "Example update with attachments.",
+    "returns": "ExampleUpdate",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "dataset_id": "Dataset id (Optional[uuid.UUID]).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict[str, Any]]).",
+      "metadata": "Additional structured information.",
+      "split": "Split (Union[str, list[str], NoneType]).",
+      "attachments": "Attachments (Optional[dict[str, Union[tuple[str, bytes], Attachment, tuple[str, pathlib.Path]]]]).",
+      "attachments_operations": "Attachments operations (Optional[AttachmentsOperations])."
+    },
+    "resultType": "langsmith.schemas.ExampleUpdate",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.schemas import ExampleUpdate\nprint(ExampleUpdate(id=\"00000000-0000-4000-8000-000000000001\", inputs={\"question\": \"Hello LangSmith\"}))",
+    "playground": {
+      "template": "from langsmith.schemas import ExampleUpdate\nprint(ExampleUpdate(id=\"00000000-0000-4000-8000-000000000001\", inputs={\"question\": {{text}}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "schemas.ExampleUpdateWithAttachments": {
+    "signature": "ExampleUpdateWithAttachments(id, dataset_id=None, inputs=None, outputs=None, metadata=None, split=None, attachments=None, attachments_operations=None)",
+    "description": "Example update with attachments.",
+    "returns": "ExampleUpdateWithAttachments",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "dataset_id": "Dataset id (Optional[uuid.UUID]).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict[str, Any]]).",
+      "metadata": "Additional structured information.",
+      "split": "Split (Union[str, list[str], NoneType]).",
+      "attachments": "Attachments (Optional[dict[str, Union[tuple[str, bytes], Attachment, tuple[str, pathlib.Path]]]]).",
+      "attachments_operations": "Attachments operations (Optional[AttachmentsOperations])."
+    },
+    "resultType": "langsmith.schemas.ExampleUpdate",
+    "note": "This preview reads the installed documentation without invoking ExampleUpdateWithAttachments.",
+    "example": "from langsmith.schemas import ExampleUpdateWithAttachments\nprint(getattr(ExampleUpdateWithAttachments, \"__doc__\", None) or \"ExampleUpdateWithAttachments\")",
+    "inspection": true
+  },
+  "schemas.ExampleUploadWithAttachments": {
+    "signature": "ExampleUploadWithAttachments(id=None, created_at=..., inputs=None, reference_outputs=None, metadata=None, split=None, attachments=None, use_source_run_io=False, use_source_run_attachments=None, source_run_id=None)",
+    "description": "Example upload with attachments.",
+    "returns": "ExampleUploadWithAttachments",
+    "parameters": {
+      "id": "Id (Optional[uuid.UUID]).",
+      "created_at": "Created at (datetime.datetime).",
+      "inputs": "Input values to process.",
+      "reference_outputs": "Reference outputs (Optional[dict[str, Any]]).",
+      "metadata": "Additional structured information.",
+      "split": "Split (Union[str, list[str], NoneType]).",
+      "attachments": "Attachments (Optional[dict[str, Union[Attachment, _AttachmentDict, tuple[str, bytes], tuple[str, pathlib.Path]]]]).",
+      "use_source_run_io": "Use source run io (bool).",
+      "use_source_run_attachments": "Use source run attachments (Optional[list[str]]).",
+      "source_run_id": "Source run id (Optional[uuid.UUID])."
+    },
+    "resultType": "langsmith.schemas.ExampleCreate",
+    "note": "This preview reads the installed documentation without invoking ExampleUploadWithAttachments.",
+    "example": "from langsmith.schemas import ExampleUploadWithAttachments\nprint(getattr(ExampleUploadWithAttachments, \"__doc__\", None) or \"ExampleUploadWithAttachments\")",
+    "inspection": true
+  },
+  "schemas.ExampleUpsertWithAttachments": {
+    "signature": "ExampleUpsertWithAttachments(id=None, created_at=..., inputs=None, reference_outputs=None, metadata=None, split=None, attachments=None, use_source_run_io=False, use_source_run_attachments=None, source_run_id=None, dataset_id)",
+    "description": "Example create with attachments.",
+    "returns": "ExampleUpsertWithAttachments",
+    "parameters": {
+      "id": "Id (Optional[uuid.UUID]).",
+      "created_at": "Created at (datetime.datetime).",
+      "inputs": "Input values to process.",
+      "reference_outputs": "Reference outputs (Optional[dict[str, Any]]).",
+      "metadata": "Additional structured information.",
+      "split": "Split (Union[str, list[str], NoneType]).",
+      "attachments": "Attachments (Optional[dict[str, Union[Attachment, _AttachmentDict, tuple[str, bytes], tuple[str, pathlib.Path]]]]).",
+      "use_source_run_io": "Use source run io (bool).",
+      "use_source_run_attachments": "Use source run attachments (Optional[list[str]]).",
+      "source_run_id": "Source run id (Optional[uuid.UUID]).",
+      "dataset_id": "Dataset id (uuid.UUID)."
+    },
+    "resultType": "langsmith.schemas.ExampleUpsertWithAttachments",
+    "note": "This preview reads the installed documentation without invoking ExampleUpsertWithAttachments.",
+    "example": "from langsmith.schemas import ExampleUpsertWithAttachments\nprint(getattr(ExampleUpsertWithAttachments, \"__doc__\", None) or \"ExampleUpsertWithAttachments\")",
+    "inspection": true
+  },
+  "schemas.ExampleUpsertWithAttachments.copy": {
+    "signature": "ExampleUpsertWithAttachments.copy(include=None, exclude=None, update=None, deep=False)",
+    "description": "Copy the example, accepting the deprecated outputs update alias.",
+    "returns": "Self",
+    "parameters": {
+      "include": "Include (Optional[Union[AbstractSet[int], AbstractSet[str], Mapping[int, Any], Mapping[str, Any]]]).",
+      "exclude": "Exclude (Optional[Union[AbstractSet[int], AbstractSet[str], Mapping[int, Any], Mapping[str, Any]]]).",
+      "update": "Update (Optional[dict[str, Any]]).",
+      "deep": "Deep (bool)."
+    },
+    "resultType": "langsmith.schemas.ExampleUpsertWithAttachments",
+    "note": "This preview reads the installed documentation without invoking copy.",
+    "example": "from langsmith.schemas import ExampleUpsertWithAttachments\nprint(getattr(ExampleUpsertWithAttachments.copy, \"__doc__\", None) or \"ExampleUpsertWithAttachments.copy\")",
+    "inspection": true
+  },
+  "schemas.ExampleUpsertWithAttachments.model_copy": {
+    "signature": "ExampleUpsertWithAttachments.model_copy(update=None, deep=False)",
+    "description": "Copy the example, accepting the deprecated outputs update alias.",
+    "returns": "Self",
+    "parameters": {
+      "update": "Update (Optional[Mapping[str, Any]]).",
+      "deep": "Deep (bool)."
+    },
+    "resultType": "langsmith.schemas.ExampleUpsertWithAttachments",
+    "note": "This preview reads the installed documentation without invoking model_copy.",
+    "example": "from langsmith.schemas import ExampleUpsertWithAttachments\nprint(getattr(ExampleUpsertWithAttachments.model_copy, \"__doc__\", None) or \"ExampleUpsertWithAttachments.model_copy\")",
+    "inspection": true
+  },
+  "schemas.ExampleUpsertWithAttachments.model_dump": {
+    "signature": "ExampleUpsertWithAttachments.model_dump(**kwargs)",
+    "description": "Dump the example, accepting the deprecated outputs field selector.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking model_dump.",
+    "example": "from langsmith.schemas import ExampleUpsertWithAttachments\nprint(getattr(ExampleUpsertWithAttachments.model_dump, \"__doc__\", None) or \"ExampleUpsertWithAttachments.model_dump\")",
+    "inspection": true
+  },
+  "schemas.ExampleUpsertWithAttachments.model_dump_json": {
+    "signature": "ExampleUpsertWithAttachments.model_dump_json(**kwargs)",
+    "description": "Dump the example as JSON, accepting the deprecated outputs field selector.",
+    "returns": "str",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking model_dump_json.",
+    "example": "from langsmith.schemas import ExampleUpsertWithAttachments\nprint(getattr(ExampleUpsertWithAttachments.model_dump_json, \"__doc__\", None) or \"ExampleUpsertWithAttachments.model_dump_json\")",
+    "inspection": true
+  },
+  "schemas.ExampleUpsertWithAttachments.outputs": {
+    "signature": "ExampleUpsertWithAttachments.outputs",
+    "description": "Deprecated alias for reference_outputs.",
+    "returns": "Optional[dict[str, Any]]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import ExampleUpsertWithAttachments\nprint(getattr(ExampleUpsertWithAttachments.outputs, \"__doc__\", None) or \"ExampleUpsertWithAttachments.outputs\")",
+    "inspection": true
+  },
+  "schemas.ExampleWithRuns": {
+    "signature": "ExampleWithRuns(_host_url=None, _tenant_id=None, dataset_id=UUID('00000000-0000-0000-0000-000000000000'), inputs=None, outputs=None, metadata=None, id, created_at=..., modified_at=None, source_run_id=None, attachments=None, runs=...)",
+    "description": "Example with runs.",
+    "returns": "ExampleWithRuns",
+    "parameters": {
+      "_host_url": "host url (Optional[str]).",
+      "_tenant_id": "tenant id (Optional[UUID]).",
+      "dataset_id": "Dataset id (uuid.UUID).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict[str, Any]]).",
+      "metadata": "Additional structured information.",
+      "id": "Id (uuid.UUID).",
+      "created_at": "Created at (datetime.datetime).",
+      "modified_at": "Modified at (Optional[datetime.datetime]).",
+      "source_run_id": "Source run id (Optional[uuid.UUID]).",
+      "attachments": "Attachments (Optional[dict[str, AttachmentInfo]]).",
+      "runs": "Runs (list[Run])."
+    },
+    "resultType": "langsmith.schemas.ExampleWithRuns",
+    "note": "This preview reads the installed documentation without invoking ExampleWithRuns.",
+    "example": "from langsmith.schemas import ExampleWithRuns\nprint(getattr(ExampleWithRuns, \"__doc__\", None) or \"ExampleWithRuns\")",
+    "inspection": true
+  },
+  "schemas.ExampleWithRuns.model_post_init": {
+    "signature": "ExampleWithRuns.model_post_init(context)",
+    "description": "This function is meant to behave like a BaseModel method to initialize private attributes.",
+    "returns": "None",
+    "parameters": {
+      "context": "The context."
+    },
+    "note": "This preview reads the installed documentation without invoking model_post_init.",
+    "example": "from langsmith.schemas import ExampleWithRuns\nprint(getattr(ExampleWithRuns.model_post_init, \"__doc__\", None) or \"ExampleWithRuns.model_post_init\")",
+    "inspection": true
+  },
+  "schemas.ExampleWithRuns.url": {
+    "signature": "ExampleWithRuns.url",
+    "description": "URL of this run within the app.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import ExampleWithRuns\nprint(getattr(ExampleWithRuns.url, \"__doc__\", None) or \"ExampleWithRuns.url\")",
+    "inspection": true
+  },
+  "schemas.ExperimentResults": {
+    "signature": "ExperimentResults(feedback_stats, run_stats, examples_with_runs)",
+    "description": "Results container for experiment data with stats and examples.",
+    "returns": "ExperimentResults",
+    "parameters": {
+      "feedback_stats": "Feedback stats (dict).",
+      "run_stats": "Run stats (ExperimentRunStats).",
+      "examples_with_runs": "Examples with runs (Iterator[ExampleWithRuns])."
+    },
+    "resultType": "langsmith.schemas.ExperimentResults",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import ExperimentResults\nprint(getattr(ExperimentResults, \"__doc__\", None) or \"ExperimentResults\")",
+    "inspection": true
+  },
+  "schemas.ExperimentRunStats": {
+    "signature": "ExperimentRunStats(run_count, latency_p50, latency_p99, total_tokens, prompt_tokens, completion_tokens, last_run_start_time, run_facets, total_cost, prompt_cost, completion_cost, first_token_p50, first_token_p99, error_rate)",
+    "description": "Run statistics for an experiment.",
+    "returns": "ExperimentRunStats",
+    "parameters": {
+      "run_count": "Run count (Optional[int]).",
+      "latency_p50": "Latency p50 (Optional[timedelta]).",
+      "latency_p99": "Latency p99 (Optional[timedelta]).",
+      "total_tokens": "Total tokens (Optional[int]).",
+      "prompt_tokens": "Prompt tokens (Optional[int]).",
+      "completion_tokens": "Completion tokens (Optional[int]).",
+      "last_run_start_time": "Last run start time (Optional[datetime]).",
+      "run_facets": "Run facets (Optional[list[dict[str, Any]]]).",
+      "total_cost": "Total cost (Optional[Decimal]).",
+      "prompt_cost": "Prompt cost (Optional[Decimal]).",
+      "completion_cost": "Completion cost (Optional[Decimal]).",
+      "first_token_p50": "First token p50 (Optional[timedelta]).",
+      "first_token_p99": "First token p99 (Optional[timedelta]).",
+      "error_rate": "Error rate (Optional[float])."
+    },
+    "resultType": "langsmith.schemas.ExperimentRunStats",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import ExperimentRunStats\nprint(getattr(ExperimentRunStats, \"__doc__\", None) or \"ExperimentRunStats\")",
+    "inspection": true
+  },
+  "schemas.ExtractedUsageMetadata": {
+    "signature": "ExtractedUsageMetadata(input_tokens=..., output_tokens=..., total_tokens=..., input_token_details=..., output_token_details=..., input_cost=..., output_cost=..., total_cost=..., input_cost_details=..., output_cost_details=...)",
+    "description": "Usage metadata dictionary extracted from a run.",
+    "returns": "ExtractedUsageMetadata",
+    "parameters": {
+      "input_tokens": "Input tokens (int).",
+      "output_tokens": "Output tokens (int).",
+      "total_tokens": "Total tokens (int).",
+      "input_token_details": "Input token details (InputTokenDetails).",
+      "output_token_details": "Output token details (OutputTokenDetails).",
+      "input_cost": "Input cost (float).",
+      "output_cost": "Output cost (float).",
+      "total_cost": "Total cost (float).",
+      "input_cost_details": "Input cost details (InputCostDetails).",
+      "output_cost_details": "Output cost details (OutputCostDetails)."
+    },
+    "resultType": "langsmith.schemas.ExtractedUsageMetadata",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import ExtractedUsageMetadata\nprint(getattr(ExtractedUsageMetadata, \"__doc__\", None) or \"ExtractedUsageMetadata\")",
+    "inspection": true
+  },
+  "schemas.Feedback": {
+    "signature": "Feedback(id, created_at, modified_at, run_id, trace_id, key, score=None, value=None, comment=None, correction=None, feedback_source=None, session_id=None, feedback_thread_id=None, start_time=None, comparative_experiment_id=None, feedback_group_id=None, extra=None)",
+    "description": "Schema for getting feedback.",
+    "returns": "Feedback",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "created_at": "Created at (datetime.datetime).",
+      "modified_at": "Modified at (datetime.datetime).",
+      "run_id": "Identifier for this run.",
+      "trace_id": "Trace id (Optional[uuid.UUID]).",
+      "key": "Key (str).",
+      "score": "Score (Union[Annotated[bool, Strict(strict=True)], Annotated[int, Strict(strict=True)], Annotated[float, Strict(strict=True)], NoneType]).",
+      "value": "Value (Union[dict, str, Annotated[bool, Strict(strict=True)], Annotated[int, Strict(strict=True)], Annotated[float, Strict(strict=True)], NoneType]).",
+      "comment": "Comment (Optional[str]).",
+      "correction": "Correction (Union[str, dict, NoneType]).",
+      "feedback_source": "Feedback source (Optional[FeedbackSourceBase]).",
+      "session_id": "Session id (Optional[uuid.UUID]).",
+      "feedback_thread_id": "Feedback thread id (Optional[str]).",
+      "start_time": "Start time (Optional[datetime.datetime]).",
+      "comparative_experiment_id": "Comparative experiment id (Optional[uuid.UUID]).",
+      "feedback_group_id": "Feedback group id (Optional[uuid.UUID]).",
+      "extra": "Extra (Optional[dict])."
+    },
+    "resultType": "langsmith.schemas.Feedback",
+    "note": "This preview reads the installed documentation without invoking Feedback.",
+    "example": "from langsmith.schemas import Feedback\nprint(getattr(Feedback, \"__doc__\", None) or \"Feedback\")",
+    "inspection": true
+  },
+  "schemas.FeedbackBase": {
+    "signature": "FeedbackBase(id, created_at=None, modified_at=None, run_id, trace_id, key, score=None, value=None, comment=None, correction=None, feedback_source=None, session_id=None, feedback_thread_id=None, start_time=None, comparative_experiment_id=None, feedback_group_id=None, extra=None)",
+    "description": "Feedback schema.",
+    "returns": "FeedbackBase",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "created_at": "Created at (Optional[datetime.datetime]).",
+      "modified_at": "Modified at (Optional[datetime.datetime]).",
+      "run_id": "Identifier for this run.",
+      "trace_id": "Trace id (Optional[uuid.UUID]).",
+      "key": "Key (str).",
+      "score": "Score (Union[Annotated[bool, Strict(strict=True)], Annotated[int, Strict(strict=True)], Annotated[float, Strict(strict=True)], NoneType]).",
+      "value": "Value (Union[dict, str, Annotated[bool, Strict(strict=True)], Annotated[int, Strict(strict=True)], Annotated[float, Strict(strict=True)], NoneType]).",
+      "comment": "Comment (Optional[str]).",
+      "correction": "Correction (Union[str, dict, NoneType]).",
+      "feedback_source": "Feedback source (Optional[FeedbackSourceBase]).",
+      "session_id": "Session id (Optional[uuid.UUID]).",
+      "feedback_thread_id": "Feedback thread id (Optional[str]).",
+      "start_time": "Start time (Optional[datetime.datetime]).",
+      "comparative_experiment_id": "Comparative experiment id (Optional[uuid.UUID]).",
+      "feedback_group_id": "Feedback group id (Optional[uuid.UUID]).",
+      "extra": "Extra (Optional[dict])."
+    },
+    "resultType": "langsmith.schemas.FeedbackBase",
+    "note": "This preview reads the installed documentation without invoking FeedbackBase.",
+    "example": "from langsmith.schemas import FeedbackBase\nprint(getattr(FeedbackBase, \"__doc__\", None) or \"FeedbackBase\")",
+    "inspection": true
+  },
+  "schemas.FeedbackCategory": {
+    "signature": "FeedbackCategory(value=..., label=...)",
+    "description": "Specific value and label pair for feedback.",
+    "returns": "FeedbackCategory",
+    "parameters": {
+      "value": "Value (float).",
+      "label": "Label (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.FeedbackCategory",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.schemas import FeedbackCategory\nprint(FeedbackCategory(label=\"Hello LangSmith\", value=1))",
+    "playground": {
+      "template": "from langsmith.schemas import FeedbackCategory\nprint(FeedbackCategory(label={{text}}, value=1))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "schemas.FeedbackConfig": {
+    "signature": "FeedbackConfig(type=..., min=..., max=..., categories=..., allows_multiple_categories=...)",
+    "description": "Represents _how_ a feedback value ought to be interpreted.",
+    "returns": "FeedbackConfig",
+    "parameters": {
+      "type": "Type (Literal['continuous', 'categorical', 'freeform']).",
+      "min": "Min (Optional[float]).",
+      "max": "Max (Optional[float]).",
+      "categories": "Categories (Optional[list[FeedbackCategory]]).",
+      "allows_multiple_categories": "Allows multiple categories (bool)."
+    },
+    "resultType": "langsmith.schemas.FeedbackConfig",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.schemas import FeedbackConfig\nprint(FeedbackConfig(type=\"categorical\", categories=[{\"label\": \"Hello LangSmith\", \"value\": 1}]))",
+    "playground": {
+      "template": "from langsmith.schemas import FeedbackConfig\nprint(FeedbackConfig(type=\"categorical\", categories=[{\"label\": {{text}}, \"value\": 1}]))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "schemas.FeedbackConfigSchema": {
+    "signature": "FeedbackConfigSchema(id=None, feedback_key, feedback_config, tenant_id, modified_at, is_lower_score_better=None, is_enforced=False, is_first=False, is_deleted=False)",
+    "description": "Represents a feedback configuration for a tenant's feedback key.",
+    "returns": "FeedbackConfigSchema",
+    "parameters": {
+      "id": "Id (Optional[uuid.UUID]).",
+      "feedback_key": "Feedback key (str).",
+      "feedback_config": "Feedback config (FeedbackConfig).",
+      "tenant_id": "Tenant id (uuid.UUID).",
+      "modified_at": "Modified at (datetime.datetime).",
+      "is_lower_score_better": "Is lower score better (Optional[bool]).",
+      "is_enforced": "Is enforced (bool).",
+      "is_first": "Is first (bool).",
+      "is_deleted": "Is deleted (bool)."
+    },
+    "resultType": "langsmith.schemas.FeedbackConfigSchema",
+    "note": "This preview reads the installed documentation without invoking FeedbackConfigSchema.",
+    "example": "from langsmith.schemas import FeedbackConfigSchema\nprint(getattr(FeedbackConfigSchema, \"__doc__\", None) or \"FeedbackConfigSchema\")",
+    "inspection": true
+  },
+  "schemas.FeedbackCreate": {
+    "signature": "FeedbackCreate(id, created_at=None, modified_at=None, run_id, trace_id, key, score=None, value=None, comment=None, correction=None, feedback_source, session_id=None, feedback_thread_id=None, start_time=None, comparative_experiment_id=None, feedback_group_id=None, extra=None, feedback_config=None, extend_trace_retention=True, error=None, address=None)",
+    "description": "Schema used for creating feedback.",
+    "returns": "FeedbackCreate",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "created_at": "Created at (Optional[datetime.datetime]).",
+      "modified_at": "Modified at (Optional[datetime.datetime]).",
+      "run_id": "Identifier for this run.",
+      "trace_id": "Trace id (Optional[uuid.UUID]).",
+      "key": "Key (str).",
+      "score": "Score (Union[Annotated[bool, Strict(strict=True)], Annotated[int, Strict(strict=True)], Annotated[float, Strict(strict=True)], NoneType]).",
+      "value": "Value (Union[dict, str, Annotated[bool, Strict(strict=True)], Annotated[int, Strict(strict=True)], Annotated[float, Strict(strict=True)], NoneType]).",
+      "comment": "Comment (Optional[str]).",
+      "correction": "Correction (Union[str, dict, NoneType]).",
+      "feedback_source": "Feedback source (FeedbackSourceBase).",
+      "session_id": "Session id (Optional[uuid.UUID]).",
+      "feedback_thread_id": "Feedback thread id (Optional[str]).",
+      "start_time": "Start time (Optional[datetime.datetime]).",
+      "comparative_experiment_id": "Comparative experiment id (Optional[uuid.UUID]).",
+      "feedback_group_id": "Feedback group id (Optional[uuid.UUID]).",
+      "extra": "Extra (Optional[dict]).",
+      "feedback_config": "Feedback config (Optional[FeedbackConfig]).",
+      "extend_trace_retention": "Extend trace retention (bool).",
+      "error": "Error (Optional[bool]).",
+      "address": "Address (Optional[Any])."
+    },
+    "resultType": "langsmith.schemas.FeedbackCreate",
+    "note": "This preview reads the installed documentation without invoking FeedbackCreate.",
+    "example": "from langsmith.schemas import FeedbackCreate\nprint(getattr(FeedbackCreate, \"__doc__\", None) or \"FeedbackCreate\")",
+    "inspection": true
+  },
+  "schemas.FeedbackCreate.model_dump": {
+    "signature": "FeedbackCreate.model_dump(**kwargs)",
+    "description": "Dump the feedback, including its address.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking model_dump.",
+    "example": "from langsmith.schemas import FeedbackCreate\nprint(getattr(FeedbackCreate.model_dump, \"__doc__\", None) or \"FeedbackCreate.model_dump\")",
+    "inspection": true
+  },
+  "schemas.FeedbackFormula": {
+    "signature": "FeedbackFormula(dataset_id=None, session_id=None, feedback_key, aggregation_type, formula_parts, id, created_at, modified_at)",
+    "description": "Schema for getting feedback formulas.",
+    "returns": "FeedbackFormula",
+    "parameters": {
+      "dataset_id": "Dataset id (Optional[uuid.UUID]).",
+      "session_id": "Session id (Optional[uuid.UUID]).",
+      "feedback_key": "Feedback key (str).",
+      "aggregation_type": "Aggregation type (Literal['sum', 'avg']).",
+      "formula_parts": "Formula parts (list[FeedbackFormulaWeightedVariable]).",
+      "id": "Id (uuid.UUID).",
+      "created_at": "Created at (datetime.datetime).",
+      "modified_at": "Modified at (datetime.datetime)."
+    },
+    "resultType": "langsmith.schemas.FeedbackFormula",
+    "note": "This preview reads the installed documentation without invoking FeedbackFormula.",
+    "example": "from langsmith.schemas import FeedbackFormula\nprint(getattr(FeedbackFormula, \"__doc__\", None) or \"FeedbackFormula\")",
+    "inspection": true
+  },
+  "schemas.FeedbackFormulaCreate": {
+    "signature": "FeedbackFormulaCreate(dataset_id=None, session_id=None, feedback_key, aggregation_type, formula_parts)",
+    "description": "Schema used for creating a feedback formula.",
+    "returns": "FeedbackFormulaCreate",
+    "parameters": {
+      "dataset_id": "Dataset id (Optional[uuid.UUID]).",
+      "session_id": "Session id (Optional[uuid.UUID]).",
+      "feedback_key": "Feedback key (str).",
+      "aggregation_type": "Aggregation type (Literal['sum', 'avg']).",
+      "formula_parts": "Formula parts (list[FeedbackFormulaWeightedVariable])."
+    },
+    "resultType": "langsmith.schemas.FeedbackFormulaCreate",
+    "note": "This preview reads the installed documentation without invoking FeedbackFormulaCreate.",
+    "example": "from langsmith.schemas import FeedbackFormulaCreate\nprint(getattr(FeedbackFormulaCreate, \"__doc__\", None) or \"FeedbackFormulaCreate\")",
+    "inspection": true
+  },
+  "schemas.FeedbackFormulaUpdate": {
+    "signature": "FeedbackFormulaUpdate(feedback_key, aggregation_type, formula_parts)",
+    "description": "Schema used for updating a feedback formula.",
+    "returns": "FeedbackFormulaUpdate",
+    "parameters": {
+      "feedback_key": "Feedback key (str).",
+      "aggregation_type": "Aggregation type (Literal['sum', 'avg']).",
+      "formula_parts": "Formula parts (list[FeedbackFormulaWeightedVariable])."
+    },
+    "resultType": "langsmith.schemas.FeedbackFormulaUpdate",
+    "note": "This preview reads the installed documentation without invoking FeedbackFormulaUpdate.",
+    "example": "from langsmith.schemas import FeedbackFormulaUpdate\nprint(getattr(FeedbackFormulaUpdate, \"__doc__\", None) or \"FeedbackFormulaUpdate\")",
+    "inspection": true
+  },
+  "schemas.FeedbackFormulaWeightedVariable": {
+    "signature": "FeedbackFormulaWeightedVariable(part_type, weight, key)",
+    "description": "A feedback key and weight used when calculating feedback formulas.",
+    "returns": "FeedbackFormulaWeightedVariable",
+    "parameters": {
+      "part_type": "Part type (Literal['weighted_key']).",
+      "weight": "Weight (float).",
+      "key": "Key (str)."
+    },
+    "resultType": "langsmith.schemas.FeedbackFormulaWeightedVariable",
+    "note": "This preview reads the installed documentation without invoking FeedbackFormulaWeightedVariable.",
+    "example": "from langsmith.schemas import FeedbackFormulaWeightedVariable\nprint(getattr(FeedbackFormulaWeightedVariable, \"__doc__\", None) or \"FeedbackFormulaWeightedVariable\")",
+    "inspection": true
+  },
+  "schemas.FeedbackIngestToken": {
+    "signature": "FeedbackIngestToken(id, url, expires_at)",
+    "description": "Represents the schema for a feedback ingest token.",
+    "returns": "FeedbackIngestToken",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "url": "Url (str).",
+      "expires_at": "Expires at (datetime.datetime)."
+    },
+    "resultType": "langsmith.schemas.FeedbackIngestToken",
+    "note": "This preview reads the installed documentation without invoking FeedbackIngestToken.",
+    "example": "from langsmith.schemas import FeedbackIngestToken\nprint(getattr(FeedbackIngestToken, \"__doc__\", None) or \"FeedbackIngestToken\")",
+    "inspection": true
+  },
+  "schemas.FeedbackSourceBase": {
+    "signature": "FeedbackSourceBase(type, metadata=..., user_id=None, user_name=None)",
+    "description": "Defines the feedback source base type for langsmith.schemas.",
+    "returns": "FeedbackSourceBase",
+    "parameters": {
+      "type": "Type (str).",
+      "metadata": "Additional structured information.",
+      "user_id": "User id (Union[uuid.UUID, str, NoneType]).",
+      "user_name": "User name (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.FeedbackSourceBase",
+    "note": "This preview reads the installed documentation without invoking FeedbackSourceBase.",
+    "example": "from langsmith.schemas import FeedbackSourceBase\nprint(getattr(FeedbackSourceBase, \"__doc__\", None) or \"FeedbackSourceBase\")",
+    "inspection": true
+  },
+  "schemas.FeedbackSourceType": {
+    "signature": "FeedbackSourceType(*values)",
+    "description": "Feedback source type.",
+    "returns": "FeedbackSourceType",
+    "parameters": {
+      "values": "Values for FeedbackSourceType."
+    },
+    "resultType": "langsmith.schemas.FeedbackSourceType",
+    "note": "This preview reads the installed documentation without invoking FeedbackSourceType.",
+    "example": "from langsmith.schemas import FeedbackSourceType\nprint(getattr(FeedbackSourceType, \"__doc__\", None) or \"FeedbackSourceType\")",
+    "inspection": true
+  },
+  "schemas.FileEntry": {
+    "signature": "FileEntry(type='file', content)",
+    "description": "A file with inline content.",
+    "returns": "FileEntry",
+    "parameters": {
+      "type": "Type (Literal['file']).",
+      "content": "Message text or structured content blocks."
+    },
+    "resultType": "langsmith.schemas.FileEntry",
+    "note": "This preview reads the installed documentation without invoking FileEntry.",
+    "example": "from langsmith.schemas import FileEntry\nprint(getattr(FileEntry, \"__doc__\", None) or \"FileEntry\")",
+    "inspection": true
+  },
+  "schemas.InputCostDetails": {
+    "signature": "InputCostDetails(audio=..., cache_creation=..., cache_read=...)",
+    "description": "Breakdown of input token costs.",
+    "returns": "InputCostDetails",
+    "parameters": {
+      "audio": "Audio (float).",
+      "cache_creation": "Cache creation (float).",
+      "cache_read": "Cache read (float)."
+    },
+    "resultType": "langsmith.schemas.InputCostDetails",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import InputCostDetails\nprint(getattr(InputCostDetails, \"__doc__\", None) or \"InputCostDetails\")",
+    "inspection": true
+  },
+  "schemas.InputTokenDetails": {
+    "signature": "InputTokenDetails(audio=..., cache_creation=..., cache_read=..., cache_read_over_200k=..., ephemeral_5m_input_tokens=..., ephemeral_1h_input_tokens=...)",
+    "description": "Breakdown of input token counts.",
+    "returns": "InputTokenDetails",
+    "parameters": {
+      "audio": "Audio (int).",
+      "cache_creation": "Cache creation (int).",
+      "cache_read": "Cache read (int).",
+      "cache_read_over_200k": "Cache read over 200k (int).",
+      "ephemeral_5m_input_tokens": "Ephemeral 5m input tokens (int).",
+      "ephemeral_1h_input_tokens": "Ephemeral 1h input tokens (int)."
+    },
+    "resultType": "langsmith.schemas.InputTokenDetails",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import InputTokenDetails\nprint(getattr(InputTokenDetails, \"__doc__\", None) or \"InputTokenDetails\")",
+    "inspection": true
+  },
+  "schemas.InsightsCluster": {
+    "signature": "InsightsCluster(id, parent_id=None, level, name, description, parent_name=None, num_runs, stats=None)",
+    "description": "A single cluster of runs in an insights report.",
+    "returns": "InsightsCluster",
+    "parameters": {
+      "id": "Id (uuid.UUID | str).",
+      "parent_id": "Parent id (uuid.UUID | str | None).",
+      "level": "Level (int).",
+      "name": "Name used to identify this object.",
+      "description": "Description (str).",
+      "parent_name": "Parent name (str | None).",
+      "num_runs": "Num runs (int).",
+      "stats": "Stats (dict[str, Any] | None)."
+    },
+    "resultType": "langsmith.schemas.InsightsCluster",
+    "note": "This preview reads the installed documentation without invoking InsightsCluster.",
+    "example": "from langsmith.schemas import InsightsCluster\nprint(getattr(InsightsCluster, \"__doc__\", None) or \"InsightsCluster\")",
+    "inspection": true
+  },
+  "schemas.InsightsHighlightedTrace": {
+    "signature": "InsightsHighlightedTrace(run_id, cluster_id=None, cluster_name=None, rank, highlight_reason, summary=None)",
+    "description": "A trace highlighted in an insights report summary.",
+    "returns": "InsightsHighlightedTrace",
+    "parameters": {
+      "run_id": "Identifier for this run.",
+      "cluster_id": "Cluster id (uuid.UUID | str | None).",
+      "cluster_name": "Cluster name (str | None).",
+      "rank": "Rank (int).",
+      "highlight_reason": "Highlight reason (str).",
+      "summary": "Summary (str | None)."
+    },
+    "resultType": "langsmith.schemas.InsightsHighlightedTrace",
+    "note": "This preview reads the installed documentation without invoking InsightsHighlightedTrace.",
+    "example": "from langsmith.schemas import InsightsHighlightedTrace\nprint(getattr(InsightsHighlightedTrace, \"__doc__\", None) or \"InsightsHighlightedTrace\")",
+    "inspection": true
+  },
+  "schemas.InsightsReport": {
+    "signature": "InsightsReport(id, name, status, error=None, project_id, host_url, tenant_id)",
+    "description": "An Insights Report created by the Insights Agent over a tracing project.",
+    "returns": "InsightsReport",
+    "parameters": {
+      "id": "Id (uuid.UUID | str).",
+      "name": "Name used to identify this object.",
+      "status": "Status (str).",
+      "error": "Error (str | None).",
+      "project_id": "Project id (uuid.UUID | str).",
+      "host_url": "Host url (str).",
+      "tenant_id": "Tenant id (uuid.UUID | str)."
+    },
+    "resultType": "langsmith.schemas.InsightsReport",
+    "note": "This preview reads the installed documentation without invoking InsightsReport.",
+    "example": "from langsmith.schemas import InsightsReport\nprint(getattr(InsightsReport, \"__doc__\", None) or \"InsightsReport\")",
+    "inspection": true
+  },
+  "schemas.InsightsReport.link": {
+    "signature": "InsightsReport.link",
+    "description": "URL to view this Insights Report in LangSmith UI.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import InsightsReport\nprint(getattr(InsightsReport.link, \"__doc__\", None) or \"InsightsReport.link\")",
+    "inspection": true
+  },
+  "schemas.InsightsReportResult": {
+    "signature": "InsightsReportResult(id, name, status, start_time=None, end_time=None, created_at=None, metadata=None, shape=None, error=None, config_id=None, clusters=..., report=None, runs=..., **extra_data)",
+    "description": "Full result of fetching an Insights report (job + clusters + summary + optional runs).",
+    "returns": "InsightsReportResult",
+    "parameters": {
+      "id": "Id (uuid.UUID | str).",
+      "name": "Name used to identify this object.",
+      "status": "Status (str).",
+      "start_time": "Start time (datetime.datetime | str | None).",
+      "end_time": "End time (datetime.datetime | str | None).",
+      "created_at": "Created at (datetime.datetime | str | None).",
+      "metadata": "Additional structured information.",
+      "shape": "Shape (dict[str, int] | None).",
+      "error": "Error (str | None).",
+      "config_id": "Config id (uuid.UUID | str | None).",
+      "clusters": "Clusters (list[InsightsCluster]).",
+      "report": "Report (InsightsSummaryReport | None).",
+      "runs": "Runs (list[dict[str, Any]]).",
+      "extra_data": "Extra data (Any)."
+    },
+    "resultType": "langsmith.schemas.InsightsReportResult",
+    "note": "This preview reads the installed documentation without invoking InsightsReportResult.",
+    "example": "from langsmith.schemas import InsightsReportResult\nprint(getattr(InsightsReportResult, \"__doc__\", None) or \"InsightsReportResult\")",
+    "inspection": true
+  },
+  "schemas.InsightsReportResult.model_dump_json_dict": {
+    "signature": "InsightsReportResult.model_dump_json_dict()",
+    "description": "Return the report as a JSON-serializable dict (e.g. for saving to file).",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking model_dump_json_dict.",
+    "example": "from langsmith.schemas import InsightsReportResult\nprint(getattr(InsightsReportResult.model_dump_json_dict, \"__doc__\", None) or \"InsightsReportResult.model_dump_json_dict\")",
+    "inspection": true
+  },
+  "schemas.InsightsReportResult.model_post_init": {
+    "signature": "InsightsReportResult.model_post_init(context)",
+    "description": "This function is meant to behave like a BaseModel method to initialize private attributes.",
+    "returns": "None",
+    "parameters": {
+      "context": "The context."
+    },
+    "note": "This preview reads the installed documentation without invoking model_post_init.",
+    "example": "from langsmith.schemas import InsightsReportResult\nprint(getattr(InsightsReportResult.model_post_init, \"__doc__\", None) or \"InsightsReportResult.model_post_init\")",
+    "inspection": true
+  },
+  "schemas.InsightsReportResult.to_json": {
+    "signature": "InsightsReportResult.to_json()",
+    "description": "Return the report as a JSON-serializable dict (raw JSON shape).",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking to_json.",
+    "example": "from langsmith.schemas import InsightsReportResult\nprint(getattr(InsightsReportResult.to_json, \"__doc__\", None) or \"InsightsReportResult.to_json\")",
+    "inspection": true
+  },
+  "schemas.InsightsSummaryReport": {
+    "signature": "InsightsSummaryReport(key_points=..., title=None, highlighted_traces=..., created_at=None)",
+    "description": "High-level summary of an insights job: key points and highlighted traces.",
+    "returns": "InsightsSummaryReport",
+    "parameters": {
+      "key_points": "Key points (list[str]).",
+      "title": "Title (str | None).",
+      "highlighted_traces": "Highlighted traces (list[InsightsHighlightedTrace]).",
+      "created_at": "Created at (datetime.datetime | None)."
+    },
+    "resultType": "langsmith.schemas.InsightsSummaryReport",
+    "note": "This preview reads the installed documentation without invoking InsightsSummaryReport.",
+    "example": "from langsmith.schemas import InsightsSummaryReport\nprint(getattr(InsightsSummaryReport, \"__doc__\", None) or \"InsightsSummaryReport\")",
+    "inspection": true
+  },
+  "schemas.LangSmithInfo": {
+    "signature": "LangSmithInfo(version='', license_expiration_time=None, batch_ingest_config=None, instance_flags=None)",
+    "description": "Information about the LangSmith server.",
+    "returns": "LangSmithInfo",
+    "parameters": {
+      "version": "Version (str).",
+      "license_expiration_time": "License expiration time (Optional[datetime.datetime]).",
+      "batch_ingest_config": "Batch ingest config (Optional[BatchIngestConfig]).",
+      "instance_flags": "Instance flags (Optional[dict[str, Any]])."
+    },
+    "resultType": "langsmith.schemas.LangSmithInfo",
+    "note": "This preview reads the installed documentation without invoking LangSmithInfo.",
+    "example": "from langsmith.schemas import LangSmithInfo\nprint(getattr(LangSmithInfo, \"__doc__\", None) or \"LangSmithInfo\")",
+    "inspection": true
+  },
+  "schemas.LangSmithSettings": {
+    "signature": "LangSmithSettings(id, display_name, created_at, tenant_handle=None)",
+    "description": "Settings for the LangSmith tenant.",
+    "returns": "LangSmithSettings",
+    "parameters": {
+      "id": "Id (str).",
+      "display_name": "Display name (str).",
+      "created_at": "Created at (datetime.datetime).",
+      "tenant_handle": "Tenant handle (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.LangSmithSettings",
+    "note": "This preview reads the installed documentation without invoking LangSmithSettings.",
+    "example": "from langsmith.schemas import LangSmithSettings\nprint(getattr(LangSmithSettings, \"__doc__\", None) or \"LangSmithSettings\")",
+    "inspection": true
+  },
+  "schemas.ListPromptsResponse": {
+    "signature": "ListPromptsResponse(repos, total)",
+    "description": "A list of prompts with metadata.",
+    "returns": "ListPromptsResponse",
+    "parameters": {
+      "repos": "Repos (list[Prompt]).",
+      "total": "Total (int)."
+    },
+    "resultType": "langsmith.schemas.ListPromptsResponse",
+    "note": "This preview reads the installed documentation without invoking ListPromptsResponse.",
+    "example": "from langsmith.schemas import ListPromptsResponse\nprint(getattr(ListPromptsResponse, \"__doc__\", None) or \"ListPromptsResponse\")",
+    "inspection": true
+  },
+  "schemas.ListedPromptCommit": {
+    "signature": "ListedPromptCommit(id, owner, repo, manifest_id=None, repo_id=None, parent_id=None, commit_hash=None, created_at=None, updated_at=None, example_run_ids=..., num_downloads=0, num_views=0, parent_commit_hash=None, description=None)",
+    "description": "Represents a listed prompt commit with associated metadata.",
+    "returns": "ListedPromptCommit",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "owner": "Owner (str).",
+      "repo": "Repo (str).",
+      "manifest_id": "Manifest id (Optional[uuid.UUID]).",
+      "repo_id": "Repo id (Optional[uuid.UUID]).",
+      "parent_id": "Parent id (Optional[uuid.UUID]).",
+      "commit_hash": "Commit hash (Optional[str]).",
+      "created_at": "Created at (Optional[datetime.datetime]).",
+      "updated_at": "Updated at (Optional[datetime.datetime]).",
+      "example_run_ids": "Example run ids (Optional[list[uuid.UUID]]).",
+      "num_downloads": "Num downloads (Optional[int]).",
+      "num_views": "Num views (Optional[int]).",
+      "parent_commit_hash": "Parent commit hash (Optional[str]).",
+      "description": "Description (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.ListedPromptCommit",
+    "note": "This preview reads the installed documentation without invoking ListedPromptCommit.",
+    "example": "from langsmith.schemas import ListedPromptCommit\nprint(getattr(ListedPromptCommit, \"__doc__\", None) or \"ListedPromptCommit\")",
+    "inspection": true
+  },
+  "schemas.ModelFeedbackSource": {
+    "signature": "ModelFeedbackSource(type='model', metadata=..., user_id=None, user_name=None)",
+    "description": "Model feedback source.",
+    "returns": "ModelFeedbackSource",
+    "parameters": {
+      "type": "Type (Literal['model']).",
+      "metadata": "Additional structured information.",
+      "user_id": "User id (Union[uuid.UUID, str, NoneType]).",
+      "user_name": "User name (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.ModelFeedbackSource",
+    "note": "This preview reads the installed documentation without invoking ModelFeedbackSource.",
+    "example": "from langsmith.schemas import ModelFeedbackSource\nprint(getattr(ModelFeedbackSource, \"__doc__\", None) or \"ModelFeedbackSource\")",
+    "inspection": true
+  },
+  "schemas.OutputCostDetails": {
+    "signature": "OutputCostDetails(audio=..., reasoning=...)",
+    "description": "Breakdown of output token costs.",
+    "returns": "OutputCostDetails",
+    "parameters": {
+      "audio": "Audio (float).",
+      "reasoning": "Reasoning (float)."
+    },
+    "resultType": "langsmith.schemas.OutputCostDetails",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import OutputCostDetails\nprint(getattr(OutputCostDetails, \"__doc__\", None) or \"OutputCostDetails\")",
+    "inspection": true
+  },
+  "schemas.OutputTokenDetails": {
+    "signature": "OutputTokenDetails(audio=..., reasoning=...)",
+    "description": "Breakdown of output token counts.",
+    "returns": "OutputTokenDetails",
+    "parameters": {
+      "audio": "Audio (int).",
+      "reasoning": "Reasoning (int)."
+    },
+    "resultType": "langsmith.schemas.OutputTokenDetails",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import OutputTokenDetails\nprint(getattr(OutputTokenDetails, \"__doc__\", None) or \"OutputTokenDetails\")",
+    "inspection": true
+  },
+  "schemas.Prompt": {
+    "signature": "Prompt(repo_handle, description=None, readme=None, id, tenant_id, created_at, updated_at, is_public, is_archived, tags, original_repo_id=None, upstream_repo_id=None, owner, full_name, num_likes, num_downloads, num_views, liked_by_auth_user=None, last_commit_hash=None, num_commits, original_repo_full_name=None, upstream_repo_full_name=None)",
+    "description": "Represents a Prompt with metadata.",
+    "returns": "Prompt",
+    "parameters": {
+      "repo_handle": "Repo handle (str).",
+      "description": "Description (Optional[str]).",
+      "readme": "Readme (Optional[str]).",
+      "id": "Id (str).",
+      "tenant_id": "Tenant id (str).",
+      "created_at": "Created at (datetime.datetime).",
+      "updated_at": "Updated at (datetime.datetime).",
+      "is_public": "Is public (bool).",
+      "is_archived": "Is archived (bool).",
+      "tags": "Labels attached to this run.",
+      "original_repo_id": "Original repo id (Optional[str]).",
+      "upstream_repo_id": "Upstream repo id (Optional[str]).",
+      "owner": "Owner (Optional[str]).",
+      "full_name": "Full name (str).",
+      "num_likes": "Num likes (int).",
+      "num_downloads": "Num downloads (int).",
+      "num_views": "Num views (int).",
+      "liked_by_auth_user": "Liked by auth user (Optional[bool]).",
+      "last_commit_hash": "Last commit hash (Optional[str]).",
+      "num_commits": "Num commits (int).",
+      "original_repo_full_name": "Original repo full name (Optional[str]).",
+      "upstream_repo_full_name": "Upstream repo full name (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.Prompt",
+    "note": "This preview reads the installed documentation without invoking Prompt.",
+    "example": "from langsmith.schemas import Prompt\nprint(getattr(Prompt, \"__doc__\", None) or \"Prompt\")",
+    "inspection": true
+  },
+  "schemas.PromptCommit": {
+    "signature": "PromptCommit(owner, repo, commit_hash, manifest, examples, description=None, model_config=None, model_provider=None)",
+    "description": "Represents a Prompt with a manifest.",
+    "returns": "PromptCommit",
+    "parameters": {
+      "owner": "Owner (str).",
+      "repo": "Repo (str).",
+      "commit_hash": "Commit hash (str).",
+      "manifest": "Manifest (dict[str, Any]).",
+      "examples": "Examples (list[dict]).",
+      "description": "Description (Optional[str]).",
+      "model_config": "Model config (Optional[dict]).",
+      "model_provider": "Model provider (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.PromptCommit",
+    "note": "This preview reads the installed documentation without invoking PromptCommit.",
+    "example": "from langsmith.schemas import PromptCommit\nprint(getattr(PromptCommit, \"__doc__\", None) or \"PromptCommit\")",
+    "inspection": true
+  },
+  "schemas.PromptSortField": {
+    "signature": "PromptSortField(*values)",
+    "description": "Enum for sorting fields for prompts.",
+    "returns": "PromptSortField",
+    "parameters": {
+      "values": "Values for PromptSortField."
+    },
+    "resultType": "langsmith.schemas.PromptSortField",
+    "note": "This preview reads the installed documentation without invoking PromptSortField.",
+    "example": "from langsmith.schemas import PromptSortField\nprint(getattr(PromptSortField, \"__doc__\", None) or \"PromptSortField\")",
+    "inspection": true
+  },
+  "schemas.RubricItemConditionRule": {
+    "signature": "RubricItemConditionRule(key=..., op=..., values=...)",
+    "description": "One rule in a rubric item's required_if or visible_if conditions.",
+    "returns": "RubricItemConditionRule",
+    "parameters": {
+      "key": "Key (str).",
+      "op": "Op (Literal['is', 'is_one_of', 'is_empty', 'is_not_empty']).",
+      "values": "Values (list[float])."
+    },
+    "resultType": "langsmith.schemas.RubricItemConditionRule",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import RubricItemConditionRule\nprint(getattr(RubricItemConditionRule, \"__doc__\", None) or \"RubricItemConditionRule\")",
+    "inspection": true
+  },
+  "schemas.RubricItemConditions": {
+    "signature": "RubricItemConditions(join, rules)",
+    "description": "Rules on earlier rubric items that decide when an item applies.",
+    "returns": "RubricItemConditions",
+    "parameters": {
+      "join": "Join (Literal['all', 'any']).",
+      "rules": "Rules (list[RubricItemConditionRule])."
+    },
+    "resultType": "langsmith.schemas.RubricItemConditions",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import RubricItemConditions\nprint(getattr(RubricItemConditions, \"__doc__\", None) or \"RubricItemConditions\")",
+    "inspection": true
+  },
+  "schemas.Run": {
+    "signature": "Run(_host_url=None, id, name, start_time, run_type, end_time=None, extra=..., error=None, serialized=None, events=None, inputs=..., outputs=None, reference_example_id=None, parent_run_id=None, tags=None, attachments=..., session_id=None, child_run_ids=None, child_runs=None, feedback_stats=None, app_path=None, manifest_id=None, status=None, prompt_tokens=None, completion_tokens=None, total_tokens=None, prompt_token_details=None, completion_token_details=None, first_token_time=None, total_cost=None, prompt_cost=None, completion_cost=None, prompt_cost_details=None, completion_cost_details=None, parent_run_ids=None, trace_id, dotted_order='', in_dataset=None)",
+    "description": "Run schema when loading from the DB.",
+    "returns": "Run",
+    "parameters": {
+      "_host_url": "host url (Optional[str]).",
+      "id": "Id (uuid.UUID).",
+      "name": "Name used to identify this object.",
+      "start_time": "Start time (datetime.datetime).",
+      "run_type": "Run type (str).",
+      "end_time": "End time (Optional[datetime.datetime]).",
+      "extra": "Extra (Optional[dict]).",
+      "error": "Error (Optional[str]).",
+      "serialized": "Serialized (Optional[dict]).",
+      "events": "Events (Optional[list[dict]]).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict]).",
+      "reference_example_id": "Reference example id (Optional[uuid.UUID]).",
+      "parent_run_id": "Parent run id (Optional[uuid.UUID]).",
+      "tags": "Labels attached to this run.",
+      "attachments": "Attachments (Union[dict[str, Union[tuple[str, bytes], Attachment, tuple[str, pathlib.Path]]], dict[str, AttachmentInfo]]).",
+      "session_id": "Session id (Optional[uuid.UUID]).",
+      "child_run_ids": "Child run ids (Optional[list[uuid.UUID]]).",
+      "child_runs": "Child runs (Optional[list[Run]]).",
+      "feedback_stats": "Feedback stats (Optional[dict[str, Any]]).",
+      "app_path": "App path (Optional[str]).",
+      "manifest_id": "Manifest id (Optional[uuid.UUID]).",
+      "status": "Status (Optional[str]).",
+      "prompt_tokens": "Prompt tokens (Optional[int]).",
+      "completion_tokens": "Completion tokens (Optional[int]).",
+      "total_tokens": "Total tokens (Optional[int]).",
+      "prompt_token_details": "Prompt token details (Optional[dict[str, int]]).",
+      "completion_token_details": "Completion token details (Optional[dict[str, int]]).",
+      "first_token_time": "First token time (Optional[datetime.datetime]).",
+      "total_cost": "Total cost (Optional[decimal.Decimal]).",
+      "prompt_cost": "Prompt cost (Optional[decimal.Decimal]).",
+      "completion_cost": "Completion cost (Optional[decimal.Decimal]).",
+      "prompt_cost_details": "Prompt cost details (Optional[dict[str, decimal.Decimal]]).",
+      "completion_cost_details": "Completion cost details (Optional[dict[str, decimal.Decimal]]).",
+      "parent_run_ids": "Parent run ids (Optional[list[uuid.UUID]]).",
+      "trace_id": "Trace id (uuid.UUID).",
+      "dotted_order": "Dotted order (str).",
+      "in_dataset": "In dataset (Optional[bool])."
+    },
+    "resultType": "langsmith.schemas.Run",
+    "note": "This preview reads the installed documentation without invoking Run.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run, \"__doc__\", None) or \"Run\")",
+    "inspection": true
+  },
+  "schemas.Run.input_cost": {
+    "signature": "Run.input_cost",
+    "description": "Alias for prompt_cost.",
+    "returns": "Decimal | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.input_cost, \"__doc__\", None) or \"Run.input_cost\")",
+    "inspection": true
+  },
+  "schemas.Run.input_cost_details": {
+    "signature": "Run.input_cost_details",
+    "description": "Alias for prompt_cost_details.",
+    "returns": "dict[str, Decimal] | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.input_cost_details, \"__doc__\", None) or \"Run.input_cost_details\")",
+    "inspection": true
+  },
+  "schemas.Run.input_token_details": {
+    "signature": "Run.input_token_details",
+    "description": "Alias for prompt_token_details.",
+    "returns": "dict[str, int] | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.input_token_details, \"__doc__\", None) or \"Run.input_token_details\")",
+    "inspection": true
+  },
+  "schemas.Run.input_tokens": {
+    "signature": "Run.input_tokens",
+    "description": "Alias for prompt_tokens.",
+    "returns": "int | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.input_tokens, \"__doc__\", None) or \"Run.input_tokens\")",
+    "inspection": true
+  },
+  "schemas.Run.latency": {
+    "signature": "Run.latency",
+    "description": "Latency in seconds.",
+    "returns": "Optional[float]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.latency, \"__doc__\", None) or \"Run.latency\")",
+    "inspection": true
+  },
+  "schemas.Run.metadata": {
+    "signature": "Run.metadata",
+    "description": "Retrieve the metadata (if any).",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.metadata, \"__doc__\", None) or \"Run.metadata\")",
+    "inspection": true
+  },
+  "schemas.Run.model_post_init": {
+    "signature": "Run.model_post_init(context)",
+    "description": "This function is meant to behave like a BaseModel method to initialize private attributes.",
+    "returns": "None",
+    "parameters": {
+      "context": "The context."
+    },
+    "note": "This preview reads the installed documentation without invoking model_post_init.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.model_post_init, \"__doc__\", None) or \"Run.model_post_init\")",
+    "inspection": true
+  },
+  "schemas.Run.output_cost": {
+    "signature": "Run.output_cost",
+    "description": "Alias for completion_cost.",
+    "returns": "Decimal | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.output_cost, \"__doc__\", None) or \"Run.output_cost\")",
+    "inspection": true
+  },
+  "schemas.Run.output_cost_details": {
+    "signature": "Run.output_cost_details",
+    "description": "Alias for completion_cost_details.",
+    "returns": "dict[str, Decimal] | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.output_cost_details, \"__doc__\", None) or \"Run.output_cost_details\")",
+    "inspection": true
+  },
+  "schemas.Run.output_token_details": {
+    "signature": "Run.output_token_details",
+    "description": "Alias for output_token_details.",
+    "returns": "dict[str, int] | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.output_token_details, \"__doc__\", None) or \"Run.output_token_details\")",
+    "inspection": true
+  },
+  "schemas.Run.output_tokens": {
+    "signature": "Run.output_tokens",
+    "description": "Alias for completion_tokens.",
+    "returns": "int | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.output_tokens, \"__doc__\", None) or \"Run.output_tokens\")",
+    "inspection": true
+  },
+  "schemas.Run.revision_id": {
+    "signature": "Run.revision_id",
+    "description": "Retrieve the revision ID (if any).",
+    "returns": "Optional[UUID]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.revision_id, \"__doc__\", None) or \"Run.revision_id\")",
+    "inspection": true
+  },
+  "schemas.Run.url": {
+    "signature": "Run.url",
+    "description": "URL of this run within the app.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import Run\nprint(getattr(Run.url, \"__doc__\", None) or \"Run.url\")",
+    "inspection": true
+  },
+  "schemas.RunBase": {
+    "signature": "RunBase(id, name, start_time, run_type, end_time=None, extra=..., error=None, serialized=None, events=None, inputs=..., outputs=None, reference_example_id=None, parent_run_id=None, tags=None, attachments=...)",
+    "description": "Base Run schema.",
+    "returns": "RunBase",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "name": "Name used to identify this object.",
+      "start_time": "Start time (datetime.datetime).",
+      "run_type": "Run type (str).",
+      "end_time": "End time (Optional[datetime.datetime]).",
+      "extra": "Extra (Optional[dict]).",
+      "error": "Error (Optional[str]).",
+      "serialized": "Serialized (Optional[dict]).",
+      "events": "Events (Optional[list[dict]]).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict]).",
+      "reference_example_id": "Reference example id (Optional[uuid.UUID]).",
+      "parent_run_id": "Parent run id (Optional[uuid.UUID]).",
+      "tags": "Labels attached to this run.",
+      "attachments": "Attachments (Union[dict[str, Union[tuple[str, bytes], Attachment, tuple[str, pathlib.Path]]], dict[str, AttachmentInfo]])."
+    },
+    "resultType": "langsmith.schemas.RunBase",
+    "note": "This preview reads the installed documentation without invoking RunBase.",
+    "example": "from langsmith.schemas import RunBase\nprint(getattr(RunBase, \"__doc__\", None) or \"RunBase\")",
+    "inspection": true
+  },
+  "schemas.RunBase.latency": {
+    "signature": "RunBase.latency",
+    "description": "Latency in seconds.",
+    "returns": "Optional[float]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import RunBase\nprint(getattr(RunBase.latency, \"__doc__\", None) or \"RunBase.latency\")",
+    "inspection": true
+  },
+  "schemas.RunBase.metadata": {
+    "signature": "RunBase.metadata",
+    "description": "Retrieve the metadata (if any).",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import RunBase\nprint(getattr(RunBase.metadata, \"__doc__\", None) or \"RunBase.metadata\")",
+    "inspection": true
+  },
+  "schemas.RunBase.revision_id": {
+    "signature": "RunBase.revision_id",
+    "description": "Retrieve the revision ID (if any).",
+    "returns": "Optional[UUID]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import RunBase\nprint(getattr(RunBase.revision_id, \"__doc__\", None) or \"RunBase.revision_id\")",
+    "inspection": true
+  },
+  "schemas.RunEvent": {
+    "signature": "RunEvent(name=..., time=..., kwargs=...)",
+    "description": "Run event schema.",
+    "returns": "RunEvent",
+    "parameters": {
+      "name": "Name used to identify this object.",
+      "time": "Time (Union[datetime, str]).",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langsmith.schemas.RunEvent",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.schemas import RunEvent\nprint(RunEvent(name=\"Hello LangSmith\"))",
+    "playground": {
+      "template": "from langsmith.schemas import RunEvent\nprint(RunEvent(name={{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "schemas.RunKey": {
+    "signature": "RunKey(run_id, session_id, start_time, source_proposed_example_id=...)",
+    "description": "A run identified by its full lookup key, for adding to an annotation queue.",
+    "returns": "RunKey",
+    "parameters": {
+      "run_id": "Identifier for this run.",
+      "session_id": "Session id (Union[UUID, str]).",
+      "start_time": "Start time (Union[datetime, str]).",
+      "source_proposed_example_id": "Source proposed example id (NotRequired[Union[UUID, str]])."
+    },
+    "resultType": "langsmith.schemas.RunKey",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import RunKey\nprint(getattr(RunKey, \"__doc__\", None) or \"RunKey\")",
+    "inspection": true
+  },
+  "schemas.RunLikeDict": {
+    "signature": "RunLikeDict(name=..., run_type=..., start_time=..., inputs=..., outputs=..., end_time=..., extra=..., error=..., serialized=..., parent_run_id=..., manifest_id=..., events=..., tags=..., inputs_s3_urls=..., outputs_s3_urls=..., id=..., session_id=..., session_name=..., address=..., reference_example_id=..., input_attachments=..., output_attachments=..., trace_id=..., dotted_order=..., attachments=...)",
+    "description": "Run-like dictionary, for type-hinting.",
+    "returns": "RunLikeDict",
+    "parameters": {
+      "name": "Name used to identify this object.",
+      "run_type": "Run type (RunTypeEnum).",
+      "start_time": "Start time (datetime).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict]).",
+      "end_time": "End time (Optional[datetime]).",
+      "extra": "Extra (Optional[dict]).",
+      "error": "Error (Optional[str]).",
+      "serialized": "Serialized (Optional[dict]).",
+      "parent_run_id": "Parent run id (Optional[UUID]).",
+      "manifest_id": "Manifest id (Optional[UUID]).",
+      "events": "Events (Optional[list[dict]]).",
+      "tags": "Labels attached to this run.",
+      "inputs_s3_urls": "Inputs s3 urls (Optional[dict]).",
+      "outputs_s3_urls": "Outputs s3 urls (Optional[dict]).",
+      "id": "Id (Optional[UUID]).",
+      "session_id": "Session id (Optional[UUID]).",
+      "session_name": "Session name (Optional[str]).",
+      "address": "Address (Optional[AgentAddress]).",
+      "reference_example_id": "Reference example id (Optional[UUID]).",
+      "input_attachments": "Input attachments (Optional[dict]).",
+      "output_attachments": "Output attachments (Optional[dict]).",
+      "trace_id": "Trace id (UUID).",
+      "dotted_order": "Dotted order (str).",
+      "attachments": "Attachments (Attachments)."
+    },
+    "resultType": "langsmith.schemas.RunLikeDict",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.schemas import RunLikeDict\nprint(RunLikeDict(name=\"Hello LangSmith\", run_type=\"chain\"))",
+    "playground": {
+      "template": "from langsmith.schemas import RunLikeDict\nprint(RunLikeDict(name={{text}}, run_type=\"chain\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "schemas.RunTypeEnum": {
+    "signature": "RunTypeEnum(*values)",
+    "description": "(Deprecated) Enum for run types. Use string directly.",
+    "returns": "RunTypeEnum",
+    "parameters": {
+      "values": "Values for RunTypeEnum."
+    },
+    "resultType": "langsmith.schemas.RunTypeEnum",
+    "note": "This preview reads the installed documentation without invoking RunTypeEnum.",
+    "example": "from langsmith.schemas import RunTypeEnum\nprint(getattr(RunTypeEnum, \"__doc__\", None) or \"RunTypeEnum\")",
+    "inspection": true
+  },
+  "schemas.RunWithAnnotationQueueInfo": {
+    "signature": "RunWithAnnotationQueueInfo(id, name, start_time, run_type, end_time=None, extra=..., error=None, serialized=None, events=None, inputs=..., outputs=None, reference_example_id=None, parent_run_id=None, tags=None, attachments=..., last_reviewed_time=None, added_at=None)",
+    "description": "Run schema with annotation queue info.",
+    "returns": "RunWithAnnotationQueueInfo",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "name": "Name used to identify this object.",
+      "start_time": "Start time (datetime.datetime).",
+      "run_type": "Run type (str).",
+      "end_time": "End time (Optional[datetime.datetime]).",
+      "extra": "Extra (Optional[dict]).",
+      "error": "Error (Optional[str]).",
+      "serialized": "Serialized (Optional[dict]).",
+      "events": "Events (Optional[list[dict]]).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict]).",
+      "reference_example_id": "Reference example id (Optional[uuid.UUID]).",
+      "parent_run_id": "Parent run id (Optional[uuid.UUID]).",
+      "tags": "Labels attached to this run.",
+      "attachments": "Attachments (Union[dict[str, Union[tuple[str, bytes], Attachment, tuple[str, pathlib.Path]]], dict[str, AttachmentInfo]]).",
+      "last_reviewed_time": "Last reviewed time (Optional[datetime.datetime]).",
+      "added_at": "Added at (Optional[datetime.datetime])."
+    },
+    "resultType": "langsmith.schemas.RunWithAnnotationQueueInfo",
+    "note": "This preview reads the installed documentation without invoking RunWithAnnotationQueueInfo.",
+    "example": "from langsmith.schemas import RunWithAnnotationQueueInfo\nprint(getattr(RunWithAnnotationQueueInfo, \"__doc__\", None) or \"RunWithAnnotationQueueInfo\")",
+    "inspection": true
+  },
+  "schemas.RunWithAnnotationQueueInfo.latency": {
+    "signature": "RunWithAnnotationQueueInfo.latency",
+    "description": "Latency in seconds.",
+    "returns": "Optional[float]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import RunWithAnnotationQueueInfo\nprint(getattr(RunWithAnnotationQueueInfo.latency, \"__doc__\", None) or \"RunWithAnnotationQueueInfo.latency\")",
+    "inspection": true
+  },
+  "schemas.RunWithAnnotationQueueInfo.metadata": {
+    "signature": "RunWithAnnotationQueueInfo.metadata",
+    "description": "Retrieve the metadata (if any).",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import RunWithAnnotationQueueInfo\nprint(getattr(RunWithAnnotationQueueInfo.metadata, \"__doc__\", None) or \"RunWithAnnotationQueueInfo.metadata\")",
+    "inspection": true
+  },
+  "schemas.RunWithAnnotationQueueInfo.revision_id": {
+    "signature": "RunWithAnnotationQueueInfo.revision_id",
+    "description": "Retrieve the revision ID (if any).",
+    "returns": "Optional[UUID]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import RunWithAnnotationQueueInfo\nprint(getattr(RunWithAnnotationQueueInfo.revision_id, \"__doc__\", None) or \"RunWithAnnotationQueueInfo.revision_id\")",
+    "inspection": true
+  },
+  "schemas.SkillContext": {
+    "signature": "SkillContext(commit_id, commit_hash, files)",
+    "description": "A skill pulled from hub.",
+    "returns": "SkillContext",
+    "parameters": {
+      "commit_id": "Commit id (uuid.UUID).",
+      "commit_hash": "Commit hash (str).",
+      "files": "Files (dict[str, Annotated[Union[FileEntry, AgentEntry, SkillEntry], FieldInfo(annotation=NoneType, required=True, discriminator='type')]])."
+    },
+    "resultType": "langsmith.schemas.SkillContext",
+    "note": "This preview reads the installed documentation without invoking SkillContext.",
+    "example": "from langsmith.schemas import SkillContext\nprint(getattr(SkillContext, \"__doc__\", None) or \"SkillContext\")",
+    "inspection": true
+  },
+  "schemas.SkillEntry": {
+    "signature": "SkillEntry(type='skill', repo_handle, commit_id=None, owner=None, commit_hash=None)",
+    "description": "A link to a skill repo.",
+    "returns": "SkillEntry",
+    "parameters": {
+      "type": "Type (Literal['skill']).",
+      "repo_handle": "Repo handle (str).",
+      "commit_id": "Commit id (Optional[uuid.UUID]).",
+      "owner": "Owner (Optional[str]).",
+      "commit_hash": "Commit hash (Optional[str])."
+    },
+    "resultType": "langsmith.schemas.SkillEntry",
+    "note": "This preview reads the installed documentation without invoking SkillEntry.",
+    "example": "from langsmith.schemas import SkillEntry\nprint(getattr(SkillEntry, \"__doc__\", None) or \"SkillEntry\")",
+    "inspection": true
+  },
+  "schemas.TimeDeltaInput": {
+    "signature": "TimeDeltaInput(days=..., hours=..., minutes=...)",
+    "description": "Timedelta input schema.",
+    "returns": "TimeDeltaInput",
+    "parameters": {
+      "days": "Days (int).",
+      "hours": "Hours (int).",
+      "minutes": "Minutes (int)."
+    },
+    "resultType": "langsmith.schemas.TimeDeltaInput",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import TimeDeltaInput\nprint(getattr(TimeDeltaInput, \"__doc__\", None) or \"TimeDeltaInput\")",
+    "inspection": true
+  },
+  "schemas.TracerSession": {
+    "signature": "TracerSession(_host_url=None, id, start_time=..., end_time=None, description=None, name=None, extra=None, tenant_id, reference_dataset_id)",
+    "description": "TracerSession schema for the API.",
+    "returns": "TracerSession",
+    "parameters": {
+      "_host_url": "host url (Optional[str]).",
+      "id": "Id (uuid.UUID).",
+      "start_time": "Start time (datetime.datetime).",
+      "end_time": "End time (Optional[datetime.datetime]).",
+      "description": "Description (Optional[str]).",
+      "name": "Name used to identify this object.",
+      "extra": "Extra (Optional[dict[str, Any]]).",
+      "tenant_id": "Tenant id (uuid.UUID).",
+      "reference_dataset_id": "Reference dataset id (Optional[uuid.UUID])."
+    },
+    "resultType": "langsmith.schemas.TracerSession",
+    "note": "This preview reads the installed documentation without invoking TracerSession.",
+    "example": "from langsmith.schemas import TracerSession\nprint(getattr(TracerSession, \"__doc__\", None) or \"TracerSession\")",
+    "inspection": true
+  },
+  "schemas.TracerSession.metadata": {
+    "signature": "TracerSession.metadata",
+    "description": "Retrieve the metadata (if any).",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import TracerSession\nprint(getattr(TracerSession.metadata, \"__doc__\", None) or \"TracerSession.metadata\")",
+    "inspection": true
+  },
+  "schemas.TracerSession.model_post_init": {
+    "signature": "TracerSession.model_post_init(context)",
+    "description": "This function is meant to behave like a BaseModel method to initialize private attributes.",
+    "returns": "None",
+    "parameters": {
+      "context": "The context."
+    },
+    "note": "This preview reads the installed documentation without invoking model_post_init.",
+    "example": "from langsmith.schemas import TracerSession\nprint(getattr(TracerSession.model_post_init, \"__doc__\", None) or \"TracerSession.model_post_init\")",
+    "inspection": true
+  },
+  "schemas.TracerSession.tags": {
+    "signature": "TracerSession.tags",
+    "description": "Retrieve the tags (if any).",
+    "returns": "list[str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import TracerSession\nprint(getattr(TracerSession.tags, \"__doc__\", None) or \"TracerSession.tags\")",
+    "inspection": true
+  },
+  "schemas.TracerSession.url": {
+    "signature": "TracerSession.url",
+    "description": "URL of this run within the app.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import TracerSession\nprint(getattr(TracerSession.url, \"__doc__\", None) or \"TracerSession.url\")",
+    "inspection": true
+  },
+  "schemas.TracerSessionResult": {
+    "signature": "TracerSessionResult(_host_url=None, id, start_time=..., end_time=None, description=None, name=None, extra=None, tenant_id, reference_dataset_id, run_count=None, latency_p50=None, latency_p99=None, total_tokens=None, prompt_tokens=None, completion_tokens=None, last_run_start_time=None, feedback_stats=None, session_feedback_stats=None, run_facets=None, total_cost=None, prompt_cost=None, completion_cost=None, first_token_p50=None, first_token_p99=None, error_rate=None)",
+    "description": "A project, hydrated with additional information.",
+    "returns": "TracerSessionResult",
+    "parameters": {
+      "_host_url": "host url (Optional[str]).",
+      "id": "Id (uuid.UUID).",
+      "start_time": "Start time (datetime.datetime).",
+      "end_time": "End time (Optional[datetime.datetime]).",
+      "description": "Description (Optional[str]).",
+      "name": "Name used to identify this object.",
+      "extra": "Extra (Optional[dict[str, Any]]).",
+      "tenant_id": "Tenant id (uuid.UUID).",
+      "reference_dataset_id": "Reference dataset id (Optional[uuid.UUID]).",
+      "run_count": "Run count (Optional[int]).",
+      "latency_p50": "Latency p50 (Optional[datetime.timedelta]).",
+      "latency_p99": "Latency p99 (Optional[datetime.timedelta]).",
+      "total_tokens": "Total tokens (Optional[int]).",
+      "prompt_tokens": "Prompt tokens (Optional[int]).",
+      "completion_tokens": "Completion tokens (Optional[int]).",
+      "last_run_start_time": "Last run start time (Optional[datetime.datetime]).",
+      "feedback_stats": "Feedback stats (Optional[dict[str, Any]]).",
+      "session_feedback_stats": "Session feedback stats (Optional[dict[str, Any]]).",
+      "run_facets": "Run facets (Optional[list[dict[str, Any]]]).",
+      "total_cost": "Total cost (Optional[decimal.Decimal]).",
+      "prompt_cost": "Prompt cost (Optional[decimal.Decimal]).",
+      "completion_cost": "Completion cost (Optional[decimal.Decimal]).",
+      "first_token_p50": "First token p50 (Optional[datetime.timedelta]).",
+      "first_token_p99": "First token p99 (Optional[datetime.timedelta]).",
+      "error_rate": "Error rate (Optional[float])."
+    },
+    "resultType": "langsmith.schemas.TracerSessionResult",
+    "note": "This preview reads the installed documentation without invoking TracerSessionResult.",
+    "example": "from langsmith.schemas import TracerSessionResult\nprint(getattr(TracerSessionResult, \"__doc__\", None) or \"TracerSessionResult\")",
+    "inspection": true
+  },
+  "schemas.TracerSessionResult.metadata": {
+    "signature": "TracerSessionResult.metadata",
+    "description": "Retrieve the metadata (if any).",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import TracerSessionResult\nprint(getattr(TracerSessionResult.metadata, \"__doc__\", None) or \"TracerSessionResult.metadata\")",
+    "inspection": true
+  },
+  "schemas.TracerSessionResult.model_post_init": {
+    "signature": "TracerSessionResult.model_post_init(context)",
+    "description": "This function is meant to behave like a BaseModel method to initialize private attributes.",
+    "returns": "None",
+    "parameters": {
+      "context": "The context."
+    },
+    "note": "This preview reads the installed documentation without invoking model_post_init.",
+    "example": "from langsmith.schemas import TracerSessionResult\nprint(getattr(TracerSessionResult.model_post_init, \"__doc__\", None) or \"TracerSessionResult.model_post_init\")",
+    "inspection": true
+  },
+  "schemas.TracerSessionResult.tags": {
+    "signature": "TracerSessionResult.tags",
+    "description": "Retrieve the tags (if any).",
+    "returns": "list[str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import TracerSessionResult\nprint(getattr(TracerSessionResult.tags, \"__doc__\", None) or \"TracerSessionResult.tags\")",
+    "inspection": true
+  },
+  "schemas.TracerSessionResult.url": {
+    "signature": "TracerSessionResult.url",
+    "description": "URL of this run within the app.",
+    "returns": "Optional[str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.schemas import TracerSessionResult\nprint(getattr(TracerSessionResult.url, \"__doc__\", None) or \"TracerSessionResult.url\")",
+    "inspection": true
+  },
+  "schemas.UpsertExamplesResponse": {
+    "signature": "UpsertExamplesResponse(count, example_ids, as_of=...)",
+    "description": "Response object returned from the upsert_examples_multipart method.",
+    "returns": "UpsertExamplesResponse",
+    "parameters": {
+      "count": "Count (int).",
+      "example_ids": "Example ids (list[str]).",
+      "as_of": "As of (NotRequired[str | None])."
+    },
+    "resultType": "langsmith.schemas.UpsertExamplesResponse",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import UpsertExamplesResponse\nprint(getattr(UpsertExamplesResponse, \"__doc__\", None) or \"UpsertExamplesResponse\")",
+    "inspection": true
+  },
+  "schemas.UsageMetadata": {
+    "signature": "UsageMetadata(input_tokens, output_tokens, total_tokens, input_token_details=..., output_token_details=..., input_cost=..., output_cost=..., total_cost=..., input_cost_details=..., output_cost_details=...)",
+    "description": "Usage metadata for a message, such as token counts.",
+    "returns": "UsageMetadata",
+    "parameters": {
+      "input_tokens": "Input tokens (int).",
+      "output_tokens": "Output tokens (int).",
+      "total_tokens": "Total tokens (int).",
+      "input_token_details": "Input token details (NotRequired[InputTokenDetails]).",
+      "output_token_details": "Output token details (NotRequired[OutputTokenDetails]).",
+      "input_cost": "Input cost (NotRequired[float]).",
+      "output_cost": "Output cost (NotRequired[float]).",
+      "total_cost": "Total cost (NotRequired[float]).",
+      "input_cost_details": "Input cost details (NotRequired[InputCostDetails]).",
+      "output_cost_details": "Output cost details (NotRequired[OutputCostDetails])."
+    },
+    "resultType": "langsmith.schemas.UsageMetadata",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.schemas import UsageMetadata\nprint(getattr(UsageMetadata, \"__doc__\", None) or \"UsageMetadata\")",
+    "inspection": true
+  }
+}

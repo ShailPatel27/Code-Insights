@@ -1,0 +1,169 @@
+{
+  "address.AgentAddress": {
+    "signature": "AgentAddress(kind, id, environment)",
+    "description": "An agent address. Use agent_address to validate and construct one.",
+    "returns": "AgentAddress",
+    "parameters": {
+      "kind": "Kind (Literal['AGENT']).",
+      "id": "Id (str).",
+      "environment": "Environment (Literal['LOCAL', 'DEVELOPMENT', 'STAGING', 'PRODUCTION'])."
+    },
+    "resultType": "langsmith.AgentAddress",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.address import AgentAddress\nprint(AgentAddress(kind=\"AGENT\", id=\"demo-agent\", environment=\"local\"))",
+    "playground": {
+      "template": "from langsmith.address import AgentAddress\nprint(AgentAddress(kind=\"AGENT\", id={{text}}, environment=\"local\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "demo-agent"
+        }
+      ]
+    }
+  },
+  "address.EnvAddressError": {
+    "signature": "EnvAddressError()",
+    "description": "The LANGSMITH_AGENT_* / project env vars can't address a run.",
+    "returns": "EnvAddressError",
+    "parameters": {},
+    "resultType": "langsmith.address.EnvAddressError",
+    "note": "This preview reads the installed documentation without invoking EnvAddressError.",
+    "example": "from langsmith.address import EnvAddressError\nprint(getattr(EnvAddressError, \"__doc__\", None) or \"EnvAddressError\")",
+    "inspection": true
+  },
+  "address.EvaluatorAddress": {
+    "signature": "EvaluatorAddress(kind)",
+    "description": "The address of the workspace's shared evaluators project.",
+    "returns": "EvaluatorAddress",
+    "parameters": {
+      "kind": "Kind (Literal['EVALUATOR'])."
+    },
+    "resultType": "langsmith.EvaluatorAddress",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.address import EvaluatorAddress\nprint(getattr(EvaluatorAddress, \"__doc__\", None) or \"EvaluatorAddress\")",
+    "inspection": true
+  },
+  "address.ExperimentAddress": {
+    "signature": "ExperimentAddress(kind, id)",
+    "description": "An experiment address. Use experiment_address to construct one.",
+    "returns": "ExperimentAddress",
+    "parameters": {
+      "kind": "Kind (Literal['EXPERIMENT']).",
+      "id": "Id (str)."
+    },
+    "resultType": "langsmith.ExperimentAddress",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.address import ExperimentAddress\nprint(getattr(ExperimentAddress, \"__doc__\", None) or \"ExperimentAddress\")",
+    "inspection": true
+  },
+  "address.address_from_env": {
+    "signature": "address_from_env()",
+    "description": "Read and validate LANGSMITH_AGENT_ID and LANGSMITH_AGENT_ENVIRONMENT.",
+    "returns": "Optional[AgentAddress]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking address_from_env.",
+    "example": "from langsmith.address import address_from_env\nprint(getattr(address_from_env, \"__doc__\", None) or \"address_from_env\")",
+    "inspection": true
+  },
+  "address.agent_address": {
+    "signature": "agent_address(id, environment)",
+    "description": "Construct an agent address with its kind and environment.",
+    "returns": "AgentAddress",
+    "parameters": {
+      "id": "A DNS label of 1 to 63 lowercase ASCII letters, digits or hyphens, starting with a letter and ending with a letter or digit.",
+      "environment": "Local, development, staging or production."
+    },
+    "resultType": "langsmith.AgentAddress",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.address import agent_address\nprint(agent_address(\"demo-agent\", \"local\"))",
+    "playground": {
+      "template": "from langsmith.address import agent_address\nprint(agent_address({{text}}, \"local\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "demo-agent"
+        }
+      ]
+    }
+  },
+  "address.ensure_address": {
+    "signature": "ensure_address(address)",
+    "description": "Validate an Address of any kind, as a lookup takes it.",
+    "returns": "Address",
+    "parameters": {
+      "address": "Address (Any)."
+    },
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.address import ensure_address\nprint(ensure_address({\"kind\":\"AGENT\",\"id\":\"demo-agent\",\"environment\":\"local\"}))",
+    "playground": {
+      "template": "from langsmith.address import ensure_address\nprint(ensure_address({\"kind\":\"AGENT\",\"id\":{{text}},\"environment\":\"local\"}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "demo-agent"
+        }
+      ]
+    }
+  },
+  "address.ensure_agent": {
+    "signature": "ensure_agent(address)",
+    "description": "Validate a plain agent address at a tracing entry point.",
+    "returns": "AgentAddress",
+    "parameters": {
+      "address": "Address (Any)."
+    },
+    "resultType": "langsmith.AgentAddress",
+    "note": "This preview reads the installed documentation without invoking ensure_agent.",
+    "example": "from langsmith.address import ensure_agent\nprint(getattr(ensure_agent, \"__doc__\", None) or \"ensure_agent\")",
+    "inspection": true
+  },
+  "address.env_values": {
+    "signature": "env_values()",
+    "description": "Return each LANGSMITH_AGENT_* env var an address reads, with its value.",
+    "returns": "dict[str, Optional[str]]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking env_values.",
+    "example": "from langsmith.address import env_values\nprint(getattr(env_values, \"__doc__\", None) or \"env_values\")",
+    "inspection": true
+  },
+  "address.evaluator_address": {
+    "signature": "evaluator_address()",
+    "description": "Construct the address of the workspace's shared evaluators project.",
+    "returns": "EvaluatorAddress",
+    "parameters": {},
+    "resultType": "langsmith.EvaluatorAddress",
+    "note": "This preview reads the installed documentation without invoking evaluator_address.",
+    "example": "from langsmith.address import evaluator_address\nprint(getattr(evaluator_address, \"__doc__\", None) or \"evaluator_address\")",
+    "inspection": true
+  },
+  "address.experiment_address": {
+    "signature": "experiment_address(id)",
+    "description": "Construct an experiment address with its kind and lowercase UUID.",
+    "returns": "ExperimentAddress",
+    "parameters": {
+      "id": "Id (str)."
+    },
+    "resultType": "langsmith.ExperimentAddress",
+    "note": "This preview reads the installed documentation without invoking experiment_address.",
+    "example": "from langsmith.address import experiment_address\nprint(getattr(experiment_address, \"__doc__\", None) or \"experiment_address\")",
+    "inspection": true
+  },
+  "address.resolve_destination": {
+    "signature": "resolve_destination(project_name=None, address=None)",
+    "description": "Settle where a run is traced, as (project_name, address).",
+    "returns": "tuple[Optional[str], Optional[AgentAddress]]",
+    "parameters": {
+      "project_name": "A project named by the caller.",
+      "address": "An AgentAddress named by the caller, as returned by agent_address."
+    },
+    "note": "This preview reads the installed documentation without invoking resolve_destination.",
+    "example": "from langsmith.address import resolve_destination\nprint(getattr(resolve_destination, \"__doc__\", None) or \"resolve_destination\")",
+    "inspection": true
+  }
+}

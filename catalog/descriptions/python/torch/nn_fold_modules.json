@@ -1,0 +1,141 @@
+{
+  "nn.modules.fold.Fold": {
+    "signature": "nn.modules.fold.Fold(output_size, kernel_size, dilation=1, padding=0, stride=1)",
+    "description": "Combines an array of sliding local blocks into a large containing tensor.",
+    "parameters": {
+      "output_size": "the shape of the spatial dimensions of the output (i.e., output.sizes()[2:]) kernel_size (int or tuple): the size of the sliding blocks dilation (int or tuple, optional): a parameter that controls the stride of…",
+      "kernel_size": "Spatial extent of the kernel.",
+      "dilation": "Spacing between kernel elements.",
+      "padding": "Padding applied to the spatial dimensions.",
+      "stride": "Step between successive windows."
+    },
+    "returns": "nn.modules.fold.Fold",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.nn.modules.fold.Fold",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.ones(1, 4, 4)\nlayer = torch.nn.modules.fold.Fold(output_size=(3, 3), kernel_size=2)\nprint(layer(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.ones(1, 4, 4)\nlayer = torch.nn.modules.fold.Fold(output_size=(3, 3), kernel_size=2)\nprint(layer(x))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.fold.Fold.extra_repr": {
+    "signature": "nn.modules.fold.Fold.extra_repr()",
+    "description": "Return the extra representation of the module.",
+    "parameters": {},
+    "returns": "str",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.ones(1, 4, 4)\nlayer = torch.nn.modules.fold.Fold(output_size=(3, 3), kernel_size=2)\nprint(repr(layer.extra_repr()))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.ones(1, 4, 4)\nlayer = torch.nn.modules.fold.Fold(output_size=(3, 3), kernel_size=2)\nprint(repr(layer.extra_repr()))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.fold.Fold.forward": {
+    "signature": "nn.modules.fold.Fold.forward(input)",
+    "description": "Combines an array of sliding local blocks into a large containing tensor.",
+    "parameters": {
+      "input": "Input tensor."
+    },
+    "returns": "Tensor",
+    "note": "Call the module directly in application code so registered hooks also run.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.ones(1, 4, 4)\nlayer = torch.nn.modules.fold.Fold(output_size=(3, 3), kernel_size=2)\nprint(layer.forward(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.ones(1, 4, 4)\nlayer = torch.nn.modules.fold.Fold(output_size=(3, 3), kernel_size=2)\nprint(layer.forward(x))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.fold.Unfold": {
+    "signature": "nn.modules.fold.Unfold(kernel_size, dilation=1, padding=0, stride=1)",
+    "description": "Extracts sliding local blocks from a batched input tensor.",
+    "parameters": {
+      "kernel_size": "the size of the sliding blocks dilation (int or tuple, optional): a parameter that controls the stride of elements within the neighborhood.",
+      "dilation": "Spacing between kernel elements.",
+      "padding": "Padding applied to the spatial dimensions.",
+      "stride": "Step between successive windows."
+    },
+    "returns": "nn.modules.fold.Unfold",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.nn.modules.fold.Unfold",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.fold.Unfold(2)\nprint(layer(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.fold.Unfold(2)\nprint(layer(x))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.fold.Unfold.extra_repr": {
+    "signature": "nn.modules.fold.Unfold.extra_repr()",
+    "description": "Return the extra representation of the module.",
+    "parameters": {},
+    "returns": "str",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.fold.Unfold(2)\nprint(repr(layer.extra_repr()))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.fold.Unfold(2)\nprint(repr(layer.extra_repr()))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.fold.Unfold.forward": {
+    "signature": "nn.modules.fold.Unfold.forward(input)",
+    "description": "Extracts sliding local blocks from a batched input tensor.",
+    "parameters": {
+      "input": "Input tensor."
+    },
+    "returns": "Tensor",
+    "note": "Call the module directly in application code so registered hooks also run.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.fold.Unfold(2)\nprint(layer.forward(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.fold.Unfold(2)\nprint(layer.forward(x))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  }
+}

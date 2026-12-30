@@ -1,0 +1,310 @@
+{
+  "plotting.andrews_curves": {
+    "signature": "plotting.andrews_curves(frame, class_column, ax=None, samples=200, color=None, colormap=None, **kwargs)",
+    "description": "Generate a matplotlib plot for visualizing clusters of multivariate data.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "frame": "Data to be plotted, preferably normalized to (0.0, 1.0).",
+      "class_column": "Name of the column containing class names.",
+      "ax": "Axes to use.",
+      "samples": "Number of points to plot in each curve.",
+      "color": "Colors to use for the different classes. Colors can be strings or 3-element floating point RGB values.",
+      "colormap": "Colormap to select colors from. If a string, load colormap with that name from matplotlib.",
+      "kwargs": "Options to pass to matplotlib plotting method."
+    },
+    "note": "Where x coefficients correspond to the values of each dimension and t is linearly spaced between -\\pi and +\\pi. Each row of frame then corresponds to a single curve.",
+    "preview": true,
+    "example": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\npd.plotting.andrews_curves(x.assign(group=[\"a\", \"a\", \"b\", \"b\"]), \"group\")",
+    "playground": {
+      "template": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\npd.plotting.andrews_curves(x.assign(group=[\"a\", \"a\", \"b\", \"b\"]), \"group\")",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "plotting.autocorrelation_plot": {
+    "signature": "plotting.autocorrelation_plot(series, ax=None, **kwargs)",
+    "description": "Autocorrelation plot for time series.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "series": "The time series to visualize.",
+      "ax": "The matplotlib axis object to use.",
+      "kwargs": "Options to pass to matplotlib plotting method."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "preview": true,
+    "example": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\npd.plotting.autocorrelation_plot(x[\"x\"])",
+    "playground": {
+      "template": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\npd.plotting.autocorrelation_plot(x[\"x\"])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "plotting.bootstrap_plot": {
+    "signature": "plotting.bootstrap_plot(series, fig=None, size=50, samples=500, **kwds)",
+    "description": "Bootstrap plot on mean, median and mid-range statistics.",
+    "returns": "matplotlib.figure.Figure",
+    "parameters": {
+      "series": "Series from where to get the samplings for the bootstrapping.",
+      "fig": "If given, it will use the fig reference for plotting instead of creating a new one with default parameters.",
+      "size": "Number of data points to consider during each sampling. It must be less than or equal to the length of the series.",
+      "samples": "Number of times the bootstrap procedure is performed.",
+      "kwds": "Options to pass to matplotlib plotting method."
+    },
+    "note": "The bootstrap plot is used to estimate the uncertainty of a statistic by relying on random sampling with replacement [1]_.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.plotting\nprint(inspect.getdoc(pd.plotting.bootstrap_plot) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "plotting.boxplot": {
+    "signature": "plotting.boxplot(data, column=None, by=None, ax=None, fontsize=None, rot=0, grid=True, figsize=None, layout=None, return_type=None, **kwargs)",
+    "description": "Make a box plot from DataFrame columns.",
+    "returns": "result",
+    "parameters": {
+      "data": "The data to visualize.",
+      "column": "Column name or list of names, or vector. Can be any valid input to pandas.DataFrame.groupby.",
+      "by": "Column in the DataFrame to pandas.DataFrame.groupby. One box-plot will be done per value of columns in by.",
+      "ax": "The matplotlib axes to be used by boxplot.",
+      "fontsize": "Tick label font size in points or as a string (e.g., large).",
+      "rot": "The rotation angle of labels (in degrees) with respect to the screen coordinate system.",
+      "grid": "Setting this to True will show the grid.",
+      "figsize": "The size of the figure to create in matplotlib.",
+      "layout": "For example, (3, 5) will display the subplots using 3 rows and 5 columns, starting from the top-left.",
+      "return_type": "The kind of object to return.",
+      "kwargs": "All other plotting keyword arguments to be passed to matplotlib.pyplot.boxplot."
+    },
+    "note": "For further details see Wikipedia's entry for boxplot <https://en.wikipedia.org/wiki/Box_plot>_.",
+    "preview": true,
+    "example": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\npd.plotting.boxplot(x)",
+    "playground": {
+      "template": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\npd.plotting.boxplot(x)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "plotting.deregister_matplotlib_converters": {
+    "signature": "plotting.deregister_matplotlib_converters()",
+    "description": "Remove pandas formatters and converters.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Removes the custom converters added by register.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.plotting\nprint(inspect.getdoc(pd.plotting.deregister_matplotlib_converters) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "plotting.lag_plot": {
+    "signature": "plotting.lag_plot(series, lag=1, ax=None, **kwds)",
+    "description": "Lag plot for time series.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "series": "The time series to visualize.",
+      "lag": "Lag length of the scatter plot.",
+      "ax": "The matplotlib axis object to use.",
+      "kwds": "Matplotlib scatter method keyword arguments."
+    },
+    "note": "A lag plot is a scatter plot of a time series against a lag of itself.",
+    "preview": true,
+    "example": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\npd.plotting.lag_plot(x[\"x\"])",
+    "playground": {
+      "template": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\npd.plotting.lag_plot(x[\"x\"])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "plotting.parallel_coordinates": {
+    "signature": "plotting.parallel_coordinates(frame, class_column, cols=None, ax=None, color=None, use_columns=False, xticks=None, colormap=None, axvlines=True, axvlines_kwds=None, sort_labels=False, **kwargs)",
+    "description": "Parallel coordinates plotting.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "frame": "The DataFrame to be plotted.",
+      "class_column": "Column name containing class names.",
+      "cols": "A list of column names to use.",
+      "ax": "Matplotlib axis object.",
+      "color": "Colors to use for the different classes.",
+      "use_columns": "If true, columns will be used as xticks.",
+      "xticks": "A list of values to use for xticks.",
+      "colormap": "Colormap to use for line colors.",
+      "axvlines": "If true, vertical lines will be added at each xtick.",
+      "axvlines_kwds": "Options to be passed to axvline method for vertical lines.",
+      "sort_labels": "Sort class_column labels, useful when assigning colors.",
+      "kwargs": "Options to pass to matplotlib plotting method."
+    },
+    "note": "This visualization technique represents each observation as a polyline connecting values across vertical axes, one for each feature.",
+    "preview": true,
+    "example": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\npd.plotting.parallel_coordinates(x.assign(group=[\"a\", \"a\", \"b\", \"b\"]), \"group\")",
+    "playground": {
+      "template": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\npd.plotting.parallel_coordinates(x.assign(group=[\"a\", \"a\", \"b\", \"b\"]), \"group\")",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "plotting.plot_params": {
+    "signature": "plotting.plot_params",
+    "description": "Stores pandas plotting options.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Allows for parameter aliasing so you can just use parameter names that are the same as the plot function parameters, but is stored in a canonical format that makes it easy to breakdown into groups later.",
+    "attribute": true,
+    "example": "import inspect\nimport pandas as pd\nimport pandas.plotting\nprint(inspect.getdoc(pd.plotting.plot_params) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "plotting.radviz": {
+    "signature": "plotting.radviz(frame, class_column, ax=None, color=None, colormap=None, **kwds)",
+    "description": "Plot a multidimensional dataset in 2D.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "frame": "Object holding the data.",
+      "class_column": "Column name containing the name of the data point category.",
+      "ax": "A plot instance to which to add the information.",
+      "color": "Assign a color to each category. Example: ['blue', 'green'].",
+      "colormap": "Colormap to select colors from. If string, load colormap with that name from matplotlib.",
+      "kwds": "Options to pass to matplotlib scatter plotting method."
+    },
+    "note": "Each Series in the DataFrame is represented as an evenly distributed slice on a circle.",
+    "preview": true,
+    "example": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [3, 1, 2, 5]})\npd.plotting.radviz(x.assign(group=[\"a\", \"a\", \"b\", \"b\"]), \"group\")",
+    "playground": {
+      "template": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [3, 1, 2, 5]})\npd.plotting.radviz(x.assign(group=[\"a\", \"a\", \"b\", \"b\"]), \"group\")",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "plotting.register_matplotlib_converters": {
+    "signature": "plotting.register_matplotlib_converters()",
+    "description": "Register pandas formatters and converters with matplotlib.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.plotting\nprint(inspect.getdoc(pd.plotting.register_matplotlib_converters) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "plotting.scatter_matrix": {
+    "signature": "plotting.scatter_matrix(frame, alpha=0.5, figsize=None, ax=None, grid=False, diagonal='hist', marker='.', density_kwds=None, hist_kwds=None, range_padding=0.05, **kwargs)",
+    "description": "Draw a matrix of scatter plots.",
+    "returns": "numpy.ndarray",
+    "parameters": {
+      "frame": "The data to be plotted.",
+      "alpha": "Amount of transparency applied.",
+      "figsize": "A tuple (width, height) in inches.",
+      "ax": "An existing Matplotlib axis object for the plots. If None, a new axis is created.",
+      "grid": "Setting this to True will show the grid.",
+      "diagonal": "Pick between 'kde' and 'hist' for either Kernel Density Estimation or Histogram plot in the diagonal.",
+      "marker": "Matplotlib marker type, default '.'.",
+      "density_kwds": "Keyword arguments to be passed to kernel density estimate plot.",
+      "hist_kwds": "Keyword arguments to be passed to hist function.",
+      "range_padding": "Relative extension of axis range in x and y with respect to (x_max - x_min) or (y_max - y_min).",
+      "kwargs": "Keyword arguments to be passed to scatter function."
+    },
+    "note": "Each pair of numeric columns in the DataFrame is plotted against each other, resulting in a matrix of scatter plots.",
+    "preview": true,
+    "example": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\npd.plotting.scatter_matrix(x)",
+    "playground": {
+      "template": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\npd.plotting.scatter_matrix(x)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "plotting.table": {
+    "signature": "plotting.table(ax, data, **kwargs)",
+    "description": "Helper function to convert DataFrame and Series to matplotlib.table.",
+    "returns": "matplotlib table object",
+    "parameters": {
+      "ax": "The axes on which to draw the table.",
+      "data": "Data for table contents.",
+      "kwargs": "Keyword arguments to be passed to matplotlib.table.table. If rowLabels or colLabels is not specified, data index or column names will be used."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "preview": true,
+    "example": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]})\npd.plotting.table(plt.gca(), x)",
+    "playground": {
+      "template": "import pandas as pd\nimport matplotlib.pyplot as plt\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]})\npd.plotting.table(plt.gca(), x)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  }
+}

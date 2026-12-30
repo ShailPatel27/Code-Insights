@@ -1,0 +1,951 @@
+{
+  "ORB.clear": {
+    "signature": "ORB.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.clear) or 'ORB.clear() -> None')"
+  },
+  "ORB.compute": {
+    "signature": "ORB.compute(image, keypoints, descriptors=...)",
+    "description": "Computes the descriptors for a set of keypoints detected in an image (first variant) or image set (second variant).",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image.",
+      "keypoints": "Input collection of keypoints.",
+      "descriptors": "Computed descriptors.",
+      "images": "Image set."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.compute) or 'ORB.compute(image, keypoints, descriptors=...) -> tuple[Sequence[KeyPoint], ndarray]')"
+  },
+  "ORB.create": {
+    "signature": "ORB.create(nfeatures=..., scaleFactor=..., nlevels=..., edgeThreshold=..., firstLevel=..., WTA_K=..., scoreType=..., patchSize=..., fastThreshold=...)",
+    "description": "The ORB constructor",
+    "returns": "ORB",
+    "parameters": {
+      "nfeatures": "The maximum number of features to retain.",
+      "scaleFactor": "Pyramid decimation ratio, greater than 1.",
+      "nlevels": "The number of pyramid levels.",
+      "edgeThreshold": "This is size of the border where the features are not detected.",
+      "firstLevel": "The level of pyramid to put source image to.",
+      "WTA_K": "The number of points that produce each element of the oriented BRIEF descriptor.",
+      "scoreType": "The default HARRIS_SCORE means that Harris algorithm is used to rank features (the score is written to KeyPoint::score and is used to retain best nfeatures features); FAST_SCORE is alternative value of the parameter that produces slightly less stable…",
+      "patchSize": "size of the patch used by the oriented BRIEF descriptor.",
+      "fastThreshold": "the fast threshold"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.ORB",
+    "example": "import cv2\nprint(type(cv2.ORB.create()).__name__)"
+  },
+  "ORB.defaultNorm": {
+    "signature": "ORB.defaultNorm()",
+    "description": "Default norm for ORB.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.defaultNorm())"
+  },
+  "ORB.descriptorSize": {
+    "signature": "ORB.descriptorSize()",
+    "description": "Descriptor size for ORB.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.descriptorSize())"
+  },
+  "ORB.descriptorType": {
+    "signature": "ORB.descriptorType()",
+    "description": "Descriptor type for ORB.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.descriptorType())"
+  },
+  "ORB.detect": {
+    "signature": "ORB.detect(image, mask=...)",
+    "description": "Detects keypoints in an image (first variant) or image set (second variant).",
+    "returns": "Sequence[KeyPoint]",
+    "parameters": {
+      "image": "Image.",
+      "mask": "Mask specifying where to look for keypoints (optional).",
+      "images": "Image set.",
+      "masks": "Masks for each input image specifying where to look for keypoints (optional)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.tile(img, (24, 24))\nobj = cv2.ORB_create()\nprint(len(obj.detect(img, None)))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nimg = np.tile(img, (24, 24))\nobj = cv2.ORB_create()\nprint(len(obj.detect(img, None)))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "ORB.detectAndCompute": {
+    "signature": "ORB.detectAndCompute(image, mask, descriptors=..., useProvidedKeypoints=...)",
+    "description": "Detects keypoints and computes the descriptors",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image (ndarray).",
+      "mask": "Mask (ndarray | None).",
+      "descriptors": "Descriptors (ndarray | None).",
+      "useProvidedKeypoints": "Use provided keypoints (bool)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.tile(img, (24, 24))\nobj = cv2.ORB_create()\nprint(len(obj.detectAndCompute(img, None)[0]))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nimg = np.tile(img, (24, 24))\nobj = cv2.ORB_create()\nprint(len(obj.detectAndCompute(img, None)[0]))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "ORB.empty": {
+    "signature": "ORB.empty()",
+    "description": "Empty for ORB.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.empty())"
+  },
+  "ORB.getDefaultName": {
+    "signature": "ORB.getDefaultName()",
+    "description": "Returns the default name.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getDefaultName())"
+  },
+  "ORB.getEdgeThreshold": {
+    "signature": "ORB.getEdgeThreshold()",
+    "description": "Returns the edge threshold.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getEdgeThreshold())"
+  },
+  "ORB.getFastThreshold": {
+    "signature": "ORB.getFastThreshold()",
+    "description": "Returns the fast threshold.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getFastThreshold())"
+  },
+  "ORB.getFirstLevel": {
+    "signature": "ORB.getFirstLevel()",
+    "description": "Returns the first level.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getFirstLevel())"
+  },
+  "ORB.getMaxFeatures": {
+    "signature": "ORB.getMaxFeatures()",
+    "description": "Returns the max features.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getMaxFeatures())"
+  },
+  "ORB.getNLevels": {
+    "signature": "ORB.getNLevels()",
+    "description": "Returns the nlevels.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getNLevels())"
+  },
+  "ORB.getPatchSize": {
+    "signature": "ORB.getPatchSize()",
+    "description": "Returns the patch size.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getPatchSize())"
+  },
+  "ORB.getScaleFactor": {
+    "signature": "ORB.getScaleFactor()",
+    "description": "Returns the scale factor.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getScaleFactor())"
+  },
+  "ORB.getScoreType": {
+    "signature": "ORB.getScoreType()",
+    "description": "Returns the score type.",
+    "returns": "ORB_ScoreType",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getScoreType())"
+  },
+  "ORB.getWTA_K": {
+    "signature": "ORB.getWTA_K()",
+    "description": "Returns the wta k.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.ORB_create()\nprint(obj.getWTA_K())"
+  },
+  "ORB.read": {
+    "signature": "ORB.read(fileName)",
+    "description": "Read for ORB.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "arg1": "Arg1 (FileNode)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.read) or 'ORB.read(fileName) -> None')"
+  },
+  "ORB.save": {
+    "signature": "ORB.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.save) or 'ORB.save(filename) -> None')"
+  },
+  "ORB.setEdgeThreshold": {
+    "signature": "ORB.setEdgeThreshold(edgeThreshold)",
+    "description": "Sets the edge threshold.",
+    "returns": "None",
+    "parameters": {
+      "edgeThreshold": "Edge threshold (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.setEdgeThreshold) or 'ORB.setEdgeThreshold(edgeThreshold) -> None')"
+  },
+  "ORB.setFastThreshold": {
+    "signature": "ORB.setFastThreshold(fastThreshold)",
+    "description": "Sets the fast threshold.",
+    "returns": "None",
+    "parameters": {
+      "fastThreshold": "Fast threshold (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.setFastThreshold) or 'ORB.setFastThreshold(fastThreshold) -> None')"
+  },
+  "ORB.setFirstLevel": {
+    "signature": "ORB.setFirstLevel(firstLevel)",
+    "description": "Sets the first level.",
+    "returns": "None",
+    "parameters": {
+      "firstLevel": "First level (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.setFirstLevel) or 'ORB.setFirstLevel(firstLevel) -> None')"
+  },
+  "ORB.setMaxFeatures": {
+    "signature": "ORB.setMaxFeatures(maxFeatures)",
+    "description": "Sets the max features.",
+    "returns": "None",
+    "parameters": {
+      "maxFeatures": "Max features (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.setMaxFeatures) or 'ORB.setMaxFeatures(maxFeatures) -> None')"
+  },
+  "ORB.setNLevels": {
+    "signature": "ORB.setNLevels(nlevels)",
+    "description": "Sets the nlevels.",
+    "returns": "None",
+    "parameters": {
+      "nlevels": "Nlevels (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.setNLevels) or 'ORB.setNLevels(nlevels) -> None')"
+  },
+  "ORB.setPatchSize": {
+    "signature": "ORB.setPatchSize(patchSize)",
+    "description": "Sets the patch size.",
+    "returns": "None",
+    "parameters": {
+      "patchSize": "Patch size (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.setPatchSize) or 'ORB.setPatchSize(patchSize) -> None')"
+  },
+  "ORB.setScaleFactor": {
+    "signature": "ORB.setScaleFactor(scaleFactor)",
+    "description": "Sets the scale factor.",
+    "returns": "None",
+    "parameters": {
+      "scaleFactor": "Scale factor (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.setScaleFactor) or 'ORB.setScaleFactor(scaleFactor) -> None')"
+  },
+  "ORB.setScoreType": {
+    "signature": "ORB.setScoreType(scoreType)",
+    "description": "Sets the score type.",
+    "returns": "None",
+    "parameters": {
+      "scoreType": "Score type (ORB_ScoreType)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.setScoreType) or 'ORB.setScoreType(scoreType) -> None')"
+  },
+  "ORB.setWTA_K": {
+    "signature": "ORB.setWTA_K(wta_k)",
+    "description": "Sets the wta k.",
+    "returns": "None",
+    "parameters": {
+      "wta_k": "Wta k (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.setWTA_K) or 'ORB.setWTA_K(wta_k) -> None')"
+  },
+  "ORB.write": {
+    "signature": "ORB.write(fileName)",
+    "description": "Write for ORB.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ORB.write) or 'ORB.write(fileName) -> None')"
+  },
+  "Octree.KNNSearch": {
+    "signature": "Octree.KNNSearch(query, K, points=..., squareDists=...)",
+    "description": "K Nearest Neighbor Search in Octree.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "query": "Query point.",
+      "K": "amount of nearest neighbors to find",
+      "points": "Point output.",
+      "squareDists": "Dist output.",
+      "colors": "Color output."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.KNNSearch) or 'Octree.KNNSearch(query, K, points=..., squareDists=...) -> tuple[ndarray, ndarray]')"
+  },
+  "Octree.clear": {
+    "signature": "Octree.clear()",
+    "description": "Reset all octree parameter.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.clear) or 'Octree.clear() -> None')"
+  },
+  "Octree.createWithDepth": {
+    "signature": "Octree.createWithDepth(maxDepth, size, origin=..., withColors=...)",
+    "description": "Creates an empty Octree with given maximum depth",
+    "returns": "Octree",
+    "parameters": {
+      "maxDepth": "Max depth of the octree",
+      "size": "bounding box size for the Octree",
+      "origin": "Initial center coordinate",
+      "withColors": "Whether to keep per-point colors or not",
+      "pointCloud": "point cloud data, should be 3-channel float array",
+      "colors": "color attribute of point cloud in the same 3-channel float format"
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.Octree",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.createWithDepth) or 'Octree.createWithDepth(maxDepth, size, origin=..., withColors=...) -> Octree')"
+  },
+  "Octree.createWithResolution": {
+    "signature": "Octree.createWithResolution(resolution, size, origin=..., withColors=...)",
+    "description": "Creates an empty Octree with given resolution",
+    "returns": "Octree",
+    "parameters": {
+      "resolution": "The size of the octree leaf node",
+      "size": "bounding box size for the Octree",
+      "origin": "Initial center coordinate",
+      "withColors": "Whether to keep per-point colors or not",
+      "pointCloud": "point cloud data, should be 3-channel float array",
+      "colors": "color attribute of point cloud in the same 3-channel float format"
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.Octree",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.createWithResolution) or 'Octree.createWithResolution(resolution, size, origin=..., withColors=...) -> Octree')"
+  },
+  "Octree.deletePoint": {
+    "signature": "Octree.deletePoint(point)",
+    "description": "Delete a given point from the Octree.",
+    "returns": "bool",
+    "parameters": {
+      "point": "The point coordinates, comparison is epsilon-based"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.deletePoint) or 'Octree.deletePoint(point) -> bool')"
+  },
+  "Octree.empty": {
+    "signature": "Octree.empty()",
+    "description": "Empty for Octree.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.empty) or 'Octree.empty() -> bool')"
+  },
+  "Octree.getPointCloudByOctree": {
+    "signature": "Octree.getPointCloudByOctree(restoredPointCloud=..., restoredColor=...)",
+    "description": "restore point cloud data from Octree.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "restoredPointCloud": "The output point cloud data, can be replaced by noArray() if not needed",
+      "restoredColor": "The color attribute of point cloud data, can be omitted if not needed"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.getPointCloudByOctree) or 'Octree.getPointCloudByOctree(restoredPointCloud=..., restoredColor=...) -> tuple[ndarray, ndarray]')"
+  },
+  "Octree.insertPoint": {
+    "signature": "Octree.insertPoint(point, color=...)",
+    "description": "Insert a point data with color to a OctreeNode.",
+    "returns": "bool",
+    "parameters": {
+      "point": "The point data in Point3f format.",
+      "color": "The color attribute of point in Point3f format."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.insertPoint) or 'Octree.insertPoint(point, color=...) -> bool')"
+  },
+  "Octree.isPointInBound": {
+    "signature": "Octree.isPointInBound(point)",
+    "description": "Determine whether the point is within the space range of the specific cube.",
+    "returns": "bool",
+    "parameters": {
+      "point": "The point coordinates."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.isPointInBound) or 'Octree.isPointInBound(point) -> bool')"
+  },
+  "Octree.radiusNNSearch": {
+    "signature": "Octree.radiusNNSearch(query, radius, points=..., squareDists=...)",
+    "description": "Radius Nearest Neighbor Search in Octree.",
+    "returns": "tuple[int, ndarray, ndarray]",
+    "parameters": {
+      "query": "Query point.",
+      "radius": "Retrieved radius value.",
+      "points": "Point output.",
+      "squareDists": "Dist output.",
+      "colors": "Color output."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Octree.radiusNNSearch) or 'Octree.radiusNNSearch(query, radius, points=..., squareDists=...) -> tuple[int, ndarray, ndarray]')"
+  },
+  "Odometry.compute": {
+    "signature": "Odometry.compute(srcFrame, dstFrame, Rt=...)",
+    "description": "Compute Rigid Transformation between two frames so that Rt src = dst",
+    "returns": "tuple[bool, ndarray]",
+    "parameters": {
+      "srcFrame": "src frame (\"original\" image)",
+      "dstFrame": "dst frame (\"rotated\" image)",
+      "Rt": "Rigid transformation, which will be calculated, in form: { R_11 R_12 R_13 t_1 R_21 R_22 R_23 t_2 R_31 R_32 R_33 t_3 0 0 0 1 }",
+      "srcDepth": "source depth (\"original\" image)",
+      "dstDepth": "destination depth (\"rotated\" image)",
+      "srcRGB": "source RGB",
+      "dstRGB": "destination RGB"
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Odometry.compute) or 'Odometry.compute(srcFrame, dstFrame, Rt=...) -> tuple[bool, ndarray]')"
+  },
+  "Odometry.getNormalsComputer": {
+    "signature": "Odometry.getNormalsComputer()",
+    "description": "Get the normals computer object used for normals calculation (if presented).",
+    "returns": "RgbdNormals",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.RgbdNormals",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Odometry.getNormalsComputer) or 'Odometry.getNormalsComputer() -> RgbdNormals')"
+  },
+  "Odometry.prepareFrame": {
+    "signature": "Odometry.prepareFrame(frame)",
+    "description": "Prepare frame for odometry calculation",
+    "returns": "None",
+    "parameters": {
+      "frame": "odometry prepare this frame as src frame and dst frame simultaneously"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Odometry.prepareFrame) or 'Odometry.prepareFrame(frame) -> None')"
+  },
+  "Odometry.prepareFrames": {
+    "signature": "Odometry.prepareFrames(srcFrame, dstFrame)",
+    "description": "Prepare frame for odometry calculation",
+    "returns": "None",
+    "parameters": {
+      "srcFrame": "frame will be prepared as src frame (\"original\" image)",
+      "dstFrame": "frame will be prepared as dsr frame (\"rotated\" image)"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Odometry.prepareFrames) or 'Odometry.prepareFrames(srcFrame, dstFrame) -> None')"
+  },
+  "OdometryFrame.getDepth": {
+    "signature": "OdometryFrame.getDepth(depth=...)",
+    "description": "Get the original user-provided depth image",
+    "returns": "ndarray",
+    "parameters": {
+      "depth": "Output image"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometryFrame.getDepth) or 'OdometryFrame.getDepth(depth=...) -> ndarray')"
+  },
+  "OdometryFrame.getGrayImage": {
+    "signature": "OdometryFrame.getGrayImage(image=...)",
+    "description": "Get the gray image generated from the user-provided BGR/Gray image",
+    "returns": "ndarray",
+    "parameters": {
+      "image": "Output image"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometryFrame.getGrayImage) or 'OdometryFrame.getGrayImage(image=...) -> ndarray')"
+  },
+  "OdometryFrame.getImage": {
+    "signature": "OdometryFrame.getImage(image=...)",
+    "description": "Get the original user-provided BGR/Gray image",
+    "returns": "ndarray",
+    "parameters": {
+      "image": "Output image"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometryFrame.getImage) or 'OdometryFrame.getImage(image=...) -> ndarray')"
+  },
+  "OdometryFrame.getMask": {
+    "signature": "OdometryFrame.getMask(mask=...)",
+    "description": "Get the valid pixels mask generated for the ICP calculations intersected with the user-provided mask",
+    "returns": "ndarray",
+    "parameters": {
+      "mask": "Output image"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometryFrame.getMask) or 'OdometryFrame.getMask(mask=...) -> ndarray')"
+  },
+  "OdometryFrame.getNormals": {
+    "signature": "OdometryFrame.getNormals(normals=...)",
+    "description": "Get the normals image either generated for the ICP calculations or user-provided",
+    "returns": "ndarray",
+    "parameters": {
+      "normals": "Output image"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometryFrame.getNormals) or 'OdometryFrame.getNormals(normals=...) -> ndarray')"
+  },
+  "OdometryFrame.getProcessedDepth": {
+    "signature": "OdometryFrame.getProcessedDepth(depth=...)",
+    "description": "Get the depth image generated from the user-provided one after conversion, rescale or filtering for ICP algorithm needs",
+    "returns": "ndarray",
+    "parameters": {
+      "depth": "Output image"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometryFrame.getProcessedDepth) or 'OdometryFrame.getProcessedDepth(depth=...) -> ndarray')"
+  },
+  "OdometryFrame.getPyramidAt": {
+    "signature": "OdometryFrame.getPyramidAt(pyrType, level, img=...)",
+    "description": "Get the image generated for the ICP calculations from one of the pyramids specified by pyrType.",
+    "returns": "ndarray",
+    "parameters": {
+      "pyrType": "Type of pyramid",
+      "level": "Level in the pyramid",
+      "img": "Output image"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometryFrame.getPyramidAt) or 'OdometryFrame.getPyramidAt(pyrType, level, img=...) -> ndarray')"
+  },
+  "OdometryFrame.getPyramidLevels": {
+    "signature": "OdometryFrame.getPyramidLevels()",
+    "description": "Get the amount of levels in pyramids (all of them if not empty should have the same number of levels) or 0 if no pyramids were prepared yet",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometryFrame.getPyramidLevels) or 'OdometryFrame.getPyramidLevels() -> int')"
+  },
+  "OdometrySettings.getAngleThreshold": {
+    "signature": "OdometrySettings.getAngleThreshold()",
+    "description": "Returns the angle threshold.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getAngleThreshold) or 'OdometrySettings.getAngleThreshold() -> float')"
+  },
+  "OdometrySettings.getCameraMatrix": {
+    "signature": "OdometrySettings.getCameraMatrix(val=...)",
+    "description": "Returns the camera matrix.",
+    "returns": "ndarray",
+    "parameters": {
+      "val": "Val (ndarray | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getCameraMatrix) or 'OdometrySettings.getCameraMatrix(val=...) -> ndarray')"
+  },
+  "OdometrySettings.getIterCounts": {
+    "signature": "OdometrySettings.getIterCounts(val=...)",
+    "description": "Returns the iter counts.",
+    "returns": "ndarray",
+    "parameters": {
+      "val": "Val (ndarray | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getIterCounts) or 'OdometrySettings.getIterCounts(val=...) -> ndarray')"
+  },
+  "OdometrySettings.getMaxDepth": {
+    "signature": "OdometrySettings.getMaxDepth()",
+    "description": "Returns the max depth.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getMaxDepth) or 'OdometrySettings.getMaxDepth() -> float')"
+  },
+  "OdometrySettings.getMaxDepthDiff": {
+    "signature": "OdometrySettings.getMaxDepthDiff()",
+    "description": "Returns the max depth diff.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getMaxDepthDiff) or 'OdometrySettings.getMaxDepthDiff() -> float')"
+  },
+  "OdometrySettings.getMaxPointsPart": {
+    "signature": "OdometrySettings.getMaxPointsPart()",
+    "description": "Returns the max points part.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getMaxPointsPart) or 'OdometrySettings.getMaxPointsPart() -> float')"
+  },
+  "OdometrySettings.getMaxRotation": {
+    "signature": "OdometrySettings.getMaxRotation()",
+    "description": "Returns the max rotation.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getMaxRotation) or 'OdometrySettings.getMaxRotation() -> float')"
+  },
+  "OdometrySettings.getMaxTranslation": {
+    "signature": "OdometrySettings.getMaxTranslation()",
+    "description": "Returns the max translation.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getMaxTranslation) or 'OdometrySettings.getMaxTranslation() -> float')"
+  },
+  "OdometrySettings.getMinDepth": {
+    "signature": "OdometrySettings.getMinDepth()",
+    "description": "Returns the min depth.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getMinDepth) or 'OdometrySettings.getMinDepth() -> float')"
+  },
+  "OdometrySettings.getMinGradientMagnitude": {
+    "signature": "OdometrySettings.getMinGradientMagnitude()",
+    "description": "Returns the min gradient magnitude.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getMinGradientMagnitude) or 'OdometrySettings.getMinGradientMagnitude() -> float')"
+  },
+  "OdometrySettings.getMinGradientMagnitudes": {
+    "signature": "OdometrySettings.getMinGradientMagnitudes(val=...)",
+    "description": "Returns the min gradient magnitudes.",
+    "returns": "ndarray",
+    "parameters": {
+      "val": "Val (ndarray | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getMinGradientMagnitudes) or 'OdometrySettings.getMinGradientMagnitudes(val=...) -> ndarray')"
+  },
+  "OdometrySettings.getNormalDiffThreshold": {
+    "signature": "OdometrySettings.getNormalDiffThreshold()",
+    "description": "Returns the normal diff threshold.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getNormalDiffThreshold) or 'OdometrySettings.getNormalDiffThreshold() -> float')"
+  },
+  "OdometrySettings.getNormalMethod": {
+    "signature": "OdometrySettings.getNormalMethod()",
+    "description": "Returns the normal method.",
+    "returns": "RgbdNormals_RgbdNormalsMethod",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getNormalMethod) or 'OdometrySettings.getNormalMethod() -> RgbdNormals_RgbdNormalsMethod')"
+  },
+  "OdometrySettings.getNormalWinSize": {
+    "signature": "OdometrySettings.getNormalWinSize()",
+    "description": "Returns the normal win size.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getNormalWinSize) or 'OdometrySettings.getNormalWinSize() -> int')"
+  },
+  "OdometrySettings.getSobelScale": {
+    "signature": "OdometrySettings.getSobelScale()",
+    "description": "Returns the sobel scale.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getSobelScale) or 'OdometrySettings.getSobelScale() -> float')"
+  },
+  "OdometrySettings.getSobelSize": {
+    "signature": "OdometrySettings.getSobelSize()",
+    "description": "Returns the sobel size.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.getSobelSize) or 'OdometrySettings.getSobelSize() -> int')"
+  },
+  "OdometrySettings.setAngleThreshold": {
+    "signature": "OdometrySettings.setAngleThreshold(val)",
+    "description": "Sets the angle threshold.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setAngleThreshold) or 'OdometrySettings.setAngleThreshold(val) -> None')"
+  },
+  "OdometrySettings.setCameraMatrix": {
+    "signature": "OdometrySettings.setCameraMatrix(val)",
+    "description": "Sets the camera matrix.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (ndarray)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setCameraMatrix) or 'OdometrySettings.setCameraMatrix(val) -> None')"
+  },
+  "OdometrySettings.setIterCounts": {
+    "signature": "OdometrySettings.setIterCounts(val)",
+    "description": "Sets the iter counts.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (ndarray)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setIterCounts) or 'OdometrySettings.setIterCounts(val) -> None')"
+  },
+  "OdometrySettings.setMaxDepth": {
+    "signature": "OdometrySettings.setMaxDepth(val)",
+    "description": "Sets the max depth.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setMaxDepth) or 'OdometrySettings.setMaxDepth(val) -> None')"
+  },
+  "OdometrySettings.setMaxDepthDiff": {
+    "signature": "OdometrySettings.setMaxDepthDiff(val)",
+    "description": "Sets the max depth diff.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setMaxDepthDiff) or 'OdometrySettings.setMaxDepthDiff(val) -> None')"
+  },
+  "OdometrySettings.setMaxPointsPart": {
+    "signature": "OdometrySettings.setMaxPointsPart(val)",
+    "description": "Sets the max points part.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setMaxPointsPart) or 'OdometrySettings.setMaxPointsPart(val) -> None')"
+  },
+  "OdometrySettings.setMaxRotation": {
+    "signature": "OdometrySettings.setMaxRotation(val)",
+    "description": "Sets the max rotation.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setMaxRotation) or 'OdometrySettings.setMaxRotation(val) -> None')"
+  },
+  "OdometrySettings.setMaxTranslation": {
+    "signature": "OdometrySettings.setMaxTranslation(val)",
+    "description": "Sets the max translation.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setMaxTranslation) or 'OdometrySettings.setMaxTranslation(val) -> None')"
+  },
+  "OdometrySettings.setMinDepth": {
+    "signature": "OdometrySettings.setMinDepth(val)",
+    "description": "Sets the min depth.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setMinDepth) or 'OdometrySettings.setMinDepth(val) -> None')"
+  },
+  "OdometrySettings.setMinGradientMagnitude": {
+    "signature": "OdometrySettings.setMinGradientMagnitude(val)",
+    "description": "Sets the min gradient magnitude.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setMinGradientMagnitude) or 'OdometrySettings.setMinGradientMagnitude(val) -> None')"
+  },
+  "OdometrySettings.setMinGradientMagnitudes": {
+    "signature": "OdometrySettings.setMinGradientMagnitudes(val)",
+    "description": "Sets the min gradient magnitudes.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (ndarray)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setMinGradientMagnitudes) or 'OdometrySettings.setMinGradientMagnitudes(val) -> None')"
+  },
+  "OdometrySettings.setNormalDiffThreshold": {
+    "signature": "OdometrySettings.setNormalDiffThreshold(val)",
+    "description": "Sets the normal diff threshold.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setNormalDiffThreshold) or 'OdometrySettings.setNormalDiffThreshold(val) -> None')"
+  },
+  "OdometrySettings.setNormalMethod": {
+    "signature": "OdometrySettings.setNormalMethod(nm)",
+    "description": "Sets the normal method.",
+    "returns": "None",
+    "parameters": {
+      "nm": "Nm (RgbdNormals_RgbdNormalsMethod)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setNormalMethod) or 'OdometrySettings.setNormalMethod(nm) -> None')"
+  },
+  "OdometrySettings.setNormalWinSize": {
+    "signature": "OdometrySettings.setNormalWinSize(val)",
+    "description": "Sets the normal win size.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setNormalWinSize) or 'OdometrySettings.setNormalWinSize(val) -> None')"
+  },
+  "OdometrySettings.setSobelScale": {
+    "signature": "OdometrySettings.setSobelScale(val)",
+    "description": "Sets the sobel scale.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setSobelScale) or 'OdometrySettings.setSobelScale(val) -> None')"
+  },
+  "OdometrySettings.setSobelSize": {
+    "signature": "OdometrySettings.setSobelSize(val)",
+    "description": "Sets the sobel size.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.OdometrySettings.setSobelSize) or 'OdometrySettings.setSobelSize(val) -> None')"
+  }
+}

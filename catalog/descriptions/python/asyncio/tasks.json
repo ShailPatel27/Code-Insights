@@ -1,0 +1,1013 @@
+{
+  "iscoroutinefunction": {
+    "signature": "iscoroutinefunction(func)",
+    "description": "Return True if func is a decorated coroutine function.",
+    "returns": "bool",
+    "parameters": {
+      "func": "Callable to invoke."
+    },
+    "note": "Deprecated in Python 3.14. Use inspect.iscoroutinefunction in new code.",
+    "resultType": "bool",
+    "example": "import asyncio\nif hasattr(asyncio, \"iscoroutinefunction\"):\n    async def main():\n        print(asyncio.iscoroutinefunction(asyncio.sleep))\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")"
+  },
+  "iscoroutine": {
+    "signature": "iscoroutine(obj)",
+    "description": "Return True if obj is a coroutine object.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "Object to check."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    job = asyncio.sleep(0, result={{value}})\n    print(asyncio.iscoroutine(job))\n    await job\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    job = asyncio.sleep(0, result=42)\n    print(asyncio.iscoroutine(job))\n    await job\n\nasyncio.run(main())"
+  },
+  "Task": {
+    "signature": "Task(coro, *, loop=None, name=None, context=None, eager_start=False)",
+    "description": "Schedule a coroutine on an event loop and expose its progress as a future.",
+    "returns": "Task",
+    "parameters": {
+      "coro": "Coroutine or awaitable to run.",
+      "loop": "Event loop that owns this operation.",
+      "name": "Task label used in diagnostics.",
+      "context": "Execution context for the callback or coroutine.",
+      "eager_start": "Start running the coroutine during task creation when supported."
+    },
+    "note": "Prefer create_task for scheduling a coroutine. Keep a reference until it finishes.",
+    "resultType": "asyncio.Task",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    job = asyncio.Task(asyncio.sleep(0, result={{value}}))\n    print(await job)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    job = asyncio.Task(asyncio.sleep(0, result=42))\n    print(await job)\n\nasyncio.run(main())"
+  },
+  "Task.add_done_callback": {
+    "signature": "Task.add_done_callback(callback, *, context=None)",
+    "description": "Add a callback to be run when the future becomes done.",
+    "returns": "None",
+    "parameters": {
+      "callback": "Callable to invoke.",
+      "context": "Execution context for the callback or coroutine."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    task.add_done_callback(print)\n    print(task.remove_done_callback(print))\n    await task\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    task.add_done_callback(print)\n    print(task.remove_done_callback(print))\n    await task\n\nasyncio.run(main())"
+  },
+  "Task.cancel": {
+    "signature": "Task.cancel(msg=None)",
+    "description": "Request that this task cancel itself.",
+    "returns": "bool",
+    "parameters": {
+      "msg": "Message describing the failure or cancellation."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    task.cancel()\n    await asyncio.gather(task, return_exceptions=True)\n    print(task.cancelled())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    task.cancel()\n    await asyncio.gather(task, return_exceptions=True)\n    print(task.cancelled())\n\nasyncio.run(main())"
+  },
+  "Task.cancelled": {
+    "signature": "Task.cancelled()",
+    "description": "Return True if the future was cancelled.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    task.cancel()\n    await asyncio.gather(task, return_exceptions=True)\n    print(task.cancelled())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    task.cancel()\n    await asyncio.gather(task, return_exceptions=True)\n    print(task.cancelled())\n\nasyncio.run(main())"
+  },
+  "Task.cancelling": {
+    "signature": "Task.cancelling()",
+    "description": "Return the count of the task's cancellation requests.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "int",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    task.cancel()\n    await asyncio.gather(task, return_exceptions=True)\n    print(task.cancelling())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    task.cancel()\n    await asyncio.gather(task, return_exceptions=True)\n    print(task.cancelling())\n\nasyncio.run(main())"
+  },
+  "Task.done": {
+    "signature": "Task.done()",
+    "description": "Return True if the future is done.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    await task\n    print(task.done())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    await task\n    print(task.done())\n\nasyncio.run(main())"
+  },
+  "Task.exception": {
+    "signature": "Task.exception()",
+    "description": "Return the exception that was set on this future.",
+    "returns": "Exception or None",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    await task\n    print(task.exception())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    await task\n    print(task.exception())\n\nasyncio.run(main())"
+  },
+  "Task.get_context": {
+    "signature": "Task.get_context()",
+    "description": "Read the context variables associated with this object.",
+    "returns": "contextvars.Context",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "playground": {
+      "template": "import asyncio\nif hasattr(asyncio.Task, \"get_context\"):\n    async def main():\n        task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n        print(task.get_context())\n        await task\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nif hasattr(asyncio.Task, \"get_context\"):\n    async def main():\n        task = asyncio.create_task(asyncio.sleep(0, result=42))\n        print(task.get_context())\n        await task\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")"
+  },
+  "Task.get_coro": {
+    "signature": "Task.get_coro()",
+    "description": "Retrieve the coroutine wrapped by the task.",
+    "returns": "Coroutine or None",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    print(task.get_coro())\n    await task\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    print(task.get_coro())\n    await task\n\nasyncio.run(main())"
+  },
+  "Task.get_loop": {
+    "signature": "Task.get_loop()",
+    "description": "Return the event loop the Future is bound to.",
+    "returns": "AbstractEventLoop",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "asyncio.AbstractEventLoop",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    print(task.get_loop())\n    await task\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    print(task.get_loop())\n    await task\n\nasyncio.run(main())"
+  },
+  "Task.get_name": {
+    "signature": "Task.get_name()",
+    "description": "Read the task label used in diagnostics.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "str",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    print(task.get_name())\n    await task\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    print(task.get_name())\n    await task\n\nasyncio.run(main())"
+  },
+  "Task.get_stack": {
+    "signature": "Task.get_stack(*, limit=None)",
+    "description": "Return the list of stack frames for this task's coroutine.",
+    "returns": "list",
+    "parameters": {
+      "limit": "Buffer limit in bytes or maximum number of frames to include."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "list",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    print(task.get_stack())\n    await task\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    print(task.get_stack())\n    await task\n\nasyncio.run(main())"
+  },
+  "Task.print_stack": {
+    "signature": "Task.print_stack(*, limit=None, file=None)",
+    "description": "Print the stack or traceback for this task's coroutine.",
+    "returns": "None",
+    "parameters": {
+      "limit": "Buffer limit in bytes or maximum number of frames to include.",
+      "file": "File object used for input or output."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    import sys\n    task.print_stack(file=sys.stdout)\n    await task\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    import sys\n    task.print_stack(file=sys.stdout)\n    await task\n\nasyncio.run(main())"
+  },
+  "Task.remove_done_callback": {
+    "signature": "Task.remove_done_callback(fn, /)",
+    "description": "Remove all instances of a callback from the \"call when done\" list.",
+    "returns": "int",
+    "parameters": {
+      "fn": "Callable to invoke."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "int",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    task.add_done_callback(print)\n    print(task.remove_done_callback(print))\n    await task\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    task.add_done_callback(print)\n    print(task.remove_done_callback(print))\n    await task\n\nasyncio.run(main())"
+  },
+  "Task.result": {
+    "signature": "Task.result()",
+    "description": "Return the result this future represents.",
+    "returns": "Stored result",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    await task\n    print(task.result())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    await task\n    print(task.result())\n\nasyncio.run(main())"
+  },
+  "Task.set_exception": {
+    "signature": "Task.set_exception(exception, /)",
+    "description": "Reject attempts to supply an exception from outside a task.",
+    "returns": "Raises RuntimeError",
+    "parameters": {
+      "exception": "Exception reporting why the operation failed."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.Task.set_exception) or 'Task.set_exception(exception, /) — Reject attempts to supply an exception from outside a task.')\nexcept AttributeError:\n    print('Task.set_exception(exception, /) — Reject attempts to supply an exception from outside a task.')"
+  },
+  "Task.set_name": {
+    "signature": "Task.set_name(value, /)",
+    "description": "Change the task label used for debugging.",
+    "returns": "None",
+    "parameters": {
+      "value": "Initial number of available permits."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    task.set_name(\"worker\")\n    print(task.get_name())\n    await task\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    task.set_name(\"worker\")\n    print(task.get_name())\n    await task\n\nasyncio.run(main())"
+  },
+  "Task.set_result": {
+    "signature": "Task.set_result(result, /)",
+    "description": "Reject attempts to inject a result into a running task.",
+    "returns": "Raises RuntimeError",
+    "parameters": {
+      "result": "Value delivered when the awaitable completes."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.Task.set_result) or 'Task.set_result(result, /) — Reject attempts to inject a result into a running task.')\nexcept AttributeError:\n    print('Task.set_result(result, /) — Reject attempts to inject a result into a running task.')"
+  },
+  "Task.uncancel": {
+    "signature": "Task.uncancel()",
+    "description": "Decrement the task's count of cancellation requests.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "int",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    task.cancel()\n    await asyncio.gather(task, return_exceptions=True)\n    print(task.uncancel())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    task.cancel()\n    await asyncio.gather(task, return_exceptions=True)\n    print(task.uncancel())\n\nasyncio.run(main())"
+  },
+  "create_task": {
+    "signature": "create_task(coro, *, name=None, context=None, eager_start=None, **kwargs)",
+    "description": "Schedule a coroutine as a task and return a handle to its result.",
+    "returns": "Task",
+    "parameters": {
+      "coro": "Coroutine or awaitable to run.",
+      "name": "Task label used in diagnostics.",
+      "context": "Execution context for the callback or coroutine.",
+      "eager_start": "Start running the coroutine during task creation when supported.",
+      "kwargs": "Additional options passed to the task factory."
+    },
+    "note": "Keep the task alive until completion. The eager_start option requires Python 3.14 or later.",
+    "resultType": "asyncio.Task",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    print(await task)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    print(await task)\n\nasyncio.run(main())"
+  },
+  "FIRST_COMPLETED": {
+    "signature": "FIRST_COMPLETED",
+    "description": "Return as soon as any supplied task finishes or is cancelled.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "str",
+    "attribute": true,
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    done, pending = await asyncio.wait({task}, return_when=asyncio.FIRST_COMPLETED)\n    print(len(done))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    done, pending = await asyncio.wait({task}, return_when=asyncio.FIRST_COMPLETED)\n    print(len(done))\n\nasyncio.run(main())"
+  },
+  "FIRST_EXCEPTION": {
+    "signature": "FIRST_EXCEPTION",
+    "description": "Return on the first failure, or after all tasks if none fail.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "str",
+    "attribute": true,
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    done, pending = await asyncio.wait({task}, return_when=asyncio.FIRST_EXCEPTION)\n    print(len(done))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    done, pending = await asyncio.wait({task}, return_when=asyncio.FIRST_EXCEPTION)\n    print(len(done))\n\nasyncio.run(main())"
+  },
+  "ALL_COMPLETED": {
+    "signature": "ALL_COMPLETED",
+    "description": "Wait until every supplied task has finished or been cancelled.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "str",
+    "attribute": true,
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    done, pending = await asyncio.wait({task}, return_when=asyncio.ALL_COMPLETED)\n    print(len(done))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    done, pending = await asyncio.wait({task}, return_when=asyncio.ALL_COMPLETED)\n    print(len(done))\n\nasyncio.run(main())"
+  },
+  "wait": {
+    "signature": "wait(fs, *, timeout=None, return_when='ALL_COMPLETED')",
+    "description": "Wait for the Futures or Tasks given by fs to complete.",
+    "returns": "Coroutine → Pair of done and pending sets",
+    "parameters": {
+      "fs": "Awaitables to run concurrently. Pass tasks or futures to wait.",
+      "timeout": "Maximum wait in seconds. None disables the deadline.",
+      "return_when": "Completion rule such as FIRST_COMPLETED or ALL_COMPLETED."
+    },
+    "note": "Pass tasks or futures. A timeout leaves unfinished tasks pending.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result={{value}}))\n    done, pending = await asyncio.wait({task})\n    print(len(done), len(pending))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0, result=42))\n    done, pending = await asyncio.wait({task})\n    print(len(done), len(pending))\n\nasyncio.run(main())"
+  },
+  "wait_for": {
+    "signature": "wait_for(fut, timeout)",
+    "description": "Wait for the single Future or coroutine to complete, with timeout.",
+    "returns": "Coroutine → Awaitable result",
+    "parameters": {
+      "fut": "Future or task to observe.",
+      "timeout": "Maximum wait in seconds. None disables the deadline."
+    },
+    "note": "On timeout the underlying operation is cancelled. Cancellation cleanup may take additional time.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    print(await asyncio.wait_for(asyncio.sleep(0, result={{value}}), timeout={{timeout}}))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    print(await asyncio.wait_for(asyncio.sleep(0, result=42), timeout=1))\n\nasyncio.run(main())"
+  },
+  "as_completed": {
+    "signature": "as_completed(fs, *, timeout=None)",
+    "description": "Create an iterator of awaitables or their results in completion order.",
+    "returns": "Iterator of completions",
+    "parameters": {
+      "fs": "Awaitables to run concurrently. Pass tasks or futures to wait.",
+      "timeout": "Maximum wait in seconds. None disables the deadline."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    jobs = [asyncio.sleep(0, result=n) for n in range({{count}})]\n    for job in asyncio.as_completed(jobs):\n        print(await job)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "count",
+          "type": "select",
+          "label": "Count",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    jobs = [asyncio.sleep(0, result=n) for n in range(3)]\n    for job in asyncio.as_completed(jobs):\n        print(await job)\n\nasyncio.run(main())"
+  },
+  "sleep": {
+    "signature": "sleep(delay, result=None)",
+    "description": "Suspend the current task for a delay, then return the requested result.",
+    "returns": "Coroutine → Supplied result or None",
+    "parameters": {
+      "delay": "Nonnegative suspension duration in seconds.",
+      "result": "Value delivered when the awaitable completes."
+    },
+    "note": "A delay of zero lets other ready tasks run without blocking the thread.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    print(await asyncio.sleep({{delay}}, result={{value}}))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "delay",
+          "type": "select",
+          "label": "Seconds",
+          "default": 0,
+          "options": [
+            0,
+            0.01,
+            0.05,
+            0.1
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    print(await asyncio.sleep(0, result=42))\n\nasyncio.run(main())"
+  },
+  "gather": {
+    "signature": "gather(*coros_or_futures, return_exceptions=False)",
+    "description": "Return a future aggregating results from the given coroutines/futures.",
+    "returns": "Future",
+    "parameters": {
+      "coros_or_futures": "Awaitables to run concurrently. Pass tasks or futures to wait.",
+      "return_exceptions": "Collect exceptions as results instead of propagating the first one."
+    },
+    "note": "Results follow input order. By default the first exception propagates while other tasks can continue.",
+    "resultType": "asyncio.Future",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    jobs = [asyncio.sleep(0, result=n * n) for n in range({{count}})]\n    print(await asyncio.gather(*jobs))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "count",
+          "type": "select",
+          "label": "Count",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    jobs = [asyncio.sleep(0, result=n * n) for n in range(3)]\n    print(await asyncio.gather(*jobs))\n\nasyncio.run(main())"
+  },
+  "shield": {
+    "signature": "shield(arg)",
+    "description": "Wait for a future, shielding it from cancellation.",
+    "returns": "Future",
+    "parameters": {
+      "arg": "Argument supplied to the operation."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "asyncio.Future",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    print(await asyncio.shield(asyncio.sleep(0, result={{value}})))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    print(await asyncio.shield(asyncio.sleep(0, result=42)))\n\nasyncio.run(main())"
+  },
+  "run_coroutine_threadsafe": {
+    "signature": "run_coroutine_threadsafe(coro, loop)",
+    "description": "Submit a coroutine object to a given event loop.",
+    "returns": "concurrent.futures.Future",
+    "parameters": {
+      "coro": "Coroutine or awaitable to run.",
+      "loop": "Event loop that owns this operation."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.run_coroutine_threadsafe) or 'run_coroutine_threadsafe(coro, loop) — Submit a coroutine object to a given event loop.')\nexcept AttributeError:\n    print('run_coroutine_threadsafe(coro, loop) — Submit a coroutine object to a given event loop.')"
+  },
+  "current_task": {
+    "signature": "current_task(loop=None)",
+    "description": "Return a currently executed task.",
+    "returns": "Task or None",
+    "parameters": {
+      "loop": "Event loop that owns this operation."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "asyncio.Task",
+    "example": "import asyncio\nasync def main():\n    print(asyncio.current_task())\n\nasyncio.run(main())"
+  },
+  "all_tasks": {
+    "signature": "all_tasks(loop=None)",
+    "description": "Return a set of all tasks for the loop.",
+    "returns": "set",
+    "parameters": {
+      "loop": "Event loop that owns this operation."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "set",
+    "example": "import asyncio\nasync def main():\n    print(asyncio.all_tasks())\n\nasyncio.run(main())"
+  },
+  "create_eager_task_factory": {
+    "signature": "create_eager_task_factory(custom_task_constructor)",
+    "description": "Create a function suitable for use as a task factory on an event-loop.",
+    "returns": "Task factory",
+    "parameters": {
+      "custom_task_constructor": "Callable used to construct a task."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.create_eager_task_factory) or 'create_eager_task_factory(custom_task_constructor) — Create a function suitable for use as a task factory on an event-loop.')\nexcept AttributeError:\n    print('create_eager_task_factory(custom_task_constructor) — Create a function suitable for use as a task factory on an event-loop.')"
+  },
+  "eager_task_factory": {
+    "signature": "eager_task_factory(loop, coro, *, eager_start=True, **kwargs)",
+    "description": "Begin executing a coroutine immediately, scheduling it only if it suspends.",
+    "returns": "Task",
+    "parameters": {
+      "loop": "Event loop that owns this operation.",
+      "coro": "Coroutine or awaitable to run.",
+      "eager_start": "Start running the coroutine during task creation when supported.",
+      "kwargs": "Extra keyword options forwarded to the underlying operation."
+    },
+    "note": "Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "resultType": "asyncio.Task",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.eager_task_factory) or 'eager_task_factory(loop, coro, *, eager_start=True, **kwargs) — Begin executing a coroutine immediately, scheduling it only if it suspends.')\nexcept AttributeError:\n    print('eager_task_factory(loop, coro, *, eager_start=True, **kwargs) — Begin executing a coroutine immediately, scheduling it only if it suspends.')"
+  },
+  "TaskGroup": {
+    "signature": "TaskGroup()",
+    "description": "Run related tasks together and wait for them when the context exits.",
+    "returns": "TaskGroup",
+    "parameters": {},
+    "note": "Available from Python 3.11. An unhandled child failure cancels the remaining tasks.",
+    "resultType": "asyncio.TaskGroup",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    async with asyncio.TaskGroup() as group:\n        job = group.create_task(asyncio.sleep(0, result={{value}}))\n    print(job.result())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    async with asyncio.TaskGroup() as group:\n        job = group.create_task(asyncio.sleep(0, result=42))\n    print(job.result())\n\nasyncio.run(main())"
+  },
+  "TaskGroup.cancel": {
+    "signature": "TaskGroup.cancel()",
+    "description": "Request cancellation of the remaining tasks and exit the group.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Added in Python 3.15. The group cancels unfinished children and exits its context.",
+    "playground": {
+      "template": "import asyncio\nif hasattr(asyncio.TaskGroup, \"cancel\"):\n    async def main():\n        async with asyncio.TaskGroup() as group:\n            job = group.create_task(asyncio.sleep(0, result={{value}}))\n            group.cancel()\n        print(job.cancelled())\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nif hasattr(asyncio.TaskGroup, \"cancel\"):\n    async def main():\n        async with asyncio.TaskGroup() as group:\n            job = group.create_task(asyncio.sleep(0, result=42))\n            group.cancel()\n        print(job.cancelled())\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")"
+  },
+  "TaskGroup.create_task": {
+    "signature": "TaskGroup.create_task(coro, *, name=None, context=None, eager_start=None, **kwargs)",
+    "description": "Create a new task in this group and return it.",
+    "returns": "Task",
+    "parameters": {
+      "coro": "Coroutine or awaitable to run.",
+      "name": "Task label used in diagnostics.",
+      "context": "Execution context for the callback or coroutine.",
+      "eager_start": "Start running the coroutine during task creation when supported.",
+      "kwargs": "Additional options passed to the task factory."
+    },
+    "note": "Keep the task alive until completion. The eager_start option requires Python 3.14 or later.",
+    "resultType": "asyncio.Task",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    async with asyncio.TaskGroup() as group:\n        job = group.create_task(asyncio.sleep(0, result={{value}}))\n    print(job.result())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    async with asyncio.TaskGroup() as group:\n        job = group.create_task(asyncio.sleep(0, result=42))\n    print(job.result())\n\nasyncio.run(main())"
+  },
+  "to_thread": {
+    "signature": "to_thread(func, /, *args, **kwargs)",
+    "description": "Asynchronously run function *func* in a separate thread.",
+    "returns": "Coroutine → Function result",
+    "parameters": {
+      "func": "Callable to invoke.",
+      "args": "Arguments passed to the callable.",
+      "kwargs": "Extra keyword options forwarded to the underlying operation."
+    },
+    "note": "Use this for blocking I/O. Cancelling the await does not stop an already running thread.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    print(await asyncio.to_thread(sum, range({{count}})))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "count",
+          "type": "select",
+          "label": "Count",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    print(await asyncio.to_thread(sum, range(3)))\n\nasyncio.run(main())"
+  },
+  "staggered.staggered_race": {
+    "signature": "staggered.staggered_race(coro_fns, delay, *, loop=None)",
+    "description": "Run coroutines with staggered start times and take the first to finish.",
+    "returns": "Coroutine → Result, winning index and exceptions",
+    "parameters": {
+      "coro_fns": "Callables that produce the competing coroutines.",
+      "delay": "Relative delay in seconds.",
+      "loop": "Event loop that owns this operation."
+    },
+    "note": "Await this call to run it. Keep a reference to scheduled tasks and observe their results or exceptions.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.staggered.staggered_race) or 'staggered.staggered_race(coro_fns, delay, *, loop=None) — Run coroutines with staggered start times and take the first to finish.')\nexcept AttributeError:\n    print('staggered.staggered_race(coro_fns, delay, *, loop=None) — Run coroutines with staggered start times and take the first to finish.')"
+  }
+}

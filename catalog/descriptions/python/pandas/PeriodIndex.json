@@ -1,0 +1,278 @@
+{
+  "PeriodIndex.asfreq": {
+    "signature": "PeriodIndex.asfreq(freq=None, how='E')",
+    "description": "Convert the PeriodIndex to the specified frequency freq.",
+    "returns": "PeriodIndex",
+    "parameters": {
+      "freq": "A frequency.",
+      "how": "Whether the elements should be aligned to the end or start of each period, e.g. January 31st vs. January 1st. Case-insensitive."
+    },
+    "note": "Equivalent to applying pandas.Period.asfreq with the given arguments to each pandas.Period in this PeriodIndex.",
+    "resultType": "pandas.PeriodIndex",
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.asfreq(\"D\"))"
+  },
+  "PeriodIndex.asi8": {
+    "signature": "PeriodIndex.asi8",
+    "description": "Return Integer representation of the values.",
+    "returns": "numpy.ndarray",
+    "parameters": {},
+    "note": "For DatetimeIndex and TimedeltaIndex, the values are the number of time units (determined by the index resolution) since the epoch. For PeriodIndex, the values are ordinals.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.asi8)"
+  },
+  "PeriodIndex.day": {
+    "signature": "PeriodIndex.day",
+    "description": "The days of the period.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the day-of-month component for each period in the index.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.day)"
+  },
+  "PeriodIndex.day_of_week": {
+    "signature": "PeriodIndex.day_of_week",
+    "description": "The day of the week with Monday=0, Sunday=6.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the day-of-week component for each period, following the Python convention where Monday is 0 and Sunday is 6.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.day_of_week)"
+  },
+  "PeriodIndex.day_of_year": {
+    "signature": "PeriodIndex.day_of_year",
+    "description": "The ordinal day of the year.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the day-of-year component for each period, ranging from 1 (January 1st) to 365 or 366 for leap years.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.day_of_year)"
+  },
+  "PeriodIndex.dayofweek": {
+    "signature": "PeriodIndex.dayofweek",
+    "description": "The day of the week with Monday=0, Sunday=6.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.dayofweek)"
+  },
+  "PeriodIndex.dayofyear": {
+    "signature": "PeriodIndex.dayofyear",
+    "description": "The ordinal day of the year.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.dayofyear)"
+  },
+  "PeriodIndex.days_in_month": {
+    "signature": "PeriodIndex.days_in_month",
+    "description": "The number of days in the month.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the total number of days in the month of each period, accounting for leap years.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.days_in_month)"
+  },
+  "PeriodIndex.daysinmonth": {
+    "signature": "PeriodIndex.daysinmonth",
+    "description": "The number of days in the month.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.daysinmonth)"
+  },
+  "PeriodIndex.end_time": {
+    "signature": "PeriodIndex.end_time",
+    "description": "Get the Timestamp for the end of the period.",
+    "returns": "DatetimeIndex",
+    "parameters": {},
+    "note": "Returns a DatetimeIndex with the last possible moment within each period in the index (e.g. 23:59:59.999999 for a daily period).",
+    "attribute": true,
+    "resultType": "pandas.DatetimeIndex",
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.end_time)"
+  },
+  "PeriodIndex.freq": {
+    "signature": "PeriodIndex.freq",
+    "description": "Return the frequency object if it is set, otherwise None.",
+    "returns": "frequency or None",
+    "parameters": {},
+    "note": "To learn more about the frequency strings, please see this link<timeseries.offset_aliases>.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.freq)"
+  },
+  "PeriodIndex.freqstr": {
+    "signature": "PeriodIndex.freqstr",
+    "description": "Return the frequency object as a string if it's set, otherwise None.",
+    "returns": "str",
+    "parameters": {},
+    "note": "This property returns a string representation of the frequency (e.g., 'D' for daily, 'h' for hourly) when one has been set on the index, either explicitly or via inference.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.freqstr)"
+  },
+  "PeriodIndex.from_fields": {
+    "signature": "PeriodIndex.from_fields(*, year=None, quarter=None, month=None, day=None, hour=None, minute=None, second=None, freq=None)",
+    "description": "Construct a PeriodIndex from fields (year, month, day, etc.).",
+    "returns": "PeriodIndex",
+    "parameters": {
+      "year": "Year for the PeriodIndex.",
+      "quarter": "Quarter for the PeriodIndex.",
+      "month": "Month for the PeriodIndex.",
+      "day": "Day for the PeriodIndex.",
+      "hour": "Hour for the PeriodIndex.",
+      "minute": "Minute for the PeriodIndex.",
+      "second": "Second for the PeriodIndex.",
+      "freq": "One of pandas period strings or corresponding objects."
+    },
+    "note": "Each field (year, quarter, month, day, hour, minute, second) can be specified as a scalar or list-like.",
+    "resultType": "pandas.PeriodIndex",
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.from_fields(year=[2025], month=[1], freq=\"M\"))"
+  },
+  "PeriodIndex.from_ordinals": {
+    "signature": "PeriodIndex.from_ordinals(ordinals, *, freq, name=None)",
+    "description": "Construct a PeriodIndex from ordinals.",
+    "returns": "PeriodIndex",
+    "parameters": {
+      "ordinals": "The period offsets from the proleptic Gregorian epoch.",
+      "freq": "One of pandas period strings or corresponding objects.",
+      "name": "Name of the resulting PeriodIndex."
+    },
+    "note": "Ordinals are integer offsets from the proleptic Gregorian epoch, interpreted according to the given frequency.",
+    "resultType": "pandas.PeriodIndex",
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.from_ordinals([0, 1], freq=\"M\"))"
+  },
+  "PeriodIndex.hour": {
+    "signature": "PeriodIndex.hour",
+    "description": "The hour of the period.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the hour component for each period in the index.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.hour)"
+  },
+  "PeriodIndex.is_leap_year": {
+    "signature": "PeriodIndex.is_leap_year",
+    "description": "Logical indicating if the date belongs to a leap year.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Returns a boolean array where True indicates the period's year is a leap year.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.is_leap_year)"
+  },
+  "PeriodIndex.minute": {
+    "signature": "PeriodIndex.minute",
+    "description": "The minute of the period.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the minute component for each period in the index.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.minute)"
+  },
+  "PeriodIndex.month": {
+    "signature": "PeriodIndex.month",
+    "description": "The month as January=1, December=12.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the month component for each period in the index as an integer, where January is 1 and December is 12.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.month)"
+  },
+  "PeriodIndex.quarter": {
+    "signature": "PeriodIndex.quarter",
+    "description": "The quarter of the date.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the quarter (1 through 4) for each period in the index.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.quarter)"
+  },
+  "PeriodIndex.qyear": {
+    "signature": "PeriodIndex.qyear",
+    "description": "Fiscal year the Period lies in according to its starting-quarter.",
+    "returns": "Index",
+    "parameters": {},
+    "note": "The year and the qyear of the period will be the same if the fiscal and calendar years are the same. When they are not, the fiscal year can be different from the calendar year of the period.",
+    "attribute": true,
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.qyear)"
+  },
+  "PeriodIndex.second": {
+    "signature": "PeriodIndex.second",
+    "description": "The second of the period.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the second component for each period in the index.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.second)"
+  },
+  "PeriodIndex.start_time": {
+    "signature": "PeriodIndex.start_time",
+    "description": "Get the Timestamp for the start of the period.",
+    "returns": "DatetimeIndex",
+    "parameters": {},
+    "note": "Returns a DatetimeIndex with the exact start Timestamp of each period in the index.",
+    "attribute": true,
+    "resultType": "pandas.DatetimeIndex",
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.start_time)"
+  },
+  "PeriodIndex.strftime": {
+    "signature": "PeriodIndex.strftime(date_format)",
+    "description": "Convert to Index using specified date_format.",
+    "returns": "Index",
+    "parameters": {
+      "date_format": "Date format string (e.g. \"%Y-%m-%d\")."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.strftime(\"%Y-%m-%d\"))"
+  },
+  "PeriodIndex.to_timestamp": {
+    "signature": "PeriodIndex.to_timestamp(freq=None, how='start')",
+    "description": "Cast to DatetimeIndex.",
+    "returns": "DatetimeIndex",
+    "parameters": {
+      "freq": "Target frequency. The default is 'D' for week or longer, 's' otherwise.",
+      "how": "Whether to use the start or end of the time period being converted. Case-insensitive."
+    },
+    "note": "If possible, gives microsecond-unit DatetimeIndex. Otherwise gives nanosecond unit.",
+    "resultType": "pandas.DatetimeIndex",
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.to_timestamp())"
+  },
+  "PeriodIndex.week": {
+    "signature": "PeriodIndex.week",
+    "description": "The week ordinal of the year.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the week number (1 through 53) for each period in the index.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.week)"
+  },
+  "PeriodIndex.weekday": {
+    "signature": "PeriodIndex.weekday",
+    "description": "The day of the week with Monday=0, Sunday=6.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.weekday)"
+  },
+  "PeriodIndex.weekofyear": {
+    "signature": "PeriodIndex.weekofyear",
+    "description": "The week ordinal of the year.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the week number (1 through 53) for each period in the index.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.weekofyear)"
+  },
+  "PeriodIndex.year": {
+    "signature": "PeriodIndex.year",
+    "description": "The year of the period.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Returns the year component for each period in the index.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.period_range(\"2025-01\", periods=4, freq=\"M\")\nprint(x.year)"
+  }
+}

@@ -1,0 +1,688 @@
+{
+  "distribute.cluster_resolver.ClusterResolver": {
+    "signature": "distribute.cluster_resolver.ClusterResolver()",
+    "description": "Abstract class for all implementations of ClusterResolvers.",
+    "returns": "distribute.cluster_resolver.ClusterResolver",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "resultType": "tensorflow.distribute.cluster_resolver.ClusterResolver",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.ClusterResolver) or 'distribute.cluster_resolver.ClusterResolver()\\nAbstract class for all implementations of ClusterResolvers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.GCEClusterResolver": {
+    "signature": "distribute.cluster_resolver.GCEClusterResolver(project, zone, instance_group, port, task_type='worker', task_id=0, rpc_layer='grpc', credentials='default', service=None)",
+    "description": "ClusterResolver for Google Compute Engine.",
+    "returns": "distribute.cluster_resolver.GCEClusterResolver",
+    "parameters": {
+      "project": "Project argument for GCEClusterResolver.",
+      "zone": "Zone argument for GCEClusterResolver.",
+      "instance_group": "Instance group argument for GCEClusterResolver.",
+      "port": "Port argument for GCEClusterResolver.",
+      "task_type": "Task type argument for GCEClusterResolver.",
+      "task_id": "Task id argument for GCEClusterResolver.",
+      "rpc_layer": "Rpc layer argument for GCEClusterResolver.",
+      "credentials": "Credentials argument for GCEClusterResolver.",
+      "service": "Service argument for GCEClusterResolver."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "resultType": "tensorflow.distribute.cluster_resolver.GCEClusterResolver",
+    "bases": [
+      "tensorflow.distribute.cluster_resolver.ClusterResolver"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.GCEClusterResolver) or \"distribute.cluster_resolver.GCEClusterResolver(project, zone, instance_group, port, task_type='worker', task_id=0, rpc_layer='grpc', credentials='default', service=None)\\nClusterResolver for Google Compute Engine.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.KubernetesClusterResolver": {
+    "signature": "distribute.cluster_resolver.KubernetesClusterResolver(job_to_label_mapping=None, tf_server_port=8470, rpc_layer='grpc', override_client=None, executable_location=...)",
+    "description": "ClusterResolver for Kubernetes.",
+    "returns": "distribute.cluster_resolver.KubernetesClusterResolver",
+    "parameters": {
+      "job_to_label_mapping": "Job to label mapping argument for KubernetesClusterResolver.",
+      "tf_server_port": "Tf server port argument for KubernetesClusterResolver.",
+      "rpc_layer": "Rpc layer argument for KubernetesClusterResolver.",
+      "override_client": "Override client argument for KubernetesClusterResolver.",
+      "executable_location": "Executable location argument for KubernetesClusterResolver."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "resultType": "tensorflow.distribute.cluster_resolver.KubernetesClusterResolver",
+    "bases": [
+      "tensorflow.distribute.cluster_resolver.ClusterResolver"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.KubernetesClusterResolver) or \"distribute.cluster_resolver.KubernetesClusterResolver(job_to_label_mapping=None, tf_server_port=8470, rpc_layer='grpc', override_client=None, executable_location=...)\\nClusterResolver for Kubernetes.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.KubernetesExecutableLocation": {
+    "signature": "distribute.cluster_resolver.KubernetesExecutableLocation(*values)",
+    "description": "Defines where the executable runs on.",
+    "returns": "distribute.cluster_resolver.KubernetesExecutableLocation",
+    "parameters": {
+      "values": "Values argument for KubernetesExecutableLocation."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "resultType": "tensorflow.distribute.cluster_resolver.KubernetesExecutableLocation",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.KubernetesExecutableLocation) or 'distribute.cluster_resolver.KubernetesExecutableLocation(*values)\\nDefines where the executable runs on.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SimpleClusterResolver": {
+    "signature": "distribute.cluster_resolver.SimpleClusterResolver(cluster_spec, master='', task_type=None, task_id=None, environment='', num_accelerators=None, rpc_layer=None)",
+    "description": "Simple implementation of ClusterResolver that accepts all attributes.",
+    "returns": "distribute.cluster_resolver.SimpleClusterResolver",
+    "parameters": {
+      "cluster_spec": "Cluster spec argument for SimpleClusterResolver.",
+      "master": "Master argument for SimpleClusterResolver.",
+      "task_type": "Task type argument for SimpleClusterResolver.",
+      "task_id": "Task id argument for SimpleClusterResolver.",
+      "environment": "Environment argument for SimpleClusterResolver.",
+      "num_accelerators": "Num accelerators argument for SimpleClusterResolver.",
+      "rpc_layer": "Rpc layer argument for SimpleClusterResolver."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "resultType": "tensorflow.distribute.cluster_resolver.SimpleClusterResolver",
+    "bases": [
+      "tensorflow.distribute.cluster_resolver.ClusterResolver"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.SimpleClusterResolver) or \"distribute.cluster_resolver.SimpleClusterResolver(cluster_spec, master='', task_type=None, task_id=None, environment='', num_accelerators=None, rpc_layer=None)\\nSimple implementation of ClusterResolver that accepts all attributes.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SlurmClusterResolver": {
+    "signature": "distribute.cluster_resolver.SlurmClusterResolver(jobs=None, port_base=8888, gpus_per_node=None, gpus_per_task=None, tasks_per_node=None, auto_set_gpu=True, rpc_layer='grpc')",
+    "description": "ClusterResolver for system with Slurm workload manager.",
+    "returns": "distribute.cluster_resolver.SlurmClusterResolver",
+    "parameters": {
+      "jobs": "Jobs argument for SlurmClusterResolver.",
+      "port_base": "Port base argument for SlurmClusterResolver.",
+      "gpus_per_node": "Gpus per node argument for SlurmClusterResolver.",
+      "gpus_per_task": "Gpus per task argument for SlurmClusterResolver.",
+      "tasks_per_node": "Tasks per node argument for SlurmClusterResolver.",
+      "auto_set_gpu": "Auto set gpu argument for SlurmClusterResolver.",
+      "rpc_layer": "Rpc layer argument for SlurmClusterResolver."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "resultType": "tensorflow.distribute.cluster_resolver.SlurmClusterResolver",
+    "bases": [
+      "tensorflow.distribute.cluster_resolver.ClusterResolver"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.SlurmClusterResolver) or \"distribute.cluster_resolver.SlurmClusterResolver(jobs=None, port_base=8888, gpus_per_node=None, gpus_per_task=None, tasks_per_node=None, auto_set_gpu=True, rpc_layer='grpc')\\nClusterResolver for system with Slurm workload manager.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TFConfigClusterResolver": {
+    "signature": "distribute.cluster_resolver.TFConfigClusterResolver(task_type=None, task_id=None, rpc_layer=None, environment=None)",
+    "description": "Implementation of a ClusterResolver which reads the TF_CONFIG EnvVar.",
+    "returns": "distribute.cluster_resolver.TFConfigClusterResolver",
+    "parameters": {
+      "task_type": "Task type argument for TFConfigClusterResolver.",
+      "task_id": "Task id argument for TFConfigClusterResolver.",
+      "rpc_layer": "Rpc layer argument for TFConfigClusterResolver.",
+      "environment": "Environment argument for TFConfigClusterResolver."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "resultType": "tensorflow.distribute.cluster_resolver.TFConfigClusterResolver",
+    "bases": [
+      "tensorflow.distribute.cluster_resolver.ClusterResolver"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TFConfigClusterResolver) or 'distribute.cluster_resolver.TFConfigClusterResolver(task_type=None, task_id=None, rpc_layer=None, environment=None)\\nImplementation of a ClusterResolver which reads the TF_CONFIG EnvVar.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver(tpu=None, zone=None, project=None, job_name='worker', coordinator_name=None, coordinator_address=None, credentials='default', service=None, discovery_url=None)",
+    "description": "Cluster Resolver for Google Cloud TPUs.",
+    "returns": "distribute.cluster_resolver.TPUClusterResolver",
+    "parameters": {
+      "tpu": "Tpu argument for TPUClusterResolver.",
+      "zone": "Zone argument for TPUClusterResolver.",
+      "project": "Project argument for TPUClusterResolver.",
+      "job_name": "Job name argument for TPUClusterResolver.",
+      "coordinator_name": "Coordinator name argument for TPUClusterResolver.",
+      "coordinator_address": "Coordinator address argument for TPUClusterResolver.",
+      "credentials": "Credentials argument for TPUClusterResolver.",
+      "service": "Service argument for TPUClusterResolver.",
+      "discovery_url": "Discovery url argument for TPUClusterResolver."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "resultType": "tensorflow.distribute.cluster_resolver.TPUClusterResolver",
+    "bases": [
+      "tensorflow.distribute.cluster_resolver.ClusterResolver"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver) or \"distribute.cluster_resolver.TPUClusterResolver(tpu=None, zone=None, project=None, job_name='worker', coordinator_name=None, coordinator_address=None, credentials='default', service=None, discovery_url=None)\\nCluster Resolver for Google Cloud TPUs.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.UnionResolver": {
+    "signature": "distribute.cluster_resolver.UnionResolver(*args, **kwargs)",
+    "description": "Performs a union on underlying ClusterResolvers.",
+    "returns": "distribute.cluster_resolver.UnionResolver",
+    "parameters": {
+      "args": "Positional arguments forwarded to this operation.",
+      "kwargs": "Additional keyword options."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "resultType": "tensorflow.distribute.cluster_resolver.UnionResolver",
+    "bases": [
+      "tensorflow.distribute.cluster_resolver.ClusterResolver"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.UnionResolver) or 'distribute.cluster_resolver.UnionResolver(*args, **kwargs)\\nPerforms a union on underlying ClusterResolvers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.ClusterResolver.cluster_spec": {
+    "signature": "distribute.cluster_resolver.ClusterResolver.cluster_spec()",
+    "description": "Retrieve the current state of the cluster and return a tf.train.ClusterSpec.",
+    "returns": "A tf.train.ClusterSpec representing the state of the cluster at the",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.ClusterResolver.cluster_spec) or 'distribute.cluster_resolver.ClusterResolver.cluster_spec()\\nRetrieve the current state of the cluster and return a tf.train.ClusterSpec.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.ClusterResolver.environment": {
+    "signature": "distribute.cluster_resolver.ClusterResolver.environment",
+    "description": "Returns the current environment which TensorFlow is running in.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.ClusterResolver.environment)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.ClusterResolver.master": {
+    "signature": "distribute.cluster_resolver.ClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)",
+    "description": "Retrieves the name or URL of the session master.",
+    "returns": "The name or URL of the session master.",
+    "parameters": {
+      "task_type": "(Optional) The type of the TensorFlow task of the master.",
+      "task_id": "(Optional) The index of the TensorFlow task of the master.",
+      "rpc_layer": "(Optional) The RPC protocol for the given cluster."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.ClusterResolver.master) or 'distribute.cluster_resolver.ClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)\\nRetrieves the name or URL of the session master.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.ClusterResolver.num_accelerators": {
+    "signature": "distribute.cluster_resolver.ClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)",
+    "description": "Returns the number of accelerator cores per worker.",
+    "returns": "A map of accelerator types to number of cores.",
+    "parameters": {
+      "task_type": "(Optional) The type of the TensorFlow task of the machine we want to query.",
+      "task_id": "(Optional) The index of the TensorFlow task of the machine we want to query.",
+      "config_proto": "(Optional) Configuration for starting a new session to query how many accelerator cores it has."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.ClusterResolver.num_accelerators) or 'distribute.cluster_resolver.ClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)\\nReturns the number of accelerator cores per worker.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.ClusterResolver.task_id": {
+    "signature": "distribute.cluster_resolver.ClusterResolver.task_id",
+    "description": "Returns the task id this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.ClusterResolver.task_id)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.ClusterResolver.task_type": {
+    "signature": "distribute.cluster_resolver.ClusterResolver.task_type",
+    "description": "Returns the task type this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.ClusterResolver.task_type)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.GCEClusterResolver.cluster_spec": {
+    "signature": "distribute.cluster_resolver.GCEClusterResolver.cluster_spec()",
+    "description": "Returns a ClusterSpec object based on the latest instance group info.",
+    "returns": "A ClusterSpec containing host information retrieved from GCE.",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.GCEClusterResolver.cluster_spec) or 'distribute.cluster_resolver.GCEClusterResolver.cluster_spec()\\nReturns a ClusterSpec object based on the latest instance group info.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.GCEClusterResolver.master": {
+    "signature": "distribute.cluster_resolver.GCEClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)",
+    "description": "Retrieves the name or URL of the session master.",
+    "returns": "The name or URL of the session master.",
+    "parameters": {
+      "task_type": "(Optional) The type of the TensorFlow task of the master.",
+      "task_id": "(Optional) The index of the TensorFlow task of the master.",
+      "rpc_layer": "(Optional) The RPC protocol for the given cluster."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.GCEClusterResolver.master) or 'distribute.cluster_resolver.GCEClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)\\nRetrieves the name or URL of the session master.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.GCEClusterResolver.rpc_layer": {
+    "signature": "distribute.cluster_resolver.GCEClusterResolver.rpc_layer",
+    "description": "The rpc layer value exposed by GCEClusterResolver.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.GCEClusterResolver.rpc_layer)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.GCEClusterResolver.task_id": {
+    "signature": "distribute.cluster_resolver.GCEClusterResolver.task_id",
+    "description": "Returns the task id this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.GCEClusterResolver.task_id)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.GCEClusterResolver.task_type": {
+    "signature": "distribute.cluster_resolver.GCEClusterResolver.task_type",
+    "description": "Returns the task type this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.GCEClusterResolver.task_type)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.KubernetesClusterResolver.cluster_spec": {
+    "signature": "distribute.cluster_resolver.KubernetesClusterResolver.cluster_spec()",
+    "description": "Returns a ClusterSpec object based on the latest info from Kubernetes.",
+    "returns": "A ClusterSpec containing host information returned from Kubernetes.",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.KubernetesClusterResolver.cluster_spec) or 'distribute.cluster_resolver.KubernetesClusterResolver.cluster_spec()\\nReturns a ClusterSpec object based on the latest info from Kubernetes.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.KubernetesClusterResolver.master": {
+    "signature": "distribute.cluster_resolver.KubernetesClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)",
+    "description": "Returns the master address to use when creating a session.",
+    "returns": "The name or URL of the session master.",
+    "parameters": {
+      "task_type": "(Optional) The type of the TensorFlow task of the master.",
+      "task_id": "(Optional) The index of the TensorFlow task of the master.",
+      "rpc_layer": "(Optional) The RPC protocol for the given cluster."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.KubernetesClusterResolver.master) or 'distribute.cluster_resolver.KubernetesClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)\\nReturns the master address to use when creating a session.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SimpleClusterResolver.cluster_spec": {
+    "signature": "distribute.cluster_resolver.SimpleClusterResolver.cluster_spec()",
+    "description": "Returns the ClusterSpec passed into the constructor.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.SimpleClusterResolver.cluster_spec) or 'distribute.cluster_resolver.SimpleClusterResolver.cluster_spec()\\nReturns the ClusterSpec passed into the constructor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SimpleClusterResolver.environment": {
+    "signature": "distribute.cluster_resolver.SimpleClusterResolver.environment",
+    "description": "Returns the current environment which TensorFlow is running in.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.SimpleClusterResolver.environment)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SimpleClusterResolver.master": {
+    "signature": "distribute.cluster_resolver.SimpleClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)",
+    "description": "Returns the master address to use when creating a session.",
+    "returns": "The name or URL of the session master.",
+    "parameters": {
+      "task_type": "(Optional) The type of the TensorFlow task of the master.",
+      "task_id": "(Optional) The index of the TensorFlow task of the master.",
+      "rpc_layer": "(Optional) The RPC used by distributed TensorFlow."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.SimpleClusterResolver.master) or 'distribute.cluster_resolver.SimpleClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)\\nReturns the master address to use when creating a session.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SimpleClusterResolver.num_accelerators": {
+    "signature": "distribute.cluster_resolver.SimpleClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)",
+    "description": "Returns the number of accelerator cores per worker.",
+    "returns": "Depends on input",
+    "parameters": {
+      "task_type": "Unused.",
+      "task_id": "Unused.",
+      "config_proto": "Unused."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.SimpleClusterResolver.num_accelerators) or 'distribute.cluster_resolver.SimpleClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)\\nReturns the number of accelerator cores per worker.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SimpleClusterResolver.rpc_layer": {
+    "signature": "distribute.cluster_resolver.SimpleClusterResolver.rpc_layer",
+    "description": "The rpc layer value exposed by SimpleClusterResolver.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.SimpleClusterResolver.rpc_layer)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SimpleClusterResolver.task_id": {
+    "signature": "distribute.cluster_resolver.SimpleClusterResolver.task_id",
+    "description": "Returns the task id this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.SimpleClusterResolver.task_id)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SimpleClusterResolver.task_type": {
+    "signature": "distribute.cluster_resolver.SimpleClusterResolver.task_type",
+    "description": "Returns the task type this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.SimpleClusterResolver.task_type)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SlurmClusterResolver.cluster_spec": {
+    "signature": "distribute.cluster_resolver.SlurmClusterResolver.cluster_spec()",
+    "description": "Returns a ClusterSpec object based on the latest instance group info.",
+    "returns": "A ClusterSpec containing host information retrieved from Slurm's",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.SlurmClusterResolver.cluster_spec) or 'distribute.cluster_resolver.SlurmClusterResolver.cluster_spec()\\nReturns a ClusterSpec object based on the latest instance group info.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SlurmClusterResolver.get_task_info": {
+    "signature": "distribute.cluster_resolver.SlurmClusterResolver.get_task_info()",
+    "description": "Returns job name and task_id for the process which calls this.",
+    "returns": "A string specifying job name the process belongs to and an integer",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.SlurmClusterResolver.get_task_info) or 'distribute.cluster_resolver.SlurmClusterResolver.get_task_info()\\nReturns job name and task_id for the process which calls this.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SlurmClusterResolver.master": {
+    "signature": "distribute.cluster_resolver.SlurmClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)",
+    "description": "Returns the master string for connecting to a TensorFlow master.",
+    "returns": "A connection string for connecting to a TensorFlow master.",
+    "parameters": {
+      "task_type": "(Optional) Overrides the default auto-selected task type.",
+      "task_id": "(Optional) Overrides the default auto-selected task index.",
+      "rpc_layer": "(Optional) Overrides the default RPC protocol TensorFlow uses to communicate across nodes."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.SlurmClusterResolver.master) or 'distribute.cluster_resolver.SlurmClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)\\nReturns the master string for connecting to a TensorFlow master.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.SlurmClusterResolver.num_accelerators": {
+    "signature": "distribute.cluster_resolver.SlurmClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)",
+    "description": "Returns the number of accelerator cores per worker.",
+    "returns": "A map of accelerator types to number of cores.",
+    "parameters": {
+      "task_type": "(Optional) The type of the TensorFlow task of the machine we want to query.",
+      "task_id": "(Optional) The index of the TensorFlow task of the machine we want to query.",
+      "config_proto": "(Optional) Configuration for starting a new session to query how many accelerator cores it has."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.SlurmClusterResolver.num_accelerators) or 'distribute.cluster_resolver.SlurmClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)\\nReturns the number of accelerator cores per worker.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TFConfigClusterResolver.cluster_spec": {
+    "signature": "distribute.cluster_resolver.TFConfigClusterResolver.cluster_spec()",
+    "description": "Returns a ClusterSpec based on the TF_CONFIG environment variable.",
+    "returns": "A ClusterSpec with information from the TF_CONFIG environment variable.",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TFConfigClusterResolver.cluster_spec) or 'distribute.cluster_resolver.TFConfigClusterResolver.cluster_spec()\\nReturns a ClusterSpec based on the TF_CONFIG environment variable.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TFConfigClusterResolver.environment": {
+    "signature": "distribute.cluster_resolver.TFConfigClusterResolver.environment",
+    "description": "Returns the current environment which TensorFlow is running in.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.TFConfigClusterResolver.environment)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TFConfigClusterResolver.master": {
+    "signature": "distribute.cluster_resolver.TFConfigClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)",
+    "description": "Returns the master address to use when creating a TensorFlow session.",
+    "returns": "The address of the master.",
+    "parameters": {
+      "task_type": "(String, optional) Overrides and sets the task_type of the master.",
+      "task_id": "(Integer, optional) Overrides and sets the task id of the master.",
+      "rpc_layer": "(String, optional) Overrides and sets the protocol over which TensorFlow nodes communicate with each other."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TFConfigClusterResolver.master) or 'distribute.cluster_resolver.TFConfigClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)\\nReturns the master address to use when creating a TensorFlow session.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TFConfigClusterResolver.num_accelerators": {
+    "signature": "distribute.cluster_resolver.TFConfigClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)",
+    "description": "Returns the number of accelerator cores per worker.",
+    "returns": "A map of accelerator types to number of cores.",
+    "parameters": {
+      "task_type": "(Optional) The type of the TensorFlow task of the machine we want to query.",
+      "task_id": "(Optional) The index of the TensorFlow task of the machine we want to query.",
+      "config_proto": "(Optional) Configuration for starting a new session to query how many accelerator cores it has."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TFConfigClusterResolver.num_accelerators) or 'distribute.cluster_resolver.TFConfigClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)\\nReturns the number of accelerator cores per worker.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TFConfigClusterResolver.rpc_layer": {
+    "signature": "distribute.cluster_resolver.TFConfigClusterResolver.rpc_layer",
+    "description": "The rpc layer value exposed by TFConfigClusterResolver.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.TFConfigClusterResolver.rpc_layer)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TFConfigClusterResolver.task_id": {
+    "signature": "distribute.cluster_resolver.TFConfigClusterResolver.task_id",
+    "description": "Returns the task id this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.TFConfigClusterResolver.task_id)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TFConfigClusterResolver.task_type": {
+    "signature": "distribute.cluster_resolver.TFConfigClusterResolver.task_type",
+    "description": "Returns the task type this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.TFConfigClusterResolver.task_type)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.cluster_spec": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.cluster_spec()",
+    "description": "Returns a ClusterSpec object based on the latest TPU information.",
+    "returns": "A ClusterSpec containing host information returned from Cloud TPUs,",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver.cluster_spec) or 'distribute.cluster_resolver.TPUClusterResolver.cluster_spec()\\nReturns a ClusterSpec object based on the latest TPU information.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.connect": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.connect(tpu=None, zone=None, project=None)",
+    "description": "Initializes TPU and returns a TPUClusterResolver.",
+    "returns": "An instance of TPUClusterResolver object.",
+    "parameters": {
+      "tpu": "A string corresponding to the TPU to use. It can be the TPU name or TPU worker gRPC address. If not set, it will try automatically resolve the TPU address on Cloud TPUs.",
+      "zone": "Zone where the TPUs are located.",
+      "project": "Name of the GCP project containing Cloud TPUs. If omitted or empty, we will try to discover the project name of the GCE VM from the GCE metadata service."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver.connect) or 'distribute.cluster_resolver.TPUClusterResolver.connect(tpu=None, zone=None, project=None)\\nInitializes TPU and returns a TPUClusterResolver.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.environment": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.environment",
+    "description": "Returns the current environment which TensorFlow is running in.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.TPUClusterResolver.environment)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.get_coordination_service_leader": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.get_coordination_service_leader()",
+    "description": "Returns the location for coordination service.",
+    "returns": "A string indicate the location path.",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver.get_coordination_service_leader) or 'distribute.cluster_resolver.TPUClusterResolver.get_coordination_service_leader()\\nReturns the location for coordination service.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.get_job_name": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.get_job_name()",
+    "description": "Provides get job name for TPUClusterResolver.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver.get_job_name) or 'distribute.cluster_resolver.TPUClusterResolver.get_job_name()\\nProvides get job name for TPUClusterResolver.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.get_master": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.get_master()",
+    "description": "Provides get master for TPUClusterResolver.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver.get_master) or 'distribute.cluster_resolver.TPUClusterResolver.get_master()\\nProvides get master for TPUClusterResolver.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.get_tpu_system_metadata": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.get_tpu_system_metadata()",
+    "description": "Returns the metadata of the TPU system.",
+    "returns": "A tf.tpu.experimental.TPUSystemMetadata object.",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver.get_tpu_system_metadata) or 'distribute.cluster_resolver.TPUClusterResolver.get_tpu_system_metadata()\\nReturns the metadata of the TPU system.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.master": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)",
+    "description": "Get the Master string to be used for the session.",
+    "returns": "string, the connection string to use when creating a session.",
+    "parameters": {
+      "task_type": "(Optional, string) The type of the TensorFlow task of the master.",
+      "task_id": "(Optional, integer) The index of the TensorFlow task of the master.",
+      "rpc_layer": "(Optional, string) The RPC protocol TensorFlow should use to communicate with TPUs."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver.master) or 'distribute.cluster_resolver.TPUClusterResolver.master(task_type=None, task_id=None, rpc_layer=None)\\nGet the Master string to be used for the session.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.num_accelerators": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)",
+    "description": "Returns the number of TPU cores per worker.",
+    "returns": "Depends on input",
+    "parameters": {
+      "task_type": "Unused.",
+      "task_id": "Unused.",
+      "config_proto": "Used to create a connection to a TPU master in order to retrieve the system metadata."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver.num_accelerators) or 'distribute.cluster_resolver.TPUClusterResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)\\nReturns the number of TPU cores per worker.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.set_tpu_topology": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.set_tpu_topology(serialized_tpu_topology)",
+    "description": "Sets the tpu topology info stored in this resolver.",
+    "returns": "Depends on input",
+    "parameters": {
+      "serialized_tpu_topology": "Serialized tpu topology argument for set_tpu_topology."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.TPUClusterResolver.set_tpu_topology) or 'distribute.cluster_resolver.TPUClusterResolver.set_tpu_topology(serialized_tpu_topology)\\nSets the tpu topology info stored in this resolver.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.TPUClusterResolver.tpu_hardware_feature": {
+    "signature": "distribute.cluster_resolver.TPUClusterResolver.tpu_hardware_feature",
+    "description": "Returns the tpu topology info stored.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.TPUClusterResolver.tpu_hardware_feature)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.UnionResolver.cluster_spec": {
+    "signature": "distribute.cluster_resolver.UnionResolver.cluster_spec()",
+    "description": "Returns a union of all the ClusterSpecs from the ClusterResolvers.",
+    "returns": "A ClusterSpec containing host information merged from all the underlying",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.UnionResolver.cluster_spec) or 'distribute.cluster_resolver.UnionResolver.cluster_spec()\\nReturns a union of all the ClusterSpecs from the ClusterResolvers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.UnionResolver.environment": {
+    "signature": "distribute.cluster_resolver.UnionResolver.environment",
+    "description": "Returns the current environment which TensorFlow is running in.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.UnionResolver.environment)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.UnionResolver.master": {
+    "signature": "distribute.cluster_resolver.UnionResolver.master(task_type=None, task_id=None, rpc_layer=None)",
+    "description": "Returns the master address to use when creating a session.",
+    "returns": "The name or URL of the session master.",
+    "parameters": {
+      "task_type": "(Optional) The type of the TensorFlow task of the master.",
+      "task_id": "(Optional) The index of the TensorFlow task of the master.",
+      "rpc_layer": "(Optional) The RPC protocol for the given cluster."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.UnionResolver.master) or 'distribute.cluster_resolver.UnionResolver.master(task_type=None, task_id=None, rpc_layer=None)\\nReturns the master address to use when creating a session.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.UnionResolver.num_accelerators": {
+    "signature": "distribute.cluster_resolver.UnionResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)",
+    "description": "Returns the number of accelerator cores per worker.",
+    "returns": "A map of accelerator types to number of cores.",
+    "parameters": {
+      "task_type": "(Optional) The type of the TensorFlow task of the machine we want to query.",
+      "task_id": "(Optional) The index of the TensorFlow task of the machine we want to query.",
+      "config_proto": "(Optional) Configuration for starting a new session to query how many accelerator cores it has."
+    },
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.distribute.cluster_resolver.UnionResolver.num_accelerators) or 'distribute.cluster_resolver.UnionResolver.num_accelerators(task_type=None, task_id=None, config_proto=None)\\nReturns the number of accelerator cores per worker.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.UnionResolver.rpc_layer": {
+    "signature": "distribute.cluster_resolver.UnionResolver.rpc_layer",
+    "description": "The rpc layer value exposed by UnionResolver.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.UnionResolver.rpc_layer)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.UnionResolver.task_id": {
+    "signature": "distribute.cluster_resolver.UnionResolver.task_id",
+    "description": "Returns the task id this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.UnionResolver.task_id)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "distribute.cluster_resolver.UnionResolver.task_type": {
+    "signature": "distribute.cluster_resolver.UnionResolver.task_type",
+    "description": "Returns the task type this ClusterResolver indicates.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Device availability and distribution strategy affect where variables are created.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(tf.distribute.cluster_resolver.UnionResolver.task_type)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

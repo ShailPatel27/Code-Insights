@@ -1,0 +1,29 @@
+{
+  "random.bit_generator.BitGenerator": {
+    "signature": "random.bit_generator.BitGenerator(seed=None)",
+    "description": "Base Class for generic BitGenerators, which provide a stream of random bits based on different algorithms. Must be overridden.",
+    "parameters": {
+      "seed": "A seed to initialize the BitGenerator."
+    },
+    "returns": "random.bit_generator.BitGenerator",
+    "note": "Use a seeded generator for reproducible sequences. Different sampling algorithms can give different draws.",
+    "resultType": "numpy.random.bit_generator.BitGenerator",
+    "example": "import inspect\nimport numpy as np\nimport numpy.random.bit_generator\nprint(inspect.getdoc(np.random.bit_generator.BitGenerator) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "random.bit_generator.SeedSequence": {
+    "signature": "random.bit_generator.SeedSequence(entropy=None, *, spawn_key=(), pool_size=4, n_children_spawned=0)",
+    "description": "SeedSequence mixes sources of entropy in a reproducible way to set the initial state for independent and very probably non-overlapping BitGenerators.",
+    "parameters": {
+      "entropy": "The entropy for creating a SeedSequence. All integer values must be non-negative.",
+      "spawn_key": "An additional source of entropy based on the position of this SeedSequence in the tree of such objects created with the SeedSequence.spawn method. Typically, only SeedSequence.spawn will set this, and users will not.",
+      "pool_size": "Size of the pooled entropy to store.",
+      "n_children_spawned": "The number of children already spawned. Only pass this if reconstructing a SeedSequence from a serialized form."
+    },
+    "returns": "random.bit_generator.SeedSequence",
+    "note": "Once the SeedSequence is instantiated, you can call the generate_state method to get an appropriately sized seed.",
+    "resultType": "numpy.random.bit_generator.SeedSequence",
+    "example": "import inspect\nimport numpy as np\nimport numpy.random.bit_generator\nprint(inspect.getdoc(np.random.bit_generator.SeedSequence) or \"No local docstring.\")",
+    "inspection": true
+  }
+}

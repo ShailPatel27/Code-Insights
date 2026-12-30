@@ -1,0 +1,4534 @@
+{
+  "Tensor.__init__": {
+    "signature": "Tensor.__init__(*args, **kwargs)",
+    "description": "Initialize self. See help(type(self)) for accurate signature.",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword options."
+    },
+    "returns": "Depends on input",
+    "note": "Check shape, dtype and device when combining tensors.",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.__init__) or 'Tensor.__init__(*args, **kwargs)\\nInitialize self. See help(type(self)) for accurate signature.\\nhttps://docs.pytorch.org/docs/2.16/tensors.html#torch.Tensor.__init__')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/tensors.html#torch.Tensor.__init__')",
+    "inspection": true
+  },
+  "Tensor.abs_": {
+    "signature": "Tensor.abs_()",
+    "description": "In-place version of torch.abs. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.abs_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.abs_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.absolute_": {
+    "signature": "Tensor.absolute_()",
+    "description": "In-place version of torch.absolute. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.absolute_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.absolute_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.acos_": {
+    "signature": "Tensor.acos_()",
+    "description": "In-place version of torch.acos. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.acos_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.acos_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.acosh_": {
+    "signature": "Tensor.acosh_()",
+    "description": "In-place version of torch.acosh. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.acosh_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.acosh_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.add_": {
+    "signature": "Tensor.add_(other, *, alpha=1)",
+    "description": "In-place version of torch.add. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the tensor or number to add to input.",
+      "alpha": "the multiplier for other. out (Tensor, optional): the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.add_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.add_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.addbmm_": {
+    "signature": "Tensor.addbmm_(batch1, batch2, *, beta=1, alpha=1)",
+    "description": "In-place version of torch.addbmm. Updates this tensor and returns it.",
+    "parameters": {
+      "batch1": "the first batch of matrices to be multiplied",
+      "batch2": "the second batch of matrices to be multiplied",
+      "beta": "multiplier for input (\\beta) alpha (Number, optional): multiplier for batch1 @ batch2 (\\alpha) out (Tensor, optional): the output tensor.",
+      "alpha": "Alpha argument for addbmm_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.addbmm_(x.unsqueeze(0), x.unsqueeze(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.addbmm_(x.unsqueeze(0), x.unsqueeze(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.addcdiv_": {
+    "signature": "Tensor.addcdiv_(tensor1, tensor2, *, value=1)",
+    "description": "In-place version of torch.addcdiv. Updates this tensor and returns it.",
+    "parameters": {
+      "tensor1": "the numerator tensor",
+      "tensor2": "the denominator tensor",
+      "value": "multiplier for {tensor1} / {tensor2} out (Tensor, optional): the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.addcdiv_(x, x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.addcdiv_(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.addcmul_": {
+    "signature": "Tensor.addcmul_(tensor1, tensor2, *, value=1)",
+    "description": "In-place version of torch.addcmul. Updates this tensor and returns it.",
+    "parameters": {
+      "tensor1": "the tensor to be multiplied",
+      "tensor2": "the tensor to be multiplied",
+      "value": "multiplier for tensor1 .* tensor2 out (Tensor, optional): the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.addcmul_(x, x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.addcmul_(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.addmm_": {
+    "signature": "Tensor.addmm_(mat1, mat2, *, beta=1, alpha=1)",
+    "description": "In-place version of torch.addmm. Updates this tensor and returns it.",
+    "parameters": {
+      "mat1": "the first matrix to be matrix multiplied",
+      "mat2": "the second matrix to be matrix multiplied",
+      "beta": "multiplier for input (\\beta)",
+      "alpha": "multiplier for mat1 @ mat2 (\\alpha)"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.addmm_(x, x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.addmm_(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.addmv_": {
+    "signature": "Tensor.addmv_(mat, vec, *, beta=1, alpha=1)",
+    "description": "In-place version of torch.addmv. Updates this tensor and returns it.",
+    "parameters": {
+      "mat": "matrix to be matrix multiplied",
+      "vec": "vector to be matrix multiplied",
+      "beta": "multiplier for input (\\beta) alpha (Number, optional): multiplier for mat @ vec (\\alpha) out (Tensor, optional): the output tensor.",
+      "alpha": "Alpha argument for addmv_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.addmv_(x.reshape(3, 1), torch.ones(1)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.addmv_(x.reshape(3, 1), torch.ones(1)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.addr_": {
+    "signature": "Tensor.addr_(vec1, vec2, *, beta=1, alpha=1)",
+    "description": "In-place version of torch.addr. Updates this tensor and returns it.",
+    "parameters": {
+      "vec1": "the first vector of the outer product",
+      "vec2": "the second vector of the outer product",
+      "beta": "multiplier for input (\\beta) alpha (Number, optional): multiplier for {vec1} \\otimes {vec2} (\\alpha) out (Tensor, optional): the output tensor.",
+      "alpha": "Alpha argument for addr_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.addr_(x[0].clone(), x[1].clone()))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.addr_(x[0].clone(), x[1].clone()))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.apply_": {
+    "signature": "Tensor.apply_(object, /)",
+    "description": "Applies the function callable to each element in the tensor, replacing each element with the value returned by callable.",
+    "parameters": {
+      "object": "Object argument for apply_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.apply_(lambda v: v * 2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.apply_(lambda v: v * 2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.arccos_": {
+    "signature": "Tensor.arccos_()",
+    "description": "In-place version of torch.arccos. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.arccos_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.arccos_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.arccosh_": {
+    "signature": "Tensor.arccosh_()",
+    "description": "In-place version of torch.arccosh. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.arccosh_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.arccosh_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.arcsin_": {
+    "signature": "Tensor.arcsin_()",
+    "description": "In-place version of torch.arcsin. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.arcsin_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.arcsin_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.arcsinh_": {
+    "signature": "Tensor.arcsinh_()",
+    "description": "In-place version of torch.arcsinh. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.arcsinh_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.arcsinh_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.arctan2_": {
+    "signature": "Tensor.arctan2_(other)",
+    "description": "In-place version of torch.arctan2. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.arctan2_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.arctan2_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.arctan_": {
+    "signature": "Tensor.arctan_()",
+    "description": "In-place version of torch.arctan. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.arctan_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.arctan_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.arctanh_": {
+    "signature": "Tensor.arctanh_()",
+    "description": "In-place version of torch.arctanh. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.arctanh_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.arctanh_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.as_strided_": {
+    "signature": "Tensor.as_strided_(size, stride, storage_offset=None)",
+    "description": "In-place version of torch.as_strided. Updates this tensor and returns it.",
+    "parameters": {
+      "size": "Requested dimension lengths.",
+      "stride": "Step between successive windows.",
+      "storage_offset": "Storage offset argument for as_strided_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.as_strided_) or 'Tensor.as_strided_(size, stride, storage_offset=None)\\nIn-place version of torch.as_strided. Updates this tensor and returns it.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "Tensor.asin_": {
+    "signature": "Tensor.asin_()",
+    "description": "In-place version of torch.asin. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.asin_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.asin_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.asinh_": {
+    "signature": "Tensor.asinh_()",
+    "description": "In-place version of torch.asinh. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.asinh_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.asinh_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.atan2_": {
+    "signature": "Tensor.atan2_(other)",
+    "description": "In-place version of torch.atan2. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the second input tensor"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.atan2_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.atan2_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.atan_": {
+    "signature": "Tensor.atan_()",
+    "description": "In-place version of torch.atan. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.atan_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.atan_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.atanh_": {
+    "signature": "Tensor.atanh_()",
+    "description": "In-place version of torch.atanh. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.atanh_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.atanh_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.baddbmm_": {
+    "signature": "Tensor.baddbmm_(batch1, batch2, *, beta=1, alpha=1)",
+    "description": "In-place version of torch.baddbmm. Updates this tensor and returns it.",
+    "parameters": {
+      "batch1": "the first batch of matrices to be multiplied",
+      "batch2": "the second batch of matrices to be multiplied",
+      "beta": "multiplier for input (\\beta)",
+      "alpha": "multiplier for {batch1} \\mathbin{@} {batch2} (\\alpha)"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.baddbmm_) or 'Tensor.baddbmm_(batch1, batch2, *, beta=1, alpha=1)\\nIn-place version of torch.baddbmm. Updates this tensor and returns it.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.Tensor.baddbmm_.html#torch.Tensor.baddbmm_')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.Tensor.baddbmm_.html#torch.Tensor.baddbmm_')",
+    "inspection": true
+  },
+  "Tensor.bernoulli_": {
+    "signature": "Tensor.bernoulli_(p=0.5, *, generator=None)",
+    "description": "In-place version of torch.bernoulli. Updates this tensor and returns it.",
+    "parameters": {
+      "p": "Probability or norm order as defined by the operation.",
+      "generator": "Random generator used for sampling."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.bernoulli_())",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}})\nprint(x.bernoulli_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "Tensor.bitwise_and_": {
+    "signature": "Tensor.bitwise_and_()",
+    "description": "In-place version of torch.bitwise_and. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.bitwise_and_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.bitwise_and_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.bitwise_left_shift_": {
+    "signature": "Tensor.bitwise_left_shift_(other)",
+    "description": "In-place version of torch.bitwise_left_shift. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the second input tensor"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.bitwise_left_shift_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.bitwise_left_shift_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.bitwise_not_": {
+    "signature": "Tensor.bitwise_not_()",
+    "description": "In-place version of torch.bitwise_not. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.bitwise_not_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.bitwise_not_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.bitwise_or_": {
+    "signature": "Tensor.bitwise_or_()",
+    "description": "In-place version of torch.bitwise_or. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.bitwise_or_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.bitwise_or_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.bitwise_right_shift_": {
+    "signature": "Tensor.bitwise_right_shift_(other)",
+    "description": "In-place version of torch.bitwise_right_shift. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the second input tensor"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.bitwise_right_shift_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.bitwise_right_shift_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.bitwise_xor_": {
+    "signature": "Tensor.bitwise_xor_()",
+    "description": "In-place version of torch.bitwise_xor. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.bitwise_xor_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.bitwise_xor_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.cauchy_": {
+    "signature": "Tensor.cauchy_(median=0, sigma=1, *, generator=None)",
+    "description": "Fills the tensor with numbers drawn from the Cauchy distribution:",
+    "parameters": {
+      "median": "Median argument for cauchy_.",
+      "sigma": "Sigma argument for cauchy_.",
+      "generator": "Random generator used for sampling."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.cauchy_())",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.cauchy_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "Tensor.ceil_": {
+    "signature": "Tensor.ceil_()",
+    "description": "In-place version of torch.ceil. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.ceil_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.ceil_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.clamp_": {
+    "signature": "Tensor.clamp_(min=None, max=None)",
+    "description": "In-place version of torch.clamp. Updates this tensor and returns it.",
+    "parameters": {
+      "min": "lower-bound of the range to be clamped to",
+      "max": "upper-bound of the range to be clamped to"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.clamp_(min=1, max=3))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.clamp_(min=1, max=3))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.clamp_max_": {
+    "signature": "Tensor.clamp_max_(max)",
+    "description": "In-place version of torch.clamp_max. Updates this tensor and returns it.",
+    "parameters": {
+      "max": "upper bound for each element."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.clamp_max_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.clamp_max_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.clamp_min_": {
+    "signature": "Tensor.clamp_min_(min)",
+    "description": "In-place version of torch.clamp_min. Updates this tensor and returns it.",
+    "parameters": {
+      "min": "lower bound for each element."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.clamp_min_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.clamp_min_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.clip_": {
+    "signature": "Tensor.clip_(min=None, max=None)",
+    "description": "In-place version of torch.clip. Updates this tensor and returns it.",
+    "parameters": {
+      "min": "Min argument for clip_.",
+      "max": "Max argument for clip_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.clip_(min=1, max=3))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.clip_(min=1, max=3))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.conj_physical_": {
+    "signature": "Tensor.conj_physical_()",
+    "description": "In-place version of torch.conj_physical. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.conj_physical_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.conj_physical_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.copy_": {
+    "signature": "Tensor.copy_(src, non_blocking=False)",
+    "description": "Copies the elements from src into self tensor and returns self.",
+    "parameters": {
+      "src": "the source tensor to copy from non_blocking (bool, optional): if True and this copy is between CPU and GPU, the copy may occur asynchronously with respect to the host.",
+      "non_blocking": "Attempt asynchronous transfer when supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.copy_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.copy_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.copysign_": {
+    "signature": "Tensor.copysign_(other)",
+    "description": "In-place version of torch.copysign. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "contains value(s) whose signbit(s) are applied to the magnitudes in input."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.copysign_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.copysign_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.cos_": {
+    "signature": "Tensor.cos_()",
+    "description": "In-place version of torch.cos. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.cos_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.cos_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.cosh_": {
+    "signature": "Tensor.cosh_()",
+    "description": "In-place version of torch.cosh. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.cosh_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.cosh_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.cumprod_": {
+    "signature": "Tensor.cumprod_(dim, dtype=None)",
+    "description": "In-place version of torch.cumprod. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "the dimension to do the operation over",
+      "dtype": "Element type of the tensor."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.cumprod_(dim=0))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.cumprod_(dim=0))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.cumsum_": {
+    "signature": "Tensor.cumsum_(dim, dtype=None)",
+    "description": "In-place version of torch.cumsum. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "the dimension to do the operation over",
+      "dtype": "Element type of the tensor."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.cumsum_(dim=0))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.cumsum_(dim=0))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.deg2rad_": {
+    "signature": "Tensor.deg2rad_()",
+    "description": "In-place version of torch.deg2rad. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.deg2rad_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.deg2rad_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.detach_": {
+    "signature": "Tensor.detach_()",
+    "description": "In-place version of torch.detach. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.detach_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.detach_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.digamma_": {
+    "signature": "Tensor.digamma_()",
+    "description": "In-place version of torch.digamma. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.digamma_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.digamma_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.div_": {
+    "signature": "Tensor.div_(value, *, rounding_mode=None)",
+    "description": "In-place version of torch.div. Updates this tensor and returns it.",
+    "parameters": {
+      "value": "Value to apply.",
+      "rounding_mode": "Type of rounding applied to the result: * None - default behavior."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.div_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.div_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.divide_": {
+    "signature": "Tensor.divide_(value, *, rounding_mode=None)",
+    "description": "In-place version of torch.divide. Updates this tensor and returns it.",
+    "parameters": {
+      "value": "Value to apply.",
+      "rounding_mode": "Rounding mode argument for divide_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.divide_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.divide_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.eq_": {
+    "signature": "Tensor.eq_(other)",
+    "description": "In-place version of torch.eq. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the tensor or value to compare"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.eq_(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.eq_(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.erf_": {
+    "signature": "Tensor.erf_()",
+    "description": "In-place version of torch.erf. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.erf_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.erf_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.erfc_": {
+    "signature": "Tensor.erfc_()",
+    "description": "In-place version of torch.erfc. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.erfc_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.erfc_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.erfinv_": {
+    "signature": "Tensor.erfinv_()",
+    "description": "In-place version of torch.erfinv. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.erfinv_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.erfinv_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.exp2_": {
+    "signature": "Tensor.exp2_()",
+    "description": "In-place version of torch.exp2. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.exp2_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.exp2_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.exp_": {
+    "signature": "Tensor.exp_()",
+    "description": "In-place version of torch.exp. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.exp_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.exp_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.expm1_": {
+    "signature": "Tensor.expm1_()",
+    "description": "In-place version of torch.expm1. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.expm1_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.expm1_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.exponential_": {
+    "signature": "Tensor.exponential_(lambd=1, *, generator=None)",
+    "description": "Fills self tensor with elements drawn from the PDF (probability density function):",
+    "parameters": {
+      "lambd": "Lambd argument for exponential_.",
+      "generator": "Random generator used for sampling."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.exponential_())",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.exponential_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "Tensor.fill_": {
+    "signature": "Tensor.fill_(value)",
+    "description": "In-place version of torch.fill. Updates this tensor and returns it.",
+    "parameters": {
+      "value": "Value to apply."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.fill_(3.))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.fill_(3.))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.fill_diagonal_": {
+    "signature": "Tensor.fill_diagonal_(fill_value, wrap=False)",
+    "description": "Fill the main diagonal of a tensor that has at least 2-dimensions. When dims>2, all dimensions of input must be of equal length. This function modifies the input tensor in-place, and returns the input tensor.",
+    "parameters": {
+      "fill_value": "the fill value wrap (bool, optional): the diagonal 'wrapped' after N columns for tall matrices. Default: False",
+      "wrap": "Wrap argument for fill_diagonal_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.fill_diagonal_(3.))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.fill_diagonal_(3.))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.fix_": {
+    "signature": "Tensor.fix_()",
+    "description": "In-place version of torch.fix. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.fix_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.fix_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.float_power_": {
+    "signature": "Tensor.float_power_(exponent)",
+    "description": "In-place version of torch.float_power. Updates this tensor and returns it.",
+    "parameters": {
+      "exponent": "the exponent value(s)"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.float_power_) or 'Tensor.float_power_(exponent)\\nIn-place version of torch.float_power. Updates this tensor and returns it.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.Tensor.float_power_.html#torch.Tensor.float_power_')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.Tensor.float_power_.html#torch.Tensor.float_power_')",
+    "inspection": true
+  },
+  "Tensor.floor_": {
+    "signature": "Tensor.floor_()",
+    "description": "In-place version of torch.floor. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.floor_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.floor_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.floor_divide_": {
+    "signature": "Tensor.floor_divide_(value)",
+    "description": "In-place version of torch.floor_divide. Updates this tensor and returns it.",
+    "parameters": {
+      "value": "Value to apply."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.floor_divide_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.floor_divide_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.fmod_": {
+    "signature": "Tensor.fmod_(divisor)",
+    "description": "In-place version of torch.fmod. Updates this tensor and returns it.",
+    "parameters": {
+      "divisor": "Divisor argument for fmod_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.fmod_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.fmod_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.frac_": {
+    "signature": "Tensor.frac_()",
+    "description": "In-place version of torch.frac. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.frac_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.frac_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.gcd_": {
+    "signature": "Tensor.gcd_(other)",
+    "description": "In-place version of torch.gcd. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the second input tensor"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.gcd_(torch.tensor([[2, 4], [6, 8]])))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.gcd_(torch.tensor([[2, 4], [6, 8]])))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.ge_": {
+    "signature": "Tensor.ge_(other)",
+    "description": "In-place version of torch.ge. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the tensor or value to compare"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.ge_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.ge_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.geometric_": {
+    "signature": "Tensor.geometric_(p, *, generator=None)",
+    "description": "Fills self tensor with elements drawn from the geometric distribution:",
+    "parameters": {
+      "p": "Probability or norm order as defined by the operation.",
+      "generator": "Random generator used for sampling."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.geometric_(0.5))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.geometric_(0.5))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "Tensor.greater_": {
+    "signature": "Tensor.greater_(other)",
+    "description": "In-place version of torch.greater. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.greater_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.greater_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.greater_equal_": {
+    "signature": "Tensor.greater_equal_(other)",
+    "description": "In-place version of torch.greater_equal. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.greater_equal_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.greater_equal_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.gt_": {
+    "signature": "Tensor.gt_(other)",
+    "description": "In-place version of torch.gt. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the tensor or value to compare"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.gt_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.gt_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.heaviside_": {
+    "signature": "Tensor.heaviside_(values)",
+    "description": "In-place version of torch.heaviside. Updates this tensor and returns it.",
+    "parameters": {
+      "values": "The values to use where input is zero."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.heaviside_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.heaviside_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.hypot_": {
+    "signature": "Tensor.hypot_(other)",
+    "description": "In-place version of torch.hypot. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the second input tensor"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.hypot_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.hypot_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.i0_": {
+    "signature": "Tensor.i0_()",
+    "description": "In-place version of torch.i0. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.i0_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.i0_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.igamma_": {
+    "signature": "Tensor.igamma_(other)",
+    "description": "In-place version of torch.igamma. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.igamma_(x + 1))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.igamma_(x + 1))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.igammac_": {
+    "signature": "Tensor.igammac_(other)",
+    "description": "In-place version of torch.igammac. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.igammac_(x + 1))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.igammac_(x + 1))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.index_add_": {
+    "signature": "Tensor.index_add_(dim, index, source, *, alpha=1)",
+    "description": "In-place version of torch.index_add. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "dimension along which to index",
+      "index": "indices of self to add to, should have dtype either torch.int64 or torch.int32",
+      "source": "the tensor containing values to add",
+      "alpha": "the scalar multiplier for source"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.index_add_(0, torch.tensor([1, 0]), x.clone()))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.index_add_(0, torch.tensor([1, 0]), x.clone()))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.index_copy_": {
+    "signature": "Tensor.index_copy_(dim, index, tensor)",
+    "description": "In-place version of torch.index_copy. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "dimension along which to index index (LongTensor): indices of tensor to select from tensor (Tensor): the tensor containing values to copy",
+      "index": "Index argument for index_copy_.",
+      "tensor": "Tensor argument for index_copy_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.index_copy_(0, torch.tensor([1, 0]), x.clone()))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.index_copy_(0, torch.tensor([1, 0]), x.clone()))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.index_fill_": {
+    "signature": "Tensor.index_fill_(dim, index, value)",
+    "description": "In-place version of torch.index_fill. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "dimension along which to index index (LongTensor): indices of self tensor to fill in value (float): the value to fill with",
+      "index": "Index argument for index_fill_.",
+      "value": "Value to apply."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.index_fill_(0, torch.tensor([1]), 9.))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.index_fill_(0, torch.tensor([1]), 9.))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.index_put_": {
+    "signature": "Tensor.index_put_(indices, values, accumulate=False)",
+    "description": "In-place version of torch.index_put. Updates this tensor and returns it.",
+    "parameters": {
+      "indices": "tensors used to index into self.",
+      "values": "tensor of same dtype as self.",
+      "accumulate": "whether to accumulate into self"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.index_put_((torch.tensor([0]),), torch.ones(1, 2)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.index_put_((torch.tensor([0]),), torch.ones(1, 2)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.index_reduce_": {
+    "signature": "Tensor.index_reduce_(dim, index, source, reduce, *, include_self=True)",
+    "description": "In-place version of torch.index_reduce. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "dimension along which to index",
+      "index": "indices of self to accumulate into, should have dtype either torch.int64 or torch.int32",
+      "source": "the tensor containing values to accumulate",
+      "reduce": "the reduction operation to apply (\"prod\", \"mean\", \"amax\", \"amin\")",
+      "include_self": "whether the elements from the self tensor are included in the reduction"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.index_reduce_(0, torch.tensor([1, 0]), x.clone(), \"amax\"))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.index_reduce_(0, torch.tensor([1, 0]), x.clone(), \"amax\"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.lcm_": {
+    "signature": "Tensor.lcm_(other)",
+    "description": "In-place version of torch.lcm. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the second input tensor"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.lcm_(torch.tensor([[2, 4], [6, 8]])))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.lcm_(torch.tensor([[2, 4], [6, 8]])))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.ldexp_": {
+    "signature": "Tensor.ldexp_(other)",
+    "description": "In-place version of torch.ldexp. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "a tensor of exponents, typically integers."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.ldexp_(x.int()))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.ldexp_(x.int()))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.le_": {
+    "signature": "Tensor.le_(other)",
+    "description": "In-place version of torch.le. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the tensor or value to compare"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.le_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.le_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.lerp_": {
+    "signature": "Tensor.lerp_(end, weight)",
+    "description": "In-place version of torch.lerp. Updates this tensor and returns it.",
+    "parameters": {
+      "end": "the tensor with the ending points",
+      "weight": "the weight for the interpolation formula"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.lerp_(x + 1, 0.5))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.lerp_(x + 1, 0.5))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.less_": {
+    "signature": "Tensor.less_(other)",
+    "description": "In-place version of torch.less. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.less_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.less_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.less_equal_": {
+    "signature": "Tensor.less_equal_(other)",
+    "description": "In-place version of torch.less_equal. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.less_equal_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.less_equal_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.lgamma_": {
+    "signature": "Tensor.lgamma_()",
+    "description": "In-place version of torch.lgamma. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.lgamma_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.lgamma_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.log10_": {
+    "signature": "Tensor.log10_()",
+    "description": "In-place version of torch.log10. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.log10_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.log10_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.log1p_": {
+    "signature": "Tensor.log1p_()",
+    "description": "In-place version of torch.log1p. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.log1p_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.log1p_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.log2_": {
+    "signature": "Tensor.log2_()",
+    "description": "In-place version of torch.log2. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.log2_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.log2_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.log_": {
+    "signature": "Tensor.log_()",
+    "description": "In-place version of torch.log. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.log_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.log_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.log_normal_": {
+    "signature": "Tensor.log_normal_(mean=1, std=2, *, generator=None)",
+    "description": "Fills self tensor with numbers samples from the log-normal distribution parameterized by the given mean \\mu and standard deviation \\sigma.",
+    "parameters": {
+      "mean": "Mean argument for log_normal_.",
+      "std": "Std argument for log_normal_.",
+      "generator": "Random generator used for sampling."
+    },
+    "returns": "Depends on input",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.log_normal_())",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.log_normal_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "Tensor.logical_and_": {
+    "signature": "Tensor.logical_and_()",
+    "description": "In-place version of torch.logical_and. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.logical_and_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.logical_and_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.logical_not_": {
+    "signature": "Tensor.logical_not_()",
+    "description": "In-place version of torch.logical_not. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.logical_not_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.logical_not_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.logical_or_": {
+    "signature": "Tensor.logical_or_()",
+    "description": "In-place version of torch.logical_or. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.logical_or_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.logical_or_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.logical_xor_": {
+    "signature": "Tensor.logical_xor_()",
+    "description": "In-place version of torch.logical_xor. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.logical_xor_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.logical_xor_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.logit_": {
+    "signature": "Tensor.logit_()",
+    "description": "In-place version of torch.logit. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.logit_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.logit_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.lt_": {
+    "signature": "Tensor.lt_(other)",
+    "description": "In-place version of torch.lt. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the tensor or value to compare"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.lt_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.lt_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.map2_": {
+    "signature": "Tensor.map2_(...)",
+    "description": "Applies map2 in place.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.map2_(x.clone(), x.clone(), lambda a, b, c: a + b + c))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.map2_(x.clone(), x.clone(), lambda a, b, c: a + b + c))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.map_": {
+    "signature": "Tensor.map_(tensor, callable)",
+    "description": "Applies callable for each element in self tensor and the given tensor and stores the results in self tensor. self tensor and the given tensor must be broadcastable.",
+    "parameters": {
+      "tensor": "Tensor argument for map_.",
+      "callable": "Callable argument for map_."
+    },
+    "returns": "Depends on input",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.map_(x.clone(), lambda a, b: a + b))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.map_(x.clone(), lambda a, b: a + b))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.masked_fill_": {
+    "signature": "Tensor.masked_fill_(mask, value)",
+    "description": "In-place version of torch.masked_fill. Updates this tensor and returns it.",
+    "parameters": {
+      "mask": "the boolean mask",
+      "value": "the value to fill in with"
+    },
+    "returns": "Depends on input",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.masked_fill_(x > 2, 0.))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.masked_fill_(x > 2, 0.))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.masked_scatter_": {
+    "signature": "Tensor.masked_scatter_(mask, source)",
+    "description": "In-place version of torch.masked_scatter. Updates this tensor and returns it.",
+    "parameters": {
+      "mask": "the boolean mask source (Tensor): the tensor to copy from",
+      "source": "Source argument for masked_scatter_."
+    },
+    "returns": "Depends on input",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.masked_scatter_(x > 2, x.clone()))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.masked_scatter_(x > 2, x.clone()))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.mul_": {
+    "signature": "Tensor.mul_(value)",
+    "description": "In-place version of torch.mul. Updates this tensor and returns it.",
+    "parameters": {
+      "value": "Value to apply."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.mul_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.mul_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.multiply_": {
+    "signature": "Tensor.multiply_(value)",
+    "description": "In-place version of torch.multiply. Updates this tensor and returns it.",
+    "parameters": {
+      "value": "Value to apply."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.multiply_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.multiply_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.mvlgamma_": {
+    "signature": "Tensor.mvlgamma_(p)",
+    "description": "In-place version of torch.mvlgamma. Updates this tensor and returns it.",
+    "parameters": {
+      "p": "Probability or norm order as defined by the operation."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.mvlgamma_(1))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.mvlgamma_(1))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.nan_to_num_": {
+    "signature": "Tensor.nan_to_num_(nan=0.0, posinf=None, neginf=None)",
+    "description": "In-place version of torch.nan_to_num. Updates this tensor and returns it.",
+    "parameters": {
+      "nan": "the value to replace NaN\\s with. Default is zero.",
+      "posinf": "if a Number, the value to replace positive infinity values with. If None, positive infinity values are replaced with the greatest finite value representable by input's dtype. Default is None.",
+      "neginf": "if a Number, the value to replace negative infinity values with. If None, negative infinity values are replaced with the lowest finite value representable by input's dtype. Default is None."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.nan_to_num_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.nan_to_num_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.ne_": {
+    "signature": "Tensor.ne_(other)",
+    "description": "In-place version of torch.ne. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the tensor or value to compare"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.ne_(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.ne_(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.neg_": {
+    "signature": "Tensor.neg_()",
+    "description": "In-place version of torch.neg. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.neg_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.neg_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.negative_": {
+    "signature": "Tensor.negative_()",
+    "description": "In-place version of torch.negative. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.negative_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.negative_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.nextafter_": {
+    "signature": "Tensor.nextafter_(other)",
+    "description": "In-place version of torch.nextafter. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.nextafter_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.nextafter_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.normal_": {
+    "signature": "Tensor.normal_(mean=0, std=1, *, generator=None)",
+    "description": "In-place version of torch.normal. Updates this tensor and returns it.",
+    "parameters": {
+      "mean": "the mean for all distributions",
+      "std": "the standard deviation for all distributions",
+      "generator": "Random generator used for sampling."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.normal_())",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.normal_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "Tensor.not_equal_": {
+    "signature": "Tensor.not_equal_(other)",
+    "description": "In-place version of torch.not_equal. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.not_equal_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.not_equal_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.polygamma_": {
+    "signature": "Tensor.polygamma_(n)",
+    "description": "In-place version of torch.polygamma. Updates this tensor and returns it.",
+    "parameters": {
+      "n": "N argument for polygamma_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.polygamma_(1))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.polygamma_(1))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.pow_": {
+    "signature": "Tensor.pow_(exponent)",
+    "description": "In-place version of torch.pow. Updates this tensor and returns it.",
+    "parameters": {
+      "exponent": "the exponent tensor"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.pow_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.pow_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.put_": {
+    "signature": "Tensor.put_(index, source, accumulate=False)",
+    "description": "In-place version of torch.put. Updates this tensor and returns it.",
+    "parameters": {
+      "index": "the indices into self source (Tensor): the tensor containing values to copy from accumulate (bool, optional): whether to accumulate into self. Default: False",
+      "source": "Source argument for put_.",
+      "accumulate": "Accumulate argument for put_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.put_(torch.tensor([0, 1]), torch.tensor([5., 6.])))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.put_(torch.tensor([0, 1]), torch.tensor([5., 6.])))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.rad2deg_": {
+    "signature": "Tensor.rad2deg_()",
+    "description": "In-place version of torch.rad2deg. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.rad2deg_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.rad2deg_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.random_": {
+    "signature": "Tensor.random_(from=0, to=None, *, generator=None)",
+    "description": "Fills self tensor with numbers sampled from the discrete uniform distribution over [from, to - 1].",
+    "parameters": {
+      "from": "From argument for random_.",
+      "to": "To argument for random_.",
+      "generator": "Random generator used for sampling."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.random_())",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.random_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "Tensor.reciprocal_": {
+    "signature": "Tensor.reciprocal_()",
+    "description": "In-place version of torch.reciprocal. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.reciprocal_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.reciprocal_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.relu_": {
+    "signature": "Tensor.relu_()",
+    "description": "In-place version of torch.relu. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.relu_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.relu_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    },
+    "resultType": "torch.Tensor"
+  },
+  "Tensor.remainder_": {
+    "signature": "Tensor.remainder_(divisor)",
+    "description": "In-place version of torch.remainder. Updates this tensor and returns it.",
+    "parameters": {
+      "divisor": "Divisor argument for remainder_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.remainder_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.remainder_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.renorm_": {
+    "signature": "Tensor.renorm_(p, dim, maxnorm)",
+    "description": "In-place version of torch.renorm. Updates this tensor and returns it.",
+    "parameters": {
+      "p": "the power for the norm computation",
+      "dim": "the dimension to slice over to get the sub-tensors",
+      "maxnorm": "the maximum norm to keep each sub-tensor under"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.renorm_(2, 0, 1))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.renorm_(2, 0, 1))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.requires_grad_": {
+    "signature": "Tensor.requires_grad_(requires_grad=True)",
+    "description": "Change if autograd should record operations on this tensor: sets this tensor's requires_grad attribute in-place. Returns this tensor.",
+    "parameters": {
+      "requires_grad": "If autograd should record operations on this tensor. Default: True."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.requires_grad_(True))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.requires_grad_(True))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.resize_": {
+    "signature": "Tensor.resize_(*sizes, memory_format=torch.contiguous_format)",
+    "description": "Resizes self tensor to the specified size.",
+    "parameters": {
+      "sizes": "the desired size memory_format (torch.memory_format, optional): the desired memory format of Tensor. Default: torch.contiguous_format. Note that memory format of self is going to be unaffected if self.size() matches sizes.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.resize_) or 'Tensor.resize_(*sizes, memory_format=torch.contiguous_format)\\nResizes self tensor to the specified size.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.Tensor.resize_.html#torch.Tensor.resize_')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.Tensor.resize_.html#torch.Tensor.resize_')",
+    "inspection": true
+  },
+  "Tensor.resize_as_": {
+    "signature": "Tensor.resize_as_(tensor, memory_format=torch.contiguous_format)",
+    "description": "Resizes the self tensor to be the same size as the specified tensor. This is equivalent to self.resize_(tensor.size()).",
+    "parameters": {
+      "tensor": "Tensor argument for resize_as_.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.resize_as_(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.resize_as_(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.resize_as_sparse_": {
+    "signature": "Tensor.resize_as_sparse_(the_template)",
+    "description": "Applies resize as sparse in place.",
+    "parameters": {
+      "the_template": "The template (Tensor)."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.resize_as_sparse_) or 'Tensor.resize_as_sparse_(the_template)\\nApplies resize as sparse in place.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "Tensor.round_": {
+    "signature": "Tensor.round_(decimals=0)",
+    "description": "In-place version of torch.round. Updates this tensor and returns it.",
+    "parameters": {
+      "decimals": "Number of decimal places to round to (default: 0). If decimals is negative, it specifies the number of positions to the left of the decimal point."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.round_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.round_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.rsqrt_": {
+    "signature": "Tensor.rsqrt_()",
+    "description": "In-place version of torch.rsqrt. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.rsqrt_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.rsqrt_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.scatter_": {
+    "signature": "Tensor.scatter_(dim, index, src, *, reduce=None)",
+    "description": "In-place version of torch.scatter. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "the axis along which to index",
+      "index": "the indices of elements to scatter, can be either empty or of the same dimensionality as src. When empty, the operation returns self unchanged.",
+      "src": "the source element(s) to scatter.",
+      "reduce": "reduction operation to apply, can be either 'add' or 'multiply'.",
+      "value": "the value to scatter."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.scatter_(1, torch.tensor([[0, 1], [1, 0]]), x.clone()))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.scatter_(1, torch.tensor([[0, 1], [1, 0]]), x.clone()))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.scatter_add_": {
+    "signature": "Tensor.scatter_add_(dim, index, src)",
+    "description": "In-place version of torch.scatter_add. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "the axis along which to index index (LongTensor): the indices of elements to scatter and add, can be either empty or of the same dimensionality as src.",
+      "index": "Index argument for scatter_add_.",
+      "src": "Source tensor or rank."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.scatter_add_(1, torch.tensor([[0, 1], [1, 0]]), x.clone()))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.scatter_add_(1, torch.tensor([[0, 1], [1, 0]]), x.clone()))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.scatter_reduce_": {
+    "signature": "Tensor.scatter_reduce_(dim, index, src, reduce, *, include_self=True)",
+    "description": "In-place version of torch.scatter_reduce. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "the axis along which to index index (LongTensor): the indices of elements to scatter and reduce.",
+      "index": "Index argument for scatter_reduce_.",
+      "src": "Source tensor or rank.",
+      "reduce": "Reduce argument for scatter_reduce_.",
+      "include_self": "Include self argument for scatter_reduce_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.scatter_reduce_(1, torch.tensor([[0, 1], [1, 0]]), x.clone(), \"sum\"))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.scatter_reduce_(1, torch.tensor([[0, 1], [1, 0]]), x.clone(), \"sum\"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.set_": {
+    "signature": "Tensor.set_(source=None, storage_offset=0, size=None, stride=None)",
+    "description": "Sets the underlying storage, size, and strides. If source is a tensor, self tensor will share the same storage and have the same size and strides as source. Changes to elements in one tensor will be reflected in the other.",
+    "parameters": {
+      "source": "the tensor or storage to use",
+      "storage_offset": "the offset in the storage",
+      "size": "the desired size. Defaults to the size of the source.",
+      "stride": "the desired stride. Defaults to C-contiguous strides."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.set_) or 'Tensor.set_(source=None, storage_offset=0, size=None, stride=None)\\nSets the underlying storage, size, and strides. If source is a tensor, self tensor will share the same storage and have the same size and strides as source. Changes to elements in one tensor will be reflected in the other.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.Tensor.set_.html#torch.Tensor.set_')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.Tensor.set_.html#torch.Tensor.set_')",
+    "inspection": true
+  },
+  "Tensor.sgn_": {
+    "signature": "Tensor.sgn_()",
+    "description": "In-place version of torch.sgn. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.sgn_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.sgn_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.share_memory_": {
+    "signature": "Tensor.share_memory_()",
+    "description": "Moves the underlying storage to shared memory.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.share_memory_) or 'Tensor.share_memory_()\\nMoves the underlying storage to shared memory.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.Tensor.share_memory_.html#torch.Tensor.share_memory_')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.Tensor.share_memory_.html#torch.Tensor.share_memory_')",
+    "inspection": true
+  },
+  "Tensor.sigmoid_": {
+    "signature": "Tensor.sigmoid_()",
+    "description": "In-place version of torch.sigmoid. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.sigmoid_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.sigmoid_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.sign_": {
+    "signature": "Tensor.sign_()",
+    "description": "In-place version of torch.sign. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.sign_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.sign_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.sin_": {
+    "signature": "Tensor.sin_()",
+    "description": "In-place version of torch.sin. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.sin_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.sin_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.sinc_": {
+    "signature": "Tensor.sinc_()",
+    "description": "In-place version of torch.sinc. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.sinc_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.sinc_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.sinh_": {
+    "signature": "Tensor.sinh_()",
+    "description": "In-place version of torch.sinh. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.sinh_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.sinh_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.sparse_resize_": {
+    "signature": "Tensor.sparse_resize_(size, sparse_dim, dense_dim)",
+    "description": "Resizes self sparse tensor to the desired size and the number of sparse and dense dimensions.",
+    "parameters": {
+      "size": "the desired size. If self is non-empty sparse tensor, the desired size cannot be smaller than the original size.",
+      "sparse_dim": "the number of sparse dimensions",
+      "dense_dim": "the number of dense dimensions"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.sparse_resize_) or 'Tensor.sparse_resize_(size, sparse_dim, dense_dim)\\nResizes self sparse tensor to the desired size and the number of sparse and dense dimensions.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.Tensor.sparse_resize_.html#torch.Tensor.sparse_resize_')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.Tensor.sparse_resize_.html#torch.Tensor.sparse_resize_')",
+    "inspection": true
+  },
+  "Tensor.sparse_resize_and_clear_": {
+    "signature": "Tensor.sparse_resize_and_clear_(size, sparse_dim, dense_dim)",
+    "description": "Removes all specified elements from a sparse tensor self and resizes self to the desired size and the number of sparse and dense dimensions.",
+    "parameters": {
+      "size": "the desired size.",
+      "sparse_dim": "the number of sparse dimensions",
+      "dense_dim": "the number of dense dimensions"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch\n    print(inspect.getdoc(torch.Tensor.sparse_resize_and_clear_) or 'Tensor.sparse_resize_and_clear_(size, sparse_dim, dense_dim)\\nRemoves all specified elements from a sparse tensor self and resizes self to the desired size and the number of sparse and dense dimensions.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.Tensor.sparse_resize_and_clear_.html#torch.Tensor.sparse_resize_and_clear_')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.Tensor.sparse_resize_and_clear_.html#torch.Tensor.sparse_resize_and_clear_')",
+    "inspection": true
+  },
+  "Tensor.sqrt_": {
+    "signature": "Tensor.sqrt_()",
+    "description": "In-place version of torch.sqrt. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.sqrt_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.sqrt_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.square_": {
+    "signature": "Tensor.square_()",
+    "description": "In-place version of torch.square. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.square_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.square_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.squeeze_": {
+    "signature": "Tensor.squeeze_(dim=None)",
+    "description": "In-place version of torch.squeeze. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "Dimension to operate on. Negative indices count from the last dimension."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.squeeze_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.squeeze_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.sub_": {
+    "signature": "Tensor.sub_(other, *, alpha=1)",
+    "description": "In-place version of torch.sub. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "the tensor or number to subtract from input.",
+      "alpha": "the multiplier for other. out (Tensor, optional): the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.sub_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.sub_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.subtract_": {
+    "signature": "Tensor.subtract_(other, *, alpha=1)",
+    "description": "In-place version of torch.subtract. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported.",
+      "alpha": "Alpha argument for subtract_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.subtract_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.subtract_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.swapaxes_": {
+    "signature": "Tensor.swapaxes_(axis0, axis1)",
+    "description": "In-place version of torch.swapaxes. Updates this tensor and returns it.",
+    "parameters": {
+      "axis0": "Axis0 argument for swapaxes_.",
+      "axis1": "Axis1 argument for swapaxes_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.swapaxes_(0, 1))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.swapaxes_(0, 1))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.swapdims_": {
+    "signature": "Tensor.swapdims_(dim0, dim1)",
+    "description": "In-place version of torch.swapdims. Updates this tensor and returns it.",
+    "parameters": {
+      "dim0": "Dim0 argument for swapdims_.",
+      "dim1": "Dim1 argument for swapdims_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.swapdims_(0, 1))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.swapdims_(0, 1))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.t_": {
+    "signature": "Tensor.t_()",
+    "description": "In-place version of torch.t. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.t_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.t_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.tan_": {
+    "signature": "Tensor.tan_()",
+    "description": "In-place version of torch.tan. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.tan_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.tan_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.tanh_": {
+    "signature": "Tensor.tanh_()",
+    "description": "In-place version of torch.tanh. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.tanh_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.tanh_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.transpose_": {
+    "signature": "Tensor.transpose_(dim0, dim1)",
+    "description": "In-place version of torch.transpose. Updates this tensor and returns it.",
+    "parameters": {
+      "dim0": "Dim0 argument for transpose_.",
+      "dim1": "Dim1 argument for transpose_."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.transpose_(0, 1))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.transpose_(0, 1))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.tril_": {
+    "signature": "Tensor.tril_(diagonal=0)",
+    "description": "In-place version of torch.tril. Updates this tensor and returns it.",
+    "parameters": {
+      "diagonal": "the diagonal to consider"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.tril_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.tril_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.triu_": {
+    "signature": "Tensor.triu_(diagonal=0)",
+    "description": "In-place version of torch.triu. Updates this tensor and returns it.",
+    "parameters": {
+      "diagonal": "the diagonal to consider"
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[1, 2], [3, 4]])\nprint(x.triu_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.triu_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.true_divide_": {
+    "signature": "Tensor.true_divide_(value)",
+    "description": "In-place version of torch.true_divide. Updates this tensor and returns it.",
+    "parameters": {
+      "value": "Value to apply."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.true_divide_(2))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.true_divide_(2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.trunc_": {
+    "signature": "Tensor.trunc_()",
+    "description": "In-place version of torch.trunc. Updates this tensor and returns it.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(x.trunc_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}})\nprint(x.trunc_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.uniform_": {
+    "signature": "Tensor.uniform_(from=0, to=1, *, generator=None)",
+    "description": "Fills self tensor with numbers sampled from the continuous uniform distribution:",
+    "parameters": {
+      "from": "From argument for uniform_.",
+      "to": "To argument for uniform_.",
+      "generator": "Random generator used for sampling."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.uniform_())",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.uniform_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "Tensor.unsqueeze_": {
+    "signature": "Tensor.unsqueeze_(dim)",
+    "description": "In-place version of torch.unsqueeze. Updates this tensor and returns it.",
+    "parameters": {
+      "dim": "Dimension to operate on. Negative indices count from the last dimension."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.unsqueeze_(dim=0))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.unsqueeze_(dim=0))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.xlogy_": {
+    "signature": "Tensor.xlogy_(other)",
+    "description": "In-place version of torch.xlogy. Updates this tensor and returns it.",
+    "parameters": {
+      "other": "Second operand, broadcast with the input where supported."
+    },
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(x.xlogy_(x.flip(0)))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.xlogy_(x.flip(0)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "Tensor.zero_": {
+    "signature": "Tensor.zero_()",
+    "description": "Fills self tensor with zeros.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Views may share this storage. In-place writes can invalidate saved gradients.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(x.zero_())",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(x.zero_())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

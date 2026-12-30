@@ -1,0 +1,981 @@
+{
+  "arange": {
+    "signature": "arange(start=0, end, step=1, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Returns evenly spaced values from start up to, but excluding, end.",
+    "parameters": {
+      "start": "the starting value for the set of points. Default: 0.",
+      "end": "the ending value for the set of points",
+      "step": "the gap between each pair of adjacent points. Default: 1.",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "Tensor",
+    "note": "The one-argument form starts at zero. Floating-point steps can introduce rounding errors.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.arange(1, 6))",
+    "playground": {
+      "template": "import torch\nprint(torch.arange(1, {{end}}))",
+      "inputs": [
+        {
+          "name": "end",
+          "label": "Exclusive stop",
+          "type": "select",
+          "default": 6,
+          "options": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            16,
+            32
+          ]
+        }
+      ]
+    }
+  },
+  "as_tensor": {
+    "signature": "as_tensor(data: Any, *, dtype: Optional[dtype] = None, device: Optional[DeviceLikeType])",
+    "description": "Converts data into a tensor, sharing data and preserving autograd history if possible.",
+    "parameters": {
+      "data": "Initial data for the tensor.",
+      "dtype": "Element type of the tensor.",
+      "device": "Device on which to allocate the tensor."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.as_tensor([1, 2, 3]))",
+    "playground": {
+      "template": "import torch\nprint(torch.as_tensor({{data}}))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "asarray": {
+    "signature": "asarray(obj: Any, *, dtype: Optional[dtype], device: Optional[DeviceLikeType], copy: Optional[bool] = None, requires_grad: Optional[bool] = None)",
+    "description": "Converts obj to a tensor.",
+    "parameters": {
+      "obj": "a tensor, NumPy array, DLPack Capsule, object that implements Python's buffer protocol, scalar, or sequence of scalars.",
+      "dtype": "Element type of the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "copy": "Copy argument for asarray.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "Tensor # noqa: B950",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.asarray([1, 2, 3]))",
+    "playground": {
+      "template": "import torch\nprint(torch.asarray({{data}}))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "empty": {
+    "signature": "empty(*size, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False, pin_memory=False, memory_format=torch.contiguous_format)",
+    "description": "Returns a tensor filled with uninitialized data. The shape of the tensor is defined by the variable argument size.",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output tensor. Can be a variable number of arguments or a collection like a list or tuple.",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation.",
+      "pin_memory": "Allocate in page-locked host memory when supported.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.empty(2, 3).shape)"
+  },
+  "empty_like": {
+    "signature": "empty_like(input, *, dtype=None, layout=None, device=None, requires_grad=False, memory_format=torch.preserve_format)",
+    "description": "Returns an uninitialized tensor with the same size as input. torch.empty_like(input) is equivalent to torch.empty(input.size(), dtype=input.dtype, layout=input.layout, device=input.device).",
+    "parameters": {
+      "input": "the size of input will determine size of the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.empty_like(x).shape)",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.empty_like(x).shape)",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "eye": {
+    "signature": "eye(n, m=None, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Returns a 2-D tensor with ones on the diagonal and zeros elsewhere.",
+    "parameters": {
+      "n": "the number of rows",
+      "m": "the number of columns with default being n",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "If autograd should record operations on the returned tensor. Default: False."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.eye(3))",
+    "playground": {
+      "template": "import torch\nprint(torch.eye({{size}}))",
+      "inputs": [
+        {
+          "name": "size",
+          "label": "Matrix size",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "from_numpy": {
+    "signature": "from_numpy(object, /)",
+    "description": "Creates a Tensor from a numpy.ndarray.",
+    "parameters": {
+      "object": "Object argument for from_numpy."
+    },
+    "returns": "Tensor",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.from_numpy(x.numpy()))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.from_numpy(x.numpy()))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "frombuffer": {
+    "signature": "frombuffer(buffer, *, dtype, count=-1, offset=0, requires_grad=False)",
+    "description": "Creates a 1-dimensional Tensor from an object that implements the Python buffer protocol.",
+    "parameters": {
+      "buffer": "a Python object that exposes the buffer interface.",
+      "dtype": "Element type of the tensor.",
+      "count": "Count argument for frombuffer.",
+      "offset": "Offset argument for frombuffer.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.frombuffer(bytearray([1, 2, 3]), dtype=torch.uint8))",
+    "playground": {
+      "template": "import torch\nprint(torch.frombuffer(bytearray({{data}}), dtype=torch.uint8))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "full": {
+    "signature": "full(size, fill_value, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Creates a tensor of size size filled with fill_value. The tensor's dtype is inferred from fill_value.",
+    "parameters": {
+      "size": "a list, tuple, or torch.Size of integers defining the shape of the output tensor.",
+      "fill_value": "the value to fill the output tensor with.",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.full((2, 3), 7))",
+    "playground": {
+      "template": "import torch\nprint(torch.full(({{rows}}, {{cols}}), 7))",
+      "inputs": [
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "select",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "name": "cols",
+          "label": "Columns",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "full_like": {
+    "signature": "full_like(input, fill_value, \\*, dtype=None, layout=torch.strided, device=None, requires_grad=False, memory_format=torch.preserve_format)",
+    "description": "Returns a tensor with the same size as input filled with fill_value. torch.full_like(input, fill_value) is equivalent to torch.full(input.size(), fill_value, dtype=input.dtype, layout=input.layout, device=input.device).",
+    "parameters": {
+      "input": "the size of input will determine size of the output tensor.",
+      "fill_value": "the number to fill the output tensor with.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.full_like(x, 7))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.full_like(x, 7))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "linspace": {
+    "signature": "linspace(start, end, steps, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Creates a one-dimensional tensor of size steps whose values are evenly spaced from start to end, inclusive. That is, the value are:",
+    "parameters": {
+      "start": "the starting value for the set of points. If Tensor, it must be 0-dimensional",
+      "end": "the ending value for the set of points. If Tensor, it must be 0-dimensional",
+      "steps": "size of the constructed tensor",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.linspace(0, 1, steps=5))",
+    "playground": {
+      "template": "import torch\nprint(torch.linspace(0, 1, steps={{steps}}))",
+      "inputs": [
+        {
+          "name": "steps",
+          "label": "Samples",
+          "type": "select",
+          "default": 5,
+          "options": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            10,
+            20
+          ]
+        }
+      ]
+    }
+  },
+  "logspace": {
+    "signature": "logspace(start, end, steps, base=10.0, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Creates a one-dimensional tensor of size steps whose values are evenly spaced from {{{{base}}}}^{{{{start}}}} to {{{{base}}}}^{{{{end}}}}, inclusive, on a logarithmic scale with base base. That is, the values are:",
+    "parameters": {
+      "start": "the starting value for the set of points. If Tensor, it must be 0-dimensional",
+      "end": "the ending value for the set of points. If Tensor, it must be 0-dimensional",
+      "steps": "size of the constructed tensor",
+      "base": "base of the logarithm function. Default: 10.0.",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.logspace(0, 1, steps=5))",
+    "playground": {
+      "template": "import torch\nprint(torch.logspace(0, 1, steps={{steps}}))",
+      "inputs": [
+        {
+          "name": "steps",
+          "label": "Samples",
+          "type": "select",
+          "default": 5,
+          "options": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            10,
+            20
+          ]
+        }
+      ]
+    }
+  },
+  "ones": {
+    "signature": "ones(*size, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Returns a tensor filled with the scalar value 1, with the shape defined by the variable argument size.",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output tensor. Can be a variable number of arguments or a collection like a list or tuple.",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.ones(2, 3))",
+    "playground": {
+      "template": "import torch\nprint(torch.ones({{rows}}, {{cols}}))",
+      "inputs": [
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "select",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "name": "cols",
+          "label": "Columns",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "ones_like": {
+    "signature": "ones_like(input, *, dtype=None, layout=None, device=None, requires_grad=False, memory_format=torch.preserve_format)",
+    "description": "Returns a tensor filled with the scalar value 1, with the same size as input. torch.ones_like(input) is equivalent to torch.ones(input.size(), dtype=input.dtype, layout=input.layout, device=input.device).",
+    "parameters": {
+      "input": "the size of input will determine size of the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.ones_like(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.ones_like(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "rand": {
+    "signature": "rand(*size, *, generator=None, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False, pin_memory=False)",
+    "description": "Returns a tensor filled with random numbers from a uniform distribution on the interval [0, 1)",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output tensor. Can be a variable number of arguments or a collection like a list or tuple.",
+      "generator": "Random generator used for sampling.",
+      "out": "Destination tensor for the result.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation.",
+      "pin_memory": "Allocate in page-locked host memory when supported."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nprint(torch.rand(2, 3))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nprint(torch.rand({{rows}}, {{cols}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        },
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "select",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "name": "cols",
+          "label": "Columns",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "rand_like": {
+    "signature": "rand_like(input, *, generator=None, dtype=None, layout=None, device=None, requires_grad=False, memory_format=torch.preserve_format)",
+    "description": "Returns a tensor with the same size as input that is filled with random numbers from a uniform distribution on the interval [0, 1).",
+    "parameters": {
+      "input": "the size of input will determine size of the output tensor.",
+      "generator": "Random generator used for sampling.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "If autograd should record operations on the returned tensor. Default: False.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(torch.rand_like(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}})\nprint(torch.rand_like(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "randint": {
+    "signature": "randint(low=0, high, size, \\*, generator=None, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Returns a tensor filled with random integers generated uniformly between low (inclusive) and high (exclusive).",
+    "parameters": {
+      "low": "Lowest integer to be drawn from the distribution. Default: 0.",
+      "high": "One above the highest integer to be drawn from the distribution.",
+      "size": "a tuple defining the shape of the output tensor.",
+      "generator": "Random generator used for sampling.",
+      "out": "Destination tensor for the result.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nprint(torch.randint(0, 10, (2, 3)))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nprint(torch.randint(0, 10, ({{rows}}, {{cols}})))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        },
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "select",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "name": "cols",
+          "label": "Columns",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "randint_like": {
+    "signature": "randint_like(input, low=0, high, \\*, generator=None, dtype=None, layout=torch.strided, device=None, requires_grad=False, memory_format=torch.preserve_format)",
+    "description": "Returns a tensor with the same shape as Tensor input filled with random integers generated uniformly between low (inclusive) and high (exclusive).",
+    "parameters": {
+      "input": "the size of input will determine size of the output tensor.",
+      "low": "Lowest integer to be drawn from the distribution. Default: 0.",
+      "high": "One above the highest integer to be drawn from the distribution.",
+      "generator": "Random generator used for sampling.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "If autograd should record operations on the returned tensor. Default: False.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.randint_like(x, 6))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.randint_like(x, 6))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "randn": {
+    "signature": "randn(*size, *, generator=None, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False, pin_memory=False)",
+    "description": "Returns a tensor filled with random numbers from a normal distribution with mean 0 and variance 1 (also called the standard normal distribution).",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output tensor. Can be a variable number of arguments or a collection like a list or tuple.",
+      "generator": "Random generator used for sampling.",
+      "out": "Destination tensor for the result.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation.",
+      "pin_memory": "Allocate in page-locked host memory when supported."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nprint(torch.randn(2, 3))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nprint(torch.randn({{rows}}, {{cols}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        },
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "select",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "name": "cols",
+          "label": "Columns",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "randn_like": {
+    "signature": "randn_like(input, *, generator=None, dtype=None, layout=None, device=None, requires_grad=False, memory_format=torch.preserve_format)",
+    "description": "Returns a tensor with the same size as input that is filled with random numbers from a normal distribution with mean 0 and variance 1.",
+    "parameters": {
+      "input": "the size of input will determine size of the output tensor.",
+      "generator": "Random generator used for sampling.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "If autograd should record operations on the returned tensor. Default: False.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([0.25, 0.5, 0.75])\nprint(torch.randn_like(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}})\nprint(torch.randn_like(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "randperm": {
+    "signature": "randperm(n, *, generator=None, out=None, dtype=torch.int64,layout=torch.strided, device=None, requires_grad=False, pin_memory=False)",
+    "description": "Returns a random permutation of integers from 0 to n - 1.",
+    "parameters": {
+      "n": "the upper bound (exclusive)",
+      "generator": "Random generator used for sampling.",
+      "out": "Destination tensor for the result.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation.",
+      "pin_memory": "Allocate in page-locked host memory when supported."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nprint(torch.randperm(5))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nprint(torch.randperm({{size}}))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        },
+        {
+          "name": "size",
+          "label": "Number of elements",
+          "type": "select",
+          "default": 5,
+          "options": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            10,
+            20
+          ]
+        }
+      ]
+    }
+  },
+  "scalar_tensor": {
+    "signature": "scalar_tensor(s, *, dtype=None, layout=None, device=None, pin_memory=None)",
+    "description": "PyTorch operation scalar_tensor in torch.",
+    "parameters": {
+      "s": "S (number).",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "pin_memory": "Allocate in page-locked host memory when supported."
+    },
+    "returns": "Tensor",
+    "note": "API reference for this version: https://docs.pytorch.org/docs/2.16/generated/torch.scalar_tensor.html#torch.scalar_tensor",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.scalar_tensor(4))"
+  },
+  "tensor": {
+    "signature": "tensor(data, *, dtype=None, device=None, requires_grad=False, pin_memory=False)",
+    "description": "Constructs a tensor with no autograd history (also known as a \"leaf tensor\", see /notes/autograd) by copying data.",
+    "parameters": {
+      "data": "Initial data for the tensor. Can be a list, tuple, NumPy ndarray, scalar, and other types.",
+      "dtype": "Element type of the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation.",
+      "pin_memory": "Allocate in page-locked host memory when supported."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.tensor([1, 2, 3]))",
+    "playground": {
+      "template": "import torch\nprint(torch.tensor({{data}}))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "zeros": {
+    "signature": "zeros(*size, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Returns a tensor filled with the scalar value 0, with the shape defined by the variable argument size.",
+    "parameters": {
+      "size": "a sequence of integers defining the shape of the output tensor. Can be a variable number of arguments or a collection like a list or tuple.",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nprint(torch.zeros(2, 3))",
+    "playground": {
+      "template": "import torch\nprint(torch.zeros({{rows}}, {{cols}}))",
+      "inputs": [
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "select",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "name": "cols",
+          "label": "Columns",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "zeros_like": {
+    "signature": "zeros_like(input, *, dtype=None, layout=None, device=None, requires_grad=False, memory_format=torch.preserve_format)",
+    "description": "Returns a tensor filled with the scalar value 0, with the same size as input. torch.zeros_like(input) is equivalent to torch.zeros(input.size(), dtype=input.dtype, layout=input.layout, device=input.device).",
+    "parameters": {
+      "input": "the size of input will determine size of the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "Track operations for automatic differentiation.",
+      "memory_format": "Layout of the returned tensor in memory."
+    },
+    "returns": "Tensor",
+    "note": "Set dtype explicitly when the default precision is unsuitable.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.zeros_like(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.zeros_like(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

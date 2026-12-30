@@ -1,0 +1,163 @@
+{
+  "arrays.ArrowExtensionArray": {
+    "signature": "arrays.ArrowExtensionArray(values)",
+    "description": "Stores pandas values in a PyArrow chunked array.",
+    "returns": "arrays.ArrowExtensionArray",
+    "parameters": {
+      "values": "The input data to initialize the ArrowExtensionArray."
+    },
+    "note": "Most methods are implemented using pyarrow compute functions.",
+    "resultType": "pandas.arrays.ArrowExtensionArray",
+    "example": "import pandas as pd\nimport numpy as np\nimport pyarrow as pa\nprint(pd.arrays.ArrowExtensionArray(pa.array([1, 2])))"
+  },
+  "arrays.ArrowStringArray": {
+    "signature": "arrays.ArrowStringArray(values, *, dtype=None)",
+    "description": "Extension array for string data in a pyarrow.ChunkedArray.",
+    "returns": "arrays.ArrowStringArray",
+    "parameters": {
+      "values": "The array of data.",
+      "dtype": "The dtype for the array."
+    },
+    "note": "ArrowStringArray returns a BooleanArray for comparison methods.",
+    "resultType": "pandas.arrays.ArrowStringArray",
+    "example": "import pandas as pd\nimport numpy as np\nimport pyarrow as pa\nprint(pd.arrays.ArrowStringArray(pa.array([\"a\", \"b\"])))"
+  },
+  "arrays.BooleanArray": {
+    "signature": "arrays.BooleanArray(values, mask, copy=False)",
+    "description": "Array of boolean (True/False) data with missing values.",
+    "returns": "arrays.BooleanArray",
+    "parameters": {
+      "values": "A 1-d boolean-dtype array with the data.",
+      "mask": "A 1-d boolean-dtype array indicating missing values (True indicates missing).",
+      "copy": "Whether to copy the values and mask arrays."
+    },
+    "note": "This is a pandas Extension array for boolean data, under the hood represented by 2 numpy arrays: a boolean array with the data and a boolean array with the mask (True indicating missing).",
+    "resultType": "pandas.arrays.BooleanArray",
+    "example": "import pandas as pd\nimport numpy as np\nprint(pd.arrays.BooleanArray(np.array([True, False]), np.array([False, True])))"
+  },
+  "arrays.DatetimeArray": {
+    "signature": "arrays.DatetimeArray(data, dtype=None, freq=None, copy=False)",
+    "description": "Stores timestamps with a common resolution and optional time zone.",
+    "returns": "arrays.DatetimeArray",
+    "parameters": {
+      "data": "The datetime data. For DatetimeArray values (or a Series or Index boxing one), dtype and freq will be extracted from values.",
+      "dtype": "Note that the only NumPy dtypes allowed are 'datetime64[ns]', 'datetime64[us]', 'datetime64[ms]', 'datetime64[s]'.",
+      "freq": "The frequency.",
+      "copy": "Whether to copy the underlying array of values."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "resultType": "pandas.arrays.DatetimeArray",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.arrays\nprint(inspect.getdoc(pd.arrays.DatetimeArray) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "arrays.FloatingArray": {
+    "signature": "arrays.FloatingArray(values, mask, copy=False)",
+    "description": "Array of floating (optional missing) values.",
+    "returns": "arrays.FloatingArray",
+    "parameters": {
+      "values": "A 1-d float-dtype array.",
+      "mask": "A 1-d boolean-dtype array indicating missing values.",
+      "copy": "Whether to copy the values and mask."
+    },
+    "note": "To construct a FloatingArray from generic array-like input, use pandas.array with one of the float dtypes (see examples).",
+    "resultType": "pandas.arrays.FloatingArray",
+    "example": "import pandas as pd\nimport numpy as np\nprint(pd.arrays.FloatingArray(np.array([1.0, 2.0]), np.array([False, True])))"
+  },
+  "arrays.IntegerArray": {
+    "signature": "arrays.IntegerArray(values, mask, copy=False)",
+    "description": "Array of integer (optional missing) values.",
+    "returns": "arrays.IntegerArray",
+    "parameters": {
+      "values": "A 1-d integer-dtype array.",
+      "mask": "A 1-d boolean-dtype array indicating missing values.",
+      "copy": "Whether to copy the values and mask."
+    },
+    "note": "Uses pandas.NA as the missing value.",
+    "resultType": "pandas.arrays.IntegerArray",
+    "example": "import pandas as pd\nimport numpy as np\nprint(pd.arrays.IntegerArray(np.array([1, 2]), np.array([False, True])))"
+  },
+  "arrays.IntervalArray": {
+    "signature": "arrays.IntervalArray(data, closed=None, dtype=None, copy=False, verify_integrity=True)",
+    "description": "Stores intervals whose endpoints share a dtype and closure rule.",
+    "returns": "arrays.IntervalArray",
+    "parameters": {
+      "data": "Array-like (ndarray, DatetimeArray, TimedeltaArray) containing Interval objects from which to build the IntervalArray.",
+      "closed": "Whether the intervals are closed on the left-side, right-side, both or neither.",
+      "dtype": "If None, dtype will be inferred.",
+      "copy": "Copy the input data.",
+      "verify_integrity": "Verify that the IntervalArray is valid."
+    },
+    "note": "An IntervalArray stores an array of Interval objects, where each Interval represents a contiguous span of values. All intervals in the array must have the same closure (left, right, both, or neither).",
+    "resultType": "pandas.arrays.IntervalArray",
+    "example": "import pandas as pd\nimport numpy as np\nprint(pd.arrays.IntervalArray([pd.Interval(1, 2)]))"
+  },
+  "arrays.NumpyExtensionArray": {
+    "signature": "arrays.NumpyExtensionArray(values, copy=False)",
+    "description": "A pandas ExtensionArray for NumPy data.",
+    "returns": "arrays.NumpyExtensionArray",
+    "parameters": {
+      "values": "The NumPy ndarray to wrap. Must be 1-dimensional.",
+      "copy": "Whether to copy values."
+    },
+    "note": "This is mostly for internal compatibility, and is not especially useful on its own.",
+    "resultType": "pandas.arrays.NumpyExtensionArray",
+    "example": "import pandas as pd\nimport numpy as np\nprint(pd.arrays.NumpyExtensionArray(np.arange(3)))"
+  },
+  "arrays.PeriodArray": {
+    "signature": "arrays.PeriodArray(values, dtype=None, copy=False)",
+    "description": "Stores time spans with a common frequency.",
+    "returns": "arrays.PeriodArray",
+    "parameters": {
+      "values": "The data to store. These should be arrays that can be directly converted to ordinals without inference or copy (PeriodArray, ndarray[int64]), or a box around such an array (Series[period], PeriodIndex).",
+      "dtype": "A PeriodDtype instance from which to extract a freq. If both freq and dtype are specified, then the frequencies must match.",
+      "copy": "Whether to copy the ordinals before storing."
+    },
+    "note": "Users should use pandas.array to create new instances.",
+    "resultType": "pandas.arrays.PeriodArray",
+    "example": "import pandas as pd\nimport numpy as np\nprint(pd.arrays.PeriodArray(np.array([0, 1], dtype=\"int64\"), dtype=pd.PeriodDtype(\"M\")))"
+  },
+  "arrays.SparseArray": {
+    "signature": "arrays.SparseArray(data, sparse_index=..., fill_value=None, kind='integer', dtype=None, copy=False)",
+    "description": "An ExtensionArray for storing sparse data.",
+    "returns": "arrays.SparseArray",
+    "parameters": {
+      "data": "A dense array of values to store in the SparseArray. This may contain fill_value.",
+      "sparse_index": "Index indicating the locations of sparse elements.",
+      "fill_value": "Elements in data that are fill_value are not stored in the SparseArray.",
+      "kind": "Can be 'integer' or 'block', default is 'integer'.",
+      "dtype": "The dtype to use for the SparseArray. For numpy dtypes, this determines the dtype of self.sp_values. For SparseDtype, this determines self.sp_values and self.fill_value.",
+      "copy": "Whether to explicitly copy the incoming data array."
+    },
+    "note": "SparseArray efficiently stores data with a high frequency of a specific fill value (e.g., zeros), saving memory by only retaining non-fill elements and their indices.",
+    "resultType": "pandas.arrays.SparseArray",
+    "example": "import pandas as pd\nimport numpy as np\nprint(pd.arrays.SparseArray([0, 0, 1], fill_value=0))"
+  },
+  "arrays.StringArray": {
+    "signature": "arrays.StringArray(values, *, dtype=None, copy=False)",
+    "description": "Extension array for string data.",
+    "returns": "arrays.StringArray",
+    "parameters": {
+      "values": "The array of data.",
+      "dtype": "Dtype for the array.",
+      "copy": "Whether to copy the array of data."
+    },
+    "note": "StringArray returns a BooleanArray for comparison methods.",
+    "resultType": "pandas.arrays.StringArray",
+    "example": "import pandas as pd\nimport numpy as np\nprint(pd.arrays.StringArray(np.array([\"a\", \"b\"], dtype=object)))"
+  },
+  "arrays.TimedeltaArray": {
+    "signature": "arrays.TimedeltaArray(data, dtype=None, freq=None, copy=False)",
+    "description": "Stores elapsed durations at a common resolution.",
+    "returns": "arrays.TimedeltaArray",
+    "parameters": {
+      "data": "The timedelta data.",
+      "dtype": "Valid numpy dtypes are timedelta64[ns], timedelta64[us], timedelta64[ms], and timedelta64[s].",
+      "freq": "Frequency of the data.",
+      "copy": "Whether to copy the underlying array of data."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "resultType": "pandas.arrays.TimedeltaArray",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.arrays\nprint(inspect.getdoc(pd.arrays.TimedeltaArray) or \"No local docstring.\")",
+    "inspection": true
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "callback.AutoPropagatedCallbackMixin": {
+    "signature": "callback.AutoPropagatedCallbackMixin()",
+    "description": "Mixin for the auto-propagated callbacks",
+    "returns": "AutoPropagatedCallbackMixin instance",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.callback.AutoPropagatedCallbackMixin",
+    "example": "from sklearn.callback import AutoPropagatedCallbackMixin\nmodel = AutoPropagatedCallbackMixin()\nprint(model)"
+  },
+  "callback.AutoPropagatedCallbackMixin.max_propagation_depth": {
+    "signature": "callback.AutoPropagatedCallbackMixin.max_propagation_depth",
+    "description": "The maximum number of nested estimators at which the callback should be propagated.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.callback import AutoPropagatedCallbackMixin\nimport inspect\nprint(inspect.getdoc(AutoPropagatedCallbackMixin.max_propagation_depth) or AutoPropagatedCallbackMixin.max_propagation_depth)"
+  },
+  "callback.CallbackContext": {
+    "signature": "callback.CallbackContext()",
+    "description": "Task level context for the callbacks.",
+    "returns": "CallbackContext instance",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.callback.CallbackContext",
+    "inspection": true,
+    "example": "from sklearn.callback import CallbackContext\nimport inspect\nprint(inspect.getdoc(CallbackContext) or CallbackContext)"
+  },
+  "callback.CallbackContext.call_on_fit_task_begin": {
+    "signature": "callback.CallbackContext.call_on_fit_task_begin(*, estimator, X=None, y=None, metadata=None, reconstruction_attributes=None)",
+    "description": "Call the on_fit_task_begin hook of the callbacks.",
+    "returns": "None",
+    "parameters": {
+      "estimator": "The estimator calling the callback hook.",
+      "X": "The training data of the current task.",
+      "y": "The training targets of the current task.",
+      "metadata": "If enable_metadata_routing=True: Parameters requested and accepted by callbacks. See Metadata Routing User Guide <metadata_routing> for more details.",
+      "reconstruction_attributes": "A dictionary of the sufficient fitted attributes needed to construct a fitted_estimator from the current state of the estimator, i.e."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import CallbackContext\nimport inspect\nprint(inspect.getdoc(CallbackContext.call_on_fit_task_begin) or CallbackContext.call_on_fit_task_begin)"
+  },
+  "callback.CallbackContext.call_on_fit_task_end": {
+    "signature": "callback.CallbackContext.call_on_fit_task_end(*, estimator, X=None, y=None, metadata=None, reconstruction_attributes=None)",
+    "description": "Call the on_fit_task_end hook of the callbacks.",
+    "returns": "stop : bool",
+    "parameters": {
+      "estimator": "The estimator calling the callback hook.",
+      "X": "The training data of the current task.",
+      "y": "The training targets of the current task.",
+      "metadata": "If enable_metadata_routing=True: Parameters requested and accepted by callbacks. See Metadata Routing User Guide <metadata_routing> for more details.",
+      "reconstruction_attributes": "A dictionary of the sufficient fitted attributes needed to construct a fitted_estimator from the current state of the estimator, i.e."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import CallbackContext\nimport inspect\nprint(inspect.getdoc(CallbackContext.call_on_fit_task_end) or CallbackContext.call_on_fit_task_end)"
+  },
+  "callback.CallbackContext.propagate_callback_context": {
+    "signature": "callback.CallbackContext.propagate_callback_context(sub_estimator)",
+    "description": "Propagate the context and callbacks to a sub-estimator.",
+    "returns": "None",
+    "parameters": {
+      "sub_estimator": "The estimator to propagate the callbacks and context to."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import CallbackContext\nimport inspect\nprint(inspect.getdoc(CallbackContext.propagate_callback_context) or CallbackContext.propagate_callback_context)"
+  },
+  "callback.CallbackContext.subcontext": {
+    "signature": "callback.CallbackContext.subcontext(task_name='', task_id=None, max_subtasks=0, sequential_subtasks=True)",
+    "description": "Create a context for a subtask of the current task.",
+    "returns": "Nested callback context",
+    "parameters": {
+      "task_name": "The name of the subtask.",
+      "task_id": "An identifier of the subtask. It must be distinct from the task_ids of its siblings. If None, task_id is automatically set to the next available integer task_id.",
+      "max_subtasks": "The maximum number of tasks that can be children of the subtask. 0 means it's a leaf. None means the maximum number of subtasks is not known in advance.",
+      "sequential_subtasks": "Whether the new context's subtasks are sequential. If True, children contexts of the new context, created via subcontext, will have automatically assigned consecutive integer task_ids starting from 0."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import CallbackContext\nimport inspect\nprint(inspect.getdoc(CallbackContext.subcontext) or CallbackContext.subcontext)"
+  },
+  "callback.CallbackSupportMixin": {
+    "signature": "callback.CallbackSupportMixin()",
+    "description": "Mixin class to add callback support to an estimator.",
+    "returns": "CallbackSupportMixin instance",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.callback.CallbackSupportMixin",
+    "example": "from sklearn.callback import CallbackSupportMixin\nmodel = CallbackSupportMixin()\nprint(model)"
+  },
+  "callback.CallbackSupportMixin._init_callback_context": {
+    "signature": "callback.CallbackSupportMixin._init_callback_context(task_name='fit', task_id=0, max_subtasks=0, sequential_subtasks=True)",
+    "description": "Initialize the callback context for the estimator and setup its callbacks.",
+    "returns": "callback_fit_ctx : CallbackContext",
+    "parameters": {
+      "task_name": "The name of the root task.",
+      "task_id": "Identifier for the root task.",
+      "max_subtasks": "The maximum number of subtasks that can be children of the root task. None means the maximum number of subtasks is not known in advance. 0 means it's a leaf.",
+      "sequential_subtasks": "Whether the root context has sequential subtasks. If True, children contexts of the root context, created via subcontext, will have automatically assigned consecutive integer task_ids starting from 0."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import CallbackSupportMixin\nimport inspect\nprint(inspect.getdoc(CallbackSupportMixin._init_callback_context) or CallbackSupportMixin._init_callback_context)"
+  },
+  "callback.CallbackSupportMixin.get_metadata_routing": {
+    "signature": "callback.CallbackSupportMixin.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRouter",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "inspection": true,
+    "example": "from sklearn.callback import CallbackSupportMixin\nimport inspect\nprint(inspect.getdoc(CallbackSupportMixin.get_metadata_routing) or CallbackSupportMixin.get_metadata_routing)"
+  },
+  "callback.CallbackSupportMixin.set_callbacks": {
+    "signature": "callback.CallbackSupportMixin.set_callbacks(*callbacks)",
+    "description": "Set callbacks for the estimator.",
+    "returns": "CallbackSupportMixin instance",
+    "parameters": {
+      "callbacks": "The callbacks to set."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.callback.CallbackSupportMixin",
+    "inspection": true,
+    "example": "from sklearn.callback import CallbackSupportMixin\nimport inspect\nprint(inspect.getdoc(CallbackSupportMixin.set_callbacks) or CallbackSupportMixin.set_callbacks)"
+  },
+  "callback.FitCallback": {
+    "signature": "callback.FitCallback()",
+    "description": "Base class for the callbacks evaluated during the fit of an estimator.",
+    "returns": "FitCallback instance",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.callback.FitCallback",
+    "example": "from sklearn.callback import FitCallback\nmodel = FitCallback()\nprint(model)"
+  },
+  "callback.FitCallback.get_metadata_routing": {
+    "signature": "callback.FitCallback.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.callback import FitCallback\nmodel = FitCallback()\nprint(model.get_metadata_routing())"
+  },
+  "callback.FitCallback.on_fit_task_begin": {
+    "signature": "callback.FitCallback.on_fit_task_begin(estimator, context, *, X=None, y=None, fitted_estimator=None)",
+    "description": "Method called at the beginning of each fit task of the estimator.",
+    "returns": "Callback state or None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task.",
+      "X": "The training data at this task.",
+      "y": "The training target values at this task.",
+      "fitted_estimator": "A new instance of the estimator that is ready to predict, transform, etc ... as if fit had stopped at the beginning of this task."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import FitCallback\nimport inspect\nprint(inspect.getdoc(FitCallback.on_fit_task_begin) or FitCallback.on_fit_task_begin)"
+  },
+  "callback.FitCallback.on_fit_task_end": {
+    "signature": "callback.FitCallback.on_fit_task_end(estimator, context, *, X=None, y=None, fitted_estimator=None)",
+    "description": "Method called at the end of each fit task of the estimator.",
+    "returns": "stop : bool",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task.",
+      "X": "The training data at this task.",
+      "y": "The training target values at this task.",
+      "fitted_estimator": "A new instance of the estimator that is ready to predict, transform, etc ... as if fit had stopped at the end of this task."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import FitCallback\nimport inspect\nprint(inspect.getdoc(FitCallback.on_fit_task_end) or FitCallback.on_fit_task_end)"
+  },
+  "callback.FitCallback.setup": {
+    "signature": "callback.FitCallback.setup(estimator, context)",
+    "description": "Method called at the beginning of the fit method of the estimator.",
+    "returns": "None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task. This is usually the root context of the estimator but it can be an intermediate context if the estimator is a sub-estimator of a meta-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import FitCallback\nimport inspect\nprint(inspect.getdoc(FitCallback.setup) or FitCallback.setup)"
+  },
+  "callback.FitCallback.teardown": {
+    "signature": "callback.FitCallback.teardown(estimator, context)",
+    "description": "Method called after finishing the fit method of the estimator.",
+    "returns": "None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task. This is usually the root context of the estimator but it can be an intermediate context if the estimator is a sub-estimator of a meta-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import FitCallback\nimport inspect\nprint(inspect.getdoc(FitCallback.teardown) or FitCallback.teardown)"
+  },
+  "callback.ProgressBar": {
+    "signature": "callback.ProgressBar(max_propagation_depth=1)",
+    "description": "Callback that displays progress bars for each iterative step of an estimator.",
+    "returns": "ProgressBar instance",
+    "parameters": {
+      "max_propagation_depth": "The maximum depth of nested levels of estimators to display progress bars for. 0 means that the progress of only the outermost estimator is displayed. If set to None, all levels are displayed."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.callback.ProgressBar",
+    "inspection": true,
+    "example": "from sklearn.callback import ProgressBar\nimport inspect\nprint(inspect.getdoc(ProgressBar) or ProgressBar)"
+  },
+  "callback.ProgressBar.get_metadata_routing": {
+    "signature": "callback.ProgressBar.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "inspection": true,
+    "example": "from sklearn.callback import ProgressBar\nimport inspect\nprint(inspect.getdoc(ProgressBar.get_metadata_routing) or ProgressBar.get_metadata_routing)"
+  },
+  "callback.ProgressBar.max_propagation_depth": {
+    "signature": "callback.ProgressBar.max_propagation_depth",
+    "description": "The maximum number of nested estimators at which the callback should be propagated.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.callback import ProgressBar\nimport inspect\nprint(inspect.getdoc(ProgressBar.max_propagation_depth) or ProgressBar.max_propagation_depth)"
+  },
+  "callback.ProgressBar.on_fit_task_begin": {
+    "signature": "callback.ProgressBar.on_fit_task_begin(estimator, context)",
+    "description": "Method called at the beginning of each fit task of the estimator.",
+    "returns": "Callback state or None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import ProgressBar\nimport inspect\nprint(inspect.getdoc(ProgressBar.on_fit_task_begin) or ProgressBar.on_fit_task_begin)"
+  },
+  "callback.ProgressBar.on_fit_task_end": {
+    "signature": "callback.ProgressBar.on_fit_task_end(estimator, context)",
+    "description": "Method called at the end of each fit task of the estimator.",
+    "returns": "None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import ProgressBar\nimport inspect\nprint(inspect.getdoc(ProgressBar.on_fit_task_end) or ProgressBar.on_fit_task_end)"
+  },
+  "callback.ProgressBar.setup": {
+    "signature": "callback.ProgressBar.setup(estimator, context)",
+    "description": "Method called at the beginning of the fit method of the estimator.",
+    "returns": "None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task. This is usually the root context of the estimator but it can be an intermediate context if the estimator is a sub-estimator of a meta-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import ProgressBar\nimport inspect\nprint(inspect.getdoc(ProgressBar.setup) or ProgressBar.setup)"
+  },
+  "callback.ProgressBar.teardown": {
+    "signature": "callback.ProgressBar.teardown(estimator, context)",
+    "description": "Method called after finishing the fit method of the estimator.",
+    "returns": "None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task. This is usually the root context of the estimator but it can be an intermediate context if the estimator is a sub-estimator of a meta-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import ProgressBar\nimport inspect\nprint(inspect.getdoc(ProgressBar.teardown) or ProgressBar.teardown)"
+  },
+  "callback.ScoringMonitor": {
+    "signature": "callback.ScoringMonitor(*, scoring_train='no_train_score', scoring_val='no_val_score')",
+    "description": "Callback that monitors a score for each iterative step of an estimator.",
+    "returns": "ScoringMonitor instance",
+    "parameters": {
+      "scoring_train": "The scoring method to use to monitor the model on the training data.",
+      "scoring_val": "The scoring method to use to monitor the model on the validation data."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.callback.ScoringMonitor",
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitor\nimport inspect\nprint(inspect.getdoc(ScoringMonitor) or ScoringMonitor)"
+  },
+  "callback.ScoringMonitor.get_logs": {
+    "signature": "callback.ScoringMonitor.get_logs(select='most_recent', include_lineage=False)",
+    "description": "Retrieve the logged scores.",
+    "returns": "logs : ScoringMonitorLog or list of ScoringMonitorLog",
+    "parameters": {
+      "select": "Which log run to return:",
+      "include_lineage": "Whether to include lineage information of the tasks in the log."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitor\nimport inspect\nprint(inspect.getdoc(ScoringMonitor.get_logs) or ScoringMonitor.get_logs)"
+  },
+  "callback.ScoringMonitor.get_metadata_routing": {
+    "signature": "callback.ScoringMonitor.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitor\nimport inspect\nprint(inspect.getdoc(ScoringMonitor.get_metadata_routing) or ScoringMonitor.get_metadata_routing)"
+  },
+  "callback.ScoringMonitor.on_fit_task_begin": {
+    "signature": "callback.ScoringMonitor.on_fit_task_begin(estimator, context, *, X=None, y=None, fitted_estimator=None)",
+    "description": "Method called at the beginning of each fit task of the estimator.",
+    "returns": "Callback state or None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task.",
+      "X": "The training data at this task.",
+      "y": "The training target values at this task.",
+      "fitted_estimator": "A new instance of the estimator that is ready to predict, transform, etc ... as if fit had stopped at the beginning of this task."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitor\nimport inspect\nprint(inspect.getdoc(ScoringMonitor.on_fit_task_begin) or ScoringMonitor.on_fit_task_begin)"
+  },
+  "callback.ScoringMonitor.on_fit_task_end": {
+    "signature": "callback.ScoringMonitor.on_fit_task_end(estimator, context, *, X=None, y=None, fitted_estimator=None, X_val=None, y_val=None, **score_params)",
+    "description": "Method called at the end of each fit task of the estimator.",
+    "returns": "stop : bool",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task.",
+      "X": "The training data at this task.",
+      "y": "The training target values at this task.",
+      "fitted_estimator": "A new instance of the estimator that is ready to predict, transform, etc ... as if fit had stopped at the end of this task.",
+      "X_val": "The validation data at this task.",
+      "y_val": "The validation target at this task.",
+      "score_params": "Parameters to pass to the score method of the underlying scorer."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitor\nimport inspect\nprint(inspect.getdoc(ScoringMonitor.on_fit_task_end) or ScoringMonitor.on_fit_task_end)"
+  },
+  "callback.ScoringMonitor.set_on_fit_task_end_request": {
+    "signature": "callback.ScoringMonitor.set_on_fit_task_end_request(*, X_val='$UNCHANGED$', y_val='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the on_fit_task_end method.",
+    "returns": "ScoringMonitor instance",
+    "parameters": {
+      "X_val": "Metadata routing for X_val parameter in on_fit_task_end.",
+      "y_val": "Metadata routing for y_val parameter in on_fit_task_end."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.callback.ScoringMonitor",
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitor\nimport inspect\nprint(inspect.getdoc(ScoringMonitor.set_on_fit_task_end_request) or ScoringMonitor.set_on_fit_task_end_request)"
+  },
+  "callback.ScoringMonitor.setup": {
+    "signature": "callback.ScoringMonitor.setup(estimator, context)",
+    "description": "Method called at the beginning of the fit method of the estimator.",
+    "returns": "None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task. This is usually the root context of the estimator but it can be an intermediate context if the estimator is a sub-estimator of a meta-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitor\nimport inspect\nprint(inspect.getdoc(ScoringMonitor.setup) or ScoringMonitor.setup)"
+  },
+  "callback.ScoringMonitor.teardown": {
+    "signature": "callback.ScoringMonitor.teardown(estimator, context)",
+    "description": "Method called after finishing the fit method of the estimator.",
+    "returns": "None",
+    "parameters": {
+      "estimator": "The estimator calling this callback hook.",
+      "context": "Context of the corresponding task. This is usually the root context of the estimator but it can be an intermediate context if the estimator is a sub-estimator of a meta-estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitor\nimport inspect\nprint(inspect.getdoc(ScoringMonitor.teardown) or ScoringMonitor.teardown)"
+  },
+  "callback.ScoringMonitorLog": {
+    "signature": "callback.ScoringMonitorLog(run_id, estimator_name, timestamp, train_scores, val_scores)",
+    "description": "Log for one run of a scoring monitor.",
+    "returns": "ScoringMonitorLog instance",
+    "parameters": {
+      "run_id": "Controls run id for ScoringMonitorLog.",
+      "estimator_name": "Controls estimator name for ScoringMonitorLog.",
+      "timestamp": "Controls timestamp for ScoringMonitorLog.",
+      "train_scores": "Controls train scores for ScoringMonitorLog.",
+      "val_scores": "Controls val scores for ScoringMonitorLog."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.callback.ScoringMonitorLog",
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitorLog\nimport inspect\nprint(inspect.getdoc(ScoringMonitorLog) or ScoringMonitorLog)"
+  },
+  "callback.ScoringMonitorLog.train_scores_as_pandas": {
+    "signature": "callback.ScoringMonitorLog.train_scores_as_pandas",
+    "description": "Read train scores as pandas for callback.ScoringMonitorLog.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitorLog\nimport inspect\nprint(inspect.getdoc(ScoringMonitorLog.train_scores_as_pandas) or ScoringMonitorLog.train_scores_as_pandas)"
+  },
+  "callback.ScoringMonitorLog.val_scores_as_pandas": {
+    "signature": "callback.ScoringMonitorLog.val_scores_as_pandas",
+    "description": "Read val scores as pandas for callback.ScoringMonitorLog.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.callback import ScoringMonitorLog\nimport inspect\nprint(inspect.getdoc(ScoringMonitorLog.val_scores_as_pandas) or ScoringMonitorLog.val_scores_as_pandas)"
+  },
+  "callback.with_callbacks": {
+    "signature": "callback.with_callbacks(method)",
+    "description": "Decorator to run the method within a callback context manager.",
+    "returns": "decorated_method : method",
+    "parameters": {
+      "method": "The method to decorate."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "inspection": true,
+    "example": "from sklearn.callback import with_callbacks\nimport inspect\nprint(inspect.getdoc(with_callbacks) or with_callbacks)"
+  }
+}

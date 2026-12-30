@@ -1,0 +1,1734 @@
+{
+  "FacetGrid": {
+    "signature": "FacetGrid(data, *, row=None, col=None, hue=None, col_wrap=None, sharex=True, sharey=True, height=3, aspect=1, palette=None, row_order=None, col_order=None, hue_order=None, hue_kws=None, dropna=False, legend_out=True, despine=True, margin_titles=False, xlim=None, ylim=None, subplot_kws=None, gridspec_kws=None)",
+    "description": "Multi-plot grid for plotting conditional relationships.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "data": "Tidy (\"long-form\") dataframe where each column is a variable and each row is an observation.",
+      "row": "Variables that define subsets of the data, which will be drawn on separate facets in the grid. See the {var}_order parameters to control the order of levels of this variable.",
+      "col": "Variables that define subsets of the data, which will be drawn on separate facets in the grid. See the {var}_order parameters to control the order of levels of this variable.",
+      "hue": "Variables that define subsets of the data, which will be drawn on separate facets in the grid. See the {var}_order parameters to control the order of levels of this variable.",
+      "col_wrap": "\"Wrap\" the column variable at this width, so that the column facets span multiple rows. Incompatible with a row facet.",
+      "sharex": "Use common horizontal limits across subplots.",
+      "sharey": "Use common vertical limits across subplots.",
+      "height": "Height (in inches) of each facet. See also: aspect.",
+      "aspect": "Aspect ratio of each facet, so that aspect * height gives the width of each facet in inches.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "row_order": "Order to organize the rows and/or columns of the grid in, otherwise the orders are inferred from the data objects.",
+      "col_order": "Order to organize the rows and/or columns of the grid in, otherwise the orders are inferred from the data objects.",
+      "hue_order": "Specify the order of processing and plotting for categorical levels of the hue semantic.",
+      "hue_kws": "Other keyword arguments to insert into the plotting call to let other plot attributes vary across levels of the hue variable (e.g. the markers in a scatterplot).",
+      "dropna": "If True, ignore observations with missing data when fitting and plotting.",
+      "legend_out": "If True, the figure size will be extended, and the legend will be drawn outside the plot on the center right.",
+      "despine": "Remove the top and right spines from the plots.",
+      "margin_titles": "If True, the titles for the row variable are drawn to the right of the last column. This option is experimental and may not work in all cases.",
+      "xlim": "Bounds for the horizontal axis.",
+      "ylim": "Bounds for the vertical axis.",
+      "subplot_kws": "Dictionary of keyword arguments passed to matplotlib subplot(s) methods.",
+      "gridspec_kws": "Dictionary of keyword arguments passed to matplotlib.gridspec.GridSpec (via matplotlib.figure.Figure.subplots). Ignored if col_wrap is not None."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.FacetGrid(df, col=\"group\"))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.FacetGrid(df, col=\"group\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.add_legend": {
+    "signature": "FacetGrid.add_legend(legend_data=None, title=None, label_order=None, adjust_subtitles=False, **kwargs)",
+    "description": "Draw a legend, maybe placing it outside axes and resizing the figure.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "legend_data": "Dictionary mapping label names (or two-element tuples where the second element is a label name) to matplotlib artist handles. The default reads from self._legend_data.",
+      "title": "Title for the legend. The default reads from self._hue_var.",
+      "label_order": "The order that the legend entries should appear in. The default reads from self.hue_names.",
+      "adjust_subtitles": "If True, modify entries with invisible artists to left-align the labels and set the font size to that of a title.",
+      "kwargs": "Other keyword arguments are passed to the underlying legend methods on the Figure or Axes object."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.add_legend())",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.add_legend())",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.apply": {
+    "signature": "FacetGrid.apply(func, *args, **kwargs)",
+    "description": "Pass the grid to a user-supplied function and return self.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "func": "A plotting function that takes data and keyword arguments.",
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.apply(lambda grid: grid.figure.suptitle(\"Scores\")))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.apply(lambda grid: grid.figure.suptitle(\"Scores\")))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.ax": {
+    "signature": "FacetGrid.ax",
+    "description": "The matplotlib.axes.Axes when no faceting variables are assigned.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {},
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.ax)",
+    "resultType": "matplotlib.axes.Axes",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.ax)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.axes": {
+    "signature": "FacetGrid.axes",
+    "description": "An array of the matplotlib.axes.Axes objects in the grid.",
+    "returns": "Array of Axes",
+    "parameters": {},
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.axes)",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.axes)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.axes_dict": {
+    "signature": "FacetGrid.axes_dict",
+    "description": "A mapping of facet names to corresponding matplotlib.axes.Axes.",
+    "returns": "dict of Axes",
+    "parameters": {},
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.axes_dict)",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.axes_dict)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.despine": {
+    "signature": "FacetGrid.despine(**kwargs)",
+    "description": "Remove axis spines from the facets.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.despine())",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.despine())",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.facet_axis": {
+    "signature": "FacetGrid.facet_axis(row_i, col_j, modify_state=True)",
+    "description": "Make the axis identified by these indices active and return it.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "row_i": "Zero-based row index.",
+      "col_j": "Zero-based column index.",
+      "modify_state": "Apply changes to the current plot state."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.facet_axis(0, 0))",
+    "resultType": "matplotlib.axes.Axes",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.facet_axis(0, 0))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.facet_data": {
+    "signature": "FacetGrid.facet_data()",
+    "description": "Generator for name indices and data subsets for each facet.",
+    "returns": "Iterator of facet indices and DataFrame subsets",
+    "parameters": {},
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df)\nprint(list(g.facet_data()))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df)\nprint(list(g.facet_data()))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.fig": {
+    "signature": "FacetGrid.fig",
+    "description": "DEPRECATED: prefer the figure property.",
+    "returns": "matplotlib.figure.Figure",
+    "parameters": {},
+    "note": "Use the figure property in new code.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.fig)",
+    "resultType": "matplotlib.figure.Figure",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.fig)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.figure": {
+    "signature": "FacetGrid.figure",
+    "description": "Access the matplotlib.figure.Figure object underlying the grid.",
+    "returns": "matplotlib.figure.Figure",
+    "parameters": {},
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.figure)",
+    "resultType": "matplotlib.figure.Figure",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.figure)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.legend": {
+    "signature": "FacetGrid.legend",
+    "description": "The matplotlib.legend.Legend object, if present.",
+    "returns": "Legend or None",
+    "parameters": {},
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.legend)",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.legend)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.map": {
+    "signature": "FacetGrid.map(func, *args, **kwargs)",
+    "description": "Apply a plotting function to each facet's subset of the data.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "func": "A plotting function that takes data and keyword arguments.",
+      "args": "Column names in self.data that identify variables with data to plot. The data for each variable is passed to func in the order the variables are specified in the call.",
+      "kwargs": "All keyword arguments are passed to the plotting function."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df)\nprint(g.map(sns.scatterplot, \"x\", \"y\"))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df)\nprint(g.map(sns.scatterplot, \"x\", \"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.map_dataframe": {
+    "signature": "FacetGrid.map_dataframe(func, *args, **kwargs)",
+    "description": "Like .map but passes args as strings and inserts data in kwargs.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "func": "A plotting function that takes data and keyword arguments.",
+      "args": "Column names in self.data that identify variables with data to plot. The data for each variable is passed to func in the order the variables are specified in the call.",
+      "kwargs": "All keyword arguments are passed to the plotting function."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df)\nprint(g.map_dataframe(sns.scatterplot, x=\"x\", y=\"y\"))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df)\nprint(g.map_dataframe(sns.scatterplot, x=\"x\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.pipe": {
+    "signature": "FacetGrid.pipe(func, *args, **kwargs)",
+    "description": "Pass the grid to a user-supplied function and return its value.",
+    "returns": "Result of the supplied callable",
+    "parameters": {
+      "func": "A plotting function that takes data and keyword arguments.",
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.pipe(lambda grid: grid.figure.get_size_inches()))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.pipe(lambda grid: grid.figure.get_size_inches()))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.refline": {
+    "signature": "FacetGrid.refline(*, x=None, y=None, color='.5', linestyle='--', **line_kws)",
+    "description": "Add a reference line(s) to each facet.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "x": "Value(s) to draw the line(s) at.",
+      "y": "Value(s) to draw the line(s) at.",
+      "color": "Specifies the color of the reference line(s). Pass color=None to use hue mapping.",
+      "linestyle": "Specifies the style of the reference line(s).",
+      "line_kws": "Other keyword arguments are passed to matplotlib.axes.Axes.axvline when x is not None and matplotlib.axes.Axes.axhline when y is not None."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.refline(x=3))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.refline(x=3))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.savefig": {
+    "signature": "FacetGrid.savefig(*args, **kwargs)",
+    "description": "Save an image of the plot.",
+    "returns": "None",
+    "parameters": {
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nimport io\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.savefig(io.BytesIO(), format=\"png\"))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nimport io\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.savefig(io.BytesIO(), format=\"png\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.set": {
+    "signature": "FacetGrid.set(**kwargs)",
+    "description": "Set attributes on each subplot Axes.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set(xlim=(0, 8)))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set(xlim=(0, 8)))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.set_axis_labels": {
+    "signature": "FacetGrid.set_axis_labels(x_var=None, y_var=None, clear_inner=True, **kwargs)",
+    "description": "Set axis labels on the left column and bottom row of the grid.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "x_var": "Column assigned to the horizontal axis.",
+      "y_var": "Column assigned to the vertical axis.",
+      "clear_inner": "Hide labels on the inner facets.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_axis_labels(\"Trial\", \"Score\"))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_axis_labels(\"Trial\", \"Score\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.set_titles": {
+    "signature": "FacetGrid.set_titles(template=None, row_template=None, col_template=None, **kwargs)",
+    "description": "Draw titles either above each facet or on the grid margins.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "template": "Template for all titles with the formatting keys {col_var} and {col_name} (if using a col faceting variable) and/or {row_var} and {row_name} (if using a row faceting variable).",
+      "row_template": "Template for the row variable when titles are drawn on the grid margins. Must have {row_var} and {row_name} formatting keys.",
+      "col_template": "Template for the column variable when titles are drawn on the grid margins. Must have {col_var} and {col_name} formatting keys.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_titles(\"Scores\"))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_titles(\"Scores\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.set_xlabels": {
+    "signature": "FacetGrid.set_xlabels(label=None, clear_inner=True, **kwargs)",
+    "description": "Label the x axis on the bottom row of the grid.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "label": "Text identifying the series.",
+      "clear_inner": "Hide labels on the inner facets.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_xlabels(\"Trial\"))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_xlabels(\"Trial\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.set_xticklabels": {
+    "signature": "FacetGrid.set_xticklabels(labels=None, step=None, **kwargs)",
+    "description": "Set x axis tick labels of the grid.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "labels": "list of matplotlib ticklabels",
+      "step": "Spacing between selected ticks.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_xticklabels(rotation=30))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_xticklabels(rotation=30))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.set_ylabels": {
+    "signature": "FacetGrid.set_ylabels(label=None, clear_inner=True, **kwargs)",
+    "description": "Label the y axis on the left column of the grid.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "label": "Text identifying the series.",
+      "clear_inner": "Hide labels on the inner facets.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_ylabels(\"Score\"))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_ylabels(\"Score\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.set_yticklabels": {
+    "signature": "FacetGrid.set_yticklabels(labels=None, **kwargs)",
+    "description": "Set y axis tick labels on the left column of the grid.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "labels": "list of matplotlib ticklabels",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_yticklabels(rotation=30))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.set_yticklabels(rotation=30))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.tick_params": {
+    "signature": "FacetGrid.tick_params(axis='both', **kwargs)",
+    "description": "Modify the ticks, tick labels, and gridlines.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "axis": "The axis on which to apply the formatting.",
+      "kwargs": "Additional keyword arguments to pass to matplotlib.axes.Axes.tick_params."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.tick_params(labelsize=8))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.tick_params(labelsize=8))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "FacetGrid.tight_layout": {
+    "signature": "FacetGrid.tight_layout(*args, **kwargs)",
+    "description": "Call fig.tight_layout within rect that exclude the legend.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.tight_layout())",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.FacetGrid(df).map_dataframe(sns.scatterplot, x=\"x\", y=\"y\")\nprint(g.tight_layout())",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid": {
+    "signature": "PairGrid(data, *, hue=None, vars=None, x_vars=None, y_vars=None, hue_order=None, palette=None, hue_kws=None, corner=False, diag_sharey=True, height=2.5, aspect=1, layout_pad=0.5, despine=True, dropna=False)",
+    "description": "Subplot grid for plotting pairwise relationships in a dataset.",
+    "returns": "PairGrid",
+    "parameters": {
+      "data": "Tidy (long-form) dataframe where each column is a variable and each row is an observation.",
+      "hue": "Variable in data to map plot aspects to different colors. This variable will be excluded from the default x and y variables.",
+      "vars": "Variables within data to use, otherwise use every column with a numeric datatype.",
+      "x_vars": "Columns assigned to the horizontal axes.",
+      "y_vars": "Columns assigned to the vertical axes.",
+      "hue_order": "Order for the levels of the hue variable in the palette",
+      "palette": "Set of colors for mapping the hue variable. If a dict, keys should be values in the hue variable.",
+      "hue_kws": "Other keyword arguments to insert into the plotting call to let other plot attributes vary across levels of the hue variable (e.g. the markers in a scatterplot).",
+      "corner": "If True, don't add axes to the upper (off-diagonal) triangle of the grid, making this a \"corner\" plot.",
+      "diag_sharey": "Use the same vertical limits on diagonal panels.",
+      "height": "Height (in inches) of each facet.",
+      "aspect": "Aspect * height gives the width (in inches) of each facet.",
+      "layout_pad": "Padding between axes; passed to fig.tight_layout.",
+      "despine": "Remove the top and right spines from the plots.",
+      "dropna": "Drop missing values from the data before plotting."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.PairGrid(df[[\"x\", \"y\"]]))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.PairGrid(df[[\"x\", \"y\"]]))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.add_legend": {
+    "signature": "PairGrid.add_legend(legend_data=None, title=None, label_order=None, adjust_subtitles=False, **kwargs)",
+    "description": "Draw a legend, maybe placing it outside axes and resizing the figure.",
+    "returns": "PairGrid",
+    "parameters": {
+      "legend_data": "Dictionary mapping label names (or two-element tuples where the second element is a label name) to matplotlib artist handles. The default reads from self._legend_data.",
+      "title": "Title for the legend. The default reads from self._hue_var.",
+      "label_order": "The order that the legend entries should appear in. The default reads from self.hue_names.",
+      "adjust_subtitles": "If True, modify entries with invisible artists to left-align the labels and set the font size to that of a title.",
+      "kwargs": "Other keyword arguments are passed to the underlying legend methods on the Figure or Axes object."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.add_legend())",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.add_legend())",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.apply": {
+    "signature": "PairGrid.apply(func, *args, **kwargs)",
+    "description": "Pass the grid to a user-supplied function and return self.",
+    "returns": "PairGrid",
+    "parameters": {
+      "func": "A plotting function that takes data and keyword arguments.",
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.apply(lambda grid: grid.figure.suptitle(\"Scores\")))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.apply(lambda grid: grid.figure.suptitle(\"Scores\")))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.fig": {
+    "signature": "PairGrid.fig",
+    "description": "DEPRECATED: prefer the figure property.",
+    "returns": "matplotlib.figure.Figure",
+    "parameters": {},
+    "note": "Use the figure property in new code.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.fig)",
+    "resultType": "matplotlib.figure.Figure",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.fig)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.figure": {
+    "signature": "PairGrid.figure",
+    "description": "Access the matplotlib.figure.Figure object underlying the grid.",
+    "returns": "matplotlib.figure.Figure",
+    "parameters": {},
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.figure)",
+    "resultType": "matplotlib.figure.Figure",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.figure)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.legend": {
+    "signature": "PairGrid.legend",
+    "description": "The matplotlib.legend.Legend object, if present.",
+    "returns": "Legend or None",
+    "parameters": {},
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.legend)",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.legend)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.map": {
+    "signature": "PairGrid.map(func, **kwargs)",
+    "description": "Plot with the same function in every subplot.",
+    "returns": "PairGrid",
+    "parameters": {
+      "func": "Must take x, y arrays as positional arguments and draw onto the \"currently active\" matplotlib Axes. Also needs to accept kwargs called color and label.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map(sns.scatterplot))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map(sns.scatterplot))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.map_diag": {
+    "signature": "PairGrid.map_diag(func, **kwargs)",
+    "description": "Plot with a univariate function on each diagonal subplot.",
+    "returns": "PairGrid",
+    "parameters": {
+      "func": "Must take an x array as a positional argument and draw onto the \"currently active\" matplotlib Axes. Also needs to accept kwargs called color and label.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map_diag(sns.histplot))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map_diag(sns.histplot))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.map_lower": {
+    "signature": "PairGrid.map_lower(func, **kwargs)",
+    "description": "Plot with a bivariate function on the lower diagonal subplots.",
+    "returns": "PairGrid",
+    "parameters": {
+      "func": "Must take x, y arrays as positional arguments and draw onto the \"currently active\" matplotlib Axes. Also needs to accept kwargs called color and label.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map_lower(sns.scatterplot))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map_lower(sns.scatterplot))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.map_offdiag": {
+    "signature": "PairGrid.map_offdiag(func, **kwargs)",
+    "description": "Plot with a bivariate function on the off-diagonal subplots.",
+    "returns": "PairGrid",
+    "parameters": {
+      "func": "Must take x, y arrays as positional arguments and draw onto the \"currently active\" matplotlib Axes. Also needs to accept kwargs called color and label.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map_offdiag(sns.scatterplot))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map_offdiag(sns.scatterplot))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.map_upper": {
+    "signature": "PairGrid.map_upper(func, **kwargs)",
+    "description": "Plot with a bivariate function on the upper diagonal subplots.",
+    "returns": "PairGrid",
+    "parameters": {
+      "func": "Must take x, y arrays as positional arguments and draw onto the \"currently active\" matplotlib Axes. Also needs to accept kwargs called color and label.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map_upper(sns.scatterplot))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]])\nprint(g.map_upper(sns.scatterplot))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.pipe": {
+    "signature": "PairGrid.pipe(func, *args, **kwargs)",
+    "description": "Pass the grid to a user-supplied function and return its value.",
+    "returns": "Result of the supplied callable",
+    "parameters": {
+      "func": "A plotting function that takes data and keyword arguments.",
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.pipe(lambda grid: grid.figure.get_size_inches()))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.pipe(lambda grid: grid.figure.get_size_inches()))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.savefig": {
+    "signature": "PairGrid.savefig(*args, **kwargs)",
+    "description": "Save an image of the plot.",
+    "returns": "None",
+    "parameters": {
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nimport io\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.savefig(io.BytesIO(), format=\"png\"))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nimport io\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.savefig(io.BytesIO(), format=\"png\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.set": {
+    "signature": "PairGrid.set(**kwargs)",
+    "description": "Set attributes on each subplot Axes.",
+    "returns": "PairGrid",
+    "parameters": {
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.set(xlim=(0, 8)))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.set(xlim=(0, 8)))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.tick_params": {
+    "signature": "PairGrid.tick_params(axis='both', **kwargs)",
+    "description": "Modify the ticks, tick labels, and gridlines.",
+    "returns": "PairGrid",
+    "parameters": {
+      "axis": "The axis on which to apply the formatting.",
+      "kwargs": "Additional keyword arguments to pass to matplotlib.axes.Axes.tick_params."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.tick_params(labelsize=8))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.tick_params(labelsize=8))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "PairGrid.tight_layout": {
+    "signature": "PairGrid.tight_layout(*args, **kwargs)",
+    "description": "Call fig.tight_layout within rect that exclude the legend.",
+    "returns": "PairGrid",
+    "parameters": {
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.tight_layout())",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.PairGrid(df[[\"x\", \"y\"]]).map(sns.scatterplot)\nprint(g.tight_layout())",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid": {
+    "signature": "JointGrid(data=None, *, x=None, y=None, hue=None, height=6, ratio=5, space=0.2, palette=None, hue_order=None, hue_norm=None, dropna=False, xlim=None, ylim=None, marginal_ticks=False)",
+    "description": "Grid for drawing a bivariate plot with marginal univariate plots.",
+    "returns": "JointGrid",
+    "parameters": {
+      "data": "Input data structure. Either a long-form collection of vectors that can be assigned to named variables or a wide-form dataset that will be internally reshaped.",
+      "x": "Variables that specify positions on the x and y axes.",
+      "y": "Variables that specify positions on the x and y axes.",
+      "hue": "Semantic variable that is mapped to determine the color of plot elements. Note: unlike in FacetGrid or PairGrid, the axes-level functions must support hue to use it in JointGrid.",
+      "height": "Size of each side of the figure in inches (it will be square).",
+      "ratio": "Ratio of joint axes height to marginal axes height.",
+      "space": "Space between the joint and marginal axes",
+      "palette": "Method for choosing the colors to use when mapping the hue semantic.",
+      "hue_order": "Specify the order of processing and plotting for categorical levels of the hue semantic.",
+      "hue_norm": "Either a pair of values that set the normalization range in data units or an object that will map from data units into a [0, 1] interval. Usage implies numeric mapping.",
+      "dropna": "If True, remove missing observations before plotting.",
+      "xlim": "Bounds for the horizontal axis.",
+      "ylim": "Bounds for the vertical axis.",
+      "marginal_ticks": "If False, suppress ticks on the count/density axis of the marginal plots."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.JointGrid(data=df, x=\"x\", y=\"y\"))",
+    "resultType": "seaborn.JointGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.JointGrid(data=df, x=\"x\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.apply": {
+    "signature": "JointGrid.apply(func, *args, **kwargs)",
+    "description": "Pass the grid to a user-supplied function and return self.",
+    "returns": "JointGrid",
+    "parameters": {
+      "func": "A plotting function that takes data and keyword arguments.",
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.apply(lambda grid: grid.figure.suptitle(\"Scores\")))",
+    "resultType": "seaborn.JointGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.apply(lambda grid: grid.figure.suptitle(\"Scores\")))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.fig": {
+    "signature": "JointGrid.fig",
+    "description": "DEPRECATED: prefer the figure property.",
+    "returns": "matplotlib.figure.Figure",
+    "parameters": {},
+    "note": "Use the figure property in new code.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.fig)",
+    "resultType": "matplotlib.figure.Figure",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.fig)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.figure": {
+    "signature": "JointGrid.figure",
+    "description": "Access the matplotlib.figure.Figure object underlying the grid.",
+    "returns": "matplotlib.figure.Figure",
+    "parameters": {},
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.figure)",
+    "resultType": "matplotlib.figure.Figure",
+    "attribute": true,
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.figure)",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.pipe": {
+    "signature": "JointGrid.pipe(func, *args, **kwargs)",
+    "description": "Pass the grid to a user-supplied function and return its value.",
+    "returns": "Result of the supplied callable",
+    "parameters": {
+      "func": "A plotting function that takes data and keyword arguments.",
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.pipe(lambda grid: grid.figure.get_size_inches()))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.pipe(lambda grid: grid.figure.get_size_inches()))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.plot": {
+    "signature": "JointGrid.plot(joint_func, marginal_func, **kwargs)",
+    "description": "Draw the plot by passing functions for joint and marginal axes.",
+    "returns": "JointGrid",
+    "parameters": {
+      "joint_func": "Functions to draw the bivariate and univariate plots. See methods referenced above for information about the required characteristics of these functions.",
+      "marginal_func": "Functions to draw the bivariate and univariate plots. See methods referenced above for information about the required characteristics of these functions.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\")\nprint(g.plot(sns.scatterplot, sns.histplot))",
+    "resultType": "seaborn.JointGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\")\nprint(g.plot(sns.scatterplot, sns.histplot))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.plot_joint": {
+    "signature": "JointGrid.plot_joint(func, **kwargs)",
+    "description": "Draw a bivariate plot on the joint axes of the grid.",
+    "returns": "JointGrid",
+    "parameters": {
+      "func": "If a seaborn function, it should accept x and y.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\")\nprint(g.plot_joint(sns.scatterplot))",
+    "resultType": "seaborn.JointGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\")\nprint(g.plot_joint(sns.scatterplot))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.plot_marginals": {
+    "signature": "JointGrid.plot_marginals(func, **kwargs)",
+    "description": "Draw univariate plots on each marginal axes.",
+    "returns": "JointGrid",
+    "parameters": {
+      "func": "If a seaborn function, it should accept x and y and plot when only one of them is defined.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\")\nprint(g.plot_marginals(sns.histplot))",
+    "resultType": "seaborn.JointGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\")\nprint(g.plot_marginals(sns.histplot))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.refline": {
+    "signature": "JointGrid.refline(*, x=None, y=None, joint=True, marginal=True, color='.5', linestyle='--', **line_kws)",
+    "description": "Add a reference line(s) to joint and/or marginal axes.",
+    "returns": "JointGrid",
+    "parameters": {
+      "x": "Value(s) to draw the line(s) at.",
+      "y": "Value(s) to draw the line(s) at.",
+      "joint": "Whether to add the reference line(s) to the joint/marginal axes.",
+      "marginal": "Whether to add the reference line(s) to the joint/marginal axes.",
+      "color": "Specifies the color of the reference line(s).",
+      "linestyle": "Specifies the style of the reference line(s).",
+      "line_kws": "Other keyword arguments are passed to matplotlib.axes.Axes.axvline when x is not None and matplotlib.axes.Axes.axhline when y is not None."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.refline(x=3))",
+    "resultType": "seaborn.JointGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.refline(x=3))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.savefig": {
+    "signature": "JointGrid.savefig(*args, **kwargs)",
+    "description": "Save an image of the plot.",
+    "returns": "None",
+    "parameters": {
+      "args": "Positional arguments for the operation.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nimport io\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.savefig(io.BytesIO(), format=\"png\"))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nimport io\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.savefig(io.BytesIO(), format=\"png\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "JointGrid.set": {
+    "signature": "JointGrid.set(**kwargs)",
+    "description": "Set attributes on each subplot Axes.",
+    "returns": "Raises AttributeError in 0.13.2",
+    "parameters": {
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "This inherited method expects an axes array. Call set directly on ax_joint instead in Seaborn 0.13.2.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.JointGrid.set))",
+    "inspection": true
+  },
+  "JointGrid.set_axis_labels": {
+    "signature": "JointGrid.set_axis_labels(xlabel='', ylabel='', **kwargs)",
+    "description": "Set axis labels on the bivariate axes.",
+    "returns": "JointGrid",
+    "parameters": {
+      "xlabel": "Label names for the x and y variables.",
+      "ylabel": "Label names for the x and y variables.",
+      "kwargs": "Other keyword arguments are passed to the following functions:"
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.set_axis_labels(\"Trial\", \"Score\"))",
+    "resultType": "seaborn.JointGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\ng = sns.JointGrid(data=df, x=\"x\", y=\"y\").plot(sns.scatterplot, sns.histplot)\nprint(g.set_axis_labels(\"Trial\", \"Score\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "pairplot": {
+    "signature": "pairplot(data, *, hue=None, hue_order=None, palette=None, vars=None, x_vars=None, y_vars=None, kind='scatter', diag_kind='auto', markers=None, height=2.5, aspect=1, corner=False, dropna=False, plot_kws=None, diag_kws=None, grid_kws=None, size=None)",
+    "description": "Plot pairwise relationships in a dataset.",
+    "returns": "PairGrid",
+    "parameters": {
+      "data": "Tidy (long-form) dataframe where each column is a variable and each row is an observation.",
+      "hue": "Variable in data to map plot aspects to different colors.",
+      "hue_order": "Order for the levels of the hue variable in the palette",
+      "palette": "Set of colors for mapping the hue variable. If a dict, keys should be values in the hue variable.",
+      "vars": "Variables within data to use, otherwise use every column with a numeric datatype.",
+      "x_vars": "Columns assigned to the horizontal axes.",
+      "y_vars": "Columns assigned to the vertical axes.",
+      "kind": "Kind of plot to make.",
+      "diag_kind": "Kind of plot for the diagonal subplots. If 'auto', choose based on whether or not hue is used.",
+      "markers": "Either the marker to use for all scatterplot points or a list of markers with a length the same as the number of levels in the hue variable so that differently colored points will also have different scatterplot markers.",
+      "height": "Height (in inches) of each facet.",
+      "aspect": "Aspect * height gives the width (in inches) of each facet.",
+      "corner": "If True, don't add axes to the upper (off-diagonal) triangle of the grid, making this a \"corner\" plot.",
+      "dropna": "Drop missing values from the data before plotting.",
+      "plot_kws": "Extra options for the plot component.",
+      "diag_kws": "Extra options for the diag component.",
+      "grid_kws": "Extra options for the grid component.",
+      "size": "Grouping variable that will produce elements with different sizes. Can be either categorical or numeric, although size mapping will behave differently in latter case."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.pairplot(df[[\"x\", \"y\"]]))",
+    "resultType": "seaborn.PairGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.pairplot(df[[\"x\", \"y\"]]))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "jointplot": {
+    "signature": "jointplot(data=None, *, x=None, y=None, hue=None, kind='scatter', height=6, ratio=5, space=0.2, dropna=False, xlim=None, ylim=None, color=None, palette=None, hue_order=None, hue_norm=None, marginal_ticks=False, joint_kws=None, marginal_kws=None, **kwargs)",
+    "description": "Draw a plot of two variables with bivariate and univariate graphs.",
+    "returns": "JointGrid",
+    "parameters": {
+      "data": "Input data structure. Either a long-form collection of vectors that can be assigned to named variables or a wide-form dataset that will be internally reshaped.",
+      "x": "Variables that specify positions on the x and y axes.",
+      "y": "Variables that specify positions on the x and y axes.",
+      "hue": "Semantic variable that is mapped to determine the color of plot elements.",
+      "kind": "Kind of plot to draw. See the examples for references to the underlying functions.",
+      "height": "Size of the figure (it will be square).",
+      "ratio": "Ratio of joint axes height to marginal axes height.",
+      "space": "Space between the joint and marginal axes",
+      "dropna": "If True, remove observations that are missing from x and y.",
+      "xlim": "Bounds for the horizontal axis.",
+      "ylim": "Bounds for the vertical axis.",
+      "color": "Single color specification for when hue mapping is not used. Otherwise, the plot will try to hook into the matplotlib property cycle.",
+      "palette": "Method for choosing the colors to use when mapping the hue semantic.",
+      "hue_order": "Specify the order of processing and plotting for categorical levels of the hue semantic.",
+      "hue_norm": "Either a pair of values that set the normalization range in data units or an object that will map from data units into a [0, 1] interval. Usage implies numeric mapping.",
+      "marginal_ticks": "If False, suppress ticks on the count/density axis of the marginal plots.",
+      "joint_kws": "Extra options for the joint component.",
+      "marginal_kws": "Extra options for the marginal component.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Grid methods operate on a figure containing one or more axes.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.jointplot(data=df, x=\"x\", y=\"y\"))",
+    "resultType": "seaborn.JointGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.jointplot(data=df, x=\"x\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

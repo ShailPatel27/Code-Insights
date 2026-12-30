@@ -1,0 +1,204 @@
+{
+  "Path.is_file": {
+    "signature": "Path.is_file(*, follow_symlinks=True)",
+    "description": "Tests whether the path is a regular file.",
+    "returns": "bool",
+    "note": "The follow_symlinks option was added in Python 3.13.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_file())",
+    "parameters": {
+      "follow_symlinks": "Follow a symbolic link to its target when True."
+    },
+    "resultType": "bool",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_file())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.is_mount": {
+    "signature": "Path.is_mount()",
+    "description": "Tests whether the path is a mount point.",
+    "returns": "bool",
+    "note": "Windows support starts in Python 3.12. A mount point marks a filesystem boundary.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    try:\n        print(p.is_mount())\n    except NotImplementedError:\n        print(\"Requires Python 3.12 or later on Windows.\")",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    try:\n        print(p.is_mount())\n    except NotImplementedError:\n        print(\"Requires Python 3.12 or later on Windows.\")",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.is_symlink": {
+    "signature": "Path.is_symlink()",
+    "description": "Tests whether the path is a symbolic link.",
+    "returns": "bool",
+    "note": "A false result can also mean that the path is missing or inaccessible.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_symlink())",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_symlink())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.is_junction": {
+    "signature": "Path.is_junction()",
+    "description": "Tests whether the path is a Windows junction.",
+    "returns": "bool",
+    "note": "Python 3.12+. A false result can also mean that the path is missing or inaccessible.",
+    "example": "import sys\nif sys.version_info >= (3, 12):\n    import pathlib\n    from tempfile import TemporaryDirectory\n    with TemporaryDirectory() as folder:\n        root = pathlib.Path(folder)\n        p = root.joinpath(\"demo.txt\")\n        p.write_text(\"Hello\", encoding=\"utf-8\")\n        print(p.is_junction())\nelse:\n    print(\"Requires Python 3.12 or later.\")",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 12):\n    import pathlib\n    from tempfile import TemporaryDirectory\n    with TemporaryDirectory() as folder:\n        root = pathlib.Path(folder)\n        p = root.joinpath({{name}})\n        p.write_text(\"Hello\", encoding=\"utf-8\")\n        print(p.is_junction())\nelse:\n    print(\"Requires Python 3.12 or later.\")",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.is_block_device": {
+    "signature": "Path.is_block_device()",
+    "description": "Tests whether the path is a block device.",
+    "returns": "bool",
+    "note": "A false result can also mean that the path is missing or inaccessible.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_block_device())",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_block_device())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.is_char_device": {
+    "signature": "Path.is_char_device()",
+    "description": "Tests whether the path is a character device.",
+    "returns": "bool",
+    "note": "A false result can also mean that the path is missing or inaccessible.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_char_device())",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_char_device())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.is_fifo": {
+    "signature": "Path.is_fifo()",
+    "description": "Tests whether the path is a named pipe.",
+    "returns": "bool",
+    "note": "A false result can also mean that the path is missing or inaccessible.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_fifo())",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_fifo())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.is_socket": {
+    "signature": "Path.is_socket()",
+    "description": "Tests whether the path is a filesystem socket.",
+    "returns": "bool",
+    "note": "A false result can also mean that the path is missing or inaccessible.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_socket())",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(p.is_socket())",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  }
+}

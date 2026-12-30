@@ -1,0 +1,816 @@
+{
+  "AbstractEventLoop": {
+    "signature": "AbstractEventLoop()",
+    "description": "Abstract event loop.",
+    "returns": "AbstractEventLoop",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "asyncio.AbstractEventLoop",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop) or 'AbstractEventLoop() — Abstract event loop.')\nexcept AttributeError:\n    print('AbstractEventLoop() — Abstract event loop.')"
+  },
+  "AbstractEventLoop.add_reader": {
+    "signature": "AbstractEventLoop.add_reader(fd, callback, *args)",
+    "description": "Watch a descriptor for incoming data.",
+    "returns": "None",
+    "parameters": {
+      "fd": "File descriptor to monitor.",
+      "callback": "Callable to invoke.",
+      "args": "Arguments passed to the callable."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.add_reader) or 'AbstractEventLoop.add_reader(fd, callback, *args) — Watch a descriptor for incoming data.')\nexcept AttributeError:\n    print('AbstractEventLoop.add_reader(fd, callback, *args) — Watch a descriptor for incoming data.')"
+  },
+  "AbstractEventLoop.add_signal_handler": {
+    "signature": "AbstractEventLoop.add_signal_handler(sig, callback, *args)",
+    "description": "Schedule a callback when the process receives a signal.",
+    "returns": "None",
+    "parameters": {
+      "sig": "Operating system signal number.",
+      "callback": "Callable to invoke.",
+      "args": "Arguments passed to the callable."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.add_signal_handler) or 'AbstractEventLoop.add_signal_handler(sig, callback, *args) — Schedule a callback when the process receives a signal.')\nexcept AttributeError:\n    print('AbstractEventLoop.add_signal_handler(sig, callback, *args) — Schedule a callback when the process receives a signal.')"
+  },
+  "AbstractEventLoop.add_writer": {
+    "signature": "AbstractEventLoop.add_writer(fd, callback, *args)",
+    "description": "Watch a descriptor until it can accept writes.",
+    "returns": "None",
+    "parameters": {
+      "fd": "File descriptor to monitor.",
+      "callback": "Callable to invoke.",
+      "args": "Arguments passed to the callable."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.add_writer) or 'AbstractEventLoop.add_writer(fd, callback, *args) — Watch a descriptor until it can accept writes.')\nexcept AttributeError:\n    print('AbstractEventLoop.add_writer(fd, callback, *args) — Watch a descriptor until it can accept writes.')"
+  },
+  "AbstractEventLoop.call_at": {
+    "signature": "AbstractEventLoop.call_at(when, callback, *args, context=None)",
+    "description": "Schedule a callback for an absolute loop timestamp.",
+    "returns": "TimerHandle",
+    "parameters": {
+      "when": "Absolute deadline in the event loop's monotonic time.",
+      "callback": "Callable to invoke.",
+      "args": "Arguments passed to the callable.",
+      "context": "Execution context for the callback or coroutine."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "asyncio.TimerHandle",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.call_at(loop.time()+{{timeout}}, print, 1).cancel())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.call_at(loop.time()+1, print, 1).cancel())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.call_exception_handler": {
+    "signature": "AbstractEventLoop.call_exception_handler(context)",
+    "description": "Report an error and its context through the loop’s exception handler.",
+    "returns": "None",
+    "parameters": {
+      "context": "Dictionary containing a message and optional details about the failure."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.call_exception_handler) or 'AbstractEventLoop.call_exception_handler(context) — Report an error and its context through the loop’s exception handler.')\nexcept AttributeError:\n    print('AbstractEventLoop.call_exception_handler(context) — Report an error and its context through the loop’s exception handler.')"
+  },
+  "AbstractEventLoop.call_later": {
+    "signature": "AbstractEventLoop.call_later(delay, callback, *args, context=None)",
+    "description": "Schedule a callback after a relative delay.",
+    "returns": "TimerHandle",
+    "parameters": {
+      "delay": "Relative delay in seconds.",
+      "callback": "Callable to invoke.",
+      "args": "Arguments passed to the callable.",
+      "context": "Execution context for the callback or coroutine."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "asyncio.TimerHandle",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.call_later({{timeout}}, print, 1).cancel())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.call_later(1, print, 1).cancel())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.call_soon": {
+    "signature": "AbstractEventLoop.call_soon(callback, *args, context=None)",
+    "description": "Queue a callback for the next loop iteration.",
+    "returns": "Handle",
+    "parameters": {
+      "callback": "Callable to invoke.",
+      "args": "Arguments passed to the callable.",
+      "context": "Execution context for the callback or coroutine."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "asyncio.Handle",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    loop.call_soon(print, {{value}})\n    await asyncio.sleep(0)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    loop.call_soon(print, 42)\n    await asyncio.sleep(0)\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.call_soon_threadsafe": {
+    "signature": "AbstractEventLoop.call_soon_threadsafe(callback, *args, context=None)",
+    "description": "Queue a callback safely from another thread.",
+    "returns": "Handle",
+    "parameters": {
+      "callback": "Callable to invoke.",
+      "args": "Arguments passed to the callable.",
+      "context": "Execution context for the callback or coroutine."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "asyncio.Handle",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    loop.call_soon_threadsafe(print, {{value}})\n    await asyncio.sleep(0)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    loop.call_soon_threadsafe(print, 42)\n    await asyncio.sleep(0)\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.close": {
+    "signature": "AbstractEventLoop.close()",
+    "description": "Release resources owned by this object.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.close) or 'AbstractEventLoop.close() — Release resources owned by this object.')\nexcept AttributeError:\n    print('AbstractEventLoop.close() — Release resources owned by this object.')"
+  },
+  "AbstractEventLoop.connect_accepted_socket": {
+    "signature": "AbstractEventLoop.connect_accepted_socket(protocol_factory, sock, *, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)",
+    "description": "Wrap an accepted socket in an asyncio transport.",
+    "returns": "Coroutine → Transport and protocol",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "ssl": "TLS configuration for the connection.",
+      "ssl_handshake_timeout": "Time allowed for TLS negotiation in seconds.",
+      "ssl_shutdown_timeout": "Time allowed for TLS shutdown in seconds."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.connect_accepted_socket) or 'AbstractEventLoop.connect_accepted_socket(protocol_factory, sock, *, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None) — Wrap an accepted socket in an asyncio transport.')\nexcept AttributeError:\n    print('AbstractEventLoop.connect_accepted_socket(protocol_factory, sock, *, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None) — Wrap an accepted socket in an asyncio transport.')"
+  },
+  "AbstractEventLoop.connect_read_pipe": {
+    "signature": "AbstractEventLoop.connect_read_pipe(protocol_factory, pipe)",
+    "description": "Register a readable pipe with a protocol.",
+    "returns": "Coroutine → Read transport and protocol",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "pipe": "Pipe endpoint to connect."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.connect_read_pipe) or 'AbstractEventLoop.connect_read_pipe(protocol_factory, pipe) — Register a readable pipe with a protocol.')\nexcept AttributeError:\n    print('AbstractEventLoop.connect_read_pipe(protocol_factory, pipe) — Register a readable pipe with a protocol.')"
+  },
+  "AbstractEventLoop.connect_write_pipe": {
+    "signature": "AbstractEventLoop.connect_write_pipe(protocol_factory, pipe)",
+    "description": "Attach a protocol to a writable pipe.",
+    "returns": "Coroutine → Write transport and protocol",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "pipe": "Pipe endpoint to connect."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.connect_write_pipe) or 'AbstractEventLoop.connect_write_pipe(protocol_factory, pipe) — Attach a protocol to a writable pipe.')\nexcept AttributeError:\n    print('AbstractEventLoop.connect_write_pipe(protocol_factory, pipe) — Attach a protocol to a writable pipe.')"
+  },
+  "AbstractEventLoop.create_connection": {
+    "signature": "AbstractEventLoop.create_connection(protocol_factory, host=None, port=None, *, ssl=None, family=0, proto=0, flags=0, sock=None, local_addr=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, happy_eyeballs_delay=None, interleave=None)",
+    "description": "Connect a stream socket and construct a transport and protocol pair.",
+    "returns": "Coroutine → Transport and protocol",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "host": "Host name or IP address.",
+      "port": "Service name or port number.",
+      "ssl": "TLS configuration for the connection.",
+      "family": "Address family such as AF_INET or AF_INET6.",
+      "proto": "Protocol number used during address lookup.",
+      "flags": "Platform flags for the socket operation.",
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "local_addr": "Local address to bind before connecting.",
+      "server_hostname": "Host name used to verify the server certificate.",
+      "ssl_handshake_timeout": "Time allowed for TLS negotiation in seconds.",
+      "ssl_shutdown_timeout": "Time allowed for TLS shutdown in seconds.",
+      "happy_eyeballs_delay": "Seconds between overlapping attempts to reach alternate addresses.",
+      "interleave": "Number of addresses to try before switching address families."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.create_connection) or 'AbstractEventLoop.create_connection(protocol_factory, host=None, port=None, *, ssl=None, family=0, proto=0, flags=0, sock=None, local_addr=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, happy_eyeballs_delay=None, interleave=None) — Connect a stream socket and construct a transport and protocol pair.')\nexcept AttributeError:\n    print('AbstractEventLoop.create_connection(protocol_factory, host=None, port=None, *, ssl=None, family=0, proto=0, flags=0, sock=None, local_addr=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, happy_eyeballs_delay=None, interleave=None) — Connect a stream socket and construct a transport and protocol pair.')"
+  },
+  "AbstractEventLoop.create_datagram_endpoint": {
+    "signature": "AbstractEventLoop.create_datagram_endpoint(protocol_factory, local_addr=None, remote_addr=None, *, family=0, proto=0, flags=0, reuse_address=None, reuse_port=None, allow_broadcast=None, sock=None)",
+    "description": "Bind or connect a datagram transport and its protocol.",
+    "returns": "Coroutine → Datagram transport and protocol",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "local_addr": "Local address to bind before connecting.",
+      "remote_addr": "Destination address of the peer.",
+      "family": "Address family such as AF_INET or AF_INET6.",
+      "proto": "Protocol number used during address lookup.",
+      "flags": "Platform flags for the socket operation.",
+      "reuse_address": "Allow reuse of local addresses where the OS supports it.",
+      "reuse_port": "Allow multiple sockets to bind the same port where supported.",
+      "allow_broadcast": "Allow sending broadcast datagrams.",
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.create_datagram_endpoint) or 'AbstractEventLoop.create_datagram_endpoint(protocol_factory, local_addr=None, remote_addr=None, *, family=0, proto=0, flags=0, reuse_address=None, reuse_port=None, allow_broadcast=None, sock=None) — Bind or connect a datagram transport and its protocol.')\nexcept AttributeError:\n    print('AbstractEventLoop.create_datagram_endpoint(protocol_factory, local_addr=None, remote_addr=None, *, family=0, proto=0, flags=0, reuse_address=None, reuse_port=None, allow_broadcast=None, sock=None) — Bind or connect a datagram transport and its protocol.')"
+  },
+  "AbstractEventLoop.create_future": {
+    "signature": "AbstractEventLoop.create_future()",
+    "description": "Allocate a future bound to this loop.",
+    "returns": "Future",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "asyncio.Future",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.create_future())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.create_server": {
+    "signature": "AbstractEventLoop.create_server(protocol_factory, host=None, port=None, *, family=..., flags=..., sock=None, backlog=100, ssl=None, reuse_address=None, reuse_port=None, keep_alive=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True)",
+    "description": "Create a TCP listener that builds a protocol for each accepted client.",
+    "returns": "Coroutine → Server",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "host": "Host name or IP address.",
+      "port": "Service name or port number.",
+      "family": "Address family such as AF_INET or AF_INET6.",
+      "flags": "Platform flags for the socket operation.",
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "backlog": "Maximum pending connections accepted by the listening socket.",
+      "ssl": "TLS configuration for the connection.",
+      "reuse_address": "Allow reuse of local addresses where the OS supports it.",
+      "reuse_port": "Allow multiple sockets to bind the same port where supported.",
+      "keep_alive": "Enable TCP keepalive for accepted connections.",
+      "ssl_handshake_timeout": "Time allowed for TLS negotiation in seconds.",
+      "ssl_shutdown_timeout": "Time allowed for TLS shutdown in seconds.",
+      "start_serving": "Begin accepting clients as soon as setup completes."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "resultType": "#await:asyncio.Server",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.create_server) or 'AbstractEventLoop.create_server(protocol_factory, host=None, port=None, *, family=..., flags=..., sock=None, backlog=100, ssl=None, reuse_address=None, reuse_port=None, keep_alive=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True) — Create a TCP listener that builds a protocol for each accepted client.')\nexcept AttributeError:\n    print('AbstractEventLoop.create_server(protocol_factory, host=None, port=None, *, family=..., flags=..., sock=None, backlog=100, ssl=None, reuse_address=None, reuse_port=None, keep_alive=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True) — Create a TCP listener that builds a protocol for each accepted client.')"
+  },
+  "AbstractEventLoop.create_task": {
+    "signature": "AbstractEventLoop.create_task(coro, *, name=None, context=None, eager_start=None, **kwargs)",
+    "description": "Schedule a coroutine as a task and return a handle to its result.",
+    "returns": "Task",
+    "parameters": {
+      "coro": "Coroutine or awaitable to run.",
+      "name": "Task label used in diagnostics.",
+      "context": "Execution context for the callback or coroutine.",
+      "eager_start": "Start running the coroutine during task creation when supported.",
+      "kwargs": "Additional options passed to the task factory."
+    },
+    "note": "Keep the task alive until completion. The eager_start option requires Python 3.14 or later.",
+    "resultType": "asyncio.Task",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(await loop.create_task(asyncio.sleep(0, result={{value}})))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(await loop.create_task(asyncio.sleep(0, result=42)))\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.create_unix_connection": {
+    "signature": "AbstractEventLoop.create_unix_connection(protocol_factory, path=None, *, ssl=None, sock=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)",
+    "description": "Connect a Unix socket to a new protocol and transport pair.",
+    "returns": "Coroutine → Transport and protocol",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "path": "Local socket path.",
+      "ssl": "TLS configuration for the connection.",
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "server_hostname": "Host name used to verify the server certificate.",
+      "ssl_handshake_timeout": "Time allowed for TLS negotiation in seconds.",
+      "ssl_shutdown_timeout": "Time allowed for TLS shutdown in seconds."
+    },
+    "note": "Unix domain socket support depends on the event loop and platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.create_unix_connection) or 'AbstractEventLoop.create_unix_connection(protocol_factory, path=None, *, ssl=None, sock=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None) — Connect a Unix socket to a new protocol and transport pair.')\nexcept AttributeError:\n    print('AbstractEventLoop.create_unix_connection(protocol_factory, path=None, *, ssl=None, sock=None, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None) — Connect a Unix socket to a new protocol and transport pair.')"
+  },
+  "AbstractEventLoop.create_unix_server": {
+    "signature": "AbstractEventLoop.create_unix_server(protocol_factory, path=None, *, sock=None, backlog=100, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True)",
+    "description": "Listen for connections on a Unix domain socket.",
+    "returns": "Coroutine → Server",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "path": "Local socket path.",
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "backlog": "Maximum pending connections accepted by the listening socket.",
+      "ssl": "TLS configuration for the connection.",
+      "ssl_handshake_timeout": "Time allowed for TLS negotiation in seconds.",
+      "ssl_shutdown_timeout": "Time allowed for TLS shutdown in seconds.",
+      "start_serving": "Begin accepting clients as soon as setup completes."
+    },
+    "note": "Unix domain socket support depends on the event loop and platform.",
+    "resultType": "#await:asyncio.Server",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.create_unix_server) or 'AbstractEventLoop.create_unix_server(protocol_factory, path=None, *, sock=None, backlog=100, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True) — Listen for connections on a Unix domain socket.')\nexcept AttributeError:\n    print('AbstractEventLoop.create_unix_server(protocol_factory, path=None, *, sock=None, backlog=100, ssl=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None, start_serving=True) — Listen for connections on a Unix domain socket.')"
+  },
+  "AbstractEventLoop.default_exception_handler": {
+    "signature": "AbstractEventLoop.default_exception_handler(context)",
+    "description": "Log an error through the standard event loop handler.",
+    "returns": "None",
+    "parameters": {
+      "context": "Dictionary containing a message and optional details about the failure."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.default_exception_handler) or 'AbstractEventLoop.default_exception_handler(context) — Log an error through the standard event loop handler.')\nexcept AttributeError:\n    print('AbstractEventLoop.default_exception_handler(context) — Log an error through the standard event loop handler.')"
+  },
+  "AbstractEventLoop.get_debug": {
+    "signature": "AbstractEventLoop.get_debug()",
+    "description": "Check whether loop diagnostics are enabled.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "bool",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.get_debug())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.get_exception_handler": {
+    "signature": "AbstractEventLoop.get_exception_handler()",
+    "description": "Retrieve the callback that handles event loop errors.",
+    "returns": "Callable or None",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.get_exception_handler())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.get_task_factory": {
+    "signature": "AbstractEventLoop.get_task_factory()",
+    "description": "Read the custom factory used to construct tasks.",
+    "returns": "Callable or None",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.get_task_factory())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.getaddrinfo": {
+    "signature": "AbstractEventLoop.getaddrinfo(host, port, *, family=0, type=0, proto=0, flags=0)",
+    "description": "Resolve a host and service into socket addresses asynchronously.",
+    "returns": "Coroutine → List of address records",
+    "parameters": {
+      "host": "Host name or IP address.",
+      "port": "Service name or port number.",
+      "family": "Address family such as AF_INET or AF_INET6.",
+      "type": "Socket type such as SOCK_STREAM.",
+      "proto": "Protocol number used during address lookup.",
+      "flags": "Platform flags for the socket operation."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.getaddrinfo) or 'AbstractEventLoop.getaddrinfo(host, port, *, family=0, type=0, proto=0, flags=0) — Resolve a host and service into socket addresses asynchronously.')\nexcept AttributeError:\n    print('AbstractEventLoop.getaddrinfo(host, port, *, family=0, type=0, proto=0, flags=0) — Resolve a host and service into socket addresses asynchronously.')"
+  },
+  "AbstractEventLoop.getnameinfo": {
+    "signature": "AbstractEventLoop.getnameinfo(sockaddr, flags=0)",
+    "description": "Resolve a socket address to host and service names.",
+    "returns": "Coroutine → Host and service names",
+    "parameters": {
+      "sockaddr": "Socket address for this operation.",
+      "flags": "Platform flags for the socket operation."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.getnameinfo) or 'AbstractEventLoop.getnameinfo(sockaddr, flags=0) — Resolve a socket address to host and service names.')\nexcept AttributeError:\n    print('AbstractEventLoop.getnameinfo(sockaddr, flags=0) — Resolve a socket address to host and service names.')"
+  },
+  "AbstractEventLoop.is_closed": {
+    "signature": "AbstractEventLoop.is_closed()",
+    "description": "Returns True if the event loop was closed.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "bool",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.is_closed())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.is_running": {
+    "signature": "AbstractEventLoop.is_running()",
+    "description": "Return whether the event loop is currently running.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "bool",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.is_running())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.remove_reader": {
+    "signature": "AbstractEventLoop.remove_reader(fd)",
+    "description": "Stop watching a descriptor for reads.",
+    "returns": "bool",
+    "parameters": {
+      "fd": "File descriptor to monitor."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "bool",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.remove_reader) or 'AbstractEventLoop.remove_reader(fd) — Stop watching a descriptor for reads.')\nexcept AttributeError:\n    print('AbstractEventLoop.remove_reader(fd) — Stop watching a descriptor for reads.')"
+  },
+  "AbstractEventLoop.remove_signal_handler": {
+    "signature": "AbstractEventLoop.remove_signal_handler(sig)",
+    "description": "Stop handling a signal through the event loop.",
+    "returns": "bool",
+    "parameters": {
+      "sig": "Operating system signal number."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "bool",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.remove_signal_handler) or 'AbstractEventLoop.remove_signal_handler(sig) — Stop handling a signal through the event loop.')\nexcept AttributeError:\n    print('AbstractEventLoop.remove_signal_handler(sig) — Stop handling a signal through the event loop.')"
+  },
+  "AbstractEventLoop.remove_writer": {
+    "signature": "AbstractEventLoop.remove_writer(fd)",
+    "description": "Stop watching a descriptor for writes.",
+    "returns": "bool",
+    "parameters": {
+      "fd": "File descriptor to monitor."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "bool",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.remove_writer) or 'AbstractEventLoop.remove_writer(fd) — Stop watching a descriptor for writes.')\nexcept AttributeError:\n    print('AbstractEventLoop.remove_writer(fd) — Stop watching a descriptor for writes.')"
+  },
+  "AbstractEventLoop.run_forever": {
+    "signature": "AbstractEventLoop.run_forever()",
+    "description": "Run the event loop until stop() is called.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.run_forever) or 'AbstractEventLoop.run_forever() — Run the event loop until stop() is called.')\nexcept AttributeError:\n    print('AbstractEventLoop.run_forever() — Run the event loop until stop() is called.')"
+  },
+  "AbstractEventLoop.run_in_executor": {
+    "signature": "AbstractEventLoop.run_in_executor(executor, func, *args)",
+    "description": "Submit a blocking function to an executor and return a future.",
+    "returns": "Future",
+    "parameters": {
+      "executor": "Executor to run blocking work. None selects the loop default where supported.",
+      "func": "Callable to invoke.",
+      "args": "Arguments passed to the callable."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "asyncio.Future",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(await loop.run_in_executor(None, sum, range({{count}})))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "count",
+          "type": "select",
+          "label": "Count",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(await loop.run_in_executor(None, sum, range(3)))\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.run_until_complete": {
+    "signature": "AbstractEventLoop.run_until_complete(future)",
+    "description": "Run the event loop until a Future is done.",
+    "returns": "Awaitable result",
+    "parameters": {
+      "future": "Future or task to observe."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.run_until_complete) or 'AbstractEventLoop.run_until_complete(future) — Run the event loop until a Future is done.')\nexcept AttributeError:\n    print('AbstractEventLoop.run_until_complete(future) — Run the event loop until a Future is done.')"
+  },
+  "AbstractEventLoop.sendfile": {
+    "signature": "AbstractEventLoop.sendfile(transport, file, offset=0, count=None, *, fallback=True)",
+    "description": "Transfer bytes from a file through a transport.",
+    "returns": "Coroutine → Byte count",
+    "parameters": {
+      "transport": "Transport that carries the data.",
+      "file": "File object used for input or output.",
+      "offset": "Starting byte position in the file.",
+      "count": "Maximum bytes to transfer.",
+      "fallback": "Allow a slower copy when native file transfer is unavailable."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sendfile) or 'AbstractEventLoop.sendfile(transport, file, offset=0, count=None, *, fallback=True) — Transfer bytes from a file through a transport.')\nexcept AttributeError:\n    print('AbstractEventLoop.sendfile(transport, file, offset=0, count=None, *, fallback=True) — Transfer bytes from a file through a transport.')"
+  },
+  "AbstractEventLoop.set_debug": {
+    "signature": "AbstractEventLoop.set_debug(enabled)",
+    "description": "Switch additional event loop diagnostics on or off.",
+    "returns": "None",
+    "parameters": {
+      "enabled": "Enable extra runtime diagnostics."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    loop.set_debug(True)\n    print(loop.get_debug())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.set_default_executor": {
+    "signature": "AbstractEventLoop.set_default_executor(executor)",
+    "description": "Set the thread pool for subsequent default executor work.",
+    "returns": "None",
+    "parameters": {
+      "executor": "Executor to run blocking work. None selects the loop default where supported."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.set_default_executor) or 'AbstractEventLoop.set_default_executor(executor) — Set the thread pool for subsequent default executor work.')\nexcept AttributeError:\n    print('AbstractEventLoop.set_default_executor(executor) — Set the thread pool for subsequent default executor work.')"
+  },
+  "AbstractEventLoop.set_exception_handler": {
+    "signature": "AbstractEventLoop.set_exception_handler(handler)",
+    "description": "Install a custom handler for errors reported to the loop.",
+    "returns": "None",
+    "parameters": {
+      "handler": "Callable that handles errors reported by the event loop."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.set_exception_handler) or 'AbstractEventLoop.set_exception_handler(handler) — Install a custom handler for errors reported to the loop.')\nexcept AttributeError:\n    print('AbstractEventLoop.set_exception_handler(handler) — Install a custom handler for errors reported to the loop.')"
+  },
+  "AbstractEventLoop.set_task_factory": {
+    "signature": "AbstractEventLoop.set_task_factory(factory)",
+    "description": "Configure how the event loop builds new tasks.",
+    "returns": "None",
+    "parameters": {
+      "factory": "Callable used to construct a task."
+    },
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.set_task_factory) or 'AbstractEventLoop.set_task_factory(factory) — Configure how the event loop builds new tasks.')\nexcept AttributeError:\n    print('AbstractEventLoop.set_task_factory(factory) — Configure how the event loop builds new tasks.')"
+  },
+  "AbstractEventLoop.shutdown_asyncgens": {
+    "signature": "AbstractEventLoop.shutdown_asyncgens()",
+    "description": "Shutdown all active asynchronous generators.",
+    "returns": "Coroutine → None",
+    "parameters": {},
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.shutdown_asyncgens) or 'AbstractEventLoop.shutdown_asyncgens() — Shutdown all active asynchronous generators.')\nexcept AttributeError:\n    print('AbstractEventLoop.shutdown_asyncgens() — Shutdown all active asynchronous generators.')"
+  },
+  "AbstractEventLoop.shutdown_default_executor": {
+    "signature": "AbstractEventLoop.shutdown_default_executor()",
+    "description": "Schedule the shutdown of the default executor.",
+    "returns": "Coroutine → None",
+    "parameters": {},
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.shutdown_default_executor) or 'AbstractEventLoop.shutdown_default_executor() — Schedule the shutdown of the default executor.')\nexcept AttributeError:\n    print('AbstractEventLoop.shutdown_default_executor() — Schedule the shutdown of the default executor.')"
+  },
+  "AbstractEventLoop.sock_accept": {
+    "signature": "AbstractEventLoop.sock_accept(sock)",
+    "description": "Wait for a client and return its socket and address.",
+    "returns": "Coroutine → Socket and address",
+    "parameters": {
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sock_accept) or 'AbstractEventLoop.sock_accept(sock) — Wait for a client and return its socket and address.')\nexcept AttributeError:\n    print('AbstractEventLoop.sock_accept(sock) — Wait for a client and return its socket and address.')"
+  },
+  "AbstractEventLoop.sock_connect": {
+    "signature": "AbstractEventLoop.sock_connect(sock, address)",
+    "description": "Connect a nonblocking socket to an address.",
+    "returns": "Coroutine → None",
+    "parameters": {
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "address": "Socket address for this operation."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sock_connect) or 'AbstractEventLoop.sock_connect(sock, address) — Connect a nonblocking socket to an address.')\nexcept AttributeError:\n    print('AbstractEventLoop.sock_connect(sock, address) — Connect a nonblocking socket to an address.')"
+  },
+  "AbstractEventLoop.sock_recv": {
+    "signature": "AbstractEventLoop.sock_recv(sock, nbytes)",
+    "description": "Read up to the requested number of bytes from a socket.",
+    "returns": "Coroutine → bytes",
+    "parameters": {
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "nbytes": "Byte count for the operation."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "resultType": "#await:bytes",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sock_recv) or 'AbstractEventLoop.sock_recv(sock, nbytes) — Read up to the requested number of bytes from a socket.')\nexcept AttributeError:\n    print('AbstractEventLoop.sock_recv(sock, nbytes) — Read up to the requested number of bytes from a socket.')"
+  },
+  "AbstractEventLoop.sock_recv_into": {
+    "signature": "AbstractEventLoop.sock_recv_into(sock, buf)",
+    "description": "Receive socket data directly into a writable buffer.",
+    "returns": "Coroutine → int",
+    "parameters": {
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "buf": "Buffer to receive incoming bytes."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "resultType": "#await:int",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sock_recv_into) or 'AbstractEventLoop.sock_recv_into(sock, buf) — Receive socket data directly into a writable buffer.')\nexcept AttributeError:\n    print('AbstractEventLoop.sock_recv_into(sock, buf) — Receive socket data directly into a writable buffer.')"
+  },
+  "AbstractEventLoop.sock_recvfrom": {
+    "signature": "AbstractEventLoop.sock_recvfrom(sock, bufsize)",
+    "description": "Receive a datagram and the sender’s address.",
+    "returns": "Coroutine → Bytes and address",
+    "parameters": {
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "bufsize": "Buffer capacity in bytes."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sock_recvfrom) or 'AbstractEventLoop.sock_recvfrom(sock, bufsize) — Receive a datagram and the sender’s address.')\nexcept AttributeError:\n    print('AbstractEventLoop.sock_recvfrom(sock, bufsize) — Receive a datagram and the sender’s address.')"
+  },
+  "AbstractEventLoop.sock_recvfrom_into": {
+    "signature": "AbstractEventLoop.sock_recvfrom_into(sock, buf, nbytes=0)",
+    "description": "Store a datagram in a supplied buffer and report its size and origin.",
+    "returns": "Coroutine → Byte count and address",
+    "parameters": {
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "buf": "Buffer to receive incoming bytes.",
+      "nbytes": "Byte count for the operation."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sock_recvfrom_into) or 'AbstractEventLoop.sock_recvfrom_into(sock, buf, nbytes=0) — Store a datagram in a supplied buffer and report its size and origin.')\nexcept AttributeError:\n    print('AbstractEventLoop.sock_recvfrom_into(sock, buf, nbytes=0) — Store a datagram in a supplied buffer and report its size and origin.')"
+  },
+  "AbstractEventLoop.sock_sendall": {
+    "signature": "AbstractEventLoop.sock_sendall(sock, data)",
+    "description": "Send all supplied bytes through a nonblocking socket.",
+    "returns": "Coroutine → None",
+    "parameters": {
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "data": "Bytes to transmit or deliver."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sock_sendall) or 'AbstractEventLoop.sock_sendall(sock, data) — Send all supplied bytes through a nonblocking socket.')\nexcept AttributeError:\n    print('AbstractEventLoop.sock_sendall(sock, data) — Send all supplied bytes through a nonblocking socket.')"
+  },
+  "AbstractEventLoop.sock_sendfile": {
+    "signature": "AbstractEventLoop.sock_sendfile(sock, file, offset=0, count=None, *, fallback=None)",
+    "description": "Send file contents to a nonblocking stream socket.",
+    "returns": "Coroutine → Byte count",
+    "parameters": {
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "file": "File object used for input or output.",
+      "offset": "Starting byte position in the file.",
+      "count": "Maximum bytes to transfer.",
+      "fallback": "Allow a slower copy when native file transfer is unavailable."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sock_sendfile) or 'AbstractEventLoop.sock_sendfile(sock, file, offset=0, count=None, *, fallback=None) — Send file contents to a nonblocking stream socket.')\nexcept AttributeError:\n    print('AbstractEventLoop.sock_sendfile(sock, file, offset=0, count=None, *, fallback=None) — Send file contents to a nonblocking stream socket.')"
+  },
+  "AbstractEventLoop.sock_sendto": {
+    "signature": "AbstractEventLoop.sock_sendto(sock, data, address)",
+    "description": "Send a datagram to an address and report the byte count.",
+    "returns": "Coroutine → int",
+    "parameters": {
+      "sock": "Socket for the operation. Loop socket methods require nonblocking mode.",
+      "data": "Bytes to transmit or deliver.",
+      "address": "Socket address for this operation."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "resultType": "#await:int",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.sock_sendto) or 'AbstractEventLoop.sock_sendto(sock, data, address) — Send a datagram to an address and report the byte count.')\nexcept AttributeError:\n    print('AbstractEventLoop.sock_sendto(sock, data, address) — Send a datagram to an address and report the byte count.')"
+  },
+  "AbstractEventLoop.start_tls": {
+    "signature": "AbstractEventLoop.start_tls(transport, protocol, sslcontext, *, server_side=False, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None)",
+    "description": "Upgrade a transport and protocol pair to TLS.",
+    "returns": "Coroutine → Transport or None",
+    "parameters": {
+      "transport": "Transport that carries the data.",
+      "protocol": "Protocol instance that processes transport events.",
+      "sslcontext": "TLS configuration for the connection.",
+      "server_side": "Use the server role during TLS negotiation.",
+      "server_hostname": "Host name used to verify the server certificate.",
+      "ssl_handshake_timeout": "Time allowed for TLS negotiation in seconds.",
+      "ssl_shutdown_timeout": "Time allowed for TLS shutdown in seconds."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "resultType": "#await:asyncio.Transport",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.start_tls) or 'AbstractEventLoop.start_tls(transport, protocol, sslcontext, *, server_side=False, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None) — Upgrade a transport and protocol pair to TLS.')\nexcept AttributeError:\n    print('AbstractEventLoop.start_tls(transport, protocol, sslcontext, *, server_side=False, server_hostname=None, ssl_handshake_timeout=None, ssl_shutdown_timeout=None) — Upgrade a transport and protocol pair to TLS.')"
+  },
+  "AbstractEventLoop.stop": {
+    "signature": "AbstractEventLoop.stop()",
+    "description": "Stop the event loop as soon as reasonable.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.stop) or 'AbstractEventLoop.stop() — Stop the event loop as soon as reasonable.')\nexcept AttributeError:\n    print('AbstractEventLoop.stop() — Stop the event loop as soon as reasonable.')"
+  },
+  "AbstractEventLoop.subprocess_exec": {
+    "signature": "AbstractEventLoop.subprocess_exec(protocol_factory, *args, stdin=-1, stdout=-1, stderr=-1, **kwargs)",
+    "description": "Start a child program with a protocol that receives process events.",
+    "returns": "Coroutine → Subprocess transport and protocol",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "args": "Arguments passed to the callable.",
+      "stdin": "Child process stream destination, such as asyncio.subprocess.PIPE.",
+      "stdout": "Child process stream destination, such as asyncio.subprocess.PIPE.",
+      "stderr": "Child process stream destination, such as asyncio.subprocess.PIPE.",
+      "kwargs": "Extra keyword options forwarded to the underlying operation."
+    },
+    "note": "Await this call to run it. Check whether the active event loop supports this operation on your platform.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.subprocess_exec) or 'AbstractEventLoop.subprocess_exec(protocol_factory, *args, stdin=-1, stdout=-1, stderr=-1, **kwargs) — Start a child program with a protocol that receives process events.')\nexcept AttributeError:\n    print('AbstractEventLoop.subprocess_exec(protocol_factory, *args, stdin=-1, stdout=-1, stderr=-1, **kwargs) — Start a child program with a protocol that receives process events.')"
+  },
+  "AbstractEventLoop.subprocess_shell": {
+    "signature": "AbstractEventLoop.subprocess_shell(protocol_factory, cmd, *, stdin=-1, stdout=-1, stderr=-1, **kwargs)",
+    "description": "Start a shell command with a subprocess protocol.",
+    "returns": "Coroutine → Subprocess transport and protocol",
+    "parameters": {
+      "protocol_factory": "Zero-argument callable creating a protocol for each connection.",
+      "cmd": "Command line interpreted by the shell.",
+      "stdin": "Child process stream destination, such as asyncio.subprocess.PIPE.",
+      "stdout": "Child process stream destination, such as asyncio.subprocess.PIPE.",
+      "stderr": "Child process stream destination, such as asyncio.subprocess.PIPE.",
+      "kwargs": "Extra keyword options forwarded to the underlying operation."
+    },
+    "note": "Keep untrusted text out of shell commands. Prefer separate executable arguments.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.AbstractEventLoop.subprocess_shell) or 'AbstractEventLoop.subprocess_shell(protocol_factory, cmd, *, stdin=-1, stdout=-1, stderr=-1, **kwargs) — Start a shell command with a subprocess protocol.')\nexcept AttributeError:\n    print('AbstractEventLoop.subprocess_shell(protocol_factory, cmd, *, stdin=-1, stdout=-1, stderr=-1, **kwargs) — Start a shell command with a subprocess protocol.')"
+  },
+  "AbstractEventLoop.time": {
+    "signature": "AbstractEventLoop.time()",
+    "description": "Read the event loop’s monotonic clock in seconds.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Use this value for loop deadlines. Its reference point differs from the Unix epoch.",
+    "resultType": "float",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.time())\n\nasyncio.run(main())"
+  },
+  "AbstractEventLoop.slow_callback_duration": {
+    "signature": "AbstractEventLoop.slow_callback_duration",
+    "description": "Threshold in seconds for logging slow callbacks in debug mode.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Check whether the active event loop supports this operation on your platform.",
+    "resultType": "float",
+    "attribute": true,
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    print(loop.slow_callback_duration)\n\nasyncio.run(main())"
+  }
+}

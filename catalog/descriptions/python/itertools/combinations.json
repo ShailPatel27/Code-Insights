@@ -1,28 +1,4 @@
 {
-  "product": {
-    "signature": "product(*iterables, repeat=1)",
-    "description": "Enumerates the Cartesian product of finite inputs.",
-    "returns": "iterator",
-    "note": "The input pools are collected before producing combinations.",
-    "example": "import itertools\nprint(list(itertools.product(\"ab\", [1, 2])))",
-    "output": "[('a', 1), ('a', 2), ('b', 1), ('b', 2)]",
-    "parameters": {
-      "iterables": "Input iterables supplied as separate arguments.",
-      "repeat": "Number of times to repeat the input pools before forming products."
-    }
-  },
-  "permutations": {
-    "signature": "permutations(iterable, r=None)",
-    "description": "Generates ordered selections without reusing positions.",
-    "returns": "iterator",
-    "note": "Equal values at separate positions can produce identical tuples.",
-    "example": "import itertools\nprint(list(itertools.permutations(\"ab\")))",
-    "output": "[('a', 'b'), ('b', 'a')]",
-    "parameters": {
-      "iterable": "Source sequence or iterator, consumed as results are requested.",
-      "r": "Number of positions in each output tuple."
-    }
-  },
   "combinations": {
     "signature": "combinations(iterable, r)",
     "description": "Chooses r increasing positions from the input.",
@@ -31,8 +7,47 @@
     "example": "import itertools\nprint(list(itertools.combinations(\"abc\", 2)))",
     "output": "[('a', 'b'), ('a', 'c'), ('b', 'c')]",
     "parameters": {
-      "iterable": "Source sequence or iterator, consumed as results are requested.",
-      "r": "Number of positions in each output tuple."
+      "iterable": "Finite input collected before iteration. Positions distinguish items even when values are equal.",
+      "r": "Nonnegative tuple length. Lengths above the input size produce no tuples."
+    },
+    "playground": {
+      "template": "import itertools\nrows = itertools.combinations({{items}}, {{size}})\nprint(list(itertools.islice(rows, {{limit}})))",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Input",
+          "type": "string",
+          "default": "ABC"
+        },
+        {
+          "name": "size",
+          "label": "Tuple length",
+          "type": "select",
+          "default": 2,
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "limit",
+          "label": "Results to show",
+          "type": "select",
+          "default": 10,
+          "options": [
+            0,
+            1,
+            3,
+            5,
+            8,
+            10,
+            20
+          ]
+        }
+      ]
     }
   },
   "combinations_with_replacement": {
@@ -43,8 +58,157 @@
     "example": "import itertools\nprint(list(itertools.combinations_with_replacement(\"ab\", 2)))",
     "output": "[('a', 'a'), ('a', 'b'), ('b', 'b')]",
     "parameters": {
-      "iterable": "Source sequence or iterator, consumed as results are requested.",
-      "r": "Number of positions in each output tuple."
+      "iterable": "Finite input collected before iteration. Positions distinguish items even when values are equal.",
+      "r": "Nonnegative tuple length. A position can appear more than once."
+    },
+    "playground": {
+      "template": "import itertools\nrows = itertools.combinations_with_replacement({{items}}, {{size}})\nprint(list(itertools.islice(rows, {{limit}})))",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Input",
+          "type": "string",
+          "default": "ABC"
+        },
+        {
+          "name": "size",
+          "label": "Tuple length",
+          "type": "select",
+          "default": 2,
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "limit",
+          "label": "Results to show",
+          "type": "select",
+          "default": 10,
+          "options": [
+            0,
+            1,
+            3,
+            5,
+            8,
+            10,
+            20
+          ]
+        }
+      ]
+    }
+  },
+  "permutations": {
+    "signature": "permutations(iterable, r=None)",
+    "description": "Generates ordered selections without reusing positions.",
+    "returns": "iterator",
+    "note": "Equal values at separate positions can produce identical tuples.",
+    "example": "import itertools\nprint(list(itertools.permutations(\"ab\")))",
+    "output": "[('a', 'b'), ('b', 'a')]",
+    "parameters": {
+      "iterable": "Finite input collected before iteration. Positions distinguish items even when values are equal.",
+      "r": "Nonnegative tuple length. None uses every position. Lengths above the input size produce no tuples."
+    },
+    "playground": {
+      "template": "import itertools\nrows = itertools.permutations({{items}}, {{size}})\nprint(list(itertools.islice(rows, {{limit}})))",
+      "inputs": [
+        {
+          "name": "items",
+          "label": "Input",
+          "type": "string",
+          "default": "ABC"
+        },
+        {
+          "name": "size",
+          "label": "Tuple length",
+          "type": "select",
+          "default": 2,
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "limit",
+          "label": "Results to show",
+          "type": "select",
+          "default": 10,
+          "options": [
+            0,
+            1,
+            3,
+            5,
+            8,
+            10,
+            20
+          ]
+        }
+      ]
+    }
+  },
+  "product": {
+    "signature": "product(*iterables, repeat=1)",
+    "description": "Enumerates the Cartesian product of finite inputs.",
+    "returns": "iterator",
+    "note": "The input pools are collected before producing combinations.",
+    "example": "import itertools\nprint(list(itertools.product(\"ab\", [1, 2])))",
+    "output": "[('a', 1), ('a', 2), ('b', 1), ('b', 2)]",
+    "parameters": {
+      "iterables": "Finite pools of choices, one for each position before repetition.",
+      "repeat": "Nonnegative number of copies of the entire sequence of input pools. Zero yields one empty tuple."
+    },
+    "playground": {
+      "template": "import itertools\nrows = itertools.product({{left}}, {{right}}, repeat={{repeat}})\nprint(list(itertools.islice(rows, {{limit}})))",
+      "inputs": [
+        {
+          "name": "left",
+          "label": "First pool",
+          "type": "string",
+          "default": "AB"
+        },
+        {
+          "name": "right",
+          "label": "Second pool",
+          "type": "array",
+          "default": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "repeat",
+          "label": "Repeat pools",
+          "type": "select",
+          "default": 1,
+          "options": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "limit",
+          "label": "Results to show",
+          "type": "select",
+          "default": 10,
+          "options": [
+            0,
+            1,
+            3,
+            5,
+            8,
+            10,
+            20
+          ]
+        }
+      ]
     }
   }
 }

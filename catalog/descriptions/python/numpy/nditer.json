@@ -1,0 +1,237 @@
+{
+  "nditer.close": {
+    "signature": "nditer.close()",
+    "description": "Resolve all writeback semantics in writeable operands.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nit = np.nditer(np.array([[4, 1], [1, 3]]))\nit.close()\nprint(\"Closed\")",
+    "output": "Closed",
+    "playground": {
+      "template": "import numpy as np\nit = np.nditer(np.array({{matrix}}))\nit.close()\nprint(\"Closed\")",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "nditer.copy": {
+    "signature": "nditer.copy()",
+    "description": "Get a copy of the iterator in its current state.",
+    "parameters": {},
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nit = np.nditer(np.array([[4, 1], [1, 3]]))\nit.copy()\nprint(list(it))",
+    "output": "[array(4), array(1), array(1), array(3)]",
+    "playground": {
+      "template": "import numpy as np\nit = np.nditer(np.array({{matrix}}))\nit.copy()\nprint(list(it))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "nditer.debug_print": {
+    "signature": "nditer.debug_print()",
+    "description": "Print the current state of the nditer instance and debug info to stdout.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nit = np.nditer(np.array([[4, 1], [1, 3]]))\nit.debug_print()\nprint(list(it))",
+    "output": "[array(4), array(1), array(1), array(3)]",
+    "playground": {
+      "template": "import numpy as np\nit = np.nditer(np.array({{matrix}}))\nit.debug_print()\nprint(list(it))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "nditer.enable_external_loop": {
+    "signature": "nditer.enable_external_loop()",
+    "description": "When the \"external_loop\" was not used during construction, but is desired, this modifies the iterator to behave as if the flag was specified.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nit = np.nditer(np.array([[4, 1], [1, 3]]))\nit.enable_external_loop()\nprint(list(it))",
+    "output": "[array([4, 1, 1, 3])]",
+    "playground": {
+      "template": "import numpy as np\nit = np.nditer(np.array({{matrix}}))\nit.enable_external_loop()\nprint(list(it))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "nditer.iternext": {
+    "signature": "nditer.iternext()",
+    "description": "Check whether iterations are left, and perform a single internal iteration without returning the result. Used in the C-style pattern do-while pattern. For an example, see nditer.",
+    "parameters": {},
+    "returns": "bool",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nit = np.nditer(np.array([[4, 1], [1, 3]]))\nit.iternext()\nprint(list(it))",
+    "output": "[array(1), array(1), array(3)]",
+    "playground": {
+      "template": "import numpy as np\nit = np.nditer(np.array({{matrix}}))\nit.iternext()\nprint(list(it))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "nditer.remove_axis": {
+    "signature": "nditer.remove_axis(i, /)",
+    "description": "Removes axis i from the iterator. Requires that the flag \"multi_index\" be enabled.",
+    "parameters": {
+      "i": "I argument for remove_axis."
+    },
+    "returns": "Depends on input",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nit = np.nditer(np.array([[4, 1], [1, 3]]), flags=[\"multi_index\"])\nit.remove_axis(0)\nprint(list(it))",
+    "output": "[array(4), array(1)]",
+    "playground": {
+      "template": "import numpy as np\nit = np.nditer(np.array({{matrix}}), flags=[\"multi_index\"])\nit.remove_axis(0)\nprint(list(it))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "nditer.remove_multi_index": {
+    "signature": "nditer.remove_multi_index()",
+    "description": "When the \"multi_index\" flag was specified, this removes it, allowing the internal iteration structure to be optimized further.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nit = np.nditer(np.array([[4, 1], [1, 3]]), flags=[\"multi_index\"])\nit.remove_multi_index()\nprint(list(it))",
+    "output": "[array(4), array(1), array(1), array(3)]",
+    "playground": {
+      "template": "import numpy as np\nit = np.nditer(np.array({{matrix}}), flags=[\"multi_index\"])\nit.remove_multi_index()\nprint(list(it))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "nditer.reset": {
+    "signature": "nditer.reset()",
+    "description": "Reset the iterator to its initial state.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nit = np.nditer(np.array([[4, 1], [1, 3]]))\nit.reset()\nprint(list(it))",
+    "output": "[array(4), array(1), array(1), array(3)]",
+    "playground": {
+      "template": "import numpy as np\nit = np.nditer(np.array({{matrix}}))\nit.reset()\nprint(list(it))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

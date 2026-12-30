@@ -1,0 +1,943 @@
+{
+  "audio_input": {
+    "signature": "audio_input(label, *, sample_rate=16000, key=None, help=None, on_change='rerun', args=None, kwargs=None, disabled=False, label_visibility='visible', width='stretch')",
+    "description": "Display a widget that returns an audio recording from the user's microphone.",
+    "returns": "UploadedFile | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this widget is used for.",
+      "sample_rate": "The target sample rate for the audio recording in Hz.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the audio input should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the audio input if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the audio input widget."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.audio_input(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(len(at.audio_input))",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.audio_input(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(len(at.audio_input))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "button": {
+    "signature": "button(label, key=None, help=None, on_click=None, args=None, kwargs=None, *, type='secondary', icon=None, icon_position='left', disabled=False, use_container_width=None, width='content', shortcut=None, wrap=None, size=None)",
+    "description": "Display a button widget.",
+    "returns": "bool",
+    "parameters": {
+      "label": "A short label explaining to the user what this button is for.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed when the button is hovered over.",
+      "on_click": "An optional callback invoked when this button is clicked.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "type": "An optional string that specifies the button type.",
+      "icon": "An optional emoji or icon to display next to the button label.",
+      "icon_position": "The position of the icon relative to the button label.",
+      "disabled": "An optional boolean that disables the button if set to True.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "width": "The width of the button.",
+      "shortcut": "An optional keyboard shortcut that triggers the button.",
+      "wrap": "Whether the button label can wrap onto multiple lines.",
+      "size": "The minimum height of the button."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.button(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.button[0].click().run()\nassert not at.exception\nprint(at.button[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.button(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.button[0].click().run()\nassert not at.exception\nprint(at.button[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "camera_input": {
+    "signature": "camera_input(label, key=None, help=None, on_change='rerun', args=None, kwargs=None, *, disabled=False, label_visibility='visible', resolution=None, width='stretch')",
+    "description": "Display a widget that returns pictures from the user's webcam.",
+    "returns": "UploadedFile | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this widget is used for.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the camera input should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the camera input if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "resolution": "The capture resolution to request from the user's camera.",
+      "width": "The width of the camera input widget."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.camera_input(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(len(at.camera_input))",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.camera_input(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(len(at.camera_input))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "chat_input": {
+    "signature": "chat_input(placeholder='Your message', *, key=None, max_chars=None, max_upload_size=None, accept_file=False, file_type=None, accept_audio=False, audio_sample_rate=16000, disabled=False, submit_mode='submit', on_submit=None, args=None, kwargs=None, width='stretch', height='content')",
+    "description": "Display a chat input widget.",
+    "returns": "str | ChatInputValue | None",
+    "parameters": {
+      "placeholder": "A placeholder text shown when the chat input is empty.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "max_chars": "The maximum number of characters that can be entered.",
+      "max_upload_size": "The maximum allowed size of each uploaded file in megabytes.",
+      "accept_file": "Whether the chat input should accept files.",
+      "file_type": "The allowed file types for uploaded files.",
+      "accept_audio": "Whether to show an audio recording button in the chat input.",
+      "audio_sample_rate": "The target sample rate for audio recording in Hz when accept_audio is True.",
+      "disabled": "Whether the chat input should be disabled.",
+      "submit_mode": "Controls widget behavior after the user submits a message while the script is running.",
+      "on_submit": "An optional callback invoked when the chat input's value is submitted.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "width": "The width of the chat input widget.",
+      "height": "The minimum height of the chat input widget."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.chat_input(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(len(at.chat_input))",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.chat_input(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(len(at.chat_input))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "checkbox": {
+    "signature": "checkbox(label, value=False, key=None, help=None, on_change='rerun', args=None, kwargs=None, *, disabled=False, label_visibility='visible', width='content', wrap=None, bind=None, persist_state=None)",
+    "description": "Display a checkbox widget.",
+    "returns": "bool",
+    "parameters": {
+      "label": "A short label explaining to the user what this checkbox is for.",
+      "value": "Preselect the checkbox when it first renders.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the checkbox should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the checkbox if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the checkbox widget.",
+      "wrap": "Whether the checkbox label can wrap onto multiple lines.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.checkbox(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.checkbox[0].set_value(True).run()\nassert not at.exception\nprint(at.checkbox[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.checkbox(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.checkbox[0].set_value(True).run()\nassert not at.exception\nprint(at.checkbox[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "color_picker": {
+    "signature": "color_picker(label, value=None, key=None, help=None, on_change='rerun', args=None, kwargs=None, *, disabled=False, label_visibility='visible', width='content', bind=None, persist_state=None)",
+    "description": "Display a color picker widget.",
+    "returns": "str",
+    "parameters": {
+      "label": "A short label explaining to the user what this input is for.",
+      "value": "The hex value of this widget when it first renders.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the color picker should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the color picker if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the color picker widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.color_picker(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.color_picker[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.color_picker(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.color_picker[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "date_input": {
+    "signature": "date_input(label, value='today', min_value=None, max_value=None, key=None, help=None, on_change='rerun', args=None, kwargs=None, *, format='YYYY/MM/DD', enabled_dates=None, disabled_dates=None, disabled=False, required=False, label_visibility='visible', width='stretch', bind=None, persist_state=None, quick_select_options=None)",
+    "description": "Display a date input widget.",
+    "returns": "DateWidgetReturn",
+    "parameters": {
+      "label": "A short label explaining to the user what this date input is for.",
+      "value": "The value of this widget when it first renders.",
+      "min_value": "The minimum selectable date.",
+      "max_value": "The maximum selectable date.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the date input should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "format": "A format string controlling how the interface should display dates.",
+      "enabled_dates": "Dates and weekdays that are selectable between min_value and max_value.",
+      "disabled_dates": "Dates and weekdays that are not selectable between min_value and max_value.",
+      "disabled": "An optional boolean that disables the date input if set to True.",
+      "required": "An optional boolean that requires a non-empty value if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the date input widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered.",
+      "quick_select_options": "Presets for the quick-select control below the calendar."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.date_input(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.date_input[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.date_input(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.date_input[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "datetime_input": {
+    "signature": "datetime_input(label, value='now', min_value=None, max_value=None, *, key=None, help=None, on_change='rerun', args=None, kwargs=None, format='YYYY/MM/DD', step=datetime.timedelta(seconds=900), disabled=False, required=False, label_visibility='visible', width='stretch', bind=None, persist_state=None)",
+    "description": "Display a date and time input widget.",
+    "returns": "datetime | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this datetime input is for.",
+      "value": "The value of this widget when it first renders.",
+      "min_value": "The minimum selectable datetime.",
+      "max_value": "The maximum selectable datetime.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the datetime input should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "format": "A format string controlling how the interface displays dates.",
+      "step": "The stepping interval in seconds.",
+      "disabled": "An optional boolean that disables the widget if set to True.",
+      "required": "An optional boolean that requires a non-empty value if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.datetime_input(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.datetime_input[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.datetime_input(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.datetime_input[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "download_button": {
+    "signature": "download_button(label, data, file_name=None, mime=None, key=None, help=None, on_click='rerun', args=None, kwargs=None, *, type='secondary', icon=None, icon_position='left', disabled=False, use_container_width=None, width='content', shortcut=None, wrap=None, size=None)",
+    "description": "Display a download button widget.",
+    "returns": "bool",
+    "parameters": {
+      "label": "A short label explaining to the user what this button is for.",
+      "data": "The contents of the file to be downloaded or a callable that returns the contents of the file.",
+      "file_name": "An optional string to use as the name of the file to be downloaded, such as \"my_file.csv\".",
+      "mime": "The MIME type of the data.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed when the button is hovered over.",
+      "on_click": "How the button should respond to user interaction.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "type": "An optional string that specifies the button type.",
+      "icon": "An optional emoji or icon to display next to the button label.",
+      "icon_position": "The position of the icon relative to the button label.",
+      "disabled": "An optional boolean that disables the download button if set to True.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "width": "The width of the download button.",
+      "shortcut": "An optional keyboard shortcut that triggers the button.",
+      "wrap": "Whether the button label can wrap onto multiple lines.",
+      "size": "The minimum height of the button."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.download_button(value, \"demo\")\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(len(at.download_button))",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.download_button(value, \"demo\")\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(len(at.download_button))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "feedback": {
+    "signature": "feedback(options='thumbs', *, key=None, default=None, disabled=False, on_change='rerun', args=None, kwargs=None, width='content', bind=None, persist_state=None)",
+    "description": "Display a feedback widget.",
+    "returns": "int | None",
+    "parameters": {
+      "options": "The feedback options displayed to the user.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "default": "Default feedback value.",
+      "disabled": "An optional boolean that disables the feedback widget if set to True.",
+      "on_change": "How the feedback widget should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "width": "The width of the feedback widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.feedback(\"stars\")\n    st.caption(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.feedback(\"stars\")\n    st.caption(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "file_uploader": {
+    "signature": "file_uploader(label, type=None, accept_multiple_files=False, key=None, help=None, on_change='rerun', args=None, kwargs=None, *, max_upload_size=None, disabled=False, label_visibility='visible', width='stretch')",
+    "description": "Display a file uploader widget.",
+    "returns": "UploadedFile | list[UploadedFile] | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this file uploader is for.",
+      "type": "The allowed file types for uploaded files.",
+      "accept_multiple_files": "Whether to accept more than one file in a submission.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the file uploader should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "max_upload_size": "The maximum allowed size of each uploaded file in megabytes.",
+      "disabled": "An optional boolean that disables the file uploader if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the file uploader widget."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.file_uploader(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(len(at.file_uploader))",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.file_uploader(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(len(at.file_uploader))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "form_submit_button": {
+    "signature": "form_submit_button(label='Submit', help=None, on_click=None, args=None, kwargs=None, *, key=None, type='secondary', icon=None, icon_position='left', disabled=False, use_container_width=None, width='content', shortcut=None, wrap=None, size=None)",
+    "description": "Display a form submit button.",
+    "returns": "bool",
+    "parameters": {
+      "label": "A short label explaining to the user what this button is for.",
+      "help": "A tooltip that gets displayed when the button is hovered over.",
+      "on_click": "An optional callback invoked when this button is clicked.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "type": "An optional string that specifies the button type.",
+      "icon": "An optional emoji or icon to display next to the button label.",
+      "icon_position": "The position of the icon relative to the button label.",
+      "disabled": "Whether to disable the button.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "width": "The width of the button.",
+      "shortcut": "An optional keyboard shortcut that triggers the button.",
+      "wrap": "Whether the button label can wrap onto multiple lines.",
+      "size": "The minimum height of the button."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    with st.form(\"demo\"):\n        st.form_submit_button(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.form_submit_button[0].click().run()\nassert not at.exception\nprint(at.form_submit_button[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    with st.form(\"demo\"):\n        st.form_submit_button(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.form_submit_button[0].click().run()\nassert not at.exception\nprint(at.form_submit_button[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "link_button": {
+    "signature": "link_button(label, url, *, key=None, on_click='ignore', args=None, kwargs=None, help=None, type='secondary', icon=None, icon_position='left', disabled=False, use_container_width=None, width='content', shortcut=None, wrap=None, size=None)",
+    "description": "Display a link button element.",
+    "returns": "bool | DeltaGenerator",
+    "parameters": {
+      "label": "A short label explaining to the user what this button is for.",
+      "url": "The URL to open on user click.",
+      "key": "An optional string to use for giving this element a stable identity.",
+      "on_click": "How the button should respond to user interaction.",
+      "args": "An optional list or tuple of args to pass to the callback when on_click is a callable.",
+      "kwargs": "An optional dict of kwargs to pass to the callback when on_click is a callable.",
+      "help": "A tooltip that gets displayed when the button is hovered over.",
+      "type": "An optional string that specifies the button type.",
+      "icon": "An optional emoji or icon to display next to the button label.",
+      "icon_position": "The position of the icon relative to the button label.",
+      "disabled": "An optional boolean that disables the link button if set to True.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "width": "The width of the link button.",
+      "shortcut": "An optional keyboard shortcut that triggers the button.",
+      "wrap": "Whether the button label can wrap onto multiple lines.",
+      "size": "The minimum height of the button."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.link_button(value, \"https://example.com\")\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.link_button[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.link_button(value, \"https://example.com\")\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.link_button[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "menu_button": {
+    "signature": "menu_button(label, options, *, key=None, help=None, on_click=None, args=None, kwargs=None, type='secondary', icon=None, disabled=False, width='content', format_func=..., wrap=None, size=None)",
+    "description": "Display a dropdown menu button widget.",
+    "returns": "T | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this button is for.",
+      "options": "Labels for the menu options in an Iterable.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed when the button is hovered over.",
+      "on_click": "An optional callback invoked when an option is selected.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "type": "An optional string that specifies the button type.",
+      "icon": "An optional emoji or icon to display next to the button label.",
+      "disabled": "An optional boolean that disables the button if set to True.",
+      "width": "The width of the menu button.",
+      "format_func": "Function to modify the display of the menu options.",
+      "wrap": "Whether the trigger label can wrap onto multiple lines.",
+      "size": "The minimum height of the menu button."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.menu_button(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(len(at.menu_button))",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.menu_button(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(len(at.menu_button))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "multiselect": {
+    "signature": "multiselect(label, options, default=None, format_func=..., key=None, help=None, on_change='rerun', args=None, kwargs=None, *, max_selections=None, placeholder=None, disabled=False, label_visibility='visible', accept_new_options=False, filter_mode='fuzzy', select_all=1000, width='stretch', wrap=None, bind=None, persist_state=None)",
+    "description": "Display a multiselect widget.",
+    "returns": "list[T] | list[T | str]",
+    "parameters": {
+      "label": "A short label explaining to the user what this select widget is for.",
+      "options": "Labels for the select options in an Iterable.",
+      "default": "List of default values.",
+      "format_func": "Function to modify the display of the options.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the multiselect should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "max_selections": "The max selections that can be selected at a time.",
+      "placeholder": "A string to display when no options are selected.",
+      "disabled": "An optional boolean that disables the multiselect widget if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "accept_new_options": "Whether the user can add selections that aren't included in options.",
+      "filter_mode": "The matching mode used to filter options while the user types.",
+      "select_all": "Visibility of the dropdown's \"Select all\" or \"Select X matches\" option.",
+      "width": "The width of the multiselect widget.",
+      "wrap": "Whether the selected-value chips can wrap onto multiple rows.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.multiselect(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.multiselect[0].select(\"Blue\").run()\nassert not at.exception\nprint(at.multiselect[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.multiselect(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.multiselect[0].select(\"Blue\").run()\nassert not at.exception\nprint(at.multiselect[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "number_input": {
+    "signature": "number_input(label, min_value=None, max_value=None, value='min', step=None, format=None, key=None, help=None, on_change='rerun', args=None, kwargs=None, *, placeholder=None, disabled=False, required=False, label_visibility='visible', icon=None, width='stretch', bind=None, persist_state=None)",
+    "description": "Display a numeric input widget.",
+    "returns": "Number | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this input is for.",
+      "min_value": "The minimum permitted value.",
+      "max_value": "The maximum permitted value.",
+      "value": "The value of this widget when it first renders.",
+      "step": "The stepping interval.",
+      "format": "A printf-style format string controlling how the interface should display numbers.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the number input should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "placeholder": "An optional string displayed when the number input is empty.",
+      "disabled": "An optional boolean that disables the number input if set to True.",
+      "required": "An optional boolean that requires a non-empty value if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "icon": "An optional emoji or icon to display within the input field to the left of the value.",
+      "width": "The width of the number input widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.number_input(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.number_input[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.number_input(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.number_input[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "pagination": {
+    "signature": "pagination(num_pages, *, default=1, max_visible_pages=7, width='content', key=None, on_change='rerun', args=None, kwargs=None, disabled=False, bind=None, persist_state=None)",
+    "description": "Display a pagination widget for navigating through pages of content.",
+    "returns": "int",
+    "parameters": {
+      "num_pages": "Total number of pages.",
+      "default": "Initial selected page (1-indexed).",
+      "max_visible_pages": "Target number of page buttons to display (excluding prev/next arrows).",
+      "width": "The width of the pagination widget.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "on_change": "How the pagination widget should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the pagination widget if set to True.",
+      "bind": "Bind the widget's value to st.query_params so that the widget's value is synced to the URL query string.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\nprint(getattr(st.pagination, \"__doc__\") or \"pagination\")",
+    "inspection": true
+  },
+  "pills": {
+    "signature": "pills(label, options, *, selection_mode='single', default=None, required=False, format_func=None, key=None, help=None, on_change='rerun', args=None, kwargs=None, disabled=False, label_visibility='visible', width='content', wrap=None, size=None, bind=None, persist_state=None)",
+    "description": "Display a pills widget.",
+    "returns": "list[V] | V | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this widget is for.",
+      "options": "Labels for the select options in an Iterable.",
+      "selection_mode": "The selection mode for the widget.",
+      "default": "The value of the widget when it first renders.",
+      "required": "Whether a selection is required.",
+      "format_func": "Function to modify the display of the options.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the pills widget should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the widget if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the pills widget.",
+      "wrap": "Whether the options can wrap onto multiple rows.",
+      "size": "The height of each option.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.pills(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.pills[0].select(\"Blue\").run()\nassert not at.exception\nprint(at.pills[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.pills(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.pills[0].select(\"Blue\").run()\nassert not at.exception\nprint(at.pills[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "radio": {
+    "signature": "radio(label, options, index=0, format_func=..., key=None, help=None, on_change='rerun', args=None, kwargs=None, *, disabled=False, horizontal=False, captions=None, label_visibility='visible', width='content', bind=None, persist_state=None)",
+    "description": "Display a radio button widget.",
+    "returns": "T | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this radio group is for.",
+      "options": "Labels for the select options in an Iterable.",
+      "index": "The index of the preselected option on first render.",
+      "format_func": "Function to modify the display of radio options.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the radio should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the radio button if set to True.",
+      "horizontal": "An optional boolean, which orients the radio group horizontally.",
+      "captions": "A list of captions to show below each radio button.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the radio button widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.radio(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.radio[0].set_value(\"Blue\").run()\nassert not at.exception\nprint(at.radio[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.radio(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.radio[0].set_value(\"Blue\").run()\nassert not at.exception\nprint(at.radio[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "segmented_control": {
+    "signature": "segmented_control(label, options, *, selection_mode='single', default=None, required=False, format_func=None, key=None, help=None, on_change='rerun', args=None, kwargs=None, disabled=False, label_visibility='visible', width='content', wrap=None, size=None, bind=None, persist_state=None)",
+    "description": "Display a segmented control widget.",
+    "returns": "list[V] | V | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this widget is for.",
+      "options": "Labels for the select options in an Iterable.",
+      "selection_mode": "The selection mode for the widget.",
+      "default": "The value of the widget when it first renders.",
+      "required": "Whether a selection is required.",
+      "format_func": "Function to modify the display of the options.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the segmented control should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the widget if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the segmented control widget.",
+      "wrap": "Whether the options can wrap onto multiple rows.",
+      "size": "The height of each option.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.segmented_control(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.segmented_control[0].select(\"Blue\").run()\nassert not at.exception\nprint(at.segmented_control[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.segmented_control(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.segmented_control[0].select(\"Blue\").run()\nassert not at.exception\nprint(at.segmented_control[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "select_slider": {
+    "signature": "select_slider(label, options=(), value=None, format_func=..., key=None, help=None, on_change='rerun', args=None, kwargs=None, *, disabled=False, label_visibility='visible', width='stretch', bind=None, persist_state=None)",
+    "description": "Display a slider widget to select items from a list.",
+    "returns": "T | tuple[T, T]",
+    "parameters": {
+      "label": "A short label explaining to the user what this slider is for.",
+      "options": "Labels for the select options in an Iterable.",
+      "value": "The value of the slider when it first renders.",
+      "format_func": "Function to modify the display of the labels from the options.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the select slider should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the select slider if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the slider widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.select_slider(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.select_slider[0].set_value(\"Blue\").run()\nassert not at.exception\nprint(at.select_slider[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.select_slider(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.select_slider[0].set_value(\"Blue\").run()\nassert not at.exception\nprint(at.select_slider[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "selectbox": {
+    "signature": "selectbox(label, options, index=0, format_func=..., key=None, help=None, on_change='rerun', args=None, kwargs=None, *, placeholder=None, disabled=False, required=False, label_visibility='visible', icon=None, accept_new_options=False, filter_mode='fuzzy', width='stretch', bind=None, persist_state=None)",
+    "description": "Display a select widget.",
+    "returns": "T | str | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this select widget is for.",
+      "options": "Labels for the select options in an Iterable.",
+      "index": "The index of the preselected option on first render.",
+      "format_func": "Function to modify the display of the options.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the selectbox should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "placeholder": "A string to display when no options are selected.",
+      "disabled": "An optional boolean that disables the selectbox if set to True.",
+      "required": "An optional boolean that requires a selection if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "icon": "An optional emoji or icon to display within the input field to the left of the value.",
+      "accept_new_options": "Whether the user can add a selection that isn't included in options.",
+      "filter_mode": "The matching mode used to filter options while the user types.",
+      "width": "The width of the selectbox widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.selectbox(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.selectbox[0].select(\"Blue\").run()\nassert not at.exception\nprint(at.selectbox[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.selectbox(value, [\"Red\", \"Blue\"])\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.selectbox[0].select(\"Blue\").run()\nassert not at.exception\nprint(at.selectbox[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "slider": {
+    "signature": "slider(label, min_value=None, max_value=None, value=None, step=None, format=None, key=None, help=None, on_change='rerun', args=None, kwargs=None, *, disabled=False, label_visibility='visible', width='stretch', bind=None, persist_state=None)",
+    "description": "Display a slider widget.",
+    "returns": "Any",
+    "parameters": {
+      "label": "A short label explaining to the user what this slider is for.",
+      "min_value": "The minimum permitted value.",
+      "max_value": "The maximum permitted value.",
+      "value": "The value of the slider when it first renders.",
+      "step": "The stepping interval.",
+      "format": "A printf-style format string or a predefined format name controlling how the interface should display values.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the slider should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the slider if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the slider widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.slider(value, 0, 10, 4)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.slider[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.slider(value, 0, 10, 4)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.slider[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "text_area": {
+    "signature": "text_area(label, value='', height=None, max_chars=None, key=None, help=None, on_change='rerun', args=None, kwargs=None, *, placeholder=None, disabled=False, required=False, label_visibility='visible', width='stretch', bind=None, persist_state=None)",
+    "description": "Display a multi-line text input widget.",
+    "returns": "str | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this input is for.",
+      "value": "The text value of this widget when it first renders.",
+      "height": "The height of the text area widget.",
+      "max_chars": "Maximum number of characters allowed in text area.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the text area should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "placeholder": "An optional string displayed when the text area is empty.",
+      "disabled": "An optional boolean that disables the text area if set to True.",
+      "required": "An optional boolean that requires a non-empty value if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the text area widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.text_area(\"City\", value=value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text_area[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.text_area(\"City\", value=value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text_area[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "text_input": {
+    "signature": "text_input(label, value='', max_chars=None, key=None, type='default', help=None, autocomplete=None, on_change='rerun', args=None, kwargs=None, *, placeholder=None, disabled=False, required=False, label_visibility='visible', icon=None, validate=None, live=False, width='stretch', bind=None, persist_state=None)",
+    "description": "Display a single-line text input widget.",
+    "returns": "str | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this input is for.",
+      "value": "The text value of this widget when it first renders.",
+      "max_chars": "Max number of characters allowed in text input.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "type": "The type of the text input.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "autocomplete": "An optional value that will be passed to the <input> element's autocomplete property.",
+      "on_change": "How the text input should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "placeholder": "An optional string displayed when the text input is empty.",
+      "disabled": "An optional boolean that disables the text input if set to True.",
+      "required": "An optional boolean that requires a non-empty value if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "icon": "An optional emoji or icon to display within the input field to the left of the value.",
+      "validate": "An optional client-side validation rule for the input.",
+      "live": "Whether the widget commits while the user types, after a pause.",
+      "width": "The width of the text input widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.text_input(\"City\", value=value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text_input[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.text_input(\"City\", value=value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text_input[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "time_input": {
+    "signature": "time_input(label, value='now', key=None, help=None, on_change='rerun', args=None, kwargs=None, *, disabled=False, required=False, label_visibility='visible', step=datetime.timedelta(seconds=900), format='24h', width='stretch', bind=None, persist_state=None)",
+    "description": "Display a time input widget.",
+    "returns": "time | None",
+    "parameters": {
+      "label": "A short label explaining to the user what this time input is for.",
+      "value": "The value of this widget when it first renders.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the time input should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the time input if set to True.",
+      "required": "An optional boolean that requires a non-empty value if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "step": "Controls which time components are displayed in the widget.",
+      "format": "Controls whether the hour is displayed in 12-hour or 24-hour format.",
+      "width": "The width of the time input widget.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.time_input(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.time_input[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.time_input(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.time_input[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "toggle": {
+    "signature": "toggle(label, value=False, key=None, help=None, on_change='rerun', args=None, kwargs=None, *, disabled=False, label_visibility='visible', width='content', wrap=None, bind=None, persist_state=None)",
+    "description": "Display a toggle widget.",
+    "returns": "bool",
+    "parameters": {
+      "label": "A short label explaining to the user what this toggle is for.",
+      "value": "Preselect the toggle when it first renders.",
+      "key": "An optional string or integer to use as the unique key for the widget.",
+      "help": "A tooltip that gets displayed next to the widget label.",
+      "on_change": "How the toggle should respond to value changes.",
+      "args": "An optional list or tuple of args to pass to the callback.",
+      "kwargs": "An optional dict of kwargs to pass to the callback.",
+      "disabled": "An optional boolean that disables the toggle if set to True.",
+      "label_visibility": "The visibility of the label.",
+      "width": "The width of the toggle widget.",
+      "wrap": "Whether the toggle label can wrap onto multiple lines.",
+      "bind": "Binding mode for syncing the widget's value with a URL query parameter.",
+      "persist_state": "How long to preserve the widget's value when it isn't rendered."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.toggle(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nat.toggle[0].set_value(True).run()\nassert not at.exception\nprint(at.toggle[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.toggle(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nat.toggle[0].set_value(True).run()\nassert not at.exception\nprint(at.toggle[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,783 @@
+{
+  "polynomial.hermite.Hermite": {
+    "signature": "polynomial.hermite.Hermite(coef, domain=None, window=None, symbol='x')",
+    "description": "A Hermite series class.",
+    "parameters": {
+      "coef": "Hermite coefficients in order of increasing degree, i.e., (1, 2, 3) gives 1*H_0(x) + 2*H_1(x) + 3*H_2(x) when domain and window are equal, which is the default.",
+      "domain": "Domain to use. The interval [domain[0], domain[1]] is mapped to the interval [window[0], window[1]] by shifting and scaling. The default value is [-1., 1.].",
+      "window": "Window, see domain for its use. The default value is [-1., 1.].",
+      "symbol": "Symbol used to represent the independent variable in string representations of the polynomial expression, e.g. for printing. The symbol must be a valid Python identifier. Default value is 'x'."
+    },
+    "returns": "polynomial.hermite.Hermite",
+    "note": "The Hermite class provides the standard Python numerical methods '+', '-', '*', '//', '%', 'divmod', '', and '()' as well as the attributes and methods listed below.",
+    "resultType": "numpy.polynomial.hermite.Hermite",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.Hermite([1, 2, 3]))",
+    "output": "1.0 + 2.0 H_1(x) + 3.0 H_2(x)",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.Hermite({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.herm2poly": {
+    "signature": "polynomial.hermite.herm2poly(c)",
+    "description": "Convert a Hermite series to a polynomial.",
+    "parameters": {
+      "c": "1-D array containing the Hermite series coefficients, ordered from lowest order term to highest."
+    },
+    "returns": "ndarray",
+    "note": "Convert an array representing the coefficients of a Hermite series, ordered from lowest degree to highest, to an array of the coefficients of the equivalent polynomial (relative to the \"standard\" basis) ordered from lowest to highest…",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.herm2poly([1, 2, 3]))",
+    "output": "[-5.  4. 12.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.herm2poly({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermadd": {
+    "signature": "polynomial.hermite.hermadd(c1, c2)",
+    "description": "Add one Hermite series to another.",
+    "parameters": {
+      "c1": "1-D arrays of Hermite series coefficients ordered from low to high.",
+      "c2": "1-D arrays of Hermite series coefficients ordered from low to high."
+    },
+    "returns": "ndarray",
+    "note": "Returns the sum of two Hermite series c1 + c2. The arguments are sequences of coefficients ordered from lowest order term to highest, i.e., [1,2,3] represents the series P_0 + 2*P_1 + 3*P_2.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermadd([1, 2, 3], [3, 2, 1]))",
+    "output": "[4. 4. 4.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermadd({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermcompanion": {
+    "signature": "polynomial.hermite.hermcompanion(c)",
+    "description": "Return the scaled companion matrix of c.",
+    "parameters": {
+      "c": "1-D array of Hermite series coefficients ordered from low to high degree."
+    },
+    "returns": "ndarray",
+    "note": "The basis polynomials are scaled so that the companion matrix is symmetric when c is a Hermite basis polynomial.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermcompanion([1, 2, 3]))",
+    "output": "[[ 0.          0.58925565]\n [ 0.70710678 -0.33333333]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermcompanion({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermder": {
+    "signature": "polynomial.hermite.hermder(c, m=1, scl=1, axis=0)",
+    "description": "Differentiate a Hermite series.",
+    "parameters": {
+      "c": "Array of Hermite series coefficients. If c is multidimensional the different axis correspond to different variables with the degree in each axis given by the corresponding index.",
+      "m": "Number of derivatives taken, must be non-negative. (Default: 1)",
+      "scl": "Each differentiation is multiplied by scl. The end result is multiplication by sclm. This is for use in a linear change of variable. (Default: 1)",
+      "axis": "Axis over which the derivative is taken. (Default: 0)."
+    },
+    "returns": "ndarray",
+    "note": "In general, the result of differentiating a Hermite series does not resemble the same operation on a power series. Thus the result of this function may be \"unintuitive,\" albeit correct; see Examples section below.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermder([1, 2, 3]))",
+    "output": "[ 4. 12.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermder({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermdiv": {
+    "signature": "polynomial.hermite.hermdiv(c1, c2)",
+    "description": "Divide one Hermite series by another.",
+    "parameters": {
+      "c1": "1-D arrays of Hermite series coefficients ordered from low to high.",
+      "c2": "1-D arrays of Hermite series coefficients ordered from low to high."
+    },
+    "returns": "ndarrays",
+    "note": "Returns the quotient-with-remainder of two Hermite series c1 / c2. The arguments are sequences of coefficients from lowest order \"term\" to highest, e.g., [1,2,3] represents the series P_0 + 2*P_1 + 3*P_2.",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermdiv([1, 2, 3], [3, 2, 1]))",
+    "output": "(array([3.]), array([-8., -4.]))",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermdiv({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermfit": {
+    "signature": "polynomial.hermite.hermfit(x, y, deg, rcond=None, full=False, w=None)",
+    "description": "Least squares fit of Hermite series to data.",
+    "parameters": {
+      "x": "x-coordinates of the M sample points (x[i], y[i]).",
+      "y": "y-coordinates of the sample points. Several data sets of sample points sharing the same x-coordinates can be fitted at once by passing in a 2D-array that contains one dataset per column.",
+      "deg": "Degree(s) of the fitting polynomials.",
+      "rcond": "Relative condition number of the fit.",
+      "full": "Switch determining nature of return value. When it is False (the default) just the coefficients are returned, when True diagnostic information from the singular value decomposition is also returned.",
+      "w": "Weights."
+    },
+    "returns": "ndarray, shape (M,) or (M, K)",
+    "note": "where n is deg.",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermfit([1, 2, 3], [3, 2, 1], 1))",
+    "output": "[ 4.  -0.5]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermfit({{values}}, {{other}}, 1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermfromroots": {
+    "signature": "polynomial.hermite.hermfromroots(roots)",
+    "description": "Generate a Hermite series with given roots.",
+    "parameters": {
+      "roots": "Sequence containing the roots."
+    },
+    "returns": "ndarray",
+    "note": "The coefficient of the last term is not generally 1 for monic polynomials in Hermite form.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermfromroots([1, 2, 3]))",
+    "output": "[-9.     6.25  -1.5    0.125]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermfromroots({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermgauss": {
+    "signature": "polynomial.hermite.hermgauss(deg)",
+    "description": "Gauss-Hermite quadrature.",
+    "parameters": {
+      "deg": "Number of sample points and weights. It must be >= 1."
+    },
+    "returns": "ndarray",
+    "note": "where c is a constant independent of k and x_k is the k'th root of H_n, and then scaling the results to get the right value when integrating 1.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermgauss(4))",
+    "output": "(array([-1.65068012, -0.52464762,  0.52464762,  1.65068012]), array([0.08131284, 0.80491409, 0.80491409, 0.08131284]))"
+  },
+  "polynomial.hermite.hermgrid2d": {
+    "signature": "polynomial.hermite.hermgrid2d(x, y, c)",
+    "description": "Evaluate a 2-D Hermite series on the Cartesian product of x and y.",
+    "parameters": {
+      "x": "The two dimensional series is evaluated at the points in the Cartesian product of x and y.",
+      "y": "The two dimensional series is evaluated at the points in the Cartesian product of x and y.",
+      "c": "Array of coefficients ordered so that the coefficients for terms of degree i,j are contained in c[i,j]. If c has dimension greater than two the remaining indices enumerate multiple sets of coefficients."
+    },
+    "returns": "ndarray, compatible object",
+    "note": "where the points (a, b) consist of all pairs formed by taking a from x and b from y. The resulting points form a grid with x in the first dimension and y in the second.",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermgrid2d([1, 2, 3], [1, 2, 3], np.ones((2,)*2)))",
+    "output": "[[ 9. 15. 21.]\n [15. 25. 35.]\n [21. 35. 49.]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermgrid2d({{values}}, {{values}}, np.ones((2,)*2)))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermgrid3d": {
+    "signature": "polynomial.hermite.hermgrid3d(x, y, z, c)",
+    "description": "Evaluate a 3-D Hermite series on the Cartesian product of x, y, and z.",
+    "parameters": {
+      "x": "The three dimensional series is evaluated at the points in the Cartesian product of x, y, and z.",
+      "y": "The three dimensional series is evaluated at the points in the Cartesian product of x, y, and z.",
+      "z": "The three dimensional series is evaluated at the points in the Cartesian product of x, y, and z.",
+      "c": "Array of coefficients ordered so that the coefficients for terms of degree i,j are contained in c[i,j]. If c has dimension greater than two the remaining indices enumerate multiple sets of coefficients."
+    },
+    "returns": "ndarray, compatible object",
+    "note": "where the points (a, b, c) consist of all triples formed by taking a from x, b from y, and c from z. The resulting points form a grid with x in the first dimension, y in the second, and z in the third.",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermgrid3d([1, 2, 3], [1, 2, 3], [1, 2, 3], np.ones((2,)*3)))",
+    "output": "[[[ 27.  45.  63.]\n  [ 45.  75. 105.]\n  [ 63. 105. 147.]]\n\n [[ 45.  75. 105.]\n  [ 75. 125. 175.]\n  [105. 175. 245.]]\n\n [[ 63. 105. 147.]\n  [105. 175. 245.]\n  [147. 245. 343.]]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermgrid3d({{values}}, {{values}}, {{values}}, np.ones((2,)*3)))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermint": {
+    "signature": "polynomial.hermite.hermint(c, m=1, k=, lbnd=0, scl=1, axis=0)",
+    "description": "Integrate a Hermite series.",
+    "parameters": {
+      "c": "Array of Hermite series coefficients. If c is multidimensional the different axis correspond to different variables with the degree in each axis given by the corresponding index.",
+      "m": "Order of integration, must be positive. (Default: 1)",
+      "k": "Integration constant(s).",
+      "lbnd": "The lower bound of the integral. (Default: 0)",
+      "scl": "Following each integration the result is *multiplied* by scl before the integration constant is added. (Default: 1)",
+      "axis": "Axis over which the integral is taken. (Default: 0)."
+    },
+    "returns": "ndarray",
+    "note": "Also note that, in general, the result of integrating a C-series needs to be \"reprojected\" onto the C-series basis set.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermint([1, 2, 3]))",
+    "output": "[1.  0.5 0.5 0.5]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermint({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermline": {
+    "signature": "polynomial.hermite.hermline(off, scl)",
+    "description": "Hermite series whose graph is a straight line.",
+    "parameters": {
+      "off": "The specified line is given by off + scl*x.",
+      "scl": "The specified line is given by off + scl*x."
+    },
+    "returns": "ndarray",
+    "note": "NumPy polynomial series use coefficients in increasing order of degree.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermline(1, 2))",
+    "output": "[1. 1.]"
+  },
+  "polynomial.hermite.hermmul": {
+    "signature": "polynomial.hermite.hermmul(c1, c2)",
+    "description": "Multiply one Hermite series by another.",
+    "parameters": {
+      "c1": "1-D arrays of Hermite series coefficients ordered from low to high.",
+      "c2": "1-D arrays of Hermite series coefficients ordered from low to high."
+    },
+    "returns": "ndarray",
+    "note": "Returns the product of two Hermite series c1 * c2. The arguments are sequences of coefficients, from lowest order \"term\" to highest, e.g., [1,2,3] represents the series P_0 + 2*P_1 + 3*P_2.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermmul([1, 2, 3], [3, 2, 1]))",
+    "output": "[35. 40. 38.  8.  3.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermmul({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermmulx": {
+    "signature": "polynomial.hermite.hermmulx(c)",
+    "description": "Multiply a Hermite series by x.",
+    "parameters": {
+      "c": "1-D array of Hermite series coefficients ordered from low to high."
+    },
+    "returns": "ndarray",
+    "note": "Multiply the Hermite series c by x, where x is the independent variable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermmulx([1, 2, 3]))",
+    "output": "[2.  6.5 1.  1.5]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermmulx({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermpow": {
+    "signature": "polynomial.hermite.hermpow(c, pow, maxpower=16)",
+    "description": "Raise a Hermite series to a power.",
+    "parameters": {
+      "c": "1-D array of Hermite series coefficients ordered from low to high.",
+      "pow": "Power to which the series will be raised",
+      "maxpower": "Maximum power allowed. This is mainly to limit growth of the series to unmanageable size. Default is 16"
+    },
+    "returns": "ndarray",
+    "note": "NumPy polynomial series use coefficients in increasing order of degree.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermpow([1, 2, 3], 2))",
+    "output": "[81. 52. 82. 12.  9.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermpow({{values}}, 2))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermroots": {
+    "signature": "polynomial.hermite.hermroots(c)",
+    "description": "Compute the roots of a Hermite series.",
+    "parameters": {
+      "c": "1-D array of coefficients."
+    },
+    "returns": "ndarray",
+    "note": "The Hermite series basis polynomials aren't powers of x so the results of this function may seem unintuitive.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermroots([1, 2, 3]))",
+    "output": "[-0.83333333  0.5       ]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermroots({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermsub": {
+    "signature": "polynomial.hermite.hermsub(c1, c2)",
+    "description": "Subtract one Hermite series from another.",
+    "parameters": {
+      "c1": "1-D arrays of Hermite series coefficients ordered from low to high.",
+      "c2": "1-D arrays of Hermite series coefficients ordered from low to high."
+    },
+    "returns": "ndarray",
+    "note": "Returns the difference of two Hermite series c1 - c2. The sequences of coefficients are from lowest order term to highest, i.e., [1,2,3] represents the series P_0 + 2*P_1 + 3*P_2.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermsub([1, 2, 3], [3, 2, 1]))",
+    "output": "[-2.  0.  2.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermsub({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermtrim": {
+    "signature": "polynomial.hermite.hermtrim(c, tol=0)",
+    "description": "Remove \"small\" \"trailing\" coefficients from a polynomial.",
+    "parameters": {
+      "c": "1-d array of coefficients, ordered from lowest order to highest.",
+      "tol": "Trailing (i.e., highest order) elements with absolute value less than or equal to tol (default value is zero) are removed."
+    },
+    "returns": "ndarray",
+    "note": "NumPy polynomial series use coefficients in increasing order of degree.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermtrim([1, 2, 3]))",
+    "output": "[1. 2. 3.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermtrim({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermval": {
+    "signature": "polynomial.hermite.hermval(x, c, tensor=True)",
+    "description": "Evaluate a Hermite series at points x.",
+    "parameters": {
+      "x": "If x is a list or tuple, it is converted to an ndarray, otherwise it is left unchanged and treated as a scalar.",
+      "c": "Array of coefficients ordered so that the coefficients for terms of degree n are contained in c[n].",
+      "tensor": "If True, the shape of the coefficient array is extended with ones on the right, one for each dimension of x."
+    },
+    "returns": "ndarray, algebra_like",
+    "note": "The parameter x is converted to an array only if it is a tuple or a list, otherwise it is treated as a scalar.",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermval(2, [1, 2, 3]))",
+    "output": "51.0",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermval(2, {{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermval2d": {
+    "signature": "polynomial.hermite.hermval2d(x, y, c)",
+    "description": "Evaluate a 2-D Hermite series at points (x, y).",
+    "parameters": {
+      "x": "The two dimensional series is evaluated at the points (x, y), where x and y must have the same shape.",
+      "y": "The two dimensional series is evaluated at the points (x, y), where x and y must have the same shape.",
+      "c": "Array of coefficients ordered so that the coefficient of the term of multi-degree i,j is contained in c[i,j]. If c has dimension greater than two the remaining indices enumerate multiple sets of coefficients."
+    },
+    "returns": "ndarray, compatible object",
+    "note": "If c is a 1-D array a one is implicitly appended to its shape to make it 2-D. The shape of the result will be c.shape[2:] + x.shape.",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermval2d([1, 2, 3], [1, 2, 3], np.ones((2,)*2)))",
+    "output": "[ 9. 25. 49.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermval2d({{values}}, {{values}}, np.ones((2,)*2)))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermval3d": {
+    "signature": "polynomial.hermite.hermval3d(x, y, z, c)",
+    "description": "Evaluate a 3-D Hermite series at points (x, y, z).",
+    "parameters": {
+      "x": "The three dimensional series is evaluated at the points (x, y, z), where x, y, and z must have the same shape.",
+      "y": "The three dimensional series is evaluated at the points (x, y, z), where x, y, and z must have the same shape.",
+      "z": "The three dimensional series is evaluated at the points (x, y, z), where x, y, and z must have the same shape.",
+      "c": "Array of coefficients ordered so that the coefficient of the term of multi-degree i,j,k is contained in c[i,j,k]. If c has dimension greater than 3 the remaining indices enumerate multiple sets of coefficients."
+    },
+    "returns": "ndarray, compatible object",
+    "note": "If c has fewer than 3 dimensions, ones are implicitly appended to its shape to make it 3-D. The shape of the result will be c.shape[3:] + x.shape.",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermval3d([1, 2, 3], [1, 2, 3], [1, 2, 3], np.ones((2,)*3)))",
+    "output": "[ 27. 125. 343.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermval3d({{values}}, {{values}}, {{values}}, np.ones((2,)*3)))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermvalnd": {
+    "signature": "polynomial.hermite.hermvalnd(pts, c)",
+    "description": "Evaluate an N-D Hermite series at points.",
+    "parameters": {
+      "pts": "The N-dimensional series is evaluated at the points (x_1, x_2, ..., x_n) provided in the pts iterable, where all elements must have the same shape.",
+      "c": "Array of coefficients ordered so that the coefficient of the term of multi-degree i,j,k,... is contained in c[i,j,k,...]. If c has dimension greater than N, the remaining indices enumerate multiple sets of coefficients."
+    },
+    "returns": "ndarray, compatible object",
+    "note": "If c has fewer than N dimensions, ones are implicitly appended to its shape to make it N-D. The shape of the result will be c.shape[N:] + pts[0].shape.",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermvalnd([1, 2], np.ones((2, 2))))",
+    "output": "15.0"
+  },
+  "polynomial.hermite.hermvander": {
+    "signature": "polynomial.hermite.hermvander(x, deg)",
+    "description": "Pseudo-Vandermonde matrix of given degree.",
+    "parameters": {
+      "x": "Array of points. The dtype is converted to float64 or complex128 depending on whether any of the elements are complex. If x is scalar it is converted to a 1-D array.",
+      "deg": "Degree of the resulting matrix."
+    },
+    "returns": "ndarray",
+    "note": "where 0 <= i <= deg. The leading indices of V index the elements of x and the last index is the degree of the Hermite polynomial.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermvander([1, 2, 3], 2))",
+    "output": "[[ 1.  2.  2.]\n [ 1.  4. 14.]\n [ 1.  6. 34.]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermvander({{values}}, 2))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermvander2d": {
+    "signature": "polynomial.hermite.hermvander2d(x, y, deg)",
+    "description": "Pseudo-Vandermonde matrix of given degrees.",
+    "parameters": {
+      "x": "Arrays of point coordinates, all of the same shape. The dtypes will be converted to either float64 or complex128 depending on whether any of the elements are complex. Scalars are converted to 1-D arrays.",
+      "y": "Arrays of point coordinates, all of the same shape. The dtypes will be converted to either float64 or complex128 depending on whether any of the elements are complex. Scalars are converted to 1-D arrays.",
+      "deg": "List of maximum degrees of the form [x_deg, y_deg]."
+    },
+    "returns": "ndarray",
+    "note": "where 0 <= i <= deg[0] and 0 <= j <= deg[1]. The leading indices of V index the points (x, y) and the last index encodes the degrees of the Hermite polynomials.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermvander2d([1, 2, 3], [1, 2, 3], [1]*2))",
+    "output": "[[ 1.  2.  2.  4.]\n [ 1.  4.  4. 16.]\n [ 1.  6.  6. 36.]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermvander2d({{values}}, {{values}}, [1]*2))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermvander3d": {
+    "signature": "polynomial.hermite.hermvander3d(x, y, z, deg)",
+    "description": "Pseudo-Vandermonde matrix of given degrees.",
+    "parameters": {
+      "x": "Arrays of point coordinates, all of the same shape. The dtypes will be converted to either float64 or complex128 depending on whether any of the elements are complex. Scalars are converted to 1-D arrays.",
+      "y": "Arrays of point coordinates, all of the same shape. The dtypes will be converted to either float64 or complex128 depending on whether any of the elements are complex. Scalars are converted to 1-D arrays.",
+      "z": "Arrays of point coordinates, all of the same shape. The dtypes will be converted to either float64 or complex128 depending on whether any of the elements are complex. Scalars are converted to 1-D arrays.",
+      "deg": "List of maximum degrees of the form [x_deg, y_deg, z_deg]."
+    },
+    "returns": "ndarray",
+    "note": "where 0 <= i <= l, 0 <= j <= m, and 0 <= j <= n. The leading indices of V index the points (x, y, z) and the last index encodes the degrees of the Hermite polynomials.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermvander3d([1, 2, 3], [1, 2, 3], [1, 2, 3], [1]*3))",
+    "output": "[[  1.   2.   2.   4.   2.   4.   4.   8.]\n [  1.   4.   4.  16.   4.  16.  16.  64.]\n [  1.   6.   6.  36.   6.  36.  36. 216.]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.hermvander3d({{values}}, {{values}}, {{values}}, [1]*3))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.hermite.hermweight": {
+    "signature": "polynomial.hermite.hermweight(x)",
+    "description": "Weight function of the Hermite polynomials.",
+    "parameters": {
+      "x": "Values at which the weight function will be computed."
+    },
+    "returns": "ndarray",
+    "note": "NumPy polynomial series use coefficients in increasing order of degree.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.hermweight(np.array([0.2, 0.4])))",
+    "output": "[0.96078944 0.85214379]"
+  },
+  "polynomial.hermite.poly2herm": {
+    "signature": "polynomial.hermite.poly2herm(pol)",
+    "description": "Convert a polynomial to a Hermite series.",
+    "parameters": {
+      "pol": "1-D array containing the polynomial coefficients"
+    },
+    "returns": "ndarray",
+    "note": "Convert an array representing the coefficients of a polynomial (relative to the \"standard\" basis) ordered from lowest degree to highest, to an array of the coefficients of the equivalent Hermite series, ordered from lowest to highest…",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.hermite.poly2herm([1, 2, 3]))",
+    "output": "[2.5  1.   0.75]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.hermite.poly2herm({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  }
+}

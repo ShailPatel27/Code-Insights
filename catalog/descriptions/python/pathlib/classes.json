@@ -1,0 +1,124 @@
+{
+  "PurePath": {
+    "signature": "PurePath(*pathsegments)",
+    "description": "Builds a pure path using native rules.",
+    "returns": "PurePath",
+    "note": "Pure paths manipulate names without accessing the file system.",
+    "example": "import pathlib\nprint(pathlib.PurePath(\"src/data.tar.gz\").name)",
+    "parameters": {
+      "pathsegments": "Strings or path-like components. An absolute component can reset the preceding path."
+    },
+    "resultType": "pathlib.PurePath",
+    "playground": {
+      "template": "import pathlib\nprint(pathlib.PurePath({{path}}).name)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "PurePosixPath": {
+    "signature": "PurePosixPath(*pathsegments)",
+    "description": "Builds a pure path using POSIX rules.",
+    "returns": "PurePosixPath",
+    "note": "Pure paths manipulate names without accessing the file system.",
+    "example": "import pathlib\nprint(pathlib.PurePosixPath(\"src/data.tar.gz\").name)",
+    "parameters": {
+      "pathsegments": "Strings or path-like components. An absolute component can reset the preceding path."
+    },
+    "resultType": "pathlib.PurePosixPath",
+    "playground": {
+      "template": "import pathlib\nprint(pathlib.PurePosixPath({{path}}).name)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    },
+    "bases": [
+      "pathlib.PurePath"
+    ]
+  },
+  "PureWindowsPath": {
+    "signature": "PureWindowsPath(*pathsegments)",
+    "description": "Builds a pure path using Windows rules.",
+    "returns": "PureWindowsPath",
+    "note": "Pure paths manipulate names without accessing the file system.",
+    "example": "import pathlib\nprint(pathlib.PureWindowsPath(\"src/data.tar.gz\").name)",
+    "parameters": {
+      "pathsegments": "Strings or path-like components. An absolute component can reset the preceding path."
+    },
+    "resultType": "pathlib.PureWindowsPath",
+    "playground": {
+      "template": "import pathlib\nprint(pathlib.PureWindowsPath({{path}}).name)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    },
+    "bases": [
+      "pathlib.PurePath"
+    ]
+  },
+  "PosixPath": {
+    "signature": "PosixPath(*pathsegments)",
+    "description": "Builds a filesystem path using POSIX rules.",
+    "returns": "PosixPath",
+    "note": "Construction alone does not create a file or directory. This concrete flavor requires a compatible operating system.",
+    "example": "import pathlib\nimport os\nif os.name == \"posix\":\n    print(pathlib.PosixPath(\"src/data.tar.gz\").name)\nelse:\n    print(\"Use PurePosixPath for this path style here.\")",
+    "parameters": {
+      "pathsegments": "Strings or path-like components. An absolute component can reset the preceding path."
+    },
+    "resultType": "pathlib.PosixPath",
+    "playground": {
+      "template": "import pathlib\nimport os\nif os.name == \"posix\":\n    print(pathlib.PosixPath({{path}}).name)\nelse:\n    print(\"Use PurePosixPath for this path style here.\")",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    },
+    "bases": [
+      "pathlib.Path"
+    ]
+  },
+  "WindowsPath": {
+    "signature": "WindowsPath(*pathsegments)",
+    "description": "Builds a filesystem path using Windows rules.",
+    "returns": "WindowsPath",
+    "note": "Construction alone does not create a file or directory. This concrete flavor requires a compatible operating system.",
+    "example": "import pathlib\nimport os\nif os.name == \"nt\":\n    print(pathlib.WindowsPath(\"src/data.tar.gz\").name)\nelse:\n    print(\"Use PureWindowsPath for this path style here.\")",
+    "parameters": {
+      "pathsegments": "Strings or path-like components. An absolute component can reset the preceding path."
+    },
+    "resultType": "pathlib.WindowsPath",
+    "playground": {
+      "template": "import pathlib\nimport os\nif os.name == \"nt\":\n    print(pathlib.WindowsPath({{path}}).name)\nelse:\n    print(\"Use PureWindowsPath for this path style here.\")",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    },
+    "bases": [
+      "pathlib.Path"
+    ]
+  }
+}

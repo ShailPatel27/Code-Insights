@@ -1,0 +1,232 @@
+{
+  "authentication.AuthCredentials": {
+    "signature": "AuthCredentials(scopes=None)",
+    "description": "Hold the authorization scopes granted to the current user.",
+    "returns": "AuthCredentials",
+    "parameters": {
+      "scopes": "Scopes (Sequence[str] | None)."
+    },
+    "resultType": "starlette.authentication.AuthCredentials",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.authentication import AuthCredentials\nprint(AuthCredentials([\"Ada\"]).scopes)",
+    "playground": {
+      "template": "from starlette.authentication import AuthCredentials\nprint(AuthCredentials([{{text}}]).scopes)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "authentication.AuthenticationBackend": {
+    "signature": "AuthenticationBackend()",
+    "description": "Define how an incoming connection is authenticated.",
+    "returns": "AuthenticationBackend",
+    "parameters": {},
+    "resultType": "starlette.authentication.AuthenticationBackend",
+    "note": "This preview reads the installed documentation without invoking AuthenticationBackend.",
+    "example": "from starlette.authentication import AuthenticationBackend\nprint(getattr(AuthenticationBackend, \"__doc__\", None) or \"AuthenticationBackend\")",
+    "inspection": true
+  },
+  "authentication.AuthenticationBackend.authenticate": {
+    "signature": "AuthenticationBackend.authenticate(conn)",
+    "description": "Return credentials and a user for an authenticated connection.",
+    "returns": "tuple[AuthCredentials, BaseUser] | None",
+    "parameters": {
+      "conn": "Conn (HTTPConnection)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from starlette.authentication import AuthenticationBackend\nprint(getattr(AuthenticationBackend.authenticate, \"__doc__\", None) or \"AuthenticationBackend.authenticate\")",
+    "inspection": true
+  },
+  "authentication.AuthenticationError": {
+    "signature": "AuthenticationError()",
+    "description": "Report an authentication failure to the middleware.",
+    "returns": "AuthenticationError",
+    "parameters": {},
+    "resultType": "starlette.authentication.AuthenticationError",
+    "note": "This preview reads the installed documentation without invoking AuthenticationError.",
+    "example": "from starlette.authentication import AuthenticationError\nprint(getattr(AuthenticationError, \"__doc__\", None) or \"AuthenticationError\")",
+    "inspection": true
+  },
+  "authentication.BaseUser": {
+    "signature": "BaseUser()",
+    "description": "Define the user interface exposed by authentication middleware.",
+    "returns": "BaseUser",
+    "parameters": {},
+    "resultType": "starlette.authentication.BaseUser",
+    "note": "This preview reads the installed documentation without invoking BaseUser.",
+    "example": "from starlette.authentication import BaseUser\nprint(getattr(BaseUser, \"__doc__\", None) or \"BaseUser\")",
+    "inspection": true
+  },
+  "authentication.BaseUser.display_name": {
+    "signature": "BaseUser.display_name",
+    "description": "Return a human-readable user name.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.authentication import BaseUser\nprint(getattr(BaseUser.display_name, \"__doc__\", None) or \"BaseUser.display_name\")",
+    "inspection": true
+  },
+  "authentication.BaseUser.identity": {
+    "signature": "BaseUser.identity",
+    "description": "Return the user identifier when the backend provides one.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.authentication import BaseUser\nprint(getattr(BaseUser.identity, \"__doc__\", None) or \"BaseUser.identity\")",
+    "inspection": true
+  },
+  "authentication.BaseUser.is_authenticated": {
+    "signature": "BaseUser.is_authenticated",
+    "description": "Check whether this user represents an authenticated identity.",
+    "returns": "bool",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.authentication import BaseUser\nprint(getattr(BaseUser.is_authenticated, \"__doc__\", None) or \"BaseUser.is_authenticated\")",
+    "inspection": true
+  },
+  "authentication.SimpleUser": {
+    "signature": "SimpleUser(username)",
+    "description": "Represent an authenticated user by username.",
+    "returns": "SimpleUser",
+    "parameters": {
+      "username": "Username (str)."
+    },
+    "resultType": "starlette.authentication.SimpleUser",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.authentication import SimpleUser\nprint(SimpleUser(\"Ada\").display_name)",
+    "playground": {
+      "template": "from starlette.authentication import SimpleUser\nprint(SimpleUser({{text}}).display_name)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "authentication.SimpleUser.display_name": {
+    "signature": "SimpleUser.display_name",
+    "description": "Return a human-readable user name.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.authentication import SimpleUser\nprint(SimpleUser(\"Ada\").display_name)",
+    "playground": {
+      "template": "from starlette.authentication import SimpleUser\nprint(SimpleUser({{text}}).display_name)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "authentication.SimpleUser.identity": {
+    "signature": "SimpleUser.identity",
+    "description": "Return the user identifier when the backend provides one.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.authentication import SimpleUser\nprint(getattr(SimpleUser.identity, \"__doc__\", None) or \"SimpleUser.identity\")",
+    "inspection": true
+  },
+  "authentication.SimpleUser.is_authenticated": {
+    "signature": "SimpleUser.is_authenticated",
+    "description": "Check whether this user represents an authenticated identity.",
+    "returns": "bool",
+    "parameters": {},
+    "attribute": true,
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.authentication import SimpleUser\nprint(SimpleUser(\"Ada\").is_authenticated)",
+    "playground": {
+      "template": "from starlette.authentication import SimpleUser\nprint(SimpleUser({{text}}).is_authenticated)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "authentication.UnauthenticatedUser": {
+    "signature": "UnauthenticatedUser()",
+    "description": "Represent a connection without an authenticated user.",
+    "returns": "UnauthenticatedUser",
+    "parameters": {},
+    "resultType": "starlette.authentication.UnauthenticatedUser",
+    "note": "This preview reads the installed documentation without invoking UnauthenticatedUser.",
+    "example": "from starlette.authentication import UnauthenticatedUser\nprint(getattr(UnauthenticatedUser, \"__doc__\", None) or \"UnauthenticatedUser\")",
+    "inspection": true
+  },
+  "authentication.UnauthenticatedUser.display_name": {
+    "signature": "UnauthenticatedUser.display_name",
+    "description": "Return a human-readable user name.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.authentication import UnauthenticatedUser\nprint(getattr(UnauthenticatedUser.display_name, \"__doc__\", None) or \"UnauthenticatedUser.display_name\")",
+    "inspection": true
+  },
+  "authentication.UnauthenticatedUser.identity": {
+    "signature": "UnauthenticatedUser.identity",
+    "description": "Return the user identifier when the backend provides one.",
+    "returns": "str",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.authentication import UnauthenticatedUser\nprint(getattr(UnauthenticatedUser.identity, \"__doc__\", None) or \"UnauthenticatedUser.identity\")",
+    "inspection": true
+  },
+  "authentication.UnauthenticatedUser.is_authenticated": {
+    "signature": "UnauthenticatedUser.is_authenticated",
+    "description": "Check whether this user represents an authenticated identity.",
+    "returns": "bool",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.authentication import UnauthenticatedUser\nprint(getattr(UnauthenticatedUser.is_authenticated, \"__doc__\", None) or \"UnauthenticatedUser.is_authenticated\")",
+    "inspection": true
+  },
+  "authentication.has_required_scope": {
+    "signature": "has_required_scope(conn, scopes)",
+    "description": "Has required scope for starlette.authentication.",
+    "returns": "bool",
+    "parameters": {
+      "conn": "Conn (HTTPConnection).",
+      "scopes": "Scopes (Sequence[str])."
+    },
+    "note": "This preview reads the installed documentation without invoking has_required_scope.",
+    "example": "from starlette.authentication import has_required_scope\nprint(getattr(has_required_scope, \"__doc__\", None) or \"has_required_scope\")",
+    "inspection": true
+  },
+  "authentication.requires": {
+    "signature": "requires(scopes, status_code=403, redirect=None)",
+    "description": "Restrict an endpoint to users with the specified authentication scopes.",
+    "returns": "Callable[[Callable[_P, Any]], Callable[_P, Any]]",
+    "parameters": {
+      "scopes": "Scopes (str | Sequence[str]).",
+      "status_code": "Numeric HTTP response status.",
+      "redirect": "Redirect (str | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking requires.",
+    "example": "from starlette.authentication import requires\nprint(getattr(requires, \"__doc__\", None) or \"requires\")",
+    "inspection": true
+  }
+}

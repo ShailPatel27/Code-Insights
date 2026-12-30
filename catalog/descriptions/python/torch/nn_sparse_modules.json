@@ -1,0 +1,178 @@
+{
+  "nn.modules.sparse.Embedding": {
+    "signature": "nn.modules.sparse.Embedding(num_embeddings, embedding_dim, padding_idx=None, max_norm=None, norm_type=2.0, scale_grad_by_freq=False, sparse=False, _weight=None, _freeze=False, device=None, dtype=None)",
+    "description": "A simple lookup table that stores embeddings of a fixed dictionary and size.",
+    "parameters": {
+      "num_embeddings": "size of the dictionary of embeddings",
+      "embedding_dim": "the size of each embedding vector",
+      "padding_idx": "If specified, the entries at padding_idx do not contribute to the gradient; therefore, the embedding vector at padding_idx is not updated during training, i.e.",
+      "max_norm": "If given, each embedding vector with norm larger than max_norm is renormalized to have norm max_norm.",
+      "norm_type": "The p of the p-norm to compute for the max_norm option. Default 2.",
+      "scale_grad_by_freq": "If given, this will scale gradients by the inverse of frequency of the words in the mini-batch. Default False.",
+      "sparse": "If True, gradient w.r.t. weight matrix will be a sparse tensor. See Notes for more details regarding sparse gradients.",
+      "_weight": "weight argument for Embedding.",
+      "_freeze": "freeze argument for Embedding.",
+      "device": "Device on which to allocate the tensor.",
+      "dtype": "Element type of the tensor."
+    },
+    "returns": "nn.modules.sparse.Embedding",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.nn.modules.sparse.Embedding",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[1, 2], [3, 4]])\nlayer = torch.nn.modules.sparse.Embedding(8, 3)\nprint(layer(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}})\nlayer = torch.nn.modules.sparse.Embedding(8, 3)\nprint(layer(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.sparse.Embedding.from_pretrained": {
+    "signature": "nn.modules.sparse.Embedding.from_pretrained(embeddings, freeze=True, padding_idx=None, max_norm=None, norm_type=2.0, scale_grad_by_freq=False, sparse=False)",
+    "description": "Create Embedding instance from given 2-dimensional FloatTensor.",
+    "parameters": {
+      "embeddings": "FloatTensor containing weights for the Embedding.",
+      "freeze": "Freeze argument for from_pretrained.",
+      "padding_idx": "Padding idx argument for from_pretrained.",
+      "max_norm": "Max norm argument for from_pretrained.",
+      "norm_type": "Norm type argument for from_pretrained.",
+      "scale_grad_by_freq": "Scale grad by freq argument for from_pretrained.",
+      "sparse": "Sparse argument for from_pretrained."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.nn.modules.sparse\n    print(inspect.getdoc(torch.nn.modules.sparse.Embedding.from_pretrained) or 'nn.modules.sparse.Embedding.from_pretrained(embeddings, freeze=True, padding_idx=None, max_norm=None, norm_type=2.0, scale_grad_by_freq=False, sparse=False)\\nCreate Embedding instance from given 2-dimensional FloatTensor.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.nn.modules.sparse.Embedding.html#torch.nn.modules.sparse.Embedding.from_pretrained')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.nn.modules.sparse.Embedding.html#torch.nn.modules.sparse.Embedding.from_pretrained')",
+    "inspection": true
+  },
+  "nn.modules.sparse.EmbeddingBag": {
+    "signature": "nn.modules.sparse.EmbeddingBag(num_embeddings, embedding_dim, max_norm=None, norm_type=2.0, scale_grad_by_freq=False, mode='mean', sparse=False, _weight=None, include_last_offset=False, padding_idx=None, device=None, dtype=None)",
+    "description": "Compute sums or means of 'bags' of embeddings, without instantiating the intermediate embeddings.",
+    "parameters": {
+      "num_embeddings": "size of the dictionary of embeddings",
+      "embedding_dim": "the size of each embedding vector",
+      "max_norm": "If given, each embedding vector with norm larger than max_norm is renormalized to have norm max_norm.",
+      "norm_type": "The p of the p-norm to compute for the max_norm option. Default 2.",
+      "scale_grad_by_freq": "if given, this will scale gradients by the inverse of frequency of the words in the mini-batch. Default False. Note: this option is not supported when mode=\"max\".",
+      "mode": "\"sum\", \"mean\" or \"max\".",
+      "sparse": "if True, gradient w.r.t. weight matrix will be a sparse tensor. See Notes for more details regarding sparse gradients. Note: this option is not supported when mode=\"max\".",
+      "_weight": "weight argument for EmbeddingBag.",
+      "include_last_offset": "if True, the size of offsets is equal to the number of bags + 1.",
+      "padding_idx": "If specified, the entries at padding_idx do not contribute to the gradient; therefore, the embedding vector at padding_idx is not updated during training, i.e.",
+      "device": "Device on which to allocate the tensor.",
+      "dtype": "Element type of the tensor."
+    },
+    "returns": "nn.modules.sparse.EmbeddingBag",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.nn.modules.sparse.EmbeddingBag",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[1, 2], [3, 4]])\nlayer = torch.nn.modules.sparse.EmbeddingBag(8, 3)\nprint(layer(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}})\nlayer = torch.nn.modules.sparse.EmbeddingBag(8, 3)\nprint(layer(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.sparse.EmbeddingBag.forward": {
+    "signature": "nn.modules.sparse.EmbeddingBag.forward(input, offsets=None, per_sample_weights=None)",
+    "description": "Compute sums or means of 'bags' of embeddings, without instantiating the intermediate embeddings.",
+    "parameters": {
+      "input": "Tensor containing bags of indices into the embedding matrix.",
+      "offsets": "Only used when input is 1D. offsets determines the starting index position of each bag (sequence) in input.",
+      "per_sample_weights": "a tensor of float / double weights, or None to indicate all weights should be taken to be 1."
+    },
+    "returns": "Tensor",
+    "note": "Call the module directly in application code so registered hooks also run.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.tensor([[1, 2], [3, 4]])\nlayer = torch.nn.modules.sparse.EmbeddingBag(8, 3)\nprint(layer.forward(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.tensor({{data}})\nlayer = torch.nn.modules.sparse.EmbeddingBag(8, 3)\nprint(layer.forward(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Integers",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.sparse.EmbeddingBag.from_pretrained": {
+    "signature": "nn.modules.sparse.EmbeddingBag.from_pretrained(embeddings, freeze=True, max_norm=None, norm_type=2.0, scale_grad_by_freq=False, mode='mean', sparse=False, include_last_offset=False, padding_idx=None)",
+    "description": "Create EmbeddingBag instance from given 2-dimensional FloatTensor.",
+    "parameters": {
+      "embeddings": "FloatTensor containing weights for the EmbeddingBag.",
+      "freeze": "Freeze argument for from_pretrained.",
+      "max_norm": "Max norm argument for from_pretrained.",
+      "norm_type": "Norm type argument for from_pretrained.",
+      "scale_grad_by_freq": "Scale grad by freq argument for from_pretrained.",
+      "mode": "Mode argument for from_pretrained.",
+      "sparse": "Sparse argument for from_pretrained.",
+      "include_last_offset": "Include last offset argument for from_pretrained.",
+      "padding_idx": "Padding idx argument for from_pretrained."
+    },
+    "returns": "EmbeddingBag",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.nn.modules.sparse\n    print(inspect.getdoc(torch.nn.modules.sparse.EmbeddingBag.from_pretrained) or \"nn.modules.sparse.EmbeddingBag.from_pretrained(embeddings, freeze=True, max_norm=None, norm_type=2.0, scale_grad_by_freq=False, mode='mean', sparse=False, include_last_offset=False, padding_idx=None)\\nCreate EmbeddingBag instance from given 2-dimensional FloatTensor.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.nn.modules.sparse.EmbeddingBag.html#torch.nn.modules.sparse.EmbeddingBag.from_pretrained\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.nn.modules.sparse.EmbeddingBag.html#torch.nn.modules.sparse.EmbeddingBag.from_pretrained')",
+    "inspection": true
+  }
+}

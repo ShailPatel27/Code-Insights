@@ -67,11 +67,11 @@ async function smoke() {
     if (result.status !== 0) throw Error('VS Code exited with ' + result.status);
   }
   if (process.argv.includes('--upgrade')) {
-    const previous = path.join(root, 'code-insights-0.4.0.vsix');
-    if (!fs.existsSync(previous)) throw Error('The upgrade check needs code-insights-0.4.0.vsix.');
+    const previous = path.join(root, 'code-insights-1.0.0.vsix');
+    if (!fs.existsSync(previous)) throw Error('The upgrade check needs code-insights-1.0.0.vsix.');
     run([cli, ...args, '--install-extension', previous], { ELECTRON_RUN_AS_NODE: '1' });
-    const old = fs.readdirSync(ext).find((name) => name.toLowerCase() === 'lenex.code-insights-0.4.0');
-    if (!old) throw Error('VS Code did not install 0.4.0 before the upgrade.');
+    const old = fs.readdirSync(ext).find((name) => name.toLowerCase() === 'lenex.code-insights-1.0.0');
+    if (!old) throw Error('VS Code did not install 1.0.0 before the upgrade.');
   }
   run([cli, ...args, '--install-extension', vsix], { ELECTRON_RUN_AS_NODE: '1' });
   const receipt = path.join(profile, 'passed.json');

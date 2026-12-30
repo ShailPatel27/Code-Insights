@@ -1,0 +1,255 @@
+{
+  "compat.v1.linalg.diag": {
+    "signature": "compat.v1.linalg.diag(diagonal, name='diag', k=0, num_rows=-1, num_cols=-1, padding_value=0, align='RIGHT_LEFT')",
+    "description": "Returns a batched diagonal tensor with given batched diagonal values.",
+    "returns": "A Tensor. Has the same type as diagonal.",
+    "parameters": {
+      "diagonal": "A Tensor with rank k >= 1.",
+      "name": "A name for the operation (optional).",
+      "k": "Diagonal offset(s).",
+      "num_rows": "The number of rows of the output matrix.",
+      "num_cols": "The number of columns of the output matrix.",
+      "padding_value": "The value to fill the area outside the specified diagonal band with. Default is 0.",
+      "align": "Some diagonals are shorter than max_diag_len and need to be padded."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.linalg.diag(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.linalg.diag(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.linalg.diag_part": {
+    "signature": "compat.v1.linalg.diag_part(input, name='diag_part', k=0, padding_value=0, align='RIGHT_LEFT')",
+    "description": "Returns the batched diagonal part of a batched tensor.",
+    "returns": "A Tensor containing diagonals of input. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor with rank k >= 2.",
+      "name": "A name for the operation (optional).",
+      "k": "Diagonal offset(s).",
+      "padding_value": "The value to fill the area outside the specified diagonal band with. Default is 0.",
+      "align": "Some diagonals are shorter than max_diag_len and need to be padded."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.linalg.diag_part(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.linalg.diag_part(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.linalg.matmul": {
+    "signature": "compat.v1.linalg.matmul(a, b, transpose_a=False, transpose_b=False, adjoint_a=False, adjoint_b=False, a_is_sparse=False, b_is_sparse=False, output_type=None, grad_a=False, grad_b=False, name=None)",
+    "description": "Multiplies matrix a by matrix b, producing a * b.",
+    "returns": "A tf.Tensor of the same type as a and b where each inner-most matrix",
+    "parameters": {
+      "a": "tf.Tensor of type float16, float32, float64, int32, complex64, complex128 and rank > 1.",
+      "b": "tf.Tensor with same type and rank as a.",
+      "transpose_a": "If True, a is transposed before multiplication.",
+      "transpose_b": "If True, b is transposed before multiplication.",
+      "adjoint_a": "If True, a is conjugated and transposed before multiplication.",
+      "adjoint_b": "If True, b is conjugated and transposed before multiplication.",
+      "a_is_sparse": "If True, a is treated as a sparse matrix.",
+      "b_is_sparse": "If True, b is treated as a sparse matrix.",
+      "output_type": "The output datatype if needed.",
+      "grad_a": "Set it to True to hint that Tensor a is for the backward pass.",
+      "grad_b": "Set it to True to hint that Tensor b is for the backward pass.",
+      "name": "Name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.linalg.matmul(x, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.linalg.matmul(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.linalg.matrix_transpose": {
+    "signature": "compat.v1.linalg.matrix_transpose(a, name='matrix_transpose', conjugate=False)",
+    "description": "Transposes last two dimensions of tensor a.",
+    "returns": "A transposed batch matrix Tensor.",
+    "parameters": {
+      "a": "A Tensor with rank >= 2.",
+      "name": "A name for the operation (optional).",
+      "conjugate": "Optional bool. Setting it to True is mathematically equivalent to tf.math.conj(tf.linalg.matrix_transpose(input))."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.linalg.matrix_transpose(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.linalg.matrix_transpose(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.linalg.norm": {
+    "signature": "compat.v1.linalg.norm(tensor, ord='euclidean', axis=None, keepdims=None, name=None, keep_dims=None)",
+    "description": "Computes the norm of vectors, matrices, and tensors. (deprecated arguments)",
+    "returns": "output: A Tensor of the same type as tensor, containing the vector or",
+    "parameters": {
+      "tensor": "Tensor of types float32, float64, complex64, complex128",
+      "ord": "Order of the norm.",
+      "axis": "If axis is None (the default), the input is considered a vector and a single vector norm is computed over the entire set of values in the tensor, i.e.",
+      "keepdims": "If True, the axis indicated in axis are kept with size 1. Otherwise, the dimensions in axis are removed from the output shape.",
+      "name": "The name of the op.",
+      "keep_dims": "Deprecated alias for keepdims."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.linalg.norm(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.linalg.norm(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.linalg.tensor_diag_part": {
+    "signature": "compat.v1.linalg.tensor_diag_part(input, name=None)",
+    "description": "Returns the diagonal part of the tensor.",
+    "returns": "A Tensor containing diagonals of input. Has the same type as input, and",
+    "parameters": {
+      "input": "A Tensor with rank 2k.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.linalg.tensor_diag_part) or 'compat.v1.linalg.tensor_diag_part(input, name=None)\\nReturns the diagonal part of the tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.linalg.trace": {
+    "signature": "compat.v1.linalg.trace(x, name=None)",
+    "description": "Compute the trace of a tensor x.",
+    "returns": "The trace of input tensor.",
+    "parameters": {
+      "x": "tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.linalg.trace(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.linalg.trace(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.linalg.transpose": {
+    "signature": "compat.v1.linalg.transpose(a, name='matrix_transpose', conjugate=False)",
+    "description": "Transposes last two dimensions of tensor a.",
+    "returns": "A transposed batch matrix Tensor.",
+    "parameters": {
+      "a": "A Tensor with rank >= 2.",
+      "name": "A name for the operation (optional).",
+      "conjugate": "Optional bool. Setting it to True is mathematically equivalent to tf.math.conj(tf.linalg.matrix_transpose(input))."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.linalg.transpose(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.linalg.transpose(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

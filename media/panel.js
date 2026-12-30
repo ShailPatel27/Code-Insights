@@ -6,9 +6,11 @@ import DOMPurify from 'dompurify';
 const vscode = acquireVsCodeApi();
 const app = document.querySelector('#app');
 let data;
-let { style = 'simple', general = false } = vscode.getState() || {};
+let { style = 'simple', length: answerLength = 'short', general = false } = vscode.getState() || {};
+if (!['simple', 'complex', 'monkey'].includes(style)) style = 'simple';
+const preferencesState = () => ({ style, length: answerLength, general });
 function post(action, value) {
-  vscode.postMessage({ action, value, style, general });
+  vscode.postMessage({ action, value, ...preferencesState() });
 }
 function element(tag, cls, ...children) {
   const node = document.createElement(tag);
@@ -37,7 +39,7 @@ function details(entry, compare = false) {
   return box(
     'insight',
     label(
-      (entry.language === 'java' ? 'java.lang' : entry.library).replace('base_python', 'Python') +
+      (entry.language === 'java' ? 'java.lang' : entry.library).replace('base_python', 'Python').replace(/^torch$/, 'PyTorch').replace(/^keras$/, 'Keras').replace(/^tensorflow$/, 'TensorFlow').replace(/^seaborn$/, 'Seaborn').replace(/^sklearn$/, 'scikit-learn').replace(/^mediapipe$/, 'MediaPipe').replace(/^cv2$/, 'OpenCV').replace(/^ultralytics$/, 'Ultralytics').replace(/^langchain$/, 'LangChain').replace(/^langchain_core$/, 'LangChain Core').replace(/^langgraph$/, 'LangGraph').replace(/^langgraph_sdk$/, 'LangGraph SDK').replace(/^langsmith$/, 'LangSmith').replace(/^pydantic$/, 'Pydantic').replace(/^pydantic_core$/, 'Pydantic Core').replace(/^pydantic_settings$/, 'Pydantic Settings').replace(/^starlette$/, 'Starlette').replace(/^fastapi$/, 'FastAPI').replace(/^streamlit$/, 'Streamlit').replace(/^django$/, 'Django') +
         '  /  ' +
         entry.group.replaceAll('_', ' '),
     ),
@@ -50,8 +52,8 @@ function details(entry, compare = false) {
       entry.mutates && element('span', 'pill', 'In place'),
     ),
     box('note', label('Note'), element('p', '', entry.note)),
-    params.length === 0
-      ? section('Parameters', element('p', 'muted', 'Takes no arguments.'))
+    entry.attribute ? null : params.length === 0
+      ? section('Parameters', element('p', 'muted', entry.signature.includes('(...)') ? 'See the installed version for argument details.' : 'Takes no arguments.'))
       : section(
           'Parameters',
           element(
@@ -63,10 +65,10 @@ function details(entry, compare = false) {
           ),
         ),
     compare
-      ? section('Example', code(entry.example))
+      ? section(entry.inspection ? 'Inspect API' : 'Example', code(entry.example))
       : box(
           'toolbar',
-          button('Try example', 'tab', 'test', 'primary'),
+          button(entry.inspection ? 'Inspect API' : 'Try example', 'tab', 'test', 'primary'),
           button('Compare with…', 'compare'),
           data.enabled && button('Ask AI', 'tab', 'ai'),
         ),
@@ -115,59 +117,112 @@ function markdown(text) {
   }
   return node;
 }
-function preferences() {
-  const select = element('select', '');
-  select.title = 'Answer style';
-  select.setAttribute('aria-label', select.title);
-  for (const id of ['simple', 'short', 'detailed', 'beginner']) {
-    select.add(new Option(id[0].toUpperCase() + id.slice(1), id, false, id === style));
+function comparison() {
+  const { comparing, entry, other } = data;
+  if (!comparing && other) {
+    return box('compare-view',
+      box('toolbar compare-actions', button('Compare something else', 'compare', 'edit')),
+      box('comparison', details(entry, true), details(other, true)),
+    );
   }
-  select.onchange = () => {
-    style = select.value;
-    vscode.setState({ style, general });
-  };
+  const pair = comparing || { left: entry.key };
+  function field(title, side) {
+    const picker = button(pair[side] || 'Select a function…', 'pickSide', side, 'function-picker');
+    picker.setAttribute('aria-label', title + ', ' + picker.textContent);
+    picker.append(element('span', 'muted', '▾'));
+    return box('compare-field', label(title), picker);
+  }
+  const submit = button('Compare functions', 'showComparison', null, 'primary');
+  submit.disabled ||= !pair.right || pair.left === pair.right;
+  return box('compare-form',
+    element('h2', '', 'Compare functions'),
+    field('Comparing with', 'left'),
+    field('Comparing to', 'right'),
+    box('toolbar', submit, button('Cancel', 'cancelCompare')),
+  );
+}
+function preferences() {
+  function choice(title, options, current, set) {
+    const select = element('select', '');
+    select.title = title;
+    select.setAttribute('aria-label', title);
+    for (const id of options) {
+      select.add(new Option(id[0].toUpperCase() + id.slice(1), id, false, id === current));
+    }
+    select.onchange = () => {
+      set(select.value);
+      vscode.setState(preferencesState());
+    };
+    return select;
+  }
+  const voice = choice('Explanation style', ['simple', 'complex', 'monkey'], style, (v) => style = v);
+  const length = choice('Answer length', ['short', 'detailed'], answerLength, (v) => answerLength = v);
   const scope = button(
     general ? 'General' : data.entry.name,
     () => {
       general = !general;
-      vscode.setState({ style, general });
+      vscode.setState(preferencesState());
       scope.textContent = general ? 'General' : data.entry.name;
     },
     null,
     'small',
     'Toggle function context',
   );
-  return box('toolbar', select, scope);
+  return box('toolbar', voice, length, scope);
 }
-function history() {
+let historyFilter = '';
+let historyOpen = false;
+function history(composer, close) {
   const list = box('history');
   const input = element('input', '');
   input.type = 'search';
-  input.placeholder = 'Filter chats';
+  input.value = historyFilter;
+  input.placeholder = 'Search chats or functions';
   input.setAttribute('aria-label', input.placeholder);
+  const today = new Date();
+  const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const since = (days) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
+  const yesterday = since(1);
+  const week = since(6);
   const populate = () => {
-    list.replaceChildren(
-      ...data.chats
-        .filter((c) => (c.title + c.functionKey).toLowerCase().includes(input.value.toLowerCase()))
-        .map((c) => {
-          const row = button(c.title, 'select', c.id, c.id === data.chat?.id ? 'selected' : '');
-          row.append(
-            element('small', 'muted', c.functionKey + (c.id.startsWith('temp-') ? ' · temporary' : '')),
-          );
-          return row;
-        }),
-    );
+    list.replaceChildren();
+    historyFilter = input.value;
+    const query = input.value.toLowerCase().trim();
+    let group;
+    for (const c of data.chats) {
+      if (!(c.title + ' ' + c.functionKey).toLowerCase().includes(query)) continue;
+      const date = new Date(c.updatedAt);
+      const period = date >= midnight ? 'Today' : date >= yesterday ? 'Yesterday' :
+        date >= week ? 'Previous 7 days' : 'Older';
+      if (group !== period) {
+        list.append(element('h3', 'period', period));
+        group = period;
+      }
+      const open = button('', () => {
+        close();
+        post('select', c.id);
+      }, null, 'conversation', c.title);
+      open.append(element('span', '', c.title),
+        element('small', 'muted', c.functionKey + (c.id.startsWith('temp-') ? ' · Temporary' : '')));
+      const remove = button('Delete', () => {
+        vscode.postMessage({ action: 'delete', value: c.id, question: composer.value });
+      }, null, 'small remove', 'Delete ' + c.title);
+      remove.setAttribute('aria-label', 'Delete ' + c.title);
+      list.append(box('conversation-row' + (c.id === data.chat?.id ? ' current' : ''), open, remove));
+    }
+    if (!group) list.append(element('p', 'muted', query ? 'No matching chats.' : 'No saved chats yet.'));
   };
   input.oninput = populate;
   populate();
-  return element(
-    'details',
-    'drawer',
-    element('summary', '', 'History (' + data.chats.length + ')'),
-    input,
-    list,
+  const pane = box('history-pane',
+    box('toolbar spread', element('h2', '', 'Chat history'), button('Back to chat', close, null, 'small')),
+    input, list,
     data.legacy && button('Import v0.4 chats', 'import', null, 'small'),
   );
+  pane.onkeydown = (event) => {
+    if (event.key === 'Escape') close();
+  };
+  return pane;
 }
 function chat() {
   const { entry, chat, email, provider, account, pending, error } = data;
@@ -236,11 +291,12 @@ function chat() {
         : button(error && data.draft ? 'Retry' : 'Send ↑', send, null, 'primary'),
     ),
   );
+  const historyButton = button('History', () => showHistory(true));
   const controls = box(
     'toolbar',
     button('+ New', 'new', null, 'primary'),
     button('Temporary', 'new', 'temp'),
-    history(),
+    historyButton,
   );
   const actions =
     chat &&
@@ -320,7 +376,22 @@ function chat() {
     body,
     composer,
   );
+  function showHistory(open) {
+    historyOpen = open;
+    shell.querySelector('.history-pane')?.remove();
+    if (open) {
+      const pane = history(input, () => showHistory(false));
+      shell.append(pane);
+      pane.querySelector('input').focus();
+    } else {
+      historyFilter = '';
+      body.scrollTop = body.scrollHeight;
+      historyButton.focus();
+    }
+  }
   requestAnimationFrame(() => {
+    if (!shell.isConnected) return;
+    if (historyOpen) showHistory(true);
     body.scrollTop = body.scrollHeight;
   });
   return shell;
@@ -332,6 +403,10 @@ window.addEventListener('message', (event) => {
   }
   activePlay?.destroy();
   activePlay = undefined;
+  if (event.data.tab !== 'ai' || event.data.email !== data?.email || event.data.entry.key !== data?.entry.key) {
+    historyOpen = false;
+    historyFilter = '';
+  }
   data = event.data;
   const { entry, tab, other, enabled } = data;
   const tabs = [
@@ -346,7 +421,7 @@ window.addEventListener('message', (event) => {
     box(
       'tabs',
       ...tabs.map(([id, name]) => {
-        const action = id === 'compare' && !other ? 'compare' : 'tab';
+        const action = id === 'compare' && !other && !data.comparing ? 'compare' : 'tab';
         const item = button(name, action, id, tab === id ? 'active' : '');
         item.setAttribute('aria-pressed', String(tab === id));
         return item;
@@ -363,8 +438,8 @@ window.addEventListener('message', (event) => {
       ? chat()
       : tab === 'test'
         ? (activePlay = playground(data, { button, box, label, element, post, vscode, app })).node
-        : tab === 'compare' && other
-          ? box('comparison', details(entry, true), details(other, true))
+        : tab === 'compare'
+          ? comparison()
           : details(entry);
   app.replaceChildren(nav, page);
   post('rendered', String(data.revision));

@@ -1,0 +1,753 @@
+{
+  "scale.AsinhScale": {
+    "signature": "scale.AsinhScale(axis=None, *, linear_width=1.0, base=10, subs='auto', **kwargs)",
+    "description": "A quasi-logarithmic scale based on the inverse hyperbolic sine (asinh)",
+    "returns": "AsinhScale",
+    "note": "For values close to zero, this is essentially a linear scale, but for large magnitude values (either positive or negative) it is asymptotically logarithmic.",
+    "parameters": {
+      "axis": "The axis for the scale.",
+      "linear_width": "The scale parameter (elsewhere referred to as a_0) defining the extent of the quasi-linear region, and the coordinate values beyond which the transformation becomes asymptotically logarithmic.",
+      "base": "The number base used for rounding tick locations on a logarithmic scale. If this is less than one, then rounding is to the nearest integer multiple of powers of ten.",
+      "subs": "Multiples of the number base used for minor ticks. If set to 'auto', this will use built-in defaults, e.g. (2, 5) for base=10.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.scale.AsinhScale",
+    "bases": [
+      "matplotlib.scale.ScaleBase"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.AsinhScale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.AsinhScale.get_transform": {
+    "signature": "scale.AsinhScale.get_transform()",
+    "description": "Return the Transform object associated with this scale.",
+    "returns": "transform value",
+    "note": "Call this on the AsinhScale after configuring it to read the current transform.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.AsinhScale.get_transform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.AsinhScale.set_default_locators_and_formatters": {
+    "signature": "scale.AsinhScale.set_default_locators_and_formatters(axis)",
+    "description": "Set the locators and formatters of axis to instances suitable for this scale.",
+    "returns": "None",
+    "note": "This updates the existing AsinhScale. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "axis": "New default locators and formatters for the AsinhScale."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.AsinhScale.set_default_locators_and_formatters)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.AsinhScale.val_in_range": {
+    "signature": "scale.AsinhScale.val_in_range(val)",
+    "description": "Return whether the value(s) are within the valid range for this scale.",
+    "returns": "Implementation-dependent",
+    "note": "This is True for all values, except +-inf and NaN.",
+    "parameters": {
+      "val": "Val supplied to val_in_range."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.AsinhScale.val_in_range)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.AsinhTransform": {
+    "signature": "scale.AsinhTransform(linear_width)",
+    "description": "Inverse hyperbolic-sine transformation used by AsinhScale",
+    "returns": "AsinhTransform",
+    "note": "The example inspects AsinhTransform without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "linear_width": "Linear width supplied to AsinhTransform."
+    },
+    "resultType": "matplotlib.scale.AsinhTransform",
+    "bases": [
+      "matplotlib.transforms.Transform",
+      "matplotlib.transforms.TransformNode"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.AsinhTransform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.AsinhTransform.inverted": {
+    "signature": "scale.AsinhTransform.inverted()",
+    "description": "Return the corresponding inverse transformation.",
+    "returns": "Implementation-dependent",
+    "note": "It holds x == self.inverted().transform(self.transform(x)).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.AsinhTransform.inverted)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.AsinhTransform.transform_non_affine": {
+    "signature": "scale.AsinhTransform.transform_non_affine(values)",
+    "description": "Apply only the non-affine part of this transformation.",
+    "returns": "array",
+    "note": "transform(values) is always equivalent to transform_affine(transform_non_affine(values)).",
+    "parameters": {
+      "values": "The input values as an array of length matplotlib.transforms.Transform.input_dims or shape (N, matplotlib.transforms.Transform.input_dims)."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.AsinhTransform.transform_non_affine)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.FuncScale": {
+    "signature": "scale.FuncScale(axis, functions)",
+    "description": "Provide an arbitrary scale with user-supplied function for the axis.",
+    "returns": "FuncScale",
+    "note": "The example inspects FuncScale without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "axis": "The axis for the scale.",
+      "functions": "two-tuple of the forward and inverse functions for the scale. The forward function must be monotonic."
+    },
+    "resultType": "matplotlib.scale.FuncScale",
+    "bases": [
+      "matplotlib.scale.ScaleBase"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.FuncScale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.FuncScale.get_transform": {
+    "signature": "scale.FuncScale.get_transform()",
+    "description": "Return the FuncTransform associated with this scale.",
+    "returns": "transform value",
+    "note": "Call this on the FuncScale after configuring it to read the current transform.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.FuncScale.get_transform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.FuncScale.set_default_locators_and_formatters": {
+    "signature": "scale.FuncScale.set_default_locators_and_formatters(axis)",
+    "description": "Set the locators and formatters of axis to instances suitable for this scale.",
+    "returns": "None",
+    "note": "This updates the existing FuncScale. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "axis": "New default locators and formatters for the FuncScale."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.FuncScale.set_default_locators_and_formatters)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.FuncScaleLog": {
+    "signature": "scale.FuncScaleLog(axis, functions, base=10)",
+    "description": "Provide an arbitrary scale with user-supplied function for the axis and then put on a logarithmic axes.",
+    "returns": "FuncScaleLog",
+    "note": "The example inspects FuncScaleLog without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "axis": "The axis for the scale.",
+      "functions": "two-tuple of the forward and inverse functions for the scale. The forward function must be monotonic.",
+      "base": "Logarithmic base of the scale."
+    },
+    "resultType": "matplotlib.scale.FuncScaleLog",
+    "bases": [
+      "matplotlib.scale.LogScale",
+      "matplotlib.scale.ScaleBase"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.FuncScaleLog)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.FuncScaleLog.get_transform": {
+    "signature": "scale.FuncScaleLog.get_transform()",
+    "description": "Return the Transform associated with this scale.",
+    "returns": "transform value",
+    "note": "Call this on the FuncScaleLog after configuring it to read the current transform.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.FuncScaleLog.get_transform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.FuncTransform": {
+    "signature": "scale.FuncTransform(forward, inverse)",
+    "description": "A simple transform that takes and arbitrary function for the forward and inverse transform.",
+    "returns": "FuncTransform",
+    "note": "The example inspects FuncTransform without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "forward": "The forward function for the transform. This function must have an inverse and, for best behavior, be monotonic. It must have the signature:",
+      "inverse": "The inverse of the forward function. Signature as forward."
+    },
+    "resultType": "matplotlib.scale.FuncTransform",
+    "bases": [
+      "matplotlib.transforms.Transform",
+      "matplotlib.transforms.TransformNode"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.FuncTransform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.FuncTransform.inverted": {
+    "signature": "scale.FuncTransform.inverted()",
+    "description": "Return the corresponding inverse transformation.",
+    "returns": "Implementation-dependent",
+    "note": "It holds x == self.inverted().transform(self.transform(x)).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.FuncTransform.inverted)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.FuncTransform.transform_non_affine": {
+    "signature": "scale.FuncTransform.transform_non_affine(values)",
+    "description": "Apply only the non-affine part of this transformation.",
+    "returns": "array",
+    "note": "transform(values) is always equivalent to transform_affine(transform_non_affine(values)).",
+    "parameters": {
+      "values": "The input values as an array of length matplotlib.transforms.Transform.input_dims or shape (N, matplotlib.transforms.Transform.input_dims)."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.FuncTransform.transform_non_affine)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.InvertedAsinhTransform": {
+    "signature": "scale.InvertedAsinhTransform(linear_width)",
+    "description": "Hyperbolic sine transformation used by AsinhScale",
+    "returns": "InvertedAsinhTransform",
+    "note": "The example inspects InvertedAsinhTransform without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "linear_width": "Linear width supplied to InvertedAsinhTransform."
+    },
+    "resultType": "matplotlib.scale.InvertedAsinhTransform",
+    "bases": [
+      "matplotlib.transforms.Transform",
+      "matplotlib.transforms.TransformNode"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.InvertedAsinhTransform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.InvertedAsinhTransform.inverted": {
+    "signature": "scale.InvertedAsinhTransform.inverted()",
+    "description": "Return the corresponding inverse transformation.",
+    "returns": "Implementation-dependent",
+    "note": "It holds x == self.inverted().transform(self.transform(x)).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.InvertedAsinhTransform.inverted)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.InvertedAsinhTransform.transform_non_affine": {
+    "signature": "scale.InvertedAsinhTransform.transform_non_affine(values)",
+    "description": "Apply only the non-affine part of this transformation.",
+    "returns": "array",
+    "note": "transform(values) is always equivalent to transform_affine(transform_non_affine(values)).",
+    "parameters": {
+      "values": "The input values as an array of length matplotlib.transforms.Transform.input_dims or shape (N, matplotlib.transforms.Transform.input_dims)."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.InvertedAsinhTransform.transform_non_affine)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.InvertedLogTransform": {
+    "signature": "scale.InvertedLogTransform(base)",
+    "description": "The base class of all TransformNode instances that actually perform a transformation.",
+    "returns": "InvertedLogTransform",
+    "note": "All non-affine transformations should be subclasses of this class. New affine transformations should be subclasses of Affine2D.",
+    "parameters": {
+      "base": "Base supplied to InvertedLogTransform."
+    },
+    "resultType": "matplotlib.scale.InvertedLogTransform",
+    "bases": [
+      "matplotlib.transforms.Transform",
+      "matplotlib.transforms.TransformNode"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.InvertedLogTransform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.InvertedLogTransform.inverted": {
+    "signature": "scale.InvertedLogTransform.inverted()",
+    "description": "Return the corresponding inverse transformation.",
+    "returns": "Implementation-dependent",
+    "note": "It holds x == self.inverted().transform(self.transform(x)).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.InvertedLogTransform.inverted)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.InvertedLogTransform.transform_non_affine": {
+    "signature": "scale.InvertedLogTransform.transform_non_affine(values)",
+    "description": "Apply only the non-affine part of this transformation.",
+    "returns": "array",
+    "note": "transform(values) is always equivalent to transform_affine(transform_non_affine(values)).",
+    "parameters": {
+      "values": "The input values as an array of length matplotlib.transforms.Transform.input_dims or shape (N, matplotlib.transforms.Transform.input_dims)."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.InvertedLogTransform.transform_non_affine)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.InvertedSymmetricalLogTransform": {
+    "signature": "scale.InvertedSymmetricalLogTransform(base, linthresh, linscale)",
+    "description": "The base class of all TransformNode instances that actually perform a transformation.",
+    "returns": "InvertedSymmetricalLogTransform",
+    "note": "All non-affine transformations should be subclasses of this class. New affine transformations should be subclasses of Affine2D.",
+    "parameters": {
+      "base": "Base supplied to InvertedSymmetricalLogTransform.",
+      "linthresh": "Linthresh supplied to InvertedSymmetricalLogTransform.",
+      "linscale": "Linscale supplied to InvertedSymmetricalLogTransform."
+    },
+    "resultType": "matplotlib.scale.InvertedSymmetricalLogTransform",
+    "bases": [
+      "matplotlib.transforms.Transform",
+      "matplotlib.transforms.TransformNode"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.InvertedSymmetricalLogTransform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.InvertedSymmetricalLogTransform.inverted": {
+    "signature": "scale.InvertedSymmetricalLogTransform.inverted()",
+    "description": "Return the corresponding inverse transformation.",
+    "returns": "Implementation-dependent",
+    "note": "It holds x == self.inverted().transform(self.transform(x)).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.InvertedSymmetricalLogTransform.inverted)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.InvertedSymmetricalLogTransform.transform_non_affine": {
+    "signature": "scale.InvertedSymmetricalLogTransform.transform_non_affine(values)",
+    "description": "Apply only the non-affine part of this transformation.",
+    "returns": "array",
+    "note": "transform(values) is always equivalent to transform_affine(transform_non_affine(values)).",
+    "parameters": {
+      "values": "The input values as an array of length matplotlib.transforms.Transform.input_dims or shape (N, matplotlib.transforms.Transform.input_dims)."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.InvertedSymmetricalLogTransform.transform_non_affine)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LinearScale": {
+    "signature": "scale.LinearScale(axis)",
+    "description": "The default linear scale.",
+    "returns": "LinearScale",
+    "note": "The example inspects LinearScale without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "axis": "Axis supplied to LinearScale."
+    },
+    "resultType": "matplotlib.scale.LinearScale",
+    "bases": [
+      "matplotlib.scale.ScaleBase"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LinearScale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LinearScale.get_transform": {
+    "signature": "scale.LinearScale.get_transform()",
+    "description": "Return the transform for linear scaling, which is just the matplotlib.transforms.IdentityTransform.",
+    "returns": "transform value",
+    "note": "Call this on the LinearScale after configuring it to read the current transform.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LinearScale.get_transform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LinearScale.set_default_locators_and_formatters": {
+    "signature": "scale.LinearScale.set_default_locators_and_formatters(axis)",
+    "description": "Set the locators and formatters of axis to instances suitable for this scale.",
+    "returns": "None",
+    "note": "This updates the existing LinearScale. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "axis": "New default locators and formatters for the LinearScale."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LinearScale.set_default_locators_and_formatters)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LinearScale.val_in_range": {
+    "signature": "scale.LinearScale.val_in_range(val)",
+    "description": "Return whether the value(s) are within the valid range for this scale.",
+    "returns": "Implementation-dependent",
+    "note": "This is True for all values, except +-inf and NaN.",
+    "parameters": {
+      "val": "Val supplied to val_in_range."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LinearScale.val_in_range)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogScale": {
+    "signature": "scale.LogScale(axis=None, *, base=10, subs=None, nonpositive='clip')",
+    "description": "A standard logarithmic scale. Care is taken to only plot positive values.",
+    "returns": "LogScale",
+    "note": "The example inspects LogScale without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "axis": "The axis for the scale.",
+      "base": "The base of the logarithm.",
+      "subs": "Where to place the subticks between each major tick. For example, in a log10 scale, [2, 3, 4, 5, 6, 7, 8, 9] will place 8 logarithmically spaced minor ticks between each major tick.",
+      "nonpositive": "Determines the behavior for non-positive values. They can either be masked as invalid, or clipped to a very small positive number."
+    },
+    "resultType": "matplotlib.scale.LogScale",
+    "bases": [
+      "matplotlib.scale.ScaleBase"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogScale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogScale.get_transform": {
+    "signature": "scale.LogScale.get_transform()",
+    "description": "Return the LogTransform associated with this scale.",
+    "returns": "transform value",
+    "note": "Call this on the LogScale after configuring it to read the current transform.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogScale.get_transform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogScale.limit_range_for_scale": {
+    "signature": "scale.LogScale.limit_range_for_scale(vmin, vmax, minpos)",
+    "description": "Limit the domain to positive values.",
+    "returns": "tuple",
+    "note": "The example inspects LogScale.limit_range_for_scale without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "vmin": "Lower bound of the color scale.",
+      "vmax": "Upper bound of the color scale.",
+      "minpos": "Minpos supplied to limit_range_for_scale."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogScale.limit_range_for_scale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogScale.set_default_locators_and_formatters": {
+    "signature": "scale.LogScale.set_default_locators_and_formatters(axis)",
+    "description": "Set the locators and formatters of axis to instances suitable for this scale.",
+    "returns": "None",
+    "note": "This updates the existing LogScale. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "axis": "New default locators and formatters for the LogScale."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogScale.set_default_locators_and_formatters)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogScale.val_in_range": {
+    "signature": "scale.LogScale.val_in_range(val)",
+    "description": "Return whether the value(s) are within the valid range for this scale.",
+    "returns": "Implementation-dependent",
+    "note": "This is True for value(s) > 0 except +inf and NaN.",
+    "parameters": {
+      "val": "Val supplied to val_in_range."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogScale.val_in_range)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogTransform": {
+    "signature": "scale.LogTransform(base, nonpositive='clip')",
+    "description": "The base class of all TransformNode instances that actually perform a transformation.",
+    "returns": "LogTransform",
+    "note": "All non-affine transformations should be subclasses of this class. New affine transformations should be subclasses of Affine2D.",
+    "parameters": {
+      "base": "Base supplied to LogTransform.",
+      "nonpositive": "Nonpositive supplied to LogTransform."
+    },
+    "resultType": "matplotlib.scale.LogTransform",
+    "bases": [
+      "matplotlib.transforms.Transform",
+      "matplotlib.transforms.TransformNode"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogTransform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogTransform.inverted": {
+    "signature": "scale.LogTransform.inverted()",
+    "description": "Return the corresponding inverse transformation.",
+    "returns": "Implementation-dependent",
+    "note": "It holds x == self.inverted().transform(self.transform(x)).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogTransform.inverted)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogTransform.transform_non_affine": {
+    "signature": "scale.LogTransform.transform_non_affine(values)",
+    "description": "Apply only the non-affine part of this transformation.",
+    "returns": "array",
+    "note": "transform(values) is always equivalent to transform_affine(transform_non_affine(values)).",
+    "parameters": {
+      "values": "The input values as an array of length matplotlib.transforms.Transform.input_dims or shape (N, matplotlib.transforms.Transform.input_dims)."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogTransform.transform_non_affine)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogisticTransform": {
+    "signature": "scale.LogisticTransform(nonpositive='mask')",
+    "description": "The base class of all TransformNode instances that actually perform a transformation.",
+    "returns": "LogisticTransform",
+    "note": "All non-affine transformations should be subclasses of this class. New affine transformations should be subclasses of Affine2D.",
+    "parameters": {
+      "nonpositive": "Nonpositive supplied to LogisticTransform."
+    },
+    "resultType": "matplotlib.scale.LogisticTransform",
+    "bases": [
+      "matplotlib.transforms.Transform",
+      "matplotlib.transforms.TransformNode"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogisticTransform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogisticTransform.inverted": {
+    "signature": "scale.LogisticTransform.inverted()",
+    "description": "Return the corresponding inverse transformation.",
+    "returns": "Implementation-dependent",
+    "note": "It holds x == self.inverted().transform(self.transform(x)).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogisticTransform.inverted)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogisticTransform.transform_non_affine": {
+    "signature": "scale.LogisticTransform.transform_non_affine(values)",
+    "description": "logistic transform (base 10)",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects LogisticTransform.transform_non_affine without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "values": "Values supplied to transform_non_affine."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogisticTransform.transform_non_affine)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogitScale": {
+    "signature": "scale.LogitScale(axis=None, nonpositive='mask', *, one_half='\\\\frac{1}{2}', use_overline=False)",
+    "description": "Logit scale for data between zero and one, both excluded.",
+    "returns": "LogitScale",
+    "note": "This scale is similar to a log scale close to zero and to one, and almost linear around 0.5. It maps the interval ]0, 1[ onto ]-infty, +infty[.",
+    "parameters": {
+      "axis": "The axis for the scale.",
+      "nonpositive": "Determines the behavior for values beyond the open interval ]0, 1[. They can either be masked as invalid, or clipped to a number very close to 0 or 1.",
+      "one_half": "The string used for ticks formatter to represent 1/2.",
+      "use_overline": "Indicate the usage of survival notation (\\overline{x}) in place of standard notation (1-x) for probability close to one."
+    },
+    "resultType": "matplotlib.scale.LogitScale",
+    "bases": [
+      "matplotlib.scale.ScaleBase"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogitScale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogitScale.get_transform": {
+    "signature": "scale.LogitScale.get_transform()",
+    "description": "Return the LogitTransform associated with this scale.",
+    "returns": "transform value",
+    "note": "Call this on the LogitScale after configuring it to read the current transform.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogitScale.get_transform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogitScale.limit_range_for_scale": {
+    "signature": "scale.LogitScale.limit_range_for_scale(vmin, vmax, minpos)",
+    "description": "Limit the domain to values between 0 and 1 (excluded).",
+    "returns": "tuple",
+    "note": "The example inspects LogitScale.limit_range_for_scale without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "vmin": "Lower bound of the color scale.",
+      "vmax": "Upper bound of the color scale.",
+      "minpos": "Minpos supplied to limit_range_for_scale."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogitScale.limit_range_for_scale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogitScale.set_default_locators_and_formatters": {
+    "signature": "scale.LogitScale.set_default_locators_and_formatters(axis)",
+    "description": "Set the locators and formatters of axis to instances suitable for this scale.",
+    "returns": "None",
+    "note": "This updates the existing LogitScale. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "axis": "New default locators and formatters for the LogitScale."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogitScale.set_default_locators_and_formatters)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogitScale.val_in_range": {
+    "signature": "scale.LogitScale.val_in_range(val)",
+    "description": "Return whether the value(s) are within the valid range for this scale.",
+    "returns": "Implementation-dependent",
+    "note": "This is True for value(s) which are between 0 and 1 (excluded).",
+    "parameters": {
+      "val": "Val supplied to val_in_range."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogitScale.val_in_range)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogitTransform": {
+    "signature": "scale.LogitTransform(nonpositive='mask')",
+    "description": "The base class of all TransformNode instances that actually perform a transformation.",
+    "returns": "LogitTransform",
+    "note": "All non-affine transformations should be subclasses of this class. New affine transformations should be subclasses of Affine2D.",
+    "parameters": {
+      "nonpositive": "Nonpositive supplied to LogitTransform."
+    },
+    "resultType": "matplotlib.scale.LogitTransform",
+    "bases": [
+      "matplotlib.transforms.Transform",
+      "matplotlib.transforms.TransformNode"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogitTransform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogitTransform.inverted": {
+    "signature": "scale.LogitTransform.inverted()",
+    "description": "Return the corresponding inverse transformation.",
+    "returns": "Implementation-dependent",
+    "note": "It holds x == self.inverted().transform(self.transform(x)).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogitTransform.inverted)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.LogitTransform.transform_non_affine": {
+    "signature": "scale.LogitTransform.transform_non_affine(values)",
+    "description": "logit transform (base 10), masked or clipped",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects LogitTransform.transform_non_affine without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "values": "Values supplied to transform_non_affine."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.LogitTransform.transform_non_affine)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.ScaleBase": {
+    "signature": "scale.ScaleBase(axis)",
+    "description": "The base class for all scales.",
+    "returns": "ScaleBase",
+    "note": "The following note is for scale implementers.",
+    "parameters": {
+      "axis": "Axis supplied to ScaleBase."
+    },
+    "resultType": "matplotlib.scale.ScaleBase",
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.ScaleBase)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.ScaleBase.get_transform": {
+    "signature": "scale.ScaleBase.get_transform()",
+    "description": "Return the Transform object associated with this scale.",
+    "returns": "transform value",
+    "note": "Call this on the ScaleBase after configuring it to read the current transform.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.ScaleBase.get_transform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.ScaleBase.limit_range_for_scale": {
+    "signature": "scale.ScaleBase.limit_range_for_scale(vmin, vmax, minpos)",
+    "description": "Return the range vmin, vmax, restricted to the domain supported by this scale (if any).",
+    "returns": "tuple",
+    "note": "The example inspects ScaleBase.limit_range_for_scale without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "vmin": "Lower bound of the color scale.",
+      "vmax": "Upper bound of the color scale.",
+      "minpos": "Minpos supplied to limit_range_for_scale."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.ScaleBase.limit_range_for_scale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.ScaleBase.set_default_locators_and_formatters": {
+    "signature": "scale.ScaleBase.set_default_locators_and_formatters(axis)",
+    "description": "Set the locators and formatters of axis to instances suitable for this scale.",
+    "returns": "None",
+    "note": "This updates the existing ScaleBase. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "axis": "New default locators and formatters for the ScaleBase."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.ScaleBase.set_default_locators_and_formatters)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.ScaleBase.val_in_range": {
+    "signature": "scale.ScaleBase.val_in_range(val)",
+    "description": "Return whether the value(s) are within the valid range for this scale.",
+    "returns": "Implementation-dependent",
+    "note": "Accepts a scalar or array-like val.",
+    "parameters": {
+      "val": "Val supplied to val_in_range."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.ScaleBase.val_in_range)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.SymmetricalLogScale": {
+    "signature": "scale.SymmetricalLogScale(axis=None, *, base=10, linthresh=2, subs=None, linscale=1)",
+    "description": "The symmetrical logarithmic scale is logarithmic in both the positive and negative directions from the origin.",
+    "returns": "SymmetricalLogScale",
+    "note": "The following note is for scale implementers.",
+    "parameters": {
+      "axis": "The axis for the scale.",
+      "base": "The base of the logarithm.",
+      "linthresh": "Defines the range (-x, x), within which the plot is linear. This avoids having the plot go to infinity around zero.",
+      "subs": "Where to place the subticks between each major tick. For example, in a log10 scale: [2, 3, 4, 5, 6, 7, 8, 9] will place 8 logarithmically spaced minor ticks between each major tick.",
+      "linscale": "This allows the linear range (-linthresh, linthresh) to be stretched relative to the logarithmic range."
+    },
+    "resultType": "matplotlib.scale.SymmetricalLogScale",
+    "bases": [
+      "matplotlib.scale.ScaleBase"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.SymmetricalLogScale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.SymmetricalLogScale.get_transform": {
+    "signature": "scale.SymmetricalLogScale.get_transform()",
+    "description": "Return the SymmetricalLogTransform associated with this scale.",
+    "returns": "transform value",
+    "note": "Call this on the SymmetricalLogScale after configuring it to read the current transform.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.SymmetricalLogScale.get_transform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.SymmetricalLogScale.set_default_locators_and_formatters": {
+    "signature": "scale.SymmetricalLogScale.set_default_locators_and_formatters(axis)",
+    "description": "Set the locators and formatters of axis to instances suitable for this scale.",
+    "returns": "None",
+    "note": "This updates the existing SymmetricalLogScale. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "axis": "New default locators and formatters for the SymmetricalLogScale."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.SymmetricalLogScale.set_default_locators_and_formatters)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.SymmetricalLogScale.val_in_range": {
+    "signature": "scale.SymmetricalLogScale.val_in_range(val)",
+    "description": "Return whether the value(s) are within the valid range for this scale.",
+    "returns": "Implementation-dependent",
+    "note": "This is True for all values, except +-inf and NaN.",
+    "parameters": {
+      "val": "Val supplied to val_in_range."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.SymmetricalLogScale.val_in_range)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.SymmetricalLogTransform": {
+    "signature": "scale.SymmetricalLogTransform(base, linthresh, linscale)",
+    "description": "The base class of all TransformNode instances that actually perform a transformation.",
+    "returns": "SymmetricalLogTransform",
+    "note": "All non-affine transformations should be subclasses of this class. New affine transformations should be subclasses of Affine2D.",
+    "parameters": {
+      "base": "Base supplied to SymmetricalLogTransform.",
+      "linthresh": "Linthresh supplied to SymmetricalLogTransform.",
+      "linscale": "Linscale supplied to SymmetricalLogTransform."
+    },
+    "resultType": "matplotlib.scale.SymmetricalLogTransform",
+    "bases": [
+      "matplotlib.transforms.Transform",
+      "matplotlib.transforms.TransformNode"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.SymmetricalLogTransform)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.SymmetricalLogTransform.inverted": {
+    "signature": "scale.SymmetricalLogTransform.inverted()",
+    "description": "Return the corresponding inverse transformation.",
+    "returns": "Implementation-dependent",
+    "note": "It holds x == self.inverted().transform(self.transform(x)).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.SymmetricalLogTransform.inverted)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.SymmetricalLogTransform.transform_non_affine": {
+    "signature": "scale.SymmetricalLogTransform.transform_non_affine(values)",
+    "description": "Apply only the non-affine part of this transformation.",
+    "returns": "array",
+    "note": "transform(values) is always equivalent to transform_affine(transform_non_affine(values)).",
+    "parameters": {
+      "values": "The input values as an array of length matplotlib.transforms.Transform.input_dims or shape (N, matplotlib.transforms.Transform.input_dims)."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.SymmetricalLogTransform.transform_non_affine)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.get_scale_names": {
+    "signature": "scale.get_scale_names()",
+    "description": "Return the names of the available scales.",
+    "returns": "scale names value",
+    "note": "Call this on the scale after configuring it to read the current scale names.",
+    "parameters": {},
+    "example": "import matplotlib.scale\nresult = matplotlib.scale.get_scale_names()\nprint(str(result)[:200])"
+  },
+  "scale.register_scale": {
+    "signature": "scale.register_scale(scale_class)",
+    "description": "Register a new kind of scale.",
+    "returns": "None",
+    "note": "The example inspects register_scale without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "scale_class": "The scale to register."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.register_scale)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "scale.scale_factory": {
+    "signature": "scale.scale_factory(scale, axis, **kwargs)",
+    "description": "Return a scale class by name.",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects scale_factory without running it. Import matplotlib.scale to use this API.",
+    "parameters": {
+      "scale": "{'asinh', 'function', 'functionlog', 'linear', 'log', 'logit', 'symlog'}",
+      "axis": "matplotlib.axis.Axis",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.scale\n    target = inspect.getdoc(matplotlib.scale.scale_factory)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  }
+}

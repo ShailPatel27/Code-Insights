@@ -10,6 +10,17 @@
     "parameters": {
       "iterable_or_mapping": "An iterable of items to count, or a mapping from items to counts.",
       "kwargs": "Named items with explicit initial counts."
+    },
+    "playground": {
+      "template": "from collections import Counter\nprint(Counter({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "banana"
+        }
+      ]
     }
   },
   "Counter.most_common": {
@@ -22,6 +33,17 @@
     "resultType": "list",
     "parameters": {
       "n": "Number of most frequent entries to return. None includes every entry."
+    },
+    "playground": {
+      "template": "from collections import Counter\nprint(Counter({{text}}).most_common(2))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "banana"
+        }
+      ]
     }
   },
   "Counter.elements": {
@@ -31,7 +53,18 @@
     "note": "Zero and negative counts contribute no elements.",
     "example": "import collections\nprint(list(collections.Counter(a=2, b=-1).elements()))",
     "output": "['a', 'a']",
-    "parameters": {}
+    "parameters": {},
+    "playground": {
+      "template": "from collections import Counter\nprint(list(Counter({{text}}).elements()))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "banana"
+        }
+      ]
+    }
   },
   "Counter.update": {
     "signature": "Counter.update(iterable_or_mapping=(), **kwargs)",
@@ -66,7 +99,18 @@
     "note": "Available since Python 3.10.",
     "example": "import collections\nprint(collections.Counter(a=4, b=-1).total())",
     "output": "3",
-    "parameters": {}
+    "parameters": {},
+    "playground": {
+      "template": "from collections import Counter\nprint(Counter({{text}}).total())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "banana"
+        }
+      ]
+    }
   },
   "defaultdict": {
     "signature": "defaultdict(default_factory=None, mapping_or_pairs=(), **kwargs)",
@@ -79,6 +123,125 @@
       "default_factory": "Zero-argument callable that creates missing values. None leaves normal KeyError behavior.",
       "mapping_or_pairs": "Initial mapping or iterable of key/value pairs for the dictionary.",
       "kwargs": "Named items with explicit initial counts."
+    },
+    "resultType": "collections.defaultdict",
+    "playground": {
+      "template": "from collections import defaultdict\ncounts = defaultdict(int)\nfor ch in {{text}}:\n    counts[ch] += 1\nprint(dict(counts))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "banana"
+        }
+      ]
     }
+  },
+  "Counter.get": {
+    "signature": "Counter.get(key, default=None)",
+    "description": "Looks up a key with a fallback.",
+    "returns": "value or default",
+    "note": "Unlike bracket lookup, get returns None for an absent key unless you supply a fallback.",
+    "example": "from collections import Counter\nd = Counter({\"x\": 2})\nprint(d.get(\"missing\", 0), \"missing\" in d)",
+    "output": "0 False",
+    "parameters": {
+      "key": "Hashable lookup key. A missing key leaves the dictionary unchanged.",
+      "default": "Result for a missing key. Omit it to return None."
+    }
+  },
+  "Counter.setdefault": {
+    "signature": "Counter.setdefault(key, default=None)",
+    "description": "Returns a value and inserts the default if the key is absent.",
+    "returns": "value",
+    "note": "Pass a numeric default to keep subsequent arithmetic valid.",
+    "example": "from collections import Counter\nd = Counter({\"x\": 2})\nprint(d.setdefault(\"new\", 3), dict(d))",
+    "output": "3 {'x': 2, 'new': 3}",
+    "parameters": {
+      "key": "Key to look up or create if absent.",
+      "default": "Value to insert and return when the key is missing. Defaults to None."
+    }
+  },
+  "Counter.items": {
+    "signature": "Counter.items()",
+    "description": "Creates a live view of key and value pairs.",
+    "returns": "dict_items",
+    "note": "Changing dictionary size during iteration can raise RuntimeError.",
+    "example": "from collections import Counter\nd = Counter({\"x\": 2})\nprint(list(d.items()))",
+    "output": "[('x', 2)]",
+    "parameters": {},
+    "resultType": "dict_items"
+  },
+  "Counter.keys": {
+    "signature": "Counter.keys()",
+    "description": "Creates a live view of keys.",
+    "returns": "dict_keys",
+    "note": "Changes to the mapping are reflected in the view.",
+    "example": "from collections import Counter\nd = Counter({\"x\": 2})\nprint(list(d.keys()))",
+    "output": "['x']",
+    "parameters": {},
+    "resultType": "dict_keys"
+  },
+  "Counter.values": {
+    "signature": "Counter.values()",
+    "description": "Creates a live view of values.",
+    "returns": "dict_values",
+    "note": "Repeated values are preserved.",
+    "example": "from collections import Counter\nd = Counter({\"x\": 2})\nprint(list(d.values()))",
+    "output": "[2]",
+    "parameters": {}
+  },
+  "Counter.pop": {
+    "signature": "Counter.pop(key, default=...)",
+    "description": "Removes a key and returns its old value.",
+    "returns": "value or default",
+    "note": "Missing keys raise KeyError unless a default is supplied.",
+    "example": "from collections import Counter\nd = Counter({\"x\": 2})\nprint(d.pop(\"x\"), dict(d))",
+    "output": "2 {}",
+    "parameters": {
+      "key": "Key of the entry to remove and return the value from.",
+      "default": "Fallback if the key is absent. Omit it to raise KeyError instead."
+    }
+  },
+  "Counter.clear": {
+    "signature": "Counter.clear()",
+    "description": "Removes every entry from a dictionary in place.",
+    "returns": "None",
+    "note": "Other references to the same dictionary see the empty mapping.",
+    "example": "from collections import Counter\nd = Counter({\"x\": 2})\nd.clear()\nprint(dict(d))",
+    "output": "{}",
+    "mutates": true,
+    "parameters": {}
+  },
+  "Counter.copy": {
+    "signature": "Counter.copy()",
+    "description": "Creates a shallow copy of the Counter.",
+    "returns": "Counter",
+    "note": "Nested mutable values stay shared.",
+    "example": "from collections import Counter\nd = Counter({\"x\": 2})\nother = d.copy()\nother[\"x\"] = 9\nprint(d[\"x\"], other[\"x\"])",
+    "output": "2 9",
+    "resultType": "collections.Counter",
+    "parameters": {}
+  },
+  "Counter.fromkeys": {
+    "signature": "Counter.fromkeys(iterable, value=None)",
+    "description": "Rejects the uniform-value constructor inherited from dict.",
+    "returns": "Raises NotImplementedError",
+    "note": "Use Counter(iterable) to count occurrences or Counter(dict.fromkeys(keys, count)) for fixed counts.",
+    "example": "from collections import Counter\ntry:\n    Counter.fromkeys(\"ab\", 1)\nexcept NotImplementedError:\n    print(Counter(\"ab\"))",
+    "output": "Counter({'a': 1, 'b': 1})",
+    "parameters": {
+      "iterable": "Keys of the new dictionary. Duplicates collapse into one entry.",
+      "value": "Object shared by every key. Use a comprehension for separate mutable values."
+    }
+  },
+  "Counter.popitem": {
+    "signature": "Counter.popitem()",
+    "description": "Removes and returns the most recently inserted key and value.",
+    "returns": "tuple",
+    "note": "An empty dictionary raises KeyError.",
+    "example": "from collections import Counter\nd = Counter({\"x\": 2})\nprint(d.popitem(), dict(d))",
+    "output": "('x', 2) {}",
+    "resultType": "tuple",
+    "parameters": {}
   }
 }

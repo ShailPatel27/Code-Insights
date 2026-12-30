@@ -1,0 +1,394 @@
+{
+  "objects.Plot.add": {
+    "signature": "objects.Plot.add(mark, *transforms, orient=None, legend=True, label=None, data=None, **variables)",
+    "description": "Specify a layer of the visualization in terms of mark and data transform(s).",
+    "returns": "objects.Plot",
+    "parameters": {
+      "mark": "The visual representation of the data to use in this layer.",
+      "transforms": "Objects representing transforms to be applied before plotting the data. Currently, at most one Stat can be used, and it must be passed first. This constraint will be relaxed in the future.",
+      "orient": "The orientation of the mark, which also affects how transforms are computed.",
+      "legend": "Option to suppress the mark/mappings for this layer from the legend.",
+      "label": "A label to use for the layer in the legend, independent of any mappings.",
+      "data": "Data source to override the global source provided in the constructor.",
+      "variables": "Additional layer-specific variables, including variables that will be passed directly to the transforms without scaling."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\")\nprint(p.add(so.Dot()).plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\")\nprint(p.add(so.Dot()).plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.facet": {
+    "signature": "objects.Plot.facet(col=None, row=None, order=None, wrap=None)",
+    "description": "Produce subplots with conditional subsets of the data.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "col": "Variables used to define subsets along the columns and/or rows of the grid. Can be references to the global data source passed in the constructor.",
+      "row": "Variables used to define subsets along the columns and/or rows of the grid. Can be references to the global data source passed in the constructor.",
+      "order": "Define the order of the faceting variables.",
+      "wrap": "When using only col or row, wrap subplots across a two-dimensional grid with this many subplots on the faceting dimension."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.facet(col=\"group\").plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.facet(col=\"group\").plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.label": {
+    "signature": "objects.Plot.label(*, title=None, legend=None, **variables)",
+    "description": "Control the labels and titles for axes, legends, and subplots.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "title": "Title for the legend. The default reads from self._hue_var.",
+      "legend": "How to draw the legend.",
+      "variables": "Additional layer-specific variables, including variables that will be passed directly to the transforms without scaling."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.label(x=\"Trial\", y=\"Score\").plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.label(x=\"Trial\", y=\"Score\").plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.layout": {
+    "signature": "objects.Plot.layout(*, size=<default>, engine=<default>, extent=<default>)",
+    "description": "Control the figure size and layout.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "size": "Size of the resulting figure, in inches. Size is inclusive of legend when using pyplot, but not otherwise.",
+      "engine": "Name of method for automatically adjusting the layout to remove overlap. The default depends on whether Plot.on is used.",
+      "extent": "Boundaries of the plot layout, in fractions of the figure size."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.layout(size=(5, 3)).plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.layout(size=(5, 3)).plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.limit": {
+    "signature": "objects.Plot.limit(**limits)",
+    "description": "Control the range of visible data.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "limits": "Lower and upper bounds for tick selection."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.limit(y=(0, 10)).plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.limit(y=(0, 10)).plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.on": {
+    "signature": "objects.Plot.on(target)",
+    "description": "Provide existing Matplotlib figure or axes for drawing the plot.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "target": "Matplotlib object to use."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nimport matplotlib.pyplot as plt\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.on(plt.gca()).plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nimport matplotlib.pyplot as plt\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.on(plt.gca()).plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.pair": {
+    "signature": "objects.Plot.pair(x=None, y=None, wrap=None, cross=True)",
+    "description": "Produce subplots by pairing multiple x and/or y variables.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "x": "Variables that will define the grid of subplots.",
+      "y": "Variables that will define the grid of subplots.",
+      "wrap": "When using only x or y, \"wrap\" subplots across a two-dimensional grid with this many columns (when using x) or rows (when using y).",
+      "cross": "When False, zip the x and y lists such that the first subplot gets the first pair, the second gets the second pair, etc."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df).pair(x=[\"x\", \"y\"], y=[\"y\", \"x\"]).add(so.Dot())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df).pair(x=[\"x\", \"y\"], y=[\"y\", \"x\"]).add(so.Dot())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.plot": {
+    "signature": "objects.Plot.plot(pyplot=False)",
+    "description": "Compile the plot spec and return the Plotter object.",
+    "returns": "Plotter",
+    "parameters": {
+      "pyplot": "Register the figure with Matplotlib pyplot so the playground can display it."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.plot(pyplot=True))",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.save": {
+    "signature": "objects.Plot.save(loc, **kwargs)",
+    "description": "Compile the plot and write it to a buffer or file on disk.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "loc": "Location on disk to save the figure, or a buffer to write into.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nimport io\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.save(io.BytesIO(), format=\"png\"))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nimport io\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.save(io.BytesIO(), format=\"png\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.scale": {
+    "signature": "objects.Plot.scale(**scales)",
+    "description": "Specify mappings from data units to visual properties.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "scales": "Mappings from variable names to scales."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.scale(x=so.Continuous()).plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.scale(x=so.Continuous()).plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.share": {
+    "signature": "objects.Plot.share(**shares)",
+    "description": "Control sharing of axis limits and ticks across subplots.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "shares": "Specify which axes share their limits across panels."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.share(y=False).plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.share(y=False).plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.show": {
+    "signature": "objects.Plot.show(**kwargs)",
+    "description": "Compile the plot and display it by hooking into pyplot.",
+    "returns": "None",
+    "parameters": {
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.show())",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.show())",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Plot.theme": {
+    "signature": "objects.Plot.theme(config, /)",
+    "description": "Control the appearance of elements in the plot.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "config": "Mapping of Matplotlib configuration keys to values."
+    },
+    "note": "Keep the returned plot specification when chaining changes.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.theme({\"axes.grid\": True}).plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.theme({\"axes.grid\": True}).plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

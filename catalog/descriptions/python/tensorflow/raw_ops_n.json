@@ -1,0 +1,341 @@
+{
+  "raw_ops.NcclAllReduce": {
+    "signature": "raw_ops.NcclAllReduce(input, reduction, num_devices, shared_name, name=None)",
+    "description": "Outputs a tensor containing the reduction across all input tensors.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, float32, float64, int32, int64.",
+      "reduction": "A string from: \"min\", \"max\", \"prod\", \"sum\".",
+      "num_devices": "An int.",
+      "shared_name": "A string.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NcclAllReduce) or 'raw_ops.NcclAllReduce(input, reduction, num_devices, shared_name, name=None)\\nOutputs a tensor containing the reduction across all input tensors.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NcclBroadcast": {
+    "signature": "raw_ops.NcclBroadcast(input, shape, name=None)",
+    "description": "Sends input to all devices that are connected to the output.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, float32, float64, int32, int64.",
+      "shape": "A tf.TensorShape or list of ints.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NcclBroadcast) or 'raw_ops.NcclBroadcast(input, shape, name=None)\\nSends input to all devices that are connected to the output.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NcclReduce": {
+    "signature": "raw_ops.NcclReduce(input, reduction, name=None)",
+    "description": "Reduces input from num_devices using reduction to a single device.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A list of at least 1 Tensor objects with the same type in: half, float32, float64, int32, int64.",
+      "reduction": "A string from: \"min\", \"max\", \"prod\", \"sum\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NcclReduce) or 'raw_ops.NcclReduce(input, reduction, name=None)\\nReduces input from num_devices using reduction to a single device.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Ndtri": {
+    "signature": "raw_ops.Ndtri(x, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Ndtri) or 'raw_ops.Ndtri(x, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NearestNeighbors": {
+    "signature": "raw_ops.NearestNeighbors(points, centers, k, name=None)",
+    "description": "Selects the k nearest centers for each point.",
+    "returns": "A tuple of Tensor objects (nearest_center_indices, nearest_center_distances).",
+    "parameters": {
+      "points": "A Tensor of type float32. Matrix of shape (n, d). Rows are assumed to be input points.",
+      "centers": "A Tensor of type float32. Matrix of shape (m, d). Rows are assumed to be centers.",
+      "k": "A Tensor of type int64. Number of nearest centers to return for each point. If k is larger than m, then only m centers are returned.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NearestNeighbors) or 'raw_ops.NearestNeighbors(points, centers, k, name=None)\\nSelects the k nearest centers for each point.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Neg": {
+    "signature": "raw_ops.Neg(x, name=None)",
+    "description": "Computes numerical negative value element-wise.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64, int8, int16, int32, int64, complex64, complex128.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Neg(x=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Neg(x=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.NextAfter": {
+    "signature": "raw_ops.NextAfter(x1, x2, name=None)",
+    "description": "Returns the next representable value of x1 in the direction of x2, element-wise.",
+    "returns": "A Tensor. Has the same type as x1.",
+    "parameters": {
+      "x1": "A Tensor. Must be one of the following types: float64, float32.",
+      "x2": "A Tensor. Must have the same type as x1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.NextAfter(x1=x, x2=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.NextAfter(x1=x, x2=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.NextIteration": {
+    "signature": "raw_ops.NextIteration(data, name=None)",
+    "description": "Makes its input available to the next iteration.",
+    "returns": "A Tensor. Has the same type as data.",
+    "parameters": {
+      "data": "A Tensor. The tensor to be made available to the next iteration.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NextIteration) or 'raw_ops.NextIteration(data, name=None)\\nMakes its input available to the next iteration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NoOp": {
+    "signature": "raw_ops.NoOp(name=None)",
+    "description": "Does nothing. Only useful as a placeholder for control edges.",
+    "returns": "The created Operation.",
+    "parameters": {
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NoOp) or 'raw_ops.NoOp(name=None)\\nDoes nothing. Only useful as a placeholder for control edges.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NonDeterministicInts": {
+    "signature": "raw_ops.NonDeterministicInts(shape, dtype=tf.int64, name=None)",
+    "description": "Non-deterministically generates some integers.",
+    "returns": "A Tensor of type dtype.",
+    "parameters": {
+      "shape": "A Tensor. The shape of the output tensor.",
+      "dtype": "An optional tf.DType. Defaults to tf.int64. The type of the output.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NonDeterministicInts) or 'raw_ops.NonDeterministicInts(shape, dtype=tf.int64, name=None)\\nNon-deterministically generates some integers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NonMaxSuppression": {
+    "signature": "raw_ops.NonMaxSuppression(boxes, scores, max_output_size, iou_threshold=0.5, name=None)",
+    "description": "Greedily selects a subset of bounding boxes in descending order of score,",
+    "returns": "A Tensor of type int32.",
+    "parameters": {
+      "boxes": "A Tensor of type float32. A 2-D float tensor of shape [num_boxes, 4].",
+      "scores": "A Tensor of type float32. A 1-D float tensor of shape [num_boxes] representing a single score corresponding to each box (each row of boxes).",
+      "max_output_size": "A Tensor of type int32. A scalar integer tensor representing the maximum number of boxes to be selected by non max suppression.",
+      "iou_threshold": "An optional float. Defaults to 0.5. A float representing the threshold for deciding whether boxes overlap too much with respect to IOU.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NonMaxSuppression) or 'raw_ops.NonMaxSuppression(boxes, scores, max_output_size, iou_threshold=0.5, name=None)\\nGreedily selects a subset of bounding boxes in descending order of score,')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NonMaxSuppressionV2": {
+    "signature": "raw_ops.NonMaxSuppressionV2(boxes, scores, max_output_size, iou_threshold, name=None)",
+    "description": "Greedily selects a subset of bounding boxes in descending order of score,",
+    "returns": "A Tensor of type int32.",
+    "parameters": {
+      "boxes": "A Tensor. Must be one of the following types: half, float32. A 2-D float tensor of shape [num_boxes, 4].",
+      "scores": "A Tensor. Must have the same type as boxes. A 1-D float tensor of shape [num_boxes] representing a single score corresponding to each box (each row of boxes).",
+      "max_output_size": "A Tensor of type int32. A scalar integer tensor representing the maximum number of boxes to be selected by non max suppression.",
+      "iou_threshold": "A Tensor. Must be one of the following types: half, float32. A 0-D float tensor representing the threshold for deciding whether boxes overlap too much with respect to IOU.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NonMaxSuppressionV2) or 'raw_ops.NonMaxSuppressionV2(boxes, scores, max_output_size, iou_threshold, name=None)\\nGreedily selects a subset of bounding boxes in descending order of score,')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NonMaxSuppressionV3": {
+    "signature": "raw_ops.NonMaxSuppressionV3(boxes, scores, max_output_size, iou_threshold, score_threshold, name=None)",
+    "description": "Greedily selects a subset of bounding boxes in descending order of score,",
+    "returns": "A Tensor of type int32.",
+    "parameters": {
+      "boxes": "A Tensor. Must be one of the following types: half, float32. A 2-D float tensor of shape [num_boxes, 4].",
+      "scores": "A Tensor. Must have the same type as boxes. A 1-D float tensor of shape [num_boxes] representing a single score corresponding to each box (each row of boxes).",
+      "max_output_size": "A Tensor of type int32. A scalar integer tensor representing the maximum number of boxes to be selected by non max suppression.",
+      "iou_threshold": "A Tensor. Must be one of the following types: half, float32. A 0-D float tensor representing the threshold for deciding whether boxes overlap too much with respect to IOU.",
+      "score_threshold": "A Tensor. Must have the same type as iou_threshold. A 0-D float tensor representing the threshold for deciding when to remove boxes based on score.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NonMaxSuppressionV3) or 'raw_ops.NonMaxSuppressionV3(boxes, scores, max_output_size, iou_threshold, score_threshold, name=None)\\nGreedily selects a subset of bounding boxes in descending order of score,')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NonMaxSuppressionV4": {
+    "signature": "raw_ops.NonMaxSuppressionV4(boxes, scores, max_output_size, iou_threshold, score_threshold, pad_to_max_output_size=False, name=None)",
+    "description": "Greedily selects a subset of bounding boxes in descending order of score,",
+    "returns": "A tuple of Tensor objects (selected_indices, valid_outputs).",
+    "parameters": {
+      "boxes": "A Tensor. Must be one of the following types: half, float32. A 2-D float tensor of shape [num_boxes, 4].",
+      "scores": "A Tensor. Must have the same type as boxes. A 1-D float tensor of shape [num_boxes] representing a single score corresponding to each box (each row of boxes).",
+      "max_output_size": "A Tensor of type int32. A scalar integer tensor representing the maximum number of boxes to be selected by non max suppression.",
+      "iou_threshold": "A Tensor. Must be one of the following types: half, float32. A 0-D float tensor representing the threshold for deciding whether boxes overlap too much with respect to IOU.",
+      "score_threshold": "A Tensor. Must have the same type as iou_threshold. A 0-D float tensor representing the threshold for deciding when to remove boxes based on score.",
+      "pad_to_max_output_size": "An optional bool. Defaults to False. If true, the output selected_indices is padded to be of length max_output_size. Defaults to false.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NonMaxSuppressionV4) or 'raw_ops.NonMaxSuppressionV4(boxes, scores, max_output_size, iou_threshold, score_threshold, pad_to_max_output_size=False, name=None)\\nGreedily selects a subset of bounding boxes in descending order of score,')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NonMaxSuppressionV5": {
+    "signature": "raw_ops.NonMaxSuppressionV5(boxes, scores, max_output_size, iou_threshold, score_threshold, soft_nms_sigma, pad_to_max_output_size=False, name=None)",
+    "description": "Greedily selects a subset of bounding boxes in descending order of score,",
+    "returns": "A tuple of Tensor objects (selected_indices, selected_scores, valid_outputs).",
+    "parameters": {
+      "boxes": "A Tensor. Must be one of the following types: half, float32. A 2-D float tensor of shape [num_boxes, 4].",
+      "scores": "A Tensor. Must have the same type as boxes. A 1-D float tensor of shape [num_boxes] representing a single score corresponding to each box (each row of boxes).",
+      "max_output_size": "A Tensor of type int32. A scalar integer tensor representing the maximum number of boxes to be selected by non max suppression.",
+      "iou_threshold": "A Tensor. Must have the same type as boxes. A 0-D float tensor representing the threshold for deciding whether boxes overlap too much with respect to IOU.",
+      "score_threshold": "A Tensor. Must have the same type as boxes. A 0-D float tensor representing the threshold for deciding when to remove boxes based on score.",
+      "soft_nms_sigma": "A Tensor.",
+      "pad_to_max_output_size": "An optional bool. Defaults to False. If true, the output selected_indices is padded to be of length max_output_size. Defaults to false.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NonMaxSuppressionV5) or 'raw_ops.NonMaxSuppressionV5(boxes, scores, max_output_size, iou_threshold, score_threshold, soft_nms_sigma, pad_to_max_output_size=False, name=None)\\nGreedily selects a subset of bounding boxes in descending order of score,')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NonMaxSuppressionWithOverlaps": {
+    "signature": "raw_ops.NonMaxSuppressionWithOverlaps(overlaps, scores, max_output_size, overlap_threshold, score_threshold, name=None)",
+    "description": "Greedily selects a subset of bounding boxes in descending order of score,",
+    "returns": "A Tensor of type int32.",
+    "parameters": {
+      "overlaps": "A Tensor of type float32. A 2-D float tensor of shape [num_boxes, num_boxes] representing the n-by-n box overlap values.",
+      "scores": "A Tensor of type float32. A 1-D float tensor of shape [num_boxes] representing a single score corresponding to each box (each row of boxes).",
+      "max_output_size": "A Tensor of type int32. A scalar integer tensor representing the maximum number of boxes to be selected by non max suppression.",
+      "overlap_threshold": "A Tensor of type float32. A 0-D float tensor representing the threshold for deciding whether boxes overlap too.",
+      "score_threshold": "A Tensor of type float32. A 0-D float tensor representing the threshold for deciding when to remove boxes based on score.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NonMaxSuppressionWithOverlaps) or 'raw_ops.NonMaxSuppressionWithOverlaps(overlaps, scores, max_output_size, overlap_threshold, score_threshold, name=None)\\nGreedily selects a subset of bounding boxes in descending order of score,')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NonSerializableDataset": {
+    "signature": "raw_ops.NonSerializableDataset(input_dataset, output_types, output_shapes, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NonSerializableDataset) or 'raw_ops.NonSerializableDataset(input_dataset, output_types, output_shapes, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.NotEqual": {
+    "signature": "raw_ops.NotEqual(x, y, incompatible_shape_error=True, name=None)",
+    "description": "Returns the truth value of (x != y) element-wise.",
+    "returns": "A Tensor of type bool.",
+    "parameters": {
+      "x": "A Tensor.",
+      "y": "A Tensor. Must have the same type as x.",
+      "incompatible_shape_error": "An optional bool. Defaults to True.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.NotEqual(x=x, y=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.NotEqual(x=x, y=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.NthElement": {
+    "signature": "raw_ops.NthElement(input, n, reverse=False, name=None)",
+    "description": "Finds values of the n-th order statistic for the last dimension.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64. 1-D or higher with last dimension at least n+1.",
+      "n": "A Tensor of type int32. 0-D. Position of sorted vector to select along the last dimension (along each row for matrices). Valid range of n is [0, input.shape[:-1])",
+      "reverse": "An optional bool. Defaults to False. When set to True, find the nth-largest value in the vector and vice versa.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.NthElement) or 'raw_ops.NthElement(input, n, reverse=False, name=None)\\nFinds values of the n-th order statistic for the last dimension.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

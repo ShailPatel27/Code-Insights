@@ -1,0 +1,1300 @@
+{
+  "io.formats.style.Styler.apply": {
+    "signature": "io.formats.style.Styler.apply(func, axis=0, subset=None, **kwargs)",
+    "description": "Apply a CSS-styling function column-wise, row-wise, or table-wise.",
+    "returns": "Styler",
+    "parameters": {
+      "func": "func should take a Series if axis in [0,1] and return a list-like object of same length, or a Series, not necessarily of same length, with valid index labels considering subset.",
+      "axis": "Apply to each column (axis=0 or 'index'), to each row (axis=1 or 'columns'), or to the entire DataFrame at once with axis=None.",
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "kwargs": "Pass along to func."
+    },
+    "note": "Updates the HTML representation with the result.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.apply(lambda a: [\"color: blue\"] * len(a)).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.apply(lambda a: [\"color: blue\"] * len(a)).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.apply_index": {
+    "signature": "io.formats.style.Styler.apply_index(func, axis=0, level=None, **kwargs)",
+    "description": "Apply a CSS-styling function to the index or column headers, level-wise.",
+    "returns": "Styler",
+    "parameters": {
+      "func": "func should take a Series and return a string array of the same length.",
+      "axis": "The headers over which to apply the function.",
+      "level": "If index is MultiIndex the level(s) over which to apply the function.",
+      "kwargs": "Pass along to func."
+    },
+    "note": "Updates the HTML representation with the result.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.apply_index(lambda a: [\"color: blue\"] * len(a)).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.apply_index(lambda a: [\"color: blue\"] * len(a)).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.background_gradient": {
+    "signature": "io.formats.style.Styler.background_gradient(cmap='PuBu', low=0, high=0, axis=0, subset=None, text_color_threshold=0.408, vmin=None, vmax=None, gmap=None)",
+    "description": "Color the background in a gradient style.",
+    "returns": "Styler",
+    "parameters": {
+      "cmap": "Matplotlib colormap.",
+      "low": "Compress the color range at the low end. This is a multiple of the data range to extend below the minimum; good values usually in [0, 1], defaults to 0.",
+      "high": "Compress the color range at the high end. This is a multiple of the data range to extend above the maximum; good values usually in [0, 1], defaults to 0.",
+      "axis": "Apply to each column (axis=0 or 'index'), to each row (axis=1 or 'columns'), or to the entire DataFrame at once with axis=None.",
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "text_color_threshold": "Luminance threshold for determining text color in [0, 1]. Facilitates text visibility across varying background colors. All text is dark if 0, and light if 1, defaults to 0.408.",
+      "vmin": "Minimum data value that corresponds to colormap minimum value. If not specified the minimum value of the data (or gmap) will be used.",
+      "vmax": "Maximum data value that corresponds to colormap maximum value. If not specified the maximum value of the data (or gmap) will be used.",
+      "gmap": "Gradient map for determining the background colors."
+    },
+    "note": "The background color is determined according to the data in each column, row or frame, or by a given gradient map. Requires matplotlib.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.background_gradient().to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.background_gradient().to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.bar": {
+    "signature": "io.formats.style.Styler.bar(subset=None, axis=0, *, color=None, cmap=None, width=100, height=100, align='mid', vmin=None, vmax=None, props='width: 10em;')",
+    "description": "Draw bar chart in the cell backgrounds.",
+    "returns": "Styler",
+    "parameters": {
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "axis": "Apply to each column (axis=0 or 'index'), to each row (axis=1 or 'columns'), or to the entire DataFrame at once with axis=None.",
+      "color": "If a str is passed, the color is the same for both negative and positive numbers. If 2-tuple/list is used, the first element is the color_negative and the second is the color_positive (eg: ['#d65f5f', '#5fba7d']).",
+      "cmap": "A string name of a matplotlib Colormap, or a Colormap object. Cannot be used together with color.",
+      "width": "The percentage of the cell, measured from the left, in which to draw the bars, in [0, 100].",
+      "height": "The percentage height of the bar in the cell, centrally aligned, in [0,100].",
+      "align": "How to align the bars within the cells relative to a width adjusted center.",
+      "vmin": "Minimum bar value, defining the left hand limit of the bar drawing range, lower values are clipped to vmin. When None (default): the minimum value of the data will be used.",
+      "vmax": "Maximum bar value, defining the right hand limit of the bar drawing range, higher values are clipped to vmax. When None (default): the maximum value of the data will be used.",
+      "props": "The base CSS of the cell that is extended to add the bar chart. Defaults to \"width: 10em;\"."
+    },
+    "note": "Renders horizontal bars as CSS gradients within table cells, proportional to the underlying cell values. Colors can be customized with a single color, a positive/negative pair, or a colormap.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.bar().to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.bar().to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.clear": {
+    "signature": "io.formats.style.Styler.clear()",
+    "description": "Reset the Styler, removing any previously applied styles.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Styles affect the rendered table. The underlying values stay unchanged.",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.clear())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.clear())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.concat": {
+    "signature": "io.formats.style.Styler.concat(other)",
+    "description": "Append another Styler to combine the output into a single table.",
+    "returns": "Styler",
+    "parameters": {
+      "other": "The other Styler object which has already been styled and formatted. The data for this Styler must have the same columns as the original, and the number of index levels must also be the same to render correctly."
+    },
+    "note": "This method enables combining multiple styled DataFrames into a single HTML, LaTeX, or string output by appending additional summary rows or related data beneath the original table.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.concat(pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.concat(pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.env": {
+    "signature": "io.formats.style.Styler.env",
+    "description": "The core component of Jinja is the Environment.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Styles affect the rendered table. The underlying values stay unchanged.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.env)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.env)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.export": {
+    "signature": "io.formats.style.Styler.export()",
+    "description": "Export the styles applied to the current Styler.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Can be applied to a second Styler with Styler.use.",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.export())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.export())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.format": {
+    "signature": "io.formats.style.Styler.format(formatter=None, subset=None, na_rep=None, precision=None, decimal='.', thousands=None, escape=None, hyperlinks=None)",
+    "description": "Format the text display value of cells.",
+    "returns": "Styler",
+    "parameters": {
+      "formatter": "Object to define how values are displayed. See notes.",
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "na_rep": "Representation for missing values. If na_rep is None, no special formatting is applied.",
+      "precision": "Floating point precision to use for display purposes, if not determined by the specified formatter.",
+      "decimal": "Character used as decimal separator for floats, complex and integers.",
+      "thousands": "Character used as thousands separator for floats, complex and integers.",
+      "escape": "Use 'html' to replace the characters &, <, >, ', and \" in cell display string with HTML-safe sequences.",
+      "hyperlinks": "Convert string patterns containing https://, http://, ftp:// or www. to HTML <a> tags as clickable URL hyperlinks if \"html\", or LaTeX \\href commands if \"latex\"."
+    },
+    "note": "This method allows control over how each data cell is displayed by assigning a formatter function or format string.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.format(\"{:.1f}\").to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.format(\"{:.1f}\").to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.format_index": {
+    "signature": "io.formats.style.Styler.format_index(formatter=None, axis=0, level=None, na_rep=None, precision=None, decimal='.', thousands=None, escape=None, hyperlinks=None)",
+    "description": "Format the text display value of index labels or column headers.",
+    "returns": "Styler",
+    "parameters": {
+      "formatter": "Object to define how values are displayed. See notes.",
+      "axis": "Whether to apply the formatter to the index or column headers.",
+      "level": "The level(s) over which to apply the generic formatter.",
+      "na_rep": "Representation for missing values. If na_rep is None, no special formatting is applied.",
+      "precision": "Floating point precision to use for display purposes, if not determined by the specified formatter.",
+      "decimal": "Character used as decimal separator for floats, complex and integers.",
+      "thousands": "Character used as thousands separator for floats, complex and integers.",
+      "escape": "Use 'html' to replace the characters &, <, >, ', and \" in cell display string with HTML-safe sequences.",
+      "hyperlinks": "Convert string patterns containing https://, http://, ftp:// or www. to HTML <a> tags as clickable URL hyperlinks if \"html\", or LaTeX \\href commands if \"latex\"."
+    },
+    "note": "This method assigns a formatting function to the index or column header labels of the DataFrame, similar to Styler.format but applied to the axis labels rather than the data cells.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.format_index(str).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.format_index(str).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.format_index_names": {
+    "signature": "io.formats.style.Styler.format_index_names(formatter=None, axis=0, level=None, na_rep=None, precision=None, decimal='.', thousands=None, escape=None, hyperlinks=None)",
+    "description": "Format the text display value of index names or column names.",
+    "returns": "Styler",
+    "parameters": {
+      "formatter": "Object to define how values are displayed. See notes.",
+      "axis": "Whether to apply the formatter to the index or column headers.",
+      "level": "The level(s) over which to apply the generic formatter.",
+      "na_rep": "Representation for missing values. If na_rep is None, no special formatting is applied.",
+      "precision": "Floating point precision to use for display purposes, if not determined by the specified formatter.",
+      "decimal": "Character used as decimal separator for floats, complex and integers.",
+      "thousands": "Character used as thousands separator for floats, complex and integers.",
+      "escape": "Use 'html' to replace the characters &, <, >, ', and \" in cell display string with HTML-safe sequences.",
+      "hyperlinks": "Convert string patterns containing https://, http://, ftp:// or www. to HTML <a> tags as clickable URL hyperlinks if \"html\", or LaTeX \\href commands if \"latex\"."
+    },
+    "note": "This method has a similar signature to Styler.format_index. Since names are generally label based, and often not numeric, the typical features expected to be more frequently used here are escape and hyperlinks.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.format_index_names().to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.format_index_names().to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.from_custom_template": {
+    "signature": "io.formats.style.Styler.from_custom_template(searchpath, html_table=None, html_style=None)",
+    "description": "Factory function for creating a subclass of Styler.",
+    "returns": "subclass of Styler",
+    "parameters": {
+      "searchpath": "Path or paths of directories containing the templates.",
+      "html_table": "Name of your custom template to replace the html_table template.",
+      "html_style": "Name of your custom template to replace the html_style template."
+    },
+    "note": "Uses custom templates and Jinja environment.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.io.formats.style\nprint(inspect.getdoc(pd.io.formats.style.Styler.from_custom_template) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "io.formats.style.Styler.hide": {
+    "signature": "io.formats.style.Styler.hide(subset=None, axis=0, level=None, names=False)",
+    "description": "Hide the entire index / column headers, or specific rows / columns from display.",
+    "returns": "Styler",
+    "parameters": {
+      "subset": "A valid 1d input or single key along the axis within DataFrame.loc[<subset>, :] or DataFrame.loc[:, <subset>] depending upon axis, to limit data to select hidden rows / columns.",
+      "axis": "Apply to the index or columns.",
+      "level": "The level(s) to hide in a MultiIndex if hiding the entire index / column headers. Cannot be used simultaneously with subset.",
+      "names": "Whether to hide the level name(s) of the index / columns headers in the case it (or at least one the levels) remains visible."
+    },
+    "note": "This method controls the visibility of rows, columns, and axis headers in the rendered output.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.hide(axis=\"index\").to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.hide(axis=\"index\").to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.highlight_between": {
+    "signature": "io.formats.style.Styler.highlight_between(subset=None, color='yellow', axis=0, left=None, right=None, inclusive='both', props=None)",
+    "description": "Highlight a defined range with a style.",
+    "returns": "Styler",
+    "parameters": {
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "color": "Background color to use for highlighting.",
+      "axis": "If left or right given as sequence, axis along which to apply those boundaries. See examples.",
+      "left": "Left bound for defining the range.",
+      "right": "Right bound for defining the range.",
+      "inclusive": "Identify whether bounds are closed or open.",
+      "props": "CSS properties to use for highlighting. If props is given, color is not used."
+    },
+    "note": "Applies a background color or custom CSS properties to cells whose values fall within the range defined by left and right bounds.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_between(left=2, right=4).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_between(left=2, right=4).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.highlight_max": {
+    "signature": "io.formats.style.Styler.highlight_max(subset=None, color='yellow', axis=0, props=None)",
+    "description": "Highlight the maximum with a style.",
+    "returns": "Styler",
+    "parameters": {
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "color": "Background color to use for highlighting.",
+      "axis": "Apply to each column (axis=0 or 'index'), to each row (axis=1 or 'columns'), or to the entire DataFrame at once with axis=None.",
+      "props": "CSS properties to use for highlighting. If props is given, color is not used."
+    },
+    "note": "Applies a background color or custom CSS properties to cells containing the maximum value along the specified axis.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_max().to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_max().to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.highlight_min": {
+    "signature": "io.formats.style.Styler.highlight_min(subset=None, color='yellow', axis=0, props=None)",
+    "description": "Highlight the minimum with a style.",
+    "returns": "Styler",
+    "parameters": {
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "color": "Background color to use for highlighting.",
+      "axis": "Apply to each column (axis=0 or 'index'), to each row (axis=1 or 'columns'), or to the entire DataFrame at once with axis=None.",
+      "props": "CSS properties to use for highlighting. If props is given, color is not used."
+    },
+    "note": "Applies a background color or custom CSS properties to cells containing the minimum value along the specified axis.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_min().to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_min().to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.highlight_null": {
+    "signature": "io.formats.style.Styler.highlight_null(color='red', subset=None, props=None)",
+    "description": "Highlight missing values with a style.",
+    "returns": "Styler",
+    "parameters": {
+      "color": "Background color to use for highlighting.",
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "props": "CSS properties to use for highlighting. If props is given, color is not used."
+    },
+    "note": "Applies a background color or custom CSS properties to cells containing missing (NaN) values in the DataFrame.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_null().to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_null().to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.highlight_quantile": {
+    "signature": "io.formats.style.Styler.highlight_quantile(subset=None, color='yellow', axis=0, q_left=0.0, q_right=1.0, interpolation='linear', inclusive='both', props=None)",
+    "description": "Highlight values defined by a quantile with a style.",
+    "returns": "Styler",
+    "parameters": {
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "color": "Background color to use for highlighting.",
+      "axis": "Axis along which to determine and highlight quantiles. If None quantiles are measured over the entire DataFrame. See examples.",
+      "q_left": "Left bound, in [0, q_right), for the target quantile range.",
+      "q_right": "Right bound, in (q_left, 1], for the target quantile range.",
+      "interpolation": "Argument passed to Series.quantile or DataFrame.quantile for quantile estimation.",
+      "inclusive": "Identify whether quantile bounds are closed or open.",
+      "props": "CSS properties to use for highlighting. If props is given, color is not used."
+    },
+    "note": "Applies a background color or custom CSS properties to cells whose values fall within the quantile range specified by q_left and q_right.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_quantile().to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.highlight_quantile().to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.loader": {
+    "signature": "io.formats.style.Styler.loader",
+    "description": "Load templates from a directory in the file system.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "The path can be relative or absolute. Relative paths are relative to the current working directory.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.loader)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.loader)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.map": {
+    "signature": "io.formats.style.Styler.map(func, subset=None, **kwargs)",
+    "description": "Apply a CSS-styling function elementwise.",
+    "returns": "Styler",
+    "parameters": {
+      "func": "func should take a scalar and return a string.",
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "kwargs": "Pass along to func."
+    },
+    "note": "Updates the HTML representation with the result.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.map(lambda v: \"color: red\" if v > 3 else \"\").to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.map(lambda v: \"color: red\" if v > 3 else \"\").to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.map_index": {
+    "signature": "io.formats.style.Styler.map_index(func, axis=0, level=None, **kwargs)",
+    "description": "Apply a CSS-styling function to the index or column headers, elementwise.",
+    "returns": "Styler",
+    "parameters": {
+      "func": "func should take a scalar and return a string.",
+      "axis": "The headers over which to apply the function.",
+      "level": "If index is MultiIndex the level(s) over which to apply the function.",
+      "kwargs": "Pass along to func."
+    },
+    "note": "Updates the HTML representation with the result.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.map_index(lambda v: \"color: blue\").to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.map_index(lambda v: \"color: blue\").to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.pipe": {
+    "signature": "io.formats.style.Styler.pipe(func, *args, **kwargs)",
+    "description": "Apply func(self, *args, kwargs), and return the result.",
+    "returns": "Depends on input",
+    "parameters": {
+      "func": "Function to apply to the Styler. Alternatively, a (callable, keyword) tuple where keyword is a string indicating the keyword of callable that expects the Styler.",
+      "args": "Arguments passed to func.",
+      "kwargs": "A dictionary of keyword arguments passed into func."
+    },
+    "note": "This is useful for chaining multiple user-defined styling operations in a readable manner, rather than nesting function calls.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.pipe(lambda st: st.highlight_max()).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.pipe(lambda st: st.highlight_max()).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.relabel_index": {
+    "signature": "io.formats.style.Styler.relabel_index(labels, axis=0, level=None)",
+    "description": "Relabel the index, or column header, keys to display a set of specified values.",
+    "returns": "Styler",
+    "parameters": {
+      "labels": "New labels to display. Must have same length as the underlying values not hidden.",
+      "axis": "Apply to the index or columns.",
+      "level": "The level(s) over which to apply the new labels. If None will apply to all levels of an Index or MultiIndex which are not hidden."
+    },
+    "note": "This method provides a way to completely replace the displayed index or column header labels with user-specified values without modifying the underlying DataFrame.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.relabel_index([\"A\", \"B\"], axis=1).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.relabel_index([\"A\", \"B\"], axis=1).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.set_caption": {
+    "signature": "io.formats.style.Styler.set_caption(caption)",
+    "description": "Set the text added to a <caption> HTML element.",
+    "returns": "Styler",
+    "parameters": {
+      "caption": "For HTML output either the string input is used or the first element of the tuple."
+    },
+    "note": "This method sets the table caption that is rendered as a <caption> element in HTML output or as a \\caption command in LaTeX output.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.set_caption(\"Scores\").to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.set_caption(\"Scores\").to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.set_properties": {
+    "signature": "io.formats.style.Styler.set_properties(subset=None, **kwargs)",
+    "description": "Set defined CSS-properties to each <td> HTML element for the given subset.",
+    "returns": "Styler",
+    "parameters": {
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "kwargs": "A dictionary of property, value pairs to be set for each cell."
+    },
+    "note": "This is a convenience method that applies one or more CSS property-value pairs uniformly to every <td> element in the specified subset.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.set_properties(color=\"blue\").to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.set_properties(color=\"blue\").to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.set_sticky": {
+    "signature": "io.formats.style.Styler.set_sticky(axis=0, pixel_size=None, levels=None)",
+    "description": "Add CSS to permanently display the index or column headers in a scrolling frame.",
+    "returns": "Styler",
+    "parameters": {
+      "axis": "Whether to make the index or column headers sticky.",
+      "pixel_size": "Required to configure the width of index cells or the height of column header cells when sticking a MultiIndex (or with a named Index). Defaults to 75 and 25 respectively.",
+      "levels": "If axis is a MultiIndex the specific levels to stick. If None will stick all levels."
+    },
+    "note": "This method applies CSS position: sticky rules so that the index or column headers remain visible while scrolling through large tables.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.set_sticky().to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.set_sticky().to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.set_table_attributes": {
+    "signature": "io.formats.style.Styler.set_table_attributes(attributes)",
+    "description": "Set the table attributes added to the <table> HTML element.",
+    "returns": "Styler",
+    "parameters": {
+      "attributes": "Table attributes to be added to the <table> HTML element."
+    },
+    "note": "These are items in addition to automatic (by default) id attribute.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.set_table_attributes('class=\"scores\"').to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.set_table_attributes('class=\"scores\"').to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.set_table_styles": {
+    "signature": "io.formats.style.Styler.set_table_styles(table_styles=None, axis=0, overwrite=True, css_class_names=None)",
+    "description": "Set the table styles included within the <style> HTML element.",
+    "returns": "Styler",
+    "parameters": {
+      "table_styles": "If supplying a list, each individual table_style should be a dictionary with selector and props keys.",
+      "axis": "Apply to each column (axis=0 or 'index'), to each row (axis=1 or 'columns'). Only used if table_styles is dict.",
+      "overwrite": "Styles are replaced if True, or extended if False. CSS rules are preserved so most recent styles set will dominate if selectors intersect.",
+      "css_class_names": "A dict of strings used to replace the default CSS classes described below."
+    },
+    "note": "This function can be used to style the entire table, columns, rows or specific HTML selectors.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.set_table_styles([{\"selector\": \"th\", \"props\": \"color: blue;\"}]).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.set_table_styles([{\"selector\": \"th\", \"props\": \"color: blue;\"}]).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.set_td_classes": {
+    "signature": "io.formats.style.Styler.set_td_classes(classes)",
+    "description": "Set the class attribute of <td> HTML elements.",
+    "returns": "Styler",
+    "parameters": {
+      "classes": "DataFrame containing strings that will be translated to CSS classes, mapped by identical column and index key values that must exist on the underlying Styler data."
+    },
+    "note": "This method accepts a DataFrame of CSS class names and maps them to the corresponding <td> elements in the rendered HTML table using matching index and column keys.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.set_td_classes(pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).astype(str)).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.set_td_classes(pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).astype(str)).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.set_tooltips": {
+    "signature": "io.formats.style.Styler.set_tooltips(ttips, props=None, css_class=None, as_title_attribute=False)",
+    "description": "Set the DataFrame of strings on Styler generating :hover tooltips.",
+    "returns": "Styler",
+    "parameters": {
+      "ttips": "DataFrame containing strings that will be translated to tooltips, mapped by identical column and index values that must exist on the underlying Styler data.",
+      "props": "List of (attr, value) tuples or a valid CSS string. If None adopts the internal default values described in notes.",
+      "css_class": "Name of the tooltip class used in CSS, should conform to HTML standards. Only useful if integrating tooltips with external CSS. If None uses the internal default value 'pd-t'.",
+      "as_title_attribute": "Add the tooltip text as title attribute to resultant <td> element. If True then props and css_class arguments are ignored."
+    },
+    "note": "These string based tooltips are only applicable to <td> HTML elements, and cannot be used for column or index headers.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.set_tooltips(pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).astype(str)).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.set_tooltips(pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).astype(str)).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.set_uuid": {
+    "signature": "io.formats.style.Styler.set_uuid(uuid)",
+    "description": "Set the uuid applied to id attributes of HTML elements.",
+    "returns": "Styler",
+    "parameters": {
+      "uuid": "The uuid to be applied to id attributes of HTML elements."
+    },
+    "note": "Useful for controlling the HTML id attributes when embedding multiple styled DataFrames in the same HTML page, ensuring there are no CSS conflicts between them.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.set_uuid(\"scores\").to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.set_uuid(\"scores\").to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.template_html": {
+    "signature": "io.formats.style.Styler.template_html",
+    "description": "A compiled template that can be rendered.",
+    "returns": "Jinja template",
+    "parameters": {},
+    "note": "Use the methods on Environment to create or load templates. The environment is used to configure how templates are compiled and behave.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.template_html)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.template_html)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.template_html_style": {
+    "signature": "io.formats.style.Styler.template_html_style",
+    "description": "A compiled template that can be rendered.",
+    "returns": "Jinja template",
+    "parameters": {},
+    "note": "Use the methods on Environment to create or load templates. The environment is used to configure how templates are compiled and behave.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.template_html_style)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.template_html_style)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.template_html_table": {
+    "signature": "io.formats.style.Styler.template_html_table",
+    "description": "A compiled template that can be rendered.",
+    "returns": "Jinja template",
+    "parameters": {},
+    "note": "Use the methods on Environment to create or load templates. The environment is used to configure how templates are compiled and behave.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.template_html_table)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.template_html_table)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.template_latex": {
+    "signature": "io.formats.style.Styler.template_latex",
+    "description": "A compiled template that can be rendered.",
+    "returns": "Jinja template",
+    "parameters": {},
+    "note": "Use the methods on Environment to create or load templates. The environment is used to configure how templates are compiled and behave.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.template_latex)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.template_latex)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.template_string": {
+    "signature": "io.formats.style.Styler.template_string",
+    "description": "A compiled template that can be rendered.",
+    "returns": "Jinja template",
+    "parameters": {},
+    "note": "Use the methods on Environment to create or load templates. The environment is used to configure how templates are compiled and behave.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.template_string)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.template_string)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.template_typst": {
+    "signature": "io.formats.style.Styler.template_typst",
+    "description": "A compiled template that can be rendered.",
+    "returns": "Jinja template",
+    "parameters": {},
+    "note": "Use the methods on Environment to create or load templates. The environment is used to configure how templates are compiled and behave.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.template_typst)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.template_typst)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.text_gradient": {
+    "signature": "io.formats.style.Styler.text_gradient(cmap='PuBu', low=0, high=0, axis=0, subset=None, vmin=None, vmax=None, gmap=None)",
+    "description": "Color the text in a gradient style.",
+    "returns": "Styler",
+    "parameters": {
+      "cmap": "Matplotlib colormap.",
+      "low": "Compress the color range at the low end. This is a multiple of the data range to extend below the minimum; good values usually in [0, 1], defaults to 0.",
+      "high": "Compress the color range at the high end. This is a multiple of the data range to extend above the maximum; good values usually in [0, 1], defaults to 0.",
+      "axis": "Apply to each column (axis=0 or 'index'), to each row (axis=1 or 'columns'), or to the entire DataFrame at once with axis=None.",
+      "subset": "A valid 2d input to DataFrame.loc[<subset>], or, in the case of a 1d input or single key, to DataFrame.loc[:, <subset>] where the columns are prioritised, to limit data to *before* applying the function.",
+      "vmin": "Minimum data value that corresponds to colormap minimum value. If not specified the minimum value of the data (or gmap) will be used.",
+      "vmax": "Maximum data value that corresponds to colormap maximum value. If not specified the maximum value of the data (or gmap) will be used.",
+      "gmap": "Gradient map for determining the text colors."
+    },
+    "note": "The text color is determined according to the data in each column, row or frame, or by a given gradient map. Requires matplotlib.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.text_gradient().to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.text_gradient().to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.to_excel": {
+    "signature": "io.formats.style.Styler.to_excel(excel_writer, sheet_name='Sheet1', na_rep='', float_format=None, columns=None, header=True, index=True, index_label=None, startrow=0, startcol=0, engine=None, merge_cells=True, encoding=None, inf_rep='inf', verbose=True, freeze_panes=None, storage_options=None, autofilter=False)",
+    "description": "Write Styler to an Excel sheet.",
+    "returns": "None",
+    "parameters": {
+      "excel_writer": "File path or existing ExcelWriter.",
+      "sheet_name": "Name of sheet which will contain DataFrame.",
+      "na_rep": "Missing data representation.",
+      "float_format": "Format string for floating point numbers. For example float_format=\"%.2f\" will format 0.1234 to 0.12.",
+      "columns": "Columns to write.",
+      "header": "Write out the column names. If a list of string is given it is assumed to be aliases for the column names.",
+      "index": "Write row names (index).",
+      "index_label": "Column label for index column(s) if desired. If not specified, and header and index are True, then the index names are used. A sequence should be given if the DataFrame uses MultiIndex.",
+      "startrow": "Upper left cell row to dump data frame.",
+      "startcol": "Upper left cell column to dump data frame.",
+      "engine": "Write engine to use, 'openpyxl' or 'xlsxwriter'. You can also set this via the options io.excel.xlsx.writer or io.excel.xlsm.writer.",
+      "merge_cells": "If True, write MultiIndex index and columns as merged cells. If 'columns', merge MultiIndex column cells only.",
+      "encoding": "Unused parameter, present for compatibility.",
+      "inf_rep": "Representation for infinity (there is no native representation for infinity in Excel).",
+      "verbose": "Optional unused parameter, present for compatibility.",
+      "freeze_panes": "Specifies the one-based bottommost row and rightmost column that is to be frozen.",
+      "storage_options": "Extra options that make sense for a particular storage connection, e.g.",
+      "autofilter": "If True, add automatic filters to all columns."
+    },
+    "note": "To write a single Styler to an Excel .xlsx file it is only necessary to specify a target file name.",
+    "example": "import pandas as pd\nfrom io import BytesIO\nbuf = BytesIO()\npd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style.to_excel(buf)\nprint(buf.tell())",
+    "playground": {
+      "template": "import pandas as pd\nfrom io import BytesIO\nbuf = BytesIO()\npd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style.to_excel(buf)\nprint(buf.tell())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.to_html": {
+    "signature": "io.formats.style.Styler.to_html(buf=None, *, table_uuid=None, table_attributes=None, sparse_index=None, sparse_columns=None, bold_headers=False, caption=None, max_rows=None, max_columns=None, encoding=None, doctype_html=False, exclude_styles=False, **kwargs)",
+    "description": "Write Styler to a file, buffer or string in HTML-CSS format.",
+    "returns": "str or None",
+    "parameters": {
+      "buf": "String, path object (implementing os.PathLike[str]), or file-like object implementing a string write() function. If None, the result is returned as a string.",
+      "table_uuid": "Id attribute assigned to the <table> HTML element in the format: <table id=\"T_<table_uuid>\" ..> If not given uses Styler's initially assigned value.",
+      "table_attributes": "Attributes to assign within the <table> HTML element in the format: <table",
+      "sparse_index": "Whether to sparsify the display of a hierarchical index. Setting to False will display each explicit level element in a hierarchical key for each row. Defaults to pandas.options.styler.sparse.index value.",
+      "sparse_columns": "Whether to sparsify the display of a hierarchical index. Setting to False will display each explicit level element in a hierarchical key for each column. Defaults to pandas.options.styler.sparse.columns value.",
+      "bold_headers": "Adds \"font-weight: bold;\" as a CSS property to table style header cells.",
+      "caption": "Set, or overwrite, the caption on Styler before rendering.",
+      "max_rows": "The maximum number of rows that will be rendered. Defaults to pandas.options.styler.render.max_rows/max_columns.",
+      "max_columns": "The maximum number of columns that will be rendered.",
+      "encoding": "Character encoding setting for file output (and meta tags if available). Defaults to pandas.options.styler.render.encoding value of \"utf-8\".",
+      "doctype_html": "Whether to output a fully structured HTML file including all HTML elements, or just the core <style> and <table> elements.",
+      "exclude_styles": "Whether to include the <style> element and all associated element class and id identifiers, or solely the <table> element without styling identifiers.",
+      "kwargs": "Any additional keyword arguments are passed through to the jinja2 self.template.render process. This is useful when you need to provide additional variables for a custom template."
+    },
+    "note": "The output includes <style> and <table> HTML elements with inline CSS, suitable for embedding in web pages or Jupyter notebooks. Use doctype_html=True to produce a fully structured HTML document.",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.to_html())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.to_html())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.to_latex": {
+    "signature": "io.formats.style.Styler.to_latex(buf=None, *, column_format=None, position=None, position_float=None, hrules=None, clines=None, label=None, caption=None, sparse_index=None, sparse_columns=None, multirow_align=None, multicol_align=None, siunitx=False, environment=None, encoding=None, convert_css=False)",
+    "description": "Write Styler to a file, buffer or string in LaTeX format.",
+    "returns": "str or None",
+    "parameters": {
+      "buf": "String, path object (implementing os.PathLike[str]), or file-like object implementing a string write() function. If None, the result is returned as a string.",
+      "column_format": "The LaTeX column specification placed in location: \\\\begin{tabular}{<column_format>} Defaults to 'l' for index and non-numeric data columns, and, for numeric data columns, to 'r' by default, or 'S' if siunitx is True.",
+      "position": "The LaTeX positional argument (e.g. 'h!') for tables, placed in location: \\\\begin{table}[<position>].",
+      "position_float": "The LaTeX float command placed in location: \\\\begin{table}[<position>] \\\\<position_float> Cannot be used if environment is \"longtable\".",
+      "hrules": "Set to True to add \\\\toprule, \\\\midrule and \\\\bottomrule from the {booktabs} LaTeX package. Defaults to pandas.options.styler.latex.hrules, which is False.",
+      "clines": "Use to control adding \\\\cline commands for the index labels separation.",
+      "label": "The LaTeX label included as: \\\\label{<label>}. This is used with \\\\ref{<label>} in the main .tex file.",
+      "caption": "If string, the LaTeX table caption included as: \\\\caption{<caption>}. If tuple, i.e (\"full caption\", \"short caption\"), the caption included as: \\\\caption[<caption[1]>]{<caption[0]>}.",
+      "sparse_index": "Whether to sparsify the display of a hierarchical index. Setting to False will display each explicit level element in a hierarchical key for each row. Defaults to pandas.options.styler.sparse.index, which is True.",
+      "sparse_columns": "Whether to sparsify the display of a hierarchical index.",
+      "multirow_align": "If sparsifying hierarchical MultiIndexes whether to align text centrally, at the top or bottom using the multirow package.",
+      "multicol_align": "If sparsifying hierarchical MultiIndex columns whether to align text at the left, centrally, or at the right.",
+      "siunitx": "Set to True to structure LaTeX compatible with the {siunitx} package.",
+      "environment": "If given, the environment that will replace 'table' in \\\\begin{table}.",
+      "encoding": "Character encoding setting. Defaults to pandas.options.styler.render.encoding, which is \"utf-8\".",
+      "convert_css": "Convert simple cell-styles from CSS to LaTeX format. Any CSS not found in conversion table is dropped. A style can be forced by adding option --latex. See notes."
+    },
+    "note": "Output includes a \\\\begin{tabular} tag or, when using environment parameter, can include table/longtable tags.",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.to_latex())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.to_latex())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.to_string": {
+    "signature": "io.formats.style.Styler.to_string(buf=None, *, encoding=None, sparse_index=None, sparse_columns=None, max_rows=None, max_columns=None, delimiter=' ')",
+    "description": "Write Styler to a file, buffer or string in text format.",
+    "returns": "str or None",
+    "parameters": {
+      "buf": "String, path object (implementing os.PathLike[str]), or file-like object implementing a string write() function. If None, the result is returned as a string.",
+      "encoding": "Character encoding setting for file output (and meta tags if available). Defaults to pandas.options.styler.render.encoding value of \"utf-8\".",
+      "sparse_index": "Whether to sparsify the display of a hierarchical index. Setting to False will display each explicit level element in a hierarchical key for each row. Defaults to pandas.options.styler.sparse.index value.",
+      "sparse_columns": "Whether to sparsify the display of a hierarchical index. Setting to False will display each explicit level element in a hierarchical key for each column. Defaults to pandas.options.styler.sparse.columns value.",
+      "max_rows": "The maximum number of rows that will be rendered. Defaults to pandas.options.styler.render.max_rows, which is None.",
+      "max_columns": "The maximum number of columns that will be rendered.",
+      "delimiter": "The separator between data elements."
+    },
+    "note": "Produces a plain text representation of the styled DataFrame, without any HTML or CSS formatting. This is useful for console output or writing to text files.",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.to_string())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.to_string())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.to_typst": {
+    "signature": "io.formats.style.Styler.to_typst(buf=None, *, encoding=None, sparse_index=None, sparse_columns=None, max_rows=None, max_columns=None)",
+    "description": "Write Styler to a file, buffer or string in Typst format.",
+    "returns": "str or None",
+    "parameters": {
+      "buf": "String, path object (implementing os.PathLike[str]), or file-like object implementing a string write() function. If None, the result is returned as a string.",
+      "encoding": "Character encoding setting for file output (and meta tags if available). Defaults to pandas.options.styler.render.encoding value of \"utf-8\".",
+      "sparse_index": "Whether to sparsify the display of a hierarchical index. Setting to False will display each explicit level element in a hierarchical key for each row. Defaults to pandas.options.styler.sparse.index value.",
+      "sparse_columns": "Whether to sparsify the display of a hierarchical index. Setting to False will display each explicit level element in a hierarchical key for each column. Defaults to pandas.options.styler.sparse.columns value.",
+      "max_rows": "The maximum number of rows that will be rendered. Defaults to pandas.options.styler.render.max_rows, which is None.",
+      "max_columns": "The maximum number of columns that will be rendered."
+    },
+    "note": "Styles affect the rendered table. The underlying values stay unchanged.",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.to_typst())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.to_typst())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "io.formats.style.Styler.use": {
+    "signature": "io.formats.style.Styler.use(styles)",
+    "description": "Set the styles on the current Styler.",
+    "returns": "Styler",
+    "parameters": {
+      "styles": "List of attributes to add to Styler."
+    },
+    "note": "Possibly uses styles from Styler.export.",
+    "resultType": "pandas.io.formats.style.Styler",
+    "example": "import pandas as pd\nx = pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}).style\nprint(x.use({}).to_html()[:200])",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}).style\nprint(x.use({}).to_html()[:200])",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "file.read": {
+    "signature": "file.read(size=-1)",
+    "description": "Reads data from the current stream position.",
+    "returns": "str or bytes",
+    "note": "The default consumes the remaining data. Large reads can exhaust memory.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.read(2))",
+    "output": "b'AB'",
+    "parameters": {
+      "size": "Maximum characters in text mode or bytes in binary mode."
+    }
+  },
+  "file.readline": {
+    "signature": "file.readline(size=-1)",
+    "description": "Reads through the next line ending or size limit.",
+    "returns": "str or bytes",
+    "note": "A blank line includes a newline. An empty result indicates end of file for an unrestricted read.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(repr(stream.readline()))",
+    "output": "b'ABC\\n'",
+    "parameters": {
+      "size": "Maximum characters or bytes in this read."
+    }
+  },
+  "file.readlines": {
+    "signature": "file.readlines(hint=-1)",
+    "description": "Collects lines from the current position into a list.",
+    "returns": "list",
+    "note": "Iterate over the file directly for large inputs.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.readlines())",
+    "output": "[b'ABC\\n', b'DEF']",
+    "parameters": {
+      "hint": "Approximate total size threshold. Nonpositive values read all lines."
+    },
+    "resultType": "list"
+  },
+  "file.write": {
+    "signature": "file.write(data)",
+    "description": "Writes text or binary data to a stream.",
+    "returns": "int",
+    "note": "No newline is added automatically.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.write(b\"XY\"))",
+    "output": "2",
+    "parameters": {
+      "data": "Text for a text file or bytes-like data for a binary stream."
+    },
+    "resultType": "int"
+  },
+  "file.writelines": {
+    "signature": "file.writelines(lines)",
+    "description": "Writes each item from an iterable in order.",
+    "returns": "None",
+    "note": "Include line endings in the items when needed.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.writelines([b\"x\", b\"y\"]))",
+    "output": "None",
+    "parameters": {
+      "lines": "Sequence or iterator of strings or binary chunks matching the file mode."
+    }
+  },
+  "file.tell": {
+    "signature": "file.tell()",
+    "description": "Reports the current stream position.",
+    "returns": "int",
+    "note": "Text positions can be opaque cookies. Pass them back to seek unchanged.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.tell())",
+    "output": "0",
+    "parameters": {},
+    "resultType": "int"
+  },
+  "file.seek": {
+    "signature": "file.seek(offset, whence=0)",
+    "description": "Moves the current stream position and reports the resulting position.",
+    "returns": "int",
+    "note": "Text streams restrict nonzero relative seeks.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.seek(1))",
+    "output": "1",
+    "parameters": {
+      "offset": "Position or displacement in bytes for binary files.",
+      "whence": "Origin, 0 for start, 1 for current position, 2 for end."
+    },
+    "resultType": "int"
+  },
+  "file.seekable": {
+    "signature": "file.seekable()",
+    "description": "Checks whether the stream supports repositioning.",
+    "returns": "bool",
+    "note": "Pipes often cannot seek.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.seekable())",
+    "output": "True",
+    "parameters": {},
+    "resultType": "bool"
+  },
+  "file.readable": {
+    "signature": "file.readable()",
+    "description": "Reports whether reading is supported.",
+    "returns": "bool",
+    "note": "A readable stream can already be at its end.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.readable())",
+    "output": "True",
+    "parameters": {},
+    "resultType": "bool"
+  },
+  "file.writable": {
+    "signature": "file.writable()",
+    "description": "Reports whether the open mode permits writing.",
+    "returns": "bool",
+    "note": "Opening an existing file in w mode truncates it immediately.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.writable())",
+    "output": "True",
+    "parameters": {},
+    "resultType": "bool"
+  },
+  "file.isatty": {
+    "signature": "file.isatty()",
+    "description": "Tests whether the stream is associated with an interactive terminal.",
+    "returns": "bool",
+    "note": "Redirected output commonly returns False.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.isatty())",
+    "output": "False",
+    "parameters": {},
+    "resultType": "bool"
+  },
+  "file.flush": {
+    "signature": "file.flush()",
+    "description": "Pushes buffered output to the underlying stream.",
+    "returns": "None",
+    "note": "Flushing alone does not guarantee durable storage.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.flush())",
+    "output": "None",
+    "parameters": {}
+  },
+  "file.close": {
+    "signature": "file.close()",
+    "description": "Flushes and closes the stream.",
+    "returns": "None",
+    "note": "A with block normally does this for you. Closing twice is allowed.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.close())",
+    "output": "None",
+    "parameters": {}
+  },
+  "file.truncate": {
+    "signature": "file.truncate(size=None)",
+    "description": "Resizes a writable stream without repositioning it.",
+    "returns": "int",
+    "note": "Shrinking a file discards its tail.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.truncate(2))",
+    "output": "2",
+    "parameters": {
+      "size": "New size in bytes. Omit to use the current position."
+    },
+    "resultType": "int"
+  },
+  "file.fileno": {
+    "signature": "file.fileno()",
+    "description": "Returns the underlying operating-system file descriptor.",
+    "returns": "int",
+    "note": "In-memory streams may have no descriptor. Do not close it behind the file object.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.fileno() >= 0)",
+    "output": "True",
+    "parameters": {},
+    "resultType": "int"
+  },
+  "file.readinto": {
+    "signature": "file.readinto(buffer)",
+    "description": "Reads binary data into existing writable storage.",
+    "returns": "int or None",
+    "note": "Inspect only the filled prefix. A nonblocking read may return None.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.readinto(bytearray(3)))",
+    "output": "3",
+    "parameters": {
+      "buffer": "Writable buffer such as a bytearray."
+    }
+  },
+  "file.readinto1": {
+    "signature": "file.readinto1(buffer)",
+    "description": "Fills a buffer with at most one underlying raw read.",
+    "returns": "int or None",
+    "note": "Only available on suitable buffered binary readers.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.readinto1(bytearray(2)))",
+    "output": "2",
+    "parameters": {
+      "buffer": "Writable destination for incoming bytes."
+    }
+  },
+  "file.read1": {
+    "signature": "file.read1(size=-1)",
+    "description": "Reads buffered binary data with at most one underlying raw read.",
+    "returns": "bytes",
+    "note": "Fewer than size bytes can be returned.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.read1(2))",
+    "output": "b'AB'",
+    "parameters": {
+      "size": "Upper limit for the returned chunk."
+    },
+    "resultType": "bytes"
+  },
+  "file.peek": {
+    "signature": "file.peek(size=0)",
+    "description": "Inspects buffered bytes without advancing the stream position.",
+    "returns": "bytes",
+    "note": "The returned byte count can differ from the requested size.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"r+b\") as stream:\n        print(stream.peek(1)[:1])",
+    "output": "b'A'",
+    "parameters": {
+      "size": "Hint for the amount of data wanted."
+    },
+    "resultType": "bytes"
+  },
+  "file.reconfigure": {
+    "signature": "file.reconfigure(*, encoding=None, errors=None, newline=None, line_buffering=None, write_through=None)",
+    "description": "Updates settings on a text stream after flushing it.",
+    "returns": "None",
+    "note": "Encoding and newline changes are restricted after a read.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    with open(path, \"w\", encoding=\"ascii\") as stream:\n        print(stream.reconfigure(encoding=\"utf-8\"))",
+    "output": "None",
+    "parameters": {
+      "encoding": "New text codec.",
+      "errors": "Codec error policy.",
+      "newline": "Line-ending policy.",
+      "line_buffering": "Flush writes containing a line ending.",
+      "write_through": "Forward writes immediately to the underlying binary buffer."
+    }
+  },
+  "file.detach": {
+    "signature": "file.detach()",
+    "description": "Separates the underlying buffer or raw stream from its wrapper.",
+    "returns": "binary stream",
+    "note": "The wrapper becomes unusable. Close the returned stream yourself.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.txt\"\n    path.write_bytes(b\"ABC\\nDEF\")\n    stream = open(path, \"rb\")\n    with stream.detach() as raw:\n        print(raw.read(2))",
+    "output": "b'AB'",
+    "parameters": {}
+  },
+  "file.readall": {
+    "signature": "file.readall()",
+    "description": "Reads the remaining bytes of an unbuffered raw stream.",
+    "returns": "bytes or None",
+    "note": "Use binary mode with buffering=0. A nonblocking stream may return None when no bytes are available.",
+    "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"demo.bin\"\n    path.write_bytes(b\"ABC\")\n    with open(path, \"rb\", buffering=0) as stream:\n        print(stream.readall())",
+    "output": "b'ABC'",
+    "parameters": {}
+  }
+}

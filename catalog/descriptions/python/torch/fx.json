@@ -1,0 +1,142 @@
+{
+  "fx.Graph": {
+    "signature": "fx.Graph(owning_module=None, tracer_cls=None, tracer_extras=None)",
+    "description": "Graph is the main data structure used in the FX Intermediate Representation.",
+    "parameters": {
+      "owning_module": "Owning module argument for Graph.",
+      "tracer_cls": "Tracer cls argument for Graph.",
+      "tracer_extras": "Tracer extras argument for Graph."
+    },
+    "returns": "fx.Graph",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.fx.Graph",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.Graph) or 'fx.Graph(owning_module=None, tracer_cls=None, tracer_extras=None)\\nGraph is the main data structure used in the FX Intermediate Representation.\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Graph')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Graph')",
+    "inspection": true
+  },
+  "fx.GraphModule": {
+    "signature": "fx.GraphModule(*args, **kwargs)",
+    "description": "GraphModule is an nn.Module generated from an fx.Graph. Graphmodule has a graph attribute, as well as code and forward attributes generated from that graph.",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword options."
+    },
+    "returns": "fx.GraphModule",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.fx.GraphModule",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.GraphModule) or 'fx.GraphModule(*args, **kwargs)\\nGraphModule is an nn.Module generated from an fx.Graph. Graphmodule has a graph attribute, as well as code and forward attributes generated from that graph.\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.GraphModule')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.GraphModule')",
+    "inspection": true
+  },
+  "fx.Interpreter": {
+    "signature": "fx.Interpreter(module, garbage_collect_values=True, graph=None)",
+    "description": "An Interpreter executes an FX graph Node-by-Node. This pattern can be useful for many things, including writing code transformations as well as analysis passes.",
+    "parameters": {
+      "module": "The module to be executed garbage_collect_values (bool): Whether to delete values after their last use within the Module's execution.",
+      "garbage_collect_values": "Garbage collect values argument for Interpreter.",
+      "graph": "Graph argument for Interpreter."
+    },
+    "returns": "fx.Interpreter",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.fx.Interpreter",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.Interpreter) or 'fx.Interpreter(module, garbage_collect_values=True, graph=None)\\nAn Interpreter executes an FX graph Node-by-Node. This pattern can be useful for many things, including writing code transformations as well as analysis passes.\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Interpreter')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Interpreter')",
+    "inspection": true
+  },
+  "fx.Node": {
+    "signature": "fx.Node(graph, name, op, target, args, kwargs, return_type=None)",
+    "description": "Node is the data structure that represents individual operations within a Graph.",
+    "parameters": {
+      "graph": "Graph argument for Node.",
+      "name": "Name argument for Node.",
+      "op": "Op argument for Node.",
+      "target": "Target argument for Node.",
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword options.",
+      "return_type": "Return type argument for Node."
+    },
+    "returns": "fx.Node",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.fx.Node",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.Node) or 'fx.Node(graph, name, op, target, args, kwargs, return_type=None)\\nNode is the data structure that represents individual operations within a Graph.\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Node')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Node')",
+    "inspection": true
+  },
+  "fx.Proxy": {
+    "signature": "fx.Proxy(node, tracer=None)",
+    "description": "Proxy objects are Node wrappers that flow through the program during symbolic tracing and record all the operations (torch function calls, method calls, operators) that they touch into the growing FX Graph.",
+    "parameters": {
+      "node": "Node argument for Proxy.",
+      "tracer": "Tracer argument for Proxy."
+    },
+    "returns": "fx.Proxy",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.fx.Proxy",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.Proxy) or 'fx.Proxy(node, tracer=None)\\nProxy objects are Node wrappers that flow through the program during symbolic tracing and record all the operations (torch function calls, method calls, operators) that they touch into the growing FX Graph.\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Proxy')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Proxy')",
+    "inspection": true
+  },
+  "fx.Tracer": {
+    "signature": "fx.Tracer(autowrap_modules=..., autowrap_functions=(), param_shapes_constant=False)",
+    "description": "Tracer is the class that implements the symbolic tracing functionality of torch.fx.symbolic_trace. A call to symbolic_trace(m) is equivalent to Tracer().trace(m).",
+    "parameters": {
+      "autowrap_modules": "Autowrap modules argument for Tracer.",
+      "autowrap_functions": "Autowrap functions argument for Tracer.",
+      "param_shapes_constant": "Param shapes constant argument for Tracer."
+    },
+    "returns": "fx.Tracer",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.fx.Tracer",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.Tracer) or 'fx.Tracer(autowrap_modules=..., autowrap_functions=(), param_shapes_constant=False)\\nTracer is the class that implements the symbolic tracing functionality of torch.fx.symbolic_trace. A call to symbolic_trace(m) is equivalent to Tracer().trace(m).\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Tracer')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Tracer')",
+    "inspection": true
+  },
+  "fx.Transformer": {
+    "signature": "fx.Transformer(module)",
+    "description": "Transformer is a special type of interpreter that produces a new Module.",
+    "parameters": {
+      "module": "The Module to be transformed."
+    },
+    "returns": "fx.Transformer",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "bases": [
+      "torch.fx.interpreter.Interpreter"
+    ],
+    "resultType": "torch.fx.Transformer",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.Transformer) or 'fx.Transformer(module)\\nTransformer is a special type of interpreter that produces a new Module.\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Transformer')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.Transformer')",
+    "inspection": true
+  },
+  "fx.replace_pattern": {
+    "signature": "fx.replace_pattern(gm, pattern, replacement)",
+    "description": "Matches all possible non-overlapping sets of operators and their data dependencies (pattern) in the Graph of a GraphModule (gm), then replaces each of these matched subgraphs with another subgraph (replacement).",
+    "parameters": {
+      "gm": "Gm argument for replace_pattern.",
+      "pattern": "Pattern argument for replace_pattern.",
+      "replacement": "Replacement argument for replace_pattern."
+    },
+    "returns": "list[fx.subgraph_rewriter.Match]",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.replace_pattern) or 'fx.replace_pattern(gm, pattern, replacement)\\nMatches all possible non-overlapping sets of operators and their data dependencies (pattern) in the Graph of a GraphModule (gm), then replaces each of these matched subgraphs with another subgraph (replacement).\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.replace_pattern')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.replace_pattern')",
+    "inspection": true
+  },
+  "fx.symbolic_trace": {
+    "signature": "fx.symbolic_trace(root, concrete_args=None)",
+    "description": "Symbolic tracing API",
+    "parameters": {
+      "root": "Module or function to be traced and converted into a Graph representation.",
+      "concrete_args": "Inputs to be partially specialized"
+    },
+    "returns": "fx.graph_module.GraphModule",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.symbolic_trace) or 'fx.symbolic_trace(root, concrete_args=None)\\nSymbolic tracing API\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.symbolic_trace')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.symbolic_trace')",
+    "inspection": true
+  },
+  "fx.wrap": {
+    "signature": "fx.wrap(fn_or_name)",
+    "description": "This function can be called at module-level scope to register fn_or_name as a \"leaf function\". A \"leaf function\" will be preserved as a CallFunction node in the FX trace instead of being traced through::",
+    "parameters": {
+      "fn_or_name": "The function or name of the global function to insert into the graph when it's called"
+    },
+    "returns": "str | collections.abc.Callable[..., Any]",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.fx\n    print(inspect.getdoc(torch.fx.wrap) or 'fx.wrap(fn_or_name)\\nThis function can be called at module-level scope to register fn_or_name as a \"leaf function\". A \"leaf function\" will be preserved as a CallFunction node in the FX trace instead of being traced through::\\nhttps://docs.pytorch.org/docs/2.16/fx.html#torch.fx.wrap')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/fx.html#torch.fx.wrap')",
+    "inspection": true
+  }
+}

@@ -1,0 +1,492 @@
+{
+  "tri.CubicTriInterpolator": {
+    "signature": "tri.CubicTriInterpolator(triangulation, z, kind='min_E', trifinder=None, dz=None)",
+    "description": "Cubic interpolator on a triangular grid.",
+    "returns": "CubicTriInterpolator",
+    "note": "This note is a bit technical and details how the cubic interpolation is computed.",
+    "parameters": {
+      "triangulation": "The triangulation to interpolate over.",
+      "z": "Array of values, defined at grid points, to interpolate between.",
+      "kind": "Choice of the smoothing algorithm, in order to compute the interpolant derivatives (defaults to 'min_E'):",
+      "trifinder": "If not specified, the Triangulation's default TriFinder will be used by calling Triangulation.get_trifinder.",
+      "dz": "Used only if kind ='user'. In this case dz must be provided as (dzdx, dzdy) where dzdx, dzdy are arrays of the same shape as z and are the interpolant first derivatives at the triangulation points."
+    },
+    "resultType": "matplotlib.tri.CubicTriInterpolator",
+    "bases": [
+      "matplotlib.tri._triinterpolate.TriInterpolator"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.CubicTriInterpolator)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.CubicTriInterpolator.gradient": {
+    "signature": "tri.CubicTriInterpolator.gradient(x, y)",
+    "description": "Gradient for CubicTriInterpolator.",
+    "returns": "dzdx, dzdy : np.ma.array",
+    "note": "The example inspects CubicTriInterpolator.gradient without running it. Import matplotlib.tri to use this API.",
+    "parameters": {
+      "x": "x and y coordinates of the same shape and any number of dimensions.",
+      "y": "x and y coordinates of the same shape and any number of dimensions."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.CubicTriInterpolator.gradient)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.LinearTriInterpolator": {
+    "signature": "tri.LinearTriInterpolator(triangulation, z, trifinder=None)",
+    "description": "Linear interpolator on a triangular grid.",
+    "returns": "LinearTriInterpolator",
+    "note": "Each triangle is represented by a plane so that an interpolated value at point (x, y) lies on the plane of the triangle containing (x, y).",
+    "parameters": {
+      "triangulation": "The triangulation to interpolate over.",
+      "z": "Array of values, defined at grid points, to interpolate between.",
+      "trifinder": "If this is not specified, the Triangulation's default TriFinder will be used by calling Triangulation.get_trifinder."
+    },
+    "resultType": "matplotlib.tri.LinearTriInterpolator",
+    "bases": [
+      "matplotlib.tri._triinterpolate.TriInterpolator"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.LinearTriInterpolator)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.LinearTriInterpolator.gradient": {
+    "signature": "tri.LinearTriInterpolator.gradient(x, y)",
+    "description": "Gradient for LinearTriInterpolator.",
+    "returns": "dzdx, dzdy : np.ma.array",
+    "note": "The example inspects LinearTriInterpolator.gradient without running it. Import matplotlib.tri to use this API.",
+    "parameters": {
+      "x": "x and y coordinates of the same shape and any number of dimensions.",
+      "y": "x and y coordinates of the same shape and any number of dimensions."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.LinearTriInterpolator.gradient)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.TrapezoidMapTriFinder": {
+    "signature": "tri.TrapezoidMapTriFinder(triangulation)",
+    "description": "matplotlib.tri.TriFinder class implemented using the trapezoid map algorithm from the book \"Computational Geometry, Algorithms and Applications\", second edition, by M. de Berg, M. van Kreveld, M. Overmars and O. Schwarzkopf.",
+    "returns": "TrapezoidMapTriFinder",
+    "note": "The triangulation must be valid, i.e.",
+    "parameters": {
+      "triangulation": "Triangulation supplied to TrapezoidMapTriFinder."
+    },
+    "resultType": "matplotlib.tri.TrapezoidMapTriFinder",
+    "bases": [
+      "matplotlib.tri._trifinder.TriFinder"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.TrapezoidMapTriFinder)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.TriAnalyzer": {
+    "signature": "tri.TriAnalyzer(triangulation)",
+    "description": "Define basic tools for triangular mesh analysis and improvement.",
+    "returns": "TriAnalyzer",
+    "note": "A TriAnalyzer encapsulates a Triangulation object and provides basic tools for mesh analysis and mesh improvement.",
+    "parameters": {
+      "triangulation": "The encapsulated triangulation to analyze."
+    },
+    "resultType": "matplotlib.tri.TriAnalyzer",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.TriAnalyzer)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.TriAnalyzer.circle_ratios": {
+    "signature": "tri.TriAnalyzer.circle_ratios(rescale=True)",
+    "description": "Return a measure of the triangulation triangles flatness.",
+    "returns": "masked array",
+    "note": "The ratio of the incircle radius over the circumcircle radius is a widely used indicator of a triangle flatness.",
+    "parameters": {
+      "rescale": "If True, internally rescale (based on scale_factors), so that the (unmasked) triangles fit exactly inside a unit square mesh."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.TriAnalyzer.circle_ratios)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.TriAnalyzer.get_flat_tri_mask": {
+    "signature": "tri.TriAnalyzer.get_flat_tri_mask(min_circle_ratio=0.01, rescale=True)",
+    "description": "Eliminate excessively flat border triangles from the triangulation.",
+    "returns": "array of bool",
+    "note": "The rationale behind this function is that a Delaunay triangulation - of an unstructured set of points - sometimes contains almost flat triangles at its border, leading to artifacts in plots (especially for high-resolution contouring).",
+    "parameters": {
+      "min_circle_ratio": "Border triangles with incircle/circumcircle radii ratio r/R will be removed if r/R < min_circle_ratio.",
+      "rescale": "If True, first, internally rescale (based on scale_factors) so that the (unmasked) triangles fit exactly inside a unit square mesh. This rescaling accounts for the difference of scale which might exist between the 2 axis."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.TriAnalyzer.get_flat_tri_mask)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.TriContourSet": {
+    "signature": "tri.TriContourSet(ax, *args, **kwargs)",
+    "description": "Create and store a set of contour lines or filled regions for a triangular grid.",
+    "returns": "TriContourSet",
+    "note": "This class is typically not instantiated directly by the user but by Axes.tricontour and Axes.tricontourf.",
+    "parameters": {
+      "ax": "Axes that owns this artist or receives the plot.",
+      "args": "Positional values for the selected call form.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.tri.TriContourSet",
+    "bases": [
+      "matplotlib.contour.ContourSet",
+      "matplotlib.contour.ContourLabeler",
+      "matplotlib.collections.Collection",
+      "matplotlib.colorizer.ColorizingArtist",
+      "matplotlib.colorizer._ScalarMappable",
+      "matplotlib.colorizer._ColorizerInterface",
+      "matplotlib.artist.Artist"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.TriContourSet)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.TriContourSet.set": {
+    "signature": "tri.TriContourSet.set(*, agg_filter=..., alpha=..., animated=..., antialiased=..., array=..., capstyle=..., clim=..., clip_box=..., clip_on=..., clip_path=..., cmap=..., color=..., edgecolor=..., facecolor=..., gid=..., hatch=..., hatch_linewidth=..., hatchcolor=..., in_layout=..., joinstyle=..., label=..., linestyle=..., linewidth=..., mouseover=..., norm=..., offset_transform=..., offsets=..., path_effects=..., paths=..., picker=..., pickradius=..., rasterized=..., sketch_params=..., snap=..., transform=..., url=..., urls=..., visible=..., zorder=...)",
+    "description": "Set multiple properties at once.",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects TriContourSet.set without running it. Import matplotlib.tri to use this API.",
+    "parameters": {
+      "agg_filter": "Agg filter supplied to set.",
+      "alpha": "Opacity between 0 and 1.",
+      "animated": "Animated supplied to set.",
+      "antialiased": "Antialiased supplied to set.",
+      "array": "Array supplied to set.",
+      "capstyle": "Capstyle supplied to set.",
+      "clim": "Clim supplied to set.",
+      "clip_box": "Clip box supplied to set.",
+      "clip_on": "Clip on supplied to set.",
+      "clip_path": "Clip path supplied to set.",
+      "cmap": "Colormap name or Colormap instance.",
+      "color": "Matplotlib color name, hex string or RGB tuple.",
+      "edgecolor": "Outline color.",
+      "facecolor": "Fill color.",
+      "gid": "Gid supplied to set.",
+      "hatch": "Hatch supplied to set.",
+      "hatch_linewidth": "Hatch linewidth supplied to set.",
+      "hatchcolor": "Hatchcolor supplied to set.",
+      "in_layout": "In layout supplied to set.",
+      "joinstyle": "Joinstyle supplied to set.",
+      "label": "Display label for the plotted object.",
+      "linestyle": "Linestyle supplied to set.",
+      "linewidth": "Linewidth supplied to set.",
+      "mouseover": "Mouseover supplied to set.",
+      "norm": "Normalization used before mapping values to colors.",
+      "offset_transform": "Offset transform supplied to set.",
+      "offsets": "Offsets supplied to set.",
+      "path_effects": "Path effects supplied to set.",
+      "paths": "Paths supplied to set.",
+      "picker": "Picker supplied to set.",
+      "pickradius": "Pickradius supplied to set.",
+      "rasterized": "Rasterized supplied to set.",
+      "sketch_params": "Sketch params supplied to set.",
+      "snap": "Snap supplied to set.",
+      "transform": "Coordinate transformation to apply.",
+      "url": "Url supplied to set.",
+      "urls": "Urls supplied to set.",
+      "visible": "Whether to display this artist.",
+      "zorder": "Zorder supplied to set."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.TriContourSet.set)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.TriFinder": {
+    "signature": "tri.TriFinder(triangulation)",
+    "description": "Abstract base class for classes used to find the triangles of a Triangulation in which (x, y) points lie.",
+    "returns": "TriFinder",
+    "note": "Rather than instantiate an object of a class derived from TriFinder, it is usually better to use the function Triangulation.get_trifinder.",
+    "parameters": {
+      "triangulation": "Triangulation supplied to TriFinder."
+    },
+    "resultType": "matplotlib.tri.TriFinder",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.TriFinder)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.TriInterpolator": {
+    "signature": "tri.TriInterpolator(triangulation, z, trifinder=None)",
+    "description": "Abstract base class for classes used to interpolate on a triangular grid.",
+    "returns": "TriInterpolator",
+    "note": "The example inspects TriInterpolator without running it. Import matplotlib.tri to use this API.",
+    "parameters": {
+      "triangulation": "Triangulation supplied to TriInterpolator.",
+      "z": "Z supplied to TriInterpolator.",
+      "trifinder": "Trifinder supplied to TriInterpolator."
+    },
+    "resultType": "matplotlib.tri.TriInterpolator",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.TriInterpolator)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.TriRefiner": {
+    "signature": "tri.TriRefiner(triangulation)",
+    "description": "Abstract base class for classes implementing mesh refinement.",
+    "returns": "TriRefiner",
+    "note": "A TriRefiner encapsulates a Triangulation object and provides tools for mesh refinement and interpolation.",
+    "parameters": {
+      "triangulation": "Triangulation supplied to TriRefiner."
+    },
+    "resultType": "matplotlib.tri.TriRefiner",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.TriRefiner)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.Triangulation": {
+    "signature": "tri.Triangulation(x, y, triangles=None, mask=None)",
+    "description": "An unstructured triangular grid consisting of npoints points and ntri triangles. The triangles can either be specified by the user or automatically generated using a Delaunay triangulation.",
+    "returns": "Triangulation",
+    "note": "For a Triangulation to be valid it must not have duplicate points, triangles formed from colinear points, or overlapping triangles.",
+    "parameters": {
+      "x": "Coordinates of grid points.",
+      "y": "Coordinates of grid points.",
+      "triangles": "For each triangle, the indices of the three points that make up the triangle, ordered in an anticlockwise manner. If not specified, the Delaunay triangulation is calculated.",
+      "mask": "Which triangles are masked out."
+    },
+    "resultType": "matplotlib.tri.Triangulation",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.Triangulation)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.Triangulation.calculate_plane_coefficients": {
+    "signature": "tri.Triangulation.calculate_plane_coefficients(z)",
+    "description": "Calculate plane equation coefficients for all unmasked triangles from the point (x, y) coordinates and specified z-array of shape (npoints).",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects Triangulation.calculate_plane_coefficients without running it. Import matplotlib.tri to use this API.",
+    "parameters": {
+      "z": "Z supplied to calculate_plane_coefficients."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.Triangulation.calculate_plane_coefficients)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.Triangulation.get_cpp_triangulation": {
+    "signature": "tri.Triangulation.get_cpp_triangulation()",
+    "description": "Return the underlying C++ Triangulation object, creating it if necessary.",
+    "returns": "cpp triangulation value",
+    "note": "Call this on the Triangulation after configuring it to read the current cpp triangulation.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.Triangulation.get_cpp_triangulation)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.Triangulation.get_from_args_and_kwargs": {
+    "signature": "tri.Triangulation.get_from_args_and_kwargs(*args, **kwargs)",
+    "description": "Return a Triangulation object from the args and kwargs, and the remaining args and kwargs with the consumed values removed.",
+    "returns": "from args and kwargs value",
+    "note": "There are two alternatives: either the first argument is a Triangulation object, in which case it is returned, or the args and kwargs are sufficient to create a new Triangulation to return.",
+    "parameters": {
+      "args": "Positional values for the selected call form.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.Triangulation.get_from_args_and_kwargs)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.Triangulation.get_masked_triangles": {
+    "signature": "tri.Triangulation.get_masked_triangles()",
+    "description": "Return an array of triangles taking the mask into account.",
+    "returns": "masked triangles value",
+    "note": "Call this on the Triangulation after configuring it to read the current masked triangles.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.Triangulation.get_masked_triangles)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.Triangulation.get_trifinder": {
+    "signature": "tri.Triangulation.get_trifinder()",
+    "description": "Return the default matplotlib.tri.TriFinder of this triangulation, creating it if necessary. This allows the same TriFinder object to be easily shared.",
+    "returns": "trifinder value",
+    "note": "Call this on the Triangulation after configuring it to read the current trifinder.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.Triangulation.get_trifinder)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.Triangulation.set_mask": {
+    "signature": "tri.Triangulation.set_mask(mask)",
+    "description": "Set or clear the mask array.",
+    "returns": "None",
+    "note": "This updates the existing Triangulation. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "mask": "None or bool array of length ntri"
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.Triangulation.set_mask)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.UniformTriRefiner": {
+    "signature": "tri.UniformTriRefiner(triangulation)",
+    "description": "Uniform mesh refinement by recursive subdivisions.",
+    "returns": "UniformTriRefiner",
+    "note": "Initialize self. See help(type(self)) for accurate signature.",
+    "parameters": {
+      "triangulation": "The encapsulated triangulation (to be refined)"
+    },
+    "resultType": "matplotlib.tri.UniformTriRefiner",
+    "bases": [
+      "matplotlib.tri._trirefine.TriRefiner"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.UniformTriRefiner)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.UniformTriRefiner.refine_field": {
+    "signature": "tri.UniformTriRefiner.refine_field(z, triinterpolator=None, subdiv=3)",
+    "description": "Refine a field defined on the encapsulated triangulation.",
+    "returns": "refi_tri : matplotlib.tri.Triangulation",
+    "note": "The example inspects UniformTriRefiner.refine_field without running it. Import matplotlib.tri to use this API.",
+    "parameters": {
+      "z": "Values of the field to refine, defined at the nodes of the encapsulated triangulation. (n_points is the number of points in the initial triangulation)",
+      "triinterpolator": "Interpolator used for field interpolation. If not specified, a matplotlib.tri.CubicTriInterpolator will be used.",
+      "subdiv": "Recursion level for the subdivision. Each triangle is divided into 4**subdiv child triangles."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.UniformTriRefiner.refine_field)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri.UniformTriRefiner.refine_triangulation": {
+    "signature": "tri.UniformTriRefiner.refine_triangulation(return_tri_index=False, subdiv=3)",
+    "description": "Compute a uniformly refined triangulation refi_triangulation of the encapsulated !triangulation.",
+    "returns": "refi_triangulation : matplotlib.tri.Triangulation",
+    "note": "This function refines the encapsulated triangulation by splitting each father triangle into 4 child sub-triangles built on the edges midside nodes, recursing subdiv times.",
+    "parameters": {
+      "return_tri_index": "Whether an index table indicating the father triangle index of each point is returned.",
+      "subdiv": "Recursion level for the subdivision. Each triangle is divided into 4**subdiv child triangles; hence, the default results in 64 refined subtriangles for each triangle of the initial triangulation."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri.UniformTriRefiner.refine_triangulation)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._triangulation.Triangulation": {
+    "signature": "tri._triangulation.Triangulation(x, y, triangles=None, mask=None)",
+    "description": "An unstructured triangular grid consisting of npoints points and ntri triangles. The triangles can either be specified by the user or automatically generated using a Delaunay triangulation.",
+    "returns": "Triangulation",
+    "note": "For a Triangulation to be valid it must not have duplicate points, triangles formed from colinear points, or overlapping triangles.",
+    "parameters": {
+      "x": "Coordinates of grid points.",
+      "y": "Coordinates of grid points.",
+      "triangles": "For each triangle, the indices of the three points that make up the triangle, ordered in an anticlockwise manner. If not specified, the Delaunay triangulation is calculated.",
+      "mask": "Which triangles are masked out."
+    },
+    "resultType": "matplotlib.tri._triangulation.Triangulation",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._triangulation.Triangulation)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._tricontour.TriContourSet": {
+    "signature": "tri._tricontour.TriContourSet(ax, *args, **kwargs)",
+    "description": "Create and store a set of contour lines or filled regions for a triangular grid.",
+    "returns": "TriContourSet",
+    "note": "This class is typically not instantiated directly by the user but by Axes.tricontour and Axes.tricontourf.",
+    "parameters": {
+      "ax": "Axes that owns this artist or receives the plot.",
+      "args": "Positional values for the selected call form.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.tri._tricontour.TriContourSet",
+    "bases": [
+      "matplotlib.contour.ContourSet",
+      "matplotlib.contour.ContourLabeler",
+      "matplotlib.collections.Collection",
+      "matplotlib.colorizer.ColorizingArtist",
+      "matplotlib.colorizer._ScalarMappable",
+      "matplotlib.colorizer._ColorizerInterface",
+      "matplotlib.artist.Artist"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._tricontour.TriContourSet)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._trifinder.TrapezoidMapTriFinder": {
+    "signature": "tri._trifinder.TrapezoidMapTriFinder(triangulation)",
+    "description": "matplotlib.tri.TriFinder class implemented using the trapezoid map algorithm from the book \"Computational Geometry, Algorithms and Applications\", second edition, by M. de Berg, M. van Kreveld, M. Overmars and O. Schwarzkopf.",
+    "returns": "TrapezoidMapTriFinder",
+    "note": "The triangulation must be valid, i.e.",
+    "parameters": {
+      "triangulation": "Triangulation supplied to TrapezoidMapTriFinder."
+    },
+    "resultType": "matplotlib.tri._trifinder.TrapezoidMapTriFinder",
+    "bases": [
+      "matplotlib.tri._trifinder.TriFinder"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._trifinder.TrapezoidMapTriFinder)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._trifinder.TriFinder": {
+    "signature": "tri._trifinder.TriFinder(triangulation)",
+    "description": "Abstract base class for classes used to find the triangles of a Triangulation in which (x, y) points lie.",
+    "returns": "TriFinder",
+    "note": "Rather than instantiate an object of a class derived from TriFinder, it is usually better to use the function Triangulation.get_trifinder.",
+    "parameters": {
+      "triangulation": "Triangulation supplied to TriFinder."
+    },
+    "resultType": "matplotlib.tri._trifinder.TriFinder",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._trifinder.TriFinder)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._triinterpolate.CubicTriInterpolator": {
+    "signature": "tri._triinterpolate.CubicTriInterpolator(triangulation, z, kind='min_E', trifinder=None, dz=None)",
+    "description": "Cubic interpolator on a triangular grid.",
+    "returns": "CubicTriInterpolator",
+    "note": "This note is a bit technical and details how the cubic interpolation is computed.",
+    "parameters": {
+      "triangulation": "The triangulation to interpolate over.",
+      "z": "Array of values, defined at grid points, to interpolate between.",
+      "kind": "Choice of the smoothing algorithm, in order to compute the interpolant derivatives (defaults to 'min_E'):",
+      "trifinder": "If not specified, the Triangulation's default TriFinder will be used by calling Triangulation.get_trifinder.",
+      "dz": "Used only if kind ='user'. In this case dz must be provided as (dzdx, dzdy) where dzdx, dzdy are arrays of the same shape as z and are the interpolant first derivatives at the triangulation points."
+    },
+    "resultType": "matplotlib.tri._triinterpolate.CubicTriInterpolator",
+    "bases": [
+      "matplotlib.tri._triinterpolate.TriInterpolator"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._triinterpolate.CubicTriInterpolator)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._triinterpolate.LinearTriInterpolator": {
+    "signature": "tri._triinterpolate.LinearTriInterpolator(triangulation, z, trifinder=None)",
+    "description": "Linear interpolator on a triangular grid.",
+    "returns": "LinearTriInterpolator",
+    "note": "Each triangle is represented by a plane so that an interpolated value at point (x, y) lies on the plane of the triangle containing (x, y).",
+    "parameters": {
+      "triangulation": "The triangulation to interpolate over.",
+      "z": "Array of values, defined at grid points, to interpolate between.",
+      "trifinder": "If this is not specified, the Triangulation's default TriFinder will be used by calling Triangulation.get_trifinder."
+    },
+    "resultType": "matplotlib.tri._triinterpolate.LinearTriInterpolator",
+    "bases": [
+      "matplotlib.tri._triinterpolate.TriInterpolator"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._triinterpolate.LinearTriInterpolator)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._triinterpolate.TriInterpolator": {
+    "signature": "tri._triinterpolate.TriInterpolator(triangulation, z, trifinder=None)",
+    "description": "Abstract base class for classes used to interpolate on a triangular grid.",
+    "returns": "TriInterpolator",
+    "note": "The example inspects _triinterpolate.TriInterpolator without running it. Import matplotlib.tri to use this API.",
+    "parameters": {
+      "triangulation": "Triangulation supplied to TriInterpolator.",
+      "z": "Z supplied to TriInterpolator.",
+      "trifinder": "Trifinder supplied to TriInterpolator."
+    },
+    "resultType": "matplotlib.tri._triinterpolate.TriInterpolator",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._triinterpolate.TriInterpolator)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._trirefine.TriRefiner": {
+    "signature": "tri._trirefine.TriRefiner(triangulation)",
+    "description": "Abstract base class for classes implementing mesh refinement.",
+    "returns": "TriRefiner",
+    "note": "A TriRefiner encapsulates a Triangulation object and provides tools for mesh refinement and interpolation.",
+    "parameters": {
+      "triangulation": "Triangulation supplied to TriRefiner."
+    },
+    "resultType": "matplotlib.tri._trirefine.TriRefiner",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._trirefine.TriRefiner)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._trirefine.UniformTriRefiner": {
+    "signature": "tri._trirefine.UniformTriRefiner(triangulation)",
+    "description": "Uniform mesh refinement by recursive subdivisions.",
+    "returns": "UniformTriRefiner",
+    "note": "Initialize self. See help(type(self)) for accurate signature.",
+    "parameters": {
+      "triangulation": "The encapsulated triangulation (to be refined)"
+    },
+    "resultType": "matplotlib.tri._trirefine.UniformTriRefiner",
+    "bases": [
+      "matplotlib.tri._trirefine.TriRefiner"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._trirefine.UniformTriRefiner)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "tri._tritools.TriAnalyzer": {
+    "signature": "tri._tritools.TriAnalyzer(triangulation)",
+    "description": "Define basic tools for triangular mesh analysis and improvement.",
+    "returns": "TriAnalyzer",
+    "note": "A TriAnalyzer encapsulates a Triangulation object and provides basic tools for mesh analysis and mesh improvement.",
+    "parameters": {
+      "triangulation": "The encapsulated triangulation to analyze."
+    },
+    "resultType": "matplotlib.tri._tritools.TriAnalyzer",
+    "example": "import inspect\ntry:\n    import matplotlib.tri\n    target = inspect.getdoc(matplotlib.tri._tritools.TriAnalyzer)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  }
+}

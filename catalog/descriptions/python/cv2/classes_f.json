@@ -1,0 +1,1314 @@
+{
+  "FaceDetectorYN.create": {
+    "signature": "FaceDetectorYN.create(model, config, input_size, score_threshold=..., nms_threshold=..., top_k=..., backend_id=..., target_id=...)",
+    "description": "Creates an instance of face detector class with given parameters",
+    "returns": "FaceDetectorYN",
+    "parameters": {
+      "model": "the path to the requested model",
+      "config": "the path to the config file for compatibility, which is not requested for ONNX models",
+      "input_size": "the size of the input image",
+      "score_threshold": "the threshold to filter out bounding boxes of score smaller than the given value",
+      "nms_threshold": "the threshold to suppress bounding boxes of IoU bigger than the given value",
+      "top_k": "keep top K bboxes before NMS",
+      "backend_id": "the id of backend",
+      "target_id": "the id of target device",
+      "framework": "Name of origin framework",
+      "bufferModel": "A buffer with a content of binary file with weights",
+      "bufferConfig": "A buffer with a content of text file contains network configuration"
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.FaceDetectorYN",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.create) or 'FaceDetectorYN.create(model, config, input_size, score_threshold=..., nms_threshold=..., top_k=..., backend_id=..., target_id=...) -> FaceDetectorYN')"
+  },
+  "FaceDetectorYN.detect": {
+    "signature": "FaceDetectorYN.detect(image, faces=...)",
+    "description": "Detects faces in the input image.",
+    "returns": "tuple[int, ndarray]",
+    "parameters": {
+      "image": "an image to detect",
+      "faces": "detection results stored in a 2D cv::Mat of shape [num_faces, 15] - 0-1: x, y of bbox top left corner - 2-3: width, height of bbox - 4-5: x, y of right eye (blue point in the example image) - 6-7: x, y of left eye (red point in the example image) - 8-9:…"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.detect) or 'FaceDetectorYN.detect(image, faces=...) -> tuple[int, ndarray]')"
+  },
+  "FaceDetectorYN.getInputSize": {
+    "signature": "FaceDetectorYN.getInputSize()",
+    "description": "Returns the input size.",
+    "returns": "Size",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.getInputSize) or 'FaceDetectorYN.getInputSize() -> Size')"
+  },
+  "FaceDetectorYN.getNMSThreshold": {
+    "signature": "FaceDetectorYN.getNMSThreshold()",
+    "description": "Returns the nmsthreshold.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.getNMSThreshold) or 'FaceDetectorYN.getNMSThreshold() -> float')"
+  },
+  "FaceDetectorYN.getScoreThreshold": {
+    "signature": "FaceDetectorYN.getScoreThreshold()",
+    "description": "Returns the score threshold.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.getScoreThreshold) or 'FaceDetectorYN.getScoreThreshold() -> float')"
+  },
+  "FaceDetectorYN.getTopK": {
+    "signature": "FaceDetectorYN.getTopK()",
+    "description": "Returns the top k.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.getTopK) or 'FaceDetectorYN.getTopK() -> int')"
+  },
+  "FaceDetectorYN.setInputSize": {
+    "signature": "FaceDetectorYN.setInputSize(input_size)",
+    "description": "Set the size for the network input, which overwrites the input size of creating model.",
+    "returns": "None",
+    "parameters": {
+      "input_size": "the size of the input image"
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.setInputSize) or 'FaceDetectorYN.setInputSize(input_size) -> None')"
+  },
+  "FaceDetectorYN.setNMSThreshold": {
+    "signature": "FaceDetectorYN.setNMSThreshold(nms_threshold)",
+    "description": "Set the Non-maximum-suppression threshold to suppress bounding boxes that have IoU greater than the given value",
+    "returns": "None",
+    "parameters": {
+      "nms_threshold": "threshold for NMS operation"
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.setNMSThreshold) or 'FaceDetectorYN.setNMSThreshold(nms_threshold) -> None')"
+  },
+  "FaceDetectorYN.setScoreThreshold": {
+    "signature": "FaceDetectorYN.setScoreThreshold(score_threshold)",
+    "description": "Set the score threshold to filter out bounding boxes of score less than the given value",
+    "returns": "None",
+    "parameters": {
+      "score_threshold": "threshold for filtering out bounding boxes"
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.setScoreThreshold) or 'FaceDetectorYN.setScoreThreshold(score_threshold) -> None')"
+  },
+  "FaceDetectorYN.setTopK": {
+    "signature": "FaceDetectorYN.setTopK(top_k)",
+    "description": "Set the number of bounding boxes preserved before NMS",
+    "returns": "None",
+    "parameters": {
+      "top_k": "the number of bounding boxes to preserve from top rank based on score"
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceDetectorYN.setTopK) or 'FaceDetectorYN.setTopK(top_k) -> None')"
+  },
+  "FaceRecognizerSF.alignCrop": {
+    "signature": "FaceRecognizerSF.alignCrop(src_img, face_box, aligned_img=...)",
+    "description": "Aligns detected face with the source input image and crops it",
+    "returns": "ndarray",
+    "parameters": {
+      "src_img": "input image",
+      "face_box": "the detected face result from the input image",
+      "aligned_img": "output aligned image"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceRecognizerSF.alignCrop) or 'FaceRecognizerSF.alignCrop(src_img, face_box, aligned_img=...) -> ndarray')"
+  },
+  "FaceRecognizerSF.create": {
+    "signature": "FaceRecognizerSF.create(model, config, backend_id=..., target_id=...)",
+    "description": "Creates an instance of this class with given parameters",
+    "returns": "FaceRecognizerSF",
+    "parameters": {
+      "model": "the path of the onnx model used for face recognition",
+      "config": "the path to the config file for compatibility, which is not requested for ONNX models",
+      "backend_id": "The id of the backend.",
+      "target_id": "The id of the target device.",
+      "framework": "Name of the framework (ONNX, etc.)",
+      "bufferModel": "A buffer containing the binary model weights.",
+      "bufferConfig": "A buffer containing the network configuration."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.FaceRecognizerSF",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceRecognizerSF.create) or 'FaceRecognizerSF.create(model, config, backend_id=..., target_id=...) -> FaceRecognizerSF')"
+  },
+  "FaceRecognizerSF.feature": {
+    "signature": "FaceRecognizerSF.feature(aligned_img, face_feature=...)",
+    "description": "Extracts face feature from aligned image",
+    "returns": "ndarray",
+    "parameters": {
+      "aligned_img": "input aligned image",
+      "face_feature": "output face feature"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceRecognizerSF.feature) or 'FaceRecognizerSF.feature(aligned_img, face_feature=...) -> ndarray')"
+  },
+  "FaceRecognizerSF.match": {
+    "signature": "FaceRecognizerSF.match(face_feature1, face_feature2, dis_type=...)",
+    "description": "Calculates the distance between two face features",
+    "returns": "float",
+    "parameters": {
+      "face_feature1": "the first input feature",
+      "face_feature2": "the second input feature of the same size and the same type as face_feature1",
+      "dis_type": "defines how to calculate the distance between two face features with optional values \"FR_COSINE\" or \"FR_NORM_L2\""
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FaceRecognizerSF.match) or 'FaceRecognizerSF.match(face_feature1, face_feature2, dis_type=...) -> float')"
+  },
+  "FarnebackOpticalFlow.calc": {
+    "signature": "FarnebackOpticalFlow.calc(I0, I1, flow)",
+    "description": "Calculates an optical flow.",
+    "returns": "ndarray",
+    "parameters": {
+      "I0": "first 8-bit single-channel input image.",
+      "I1": "second input image of the same size and the same type as prev.",
+      "flow": "computed flow image that has the same size as prev and type CV_32FC2."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.calc) or 'FarnebackOpticalFlow.calc(I0, I1, flow) -> ndarray')"
+  },
+  "FarnebackOpticalFlow.clear": {
+    "signature": "FarnebackOpticalFlow.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.clear) or 'FarnebackOpticalFlow.clear() -> None')"
+  },
+  "FarnebackOpticalFlow.collectGarbage": {
+    "signature": "FarnebackOpticalFlow.collectGarbage()",
+    "description": "Releases all inner buffers.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.collectGarbage) or 'FarnebackOpticalFlow.collectGarbage() -> None')"
+  },
+  "FarnebackOpticalFlow.create": {
+    "signature": "FarnebackOpticalFlow.create(numLevels=..., pyrScale=..., fastPyramids=..., winSize=..., numIters=..., polyN=..., polySigma=..., flags=...)",
+    "description": "Create for FarnebackOpticalFlow.",
+    "returns": "FarnebackOpticalFlow",
+    "parameters": {
+      "numLevels": "Num levels (int).",
+      "pyrScale": "Pyr scale (float).",
+      "fastPyramids": "Fast pyramids (bool).",
+      "winSize": "Win size (int).",
+      "numIters": "Num iters (int).",
+      "polyN": "Poly n (int).",
+      "polySigma": "Poly sigma (float).",
+      "flags": "Flags (int)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.FarnebackOpticalFlow",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.create) or 'FarnebackOpticalFlow.create(numLevels=..., pyrScale=..., fastPyramids=..., winSize=..., numIters=..., polyN=..., polySigma=..., flags=...) -> FarnebackOpticalFlow')"
+  },
+  "FarnebackOpticalFlow.empty": {
+    "signature": "FarnebackOpticalFlow.empty()",
+    "description": "Returns true if the Algorithm is empty (e.g.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.empty) or 'FarnebackOpticalFlow.empty() -> bool')"
+  },
+  "FarnebackOpticalFlow.getDefaultName": {
+    "signature": "FarnebackOpticalFlow.getDefaultName()",
+    "description": "Returns the algorithm string identifier.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.getDefaultName) or 'FarnebackOpticalFlow.getDefaultName() -> str')"
+  },
+  "FarnebackOpticalFlow.getFastPyramids": {
+    "signature": "FarnebackOpticalFlow.getFastPyramids()",
+    "description": "Returns the fast pyramids.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.getFastPyramids) or 'FarnebackOpticalFlow.getFastPyramids() -> bool')"
+  },
+  "FarnebackOpticalFlow.getFlags": {
+    "signature": "FarnebackOpticalFlow.getFlags()",
+    "description": "Returns the flags.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.getFlags) or 'FarnebackOpticalFlow.getFlags() -> int')"
+  },
+  "FarnebackOpticalFlow.getNumIters": {
+    "signature": "FarnebackOpticalFlow.getNumIters()",
+    "description": "Returns the num iters.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.getNumIters) or 'FarnebackOpticalFlow.getNumIters() -> int')"
+  },
+  "FarnebackOpticalFlow.getNumLevels": {
+    "signature": "FarnebackOpticalFlow.getNumLevels()",
+    "description": "Returns the num levels.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.getNumLevels) or 'FarnebackOpticalFlow.getNumLevels() -> int')"
+  },
+  "FarnebackOpticalFlow.getPolyN": {
+    "signature": "FarnebackOpticalFlow.getPolyN()",
+    "description": "Returns the poly n.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.getPolyN) or 'FarnebackOpticalFlow.getPolyN() -> int')"
+  },
+  "FarnebackOpticalFlow.getPolySigma": {
+    "signature": "FarnebackOpticalFlow.getPolySigma()",
+    "description": "Returns the poly sigma.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.getPolySigma) or 'FarnebackOpticalFlow.getPolySigma() -> float')"
+  },
+  "FarnebackOpticalFlow.getPyrScale": {
+    "signature": "FarnebackOpticalFlow.getPyrScale()",
+    "description": "Returns the pyr scale.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.getPyrScale) or 'FarnebackOpticalFlow.getPyrScale() -> float')"
+  },
+  "FarnebackOpticalFlow.getWinSize": {
+    "signature": "FarnebackOpticalFlow.getWinSize()",
+    "description": "Returns the win size.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.getWinSize) or 'FarnebackOpticalFlow.getWinSize() -> int')"
+  },
+  "FarnebackOpticalFlow.read": {
+    "signature": "FarnebackOpticalFlow.read(fn)",
+    "description": "Reads algorithm parameters from a file storage",
+    "returns": "None",
+    "parameters": {
+      "fn": "Fn (FileNode)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.read) or 'FarnebackOpticalFlow.read(fn) -> None')"
+  },
+  "FarnebackOpticalFlow.save": {
+    "signature": "FarnebackOpticalFlow.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.save) or 'FarnebackOpticalFlow.save(filename) -> None')"
+  },
+  "FarnebackOpticalFlow.setFastPyramids": {
+    "signature": "FarnebackOpticalFlow.setFastPyramids(fastPyramids)",
+    "description": "Sets the fast pyramids.",
+    "returns": "None",
+    "parameters": {
+      "fastPyramids": "Fast pyramids (bool)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.setFastPyramids) or 'FarnebackOpticalFlow.setFastPyramids(fastPyramids) -> None')"
+  },
+  "FarnebackOpticalFlow.setFlags": {
+    "signature": "FarnebackOpticalFlow.setFlags(flags)",
+    "description": "Sets the flags.",
+    "returns": "None",
+    "parameters": {
+      "flags": "Flags (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.setFlags) or 'FarnebackOpticalFlow.setFlags(flags) -> None')"
+  },
+  "FarnebackOpticalFlow.setNumIters": {
+    "signature": "FarnebackOpticalFlow.setNumIters(numIters)",
+    "description": "Sets the num iters.",
+    "returns": "None",
+    "parameters": {
+      "numIters": "Num iters (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.setNumIters) or 'FarnebackOpticalFlow.setNumIters(numIters) -> None')"
+  },
+  "FarnebackOpticalFlow.setNumLevels": {
+    "signature": "FarnebackOpticalFlow.setNumLevels(numLevels)",
+    "description": "Sets the num levels.",
+    "returns": "None",
+    "parameters": {
+      "numLevels": "Num levels (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.setNumLevels) or 'FarnebackOpticalFlow.setNumLevels(numLevels) -> None')"
+  },
+  "FarnebackOpticalFlow.setPolyN": {
+    "signature": "FarnebackOpticalFlow.setPolyN(polyN)",
+    "description": "Sets the poly n.",
+    "returns": "None",
+    "parameters": {
+      "polyN": "Poly n (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.setPolyN) or 'FarnebackOpticalFlow.setPolyN(polyN) -> None')"
+  },
+  "FarnebackOpticalFlow.setPolySigma": {
+    "signature": "FarnebackOpticalFlow.setPolySigma(polySigma)",
+    "description": "Sets the poly sigma.",
+    "returns": "None",
+    "parameters": {
+      "polySigma": "Poly sigma (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.setPolySigma) or 'FarnebackOpticalFlow.setPolySigma(polySigma) -> None')"
+  },
+  "FarnebackOpticalFlow.setPyrScale": {
+    "signature": "FarnebackOpticalFlow.setPyrScale(pyrScale)",
+    "description": "Sets the pyr scale.",
+    "returns": "None",
+    "parameters": {
+      "pyrScale": "Pyr scale (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.setPyrScale) or 'FarnebackOpticalFlow.setPyrScale(pyrScale) -> None')"
+  },
+  "FarnebackOpticalFlow.setWinSize": {
+    "signature": "FarnebackOpticalFlow.setWinSize(winSize)",
+    "description": "Sets the win size.",
+    "returns": "None",
+    "parameters": {
+      "winSize": "Win size (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.setWinSize) or 'FarnebackOpticalFlow.setWinSize(winSize) -> None')"
+  },
+  "FarnebackOpticalFlow.write": {
+    "signature": "FarnebackOpticalFlow.write(fs)",
+    "description": "Write for FarnebackOpticalFlow.",
+    "returns": "None",
+    "parameters": {
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FarnebackOpticalFlow.write) or 'FarnebackOpticalFlow.write(fs) -> None')"
+  },
+  "FastFeatureDetector.clear": {
+    "signature": "FastFeatureDetector.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FastFeatureDetector.clear) or 'FastFeatureDetector.clear() -> None')"
+  },
+  "FastFeatureDetector.compute": {
+    "signature": "FastFeatureDetector.compute(image, keypoints, descriptors=...)",
+    "description": "Computes the descriptors for a set of keypoints detected in an image (first variant) or image set (second variant).",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image.",
+      "keypoints": "Input collection of keypoints.",
+      "descriptors": "Computed descriptors.",
+      "images": "Image set."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FastFeatureDetector.compute) or 'FastFeatureDetector.compute(image, keypoints, descriptors=...) -> tuple[Sequence[KeyPoint], ndarray]')"
+  },
+  "FastFeatureDetector.create": {
+    "signature": "FastFeatureDetector.create(threshold=..., nonmaxSuppression=..., type=...)",
+    "description": "Create for FastFeatureDetector.",
+    "returns": "FastFeatureDetector",
+    "parameters": {
+      "threshold": "Threshold (int).",
+      "nonmaxSuppression": "Nonmax suppression (bool).",
+      "type": "Type (FastFeatureDetector_DetectorType)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.FastFeatureDetector",
+    "example": "import cv2\nprint(type(cv2.FastFeatureDetector.create()).__name__)"
+  },
+  "FastFeatureDetector.defaultNorm": {
+    "signature": "FastFeatureDetector.defaultNorm()",
+    "description": "Default norm for FastFeatureDetector.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.FastFeatureDetector_create()\nprint(obj.defaultNorm())"
+  },
+  "FastFeatureDetector.descriptorSize": {
+    "signature": "FastFeatureDetector.descriptorSize()",
+    "description": "Descriptor size for FastFeatureDetector.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.FastFeatureDetector_create()\nprint(obj.descriptorSize())"
+  },
+  "FastFeatureDetector.descriptorType": {
+    "signature": "FastFeatureDetector.descriptorType()",
+    "description": "Descriptor type for FastFeatureDetector.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.FastFeatureDetector_create()\nprint(obj.descriptorType())"
+  },
+  "FastFeatureDetector.detect": {
+    "signature": "FastFeatureDetector.detect(image, mask=...)",
+    "description": "Detects keypoints in an image (first variant) or image set (second variant).",
+    "returns": "Sequence[KeyPoint]",
+    "parameters": {
+      "image": "Image.",
+      "mask": "Mask specifying where to look for keypoints (optional).",
+      "images": "Image set.",
+      "masks": "Masks for each input image specifying where to look for keypoints (optional)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.tile(img, (24, 24))\nobj = cv2.FastFeatureDetector_create()\nprint(len(obj.detect(img, None)))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nimg = np.tile(img, (24, 24))\nobj = cv2.FastFeatureDetector_create()\nprint(len(obj.detect(img, None)))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "FastFeatureDetector.detectAndCompute": {
+    "signature": "FastFeatureDetector.detectAndCompute(image, mask, descriptors=..., useProvidedKeypoints=...)",
+    "description": "Detects keypoints and computes the descriptors",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image (ndarray).",
+      "mask": "Mask (ndarray | None).",
+      "descriptors": "Descriptors (ndarray | None).",
+      "useProvidedKeypoints": "Use provided keypoints (bool)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FastFeatureDetector.detectAndCompute) or 'FastFeatureDetector.detectAndCompute(image, mask, descriptors=..., useProvidedKeypoints=...) -> tuple[Sequence[KeyPoint], ndarray]')"
+  },
+  "FastFeatureDetector.empty": {
+    "signature": "FastFeatureDetector.empty()",
+    "description": "Empty for FastFeatureDetector.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.FastFeatureDetector_create()\nprint(obj.empty())"
+  },
+  "FastFeatureDetector.getDefaultName": {
+    "signature": "FastFeatureDetector.getDefaultName()",
+    "description": "Returns the default name.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.FastFeatureDetector_create()\nprint(obj.getDefaultName())"
+  },
+  "FastFeatureDetector.getNonmaxSuppression": {
+    "signature": "FastFeatureDetector.getNonmaxSuppression()",
+    "description": "Returns the nonmax suppression.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.FastFeatureDetector_create()\nprint(obj.getNonmaxSuppression())"
+  },
+  "FastFeatureDetector.getThreshold": {
+    "signature": "FastFeatureDetector.getThreshold()",
+    "description": "Returns the threshold.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.FastFeatureDetector_create()\nprint(obj.getThreshold())"
+  },
+  "FastFeatureDetector.getType": {
+    "signature": "FastFeatureDetector.getType()",
+    "description": "Returns the type.",
+    "returns": "FastFeatureDetector_DetectorType",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.FastFeatureDetector_create()\nprint(obj.getType())"
+  },
+  "FastFeatureDetector.read": {
+    "signature": "FastFeatureDetector.read(fileName)",
+    "description": "Read for FastFeatureDetector.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "arg1": "Arg1 (FileNode)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FastFeatureDetector.read) or 'FastFeatureDetector.read(fileName) -> None')"
+  },
+  "FastFeatureDetector.save": {
+    "signature": "FastFeatureDetector.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FastFeatureDetector.save) or 'FastFeatureDetector.save(filename) -> None')"
+  },
+  "FastFeatureDetector.setNonmaxSuppression": {
+    "signature": "FastFeatureDetector.setNonmaxSuppression(f)",
+    "description": "Sets the nonmax suppression.",
+    "returns": "None",
+    "parameters": {
+      "f": "F (bool)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FastFeatureDetector.setNonmaxSuppression) or 'FastFeatureDetector.setNonmaxSuppression(f) -> None')"
+  },
+  "FastFeatureDetector.setThreshold": {
+    "signature": "FastFeatureDetector.setThreshold(threshold)",
+    "description": "Sets the threshold.",
+    "returns": "None",
+    "parameters": {
+      "threshold": "Threshold (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FastFeatureDetector.setThreshold) or 'FastFeatureDetector.setThreshold(threshold) -> None')"
+  },
+  "FastFeatureDetector.setType": {
+    "signature": "FastFeatureDetector.setType(type)",
+    "description": "Sets the type.",
+    "returns": "None",
+    "parameters": {
+      "type": "Type (FastFeatureDetector_DetectorType)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FastFeatureDetector.setType) or 'FastFeatureDetector.setType(type) -> None')"
+  },
+  "FastFeatureDetector.write": {
+    "signature": "FastFeatureDetector.write(fileName)",
+    "description": "Write for FastFeatureDetector.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FastFeatureDetector.write) or 'FastFeatureDetector.write(fileName) -> None')"
+  },
+  "Feature2D.clear": {
+    "signature": "Feature2D.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.clear) or 'Feature2D.clear() -> None')"
+  },
+  "Feature2D.compute": {
+    "signature": "Feature2D.compute(image, keypoints, descriptors=...)",
+    "description": "Computes the descriptors for a set of keypoints detected in an image (first variant) or image set (second variant).",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image.",
+      "keypoints": "Input collection of keypoints.",
+      "descriptors": "Computed descriptors.",
+      "images": "Image set."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.compute) or 'Feature2D.compute(image, keypoints, descriptors=...) -> tuple[Sequence[KeyPoint], ndarray]')"
+  },
+  "Feature2D.defaultNorm": {
+    "signature": "Feature2D.defaultNorm()",
+    "description": "Default norm for Feature2D.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.defaultNorm) or 'Feature2D.defaultNorm() -> int')"
+  },
+  "Feature2D.descriptorSize": {
+    "signature": "Feature2D.descriptorSize()",
+    "description": "Descriptor size for Feature2D.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.descriptorSize) or 'Feature2D.descriptorSize() -> int')"
+  },
+  "Feature2D.descriptorType": {
+    "signature": "Feature2D.descriptorType()",
+    "description": "Descriptor type for Feature2D.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.descriptorType) or 'Feature2D.descriptorType() -> int')"
+  },
+  "Feature2D.detect": {
+    "signature": "Feature2D.detect(image, mask=...)",
+    "description": "Detects keypoints in an image (first variant) or image set (second variant).",
+    "returns": "Sequence[KeyPoint]",
+    "parameters": {
+      "image": "Image.",
+      "mask": "Mask specifying where to look for keypoints (optional).",
+      "images": "Image set.",
+      "masks": "Masks for each input image specifying where to look for keypoints (optional)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.detect) or 'Feature2D.detect(image, mask=...) -> Sequence[KeyPoint]')"
+  },
+  "Feature2D.detectAndCompute": {
+    "signature": "Feature2D.detectAndCompute(image, mask, descriptors=..., useProvidedKeypoints=...)",
+    "description": "Detects keypoints and computes the descriptors",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image (ndarray).",
+      "mask": "Mask (ndarray | None).",
+      "descriptors": "Descriptors (ndarray | None).",
+      "useProvidedKeypoints": "Use provided keypoints (bool)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.detectAndCompute) or 'Feature2D.detectAndCompute(image, mask, descriptors=..., useProvidedKeypoints=...) -> tuple[Sequence[KeyPoint], ndarray]')"
+  },
+  "Feature2D.empty": {
+    "signature": "Feature2D.empty()",
+    "description": "Empty for Feature2D.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.empty) or 'Feature2D.empty() -> bool')"
+  },
+  "Feature2D.getDefaultName": {
+    "signature": "Feature2D.getDefaultName()",
+    "description": "Returns the default name.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.getDefaultName) or 'Feature2D.getDefaultName() -> str')"
+  },
+  "Feature2D.read": {
+    "signature": "Feature2D.read(fileName)",
+    "description": "Read for Feature2D.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "arg1": "Arg1 (FileNode)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.read) or 'Feature2D.read(fileName) -> None')"
+  },
+  "Feature2D.save": {
+    "signature": "Feature2D.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.save) or 'Feature2D.save(filename) -> None')"
+  },
+  "Feature2D.write": {
+    "signature": "Feature2D.write(fileName)",
+    "description": "Write for Feature2D.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Feature2D.write) or 'Feature2D.write(fileName) -> None')"
+  },
+  "FileNode.at": {
+    "signature": "FileNode.at(i)",
+    "description": "At for FileNode.",
+    "returns": "FileNode",
+    "parameters": {
+      "i": "Index of an element in the sequence node."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.FileNode",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.at) or 'FileNode.at(i) -> FileNode')"
+  },
+  "FileNode.empty": {
+    "signature": "FileNode.empty()",
+    "description": "Empty for FileNode.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.empty) or 'FileNode.empty() -> bool')"
+  },
+  "FileNode.getNode": {
+    "signature": "FileNode.getNode(nodename)",
+    "description": "Returns the node.",
+    "returns": "FileNode",
+    "parameters": {
+      "nodename": "Name of an element in the mapping node."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.FileNode",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.getNode) or 'FileNode.getNode(nodename) -> FileNode')"
+  },
+  "FileNode.isInt": {
+    "signature": "FileNode.isInt()",
+    "description": "Checks whether the object is int.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.isInt) or 'FileNode.isInt() -> bool')"
+  },
+  "FileNode.isMap": {
+    "signature": "FileNode.isMap()",
+    "description": "Checks whether the object is map.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.isMap) or 'FileNode.isMap() -> bool')"
+  },
+  "FileNode.isNamed": {
+    "signature": "FileNode.isNamed()",
+    "description": "Checks whether the object is named.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.isNamed) or 'FileNode.isNamed() -> bool')"
+  },
+  "FileNode.isNone": {
+    "signature": "FileNode.isNone()",
+    "description": "Checks whether the object is none.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.isNone) or 'FileNode.isNone() -> bool')"
+  },
+  "FileNode.isReal": {
+    "signature": "FileNode.isReal()",
+    "description": "Checks whether the object is real.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.isReal) or 'FileNode.isReal() -> bool')"
+  },
+  "FileNode.isSeq": {
+    "signature": "FileNode.isSeq()",
+    "description": "Checks whether the object is seq.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.isSeq) or 'FileNode.isSeq() -> bool')"
+  },
+  "FileNode.isString": {
+    "signature": "FileNode.isString()",
+    "description": "Checks whether the object is string.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.isString) or 'FileNode.isString() -> bool')"
+  },
+  "FileNode.keys": {
+    "signature": "FileNode.keys()",
+    "description": "Returns keys of a mapping node.",
+    "returns": "Sequence[str]",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.keys) or 'FileNode.keys() -> Sequence[str]')"
+  },
+  "FileNode.mat": {
+    "signature": "FileNode.mat()",
+    "description": "Mat for FileNode.",
+    "returns": "ndarray",
+    "parameters": {},
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.mat) or 'FileNode.mat() -> ndarray')"
+  },
+  "FileNode.name": {
+    "signature": "FileNode.name()",
+    "description": "Name for FileNode.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.name) or 'FileNode.name() -> str')"
+  },
+  "FileNode.rawSize": {
+    "signature": "FileNode.rawSize()",
+    "description": "Raw size for FileNode.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.rawSize) or 'FileNode.rawSize() -> int')"
+  },
+  "FileNode.real": {
+    "signature": "FileNode.real()",
+    "description": "Internal method used when reading FileStorage.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.real) or 'FileNode.real() -> float')"
+  },
+  "FileNode.size": {
+    "signature": "FileNode.size()",
+    "description": "Size for FileNode.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.size) or 'FileNode.size() -> int')"
+  },
+  "FileNode.string": {
+    "signature": "FileNode.string()",
+    "description": "String for FileNode.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.string) or 'FileNode.string() -> str')"
+  },
+  "FileNode.type": {
+    "signature": "FileNode.type()",
+    "description": "Returns type of the node.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileNode.type) or 'FileNode.type() -> int')"
+  },
+  "FileStorage.endWriteStruct": {
+    "signature": "FileStorage.endWriteStruct()",
+    "description": "Finishes writing nested structure (should pair startWriteStruct())",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.endWriteStruct) or 'FileStorage.endWriteStruct() -> None')"
+  },
+  "FileStorage.getFirstTopLevelNode": {
+    "signature": "FileStorage.getFirstTopLevelNode()",
+    "description": "Returns the first element of the top-level mapping.",
+    "returns": "FileNode",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.FileNode",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.getFirstTopLevelNode) or 'FileStorage.getFirstTopLevelNode() -> FileNode')"
+  },
+  "FileStorage.getFormat": {
+    "signature": "FileStorage.getFormat()",
+    "description": "Returns the current format.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.getFormat) or 'FileStorage.getFormat() -> int')"
+  },
+  "FileStorage.getNode": {
+    "signature": "FileStorage.getNode(nodename)",
+    "description": "Returns the node.",
+    "returns": "FileNode",
+    "parameters": {
+      "nodename": "Nodename (str)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.FileNode",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.getNode) or 'FileStorage.getNode(nodename) -> FileNode')"
+  },
+  "FileStorage.isOpened": {
+    "signature": "FileStorage.isOpened()",
+    "description": "Checks whether the file is opened.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.isOpened) or 'FileStorage.isOpened() -> bool')"
+  },
+  "FileStorage.open": {
+    "signature": "FileStorage.open(filename, flags, encoding=...)",
+    "description": "Opens a file.",
+    "returns": "bool",
+    "parameters": {
+      "filename": "Name of the file to open or the text string to read the data from.",
+      "flags": "Mode of operation.",
+      "encoding": "Encoding of the file."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.open) or 'FileStorage.open(filename, flags, encoding=...) -> bool')"
+  },
+  "FileStorage.release": {
+    "signature": "FileStorage.release()",
+    "description": "Closes the file and releases all the memory buffers.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.release) or 'FileStorage.release() -> None')"
+  },
+  "FileStorage.releaseAndGetString": {
+    "signature": "FileStorage.releaseAndGetString()",
+    "description": "Closes the file and releases all the memory buffers.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.releaseAndGetString) or 'FileStorage.releaseAndGetString() -> str')"
+  },
+  "FileStorage.root": {
+    "signature": "FileStorage.root(streamidx=...)",
+    "description": "Returns the top-level mapping",
+    "returns": "FileNode",
+    "parameters": {
+      "streamidx": "Zero-based index of the stream."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.FileNode",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.root) or 'FileStorage.root(streamidx=...) -> FileNode')"
+  },
+  "FileStorage.startWriteStruct": {
+    "signature": "FileStorage.startWriteStruct(name, flags, typeName=...)",
+    "description": "Starts to write a nested structure (sequence or a mapping).",
+    "returns": "None",
+    "parameters": {
+      "name": "name of the structure.",
+      "flags": "type of the structure (FileNode::MAP or FileNode::SEQ (both with optional FileNode::FLOW)).",
+      "typeName": "optional name of the type you store."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.startWriteStruct) or 'FileStorage.startWriteStruct(name, flags, typeName=...) -> None')"
+  },
+  "FileStorage.write": {
+    "signature": "FileStorage.write(name, val)",
+    "description": "Simplified writing API to use with bindings.",
+    "returns": "None",
+    "parameters": {
+      "name": "Name of the written object.",
+      "val": "Value of the written object."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.write) or 'FileStorage.write(name, val) -> None')"
+  },
+  "FileStorage.writeComment": {
+    "signature": "FileStorage.writeComment(comment, append=...)",
+    "description": "Writes a comment.",
+    "returns": "None",
+    "parameters": {
+      "comment": "The written comment, single-line or multi-line",
+      "append": "If true, the function tries to put the comment at the end of current line."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FileStorage.writeComment) or 'FileStorage.writeComment(comment, append=...) -> None')"
+  },
+  "FlannBasedMatcher.add": {
+    "signature": "FlannBasedMatcher.add(descriptors)",
+    "description": "Adds descriptors to train a CPU(trainDescCollectionis) or GPU(utrainDescCollectionis) descriptor collection.",
+    "returns": "None",
+    "parameters": {
+      "descriptors": "Descriptors to add."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.add) or 'FlannBasedMatcher.add(descriptors) -> None')"
+  },
+  "FlannBasedMatcher.clear": {
+    "signature": "FlannBasedMatcher.clear()",
+    "description": "Clears the train descriptor collections.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.clear) or 'FlannBasedMatcher.clear() -> None')"
+  },
+  "FlannBasedMatcher.clone": {
+    "signature": "FlannBasedMatcher.clone(emptyTrainData=...)",
+    "description": "Clones the matcher.",
+    "returns": "DescriptorMatcher",
+    "parameters": {
+      "emptyTrainData": "If emptyTrainData is false, the method creates a deep copy of the object, that is, copies both parameters and train data."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.DescriptorMatcher",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.clone) or 'FlannBasedMatcher.clone(emptyTrainData=...) -> DescriptorMatcher')"
+  },
+  "FlannBasedMatcher.create": {
+    "signature": "FlannBasedMatcher.create()",
+    "description": "Create for FlannBasedMatcher.",
+    "returns": "FlannBasedMatcher",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.FlannBasedMatcher",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.create) or 'FlannBasedMatcher.create() -> FlannBasedMatcher')"
+  },
+  "FlannBasedMatcher.empty": {
+    "signature": "FlannBasedMatcher.empty()",
+    "description": "Returns true if there are no train descriptors in the both collections.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.empty) or 'FlannBasedMatcher.empty() -> bool')"
+  },
+  "FlannBasedMatcher.getDefaultName": {
+    "signature": "FlannBasedMatcher.getDefaultName()",
+    "description": "Returns the algorithm string identifier.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.getDefaultName) or 'FlannBasedMatcher.getDefaultName() -> str')"
+  },
+  "FlannBasedMatcher.getTrainDescriptors": {
+    "signature": "FlannBasedMatcher.getTrainDescriptors()",
+    "description": "Returns a constant link to the train descriptor collection trainDescCollection .",
+    "returns": "Sequence[ndarray]",
+    "parameters": {},
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.getTrainDescriptors) or 'FlannBasedMatcher.getTrainDescriptors() -> Sequence[ndarray]')"
+  },
+  "FlannBasedMatcher.isMaskSupported": {
+    "signature": "FlannBasedMatcher.isMaskSupported()",
+    "description": "Returns true if the descriptor matcher supports masking permissible matches.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.isMaskSupported) or 'FlannBasedMatcher.isMaskSupported() -> bool')"
+  },
+  "FlannBasedMatcher.knnMatch": {
+    "signature": "FlannBasedMatcher.knnMatch(queryDescriptors, trainDescriptors, k, mask=..., compactResult=...)",
+    "description": "Finds the k best matches for each descriptor from a query set.",
+    "returns": "Sequence[Sequence[DMatch]]",
+    "parameters": {
+      "queryDescriptors": "Query set of descriptors.",
+      "trainDescriptors": "Train set of descriptors.",
+      "k": "Count of best matches found per each query descriptor or less if a query descriptor has less than k possible matches in total.",
+      "mask": "Mask specifying permissible matches between an input query and train matrices of descriptors.",
+      "compactResult": "Parameter used when the mask (or masks) is not empty.",
+      "masks": "Set of masks."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.knnMatch) or 'FlannBasedMatcher.knnMatch(queryDescriptors, trainDescriptors, k, mask=..., compactResult=...) -> Sequence[Sequence[DMatch]]')"
+  },
+  "FlannBasedMatcher.match": {
+    "signature": "FlannBasedMatcher.match(queryDescriptors, trainDescriptors, mask=...)",
+    "description": "Finds the best match for each descriptor from a query set.",
+    "returns": "Sequence[DMatch]",
+    "parameters": {
+      "queryDescriptors": "Query set of descriptors.",
+      "trainDescriptors": "Train set of descriptors.",
+      "mask": "Mask specifying permissible matches between an input query and train matrices of descriptors.",
+      "masks": "Set of masks."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.match) or 'FlannBasedMatcher.match(queryDescriptors, trainDescriptors, mask=...) -> Sequence[DMatch]')"
+  },
+  "FlannBasedMatcher.radiusMatch": {
+    "signature": "FlannBasedMatcher.radiusMatch(queryDescriptors, trainDescriptors, maxDistance, mask=..., compactResult=...)",
+    "description": "For each query descriptor, finds the training descriptors not farther than the specified distance.",
+    "returns": "Sequence[Sequence[DMatch]]",
+    "parameters": {
+      "queryDescriptors": "Query set of descriptors.",
+      "trainDescriptors": "Train set of descriptors.",
+      "maxDistance": "Threshold for the distance between matched descriptors.",
+      "mask": "Mask specifying permissible matches between an input query and train matrices of descriptors.",
+      "compactResult": "Parameter used when the mask (or masks) is not empty.",
+      "masks": "Set of masks."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.radiusMatch) or 'FlannBasedMatcher.radiusMatch(queryDescriptors, trainDescriptors, maxDistance, mask=..., compactResult=...) -> Sequence[Sequence[DMatch]]')"
+  },
+  "FlannBasedMatcher.read": {
+    "signature": "FlannBasedMatcher.read(fileName)",
+    "description": "Read for FlannBasedMatcher.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "arg1": "Arg1 (FileNode)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.read) or 'FlannBasedMatcher.read(fileName) -> None')"
+  },
+  "FlannBasedMatcher.save": {
+    "signature": "FlannBasedMatcher.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.save) or 'FlannBasedMatcher.save(filename) -> None')"
+  },
+  "FlannBasedMatcher.setImagePairInfo": {
+    "signature": "FlannBasedMatcher.setImagePairInfo(queryKpts, trainKpts, queryImageSize=..., trainImageSize=...)",
+    "description": "Provides keypoint and image-size context for matchers that need it (e.g.",
+    "returns": "None",
+    "parameters": {
+      "queryKpts": "Query image keypoints.",
+      "trainKpts": "Train image keypoints.",
+      "queryImageSize": "Size of the query image (width, height).",
+      "trainImageSize": "Size of the train image (width, height)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.setImagePairInfo) or 'FlannBasedMatcher.setImagePairInfo(queryKpts, trainKpts, queryImageSize=..., trainImageSize=...) -> None')"
+  },
+  "FlannBasedMatcher.train": {
+    "signature": "FlannBasedMatcher.train()",
+    "description": "Trains a descriptor matcher",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.train) or 'FlannBasedMatcher.train() -> None')"
+  },
+  "FlannBasedMatcher.write": {
+    "signature": "FlannBasedMatcher.write(fileName)",
+    "description": "Write for FlannBasedMatcher.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FlannBasedMatcher.write) or 'FlannBasedMatcher.write(fileName) -> None')"
+  },
+  "FontFace.getInstance": {
+    "signature": "FontFace.getInstance()",
+    "description": "Returns the instance.",
+    "returns": "tuple[bool, Sequence[int]]",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FontFace.getInstance) or 'FontFace.getInstance() -> tuple[bool, Sequence[int]]')"
+  },
+  "FontFace.getName": {
+    "signature": "FontFace.getName()",
+    "description": "Returns the name.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FontFace.getName) or 'FontFace.getName() -> str')"
+  },
+  "FontFace.set": {
+    "signature": "FontFace.set(fontPathOrName)",
+    "description": "loads new font face",
+    "returns": "bool",
+    "parameters": {
+      "fontPathOrName": "Font path or name (str)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FontFace.set) or 'FontFace.set(fontPathOrName) -> bool')"
+  },
+  "FontFace.setBuiltinFont": {
+    "signature": "FontFace.setBuiltinFont(fontName, fontPath)",
+    "description": "Provides or replaces one of the built-in font slots with an external font file.",
+    "returns": "bool",
+    "parameters": {
+      "fontName": "the slot: \"sans\", \"italic\" or \"uni\".",
+      "fontPath": "path to a .ttf/.otf font (optionally gzip-compressed, e.g."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FontFace.setBuiltinFont) or 'FontFace.setBuiltinFont(fontName, fontPath) -> bool')"
+  },
+  "FontFace.setInstance": {
+    "signature": "FontFace.setInstance(params)",
+    "description": "sets the current variable font instance.",
+    "returns": "bool",
+    "parameters": {
+      "params": "The list of pairs key1, value1, key2, value2, ..., e.g."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.FontFace.setInstance) or 'FontFace.setInstance(params) -> bool')"
+  }
+}

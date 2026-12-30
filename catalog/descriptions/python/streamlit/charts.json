@@ -1,0 +1,316 @@
+{
+  "altair_chart": {
+    "signature": "altair_chart(altair_chart, *, width=None, height='content', use_container_width=None, theme='streamlit', key=None, on_select='ignore', selection_mode=None, alt=None)",
+    "description": "Display a chart using the Vega-Altair library.",
+    "returns": "DeltaGenerator | VegaLiteState",
+    "parameters": {
+      "altair_chart": "The Altair chart object to display.",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "theme": "The theme of the chart.",
+      "key": "An optional string to use for giving this element a stable identity.",
+      "on_select": "How the figure should respond to user selection events.",
+      "selection_mode": "The selection parameters Streamlit should use.",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\nprint(getattr(st.altair_chart, \"__doc__\") or \"altair_chart\")",
+    "inspection": true
+  },
+  "area_chart": {
+    "signature": "area_chart(data=None, *, x=None, y=None, x_label=None, y_label=None, color=None, stack=None, width='stretch', height='content', use_container_width=None, alt=None)",
+    "description": "Display an area chart.",
+    "returns": "DeltaGenerator",
+    "parameters": {
+      "data": "Data to be plotted.",
+      "x": "Column name or key associated to the x-axis data.",
+      "y": "Column name(s) or key(s) associated to the y-axis data.",
+      "x_label": "The label for the x-axis.",
+      "y_label": "The label for the y-axis.",
+      "color": "The color to use for different series in this chart.",
+      "stack": "Whether to stack the areas.",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.area_chart({\"points\": [1, len(value), 3]})\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.area_chart({\"points\": [1, len(value), 3]})\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "bar_chart": {
+    "signature": "bar_chart(data=None, *, x=None, y=None, x_label=None, y_label=None, color=None, horizontal=False, sort=True, stack=None, width='stretch', height='content', use_container_width=None, alt=None)",
+    "description": "Display a bar chart.",
+    "returns": "DeltaGenerator",
+    "parameters": {
+      "data": "Data to be plotted.",
+      "x": "Column name or key associated to the x-axis data.",
+      "y": "Column name(s) or key(s) associated to the y-axis data.",
+      "x_label": "The label for the x-axis.",
+      "y_label": "The label for the y-axis.",
+      "color": "The color to use for different series in this chart.",
+      "horizontal": "Whether to make the bars horizontal.",
+      "sort": "How to sort the bars.",
+      "stack": "Whether to stack the bars.",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.bar_chart({\"points\": [1, len(value), 3]})\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.bar_chart({\"points\": [1, len(value), 3]})\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "echarts_chart": {
+    "signature": "echarts_chart(spec, *, width='stretch', height='content', theme='streamlit', key=None, on_select='ignore', renderer='canvas', alt=None)",
+    "description": "Display an interactive Apache ECharts chart.",
+    "returns": "DeltaGenerator | EChartsState",
+    "parameters": {
+      "spec": "The ECharts option object to render.",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "theme": "The theme of the chart.",
+      "key": "An optional key that gives this element a stable identity.",
+      "on_select": "How the chart should respond to user selection events.",
+      "renderer": "The renderer passed to ECharts.",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.echarts_chart({\"title\": {\"text\": value}})\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.echarts_chart[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.echarts_chart({\"title\": {\"text\": value}})\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.echarts_chart[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "graphviz_chart": {
+    "signature": "graphviz_chart(figure_or_dot, use_container_width=None, *, width='content', height='content', alt=None)",
+    "description": "Display a graph using the d3-graphviz library and Graphviz WASM.",
+    "returns": "DeltaGenerator",
+    "parameters": {
+      "figure_or_dot": "The Graphlib graph object or dot string to display",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.graphviz_chart(\"digraph { A -> B }\")\n    st.caption(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.graphviz_chart(\"digraph { A -> B }\")\n    st.caption(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "line_chart": {
+    "signature": "line_chart(data=None, *, x=None, y=None, x_label=None, y_label=None, color=None, width='stretch', height='content', use_container_width=None, alt=None)",
+    "description": "Display a line chart.",
+    "returns": "DeltaGenerator",
+    "parameters": {
+      "data": "Data to be plotted.",
+      "x": "Column name or key associated to the x-axis data.",
+      "y": "Column name(s) or key(s) associated to the y-axis data.",
+      "x_label": "The label for the x-axis.",
+      "y_label": "The label for the y-axis.",
+      "color": "The color to use for different lines in this chart.",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.line_chart({\"points\": [1, len(value), 3]})\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.line_chart({\"points\": [1, len(value), 3]})\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "map": {
+    "signature": "map(data=None, *, latitude=None, longitude=None, color=None, size=None, zoom=None, width='stretch', height=500, use_container_width=None, alt=None)",
+    "description": "Display a map with a scatterplot overlaid onto it.",
+    "returns": "DeltaGenerator",
+    "parameters": {
+      "data": "The data to be plotted.",
+      "latitude": "The name of the column containing the latitude coordinates of the datapoints in the chart.",
+      "longitude": "The name of the column containing the longitude coordinates of the datapoints in the chart.",
+      "color": "The color of the circles representing each datapoint.",
+      "size": "The size of the circles representing each point, in meters.",
+      "zoom": "Zoom level as specified in https://wiki.openstreetmap.org/wiki/Zoom_levels.",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "alt": "A description of the map for screen readers and other assistive technologies."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\nprint(getattr(st.map, \"__doc__\") or \"map\")",
+    "inspection": true
+  },
+  "mermaid_chart": {
+    "signature": "mermaid_chart(body, *, width='stretch', alt=None)",
+    "description": "Display a Mermaid diagram.",
+    "returns": "DeltaGenerator",
+    "parameters": {
+      "body": "The Mermaid diagram definition as a string.",
+      "width": "The width of the element.",
+      "alt": "A short, plain-text accessible name for the diagram."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.mermaid_chart(\"graph TD\\n A --> B\")\n    st.caption(value)\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.mermaid_chart(\"graph TD\\n A --> B\")\n    st.caption(value)\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "plotly_chart": {
+    "signature": "plotly_chart(figure_or_data, use_container_width=None, *, width='stretch', height='content', theme='streamlit', key=None, on_select='ignore', selection_mode=('points', 'box', 'lasso'), config=None, alt=None)",
+    "description": "Display an interactive Plotly chart.",
+    "returns": "DeltaGenerator | PlotlyState",
+    "parameters": {
+      "figure_or_data": "Figure or data (FigureOrData) for plotly_chart.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "theme": "The theme of the chart.",
+      "key": "An optional string to use for giving this element a stable identity.",
+      "on_select": "How the figure should respond to user selection events.",
+      "selection_mode": "The selection mode of the chart.",
+      "config": "A dictionary of Plotly configuration options.",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\nprint(getattr(st.plotly_chart, \"__doc__\") or \"plotly_chart\")",
+    "inspection": true
+  },
+  "pydeck_chart": {
+    "signature": "pydeck_chart(pydeck_obj=None, *, width='stretch', use_container_width=None, height=500, selection_mode='single-object', on_select='ignore', key=None, alt=None)",
+    "description": "Draw a chart using the PyDeck library.",
+    "returns": "DeltaGenerator | PydeckState",
+    "parameters": {
+      "pydeck_obj": "Object specifying the PyDeck chart to draw.",
+      "width": "The width of the chart element.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "height": "The height of the chart element.",
+      "selection_mode": "The selection mode of the chart.",
+      "on_select": "How the figure should respond to user selection events.",
+      "key": "An optional string to use for giving this element a stable identity.",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\nprint(getattr(st.pydeck_chart, \"__doc__\") or \"pydeck_chart\")",
+    "inspection": true
+  },
+  "pyplot": {
+    "signature": "pyplot(fig, clear_figure=False, *, width='stretch', use_container_width=None, alt=None, **kwargs)",
+    "description": "Display a matplotlib.pyplot figure as a static image.",
+    "returns": "DeltaGenerator",
+    "parameters": {
+      "fig": "The Matplotlib Figure object to render.",
+      "clear_figure": "Whether to clear the figure after rendering it.",
+      "width": "The width of the chart element.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "alt": "A description of the figure image for screen readers and other assistive technologies.",
+      "kwargs": "Kwargs (Any) for pyplot."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\nprint(getattr(st.pyplot, \"__doc__\") or \"pyplot\")",
+    "inspection": true
+  },
+  "scatter_chart": {
+    "signature": "scatter_chart(data=None, *, x=None, y=None, x_label=None, y_label=None, color=None, size=None, width='stretch', height='content', use_container_width=None, alt=None)",
+    "description": "Display a scatterplot chart.",
+    "returns": "DeltaGenerator",
+    "parameters": {
+      "data": "Data to be plotted.",
+      "x": "Column name or key associated to the x-axis data.",
+      "y": "Column name(s) or key(s) associated to the y-axis data.",
+      "x_label": "The label for the x-axis.",
+      "y_label": "The label for the y-axis.",
+      "color": "The color of the circles representing each datapoint.",
+      "size": "The size of the circles representing each point.",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.scatter_chart({\"points\": [1, len(value), 3]})\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.scatter_chart({\"points\": [1, len(value), 3]})\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint([item.type for item in at])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "vega_lite_chart": {
+    "signature": "vega_lite_chart(data=None, spec=None, *, width=None, height='content', use_container_width=None, theme='streamlit', key=None, on_select='ignore', selection_mode=None, alt=None)",
+    "description": "Display a chart using the Vega-Lite library.",
+    "returns": "DeltaGenerator | VegaLiteState",
+    "parameters": {
+      "data": "Either the data to be plotted or a Vega-Lite spec containing the data (which more closely follows the Vega-Lite API).",
+      "spec": "The Vega-Lite spec for the chart.",
+      "width": "The width of the chart element.",
+      "height": "The height of the chart element.",
+      "use_container_width": "Deprecated. Use width=\"stretch\" or width=\"content\".",
+      "theme": "The theme of the chart.",
+      "key": "An optional string to use for giving this element a stable identity.",
+      "on_select": "How the figure should respond to user selection events.",
+      "selection_mode": "The selection parameters Streamlit should use.",
+      "alt": "A description of the chart for screen readers and other assistive technologies."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\nprint(getattr(st.vega_lite_chart, \"__doc__\") or \"vega_lite_chart\")",
+    "inspection": true
+  }
+}

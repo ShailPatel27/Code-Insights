@@ -1,0 +1,199 @@
+{
+  "ufunc.__call__": {
+    "signature": "ufunc.__call__(...)",
+    "description": "Call self as a function.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.add.__call__([1, 2, 3], 1))",
+    "output": "[2 3 4]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.add.__call__({{values}}, 1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "ufunc.accumulate": {
+    "signature": "ufunc.accumulate(array, /, axis=0, dtype=None, out=None)",
+    "description": "Accumulate the result of applying the operator to all elements.",
+    "parameters": {
+      "array": "The array to act on.",
+      "axis": "The axis along which to apply the accumulation; default is zero.",
+      "dtype": "The data-type used to represent the intermediate results. Defaults to the data-type of the output array if such is provided, or the data-type of the input array if no output array is provided.",
+      "out": "Location into which the result is stored."
+    },
+    "returns": "ndarray or tuple of ndarray",
+    "note": "For example, add.accumulate() is equivalent to np.cumsum().",
+    "example": "import numpy as np\nprint(np.add.accumulate([1, 2, 3]))",
+    "output": "[1 3 6]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.add.accumulate({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "ufunc.at": {
+    "signature": "ufunc.at(a, indices, b=None, /)",
+    "description": "Performs unbuffered in place operation on operand 'a' for elements specified by 'indices'.",
+    "parameters": {
+      "a": "The array to perform in place operation on.",
+      "indices": "Array like index object or slice object for indexing into first operand. If first operand has multiple dimensions, indices can be a tuple of array like index objects or slice objects.",
+      "b": "Second operand for ufuncs requiring two operands. Operand must be broadcastable over first operand after indexing or slicing."
+    },
+    "returns": "Depends on input",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nx = np.array([1, 2, 3])\nnp.add.at(x, [0, 0], 1)\nprint(x)",
+    "output": "[3 2 3]",
+    "playground": {
+      "template": "import numpy as np\nx = np.array({{values}})\nnp.add.at(x, [0, 0], 1)\nprint(x)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "ufunc.outer": {
+    "signature": "ufunc.outer(A, B, /, **kwargs)",
+    "description": "Apply the ufunc op to all pairs (a, b) with a in A and b in B.",
+    "parameters": {
+      "A": "First array",
+      "B": "Second array",
+      "kwargs": "Arguments to pass on to the ufunc. Typically dtype or out. See ufunc for a comprehensive overview of all available arguments."
+    },
+    "returns": "ndarray",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.add.outer([1, 2, 3], [3, 2, 1]))",
+    "output": "[[4 3 2]\n [5 4 3]\n [6 5 4]]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.add.outer({{values}}, {{other}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "other",
+          "label": "Second input",
+          "type": "array",
+          "default": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "ufunc.reduce": {
+    "signature": "ufunc.reduce(array, /, axis=0, dtype=None, out=None, **kwargs)",
+    "description": "Reduces array's dimension by one, by applying ufunc along one axis.",
+    "parameters": {
+      "array": "The array to act on.",
+      "axis": "Axis or axes along which a reduction is performed.",
+      "dtype": "The data type used to perform the operation.",
+      "out": "Location into which the result is stored.",
+      "keepdims": "If this is set to True, the axes which are reduced are left in the result as dimensions with size one. With this option, the result will broadcast correctly against the original array.",
+      "initial": "The value with which to start the reduction.",
+      "where": "A boolean array which is broadcasted to match the dimensions of array, and selects elements to include in the reduction.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "returns": "ndarray or tuple of ndarray",
+    "note": "For example, add.reduce() is equivalent to sum().",
+    "example": "import numpy as np\nprint(np.add.reduce([1, 2, 3]))",
+    "output": "6",
+    "playground": {
+      "template": "import numpy as np\nprint(np.add.reduce({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "ufunc.reduceat": {
+    "signature": "ufunc.reduceat(array, /, indices, axis=0, dtype=None, out=None)",
+    "description": "Performs a (local) reduce with specified slices over a single axis.",
+    "parameters": {
+      "array": "The array to act on.",
+      "indices": "Paired indices, comma separated (not colon), specifying slices to reduce.",
+      "axis": "The axis along which to apply the reduceat.",
+      "dtype": "The data type used to perform the operation.",
+      "out": "Location into which the result is stored."
+    },
+    "returns": "ndarray or tuple of ndarray",
+    "note": "The shape of the output depends on the size of indices, and may be larger than array (this happens if len(indices) > array.shape[axis]).",
+    "example": "import numpy as np\nprint(np.add.reduceat([1, 2, 3], [0, 2]))",
+    "output": "[3 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.add.reduceat({{values}}, [0, 2]))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "ufunc.resolve_dtypes": {
+    "signature": "ufunc.resolve_dtypes(dtypes, *, signature=None, casting=None, reduction=False)",
+    "description": "Find the dtypes NumPy will use for the operation. Both input and output dtypes are returned and may differ from those provided.",
+    "parameters": {
+      "dtypes": "The input dtypes for each operand. Output operands can be None, indicating that the dtype must be found.",
+      "signature": "If given, enforces exact DType (classes) of the specific operand. The ufunc dtype argument is equivalent to passing a tuple with only output dtypes set.",
+      "casting": "The casting mode when casting is necessary. This is identical to the ufunc call casting modes.",
+      "reduction": "If given, the resolution assumes a reduce operation is happening which slightly changes the promotion and type resolution rules."
+    },
+    "returns": "tuple of dtypes",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nprint(np.add.resolve_dtypes((np.dtype(\"int32\"), np.dtype(\"float64\"), None)))",
+    "output": "(dtype('float64'), dtype('float64'), dtype('float64'))"
+  }
+}

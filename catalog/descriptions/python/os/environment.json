@@ -1,0 +1,317 @@
+{
+  "environ": {
+    "signature": "environ",
+    "parameters": {},
+    "description": "Live mapping of process environment variable names to text values.",
+    "returns": "Environment mapping",
+    "note": "Environment variables can contain credentials. The example never displays their values.",
+    "attribute": true,
+    "example": "import os\nprint(type(os.environ).__name__)"
+  },
+  "environb": {
+    "signature": "environb",
+    "parameters": {},
+    "description": "Bytes view of the process environment where supported.",
+    "returns": "Environment mapping",
+    "note": "Environment variables can contain credentials. The example never displays their values.",
+    "attribute": true,
+    "example": "import os\ntry:\n    print(type(os.environb).__name__)\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb\\nenvironb\\nBytes view of the process environment where supported.')"
+  },
+  "get_exec_path": {
+    "signature": "get_exec_path(env=None)",
+    "parameters": {
+      "env": "Mapping to search for PATH. Defaults to the process environment."
+    },
+    "description": "Split the executable search path in a supplied environment into directories.",
+    "returns": "list",
+    "note": "Pass a synthetic mapping to avoid revealing the actual executable search path.",
+    "resultType": "list",
+    "playground": {
+      "template": "import os\nprint(os.get_exec_path({\"PATH\": \"tools\" + os.pathsep + {{folder}}}))",
+      "inputs": [
+        {
+          "name": "folder",
+          "type": "select",
+          "label": "Folder",
+          "default": "notes",
+          "options": [
+            "notes",
+            "draft",
+            "images"
+          ]
+        }
+      ]
+    },
+    "example": "import os\nprint(os.get_exec_path({\"PATH\": \"tools\" + os.pathsep + \"notes\"}))"
+  },
+  "getenv": {
+    "signature": "getenv(key, default=None)",
+    "parameters": {
+      "key": "Environment variable name.",
+      "default": "Fallback returned when the key is absent."
+    },
+    "description": "Look up a text environment variable with an optional fallback.",
+    "returns": "str or default",
+    "note": "Environment variables can contain credentials. The example never displays their values.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.getenv) or 'getenv(key, default=None)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.getenv\\ngetenv(key, default=None)\\nLook up a text environment variable with an optional fallback.')"
+  },
+  "getenvb": {
+    "signature": "getenvb(key, default=None)",
+    "parameters": {
+      "key": "Environment variable name.",
+      "default": "Fallback returned when the key is absent."
+    },
+    "description": "Look up a byte-string environment variable with an optional fallback.",
+    "returns": "bytes or default",
+    "note": "Environment variables can contain credentials. The example never displays their values.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.getenvb) or 'getenvb(key, default=None)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.getenvb\\ngetenvb(key, default=None)\\nLook up a byte-string environment variable with an optional fallback.')"
+  },
+  "putenv": {
+    "signature": "putenv(key, value, /)",
+    "parameters": {
+      "key": "Environment variable name.",
+      "value": "Text to assign to the environment variable."
+    },
+    "description": "Set the environment variable named key to the string value.",
+    "returns": "None",
+    "note": "The example inspects this API without calling it. Availability depends on the operating system.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.putenv) or 'putenv(key, value, /)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.putenv\\nputenv(key, value, /)\\nSet the environment variable named key to the string value.')"
+  },
+  "reload_environ": {
+    "signature": "reload_environ()",
+    "parameters": {},
+    "description": "The os.environ and os.environb mappings are a cache of environment variables at the time that Python started.",
+    "returns": "None",
+    "note": "The example inspects this API without calling it. Availability depends on the operating system.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.reload_environ) or 'reload_environ()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.reload_environ\\nreload_environ()\\nThe os.environ and os.environb mappings are a cache of environment variables at the time that Python started.')"
+  },
+  "supports_bytes_environ": {
+    "signature": "supports_bytes_environ",
+    "parameters": {},
+    "description": "True if the native OS type of the environment is bytes (eg.",
+    "returns": "bool",
+    "note": "Availability and behavior can vary across operating systems.",
+    "attribute": true,
+    "resultType": "bool",
+    "example": "import os\nprint(repr(os.supports_bytes_environ))"
+  },
+  "unsetenv": {
+    "signature": "unsetenv(key, /)",
+    "parameters": {
+      "key": "Environment variable name."
+    },
+    "description": "Unset (delete) the environment variable named key.",
+    "returns": "None",
+    "note": "The example inspects this API without calling it. Availability depends on the operating system.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.unsetenv) or 'unsetenv(key, /)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.unsetenv\\nunsetenv(key, /)\\nUnset (delete) the environment variable named key.')"
+  },
+  "environ.clear": {
+    "signature": "environ.clear()",
+    "description": "Remove all variables in the current process environment.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.clear) or 'environ.clear()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.clear\\nenviron.clear()\\nRemove all variables in the current process environment.')"
+  },
+  "environ.copy": {
+    "signature": "environ.copy()",
+    "description": "Copy environment names and values into a separate dictionary.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.copy) or 'environ.copy()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.copy\\nenviron.copy()\\nCopy environment names and values into a separate dictionary.')"
+  },
+  "environ.get": {
+    "signature": "environ.get(key, default=None)",
+    "description": "Look up a variable without inserting it.",
+    "returns": "str or default",
+    "parameters": {
+      "key": "Variable name as str.",
+      "default": "Fallback returned when the variable is missing."
+    },
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.get) or 'environ.get(key, default=None)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.get\\nenviron.get(key, default=None)\\nLook up a variable without inserting it.')"
+  },
+  "environ.items": {
+    "signature": "environ.items()",
+    "description": "Access a live view of environment name and value pairs.",
+    "returns": "ItemsView",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.items) or 'environ.items()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.items\\nenviron.items()\\nAccess a live view of environment name and value pairs.')"
+  },
+  "environ.keys": {
+    "signature": "environ.keys()",
+    "description": "Access a live view of variable names.",
+    "returns": "KeysView",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.keys) or 'environ.keys()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.keys\\nenviron.keys()\\nAccess a live view of variable names.')"
+  },
+  "environ.pop": {
+    "signature": "environ.pop(key, default=...)",
+    "description": "Remove a variable and return its previous value.",
+    "returns": "str or default",
+    "parameters": {
+      "key": "Variable name as str.",
+      "default": "Fallback returned when the variable is missing."
+    },
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.pop) or 'environ.pop(key, default=...)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.pop\\nenviron.pop(key, default=...)\\nRemove a variable and return its previous value.')"
+  },
+  "environ.popitem": {
+    "signature": "environ.popitem()",
+    "description": "Remove and return one environment variable as a name and value pair.",
+    "returns": "tuple",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.popitem) or 'environ.popitem()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.popitem\\nenviron.popitem()\\nRemove and return one environment variable as a name and value pair.')"
+  },
+  "environ.setdefault": {
+    "signature": "environ.setdefault(key, default=None)",
+    "description": "Return an existing value or insert a default for a missing variable.",
+    "returns": "str",
+    "parameters": {
+      "key": "Variable name as str.",
+      "default": "A valid str to insert if missing."
+    },
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.setdefault) or 'environ.setdefault(key, default=None)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.setdefault\\nenviron.setdefault(key, default=None)\\nReturn an existing value or insert a default for a missing variable.')"
+  },
+  "environ.update": {
+    "signature": "environ.update(other=(), /, **kwargs)",
+    "description": "Add or replace multiple variables in the process environment.",
+    "returns": "None",
+    "parameters": {
+      "other": "Mapping or pairs of str names and values.",
+      "kwargs": "Extra text keys for environ. Use byte pairs with environb."
+    },
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.update) or 'environ.update(other=(), /, **kwargs)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.update\\nenviron.update(other=(), /, **kwargs)\\nAdd or replace multiple variables in the process environment.')"
+  },
+  "environ.values": {
+    "signature": "environ.values()",
+    "description": "Access a live view of environment variable values.",
+    "returns": "ValuesView",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environ.values) or 'environ.values()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environ.values\\nenviron.values()\\nAccess a live view of environment variable values.')"
+  },
+  "environb.clear": {
+    "signature": "environb.clear()",
+    "description": "Remove all variables in the current process environment.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.clear) or 'environb.clear()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.clear\\nenvironb.clear()\\nRemove all variables in the current process environment.')"
+  },
+  "environb.copy": {
+    "signature": "environb.copy()",
+    "description": "Copy environment names and values into a separate dictionary.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.copy) or 'environb.copy()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.copy\\nenvironb.copy()\\nCopy environment names and values into a separate dictionary.')"
+  },
+  "environb.get": {
+    "signature": "environb.get(key, default=None)",
+    "description": "Look up a variable without inserting it.",
+    "returns": "bytes or default",
+    "parameters": {
+      "key": "Variable name as bytes.",
+      "default": "Fallback returned when the variable is missing."
+    },
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.get) or 'environb.get(key, default=None)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.get\\nenvironb.get(key, default=None)\\nLook up a variable without inserting it.')"
+  },
+  "environb.items": {
+    "signature": "environb.items()",
+    "description": "Access a live view of environment name and value pairs.",
+    "returns": "ItemsView",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.items) or 'environb.items()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.items\\nenvironb.items()\\nAccess a live view of environment name and value pairs.')"
+  },
+  "environb.keys": {
+    "signature": "environb.keys()",
+    "description": "Access a live view of variable names.",
+    "returns": "KeysView",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.keys) or 'environb.keys()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.keys\\nenvironb.keys()\\nAccess a live view of variable names.')"
+  },
+  "environb.pop": {
+    "signature": "environb.pop(key, default=...)",
+    "description": "Remove a variable and return its previous value.",
+    "returns": "bytes or default",
+    "parameters": {
+      "key": "Variable name as bytes.",
+      "default": "Fallback returned when the variable is missing."
+    },
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.pop) or 'environb.pop(key, default=...)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.pop\\nenvironb.pop(key, default=...)\\nRemove a variable and return its previous value.')"
+  },
+  "environb.popitem": {
+    "signature": "environb.popitem()",
+    "description": "Remove and return one environment variable as a name and value pair.",
+    "returns": "tuple",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.popitem) or 'environb.popitem()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.popitem\\nenvironb.popitem()\\nRemove and return one environment variable as a name and value pair.')"
+  },
+  "environb.setdefault": {
+    "signature": "environb.setdefault(key, default=None)",
+    "description": "Return an existing value or insert a default for a missing variable.",
+    "returns": "bytes",
+    "parameters": {
+      "key": "Variable name as bytes.",
+      "default": "A valid bytes to insert if missing."
+    },
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.setdefault) or 'environb.setdefault(key, default=None)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.setdefault\\nenvironb.setdefault(key, default=None)\\nReturn an existing value or insert a default for a missing variable.')"
+  },
+  "environb.update": {
+    "signature": "environb.update(other=(), /, **kwargs)",
+    "description": "Add or replace multiple variables in the process environment.",
+    "returns": "None",
+    "parameters": {
+      "other": "Mapping or pairs of bytes names and values.",
+      "kwargs": "Extra text keys for environ. Use byte pairs with environb."
+    },
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.update) or 'environb.update(other=(), /, **kwargs)')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.update\\nenvironb.update(other=(), /, **kwargs)\\nAdd or replace multiple variables in the process environment.')"
+  },
+  "environb.values": {
+    "signature": "environb.values()",
+    "description": "Access a live view of environment variable values.",
+    "returns": "ValuesView",
+    "parameters": {},
+    "note": "Environment data can contain secrets. The example inspects the method without calling it or revealing variables.",
+    "inspection": true,
+    "example": "import os\nimport inspect\ntry:\n    print(inspect.getdoc(os.environb.values) or 'environb.values()')\nexcept AttributeError:\n    print('Unavailable on this platform: os.environb.values\\nenvironb.values()\\nAccess a live view of environment variable values.')"
+  }
+}

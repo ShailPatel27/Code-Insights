@@ -1,0 +1,1459 @@
+{
+  "compat.v1.nn.avg_pool": {
+    "signature": "compat.v1.nn.avg_pool(value, ksize, strides, padding, data_format='NHWC', name=None, input=None)",
+    "description": "Performs the average pooling on the input.",
+    "returns": "A Tensor with the same type as value. The average pooled output tensor.",
+    "parameters": {
+      "value": "A 4-D Tensor of shape [batch, height, width, channels] and type float32, float64, qint8, quint8, or qint32.",
+      "ksize": "An int or list of ints that has length 1, 2 or 4. The size of the window for each dimension of the input tensor.",
+      "strides": "An int or list of ints that has length 1, 2 or 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string, either 'VALID' or 'SAME'. The padding algorithm. See the \"returns\" section of tf.nn.convolution for details.",
+      "data_format": "A string. 'NHWC' and 'NCHW' are supported.",
+      "name": "Optional name for the operation.",
+      "input": "Alias for value."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.ones((1, 5, 5, 1))\nprint(tf.compat.v1.nn.avg_pool(x, 2, strides=2, padding=\"VALID\"))"
+  },
+  "compat.v1.nn.avg_pool2d": {
+    "signature": "compat.v1.nn.avg_pool2d(value, ksize, strides, padding, data_format='NHWC', name=None, input=None)",
+    "description": "Performs the average pooling on the input.",
+    "returns": "A Tensor with the same type as value. The average pooled output tensor.",
+    "parameters": {
+      "value": "A 4-D Tensor of shape [batch, height, width, channels] and type float32, float64, qint8, quint8, or qint32.",
+      "ksize": "An int or list of ints that has length 1, 2 or 4. The size of the window for each dimension of the input tensor.",
+      "strides": "An int or list of ints that has length 1, 2 or 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string, either 'VALID' or 'SAME'. The padding algorithm. See the \"returns\" section of tf.nn.convolution for details.",
+      "data_format": "A string. 'NHWC' and 'NCHW' are supported.",
+      "name": "Optional name for the operation.",
+      "input": "Alias for value."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.ones((1, 5, 5, 1))\nprint(tf.compat.v1.nn.avg_pool2d(x, 2, strides=2, padding=\"VALID\"))"
+  },
+  "compat.v1.nn.avg_pool_v2": {
+    "signature": "compat.v1.nn.avg_pool_v2(input, ksize, strides, padding, data_format=None, name=None)",
+    "description": "Performs the avg pooling on the input.",
+    "returns": "A Tensor of format specified by data_format.",
+    "parameters": {
+      "input": "Tensor of rank N+2, of shape [batch_size] + input_spatial_shape + [num_channels] if data_format does not start with \"NC\" (default), or [batch_size, num_channels] + input_spatial_shape if data_format starts with \"NC\".",
+      "ksize": "An int or list of ints that has length 1, N or N+2. The size of the window for each dimension of the input tensor.",
+      "strides": "An int or list of ints that has length 1, N or N+2. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string, either 'VALID' or 'SAME'. The padding algorithm. See here for more information.",
+      "data_format": "A string.",
+      "name": "Optional name for the operation."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.avg_pool_v2) or 'compat.v1.nn.avg_pool_v2(input, ksize, strides, padding, data_format=None, name=None)\\nPerforms the avg pooling on the input.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.batch_norm_with_global_normalization": {
+    "signature": "compat.v1.nn.batch_norm_with_global_normalization(t=None, m=None, v=None, beta=None, gamma=None, variance_epsilon=None, scale_after_normalization=None, name=None, input=None, mean=None, variance=None)",
+    "description": "Batch normalization.",
+    "returns": "A batch-normalized t.",
+    "parameters": {
+      "t": "A 4D input Tensor.",
+      "m": "A 1D mean Tensor with size matching the last dimension of t. This is the first output from tf.nn.moments, or a saved moving average thereof.",
+      "v": "A 1D variance Tensor with size matching the last dimension of t. This is the second output from tf.nn.moments, or a saved moving average thereof.",
+      "beta": "A 1D beta Tensor with size matching the last dimension of t. An offset to be added to the normalized tensor.",
+      "gamma": "A 1D gamma Tensor with size matching the last dimension of t. If \"scale_after_normalization\" is true, this tensor will be multiplied with the normalized tensor.",
+      "variance_epsilon": "A small float number to avoid dividing by 0.",
+      "scale_after_normalization": "A bool indicating whether the resulted tensor needs to be multiplied with gamma.",
+      "name": "A name for this operation (optional).",
+      "input": "Alias for t.",
+      "mean": "Alias for m.",
+      "variance": "Alias for v."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.batch_norm_with_global_normalization) or 'compat.v1.nn.batch_norm_with_global_normalization(t=None, m=None, v=None, beta=None, gamma=None, variance_epsilon=None, scale_after_normalization=None, name=None, input=None, mean=None, variance=None)\\nBatch normalization.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.bidirectional_dynamic_rnn": {
+    "signature": "compat.v1.nn.bidirectional_dynamic_rnn(cell_fw, cell_bw, inputs, sequence_length=None, initial_state_fw=None, initial_state_bw=None, dtype=None, parallel_iterations=None, swap_memory=False, time_major=False, scope=None)",
+    "description": "Creates a dynamic version of bidirectional recurrent neural network. (deprecated)",
+    "returns": "A tuple (outputs, output_states) where:",
+    "parameters": {
+      "cell_fw": "An instance of RNNCell, to be used for forward direction.",
+      "cell_bw": "An instance of RNNCell, to be used for backward direction.",
+      "inputs": "The RNN inputs.",
+      "sequence_length": "(optional) An int32/int64 vector, size [batch_size], containing the actual lengths for each of the sequences in the batch.",
+      "initial_state_fw": "(optional) An initial state for the forward RNN.",
+      "initial_state_bw": "(optional) Same as for initial_state_fw, but using the corresponding properties of cell_bw.",
+      "dtype": "(optional) The data type for the initial states and expected output. Required if initial_states are not provided or RNN states have a heterogeneous dtype.",
+      "parallel_iterations": "(Default: 32).",
+      "swap_memory": "Transparently swap the tensors produced in forward inference but needed for back prop from GPU to CPU.",
+      "time_major": "The shape format of the inputs and outputs Tensors.",
+      "scope": "VariableScope for the created subgraph; defaults to \"bidirectional_rnn\""
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.bidirectional_dynamic_rnn) or 'compat.v1.nn.bidirectional_dynamic_rnn(cell_fw, cell_bw, inputs, sequence_length=None, initial_state_fw=None, initial_state_bw=None, dtype=None, parallel_iterations=None, swap_memory=False, time_major=False, scope=None)\\nCreates a dynamic version of bidirectional recurrent neural network. (deprecated)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.conv1d": {
+    "signature": "compat.v1.nn.conv1d(value=None, filters=None, stride=None, padding=None, use_cudnn_on_gpu=None, data_format=None, name=None, input=None, dilations=None)",
+    "description": "Computes a 1-D convolution of input with rank >=3 and a 3-D filter. (deprecated argument values) (deprecated argument values)",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "value": "A Tensor of rank at least 3. Must be of type float16, float32, or float64.",
+      "filters": "A Tensor of rank at least 3. Must have the same type as value.",
+      "stride": "An int or list of ints that has length 1 or 3. The number of entries by which the filter is moved right at each step.",
+      "padding": "'SAME' or 'VALID'",
+      "use_cudnn_on_gpu": "An optional bool. Defaults to True.",
+      "data_format": "An optional string from \"NWC\", \"NCW\".",
+      "name": "A name for the operation (optional).",
+      "input": "Alias for value.",
+      "dilations": "An int or list of ints that has length 1 or 3 which defaults to 1."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.ones((1, 5, 1))\nprint(tf.compat.v1.nn.conv1d(x, tf.ones((2, 1, 2)), stride=1, padding=\"VALID\"))"
+  },
+  "compat.v1.nn.conv2d": {
+    "signature": "compat.v1.nn.conv2d(input, filter=None, strides=None, padding=None, use_cudnn_on_gpu=True, data_format='NHWC', dilations=[1, 1, 1, 1], name=None, filters=None)",
+    "description": "Computes a 2-D convolution given 4-D input and filter tensors.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64. A 4-D tensor. The dimension order is interpreted according to the value of data_format, see below for details.",
+      "filter": "A Tensor. Must have the same type as input. A 4-D tensor of shape [filter_height, filter_width, in_channels, out_channels]",
+      "strides": "An int or list of ints that has length 1, 2 or 4.",
+      "padding": "Either the string \"SAME\" or \"VALID\" indicating the type of padding algorithm to use, or a list indicating the explicit paddings at the start and end of each dimension.",
+      "use_cudnn_on_gpu": "An optional bool. Defaults to True.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "dilations": "An int or list of ints that has length 1, 2 or 4, defaults to 1.",
+      "name": "A name for the operation (optional).",
+      "filters": "Alias for filter."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.ones((1, 5, 5, 1))\nprint(tf.compat.v1.nn.conv2d(x, tf.ones((2, 2, 1, 2)), strides=1, padding=\"VALID\"))"
+  },
+  "compat.v1.nn.conv2d_backprop_filter": {
+    "signature": "compat.v1.nn.conv2d_backprop_filter(input, filter_sizes, out_backprop, strides, padding, use_cudnn_on_gpu=True, data_format='NHWC', dilations=[1, 1, 1, 1], name=None)",
+    "description": "Computes the gradients of convolution with respect to the filter.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64. 4-D with shape [batch, in_height, in_width, in_channels].",
+      "filter_sizes": "A Tensor of type int32. An integer vector representing the tensor shape of filter, where filter is a 4-D [filter_height, filter_width, in_channels, out_channels] tensor.",
+      "out_backprop": "A Tensor. Must have the same type as input. 4-D with shape [batch, out_height, out_width, out_channels]. Gradients w.r.t. the output of the convolution.",
+      "strides": "A list of ints. The stride of the sliding window for each dimension of the input of the convolution. Must be in the same order as the dimension specified with format.",
+      "padding": "Either the string \"SAME\" or \"VALID\" indicating the type of padding algorithm to use, or a list indicating the explicit paddings at the start and end of each dimension.",
+      "use_cudnn_on_gpu": "An optional bool. Defaults to True.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "dilations": "An optional list of ints.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.conv2d_backprop_filter) or \"compat.v1.nn.conv2d_backprop_filter(input, filter_sizes, out_backprop, strides, padding, use_cudnn_on_gpu=True, data_format='NHWC', dilations=[1, 1, 1, 1], name=None)\\nComputes the gradients of convolution with respect to the filter.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.conv2d_backprop_input": {
+    "signature": "compat.v1.nn.conv2d_backprop_input(input_sizes, filter=None, out_backprop=None, strides=None, padding=None, use_cudnn_on_gpu=True, data_format='NHWC', dilations=[1, 1, 1, 1], name=None, filters=None)",
+    "description": "Computes the gradients of convolution with respect to the input.",
+    "returns": "A Tensor. Has the same type as filter.",
+    "parameters": {
+      "input_sizes": "A Tensor of type int32. An integer vector representing the shape of input, where input is a 4-D [batch, height, width, channels] tensor.",
+      "filter": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64. 4-D with shape [filter_height, filter_width, in_channels, out_channels].",
+      "out_backprop": "A Tensor. Must have the same type as filter. 4-D with shape [batch, out_height, out_width, out_channels]. Gradients w.r.t. the output of the convolution.",
+      "strides": "A list of ints. The stride of the sliding window for each dimension of the input of the convolution. Must be in the same order as the dimension specified with format.",
+      "padding": "Either the string \"SAME\" or \"VALID\" indicating the type of padding algorithm to use, or a list indicating the explicit paddings at the start and end of each dimension.",
+      "use_cudnn_on_gpu": "An optional bool. Defaults to True.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "dilations": "An optional list of ints.",
+      "name": "A name for the operation (optional).",
+      "filters": "Alias for filter."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.conv2d_backprop_input) or \"compat.v1.nn.conv2d_backprop_input(input_sizes, filter=None, out_backprop=None, strides=None, padding=None, use_cudnn_on_gpu=True, data_format='NHWC', dilations=[1, 1, 1, 1], name=None, filters=None)\\nComputes the gradients of convolution with respect to the input.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.conv2d_transpose": {
+    "signature": "compat.v1.nn.conv2d_transpose(value=None, filter=None, output_shape=None, strides=None, padding='SAME', data_format='NHWC', name=None, input=None, filters=None, dilations=None)",
+    "description": "The transpose of conv2d.",
+    "returns": "A Tensor with the same type as value.",
+    "parameters": {
+      "value": "A 4-D Tensor of type float and shape [batch, height, width, in_channels] for NHWC data format or [batch, in_channels, height, width] for NCHW data format.",
+      "filter": "A 4-D Tensor with the same type as value and shape [height, width, output_channels, in_channels]. filter's in_channels dimension must match that of value.",
+      "output_shape": "A 1-D Tensor representing the output shape of the deconvolution op.",
+      "strides": "An int or list of ints that has length 1, 2 or 4.",
+      "padding": "A string, either 'VALID' or 'SAME'. The padding algorithm. See the \"returns\" section of tf.nn.convolution for details.",
+      "data_format": "A string. 'NHWC' and 'NCHW' are supported.",
+      "name": "Optional name for the returned tensor.",
+      "input": "Alias for value.",
+      "filters": "Alias for filter.",
+      "dilations": "An int or list of ints that has length 1, 2 or 4, defaults to 1."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.conv2d_transpose) or \"compat.v1.nn.conv2d_transpose(value=None, filter=None, output_shape=None, strides=None, padding='SAME', data_format='NHWC', name=None, input=None, filters=None, dilations=None)\\nThe transpose of conv2d.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.conv3d": {
+    "signature": "compat.v1.nn.conv3d(input, filter=None, strides=None, padding=None, data_format='NDHWC', dilations=[1, 1, 1, 1, 1], name=None, filters=None)",
+    "description": "Computes a 3-D convolution given 5-D input and filter tensors.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64. Shape [batch, in_depth, in_height, in_width, in_channels].",
+      "filter": "A Tensor. Must have the same type as input. Shape [filter_depth, filter_height, filter_width, in_channels, out_channels]. in_channels must match between input and filter.",
+      "strides": "A list of ints that has length >= 5. 1-D tensor of length 5. The stride of the sliding window for each dimension of input. Must have strides[0] = strides[4] = 1.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NDHWC\", \"NCDHW\".",
+      "dilations": "An optional list of ints.",
+      "name": "A name for the operation (optional).",
+      "filters": "Number of output channels."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.ones((1, 5, 5, 5, 1))\nprint(tf.compat.v1.nn.conv3d(x, tf.ones((2, 2, 2, 1, 2)), strides=[1, 1, 1, 1, 1], padding=\"VALID\"))"
+  },
+  "compat.v1.nn.conv3d_backprop_filter": {
+    "signature": "compat.v1.nn.conv3d_backprop_filter(input, filter_sizes, out_backprop, strides, padding, data_format='NDHWC', dilations=[1, 1, 1, 1, 1], name=None)",
+    "description": "Computes the gradients of 3-D convolution with respect to the filter.",
+    "returns": "Annotated[Any, ~TV_Conv3DBackpropFilterV2_T]",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64. Shape [batch, depth, rows, cols, in_channels].",
+      "filter_sizes": "A Tensor of type int32. An integer vector representing the tensor shape of filter, where filter is a 5-D [filter_depth, filter_height, filter_width, in_channels, out_channels] tensor.",
+      "out_backprop": "A Tensor. Must have the same type as input. Backprop signal of shape [batch, out_depth, out_rows, out_cols, out_channels].",
+      "strides": "A list of ints that has length >= 5. 1-D tensor of length 5. The stride of the sliding window for each dimension of input. Must have strides[0] = strides[4] = 1.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NDHWC\", \"NCDHW\".",
+      "dilations": "An optional list of ints.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.conv3d_backprop_filter) or \"compat.v1.nn.conv3d_backprop_filter(input, filter_sizes, out_backprop, strides, padding, data_format='NDHWC', dilations=[1, 1, 1, 1, 1], name=None)\\nComputes the gradients of 3-D convolution with respect to the filter.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.conv3d_backprop_filter_v2": {
+    "signature": "compat.v1.nn.conv3d_backprop_filter_v2(input, filter_sizes, out_backprop, strides, padding, data_format='NDHWC', dilations=[1, 1, 1, 1, 1], name=None)",
+    "description": "Computes the gradients of 3-D convolution with respect to the filter.",
+    "returns": "Annotated[Any, ~TV_Conv3DBackpropFilterV2_T]",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64. Shape [batch, depth, rows, cols, in_channels].",
+      "filter_sizes": "A Tensor of type int32. An integer vector representing the tensor shape of filter, where filter is a 5-D [filter_depth, filter_height, filter_width, in_channels, out_channels] tensor.",
+      "out_backprop": "A Tensor. Must have the same type as input. Backprop signal of shape [batch, out_depth, out_rows, out_cols, out_channels].",
+      "strides": "A list of ints that has length >= 5. 1-D tensor of length 5. The stride of the sliding window for each dimension of input. Must have strides[0] = strides[4] = 1.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "An optional string from: \"NDHWC\", \"NCDHW\".",
+      "dilations": "An optional list of ints.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.conv3d_backprop_filter_v2) or \"compat.v1.nn.conv3d_backprop_filter_v2(input, filter_sizes, out_backprop, strides, padding, data_format='NDHWC', dilations=[1, 1, 1, 1, 1], name=None)\\nComputes the gradients of 3-D convolution with respect to the filter.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.conv3d_transpose": {
+    "signature": "compat.v1.nn.conv3d_transpose(value, filter=None, output_shape=None, strides=None, padding='SAME', data_format='NDHWC', name=None, input=None, filters=None, dilations=None)",
+    "description": "The transpose of conv3d.",
+    "returns": "A Tensor with the same type as value.",
+    "parameters": {
+      "value": "A 5-D Tensor of type float and shape [batch, depth, height, width, in_channels].",
+      "filter": "A 5-D Tensor with the same type as value and shape [depth, height, width, output_channels, in_channels]. filter's in_channels dimension must match that of value.",
+      "output_shape": "A 1-D Tensor representing the output shape of the deconvolution op.",
+      "strides": "A list of ints. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string, either 'VALID' or 'SAME'. The padding algorithm. See the \"returns\" section of tf.nn.convolution for details.",
+      "data_format": "A string, either 'NDHWC' or 'NCDHW' specifying the layout of the input and output tensors. Defaults to 'NDHWC'.",
+      "name": "Optional name for the returned tensor.",
+      "input": "Alias of value.",
+      "filters": "Alias of filter.",
+      "dilations": "An int or list of ints that has length 1, 3 or 5, defaults to 1."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.conv3d_transpose) or \"compat.v1.nn.conv3d_transpose(value, filter=None, output_shape=None, strides=None, padding='SAME', data_format='NDHWC', name=None, input=None, filters=None, dilations=None)\\nThe transpose of conv3d.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.convolution": {
+    "signature": "compat.v1.nn.convolution(input, filter, padding, strides=None, dilation_rate=None, name=None, data_format=None, filters=None, dilations=None)",
+    "description": "Computes sums of N-D convolutions (actually cross-correlation).",
+    "returns": "A Tensor with the same type as input of shape",
+    "parameters": {
+      "input": "An (N+2)-D Tensor of type T, of shape [batch_size] + input_spatial_shape + [in_channels] if data_format does not start with \"NC\" (default), or [batch_size, in_channels] + input_spatial_shape if data_format starts with \"NC\".",
+      "filter": "An (N+2)-D Tensor with the same type as input and shape spatial_filter_shape + [in_channels, out_channels].",
+      "padding": "A string, either \"VALID\" or \"SAME\".",
+      "strides": "Optional. Sequence of N ints >= 1. Specifies the output stride. Defaults to [1]*N. If any value of strides is > 1, then all values of dilation_rate must be 1.",
+      "dilation_rate": "Optional.",
+      "name": "Optional name for the returned tensor.",
+      "data_format": "A string or None.",
+      "filters": "Number of output channels.",
+      "dilations": "Dilations argument for convolution."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.ones((1, 5, 5, 1))\nprint(tf.compat.v1.nn.convolution(x, tf.ones((2, 2, 1, 2)), strides=1, padding=\"VALID\"))"
+  },
+  "compat.v1.nn.crelu": {
+    "signature": "compat.v1.nn.crelu(features, name=None, axis=-1)",
+    "description": "Computes Concatenated ReLU.",
+    "returns": "A Tensor with the same type as features.",
+    "parameters": {
+      "features": "A Tensor with type float, double, int32, int64, uint8, int16, or int8.",
+      "name": "A name for the operation (optional).",
+      "axis": "The axis that the output values are concatenated along. Default is -1."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.crelu) or 'compat.v1.nn.crelu(features, name=None, axis=-1)\\nComputes Concatenated ReLU.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.ctc_beam_search_decoder": {
+    "signature": "compat.v1.nn.ctc_beam_search_decoder(inputs, sequence_length, beam_width=100, top_paths=1, merge_repeated=True)",
+    "description": "Performs beam search decoding on the logits given in input.",
+    "returns": "A tuple (decoded, log_probabilities) where",
+    "parameters": {
+      "inputs": "3-D float Tensor, size [max_time x batch_size x num_classes]. The logits.",
+      "sequence_length": "1-D int32 vector containing sequence lengths, having size [batch_size].",
+      "beam_width": "An int scalar >= 0 (beam search beam width).",
+      "top_paths": "An int scalar >= 0, <= beam_width (controls output size).",
+      "merge_repeated": "Boolean. Default: True."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.ctc_beam_search_decoder) or 'compat.v1.nn.ctc_beam_search_decoder(inputs, sequence_length, beam_width=100, top_paths=1, merge_repeated=True)\\nPerforms beam search decoding on the logits given in input.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.ctc_beam_search_decoder_v2": {
+    "signature": "compat.v1.nn.ctc_beam_search_decoder_v2(inputs, sequence_length, beam_width=100, top_paths=1)",
+    "description": "Performs beam search decoding on the logits given in input.",
+    "returns": "A tuple (decoded, log_probabilities) where",
+    "parameters": {
+      "inputs": "3-D float Tensor, size [max_time, batch_size, num_classes]. The logits.",
+      "sequence_length": "1-D int32 vector containing sequence lengths, having size [batch_size].",
+      "beam_width": "An int scalar >= 0 (beam search beam width).",
+      "top_paths": "An int scalar >= 0, <= beam_width (controls output size)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.ctc_beam_search_decoder_v2) or 'compat.v1.nn.ctc_beam_search_decoder_v2(inputs, sequence_length, beam_width=100, top_paths=1)\\nPerforms beam search decoding on the logits given in input.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.ctc_loss": {
+    "signature": "compat.v1.nn.ctc_loss(labels, inputs=None, sequence_length=None, preprocess_collapse_repeated=False, ctc_merge_repeated=True, ignore_longer_outputs_than_inputs=False, time_major=True, logits=None)",
+    "description": "Computes the CTC (Connectionist Temporal Classification) Loss.",
+    "returns": "A 1-D float Tensor, size [batch], containing the negative log",
+    "parameters": {
+      "labels": "An int32 SparseTensor.",
+      "inputs": "3-D float Tensor.",
+      "sequence_length": "1-D int32 vector, size [batch_size]. The sequence lengths.",
+      "preprocess_collapse_repeated": "Boolean. Default: False. If True, repeated labels are collapsed prior to the CTC calculation.",
+      "ctc_merge_repeated": "Boolean. Default: True.",
+      "ignore_longer_outputs_than_inputs": "Boolean. Default: False. If True, sequences with longer outputs than inputs will be ignored.",
+      "time_major": "The shape format of the inputs Tensors.",
+      "logits": "Alias for inputs."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.ctc_loss) or 'compat.v1.nn.ctc_loss(labels, inputs=None, sequence_length=None, preprocess_collapse_repeated=False, ctc_merge_repeated=True, ignore_longer_outputs_than_inputs=False, time_major=True, logits=None)\\nComputes the CTC (Connectionist Temporal Classification) Loss.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.ctc_loss_v2": {
+    "signature": "compat.v1.nn.ctc_loss_v2(labels, logits, label_length, logit_length, logits_time_major=True, unique=None, blank_index=None, name=None)",
+    "description": "Computes CTC (Connectionist Temporal Classification) loss.",
+    "returns": "loss: tensor of shape [batch_size], negative log probabilities.",
+    "parameters": {
+      "labels": "tensor of shape [batch_size, max_label_seq_length] or SparseTensor",
+      "logits": "tensor of shape [frames, batch_size, num_labels], if logits_time_major == False, shape is [batch_size, frames, num_labels].",
+      "label_length": "tensor of shape [batch_size], None if labels is SparseTensor Length of reference label sequence in labels.",
+      "logit_length": "tensor of shape [batch_size] Length of input sequence in logits.",
+      "logits_time_major": "(optional) If True (default), logits is shaped [time, batch, logits]. If False, shape is [batch, time, logits]",
+      "unique": "(optional) Unique label indices as computed by ctc_unique_labels(labels). If supplied, enable a faster, memory efficient implementation on TPU.",
+      "blank_index": "(optional) Set the class index to use for the blank label.",
+      "name": "A name for this Op. Defaults to \"ctc_loss_dense\"."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.ctc_loss_v2) or 'compat.v1.nn.ctc_loss_v2(labels, logits, label_length, logit_length, logits_time_major=True, unique=None, blank_index=None, name=None)\\nComputes CTC (Connectionist Temporal Classification) loss.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.depth_to_space": {
+    "signature": "compat.v1.nn.depth_to_space(input, block_size, name=None, data_format='NHWC')",
+    "description": "DepthToSpace for tensors of type T.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "block_size": "An int that is >= 2. The size of the spatial block, same as in Space2Depth.",
+      "name": "A name for the operation (optional).",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\", \"NCHW_VECT_C\". Defaults to \"NHWC\"."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.depth_to_space) or \"compat.v1.nn.depth_to_space(input, block_size, name=None, data_format='NHWC')\\nDepthToSpace for tensors of type T.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.depthwise_conv2d": {
+    "signature": "compat.v1.nn.depthwise_conv2d(input, filter, strides, padding, rate=None, name=None, data_format=None, dilations=None)",
+    "description": "Depthwise 2-D convolution.",
+    "returns": "A 4-D Tensor with shape according to data_format. E.g., for",
+    "parameters": {
+      "input": "4-D with shape according to data_format.",
+      "filter": "4-D with shape [filter_height, filter_width, in_channels, channel_multiplier].",
+      "strides": "1-D of size 4. The stride of the sliding window for each dimension of input.",
+      "padding": "Controls how to pad the image before applying the convolution.",
+      "rate": "1-D of size 2. The dilation rate in which we sample input values across the height and width dimensions in atrous convolution. If it is greater than 1, then all values of strides must be 1.",
+      "name": "A name for this operation (optional).",
+      "data_format": "The data format for input. Either \"NHWC\" (default) or \"NCHW\".",
+      "dilations": "Alias of rate."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.depthwise_conv2d) or 'compat.v1.nn.depthwise_conv2d(input, filter, strides, padding, rate=None, name=None, data_format=None, dilations=None)\\nDepthwise 2-D convolution.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.depthwise_conv2d_native": {
+    "signature": "compat.v1.nn.depthwise_conv2d_native(input, filter, strides, padding, data_format='NHWC', dilations=[1, 1, 1, 1], name=None)",
+    "description": "Computes a 2-D depthwise convolution.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64.",
+      "filter": "A Tensor. Must have the same type as input.",
+      "strides": "A list of ints. 1-D of length 4. The stride of the sliding window for each dimension of input.",
+      "padding": "Controls how to pad the image before applying the convolution.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "dilations": "An optional list of ints.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.depthwise_conv2d_native) or \"compat.v1.nn.depthwise_conv2d_native(input, filter, strides, padding, data_format='NHWC', dilations=[1, 1, 1, 1], name=None)\\nComputes a 2-D depthwise convolution.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.depthwise_conv2d_native_backprop_filter": {
+    "signature": "compat.v1.nn.depthwise_conv2d_native_backprop_filter(input, filter_sizes, out_backprop, strides, padding, data_format='NHWC', dilations=[1, 1, 1, 1], name=None)",
+    "description": "Computes the gradients of depthwise convolution with respect to the filter.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "filter_sizes": "A Tensor of type int32. An integer vector representing the tensor shape of filter, where filter is a 4-D [filter_height, filter_width, in_channels, depthwise_multiplier] tensor.",
+      "out_backprop": "A Tensor.",
+      "strides": "A list of ints. The stride of the sliding window for each dimension of the input of the convolution.",
+      "padding": "Controls how to pad the image before applying the convolution.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "dilations": "An optional list of ints.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.depthwise_conv2d_native_backprop_filter) or \"compat.v1.nn.depthwise_conv2d_native_backprop_filter(input, filter_sizes, out_backprop, strides, padding, data_format='NHWC', dilations=[1, 1, 1, 1], name=None)\\nComputes the gradients of depthwise convolution with respect to the filter.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.depthwise_conv2d_native_backprop_input": {
+    "signature": "compat.v1.nn.depthwise_conv2d_native_backprop_input(input_sizes, filter, out_backprop, strides, padding, data_format='NHWC', dilations=[1, 1, 1, 1], name=None)",
+    "description": "Computes the gradients of depthwise convolution with respect to the input.",
+    "returns": "A Tensor. Has the same type as filter.",
+    "parameters": {
+      "input_sizes": "A Tensor of type int32.",
+      "filter": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64. 4-D with shape [filter_height, filter_width, in_channels, depthwise_multiplier].",
+      "out_backprop": "A Tensor.",
+      "strides": "A list of ints. The stride of the sliding window for each dimension of the input of the convolution.",
+      "padding": "Controls how to pad the image before applying the convolution.",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\".",
+      "dilations": "An optional list of ints.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.depthwise_conv2d_native_backprop_input) or \"compat.v1.nn.depthwise_conv2d_native_backprop_input(input_sizes, filter, out_backprop, strides, padding, data_format='NHWC', dilations=[1, 1, 1, 1], name=None)\\nComputes the gradients of depthwise convolution with respect to the input.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.dilation2d": {
+    "signature": "compat.v1.nn.dilation2d(input, filter=None, strides=None, rates=None, padding=None, name=None, filters=None, dilations=None)",
+    "description": "Computes the grayscale dilation of 4-D input and 3-D filter tensors.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64. 4-D with shape [batch, in_height, in_width, depth].",
+      "filter": "A Tensor. Must have the same type as input. 3-D with shape [filter_height, filter_width, depth].",
+      "strides": "A list of ints that has length >= 4. The stride of the sliding window for each dimension of the input tensor. Must be: [1, stride_height, stride_width, 1].",
+      "rates": "A list of ints that has length >= 4. The input stride for atrous morphological dilation. Must be: [1, rate_height, rate_width, 1].",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "name": "A name for the operation (optional).",
+      "filters": "Number of output channels.",
+      "dilations": "Dilations argument for dilation2d."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.dilation2d) or 'compat.v1.nn.dilation2d(input, filter=None, strides=None, rates=None, padding=None, name=None, filters=None, dilations=None)\\nComputes the grayscale dilation of 4-D input and 3-D filter tensors.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.dropout": {
+    "signature": "compat.v1.nn.dropout(x, keep_prob=None, noise_shape=None, seed=None, name=None, rate=None)",
+    "description": "Computes dropout. (deprecated arguments)",
+    "returns": "A Tensor of the same shape of x.",
+    "parameters": {
+      "x": "A floating point tensor.",
+      "keep_prob": "(deprecated) A deprecated alias for (1-rate).",
+      "noise_shape": "A 1-D integer Tensor, representing the shape for randomly generated keep/drop flags.",
+      "seed": "A Python integer. Used to create random seeds. See tf.random.set_seed for behavior.",
+      "name": "A name for this operation (optional).",
+      "rate": "A scalar Tensor with the same type as x. The probability that each element of x is discarded."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.dropout(x, 0.25))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.dropout(x, 0.25))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.dynamic_rnn": {
+    "signature": "compat.v1.nn.dynamic_rnn(cell, inputs, sequence_length=None, initial_state=None, dtype=None, parallel_iterations=None, swap_memory=False, time_major=False, scope=None)",
+    "description": "Creates a recurrent neural network specified by RNNCell cell. (deprecated)",
+    "returns": "A pair (outputs, state) where:",
+    "parameters": {
+      "cell": "An instance of RNNCell.",
+      "inputs": "The RNN inputs.",
+      "sequence_length": "(optional) An int32/int64 vector sized [batch_size].",
+      "initial_state": "(optional) An initial state for the RNN.",
+      "dtype": "(optional) The data type for the initial state and expected output. Required if initial_state is not provided or RNN state has a heterogeneous dtype.",
+      "parallel_iterations": "(Default: 32).",
+      "swap_memory": "Transparently swap the tensors produced in forward inference but needed for back prop from GPU to CPU.",
+      "time_major": "The shape format of the inputs and outputs Tensors.",
+      "scope": "VariableScope for the created subgraph; defaults to \"rnn\"."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.dynamic_rnn) or 'compat.v1.nn.dynamic_rnn(cell, inputs, sequence_length=None, initial_state=None, dtype=None, parallel_iterations=None, swap_memory=False, time_major=False, scope=None)\\nCreates a recurrent neural network specified by RNNCell cell. (deprecated)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.embedding_lookup": {
+    "signature": "compat.v1.nn.embedding_lookup(params, ids, partition_strategy='mod', name=None, validate_indices=True, max_norm=None)",
+    "description": "Looks up embeddings for the given ids from a list of tensors.",
+    "returns": "A Tensor or a 'RaggedTensor', depending on the input, with the same type",
+    "parameters": {
+      "params": "A single tensor representing the complete embedding tensor, or a list of P tensors all of same shape except for the first dimension, representing sharded embedding tensors.",
+      "ids": "A Tensor or a 'RaggedTensor' with type int32 or int64 containing the ids to be looked up in params.",
+      "partition_strategy": "A string specifying the partitioning strategy, relevant if len(params) > 1. Currently \"div\" and \"mod\" are supported. Default is \"mod\".",
+      "name": "A name for the operation (optional).",
+      "validate_indices": "DEPRECATED.",
+      "max_norm": "If not None, each embedding is clipped if its l2-norm is larger than this value."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.embedding_lookup) or \"compat.v1.nn.embedding_lookup(params, ids, partition_strategy='mod', name=None, validate_indices=True, max_norm=None)\\nLooks up embeddings for the given ids from a list of tensors.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.embedding_lookup_sparse": {
+    "signature": "compat.v1.nn.embedding_lookup_sparse(params, sp_ids, sp_weights, partition_strategy='mod', name=None, combiner=None, max_norm=None, allow_fast_lookup=False)",
+    "description": "Looks up embeddings for the given ids and weights from a list of tensors.",
+    "returns": "A dense tensor representing the combined embeddings for the",
+    "parameters": {
+      "params": "A single tensor representing the complete embedding tensor, or a list tensors all of same shape except for the first dimension, representing sharded embedding tensors.",
+      "sp_ids": "N x M SparseTensor of int64 ids where N is typically batch size and M is arbitrary or a RaggedTensor with rank 2.",
+      "sp_weights": "Sp weights argument for embedding_lookup_sparse.",
+      "partition_strategy": "A string specifying the partitioning strategy, relevant if len(params) > 1. Currently \"div\" and \"mod\" are supported. Default is \"mod\". See tf.nn.embedding_lookup for more details.",
+      "name": "Optional name for the op.",
+      "combiner": "A string specifying the reduction op.",
+      "max_norm": "If not None, each embedding is clipped if its l2-norm is larger than this value, before combining.",
+      "allow_fast_lookup": "An optional boolean specifying whether to allow simplified embedding lookups when params is a single tensor and max_norm is None."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.embedding_lookup_sparse) or \"compat.v1.nn.embedding_lookup_sparse(params, sp_ids, sp_weights, partition_strategy='mod', name=None, combiner=None, max_norm=None, allow_fast_lookup=False)\\nLooks up embeddings for the given ids and weights from a list of tensors.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.erosion2d": {
+    "signature": "compat.v1.nn.erosion2d(value, kernel, strides, rates, padding, name=None)",
+    "description": "Computes the grayscale erosion of 4-D value and 3-D kernel tensors.",
+    "returns": "A Tensor. Has the same type as value.",
+    "parameters": {
+      "value": "A Tensor. 4-D with shape [batch, in_height, in_width, depth].",
+      "kernel": "A Tensor. Must have the same type as value. 3-D with shape [kernel_height, kernel_width, depth].",
+      "strides": "A list of ints that has length >= 4. 1-D of length 4. The stride of the sliding window for each dimension of the input tensor. Must be: [1, stride_height, stride_width, 1].",
+      "rates": "A list of ints that has length >= 4. 1-D of length 4. The input stride for atrous morphological dilation. Must be: [1, rate_height, rate_width, 1].",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "name": "A name for the operation (optional). If not specified \"erosion2d\" is used."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.erosion2d) or 'compat.v1.nn.erosion2d(value, kernel, strides, rates, padding, name=None)\\nComputes the grayscale erosion of 4-D value and 3-D kernel tensors.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.fractional_avg_pool": {
+    "signature": "compat.v1.nn.fractional_avg_pool(value, pooling_ratio, pseudo_random=False, overlapping=False, deterministic=False, seed=0, seed2=0, name=None)",
+    "description": "Performs fractional average pooling on the input. (deprecated)",
+    "returns": "A tuple of Tensor objects (output, row_pooling_sequence,",
+    "parameters": {
+      "value": "A Tensor. 4-D with shape [batch, height, width, channels].",
+      "pooling_ratio": "A list of floats that has length >= 4.",
+      "pseudo_random": "An optional bool.",
+      "overlapping": "An optional bool.",
+      "deterministic": "An optional bool. Deprecated; use fractional_avg_pool_v2 instead.",
+      "seed": "An optional int. Defaults to 0. If set to be non-zero, the random number generator is seeded by the given seed. Otherwise it is seeded by a random seed.",
+      "seed2": "An optional int. Deprecated; use fractional_avg_pool_v2 instead.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.fractional_avg_pool) or 'compat.v1.nn.fractional_avg_pool(value, pooling_ratio, pseudo_random=False, overlapping=False, deterministic=False, seed=0, seed2=0, name=None)\\nPerforms fractional average pooling on the input. (deprecated)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.fractional_max_pool": {
+    "signature": "compat.v1.nn.fractional_max_pool(value, pooling_ratio, pseudo_random=False, overlapping=False, deterministic=False, seed=0, seed2=0, name=None)",
+    "description": "Performs fractional max pooling on the input. (deprecated)",
+    "returns": "A tuple of Tensor objects (output, row_pooling_sequence,",
+    "parameters": {
+      "value": "A Tensor. 4-D with shape [batch, height, width, channels].",
+      "pooling_ratio": "A list of floats that has length >= 4.",
+      "pseudo_random": "An optional bool.",
+      "overlapping": "An optional bool.",
+      "deterministic": "An optional bool. Deprecated; use fractional_max_pool_v2 instead.",
+      "seed": "An optional int. Defaults to 0. If set to be non-zero, the random number generator is seeded by the given seed. Otherwise it is seeded by a random seed.",
+      "seed2": "An optional int. Deprecated; use fractional_max_pool_v2 instead.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.fractional_max_pool) or 'compat.v1.nn.fractional_max_pool(value, pooling_ratio, pseudo_random=False, overlapping=False, deterministic=False, seed=0, seed2=0, name=None)\\nPerforms fractional max pooling on the input. (deprecated)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.fused_batch_norm": {
+    "signature": "compat.v1.nn.fused_batch_norm(x, scale, offset, mean=None, variance=None, epsilon=0.001, data_format='NHWC', is_training=True, name=None, exponential_avg_factor=1.0)",
+    "description": "Batch normalization.",
+    "returns": "y: A 4D or 5D Tensor for the normalized, scaled, offsetted x.",
+    "parameters": {
+      "x": "Input Tensor of 4 or 5 dimensions.",
+      "scale": "A Tensor of 1 dimension for scaling.",
+      "offset": "A Tensor of 1 dimension for bias.",
+      "mean": "A Tensor of 1 dimension for population mean.",
+      "variance": "A Tensor of 1 dimension for population variance.",
+      "epsilon": "A small float number added to the variance of x.",
+      "data_format": "The data format for x. Support \"NHWC\" (default) or \"NCHW\" for 4D tenors and \"NDHWC\" or \"NCDHW\" for 5D tensors.",
+      "is_training": "A bool value to specify if the operation is used for training or inference.",
+      "name": "A name for this operation (optional).",
+      "exponential_avg_factor": "A float number (usually between 0 and 1) used for controlling the decay of the running population average of mean and variance. If set to 1.0, the current batch average is returned."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.fused_batch_norm) or \"compat.v1.nn.fused_batch_norm(x, scale, offset, mean=None, variance=None, epsilon=0.001, data_format='NHWC', is_training=True, name=None, exponential_avg_factor=1.0)\\nBatch normalization.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.in_top_k": {
+    "signature": "compat.v1.nn.in_top_k(predictions, targets, k, name=None)",
+    "description": "Says whether the targets are in the top K predictions.",
+    "returns": "A Tensor of type bool. Computed Precision at k as a bool Tensor.",
+    "parameters": {
+      "predictions": "A Tensor of type float32. A batch_size x classes tensor.",
+      "targets": "A Tensor. Must be one of the following types: int32, int64. A batch_size vector of class ids.",
+      "k": "An int. Number of top elements to look at for computing precision.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.in_top_k) or 'compat.v1.nn.in_top_k(predictions, targets, k, name=None)\\nSays whether the targets are in the top K predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.leaky_relu": {
+    "signature": "compat.v1.nn.leaky_relu(features, alpha=0.2, name=None)",
+    "description": "Compute the Leaky ReLU activation function.",
+    "returns": "The activation value.",
+    "parameters": {
+      "features": "A Tensor representing preactivation values. Must be one of the following types: float16, float32, float64, int32, int64.",
+      "alpha": "Slope of the activation function at x < 0.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.leaky_relu(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.leaky_relu(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.log_softmax": {
+    "signature": "compat.v1.nn.log_softmax(logits, axis=None, name=None, dim=None)",
+    "description": "Computes log softmax activations. (deprecated arguments)",
+    "returns": "A Tensor. Has the same type as logits. Same shape as logits.",
+    "parameters": {
+      "logits": "A non-empty Tensor. Must be one of the following types: half, float32, float64.",
+      "axis": "The dimension softmax would be performed on. The default is -1 which indicates the last dimension.",
+      "name": "A name for the operation (optional).",
+      "dim": "Deprecated alias for axis."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.log_softmax(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.log_softmax(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.log_uniform_candidate_sampler": {
+    "signature": "compat.v1.nn.log_uniform_candidate_sampler(true_classes, num_true, num_sampled, unique, range_max, seed=None, name=None)",
+    "description": "Samples a set of classes using a log-uniform (Zipfian) base distribution.",
+    "returns": "sampled_candidates: A tensor of type int64 and shape",
+    "parameters": {
+      "true_classes": "A Tensor of type int64 and shape [batch_size, num_true]. The target classes.",
+      "num_true": "An int. The number of target classes per training example.",
+      "num_sampled": "An int. The number of classes to randomly sample.",
+      "unique": "A bool. Determines whether all sampled classes in a batch are unique.",
+      "range_max": "An int. The number of possible classes.",
+      "seed": "An int. An operation-specific seed. Default is 0.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.log_uniform_candidate_sampler) or 'compat.v1.nn.log_uniform_candidate_sampler(true_classes, num_true, num_sampled, unique, range_max, seed=None, name=None)\\nSamples a set of classes using a log-uniform (Zipfian) base distribution.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.max_pool": {
+    "signature": "compat.v1.nn.max_pool(value, ksize, strides, padding, data_format='NHWC', name=None, input=None)",
+    "description": "Performs the max pooling on the input.",
+    "returns": "A Tensor of format specified by data_format.",
+    "parameters": {
+      "value": "A 4-D Tensor of the format specified by data_format.",
+      "ksize": "An int or list of ints that has length 1, 2 or 4. The size of the window for each dimension of the input tensor.",
+      "strides": "An int or list of ints that has length 1, 2 or 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "Either the string \"SAME\" or \"VALID\" indicating the type of padding algorithm to use, or a list indicating the explicit paddings at the start and end of each dimension.",
+      "data_format": "A string. 'NHWC', 'NCHW' and 'NCHW_VECT_C' are supported.",
+      "name": "Optional name for the operation.",
+      "input": "Alias for value."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.ones((1, 5, 5, 1))\nprint(tf.compat.v1.nn.max_pool(x, 2, strides=2, padding=\"VALID\"))"
+  },
+  "compat.v1.nn.max_pool_v2": {
+    "signature": "compat.v1.nn.max_pool_v2(input, ksize, strides, padding, data_format=None, name=None)",
+    "description": "Performs max pooling on the input.",
+    "returns": "A Tensor of format specified by data_format.",
+    "parameters": {
+      "input": "Tensor of rank N+2, of shape [batch_size] + input_spatial_shape + [num_channels] if data_format does not start with \"NC\" (default), or [batch_size, num_channels] + input_spatial_shape if data_format starts with \"NC\".",
+      "ksize": "An int or list of ints that has length 1, N or N+2. The size of the window for each dimension of the input tensor.",
+      "strides": "An int or list of ints that has length 1, N or N+2. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "Either the string \"SAME\" or \"VALID\" indicating the type of padding algorithm to use, or a list indicating the explicit paddings at the start and end of each dimension.",
+      "data_format": "A string.",
+      "name": "Optional name for the operation."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.max_pool_v2) or 'compat.v1.nn.max_pool_v2(input, ksize, strides, padding, data_format=None, name=None)\\nPerforms max pooling on the input.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.max_pool_with_argmax": {
+    "signature": "compat.v1.nn.max_pool_with_argmax(input, ksize, strides, padding, data_format='NHWC', Targmax=None, name=None, output_dtype=None, include_batch_in_index=False)",
+    "description": "Performs max pooling on the input and outputs both max values and indices.",
+    "returns": "A tuple of Tensor objects (output, argmax).",
+    "parameters": {
+      "input": "A Tensor.",
+      "ksize": "A list of ints that has length >= 4. The size of the window for each dimension of the input tensor.",
+      "strides": "A list of ints that has length >= 4. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "data_format": "Data format argument for max_pool_with_argmax.",
+      "Targmax": "An optional tf.DType from: tf.int32, tf.int64. Defaults to tf.int64.",
+      "name": "A name for the operation (optional).",
+      "output_dtype": "Output dtype argument for max_pool_with_argmax.",
+      "include_batch_in_index": "An optional bool. Defaults to False. Whether to include batch dimension in flattened index of argmax."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.max_pool_with_argmax) or \"compat.v1.nn.max_pool_with_argmax(input, ksize, strides, padding, data_format='NHWC', Targmax=None, name=None, output_dtype=None, include_batch_in_index=False)\\nPerforms max pooling on the input and outputs both max values and indices.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.moments": {
+    "signature": "compat.v1.nn.moments(x, axes, shift=None, name=None, keep_dims=None, keepdims=None)",
+    "description": "Calculate the mean and variance of x.",
+    "returns": "Two Tensor objects: mean and variance.",
+    "parameters": {
+      "x": "A Tensor.",
+      "axes": "Array of ints. Axes along which to compute mean and variance.",
+      "shift": "Not used in the current implementation",
+      "name": "Name used to scope the operations that compute the moments.",
+      "keep_dims": "produce moments with the same dimensionality as the input.",
+      "keepdims": "Alias to keep_dims."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.moments(x, [0]))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.moments(x, [0]))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.nce_loss": {
+    "signature": "compat.v1.nn.nce_loss(weights, biases, labels, inputs, num_sampled, num_classes, num_true=1, sampled_values=None, remove_accidental_hits=False, partition_strategy='mod', name='nce_loss')",
+    "description": "Computes and returns the noise-contrastive estimation training loss.",
+    "returns": "A batch_size 1-D tensor of per-example NCE losses.",
+    "parameters": {
+      "weights": "A Tensor of shape [num_classes, dim], or a list of Tensor objects whose concatenation along dimension 0 has shape [num_classes, dim]. The (possibly-partitioned) class embeddings.",
+      "biases": "A Tensor of shape [num_classes]. The class biases.",
+      "labels": "A Tensor of type int64 and shape [batch_size, num_true]. The target classes.",
+      "inputs": "A Tensor of shape [batch_size, dim]. The forward activations of the input network.",
+      "num_sampled": "An int. The number of negative classes to randomly sample per batch. This single sample of negative classes is evaluated for each element in the batch.",
+      "num_classes": "An int. The number of possible classes.",
+      "num_true": "An int. The number of target classes per training example.",
+      "sampled_values": "a tuple of (sampled_candidates, true_expected_count, sampled_expected_count) returned by a *_candidate_sampler function. (if None, we default to log_uniform_candidate_sampler)",
+      "remove_accidental_hits": "A bool.",
+      "partition_strategy": "A string specifying the partitioning strategy, relevant if len(weights) > 1. Currently \"div\" and \"mod\" are supported. Default is \"mod\". See tf.nn.embedding_lookup for more details.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.nce_loss) or \"compat.v1.nn.nce_loss(weights, biases, labels, inputs, num_sampled, num_classes, num_true=1, sampled_values=None, remove_accidental_hits=False, partition_strategy='mod', name='nce_loss')\\nComputes and returns the noise-contrastive estimation training loss.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.pool": {
+    "signature": "compat.v1.nn.pool(input, window_shape, pooling_type, padding, dilation_rate=None, strides=None, name=None, data_format=None, dilations=None)",
+    "description": "Performs an N-D pooling operation.",
+    "returns": "Tensor of rank N+2, of shape",
+    "parameters": {
+      "input": "Tensor of rank N+2, of shape [batch_size] + input_spatial_shape + [num_channels] if data_format does not start with \"NC\" (default), or [batch_size, num_channels] + input_spatial_shape if data_format starts with \"NC\".",
+      "window_shape": "Sequence of N ints >= 1.",
+      "pooling_type": "Specifies pooling operation, must be \"AVG\" or \"MAX\".",
+      "padding": "The padding algorithm, must be \"SAME\" or \"VALID\". See the \"returns\" section of tf.nn.convolution for details.",
+      "dilation_rate": "Optional. Dilation rate. List of N ints >= 1. Defaults to [1]*N. If any value of dilation_rate is > 1, then all values of strides must be 1.",
+      "strides": "Optional. Sequence of N ints >= 1. Defaults to [1]*N. If any value of strides is > 1, then all values of dilation_rate must be 1.",
+      "name": "Optional. Name of the op.",
+      "data_format": "A string or None.",
+      "dilations": "Alias for dilation_rate"
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.pool) or 'compat.v1.nn.pool(input, window_shape, pooling_type, padding, dilation_rate=None, strides=None, name=None, data_format=None, dilations=None)\\nPerforms an N-D pooling operation.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.quantized_avg_pool": {
+    "signature": "compat.v1.nn.quantized_avg_pool(input, min_input, max_input, ksize, strides, padding, name=None)",
+    "description": "Produces the average pool of the input tensor for quantized types.",
+    "returns": "A tuple of Tensor objects (output, min_output, max_output).",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: qint8, quint8, qint32, qint16, quint16. 4-D with shape [batch, height, width, channels].",
+      "min_input": "A Tensor of type float32. The float value that the lowest quantized input value represents.",
+      "max_input": "A Tensor of type float32. The float value that the highest quantized input value represents.",
+      "ksize": "A list of ints. The size of the window for each dimension of the input tensor. The length must be 4 to match the number of dimensions of the input.",
+      "strides": "A list of ints. The stride of the sliding window for each dimension of the input tensor. The length must be 4 to match the number of dimensions of the input.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.quantized_avg_pool) or 'compat.v1.nn.quantized_avg_pool(input, min_input, max_input, ksize, strides, padding, name=None)\\nProduces the average pool of the input tensor for quantized types.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.quantized_conv2d": {
+    "signature": "compat.v1.nn.quantized_conv2d(input, filter, min_input, max_input, min_filter, max_filter, strides, padding, out_type=tf.qint32, dilations=[1, 1, 1, 1], name=None)",
+    "description": "Computes a 2D convolution given quantized 4D input and filter tensors.",
+    "returns": "A tuple of Tensor objects (output, min_output, max_output).",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: qint8, quint8, qint32, qint16, quint16.",
+      "filter": "A Tensor. Must be one of the following types: qint8, quint8, qint32, qint16, quint16. filter's input_depth dimension must match input's depth dimensions.",
+      "min_input": "A Tensor of type float32. The float value that the lowest quantized input value represents.",
+      "max_input": "A Tensor of type float32. The float value that the highest quantized input value represents.",
+      "min_filter": "A Tensor of type float32. The float value that the lowest quantized filter value represents.",
+      "max_filter": "A Tensor of type float32. The float value that the highest quantized filter value represents.",
+      "strides": "A list of ints. The stride of the sliding window for each dimension of the input tensor.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "out_type": "An optional tf.DType from: tf.qint8, tf.quint8, tf.qint32, tf.qint16, tf.quint16. Defaults to tf.qint32.",
+      "dilations": "An optional list of ints.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.quantized_conv2d) or 'compat.v1.nn.quantized_conv2d(input, filter, min_input, max_input, min_filter, max_filter, strides, padding, out_type=tf.qint32, dilations=[1, 1, 1, 1], name=None)\\nComputes a 2D convolution given quantized 4D input and filter tensors.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.quantized_max_pool": {
+    "signature": "compat.v1.nn.quantized_max_pool(input, min_input, max_input, ksize, strides, padding, name=None)",
+    "description": "Produces the max pool of the input tensor for quantized types.",
+    "returns": "A tuple of Tensor objects (output, min_output, max_output).",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: qint8, quint8, qint32, qint16, quint16. The 4D (batch x rows x cols x depth) Tensor to MaxReduce over.",
+      "min_input": "A Tensor of type float32. The float value that the lowest quantized input value represents.",
+      "max_input": "A Tensor of type float32. The float value that the highest quantized input value represents.",
+      "ksize": "A list of ints. The size of the window for each dimension of the input tensor. The length must be 4 to match the number of dimensions of the input.",
+      "strides": "A list of ints. The stride of the sliding window for each dimension of the input tensor. The length must be 4 to match the number of dimensions of the input.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.quantized_max_pool) or 'compat.v1.nn.quantized_max_pool(input, min_input, max_input, ksize, strides, padding, name=None)\\nProduces the max pool of the input tensor for quantized types.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.quantized_relu_x": {
+    "signature": "compat.v1.nn.quantized_relu_x(features, max_value, min_features, max_features, out_type=tf.quint8, name=None)",
+    "description": "Computes Quantized Rectified Linear X: min(max(features, 0), max_value)",
+    "returns": "A tuple of Tensor objects (activations, min_activations, max_activations).",
+    "parameters": {
+      "features": "A Tensor. Must be one of the following types: qint8, quint8, qint32, qint16, quint16.",
+      "max_value": "A Tensor of type float32.",
+      "min_features": "A Tensor of type float32. The float value that the lowest quantized value represents.",
+      "max_features": "A Tensor of type float32. The float value that the highest quantized value represents.",
+      "out_type": "An optional tf.DType from: tf.qint8, tf.quint8, tf.qint32, tf.qint16, tf.quint16. Defaults to tf.quint8.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.quantized_relu_x) or 'compat.v1.nn.quantized_relu_x(features, max_value, min_features, max_features, out_type=tf.quint8, name=None)\\nComputes Quantized Rectified Linear X: min(max(features, 0), max_value)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.raw_rnn": {
+    "signature": "compat.v1.nn.raw_rnn(cell, loop_fn, parallel_iterations=None, swap_memory=False, scope=None)",
+    "description": "Creates an RNN specified by RNNCell cell and loop function loop_fn.",
+    "returns": "A tuple (emit_ta, final_state, final_loop_state) where:",
+    "parameters": {
+      "cell": "An instance of RNNCell.",
+      "loop_fn": "A callable that takes inputs (time, cell_output, cell_state, loop_state) and returns the tuple (finished, next_input, next_cell_state, emit_output, next_loop_state).",
+      "parallel_iterations": "(Default: 32).",
+      "swap_memory": "Transparently swap the tensors produced in forward inference but needed for back prop from GPU to CPU.",
+      "scope": "VariableScope for the created subgraph; defaults to \"rnn\"."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.raw_rnn) or 'compat.v1.nn.raw_rnn(cell, loop_fn, parallel_iterations=None, swap_memory=False, scope=None)\\nCreates an RNN specified by RNNCell cell and loop function loop_fn.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.relu6": {
+    "signature": "compat.v1.nn.relu6(features, name=None)",
+    "description": "Computes Rectified Linear 6: min(max(features, 0), 6).",
+    "returns": "A Tensor with the same type as features.",
+    "parameters": {
+      "features": "A Tensor with type float, double, int32, int64, uint8, int16, or int8.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.relu6(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.relu6(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.relu_layer": {
+    "signature": "compat.v1.nn.relu_layer(x, weights, biases, name=None)",
+    "description": "Computes Relu(x * weight + biases).",
+    "returns": "A 2-D Tensor computing relu(matmul(x, weights) + biases).",
+    "parameters": {
+      "x": "a 2D tensor. Dimensions typically: batch, in_units",
+      "weights": "a 2D tensor. Dimensions typically: in_units, out_units",
+      "biases": "a 1D tensor. Dimensions: out_units",
+      "name": "A name for the operation (optional). If not specified \"nn_relu_layer\" is used."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.relu_layer) or 'compat.v1.nn.relu_layer(x, weights, biases, name=None)\\nComputes Relu(x * weight + biases).')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.safe_embedding_lookup_sparse": {
+    "signature": "compat.v1.nn.safe_embedding_lookup_sparse(embedding_weights, sparse_ids, sparse_weights=None, combiner='mean', default_id=None, name=None, partition_strategy='div', max_norm=None, allow_fast_lookup=False)",
+    "description": "Lookup embedding results, accounting for invalid IDs and empty features.",
+    "returns": "A dense tensor representing the combined embeddings for the",
+    "parameters": {
+      "embedding_weights": "A single tensor representing the complete embedding tensor, or a list tensors all of same shape except for the first dimension, representing sharded embedding tensors.",
+      "sparse_ids": "SparseTensor of shape [d_0, d_1, ..., d_n] containing the ids, where d_0 is typically batch size, or a RaggedTensor with rank 2.",
+      "sparse_weights": "SparseTensor or RaggedTensor of same type and shape as sparse_ids, containing float weights corresponding to sparse_ids, or None if all weights are assumed to be 1.0.",
+      "combiner": "A string specifying how to combine embedding results for each entry. Currently \"mean\", \"sqrtn\" and \"sum\" are supported, with \"mean\" the default.",
+      "default_id": "The id to use for an entry with no features.",
+      "name": "A name for this operation (optional).",
+      "partition_strategy": "A string specifying the partitioning strategy. Currently \"div\" and \"mod\" are supported. Default is \"div\".",
+      "max_norm": "If not None, all embeddings are l2-normalized to max_norm before combining.",
+      "allow_fast_lookup": "An optional boolean specifying whether to allow simplified embedding lookups when params is a single tensor and max_norm is None."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.safe_embedding_lookup_sparse) or \"compat.v1.nn.safe_embedding_lookup_sparse(embedding_weights, sparse_ids, sparse_weights=None, combiner='mean', default_id=None, name=None, partition_strategy='div', max_norm=None, allow_fast_lookup=False)\\nLookup embedding results, accounting for invalid IDs and empty features.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.sampled_softmax_loss": {
+    "signature": "compat.v1.nn.sampled_softmax_loss(weights, biases, labels, inputs, num_sampled, num_classes, num_true=1, sampled_values=None, remove_accidental_hits=True, partition_strategy='mod', name='sampled_softmax_loss', seed=None)",
+    "description": "Computes and returns the sampled softmax training loss.",
+    "returns": "A batch_size 1-D tensor of per-example sampled softmax losses.",
+    "parameters": {
+      "weights": "A Tensor of shape [num_classes, dim], or a list of Tensor objects whose concatenation along dimension 0 has shape [num_classes, dim]. The (possibly-sharded) class embeddings.",
+      "biases": "A Tensor of shape [num_classes]. The class biases.",
+      "labels": "A Tensor of type int64 and shape [batch_size, num_true]. The target classes. Note that this format differs from the labels argument of nn.softmax_cross_entropy_with_logits.",
+      "inputs": "A Tensor of shape [batch_size, dim]. The forward activations of the input network.",
+      "num_sampled": "An int. The number of classes to randomly sample per batch.",
+      "num_classes": "An int. The number of possible classes.",
+      "num_true": "An int. The number of target classes per training example.",
+      "sampled_values": "a tuple of (sampled_candidates, true_expected_count, sampled_expected_count) returned by a *_candidate_sampler function. (if None, we default to log_uniform_candidate_sampler)",
+      "remove_accidental_hits": "A bool. whether to remove \"accidental hits\" where a sampled class equals one of the target classes. Default is True.",
+      "partition_strategy": "A string specifying the partitioning strategy, relevant if len(weights) > 1. Currently \"div\" and \"mod\" are supported. Default is \"mod\". See tf.nn.embedding_lookup for more details.",
+      "name": "A name for the operation (optional).",
+      "seed": "random seed for candidate sampling. Default to None, which doesn't set the op-level random seed for candidate sampling."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.sampled_softmax_loss) or \"compat.v1.nn.sampled_softmax_loss(weights, biases, labels, inputs, num_sampled, num_classes, num_true=1, sampled_values=None, remove_accidental_hits=True, partition_strategy='mod', name='sampled_softmax_loss', seed=None)\\nComputes and returns the sampled softmax training loss.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.separable_conv2d": {
+    "signature": "compat.v1.nn.separable_conv2d(input, depthwise_filter, pointwise_filter, strides, padding, rate=None, name=None, data_format=None, dilations=None)",
+    "description": "2-D convolution with separable filters.",
+    "returns": "A 4-D Tensor with shape according to 'data_format'. For",
+    "parameters": {
+      "input": "4-D Tensor with shape according to data_format.",
+      "depthwise_filter": "4-D Tensor with shape [filter_height, filter_width, in_channels, channel_multiplier]. Contains in_channels convolutional filters of depth 1.",
+      "pointwise_filter": "4-D Tensor with shape [1, 1, channel_multiplier * in_channels, out_channels]. Pointwise filter to mix channels after depthwise_filter has convolved spatially.",
+      "strides": "1-D of size 4. The strides for the depthwise convolution for each dimension of input.",
+      "padding": "Controls how to pad the image before applying the depthwise convolution.",
+      "rate": "1-D of size 2. The dilation rate in which we sample input values across the height and width dimensions in atrous convolution. If it is greater than 1, then all values of strides must be 1.",
+      "name": "A name for this operation (optional).",
+      "data_format": "The data format for input. Either \"NHWC\" (default) or \"NCHW\".",
+      "dilations": "Alias of rate."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.separable_conv2d) or 'compat.v1.nn.separable_conv2d(input, depthwise_filter, pointwise_filter, strides, padding, rate=None, name=None, data_format=None, dilations=None)\\n2-D convolution with separable filters.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.sigmoid": {
+    "signature": "compat.v1.nn.sigmoid(x, name=None)",
+    "description": "Computes sigmoid of x element-wise.",
+    "returns": "A Tensor with the same type as x.",
+    "parameters": {
+      "x": "A Tensor with type float16, float32, float64, complex64, or complex128.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.sigmoid(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.sigmoid(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.sigmoid_cross_entropy_with_logits": {
+    "signature": "compat.v1.nn.sigmoid_cross_entropy_with_logits(labels=None, logits=None, name=None)",
+    "description": "Computes sigmoid cross entropy given logits.",
+    "returns": "A Tensor of the same shape as logits with the componentwise",
+    "parameters": {
+      "labels": "A Tensor of the same type and shape as logits. Between 0 and 1, inclusive.",
+      "logits": "A Tensor of type float32 or float64. Any real number.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.sigmoid_cross_entropy_with_logits(labels=x, logits=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.sigmoid_cross_entropy_with_logits(labels=x, logits=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.silu": {
+    "signature": "compat.v1.nn.silu(features, beta=1.0)",
+    "description": "Computes the SiLU or Swish activation function: x * sigmoid(beta * x).",
+    "returns": "The activation value.",
+    "parameters": {
+      "features": "A Tensor representing preactivation values.",
+      "beta": "A 'Tensor' representing value of beta hyperparameter."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.silu(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.silu(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.softmax": {
+    "signature": "compat.v1.nn.softmax(logits, axis=None, name=None, dim=None)",
+    "description": "Computes softmax activations.",
+    "returns": "A Tensor. Has the same type and shape as logits.",
+    "parameters": {
+      "logits": "A non-empty Tensor. Must be one of the following types: half, float32, float64.",
+      "axis": "The dimension softmax would be performed on. The default is -1 which indicates the last dimension.",
+      "name": "A name for the operation (optional).",
+      "dim": "Dim argument for softmax."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.softmax(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.softmax(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.softmax_cross_entropy_with_logits": {
+    "signature": "compat.v1.nn.softmax_cross_entropy_with_logits(labels=None, logits=None, dim=-1, name=None, axis=None)",
+    "description": "Computes softmax cross entropy between logits and labels. (deprecated)",
+    "returns": "A Tensor that contains the softmax cross entropy loss. Its type is the",
+    "parameters": {
+      "labels": "Each vector along the class dimension should hold a valid probability distribution e.g.",
+      "logits": "Per-label activations, typically a linear output. These activation energies are interpreted as unnormalized log probabilities.",
+      "dim": "The class dimension. Defaulted to -1 which is the last dimension.",
+      "name": "A name for the operation (optional).",
+      "axis": "Alias for dim."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.softmax_cross_entropy_with_logits(labels=x, logits=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.softmax_cross_entropy_with_logits(labels=x, logits=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.softmax_cross_entropy_with_logits_v2": {
+    "signature": "compat.v1.nn.softmax_cross_entropy_with_logits_v2(labels, logits, axis=None, name=None, dim=None)",
+    "description": "Computes softmax cross entropy between logits and labels. (deprecated arguments)",
+    "returns": "A Tensor that contains the softmax cross entropy loss. Its type is the",
+    "parameters": {
+      "labels": "Each vector along the class dimension should hold a valid probability distribution e.g.",
+      "logits": "Unscaled log probabilities.",
+      "axis": "The class dimension. Defaulted to -1 which is the last dimension.",
+      "name": "A name for the operation (optional).",
+      "dim": "Deprecated alias for axis."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.softmax_cross_entropy_with_logits_v2) or 'compat.v1.nn.softmax_cross_entropy_with_logits_v2(labels, logits, axis=None, name=None, dim=None)\\nComputes softmax cross entropy between logits and labels. (deprecated arguments)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.softplus": {
+    "signature": "compat.v1.nn.softplus(features, name=None)",
+    "description": "Computes elementwise softplus: softplus(x) = log(exp(x) + 1).",
+    "returns": "Tensor",
+    "parameters": {
+      "features": "Tensor",
+      "name": "Optional: name to associate with this operation."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.softplus(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.softplus(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.space_to_batch": {
+    "signature": "compat.v1.nn.space_to_batch(input, paddings, block_size=None, name=None, block_shape=None)",
+    "description": "SpaceToBatch for 4-D tensors of type T.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. 4-D with shape [batch, height, width, depth].",
+      "paddings": "A Tensor.",
+      "block_size": "An int that is >= 2.",
+      "name": "A name for the operation (optional).",
+      "block_shape": "Block shape argument for space_to_batch."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.space_to_batch) or 'compat.v1.nn.space_to_batch(input, paddings, block_size=None, name=None, block_shape=None)\\nSpaceToBatch for 4-D tensors of type T.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.space_to_depth": {
+    "signature": "compat.v1.nn.space_to_depth(input, block_size, name=None, data_format='NHWC')",
+    "description": "SpaceToDepth for tensors of type T.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "block_size": "An int that is >= 2. The size of the spatial block.",
+      "name": "A name for the operation (optional).",
+      "data_format": "An optional string from: \"NHWC\", \"NCHW\", \"NCHW_VECT_C\". Defaults to \"NHWC\"."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.space_to_depth) or \"compat.v1.nn.space_to_depth(input, block_size, name=None, data_format='NHWC')\\nSpaceToDepth for tensors of type T.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.sparse_softmax_cross_entropy_with_logits": {
+    "signature": "compat.v1.nn.sparse_softmax_cross_entropy_with_logits(labels=None, logits=None, name=None)",
+    "description": "Computes sparse softmax cross entropy between logits and labels.",
+    "returns": "A Tensor of the same shape as labels and of the same type as logits",
+    "parameters": {
+      "labels": "Tensor of shape [d_0, d_1, ..., d_{r-1}] (where r is rank of labels and result) and dtype int32 or int64.",
+      "logits": "Per-label activations (typically a linear output) of shape [d_0, d_1, ..., d_{r-1}, num_classes] and dtype float16, float32, or float64.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.sparse_softmax_cross_entropy_with_logits(labels=[0, 1], logits=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.sparse_softmax_cross_entropy_with_logits(labels=[0, 1], logits=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.static_bidirectional_rnn": {
+    "signature": "compat.v1.nn.static_bidirectional_rnn(cell_fw, cell_bw, inputs, initial_state_fw=None, initial_state_bw=None, dtype=None, sequence_length=None, scope=None)",
+    "description": "Creates a bidirectional recurrent neural network. (deprecated)",
+    "returns": "A tuple (outputs, output_state_fw, output_state_bw) where:",
+    "parameters": {
+      "cell_fw": "An instance of RNNCell, to be used for forward direction.",
+      "cell_bw": "An instance of RNNCell, to be used for backward direction.",
+      "inputs": "A length T list of inputs, each a tensor of shape [batch_size, input_size], or a nested tuple of such elements.",
+      "initial_state_fw": "(optional) An initial state for the forward RNN.",
+      "initial_state_bw": "(optional) Same as for initial_state_fw, but using the corresponding properties of cell_bw.",
+      "dtype": "(optional) The data type for the initial state. Required if either of the initial states are not provided.",
+      "sequence_length": "(optional) An int32/int64 vector, size [batch_size], containing the actual lengths for each of the sequences.",
+      "scope": "VariableScope for the created subgraph; defaults to \"bidirectional_rnn\""
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.static_bidirectional_rnn) or 'compat.v1.nn.static_bidirectional_rnn(cell_fw, cell_bw, inputs, initial_state_fw=None, initial_state_bw=None, dtype=None, sequence_length=None, scope=None)\\nCreates a bidirectional recurrent neural network. (deprecated)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.static_rnn": {
+    "signature": "compat.v1.nn.static_rnn(cell, inputs, initial_state=None, dtype=None, sequence_length=None, scope=None)",
+    "description": "Creates a recurrent neural network specified by RNNCell cell. (deprecated)",
+    "returns": "A pair (outputs, state) where:",
+    "parameters": {
+      "cell": "An instance of RNNCell.",
+      "inputs": "A length T list of inputs, each a Tensor of shape [batch_size, input_size], or a nested tuple of such elements.",
+      "initial_state": "(optional) An initial state for the RNN.",
+      "dtype": "(optional) The data type for the initial state and expected output. Required if initial_state is not provided or RNN state has a heterogeneous dtype.",
+      "sequence_length": "Specifies the length of each sequence in inputs. An int32 or int64 vector (tensor) size [batch_size], values in [0, T).",
+      "scope": "VariableScope for the created subgraph; defaults to \"rnn\"."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.static_rnn) or 'compat.v1.nn.static_rnn(cell, inputs, initial_state=None, dtype=None, sequence_length=None, scope=None)\\nCreates a recurrent neural network specified by RNNCell cell. (deprecated)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.static_state_saving_rnn": {
+    "signature": "compat.v1.nn.static_state_saving_rnn(cell, inputs, state_saver, state_name, sequence_length=None, scope=None)",
+    "description": "RNN that accepts a state saver for time-truncated RNN calculation. (deprecated)",
+    "returns": "A pair (outputs, state) where:",
+    "parameters": {
+      "cell": "An instance of RNNCell.",
+      "inputs": "A length T list of inputs, each a Tensor of shape [batch_size, input_size].",
+      "state_saver": "A state saver object with methods state and save_state.",
+      "state_name": "Python string or tuple of strings.",
+      "sequence_length": "(optional) An int32/int64 vector size [batch_size]. See the documentation for rnn() for more details about sequence_length.",
+      "scope": "VariableScope for the created subgraph; defaults to \"rnn\"."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.static_state_saving_rnn) or 'compat.v1.nn.static_state_saving_rnn(cell, inputs, state_saver, state_name, sequence_length=None, scope=None)\\nRNN that accepts a state saver for time-truncated RNN calculation. (deprecated)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.sufficient_statistics": {
+    "signature": "compat.v1.nn.sufficient_statistics(x, axes, shift=None, keep_dims=None, name=None, keepdims=None)",
+    "description": "Calculate the sufficient statistics for the mean and variance of x.",
+    "returns": "Four Tensor objects of the same type as x:",
+    "parameters": {
+      "x": "A Tensor.",
+      "axes": "Array of ints.",
+      "shift": "A Tensor containing the value by which to shift the data for numerical stability, or None if no shift is to be performed.",
+      "keep_dims": "produce statistics with the same dimensionality as the input.",
+      "name": "Name used to scope the operations that compute the sufficient stats.",
+      "keepdims": "Alias for keep_dims."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.sufficient_statistics) or 'compat.v1.nn.sufficient_statistics(x, axes, shift=None, keep_dims=None, name=None, keepdims=None)\\nCalculate the sufficient statistics for the mean and variance of x.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.swish": {
+    "signature": "compat.v1.nn.swish(features, beta=1.0)",
+    "description": "Computes the SiLU or Swish activation function: x * sigmoid(beta * x).",
+    "returns": "The activation value.",
+    "parameters": {
+      "features": "A Tensor representing preactivation values.",
+      "beta": "A 'Tensor' representing value of beta hyperparameter."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.compat.v1.nn.swish(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.compat.v1.nn.swish(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "compat.v1.nn.uniform_candidate_sampler": {
+    "signature": "compat.v1.nn.uniform_candidate_sampler(true_classes, num_true, num_sampled, unique, range_max, seed=None, name=None)",
+    "description": "Samples a set of classes using a uniform base distribution.",
+    "returns": "sampled_candidates: A tensor of type int64 and shape",
+    "parameters": {
+      "true_classes": "A Tensor of type int64 and shape [batch_size, num_true]. The target classes.",
+      "num_true": "An int. The number of target classes per training example.",
+      "num_sampled": "An int. The number of classes to randomly sample. The sampled_candidates return value will have shape [num_sampled]. If unique=True, num_sampled must be less than or equal to range_max.",
+      "unique": "A bool. Determines whether all sampled classes in a batch are unique.",
+      "range_max": "An int. The number of possible classes.",
+      "seed": "An int. An operation-specific seed. Default is 0.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.uniform_candidate_sampler) or 'compat.v1.nn.uniform_candidate_sampler(true_classes, num_true, num_sampled, unique, range_max, seed=None, name=None)\\nSamples a set of classes using a uniform base distribution.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.weighted_cross_entropy_with_logits": {
+    "signature": "compat.v1.nn.weighted_cross_entropy_with_logits(labels=None, logits=None, pos_weight=None, name=None, targets=None)",
+    "description": "Computes a weighted cross entropy. (deprecated arguments)",
+    "returns": "A Tensor of the same shape as logits with the componentwise",
+    "parameters": {
+      "labels": "A Tensor of the same type and shape as logits.",
+      "logits": "A Tensor of type float32 or float64.",
+      "pos_weight": "A coefficient to use on the positive examples.",
+      "name": "A name for the operation (optional).",
+      "targets": "Deprecated alias for labels."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.weighted_cross_entropy_with_logits) or 'compat.v1.nn.weighted_cross_entropy_with_logits(labels=None, logits=None, pos_weight=None, name=None, targets=None)\\nComputes a weighted cross entropy. (deprecated arguments)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.weighted_moments": {
+    "signature": "compat.v1.nn.weighted_moments(x, axes, frequency_weights, name=None, keep_dims=None, keepdims=None)",
+    "description": "Returns the frequency-weighted mean and variance of x.",
+    "returns": "Two tensors: weighted_mean and weighted_variance.",
+    "parameters": {
+      "x": "A tensor.",
+      "axes": "1-d tensor of int32 values; these are the axes along which to compute mean and variance.",
+      "frequency_weights": "A tensor of positive weights which can be broadcast with x.",
+      "name": "Name used to scope the operation.",
+      "keep_dims": "Produce moments with the same dimensionality as the input.",
+      "keepdims": "Alias of keep_dims."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.weighted_moments) or 'compat.v1.nn.weighted_moments(x, axes, frequency_weights, name=None, keep_dims=None, keepdims=None)\\nReturns the frequency-weighted mean and variance of x.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "compat.v1.nn.xw_plus_b": {
+    "signature": "compat.v1.nn.xw_plus_b(x, weights, biases, name=None)",
+    "description": "Computes matmul(x, weights) + biases.",
+    "returns": "A 2-D Tensor computing matmul(x, weights) + biases.",
+    "parameters": {
+      "x": "a 2D tensor. Dimensions typically: batch, in_units",
+      "weights": "a 2D tensor. Dimensions typically: in_units, out_units",
+      "biases": "a 1D tensor. Dimensions: out_units",
+      "name": "A name for the operation (optional). If not specified \"xw_plus_b\" is used."
+    },
+    "note": "Compatibility API for TensorFlow 1 code. Check eager execution assumptions before migrating.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.compat.v1.nn.xw_plus_b) or 'compat.v1.nn.xw_plus_b(x, weights, biases, name=None)\\nComputes matmul(x, weights) + biases.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

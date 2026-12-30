@@ -1,0 +1,28 @@
+{
+  "Series.list.__getitem__": {
+    "signature": "Series.list.__getitem__(key)",
+    "description": "Index or slice lists in the Series.",
+    "returns": "pandas.Series",
+    "parameters": {
+      "key": "Index or slice of indices to access from each list."
+    },
+    "note": "Retrieves elements at the given integer index or slice from each list in the Series, returning a new Series with the selected values.",
+    "example": "import pandas as pd\nimport pyarrow as pa\nx = pd.Series([[1, 2], [3, 4]], dtype=pd.ArrowDtype(pa.list_(pa.int64())))\nprint(x.list.__getitem__(0))"
+  },
+  "Series.list.flatten": {
+    "signature": "Series.list.flatten()",
+    "description": "Flatten list values.",
+    "returns": "pandas.Series",
+    "parameters": {},
+    "note": "Each list element is expanded into separate rows, preserving the original index. The resulting Series may have a longer length than the original if lists contain more than one element.",
+    "example": "import pandas as pd\nimport pyarrow as pa\nx = pd.Series([[1, 2], [3, 4]], dtype=pd.ArrowDtype(pa.list_(pa.int64())))\nprint(x.list.flatten())"
+  },
+  "Series.list.len": {
+    "signature": "Series.list.len()",
+    "description": "Return the length of each list in the Series.",
+    "returns": "pandas.Series",
+    "parameters": {},
+    "note": "Computes the number of elements in each list entry. The result is a Series of integers with the same index as the original Series.",
+    "example": "import pandas as pd\nimport pyarrow as pa\nx = pd.Series([[1, 2], [3, 4]], dtype=pd.ArrowDtype(pa.list_(pa.int64())))\nprint(x.list.len())"
+  }
+}

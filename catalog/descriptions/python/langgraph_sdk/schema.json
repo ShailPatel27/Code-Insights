@@ -1,0 +1,681 @@
+{
+  "schema.Assistant": {
+    "signature": "Assistant(assistant_id, graph_id, config, context, created_at, metadata, version, name, description, updated_at)",
+    "description": "Represents an assistant with additional properties.",
+    "returns": "Assistant",
+    "parameters": {
+      "assistant_id": "Assistant id (str).",
+      "graph_id": "Graph id (str).",
+      "config": "Execution settings such as callbacks, tags and concurrency.",
+      "context": "Context (Context).",
+      "created_at": "Created at (datetime).",
+      "metadata": "Additional structured information.",
+      "version": "Version (int).",
+      "name": "Name used to identify this object.",
+      "description": "Description (str | None).",
+      "updated_at": "Updated at (datetime)."
+    },
+    "resultType": "langgraph_sdk.schema.Assistant",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Assistant\nprint(getattr(Assistant, \"__doc__\", None) or \"Assistant\")",
+    "inspection": true
+  },
+  "schema.AssistantBase": {
+    "signature": "AssistantBase(assistant_id, graph_id, config, context, created_at, metadata, version, name, description)",
+    "description": "Base model for an assistant.",
+    "returns": "AssistantBase",
+    "parameters": {
+      "assistant_id": "Assistant id (str).",
+      "graph_id": "Graph id (str).",
+      "config": "Execution settings such as callbacks, tags and concurrency.",
+      "context": "Context (Context).",
+      "created_at": "Created at (datetime).",
+      "metadata": "Additional structured information.",
+      "version": "Version (int).",
+      "name": "Name used to identify this object.",
+      "description": "Description (str | None)."
+    },
+    "resultType": "langgraph_sdk.schema.AssistantBase",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import AssistantBase\nprint(getattr(AssistantBase, \"__doc__\", None) or \"AssistantBase\")",
+    "inspection": true
+  },
+  "schema.AssistantVersion": {
+    "signature": "AssistantVersion(assistant_id, graph_id, config, context, created_at, metadata, version, name, description)",
+    "description": "Represents a specific version of an assistant.",
+    "returns": "AssistantVersion",
+    "parameters": {
+      "assistant_id": "Assistant id (str).",
+      "graph_id": "Graph id (str).",
+      "config": "Execution settings such as callbacks, tags and concurrency.",
+      "context": "Context (Context).",
+      "created_at": "Created at (datetime).",
+      "metadata": "Additional structured information.",
+      "version": "Version (int).",
+      "name": "Name used to identify this object.",
+      "description": "Description (str | None)."
+    },
+    "resultType": "langgraph_sdk.schema.AssistantVersion",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import AssistantVersion\nprint(getattr(AssistantVersion, \"__doc__\", None) or \"AssistantVersion\")",
+    "inspection": true
+  },
+  "schema.AssistantsSearchResponse": {
+    "signature": "AssistantsSearchResponse(assistants, next)",
+    "description": "Paginated response for assistant search results.",
+    "returns": "AssistantsSearchResponse",
+    "parameters": {
+      "assistants": "Assistants (list[Assistant]).",
+      "next": "Next (str | None)."
+    },
+    "resultType": "langgraph_sdk.schema.AssistantsSearchResponse",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import AssistantsSearchResponse\nprint(getattr(AssistantsSearchResponse, \"__doc__\", None) or \"AssistantsSearchResponse\")",
+    "inspection": true
+  },
+  "schema.Checkpoint": {
+    "signature": "Checkpoint(thread_id, checkpoint_ns, checkpoint_id, checkpoint_map)",
+    "description": "Represents a checkpoint in the execution process.",
+    "returns": "Checkpoint",
+    "parameters": {
+      "thread_id": "Thread id (str).",
+      "checkpoint_ns": "Checkpoint ns (str).",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "checkpoint_map": "Checkpoint map (dict[str, Any] | None)."
+    },
+    "resultType": "langgraph_sdk.schema.Checkpoint",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Checkpoint\nprint(getattr(Checkpoint, \"__doc__\", None) or \"Checkpoint\")",
+    "inspection": true
+  },
+  "schema.CheckpointPayload": {
+    "signature": "CheckpointPayload(config, metadata, values, next, parent_config, tasks)",
+    "description": "Payload for a checkpoint event.",
+    "returns": "CheckpointPayload",
+    "parameters": {
+      "config": "Execution settings such as callbacks, tags and concurrency.",
+      "metadata": "Additional structured information.",
+      "values": "Values (dict[str, Any]).",
+      "next": "Next (list[str]).",
+      "parent_config": "Parent config (dict[str, Any] | None).",
+      "tasks": "Tasks (list[CheckpointTaskPayload])."
+    },
+    "resultType": "langgraph_sdk.schema.CheckpointPayload",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import CheckpointPayload\nprint(getattr(CheckpointPayload, \"__doc__\", None) or \"CheckpointPayload\")",
+    "inspection": true
+  },
+  "schema.CheckpointTaskPayload": {
+    "signature": "CheckpointTaskPayload(id, name, error=..., result=..., interrupts=..., state)",
+    "description": "A task entry within a CheckpointPayload.",
+    "returns": "CheckpointTaskPayload",
+    "parameters": {
+      "id": "Id (str).",
+      "name": "Name used to identify this object.",
+      "error": "Error (NotRequired[str]).",
+      "result": "Result (NotRequired[Any]).",
+      "interrupts": "Interrupts (NotRequired[list[dict[str, Any]]]).",
+      "state": "State (dict[str, Any] | None)."
+    },
+    "resultType": "langgraph_sdk.schema.CheckpointTaskPayload",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import CheckpointTaskPayload\nprint(getattr(CheckpointTaskPayload, \"__doc__\", None) or \"CheckpointTaskPayload\")",
+    "inspection": true
+  },
+  "schema.CheckpointsStreamPart": {
+    "signature": "CheckpointsStreamPart(type, ns, data)",
+    "description": "Stream part emitted for stream_mode=\"checkpoints\".",
+    "returns": "CheckpointsStreamPart",
+    "parameters": {
+      "type": "Type (Literal['checkpoints']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (CheckpointPayload)."
+    },
+    "resultType": "langgraph_sdk.schema.CheckpointsStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import CheckpointsStreamPart\nprint(getattr(CheckpointsStreamPart, \"__doc__\", None) or \"CheckpointsStreamPart\")",
+    "inspection": true
+  },
+  "schema.Command": {
+    "signature": "Command(goto=..., update=..., resume=...)",
+    "description": "Represents one or more commands to control graph execution flow and state.",
+    "returns": "Command",
+    "parameters": {
+      "goto": "Goto (Send | str | Sequence[Send | str]).",
+      "update": "Update (dict[str, Any] | Sequence[tuple[str, Any]]).",
+      "resume": "Resume (Any)."
+    },
+    "resultType": "langgraph_sdk.schema.Command",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Command\nprint(getattr(Command, \"__doc__\", None) or \"Command\")",
+    "inspection": true
+  },
+  "schema.Config": {
+    "signature": "Config(tags=..., recursion_limit=..., configurable=...)",
+    "description": "Configuration options for a call.",
+    "returns": "Config",
+    "parameters": {
+      "tags": "Labels attached to this run.",
+      "recursion_limit": "Recursion limit (int).",
+      "configurable": "Configurable (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.schema.Config",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Config\nprint(getattr(Config, \"__doc__\", None) or \"Config\")",
+    "inspection": true
+  },
+  "schema.Cron": {
+    "signature": "Cron(cron_id, assistant_id, thread_id, on_run_completed, end_time, schedule, timezone, created_at, updated_at, payload, user_id, next_run_date, metadata, enabled)",
+    "description": "Represents a scheduled task.",
+    "returns": "Cron",
+    "parameters": {
+      "cron_id": "Cron id (str).",
+      "assistant_id": "Assistant id (str).",
+      "thread_id": "Thread id (str | None).",
+      "on_run_completed": "On run completed (OnCompletionBehavior | None).",
+      "end_time": "End time (datetime | None).",
+      "schedule": "Schedule (str).",
+      "timezone": "Timezone (str | None).",
+      "created_at": "Created at (datetime).",
+      "updated_at": "Updated at (datetime).",
+      "payload": "Payload (dict).",
+      "user_id": "User id (str | None).",
+      "next_run_date": "Next run date (datetime | None).",
+      "metadata": "Additional structured information.",
+      "enabled": "Enabled (bool)."
+    },
+    "resultType": "langgraph_sdk.schema.Cron",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Cron\nprint(getattr(Cron, \"__doc__\", None) or \"Cron\")",
+    "inspection": true
+  },
+  "schema.CronUpdate": {
+    "signature": "CronUpdate(schedule=..., timezone=..., end_time=..., input=..., metadata=..., config=..., context=..., webhook=..., interrupt_before=..., interrupt_after=..., on_run_completed=..., enabled=..., stream_mode=..., stream_subgraphs=..., stream_resumable=..., durability=...)",
+    "description": "Payload for updating a cron job. All fields are optional.",
+    "returns": "CronUpdate",
+    "parameters": {
+      "schedule": "Schedule (str).",
+      "timezone": "Timezone (str).",
+      "end_time": "End time (datetime).",
+      "input": "Value passed to the runnable.",
+      "metadata": "Additional structured information.",
+      "config": "Execution settings such as callbacks, tags and concurrency.",
+      "context": "Context (Context).",
+      "webhook": "Webhook (str).",
+      "interrupt_before": "Interrupt before (All | list[str]).",
+      "interrupt_after": "Interrupt after (All | list[str]).",
+      "on_run_completed": "On run completed (OnCompletionBehavior).",
+      "enabled": "Enabled (bool).",
+      "stream_mode": "Stream mode (StreamMode | list[StreamMode]).",
+      "stream_subgraphs": "Stream subgraphs (bool).",
+      "stream_resumable": "Stream resumable (bool).",
+      "durability": "Durability (Durability)."
+    },
+    "resultType": "langgraph_sdk.schema.CronUpdate",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import CronUpdate\nprint(getattr(CronUpdate, \"__doc__\", None) or \"CronUpdate\")",
+    "inspection": true
+  },
+  "schema.CustomStreamPart": {
+    "signature": "CustomStreamPart(type, ns, data)",
+    "description": "Stream part emitted for stream_mode=\"custom\".",
+    "returns": "CustomStreamPart",
+    "parameters": {
+      "type": "Type (Literal['custom']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (Any)."
+    },
+    "resultType": "langgraph_sdk.schema.CustomStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import CustomStreamPart\nprint(getattr(CustomStreamPart, \"__doc__\", None) or \"CustomStreamPart\")",
+    "inspection": true
+  },
+  "schema.DebugStreamPart": {
+    "signature": "DebugStreamPart(type, ns, data)",
+    "description": "Stream part emitted for stream_mode=\"debug\".",
+    "returns": "DebugStreamPart",
+    "parameters": {
+      "type": "Type (Literal['debug']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (DebugPayload)."
+    },
+    "resultType": "langgraph_sdk.schema.DebugStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import DebugStreamPart\nprint(getattr(DebugStreamPart, \"__doc__\", None) or \"DebugStreamPart\")",
+    "inspection": true
+  },
+  "schema.GapPayload": {
+    "signature": "GapPayload(reason, mode=...)",
+    "description": "Payload for the gap control event.",
+    "returns": "GapPayload",
+    "parameters": {
+      "reason": "Reason (Literal['expired', 'unknown_id', 'too_large']).",
+      "mode": "Mode (NotRequired[str])."
+    },
+    "resultType": "langgraph_sdk.schema.GapPayload",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import GapPayload\nprint(getattr(GapPayload, \"__doc__\", None) or \"GapPayload\")",
+    "inspection": true
+  },
+  "schema.GapStreamPart": {
+    "signature": "GapStreamPart(type, ns, data)",
+    "description": "Control event saying the stream may be missing events.",
+    "returns": "GapStreamPart",
+    "parameters": {
+      "type": "Type (Literal['gap']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (GapPayload)."
+    },
+    "resultType": "langgraph_sdk.schema.GapStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import GapStreamPart\nprint(getattr(GapStreamPart, \"__doc__\", None) or \"GapStreamPart\")",
+    "inspection": true
+  },
+  "schema.GraphSchema": {
+    "signature": "GraphSchema(graph_id, input_schema, output_schema, state_schema, config_schema, context_schema)",
+    "description": "Defines the structure and properties of a graph.",
+    "returns": "GraphSchema",
+    "parameters": {
+      "graph_id": "Graph id (str).",
+      "input_schema": "Input schema (dict | None).",
+      "output_schema": "Output schema (dict | None).",
+      "state_schema": "State schema (dict | None).",
+      "config_schema": "Config schema (dict | None).",
+      "context_schema": "Context schema (dict | None)."
+    },
+    "resultType": "langgraph_sdk.schema.GraphSchema",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import GraphSchema\nprint(getattr(GraphSchema, \"__doc__\", None) or \"GraphSchema\")",
+    "inspection": true
+  },
+  "schema.Interrupt": {
+    "signature": "Interrupt(value, id, response_schema=...)",
+    "description": "Represents an interruption in the execution flow.",
+    "returns": "Interrupt",
+    "parameters": {
+      "value": "Value (Any).",
+      "id": "Id (str).",
+      "response_schema": "Response schema (NotRequired[dict[str, Any]])."
+    },
+    "resultType": "langgraph_sdk.schema.Interrupt",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Interrupt\nprint(getattr(Interrupt, \"__doc__\", None) or \"Interrupt\")",
+    "inspection": true
+  },
+  "schema.Item": {
+    "signature": "Item(namespace, key, value, created_at, updated_at)",
+    "description": "Represents a single document or data entry in the graph's Store.",
+    "returns": "Item",
+    "parameters": {
+      "namespace": "Namespace (list[str]).",
+      "key": "Key (str).",
+      "value": "Value (dict[str, Any]).",
+      "created_at": "Created at (datetime).",
+      "updated_at": "Updated at (datetime)."
+    },
+    "resultType": "langgraph_sdk.schema.Item",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Item\nprint(getattr(Item, \"__doc__\", None) or \"Item\")",
+    "inspection": true
+  },
+  "schema.LangSmithTracing": {
+    "signature": "LangSmithTracing(project_name=..., example_id=...)",
+    "description": "Configuration for LangSmith tracing.",
+    "returns": "LangSmithTracing",
+    "parameters": {
+      "project_name": "Project name (str).",
+      "example_id": "Example id (str)."
+    },
+    "resultType": "langgraph_sdk.schema.LangSmithTracing",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import LangSmithTracing\nprint(getattr(LangSmithTracing, \"__doc__\", None) or \"LangSmithTracing\")",
+    "inspection": true
+  },
+  "schema.ListNamespaceResponse": {
+    "signature": "ListNamespaceResponse(namespaces)",
+    "description": "Response structure for listing namespaces.",
+    "returns": "ListNamespaceResponse",
+    "parameters": {
+      "namespaces": "Namespaces (list[list[str]])."
+    },
+    "resultType": "langgraph_sdk.schema.ListNamespaceResponse",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import ListNamespaceResponse\nprint(getattr(ListNamespaceResponse, \"__doc__\", None) or \"ListNamespaceResponse\")",
+    "inspection": true
+  },
+  "schema.MessagesCompleteStreamPart": {
+    "signature": "MessagesCompleteStreamPart(type, ns, data)",
+    "description": "Stream part emitted for complete messages (messages/complete).",
+    "returns": "MessagesCompleteStreamPart",
+    "parameters": {
+      "type": "Type (Literal['messages/complete']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (list[dict[str, Any]])."
+    },
+    "resultType": "langgraph_sdk.schema.MessagesCompleteStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import MessagesCompleteStreamPart\nprint(getattr(MessagesCompleteStreamPart, \"__doc__\", None) or \"MessagesCompleteStreamPart\")",
+    "inspection": true
+  },
+  "schema.MessagesMetadataStreamPart": {
+    "signature": "MessagesMetadataStreamPart(type, ns, data)",
+    "description": "Stream part emitted for message metadata (messages/metadata).",
+    "returns": "MessagesMetadataStreamPart",
+    "parameters": {
+      "type": "Type (Literal['messages/metadata']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.schema.MessagesMetadataStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import MessagesMetadataStreamPart\nprint(getattr(MessagesMetadataStreamPart, \"__doc__\", None) or \"MessagesMetadataStreamPart\")",
+    "inspection": true
+  },
+  "schema.MessagesPartialStreamPart": {
+    "signature": "MessagesPartialStreamPart(type, ns, data)",
+    "description": "Stream part emitted for partial message chunks (messages/partial).",
+    "returns": "MessagesPartialStreamPart",
+    "parameters": {
+      "type": "Type (Literal['messages/partial']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (list[dict[str, Any]])."
+    },
+    "resultType": "langgraph_sdk.schema.MessagesPartialStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import MessagesPartialStreamPart\nprint(getattr(MessagesPartialStreamPart, \"__doc__\", None) or \"MessagesPartialStreamPart\")",
+    "inspection": true
+  },
+  "schema.MessagesTupleStreamPart": {
+    "signature": "MessagesTupleStreamPart(type, ns, data)",
+    "description": "Stream part emitted for stream_mode=\"messages\" (raw message+metadata pair).",
+    "returns": "MessagesTupleStreamPart",
+    "parameters": {
+      "type": "Type (Literal['messages']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (list[dict[str, Any]])."
+    },
+    "resultType": "langgraph_sdk.schema.MessagesTupleStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import MessagesTupleStreamPart\nprint(getattr(MessagesTupleStreamPart, \"__doc__\", None) or \"MessagesTupleStreamPart\")",
+    "inspection": true
+  },
+  "schema.MetadataStreamPart": {
+    "signature": "MetadataStreamPart(type, ns, data)",
+    "description": "Control event with run_id and other run metadata.",
+    "returns": "MetadataStreamPart",
+    "parameters": {
+      "type": "Type (Literal['metadata']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (RunMetadataPayload)."
+    },
+    "resultType": "langgraph_sdk.schema.MetadataStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import MetadataStreamPart\nprint(getattr(MetadataStreamPart, \"__doc__\", None) or \"MetadataStreamPart\")",
+    "inspection": true
+  },
+  "schema.Run": {
+    "signature": "Run(run_id, thread_id, assistant_id, created_at, updated_at, status, metadata, multitask_strategy, cancel_reason=...)",
+    "description": "Represents a single execution run.",
+    "returns": "Run",
+    "parameters": {
+      "run_id": "Identifier for this run.",
+      "thread_id": "Thread id (str).",
+      "assistant_id": "Assistant id (str).",
+      "created_at": "Created at (datetime).",
+      "updated_at": "Updated at (datetime).",
+      "status": "Status (RunStatus).",
+      "metadata": "Additional structured information.",
+      "multitask_strategy": "Multitask strategy (MultitaskStrategy).",
+      "cancel_reason": "Cancel reason (NotRequired[str | None])."
+    },
+    "resultType": "langgraph_sdk.schema.Run",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Run\nprint(getattr(Run, \"__doc__\", None) or \"Run\")",
+    "inspection": true
+  },
+  "schema.RunCreate": {
+    "signature": "RunCreate(thread_id, assistant_id, input, metadata, config, context, checkpoint_id, interrupt_before, interrupt_after, webhook, multitask_strategy)",
+    "description": "Defines the parameters for initiating a background run.",
+    "returns": "RunCreate",
+    "parameters": {
+      "thread_id": "Thread id (str | None).",
+      "assistant_id": "Assistant id (str).",
+      "input": "Value passed to the runnable.",
+      "metadata": "Additional structured information.",
+      "config": "Execution settings such as callbacks, tags and concurrency.",
+      "context": "Context (Context | None).",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "interrupt_before": "Interrupt before (list[str] | None).",
+      "interrupt_after": "Interrupt after (list[str] | None).",
+      "webhook": "Webhook (str | None).",
+      "multitask_strategy": "Multitask strategy (MultitaskStrategy | None)."
+    },
+    "resultType": "langgraph_sdk.schema.RunCreate",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import RunCreate\nprint(getattr(RunCreate, \"__doc__\", None) or \"RunCreate\")",
+    "inspection": true
+  },
+  "schema.RunCreateMetadata": {
+    "signature": "RunCreateMetadata(run_id, thread_id)",
+    "description": "Metadata for a run creation request.",
+    "returns": "RunCreateMetadata",
+    "parameters": {
+      "run_id": "Identifier for this run.",
+      "thread_id": "Thread id (str | None)."
+    },
+    "resultType": "langgraph_sdk.schema.RunCreateMetadata",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import RunCreateMetadata\nprint(getattr(RunCreateMetadata, \"__doc__\", None) or \"RunCreateMetadata\")",
+    "inspection": true
+  },
+  "schema.RunMetadataPayload": {
+    "signature": "RunMetadataPayload(run_id)",
+    "description": "Payload for the metadata control event.",
+    "returns": "RunMetadataPayload",
+    "parameters": {
+      "run_id": "Identifier for this run."
+    },
+    "resultType": "langgraph_sdk.schema.RunMetadataPayload",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import RunMetadataPayload\nprint(getattr(RunMetadataPayload, \"__doc__\", None) or \"RunMetadataPayload\")",
+    "inspection": true
+  },
+  "schema.SearchItem": {
+    "signature": "SearchItem(namespace, key, value, created_at, updated_at, score=...)",
+    "description": "Item with an optional relevance score from search operations.",
+    "returns": "SearchItem",
+    "parameters": {
+      "namespace": "Namespace (list[str]).",
+      "key": "Key (str).",
+      "value": "Value (dict[str, Any]).",
+      "created_at": "Created at (datetime).",
+      "updated_at": "Updated at (datetime).",
+      "score": "Relevance/similarity score. Included when searching a compatible store with a natural language query."
+    },
+    "resultType": "langgraph_sdk.schema.SearchItem",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import SearchItem\nprint(getattr(SearchItem, \"__doc__\", None) or \"SearchItem\")",
+    "inspection": true
+  },
+  "schema.SearchItemsResponse": {
+    "signature": "SearchItemsResponse(items)",
+    "description": "Response structure for searching items.",
+    "returns": "SearchItemsResponse",
+    "parameters": {
+      "items": "Items (list[SearchItem])."
+    },
+    "resultType": "langgraph_sdk.schema.SearchItemsResponse",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import SearchItemsResponse\nprint(getattr(SearchItemsResponse, \"__doc__\", None) or \"SearchItemsResponse\")",
+    "inspection": true
+  },
+  "schema.Send": {
+    "signature": "Send(node, input)",
+    "description": "Represents a message to be sent to a specific node in the graph.",
+    "returns": "Send",
+    "parameters": {
+      "node": "Node (str).",
+      "input": "Value passed to the runnable."
+    },
+    "resultType": "langgraph_sdk.schema.Send",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Send\nprint(getattr(Send, \"__doc__\", None) or \"Send\")",
+    "inspection": true
+  },
+  "schema.StreamPart": {
+    "signature": "StreamPart(event, data, id=None)",
+    "description": "Represents a part of a stream response.",
+    "returns": "StreamPart",
+    "parameters": {
+      "event": "Event (str).",
+      "data": "Data (dict).",
+      "id": "Id (str | None)."
+    },
+    "resultType": "langgraph_sdk.schema.StreamPart",
+    "note": "This preview reads the installed documentation without invoking StreamPart.",
+    "example": "from langgraph_sdk.schema import StreamPart\nprint(getattr(StreamPart, \"__doc__\", None) or \"StreamPart\")",
+    "inspection": true
+  },
+  "schema.TaskPayload": {
+    "signature": "TaskPayload(id, name, input, triggers)",
+    "description": "Payload for a task start event.",
+    "returns": "TaskPayload",
+    "parameters": {
+      "id": "Id (str).",
+      "name": "Name used to identify this object.",
+      "input": "Value passed to the runnable.",
+      "triggers": "Triggers (list[str])."
+    },
+    "resultType": "langgraph_sdk.schema.TaskPayload",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import TaskPayload\nprint(getattr(TaskPayload, \"__doc__\", None) or \"TaskPayload\")",
+    "inspection": true
+  },
+  "schema.TaskResultPayload": {
+    "signature": "TaskResultPayload(id, name, error, interrupts, result)",
+    "description": "Payload for a task result event.",
+    "returns": "TaskResultPayload",
+    "parameters": {
+      "id": "Id (str).",
+      "name": "Name used to identify this object.",
+      "error": "Error (str | None).",
+      "interrupts": "Interrupts (list[dict[str, Any]]).",
+      "result": "Result (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.schema.TaskResultPayload",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import TaskResultPayload\nprint(getattr(TaskResultPayload, \"__doc__\", None) or \"TaskResultPayload\")",
+    "inspection": true
+  },
+  "schema.TasksStreamPart": {
+    "signature": "TasksStreamPart(type, ns, data)",
+    "description": "Stream part emitted for stream_mode=\"tasks\".",
+    "returns": "TasksStreamPart",
+    "parameters": {
+      "type": "Type (Literal['tasks']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (TaskPayload | TaskResultPayload)."
+    },
+    "resultType": "langgraph_sdk.schema.TasksStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import TasksStreamPart\nprint(getattr(TasksStreamPart, \"__doc__\", None) or \"TasksStreamPart\")",
+    "inspection": true
+  },
+  "schema.Thread": {
+    "signature": "Thread(thread_id, created_at, updated_at, metadata, status, values, interrupts, extracted=...)",
+    "description": "Represents a conversation thread.",
+    "returns": "Thread",
+    "parameters": {
+      "thread_id": "Thread id (str).",
+      "created_at": "Created at (datetime).",
+      "updated_at": "Updated at (datetime).",
+      "metadata": "Additional structured information.",
+      "status": "Status (ThreadStatus).",
+      "values": "Values (Json).",
+      "interrupts": "Interrupts (dict[str, list[Interrupt]]).",
+      "extracted": "Extracted (NotRequired[dict[str, Any]])."
+    },
+    "resultType": "langgraph_sdk.schema.Thread",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import Thread\nprint(getattr(Thread, \"__doc__\", None) or \"Thread\")",
+    "inspection": true
+  },
+  "schema.ThreadState": {
+    "signature": "ThreadState(values, next, checkpoint, metadata, created_at, parent_checkpoint, tasks, interrupts)",
+    "description": "Represents the state of a thread.",
+    "returns": "ThreadState",
+    "parameters": {
+      "values": "Values (list[dict] | dict[str, Any]).",
+      "next": "Next (Sequence[str]).",
+      "checkpoint": "Checkpoint (Checkpoint).",
+      "metadata": "Additional structured information.",
+      "created_at": "Created at (str | None).",
+      "parent_checkpoint": "Parent checkpoint (Checkpoint | None).",
+      "tasks": "Tasks (Sequence[ThreadTask]).",
+      "interrupts": "Interrupts (list[Interrupt])."
+    },
+    "resultType": "langgraph_sdk.schema.ThreadState",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import ThreadState\nprint(getattr(ThreadState, \"__doc__\", None) or \"ThreadState\")",
+    "inspection": true
+  },
+  "schema.ThreadTask": {
+    "signature": "ThreadTask(id, name, error, interrupts, checkpoint, state, result)",
+    "description": "Represents a task within a thread.",
+    "returns": "ThreadTask",
+    "parameters": {
+      "id": "Id (str).",
+      "name": "Name used to identify this object.",
+      "error": "Error (str | None).",
+      "interrupts": "Interrupts (list[Interrupt]).",
+      "checkpoint": "Checkpoint (Checkpoint | None).",
+      "state": "State (ThreadState | None).",
+      "result": "Result (dict[str, Any] | None)."
+    },
+    "resultType": "langgraph_sdk.schema.ThreadTask",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import ThreadTask\nprint(getattr(ThreadTask, \"__doc__\", None) or \"ThreadTask\")",
+    "inspection": true
+  },
+  "schema.ThreadUpdateStateResponse": {
+    "signature": "ThreadUpdateStateResponse(checkpoint)",
+    "description": "Represents the response from updating a thread's state.",
+    "returns": "ThreadUpdateStateResponse",
+    "parameters": {
+      "checkpoint": "Checkpoint (Checkpoint)."
+    },
+    "resultType": "langgraph_sdk.schema.ThreadUpdateStateResponse",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import ThreadUpdateStateResponse\nprint(getattr(ThreadUpdateStateResponse, \"__doc__\", None) or \"ThreadUpdateStateResponse\")",
+    "inspection": true
+  },
+  "schema.UpdatesStreamPart": {
+    "signature": "UpdatesStreamPart(type, ns, data)",
+    "description": "Stream part emitted for stream_mode=\"updates\".",
+    "returns": "UpdatesStreamPart",
+    "parameters": {
+      "type": "Type (Literal['updates']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.schema.UpdatesStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import UpdatesStreamPart\nprint(getattr(UpdatesStreamPart, \"__doc__\", None) or \"UpdatesStreamPart\")",
+    "inspection": true
+  },
+  "schema.ValuesStreamPart": {
+    "signature": "ValuesStreamPart(type, ns, data, interrupts)",
+    "description": "Stream part emitted for stream_mode=\"values\".",
+    "returns": "ValuesStreamPart",
+    "parameters": {
+      "type": "Type (Literal['values']).",
+      "ns": "Ns (list[str]).",
+      "data": "Data (dict[str, Any]).",
+      "interrupts": "Interrupts (list[dict[str, Any]])."
+    },
+    "resultType": "langgraph_sdk.schema.ValuesStreamPart",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.schema import ValuesStreamPart\nprint(getattr(ValuesStreamPart, \"__doc__\", None) or \"ValuesStreamPart\")",
+    "inspection": true
+  }
+}

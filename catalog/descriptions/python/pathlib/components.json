@@ -1,0 +1,296 @@
+{
+  "Path.name": {
+    "signature": "Path.name",
+    "description": "Final component, including any extension.",
+    "returns": "str",
+    "note": "A filesystem root has an empty name.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.name)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "str",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.name)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.stem": {
+    "signature": "Path.stem",
+    "description": "Final component without the last suffix.",
+    "returns": "str",
+    "note": "For data.tar.gz the stem is data.tar.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.stem)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "str",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.stem)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.suffix": {
+    "signature": "Path.suffix",
+    "description": "Last extension, including its leading dot.",
+    "returns": "str",
+    "note": "A trailing dot counts as a suffix from Python 3.14.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.suffix)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "str",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.suffix)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.suffixes": {
+    "signature": "Path.suffixes",
+    "description": "Extensions of the final component in order.",
+    "returns": "list",
+    "note": "A leading dot on a hidden name does not by itself introduce an extension.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.suffixes)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "list",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.suffixes)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.parts": {
+    "signature": "Path.parts",
+    "description": "Individual path components in order.",
+    "returns": "tuple",
+    "note": "The drive and root form a single component when both are present.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.parts)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "tuple",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.parts)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.drive": {
+    "signature": "Path.drive",
+    "description": "Drive prefix or UNC share.",
+    "returns": "str",
+    "note": "POSIX paths have no drive.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.drive)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "str",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.drive)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.root": {
+    "signature": "Path.root",
+    "description": "Root separator when present.",
+    "returns": "str",
+    "note": "A relative path normally has an empty root.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.root)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "str",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.root)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.anchor": {
+    "signature": "Path.anchor",
+    "description": "Combined drive and root prefix.",
+    "returns": "str",
+    "note": "A Windows drive letter alone does not imply an absolute path.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.anchor)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "str",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.anchor)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.parent": {
+    "signature": "Path.parent",
+    "description": "Logical parent of this path.",
+    "returns": "Path",
+    "note": "This is a lexical operation. It does not resolve links or remove double dots.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.parent)",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "pathlib.Path",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.parent)",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.parents": {
+    "signature": "Path.parents",
+    "description": "Read-only sequence of logical ancestors.",
+    "returns": "sequence of paths",
+    "note": "The nearest parent comes first. The root has no ancestors.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nprint(p.parents[:])",
+    "parameters": {},
+    "attribute": true,
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nprint(p.parents[:])",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.parser": {
+    "signature": "Path.parser",
+    "description": "Module that implements the path flavor.",
+    "returns": "module",
+    "note": "Python 3.13+. This is posixpath or ntpath and may differ from the host rules.",
+    "example": "import sys\nif sys.version_info >= (3, 13):\n    import pathlib\n    p = pathlib.Path(\"src/data.tar.gz\")\n    print(p.parser.__name__)\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+    "parameters": {},
+    "attribute": true,
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 13):\n    import pathlib\n    p = pathlib.Path({{path}})\n    print(p.parser.__name__)\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.with_segments": {
+    "signature": "Path.with_segments(*pathsegments)",
+    "description": "Constructs a sibling path object from a new sequence of segments.",
+    "returns": "Path",
+    "note": "Python 3.12+. Subclasses can override this hook to preserve custom state.",
+    "example": "import sys\nif sys.version_info >= (3, 12):\n    import pathlib\n    p = pathlib.Path(\"src/data.tar.gz\")\n    print(p.with_segments(\"out\", p.name))\nelse:\n    print(\"Requires Python 3.12 or later.\")",
+    "parameters": {
+      "pathsegments": "Components of the replacement path, starting from scratch."
+    },
+    "resultType": "pathlib.Path",
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 12):\n    import pathlib\n    p = pathlib.Path({{path}})\n    print(p.with_segments(\"out\", p.name))\nelse:\n    print(\"Requires Python 3.12 or later.\")",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.full_match": {
+    "signature": "Path.full_match(pattern, *, case_sensitive=None)",
+    "description": "Matches a glob pattern against the entire path.",
+    "returns": "bool",
+    "note": "Python 3.13+. Double star can span directories.",
+    "example": "import sys\nif sys.version_info >= (3, 13):\n    import pathlib\n    p = pathlib.Path(\"src/data.tar.gz\")\n    print(p.full_match(\"**/*.gz\"))\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+    "parameters": {
+      "pattern": "Shell-style path pattern.",
+      "case_sensitive": "Override the path flavor’s case rules. Supported since Python 3.12."
+    },
+    "resultType": "bool",
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 13):\n    import pathlib\n    p = pathlib.Path({{path}})\n    print(p.full_match(\"**/*.gz\"))\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  },
+  "Path.is_reserved": {
+    "signature": "Path.is_reserved()",
+    "description": "Checks for a reserved Windows name.",
+    "returns": "bool",
+    "note": "Removed in Python 3.15. On Windows use os.path.isreserved since Python 3.13.",
+    "example": "import pathlib\np = pathlib.Path(\"src/data.tar.gz\")\nif hasattr(p, \"is_reserved\"):\n    print(p.is_reserved())\nelse:\n    print(\"Removed in Python 3.15.\")",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "import pathlib\np = pathlib.Path({{path}})\nif hasattr(p, \"is_reserved\"):\n    print(p.is_reserved())\nelse:\n    print(\"Removed in Python 3.15.\")",
+      "inputs": [
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "string",
+          "default": "src/data.tar.gz"
+        }
+      ]
+    }
+  }
+}

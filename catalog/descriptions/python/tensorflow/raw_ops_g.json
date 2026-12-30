@@ -1,0 +1,473 @@
+{
+  "raw_ops.GRUBlockCell": {
+    "signature": "raw_ops.GRUBlockCell(x, h_prev, w_ru, w_c, b_ru, b_c, name=None)",
+    "description": "Computes the GRU cell forward propagation for 1 time step.",
+    "returns": "A tuple of Tensor objects (r, u, c, h).",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: float32.",
+      "h_prev": "A Tensor. Must have the same type as x.",
+      "w_ru": "A Tensor. Must have the same type as x.",
+      "w_c": "A Tensor. Must have the same type as x.",
+      "b_ru": "A Tensor. Must have the same type as x.",
+      "b_c": "A Tensor. Must have the same type as x.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GRUBlockCell) or 'raw_ops.GRUBlockCell(x, h_prev, w_ru, w_c, b_ru, b_c, name=None)\\nComputes the GRU cell forward propagation for 1 time step.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GRUBlockCellGrad": {
+    "signature": "raw_ops.GRUBlockCellGrad(x, h_prev, w_ru, w_c, b_ru, b_c, r, u, c, d_h, name=None)",
+    "description": "Computes the GRU cell back-propagation for 1 time step.",
+    "returns": "A tuple of Tensor objects (d_x, d_h_prev, d_c_bar, d_r_bar_u_bar).",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: float32.",
+      "h_prev": "A Tensor. Must have the same type as x.",
+      "w_ru": "A Tensor. Must have the same type as x.",
+      "w_c": "A Tensor. Must have the same type as x.",
+      "b_ru": "A Tensor. Must have the same type as x.",
+      "b_c": "A Tensor. Must have the same type as x.",
+      "r": "A Tensor. Must have the same type as x.",
+      "u": "A Tensor. Must have the same type as x.",
+      "c": "A Tensor. Must have the same type as x.",
+      "d_h": "A Tensor. Must have the same type as x.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GRUBlockCellGrad) or 'raw_ops.GRUBlockCellGrad(x, h_prev, w_ru, w_c, b_ru, b_c, r, u, c, d_h, name=None)\\nComputes the GRU cell back-propagation for 1 time step.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Gather": {
+    "signature": "raw_ops.Gather(params, indices, validate_indices=True, name=None)",
+    "description": "Gather slices from params according to indices.",
+    "returns": "A Tensor. Has the same type as params.",
+    "parameters": {
+      "params": "A Tensor.",
+      "indices": "A Tensor. Must be one of the following types: int32, int64.",
+      "validate_indices": "An optional bool. Defaults to True.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Gather) or 'raw_ops.Gather(params, indices, validate_indices=True, name=None)\\nGather slices from params according to indices.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GatherNd": {
+    "signature": "raw_ops.GatherNd(params, indices, bad_indices_policy='', name=None)",
+    "description": "Gather slices from params into a Tensor with shape specified by indices.",
+    "returns": "A Tensor. Has the same type as params.",
+    "parameters": {
+      "params": "A Tensor. The tensor from which to gather values.",
+      "indices": "A Tensor. Must be one of the following types: int16, int32, int64. Index tensor.",
+      "bad_indices_policy": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.GatherNd(params=x, indices=[[0, 1]]))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.GatherNd(params=x, indices=[[0, 1]]))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.GatherV2": {
+    "signature": "raw_ops.GatherV2(params, indices, axis, batch_dims=0, name=None)",
+    "description": "Gather slices from params axis axis according to indices.",
+    "returns": "A Tensor. Has the same type as params.",
+    "parameters": {
+      "params": "A Tensor. The tensor from which to gather values. Must be at least rank axis + 1.",
+      "indices": "A Tensor. Must be one of the following types: int16, int32, int64. Index tensor. Must be in range [0, params.shape[axis]).",
+      "axis": "A Tensor. Must be one of the following types: int32, int64. The axis in params to gather indices from. Defaults to the first dimension. Supports negative indexes.",
+      "batch_dims": "An optional int. Defaults to 0.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.GatherV2(params=x, indices=[0], axis=0))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.GatherV2(params=x, indices=[0], axis=0))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.GenerateBoundingBoxProposals": {
+    "signature": "raw_ops.GenerateBoundingBoxProposals(scores, bbox_deltas, image_info, anchors, nms_threshold, pre_nms_topn, min_size, post_nms_topn=300, name=None)",
+    "description": "This op produces Region of Interests from given bounding boxes(bbox_deltas) encoded wrt anchors according to eq.2 in arXiv:1506.01497",
+    "returns": "A tuple of Tensor objects (rois, roi_probabilities).",
+    "parameters": {
+      "scores": "A Tensor of type float32. A 4-D float tensor of shape [num_images, height, width, num_achors] containing scores of the boxes for given anchors, can be unsorted.",
+      "bbox_deltas": "A Tensor of type float32.",
+      "image_info": "A Tensor of type float32. A 2-D float tensor of shape [num_images, 5] containing image information Height, Width, Scale.",
+      "anchors": "A Tensor of type float32. A 2-D float tensor of shape [num_anchors, 4] describing the anchor boxes. Boxes are formatted in the form [y1, x1, y2, x2].",
+      "nms_threshold": "A Tensor of type float32. A scalar float tensor for non-maximal-suppression threshold.",
+      "pre_nms_topn": "A Tensor of type int32. A scalar int tensor for the number of top scoring boxes to be used as input.",
+      "min_size": "A Tensor of type float32. A scalar float tensor. Any box that has a smaller size than min_size will be discarded.",
+      "post_nms_topn": "An optional int. Defaults to 300. An integer. Maximum number of rois in the output.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GenerateBoundingBoxProposals) or 'raw_ops.GenerateBoundingBoxProposals(scores, bbox_deltas, image_info, anchors, nms_threshold, pre_nms_topn, min_size, post_nms_topn=300, name=None)\\nThis op produces Region of Interests from given bounding boxes(bbox_deltas) encoded wrt anchors according to eq.2 in arXiv:1506.01497')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GenerateVocabRemapping": {
+    "signature": "raw_ops.GenerateVocabRemapping(new_vocab_file, old_vocab_file, new_vocab_offset, num_new_vocab, old_vocab_size=-1, name=None)",
+    "description": "Given a path to new and old vocabulary files, returns a remapping Tensor of",
+    "returns": "A tuple of Tensor objects (remapping, num_present).",
+    "parameters": {
+      "new_vocab_file": "A Tensor of type string. Path to the new vocab file.",
+      "old_vocab_file": "A Tensor of type string. Path to the old vocab file.",
+      "new_vocab_offset": "An int that is >= 0. How many entries into the new vocab file to start reading.",
+      "num_new_vocab": "An int that is >= 0. Number of entries in the new vocab file to remap.",
+      "old_vocab_size": "An optional int that is >= -1. Defaults to -1. Number of entries in the old vocab file to consider. If -1, use the entire old vocabulary.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GenerateVocabRemapping) or 'raw_ops.GenerateVocabRemapping(new_vocab_file, old_vocab_file, new_vocab_offset, num_new_vocab, old_vocab_size=-1, name=None)\\nGiven a path to new and old vocabulary files, returns a remapping Tensor of')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GeneratorDataset": {
+    "signature": "raw_ops.GeneratorDataset(init_func_other_args, next_func_other_args, finalize_func_other_args, init_func, next_func, finalize_func, output_types, output_shapes, metadata='', name=None)",
+    "description": "Creates a dataset that invokes a function to generate elements.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "init_func_other_args": "A list of Tensor objects.",
+      "next_func_other_args": "A list of Tensor objects.",
+      "finalize_func_other_args": "A list of Tensor objects.",
+      "init_func": "A function decorated with @Defun.",
+      "next_func": "A function decorated with @Defun.",
+      "finalize_func": "A function decorated with @Defun.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "metadata": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GeneratorDataset) or \"raw_ops.GeneratorDataset(init_func_other_args, next_func_other_args, finalize_func_other_args, init_func, next_func, finalize_func, output_types, output_shapes, metadata='', name=None)\\nCreates a dataset that invokes a function to generate elements.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GetElementAtIndex": {
+    "signature": "raw_ops.GetElementAtIndex(dataset, index, output_types, output_shapes, name=None)",
+    "description": "Gets the element at the specified index in a dataset.",
+    "returns": "A list of Tensor objects of type output_types.",
+    "parameters": {
+      "dataset": "A Tensor of type variant.",
+      "index": "A Tensor of type int64.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GetElementAtIndex) or 'raw_ops.GetElementAtIndex(dataset, index, output_types, output_shapes, name=None)\\nGets the element at the specified index in a dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GetMinibatchSplitsWithPhysicalReplica": {
+    "signature": "raw_ops.GetMinibatchSplitsWithPhysicalReplica(program_key, row_ids, col_ids, gains, sample_count, num_replica, table_vocab_size, feature_width, num_sc_per_chip, table_name, mini_batch_splits, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "Depends on input",
+    "parameters": {
+      "program_key": "A Tensor of type string.",
+      "row_ids": "A Tensor of type int32.",
+      "col_ids": "A Tensor of type int32.",
+      "gains": "A Tensor of type float32.",
+      "sample_count": "An int that is >= 1.",
+      "num_replica": "An int that is >= 1.",
+      "table_vocab_size": "An int that is >= 1.",
+      "feature_width": "An int that is >= 1.",
+      "num_sc_per_chip": "An int that is >= 1.",
+      "table_name": "A string.",
+      "mini_batch_splits": "A string.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GetMinibatchSplitsWithPhysicalReplica) or 'raw_ops.GetMinibatchSplitsWithPhysicalReplica(program_key, row_ids, col_ids, gains, sample_count, num_replica, table_vocab_size, feature_width, num_sc_per_chip, table_name, mini_batch_splits, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GetMinibatchesInCsrWithPhysicalReplica": {
+    "signature": "raw_ops.GetMinibatchesInCsrWithPhysicalReplica(program_key, row_ids, col_ids, gains, splits, id_counts, sample_count, num_replica, max_minibatches_per_sc, max_ids_per_chip_per_sample, table_vocab_size, feature_width, num_sc_per_chip, table_name, mini_batch_in_csr, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "Depends on input",
+    "parameters": {
+      "program_key": "A Tensor of type string.",
+      "row_ids": "A Tensor of type int32.",
+      "col_ids": "A Tensor of type int32.",
+      "gains": "A Tensor of type float32.",
+      "splits": "A Tensor of type int64.",
+      "id_counts": "A Tensor of type int32.",
+      "sample_count": "An int that is >= 1.",
+      "num_replica": "An int that is >= 1.",
+      "max_minibatches_per_sc": "An int that is >= 1.",
+      "max_ids_per_chip_per_sample": "An int that is >= 1.",
+      "table_vocab_size": "An int that is >= 1.",
+      "feature_width": "An int that is >= 1.",
+      "num_sc_per_chip": "An int that is >= 1.",
+      "table_name": "A string.",
+      "mini_batch_in_csr": "A string.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GetMinibatchesInCsrWithPhysicalReplica) or 'raw_ops.GetMinibatchesInCsrWithPhysicalReplica(program_key, row_ids, col_ids, gains, splits, id_counts, sample_count, num_replica, max_minibatches_per_sc, max_ids_per_chip_per_sample, table_vocab_size, feature_width, num_sc_per_chip, table_name, mini_batch_in_csr, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GetOptions": {
+    "signature": "raw_ops.GetOptions(input_dataset, name=None)",
+    "description": "Returns the tf.data.Options attached to input_dataset.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the input dataset.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GetOptions) or 'raw_ops.GetOptions(input_dataset, name=None)\\nReturns the tf.data.Options attached to input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GetSessionHandle": {
+    "signature": "raw_ops.GetSessionHandle(value, name=None)",
+    "description": "Store the input tensor in the state of the current session.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "value": "A Tensor. The tensor to be stored.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GetSessionHandle) or 'raw_ops.GetSessionHandle(value, name=None)\\nStore the input tensor in the state of the current session.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GetSessionHandleV2": {
+    "signature": "raw_ops.GetSessionHandleV2(value, name=None)",
+    "description": "Store the input tensor in the state of the current session.",
+    "returns": "A Tensor of type resource.",
+    "parameters": {
+      "value": "A Tensor. The tensor to be stored.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GetSessionHandleV2) or 'raw_ops.GetSessionHandleV2(value, name=None)\\nStore the input tensor in the state of the current session.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GetSessionTensor": {
+    "signature": "raw_ops.GetSessionTensor(handle, dtype, name=None)",
+    "description": "Get the value of the tensor specified by its handle.",
+    "returns": "A Tensor of type dtype.",
+    "parameters": {
+      "handle": "A Tensor of type string. The handle for a tensor stored in the session state.",
+      "dtype": "A tf.DType. The type of the output value.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GetSessionTensor) or 'raw_ops.GetSessionTensor(handle, dtype, name=None)\\nGet the value of the tensor specified by its handle.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GetStatsFromListOfSparseCoreCooTensors": {
+    "signature": "raw_ops.GetStatsFromListOfSparseCoreCooTensors(row_ids_list, col_ids_list, gains_list, sample_count_list, col_offset_list, num_replica, table_vocab_size, feature_width, num_sc_per_chip, table_name, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A tuple of Tensor objects (max_ids_per_sparse_core, max_unique_ids_per_sparse_core).",
+    "parameters": {
+      "row_ids_list": "A list of at least 1 Tensor objects with type int32.",
+      "col_ids_list": "A list with the same length as row_ids_list of Tensor objects with type int32.",
+      "gains_list": "A list with the same length as row_ids_list of Tensor objects with type float32.",
+      "sample_count_list": "A list of ints.",
+      "col_offset_list": "A list of ints.",
+      "num_replica": "An int that is >= 1.",
+      "table_vocab_size": "An int that is >= 1.",
+      "feature_width": "An int that is >= 1.",
+      "num_sc_per_chip": "An int that is >= 1.",
+      "table_name": "A string.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GetStatsFromListOfSparseCoreCooTensors) or 'raw_ops.GetStatsFromListOfSparseCoreCooTensors(row_ids_list, col_ids_list, gains_list, sample_count_list, col_offset_list, num_replica, table_vocab_size, feature_width, num_sc_per_chip, table_name, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GlobalIterId": {
+    "signature": "raw_ops.GlobalIterId(name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type int64.",
+    "parameters": {
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GlobalIterId) or 'raw_ops.GlobalIterId(name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GlobalShuffleDataset": {
+    "signature": "raw_ops.GlobalShuffleDataset(input_dataset, seed, seed2, seed_generator, output_types, output_shapes, reshuffle_each_iteration=True, metadata='', name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "seed": "A Tensor of type int64.",
+      "seed2": "A Tensor of type int64.",
+      "seed_generator": "A Tensor of type resource.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "reshuffle_each_iteration": "An optional bool. Defaults to True.",
+      "metadata": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GlobalShuffleDataset) or \"raw_ops.GlobalShuffleDataset(input_dataset, seed, seed2, seed_generator, output_types, output_shapes, reshuffle_each_iteration=True, metadata='', name=None)\\nTODO: add doc.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Greater": {
+    "signature": "raw_ops.Greater(x, y, name=None)",
+    "description": "Returns the truth value of (x > y) element-wise.",
+    "returns": "A Tensor of type bool.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64.",
+      "y": "A Tensor. Must have the same type as x.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Greater(x=x, y=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Greater(x=x, y=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.GreaterEqual": {
+    "signature": "raw_ops.GreaterEqual(x, y, name=None)",
+    "description": "Returns the truth value of (x >= y) element-wise.",
+    "returns": "A Tensor of type bool.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64.",
+      "y": "A Tensor. Must have the same type as x.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.GreaterEqual(x=x, y=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.GreaterEqual(x=x, y=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.GroupByReducerDataset": {
+    "signature": "raw_ops.GroupByReducerDataset(input_dataset, key_func_other_arguments, init_func_other_arguments, reduce_func_other_arguments, finalize_func_other_arguments, key_func, init_func, reduce_func, finalize_func, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that computes a group-by on input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the input dataset.",
+      "key_func_other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for key_func.",
+      "init_func_other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for init_func.",
+      "reduce_func_other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for reduce_func.",
+      "finalize_func_other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for finalize_func.",
+      "key_func": "A function decorated with @Defun. A function mapping an element of input_dataset, concatenated with key_func_other_arguments to a scalar value of type DT_INT64.",
+      "init_func": "A function decorated with @Defun. A function mapping a key of type DT_INT64, concatenated with init_func_other_arguments to the initial reducer state.",
+      "reduce_func": "A function decorated with @Defun. A function mapping the current reducer state and an element of input_dataset, concatenated with reduce_func_other_arguments to a new reducer state.",
+      "finalize_func": "A function decorated with @Defun. A function mapping the final reducer state to an output element.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GroupByReducerDataset) or 'raw_ops.GroupByReducerDataset(input_dataset, key_func_other_arguments, init_func_other_arguments, reduce_func_other_arguments, finalize_func_other_arguments, key_func, init_func, reduce_func, finalize_func, output_types, output_shapes, name=None)\\nCreates a dataset that computes a group-by on input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GroupByWindowDataset": {
+    "signature": "raw_ops.GroupByWindowDataset(input_dataset, key_func_other_arguments, reduce_func_other_arguments, window_size_func_other_arguments, key_func, reduce_func, window_size_func, output_types, output_shapes, metadata='', name=None)",
+    "description": "Creates a dataset that computes a windowed group-by on input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "key_func_other_arguments": "A list of Tensor objects.",
+      "reduce_func_other_arguments": "A list of Tensor objects.",
+      "window_size_func_other_arguments": "A list of Tensor objects.",
+      "key_func": "A function decorated with @Defun. A function mapping an element of input_dataset, concatenated with key_func_other_arguments to a scalar value of type DT_INT64.",
+      "reduce_func": "A function decorated with @Defun.",
+      "window_size_func": "A function decorated with @Defun.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "metadata": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GroupByWindowDataset) or \"raw_ops.GroupByWindowDataset(input_dataset, key_func_other_arguments, reduce_func_other_arguments, window_size_func_other_arguments, key_func, reduce_func, window_size_func, output_types, output_shapes, metadata='', name=None)\\nCreates a dataset that computes a windowed group-by on input_dataset.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.GuaranteeConst": {
+    "signature": "raw_ops.GuaranteeConst(input, name=None)",
+    "description": "Gives a guarantee to the TF runtime that the input tensor is a constant.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.GuaranteeConst) or 'raw_ops.GuaranteeConst(input, name=None)\\nGives a guarantee to the TF runtime that the input tensor is a constant.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

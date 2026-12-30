@@ -1,0 +1,556 @@
+{
+  "desaturate": {
+    "signature": "desaturate(color, prop)",
+    "description": "Decrease the saturation channel of a color by some percent.",
+    "returns": "RGB tuple",
+    "parameters": {
+      "color": "hex, rgb-tuple, or html color name",
+      "prop": "saturation channel of color will be multiplied by this value"
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.desaturate(\"coral\", 0.5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.desaturate({{color}}, 0.5))",
+      "inputs": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "select",
+          "default": "coral",
+          "options": [
+            "coral",
+            "teal",
+            "navy"
+          ]
+        }
+      ]
+    }
+  },
+  "saturate": {
+    "signature": "saturate(color)",
+    "description": "Return a fully saturated color with the same hue.",
+    "returns": "RGB tuple",
+    "parameters": {
+      "color": "hex, rgb-tuple, or html color name"
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.saturate(\"coral\"))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.saturate({{color}}))",
+      "inputs": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "select",
+          "default": "coral",
+          "options": [
+            "coral",
+            "teal",
+            "navy"
+          ]
+        }
+      ]
+    }
+  },
+  "set_hls_values": {
+    "signature": "set_hls_values(color, h=None, l=None, s=None)",
+    "description": "Independently manipulate the h, l, or s channels of a color.",
+    "returns": "RGB tuple",
+    "parameters": {
+      "color": "hex, rgb-tuple, or html color name",
+      "h": "new values for each channel in hls space",
+      "l": "new values for each channel in hls space",
+      "s": "new values for each channel in hls space"
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.set_hls_values(\"blue\", l=0.5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.set_hls_values(\"blue\", l=0.{{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "color_palette": {
+    "signature": "color_palette(palette=None, n_colors=None, desat=None, as_cmap=False)",
+    "description": "Return a list of colors or continuous colormap defining a palette.",
+    "returns": "list of RGB tuples or matplotlib.colors.ListedColormap",
+    "parameters": {
+      "palette": "Name of palette or None to return current palette. If a sequence, input colors are used but possibly cycled and desaturated.",
+      "n_colors": "Number of colors in the palette.",
+      "desat": "Proportion to desaturate each color by.",
+      "as_cmap": "If True, return a matplotlib.colors.ListedColormap."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.color_palette(\"deep\", 5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.color_palette({{palette}}, 5))",
+      "inputs": [
+        {
+          "name": "palette",
+          "label": "Palette",
+          "type": "select",
+          "default": "deep",
+          "options": [
+            "deep",
+            "muted",
+            "bright",
+            "pastel"
+          ]
+        }
+      ]
+    }
+  },
+  "hls_palette": {
+    "signature": "hls_palette(n_colors=6, h=0.01, l=0.6, s=0.65, as_cmap=False)",
+    "description": "Return hues with constant lightness and saturation in the HLS system.",
+    "returns": "palette list of RGB tuples or matplotlib.colors.ListedColormap",
+    "parameters": {
+      "n_colors": "Number of colors in the palette.",
+      "h": "The value of the first hue.",
+      "l": "The lightness value.",
+      "s": "The saturation intensity.",
+      "as_cmap": "If True, return a matplotlib colormap object."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.hls_palette(5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.hls_palette({{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "husl_palette": {
+    "signature": "husl_palette(n_colors=6, h=0.01, s=0.9, l=0.65, as_cmap=False)",
+    "description": "Return hues with constant lightness and saturation in the HUSL system.",
+    "returns": "palette list of RGB tuples or matplotlib.colors.ListedColormap",
+    "parameters": {
+      "n_colors": "Number of colors in the palette.",
+      "h": "The value of the first hue.",
+      "s": "The saturation intensity.",
+      "l": "The lightness value.",
+      "as_cmap": "If True, return a matplotlib colormap object."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.husl_palette(5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.husl_palette({{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "mpl_palette": {
+    "signature": "mpl_palette(name, n_colors=6, as_cmap=False)",
+    "description": "Return a palette or colormap from the matplotlib registry.",
+    "returns": "list of RGB tuples or matplotlib.colors.ListedColormap",
+    "parameters": {
+      "name": "Name of the palette. This should be a named matplotlib colormap.",
+      "n_colors": "Number of discrete colors in the palette.",
+      "as_cmap": "If True, return a matplotlib.colors.ListedColormap."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.mpl_palette(\"viridis\", 5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.mpl_palette(\"viridis\", {{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "dark_palette": {
+    "signature": "dark_palette(color, n_colors=6, reverse=False, as_cmap=False, input='rgb')",
+    "description": "Make a sequential palette that blends from dark to color.",
+    "returns": "palette list of RGB tuples or matplotlib.colors.ListedColormap",
+    "parameters": {
+      "color": "hex, rgb-tuple, or html color name",
+      "n_colors": "number of colors in the palette",
+      "reverse": "if True, reverse the direction of the blend",
+      "as_cmap": "If True, return a matplotlib.colors.ListedColormap.",
+      "input": "Color space to interpret the input color. The first three options apply to tuple inputs and the latter applies to string inputs."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.dark_palette(\"navy\", 5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.dark_palette(\"navy\", {{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "light_palette": {
+    "signature": "light_palette(color, n_colors=6, reverse=False, as_cmap=False, input='rgb')",
+    "description": "Make a sequential palette that blends from light to color.",
+    "returns": "palette list of RGB tuples or matplotlib.colors.ListedColormap",
+    "parameters": {
+      "color": "hex code, html color name, or tuple in input space.",
+      "n_colors": "number of colors in the palette",
+      "reverse": "if True, reverse the direction of the blend",
+      "as_cmap": "If True, return a matplotlib.colors.ListedColormap.",
+      "input": "Color space to interpret the input color. The first three options apply to tuple inputs and the latter applies to string inputs."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.light_palette(\"teal\", 5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.light_palette(\"teal\", {{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "diverging_palette": {
+    "signature": "diverging_palette(h_neg, h_pos, s=75, l=50, sep=1, n=6, center='light', as_cmap=False)",
+    "description": "Make a diverging palette between two HUSL colors.",
+    "returns": "palette list of RGB tuples or matplotlib.colors.ListedColormap",
+    "parameters": {
+      "h_neg": "Anchor hues for negative and positive extents of the map.",
+      "h_pos": "Anchor hues for negative and positive extents of the map.",
+      "s": "Anchor saturation for both extents of the map.",
+      "l": "Anchor lightness for both extents of the map.",
+      "sep": "Size of the intermediate region.",
+      "n": "Number of colors in the palette (if not returning a cmap)",
+      "center": "Whether the center of the palette is light or dark",
+      "as_cmap": "If True, return a matplotlib.colors.ListedColormap."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.diverging_palette(220, 20, n=5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.diverging_palette(220, 20, n={{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "blend_palette": {
+    "signature": "blend_palette(colors, n_colors=6, as_cmap=False, input='rgb')",
+    "description": "Make a palette that blends between a list of colors.",
+    "returns": "palette list of RGB tuples or matplotlib.colors.ListedColormap",
+    "parameters": {
+      "colors": "hex code, html color name, or tuple in input space.",
+      "n_colors": "Number of colors in the palette.",
+      "as_cmap": "If True, return a matplotlib.colors.ListedColormap.",
+      "input": "Color space to interpret the input color. The first three options apply to tuple inputs and the latter applies to string inputs."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.blend_palette([\"navy\", \"gold\"], 5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.blend_palette([\"navy\", \"gold\"], {{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "xkcd_palette": {
+    "signature": "xkcd_palette(colors)",
+    "description": "Make a palette with color names from the xkcd color survey.",
+    "returns": "palette A list of colors as RGB tuples.",
+    "parameters": {
+      "colors": "List of keys in the seaborn.xkcd_rgb dictionary."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.xkcd_palette([\"sky blue\", \"grass green\"]))"
+  },
+  "crayon_palette": {
+    "signature": "crayon_palette(colors)",
+    "description": "Make a palette with color names from Crayola crayons.",
+    "returns": "palette A list of colors as RGB tuples.",
+    "parameters": {
+      "colors": "List of keys in the seaborn.crayons dictionary."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.crayon_palette([\"Blue\", \"Red\"]))"
+  },
+  "cubehelix_palette": {
+    "signature": "cubehelix_palette(n_colors=6, start=0, rot=0.4, gamma=1.0, hue=0.8, light=0.85, dark=0.15, reverse=False, as_cmap=False)",
+    "description": "Make a sequential palette from the cubehelix system.",
+    "returns": "palette list of RGB tuples or matplotlib.colors.ListedColormap",
+    "parameters": {
+      "n_colors": "Number of colors in the palette.",
+      "start": "The hue value at the start of the helix.",
+      "rot": "Rotations around the hue wheel over the range of the palette.",
+      "gamma": "Nonlinearity to emphasize dark (gamma < 1) or light (gamma > 1) colors.",
+      "hue": "Saturation of the colors.",
+      "light": "Intensity of the lightest color in the palette.",
+      "dark": "Intensity of the darkest color in the palette.",
+      "reverse": "If True, the palette will go from dark to light.",
+      "as_cmap": "If True, return a matplotlib.colors.ListedColormap."
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.cubehelix_palette(5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.cubehelix_palette({{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "palplot": {
+    "signature": "palplot(pal, size=1)",
+    "description": "Plot the values in a color palette as a horizontal array.",
+    "returns": "None",
+    "parameters": {
+      "pal": "colors, i.e. as returned by seaborn.color_palette()",
+      "size": "scaling factor for size of plot"
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.palplot(sns.color_palette(\"deep\", 5)))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.palplot(sns.color_palette({{palette}}, 5)))",
+      "inputs": [
+        {
+          "name": "palette",
+          "label": "Palette",
+          "type": "select",
+          "default": "deep",
+          "options": [
+            "deep",
+            "muted",
+            "bright",
+            "pastel"
+          ]
+        }
+      ]
+    }
+  },
+  "choose_colorbrewer_palette": {
+    "signature": "choose_colorbrewer_palette(data_type, as_cmap=False)",
+    "description": "Select a palette from the ColorBrewer set.",
+    "returns": "pal or cmap : list of colors or matplotlib colormap Object that can be passed to plotting functions.",
+    "parameters": {
+      "data_type": "This describes the kind of data you want to visualize.",
+      "as_cmap": "If True, the return value is a matplotlib colormap rather than a list of discrete colors."
+    },
+    "note": "Interactive palette selectors require notebook widgets.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.choose_colorbrewer_palette) or inspect.signature(sns.choose_colorbrewer_palette))",
+    "inspection": true
+  },
+  "choose_cubehelix_palette": {
+    "signature": "choose_cubehelix_palette(as_cmap=False)",
+    "description": "Launch an interactive widget to create a sequential cubehelix palette.",
+    "returns": "pal or cmap : list of colors or matplotlib colormap Object that can be passed to plotting functions.",
+    "parameters": {
+      "as_cmap": "If True, the return value is a matplotlib colormap rather than a list of discrete colors."
+    },
+    "note": "Interactive palette selectors require notebook widgets.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.choose_cubehelix_palette) or inspect.signature(sns.choose_cubehelix_palette))",
+    "inspection": true
+  },
+  "choose_dark_palette": {
+    "signature": "choose_dark_palette(input='husl', as_cmap=False)",
+    "description": "Launch an interactive widget to create a dark sequential palette.",
+    "returns": "pal or cmap : list of colors or matplotlib colormap Object that can be passed to plotting functions.",
+    "parameters": {
+      "input": "Color space for defining the seed value. Note that the default is different than the default input for dark_palette.",
+      "as_cmap": "If True, the return value is a matplotlib colormap rather than a list of discrete colors."
+    },
+    "note": "Interactive palette selectors require notebook widgets.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.choose_dark_palette) or inspect.signature(sns.choose_dark_palette))",
+    "inspection": true
+  },
+  "choose_light_palette": {
+    "signature": "choose_light_palette(input='husl', as_cmap=False)",
+    "description": "Launch an interactive widget to create a light sequential palette.",
+    "returns": "pal or cmap : list of colors or matplotlib colormap Object that can be passed to plotting functions.",
+    "parameters": {
+      "input": "Color space for defining the seed value. Note that the default is different than the default input for light_palette.",
+      "as_cmap": "If True, the return value is a matplotlib colormap rather than a list of discrete colors."
+    },
+    "note": "Interactive palette selectors require notebook widgets.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.choose_light_palette) or inspect.signature(sns.choose_light_palette))",
+    "inspection": true
+  },
+  "choose_diverging_palette": {
+    "signature": "choose_diverging_palette(as_cmap=False)",
+    "description": "Launch an interactive widget to choose a diverging color palette.",
+    "returns": "pal or cmap : list of colors or matplotlib colormap Object that can be passed to plotting functions.",
+    "parameters": {
+      "as_cmap": "If True, the return value is a matplotlib colormap rather than a list of discrete colors."
+    },
+    "note": "Interactive palette selectors require notebook widgets.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.choose_diverging_palette) or inspect.signature(sns.choose_diverging_palette))",
+    "inspection": true
+  },
+  "utils.desaturate": {
+    "signature": "utils.desaturate(color, prop)",
+    "description": "Decrease the saturation channel of a color by some percent.",
+    "returns": "RGB tuple",
+    "parameters": {
+      "color": "hex, rgb-tuple, or html color name",
+      "prop": "saturation channel of color will be multiplied by this value"
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.utils.desaturate(\"coral\", 0.5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.utils.desaturate({{color}}, 0.5))",
+      "inputs": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "select",
+          "default": "coral",
+          "options": [
+            "coral",
+            "teal",
+            "navy"
+          ]
+        }
+      ]
+    }
+  },
+  "utils.saturate": {
+    "signature": "utils.saturate(color)",
+    "description": "Return a fully saturated color with the same hue.",
+    "returns": "RGB tuple",
+    "parameters": {
+      "color": "hex, rgb-tuple, or html color name"
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.utils.saturate(\"coral\"))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.utils.saturate({{color}}))",
+      "inputs": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "select",
+          "default": "coral",
+          "options": [
+            "coral",
+            "teal",
+            "navy"
+          ]
+        }
+      ]
+    }
+  },
+  "utils.set_hls_values": {
+    "signature": "utils.set_hls_values(color, h=None, l=None, s=None)",
+    "description": "Independently manipulate the h, l, or s channels of a color.",
+    "returns": "RGB tuple",
+    "parameters": {
+      "color": "hex, rgb-tuple, or html color name",
+      "h": "new values for each channel in hls space",
+      "l": "new values for each channel in hls space",
+      "s": "new values for each channel in hls space"
+    },
+    "note": "Use a qualitative palette for categories and a sequential gradient for ordered values.",
+    "example": "import seaborn as sns\nprint(sns.utils.set_hls_values(\"blue\", l=0.5))",
+    "playground": {
+      "template": "import seaborn as sns\nprint(sns.utils.set_hls_values(\"blue\", l=0.{{colors}}))",
+      "inputs": [
+        {
+          "name": "colors",
+          "label": "Number of colors",
+          "type": "select",
+          "default": 5,
+          "options": [
+            3,
+            5,
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  }
+}

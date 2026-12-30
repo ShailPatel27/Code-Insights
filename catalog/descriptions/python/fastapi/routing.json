@@ -1,0 +1,417 @@
+{
+  "routing.APIRoute": {
+    "signature": "APIRoute(path, endpoint, *, response_model=..., status_code=None, tags=None, dependencies=None, summary=None, description=None, response_description='Successful Response', responses=None, deprecated=None, name=None, methods=None, operation_id=None, response_model_include=None, response_model_exclude=None, response_model_by_alias=True, response_model_exclude_unset=False, response_model_exclude_defaults=False, response_model_exclude_none=False, include_in_schema=True, response_class=..., dependency_overrides_provider=None, callbacks=None, openapi_extra=None, generate_unique_id_function=..., strict_content_type=...)",
+    "description": "Defines the apiroute type for fastapi.routing.",
+    "returns": "APIRoute",
+    "parameters": {
+      "path": "URL path or route pattern.",
+      "endpoint": "Callable or endpoint class that handles a match.",
+      "response_model": "Response model (Any).",
+      "status_code": "Numeric HTTP response status.",
+      "tags": "Tags (list[str | enum.Enum] | None).",
+      "dependencies": "Dependencies (collections.abc.Sequence[fastapi.params.Depends] | None).",
+      "summary": "Summary (str | None).",
+      "description": "Description (str | None).",
+      "response_description": "Response description (str).",
+      "responses": "Responses (dict[int | str, dict[str, Any]] | None).",
+      "deprecated": "Deprecated (bool | None).",
+      "name": "Name for reverse URL lookups.",
+      "methods": "HTTP verbs accepted by this route.",
+      "operation_id": "Operation id (str | None).",
+      "response_model_include": "Response model include (set[int] | set[str] | collections.abc.Mapping[int, Union[ForwardRef('IncEx'), bool]] | collections.abc.Mapping[str, Union[ForwardRef('IncEx'), bool]] | None).",
+      "response_model_exclude": "Response model exclude (set[int] | set[str] | collections.abc.Mapping[int, Union[ForwardRef('IncEx'), bool]] | collections.abc.Mapping[str, Union[ForwardRef('IncEx'), bool]] | None).",
+      "response_model_by_alias": "Response model by alias (bool).",
+      "response_model_exclude_unset": "Response model exclude unset (bool).",
+      "response_model_exclude_defaults": "Response model exclude defaults (bool).",
+      "response_model_exclude_none": "Response model exclude none (bool).",
+      "include_in_schema": "Include in schema (bool).",
+      "response_class": "Response class (type[Response] | fastapi.datastructures.DefaultPlaceholder).",
+      "dependency_overrides_provider": "Dependency overrides provider (Any | None).",
+      "callbacks": "Callbacks (list[BaseRoute] | None).",
+      "openapi_extra": "Openapi extra (dict[str, Any] | None).",
+      "generate_unique_id_function": "Generate unique id function (collections.abc.Callable[['APIRoute'], str] | fastapi.datastructures.DefaultPlaceholder).",
+      "strict_content_type": "Strict content type (bool | fastapi.datastructures.DefaultPlaceholder)."
+    },
+    "resultType": "fastapi.routing.APIRoute",
+    "note": "This preview reads the installed documentation without invoking APIRoute.",
+    "example": "from fastapi.routing import APIRoute\nprint(getattr(APIRoute, \"__doc__\", None) or \"APIRoute\")",
+    "inspection": true
+  },
+  "routing.APIRoute.get_route_handler": {
+    "signature": "APIRoute.get_route_handler()",
+    "description": "Get route handler for APIRoute.",
+    "returns": "collections.abc.Callable[[Request], collections.abc.Coroutine[Any, Any, Response]]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking get_route_handler.",
+    "example": "from fastapi.routing import APIRoute\nprint(getattr(APIRoute.get_route_handler, \"__doc__\", None) or \"APIRoute.get_route_handler\")",
+    "inspection": true
+  },
+  "routing.APIRoute.handle": {
+    "signature": "APIRoute.handle(scope, receive, send)",
+    "description": "Handle for APIRoute.",
+    "returns": "None",
+    "parameters": {
+      "scope": "ASGI connection metadata, including protocol and path.",
+      "receive": "Async callable that reads the next ASGI event.",
+      "send": "Async callable that sends an ASGI event."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from fastapi.routing import APIRoute\nprint(getattr(APIRoute.handle, \"__doc__\", None) or \"APIRoute.handle\")",
+    "inspection": true
+  },
+  "routing.APIRoute.matches": {
+    "signature": "APIRoute.matches(scope)",
+    "description": "Matches for APIRoute.",
+    "returns": "tuple[Match, collections.abc.MutableMapping[str, Any]]",
+    "parameters": {
+      "scope": "ASGI connection metadata, including protocol and path."
+    },
+    "note": "This preview reads the installed documentation without invoking matches.",
+    "example": "from fastapi.routing import APIRoute\nprint(getattr(APIRoute.matches, \"__doc__\", None) or \"APIRoute.matches\")",
+    "inspection": true
+  },
+  "routing.APIRoute.url_path_for": {
+    "signature": "APIRoute.url_path_for(name, **path_params)",
+    "description": "Url path for for APIRoute.",
+    "returns": "URLPath",
+    "parameters": {
+      "name": "Name for reverse URL lookups.",
+      "path_params": "Values for named segments in the route."
+    },
+    "note": "This preview reads the installed documentation without invoking url_path_for.",
+    "example": "from fastapi.routing import APIRoute\nprint(getattr(APIRoute.url_path_for, \"__doc__\", None) or \"APIRoute.url_path_for\")",
+    "inspection": true
+  },
+  "routing.APIRouter": {
+    "signature": "APIRouter(*, prefix='', tags=None, dependencies=None, default_response_class=..., responses=None, callbacks=None, routes=None, redirect_slashes=True, default=None, dependency_overrides_provider=None, route_class=..., on_startup=None, on_shutdown=None, lifespan=None, deprecated=None, include_in_schema=True, generate_unique_id_function=..., strict_content_type=...)",
+    "description": "APIRouter class, used to group *path operations*, for example to structure an app in multiple files. It would then be included in the FastAPI app, or in another APIRouter (ultimately included in the app).",
+    "returns": "APIRouter",
+    "parameters": {
+      "prefix": "An optional path prefix for the router.",
+      "tags": "A list of tags to be applied to all the *path operations* in this router.",
+      "dependencies": "A list of dependencies (using Depends()) to be applied to all the *path operations* in this router.",
+      "default_response_class": "The default response class to be used.",
+      "responses": "Additional responses to be shown in OpenAPI.",
+      "callbacks": "OpenAPI callbacks that should apply to all *path operations* in this router.",
+      "routes": "Note: you probably shouldn't use this parameter, it is inherited from Starlette and supported for compatibility.",
+      "redirect_slashes": "Whether to detect and redirect slashes in URLs when the client doesn't use the same format.",
+      "default": "Default function handler for this router. Used to handle 404 Not Found errors.",
+      "dependency_overrides_provider": "Only used internally by FastAPI to handle dependency overrides.",
+      "route_class": "Custom route (*path operation*) class to be used by this router.",
+      "on_startup": "A list of startup event handler functions.",
+      "on_shutdown": "A list of shutdown event handler functions.",
+      "lifespan": "A Lifespan context manager handler. This replaces startup and shutdown functions with a single context manager.",
+      "deprecated": "Mark all *path operations* in this router as deprecated.",
+      "include_in_schema": "To include (or not) all the *path operations* in this router in the generated OpenAPI.",
+      "generate_unique_id_function": "Customize the function used to generate unique IDs for the *path operations* shown in the generated OpenAPI.",
+      "strict_content_type": "Enable strict checking for request Content-Type headers."
+    },
+    "resultType": "fastapi.APIRouter",
+    "note": "The example uses a local application without starting a server.",
+    "example": "from fastapi.routing import APIRouter\nrouter = APIRouter(tags=[\"Ada\"])\nprint(router.tags)",
+    "playground": {
+      "template": "from fastapi.routing import APIRouter\nrouter = APIRouter(tags=[{{text}}])\nprint(router.tags)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "routing.APIWebSocketRoute": {
+    "signature": "APIWebSocketRoute(path, endpoint, *, name=None, dependencies=None, dependency_overrides_provider=None)",
+    "description": "Defines the apiweb socket route type for fastapi.routing.",
+    "returns": "APIWebSocketRoute",
+    "parameters": {
+      "path": "URL path or route pattern.",
+      "endpoint": "Callable or endpoint class that handles a match.",
+      "name": "Name for reverse URL lookups.",
+      "dependencies": "Dependencies (collections.abc.Sequence[fastapi.params.Depends] | None).",
+      "dependency_overrides_provider": "Dependency overrides provider (Any | None)."
+    },
+    "resultType": "fastapi.routing.APIWebSocketRoute",
+    "note": "This preview reads the installed documentation without invoking APIWebSocketRoute.",
+    "example": "from fastapi.routing import APIWebSocketRoute\nprint(getattr(APIWebSocketRoute, \"__doc__\", None) or \"APIWebSocketRoute\")",
+    "inspection": true
+  },
+  "routing.APIWebSocketRoute.handle": {
+    "signature": "APIWebSocketRoute.handle(scope, receive, send)",
+    "description": "Handle for APIWebSocketRoute.",
+    "returns": "None",
+    "parameters": {
+      "scope": "ASGI connection metadata, including protocol and path.",
+      "receive": "Async callable that reads the next ASGI event.",
+      "send": "Async callable that sends an ASGI event."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from fastapi.routing import APIWebSocketRoute\nprint(getattr(APIWebSocketRoute.handle, \"__doc__\", None) or \"APIWebSocketRoute.handle\")",
+    "inspection": true
+  },
+  "routing.APIWebSocketRoute.matches": {
+    "signature": "APIWebSocketRoute.matches(scope)",
+    "description": "Matches for APIWebSocketRoute.",
+    "returns": "tuple[Match, collections.abc.MutableMapping[str, Any]]",
+    "parameters": {
+      "scope": "ASGI connection metadata, including protocol and path."
+    },
+    "note": "This preview reads the installed documentation without invoking matches.",
+    "example": "from fastapi.routing import APIWebSocketRoute\nprint(getattr(APIWebSocketRoute.matches, \"__doc__\", None) or \"APIWebSocketRoute.matches\")",
+    "inspection": true
+  },
+  "routing.APIWebSocketRoute.url_path_for": {
+    "signature": "APIWebSocketRoute.url_path_for(name, **path_params)",
+    "description": "Url path for for APIWebSocketRoute.",
+    "returns": "URLPath",
+    "parameters": {
+      "name": "Name for reverse URL lookups.",
+      "path_params": "Values for named segments in the route."
+    },
+    "note": "This preview reads the installed documentation without invoking url_path_for.",
+    "example": "from fastapi.routing import APIWebSocketRoute\nprint(getattr(APIWebSocketRoute.url_path_for, \"__doc__\", None) or \"APIWebSocketRoute.url_path_for\")",
+    "inspection": true
+  },
+  "routing.Mount": {
+    "signature": "Mount(path, app=None, routes=None, name=None, *, middleware=None)",
+    "description": "Defines the mount type for fastapi.routing.",
+    "returns": "Mount",
+    "parameters": {
+      "path": "URL path or route pattern.",
+      "app": "ASGI application to wrap or dispatch to.",
+      "routes": "Route definitions checked in order.",
+      "name": "Name for reverse URL lookups.",
+      "middleware": "Middleware applied around the application or route."
+    },
+    "resultType": "fastapi.routing.Mount",
+    "note": "This preview reads the installed documentation without invoking Mount.",
+    "example": "from fastapi.routing import Mount\nprint(getattr(Mount, \"__doc__\", None) or \"Mount\")",
+    "inspection": true
+  },
+  "routing.Mount.handle": {
+    "signature": "Mount.handle(scope, receive, send)",
+    "description": "Handle for Mount.",
+    "returns": "None",
+    "parameters": {
+      "scope": "ASGI connection metadata, including protocol and path.",
+      "receive": "Async callable that reads the next ASGI event.",
+      "send": "Async callable that sends an ASGI event."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from fastapi.routing import Mount\nprint(getattr(Mount.handle, \"__doc__\", None) or \"Mount.handle\")",
+    "inspection": true
+  },
+  "routing.Mount.matches": {
+    "signature": "Mount.matches(scope)",
+    "description": "Matches for Mount.",
+    "returns": "tuple[Match, Scope]",
+    "parameters": {
+      "scope": "ASGI connection metadata, including protocol and path."
+    },
+    "note": "This preview reads the installed documentation without invoking matches.",
+    "example": "from fastapi.routing import Mount\nprint(getattr(Mount.matches, \"__doc__\", None) or \"Mount.matches\")",
+    "inspection": true
+  },
+  "routing.Mount.routes": {
+    "signature": "Mount.routes",
+    "description": "Routes for Mount.",
+    "returns": "list[BaseRoute]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.routing import Mount\nprint(getattr(Mount.routes, \"__doc__\", None) or \"Mount.routes\")",
+    "inspection": true
+  },
+  "routing.Mount.url_path_for": {
+    "signature": "Mount.url_path_for(name, **path_params)",
+    "description": "Url path for for Mount.",
+    "returns": "URLPath",
+    "parameters": {
+      "name": "Name for reverse URL lookups.",
+      "path_params": "Values for named segments in the route."
+    },
+    "note": "This preview reads the installed documentation without invoking url_path_for.",
+    "example": "from fastapi.routing import Mount\nprint(getattr(Mount.url_path_for, \"__doc__\", None) or \"Mount.url_path_for\")",
+    "inspection": true
+  },
+  "routing.RouteContext": {
+    "signature": "RouteContext(route, _route_context=None)",
+    "description": "RouteContext(route: BaseRoute, _route_context: fastapi.routing._EffectiveRouteContext | None = None)",
+    "returns": "RouteContext",
+    "parameters": {
+      "route": "Route (BaseRoute).",
+      "_route_context": "route context (fastapi.routing._EffectiveRouteContext | None)."
+    },
+    "resultType": "fastapi.routing.RouteContext",
+    "note": "This preview reads the installed documentation without invoking RouteContext.",
+    "example": "from fastapi.routing import RouteContext\nprint(getattr(RouteContext, \"__doc__\", None) or \"RouteContext\")",
+    "inspection": true
+  },
+  "routing.RouteContext.endpoint": {
+    "signature": "RouteContext.endpoint",
+    "description": "Endpoint for RouteContext.",
+    "returns": "collections.abc.Callable[..., Any] | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.routing import RouteContext\nprint(getattr(RouteContext.endpoint, \"__doc__\", None) or \"RouteContext.endpoint\")",
+    "inspection": true
+  },
+  "routing.RouteContext.methods": {
+    "signature": "RouteContext.methods",
+    "description": "Methods for RouteContext.",
+    "returns": "set[str] | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.routing import RouteContext\nprint(getattr(RouteContext.methods, \"__doc__\", None) or \"RouteContext.methods\")",
+    "inspection": true
+  },
+  "routing.RouteContext.name": {
+    "signature": "RouteContext.name",
+    "description": "Name for RouteContext.",
+    "returns": "str | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.routing import RouteContext\nprint(getattr(RouteContext.name, \"__doc__\", None) or \"RouteContext.name\")",
+    "inspection": true
+  },
+  "routing.RouteContext.original_route": {
+    "signature": "RouteContext.original_route",
+    "description": "Original route for RouteContext.",
+    "returns": "BaseRoute",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.routing import RouteContext\nprint(getattr(RouteContext.original_route, \"__doc__\", None) or \"RouteContext.original_route\")",
+    "inspection": true
+  },
+  "routing.RouteContext.path": {
+    "signature": "RouteContext.path",
+    "description": "Path for RouteContext.",
+    "returns": "str | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.routing import RouteContext\nprint(getattr(RouteContext.path, \"__doc__\", None) or \"RouteContext.path\")",
+    "inspection": true
+  },
+  "routing.RouteContext.path_format": {
+    "signature": "RouteContext.path_format",
+    "description": "Path format for RouteContext.",
+    "returns": "str | None",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.routing import RouteContext\nprint(getattr(RouteContext.path_format, \"__doc__\", None) or \"RouteContext.path_format\")",
+    "inspection": true
+  },
+  "routing.get_request_handler": {
+    "signature": "get_request_handler(dependant, body_field=None, status_code=None, response_class=..., response_field=None, response_model_include=None, response_model_exclude=None, response_model_by_alias=True, response_model_exclude_unset=False, response_model_exclude_defaults=False, response_model_exclude_none=False, dependency_overrides_provider=None, embed_body_fields=False, strict_content_type=..., stream_item_field=None, is_json_stream=False)",
+    "description": "Get request handler for fastapi.routing.",
+    "returns": "collections.abc.Callable[[Request], collections.abc.Coroutine[Any, Any, Response]]",
+    "parameters": {
+      "dependant": "Dependant (fastapi.dependencies.models.Dependant).",
+      "body_field": "Body field (fastapi._compat.v2.ModelField | None).",
+      "status_code": "Numeric HTTP response status.",
+      "response_class": "Response class (type[Response] | fastapi.datastructures.DefaultPlaceholder).",
+      "response_field": "Response field (fastapi._compat.v2.ModelField | None).",
+      "response_model_include": "Response model include (set[int] | set[str] | collections.abc.Mapping[int, Union[ForwardRef('IncEx'), bool]] | collections.abc.Mapping[str, Union[ForwardRef('IncEx'), bool]] | None).",
+      "response_model_exclude": "Response model exclude (set[int] | set[str] | collections.abc.Mapping[int, Union[ForwardRef('IncEx'), bool]] | collections.abc.Mapping[str, Union[ForwardRef('IncEx'), bool]] | None).",
+      "response_model_by_alias": "Response model by alias (bool).",
+      "response_model_exclude_unset": "Response model exclude unset (bool).",
+      "response_model_exclude_defaults": "Response model exclude defaults (bool).",
+      "response_model_exclude_none": "Response model exclude none (bool).",
+      "dependency_overrides_provider": "Dependency overrides provider (Any | None).",
+      "embed_body_fields": "Embed body fields (bool).",
+      "strict_content_type": "Strict content type (bool | fastapi.datastructures.DefaultPlaceholder).",
+      "stream_item_field": "Stream item field (fastapi._compat.v2.ModelField | None).",
+      "is_json_stream": "Is json stream (bool)."
+    },
+    "note": "This preview reads the installed documentation without invoking get_request_handler.",
+    "example": "from fastapi.routing import get_request_handler\nprint(getattr(get_request_handler, \"__doc__\", None) or \"get_request_handler\")",
+    "inspection": true
+  },
+  "routing.get_websocket_app": {
+    "signature": "get_websocket_app(dependant, dependency_overrides_provider=None, embed_body_fields=False)",
+    "description": "Get websocket app for fastapi.routing.",
+    "returns": "collections.abc.Callable[[WebSocket], collections.abc.Coroutine[Any, Any, Any]]",
+    "parameters": {
+      "dependant": "Dependant (fastapi.dependencies.models.Dependant).",
+      "dependency_overrides_provider": "Dependency overrides provider (Any | None).",
+      "embed_body_fields": "Embed body fields (bool)."
+    },
+    "note": "This preview reads the installed documentation without invoking get_websocket_app.",
+    "example": "from fastapi.routing import get_websocket_app\nprint(getattr(get_websocket_app, \"__doc__\", None) or \"get_websocket_app\")",
+    "inspection": true
+  },
+  "routing.iter_route_contexts": {
+    "signature": "iter_route_contexts(routes)",
+    "description": "Iter route contexts for fastapi.routing.",
+    "returns": "collections.abc.Iterator[fastapi.routing.RouteContext]",
+    "parameters": {
+      "routes": "Route definitions checked in order."
+    },
+    "note": "This preview reads the installed documentation without invoking iter_route_contexts.",
+    "example": "from fastapi.routing import iter_route_contexts\nprint(getattr(iter_route_contexts, \"__doc__\", None) or \"iter_route_contexts\")",
+    "inspection": true
+  },
+  "routing.request_response": {
+    "signature": "request_response(func)",
+    "description": "Takes a function or coroutine func(request) -> response, and returns an ASGI application.",
+    "returns": "collections.abc.Callable[[collections.abc.MutableMapping[str, Any], collections.abc.Callable[[], collections.abc.Awaitable[collections.abc.MutableMapping[str, Any]]], collections.abc.Callable[[collections.abc.MutableMapping[str, Any]], collections.abc.Awaitable[None]]], collections.abc.Awaitable[None]]",
+    "parameters": {
+      "func": "Func (collections.abc.Callable[[Request], collections.abc.Awaitable[Response] | Response])."
+    },
+    "note": "This preview reads the installed documentation without invoking request_response.",
+    "example": "from fastapi.routing import request_response\nprint(getattr(request_response, \"__doc__\", None) or \"request_response\")",
+    "inspection": true
+  },
+  "routing.run_endpoint_function": {
+    "signature": "run_endpoint_function(*, dependant, values, is_coroutine)",
+    "description": "Run endpoint function for fastapi.routing.",
+    "returns": "Any",
+    "parameters": {
+      "dependant": "Dependant (fastapi.dependencies.models.Dependant).",
+      "values": "Values (dict[str, Any]).",
+      "is_coroutine": "Is coroutine (bool)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from fastapi.routing import run_endpoint_function\nprint(getattr(run_endpoint_function, \"__doc__\", None) or \"run_endpoint_function\")",
+    "inspection": true
+  },
+  "routing.serialize_response": {
+    "signature": "serialize_response(*, field=None, response_content, include=None, exclude=None, by_alias=True, exclude_unset=False, exclude_defaults=False, exclude_none=False, is_coroutine=True, endpoint_ctx=None, dump_json=False)",
+    "description": "Serialize response for fastapi.routing.",
+    "returns": "Any",
+    "parameters": {
+      "field": "Field (fastapi._compat.v2.ModelField | None).",
+      "response_content": "Response content (Any).",
+      "include": "Include (set[int] | set[str] | collections.abc.Mapping[int, Union[ForwardRef('IncEx'), bool]] | collections.abc.Mapping[str, Union[ForwardRef('IncEx'), bool]] | None).",
+      "exclude": "Exclude (set[int] | set[str] | collections.abc.Mapping[int, Union[ForwardRef('IncEx'), bool]] | collections.abc.Mapping[str, Union[ForwardRef('IncEx'), bool]] | None).",
+      "by_alias": "By alias (bool).",
+      "exclude_unset": "Exclude unset (bool).",
+      "exclude_defaults": "Exclude defaults (bool).",
+      "exclude_none": "Exclude none (bool).",
+      "is_coroutine": "Is coroutine (bool).",
+      "endpoint_ctx": "Endpoint ctx (fastapi.exceptions.EndpointContext | None).",
+      "dump_json": "Dump json (bool)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from fastapi.routing import serialize_response\nprint(getattr(serialize_response, \"__doc__\", None) or \"serialize_response\")",
+    "inspection": true
+  },
+  "routing.websocket_session": {
+    "signature": "websocket_session(func)",
+    "description": "Takes a coroutine func(session), and returns an ASGI application.",
+    "returns": "collections.abc.Callable[[collections.abc.MutableMapping[str, Any], collections.abc.Callable[[], collections.abc.Awaitable[collections.abc.MutableMapping[str, Any]]], collections.abc.Callable[[collections.abc.MutableMapping[str, Any]], collections.abc.Awaitable[None]]], collections.abc.Awaitable[None]]",
+    "parameters": {
+      "func": "Func (collections.abc.Callable[[WebSocket], collections.abc.Awaitable[None]])."
+    },
+    "note": "This preview reads the installed documentation without invoking websocket_session.",
+    "example": "from fastapi.routing import websocket_session\nprint(getattr(websocket_session, \"__doc__\", None) or \"websocket_session\")",
+    "inspection": true
+  }
+}

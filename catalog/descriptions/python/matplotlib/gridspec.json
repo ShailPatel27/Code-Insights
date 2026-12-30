@@ -1,0 +1,383 @@
+{
+  "gridspec.GridSpec": {
+    "signature": "gridspec.GridSpec(nrows, ncols, figure=None, left=None, bottom=None, right=None, top=None, wspace=None, hspace=None, width_ratios=None, height_ratios=None)",
+    "description": "A grid layout to place subplots within a figure.",
+    "returns": "GridSpec",
+    "note": "The location of the grid cells is determined in a similar way to SubplotParams using left, right, top, bottom, wspace and hspace.",
+    "parameters": {
+      "nrows": "The number of rows and columns of the grid.",
+      "ncols": "The number of rows and columns of the grid.",
+      "figure": "Only used for constrained layout to create a proper layoutgrid.",
+      "left": "Extent of the subplots as a fraction of figure width or height.",
+      "bottom": "Extent of the subplots as a fraction of figure width or height.",
+      "right": "Extent of the subplots as a fraction of figure width or height.",
+      "top": "Extent of the subplots as a fraction of figure width or height.",
+      "wspace": "The amount of width reserved for space between subplots, expressed as a fraction of the average axis width. If not given, the values will be inferred from a figure or rcParams when necessary. See also GridSpec.get_subplot_params.",
+      "hspace": "The amount of height reserved for space between subplots, expressed as a fraction of the average axis height. If not given, the values will be inferred from a figure or rcParams when necessary. See also GridSpec.get_subplot_params.",
+      "width_ratios": "Defines the relative widths of the columns. Each column gets a relative width of width_ratios[i] / sum(width_ratios). If not given, all columns will have the same width.",
+      "height_ratios": "Defines the relative heights of the rows. Each row gets a relative height of height_ratios[i] / sum(height_ratios). If not given, all rows will have the same height."
+    },
+    "resultType": "matplotlib.gridspec.GridSpec",
+    "bases": [
+      "matplotlib.gridspec.GridSpecBase"
+    ],
+    "example": "from matplotlib.gridspec import GridSpec\nobj = GridSpec(2, 3)\nprint(type(obj).__name__)"
+  },
+  "gridspec.GridSpec.get_subplot_params": {
+    "signature": "gridspec.GridSpec.get_subplot_params(figure=None)",
+    "description": "Return the SubplotParams for the GridSpec.",
+    "returns": "subplot params value",
+    "note": "In order of precedence the values are taken from",
+    "parameters": {
+      "figure": "Figure supplied to get_subplot_params."
+    },
+    "example": "from matplotlib.gridspec import GridSpec\nobj = GridSpec(2, 3)\nresult = obj.get_subplot_params()\nprint(str(result)[:160])"
+  },
+  "gridspec.GridSpec.locally_modified_subplot_params": {
+    "signature": "gridspec.GridSpec.locally_modified_subplot_params()",
+    "description": "Return a list of the names of the subplot parameters explicitly set in the GridSpec.",
+    "returns": "list",
+    "note": "This is a subset of the attributes of SubplotParams.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpec.locally_modified_subplot_params)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpec.tight_layout": {
+    "signature": "gridspec.GridSpec.tight_layout(figure, renderer=None, pad=1.08, h_pad=None, w_pad=None, rect=None)",
+    "description": "Adjust subplot parameters to give specified padding.",
+    "returns": "None",
+    "note": "The example inspects GridSpec.tight_layout without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {
+      "figure": "The figure.",
+      "renderer": "The renderer to be used.",
+      "pad": "Padding between the figure edge and the edges of subplots, as a fraction of the font-size.",
+      "h_pad": "Padding (height/width) between edges of adjacent subplots. Defaults to pad.",
+      "w_pad": "Padding (height/width) between edges of adjacent subplots. Defaults to pad.",
+      "rect": "(left, bottom, right, top) rectangle in normalized figure coordinates that the whole subplots area (including labels) will fit into. Default (None) is the whole figure."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpec.tight_layout)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpec.update": {
+    "signature": "gridspec.GridSpec.update(*, left=..., bottom=..., right=..., top=..., wspace=..., hspace=...)",
+    "description": "Update the subplot parameters of the grid.",
+    "returns": "None",
+    "note": "The example inspects GridSpec.update without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {
+      "left": "Extent of the subplots as a fraction of figure width or height.",
+      "bottom": "Extent of the subplots as a fraction of figure width or height.",
+      "right": "Extent of the subplots as a fraction of figure width or height.",
+      "top": "Extent of the subplots as a fraction of figure width or height.",
+      "wspace": "Spacing between the subplots as a fraction of the average subplot width / height.",
+      "hspace": "Spacing between the subplots as a fraction of the average subplot width / height."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpec.update)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase": {
+    "signature": "gridspec.GridSpecBase(nrows, ncols, height_ratios=None, width_ratios=None)",
+    "description": "A base class of GridSpec that specifies the geometry of the grid that a subplot will be placed.",
+    "returns": "GridSpecBase",
+    "note": "The example inspects GridSpecBase without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {
+      "nrows": "The number of rows and columns of the grid.",
+      "ncols": "The number of rows and columns of the grid.",
+      "height_ratios": "Defines the relative heights of the rows. Each row gets a relative height of height_ratios[i] / sum(height_ratios). If not given, all rows will have the same height.",
+      "width_ratios": "Defines the relative widths of the columns. Each column gets a relative width of width_ratios[i] / sum(width_ratios). If not given, all columns will have the same width."
+    },
+    "resultType": "matplotlib.gridspec.GridSpecBase",
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase.get_geometry": {
+    "signature": "gridspec.GridSpecBase.get_geometry()",
+    "description": "Return a tuple containing the number of rows and columns in the grid.",
+    "returns": "geometry value",
+    "note": "Call this on the GridSpecBase after configuring it to read the current geometry.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase.get_geometry)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase.get_grid_positions": {
+    "signature": "gridspec.GridSpecBase.get_grid_positions(fig)",
+    "description": "Return the positions of the grid cells in figure coordinates.",
+    "returns": "bottoms, tops, lefts, rights : array",
+    "note": "Call this on the GridSpecBase after configuring it to read the current grid positions.",
+    "parameters": {
+      "fig": "The figure the grid should be applied to. The subplot parameters (margins and spacing between subplots) are taken from fig."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase.get_grid_positions)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase.get_height_ratios": {
+    "signature": "gridspec.GridSpecBase.get_height_ratios()",
+    "description": "Return the height ratios.",
+    "returns": "height ratios value",
+    "note": "This is None if no height ratios have been set explicitly.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase.get_height_ratios)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase.get_subplot_params": {
+    "signature": "gridspec.GridSpecBase.get_subplot_params(figure=None)",
+    "description": "Returns the subplot params for this GridSpecBase.",
+    "returns": "subplot params value",
+    "note": "Call this on the GridSpecBase after configuring it to read the current subplot params.",
+    "parameters": {
+      "figure": "Figure supplied to get_subplot_params."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase.get_subplot_params)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase.get_width_ratios": {
+    "signature": "gridspec.GridSpecBase.get_width_ratios()",
+    "description": "Return the width ratios.",
+    "returns": "width ratios value",
+    "note": "This is None if no width ratios have been set explicitly.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase.get_width_ratios)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase.new_subplotspec": {
+    "signature": "gridspec.GridSpecBase.new_subplotspec(loc, rowspan=1, colspan=1)",
+    "description": "Create and return a SubplotSpec instance.",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects GridSpecBase.new_subplotspec without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {
+      "loc": "The position of the subplot in the grid as (row_index, column_index).",
+      "rowspan": "The number of rows and columns the subplot should span in the grid.",
+      "colspan": "The number of rows and columns the subplot should span in the grid."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase.new_subplotspec)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase.set_height_ratios": {
+    "signature": "gridspec.GridSpecBase.set_height_ratios(height_ratios)",
+    "description": "Set the relative heights of the rows.",
+    "returns": "None",
+    "note": "This updates the existing GridSpecBase. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "height_ratios": "New height ratios for the GridSpecBase."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase.set_height_ratios)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase.set_width_ratios": {
+    "signature": "gridspec.GridSpecBase.set_width_ratios(width_ratios)",
+    "description": "Set the relative widths of the columns.",
+    "returns": "None",
+    "note": "This updates the existing GridSpecBase. Redraw the canvas to see changes in an interactive window.",
+    "parameters": {
+      "width_ratios": "New width ratios for the GridSpecBase."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase.set_width_ratios)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecBase.subplots": {
+    "signature": "gridspec.GridSpecBase.subplots(*, sharex=False, sharey=False, squeeze=True, subplot_kw=None)",
+    "description": "Add all subplots specified by this GridSpec to its parent figure.",
+    "returns": "Implementation-dependent",
+    "note": "See Figure.subplots for detailed documentation.",
+    "parameters": {
+      "sharex": "Sharex supplied to subplots.",
+      "sharey": "Sharey supplied to subplots.",
+      "squeeze": "Squeeze supplied to subplots.",
+      "subplot_kw": "Subplot kw supplied to subplots."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecBase.subplots)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecFromSubplotSpec": {
+    "signature": "gridspec.GridSpecFromSubplotSpec(nrows, ncols, subplot_spec, wspace=None, hspace=None, height_ratios=None, width_ratios=None)",
+    "description": "GridSpec whose subplot layout parameters are inherited from the location specified by a given SubplotSpec.",
+    "returns": "GridSpecFromSubplotSpec",
+    "note": "The example inspects GridSpecFromSubplotSpec without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {
+      "nrows": "Number of rows and number of columns of the grid.",
+      "ncols": "Number of rows and number of columns of the grid.",
+      "subplot_spec": "Spec from which the layout parameters are inherited.",
+      "wspace": "See GridSpec for more details. If not specified default values (from the figure or rcParams) are used.",
+      "hspace": "See GridSpec for more details. If not specified default values (from the figure or rcParams) are used.",
+      "height_ratios": "See GridSpecBase for details.",
+      "width_ratios": "See GridSpecBase for details."
+    },
+    "resultType": "matplotlib.gridspec.GridSpecFromSubplotSpec",
+    "bases": [
+      "matplotlib.gridspec.GridSpecBase"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecFromSubplotSpec)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecFromSubplotSpec.get_subplot_params": {
+    "signature": "gridspec.GridSpecFromSubplotSpec.get_subplot_params(figure=None)",
+    "description": "Return a dictionary of subplot layout parameters.",
+    "returns": "subplot params value",
+    "note": "Call this on the GridSpecFromSubplotSpec after configuring it to read the current subplot params.",
+    "parameters": {
+      "figure": "Figure supplied to get_subplot_params."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecFromSubplotSpec.get_subplot_params)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.GridSpecFromSubplotSpec.get_topmost_subplotspec": {
+    "signature": "gridspec.GridSpecFromSubplotSpec.get_topmost_subplotspec()",
+    "description": "Return the topmost SubplotSpec instance associated with the subplot.",
+    "returns": "topmost subplotspec value",
+    "note": "Call this on the GridSpecFromSubplotSpec after configuring it to read the current topmost subplotspec.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.GridSpecFromSubplotSpec.get_topmost_subplotspec)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotParams": {
+    "signature": "gridspec.SubplotParams(left=None, bottom=None, right=None, top=None, wspace=None, hspace=None)",
+    "description": "SubplotParams class from matplotlib.gridspec.",
+    "returns": "SubplotParams",
+    "note": "Defaults are given by figure.subplot.[name].",
+    "parameters": {
+      "left": "The position of the left edge of the subplots, as a fraction of the figure width.",
+      "bottom": "The position of the bottom edge of the subplots, as a fraction of the figure height.",
+      "right": "The position of the right edge of the subplots, as a fraction of the figure width.",
+      "top": "The position of the top edge of the subplots, as a fraction of the figure height.",
+      "wspace": "The width of the padding between subplots, as a fraction of the average Axes width.",
+      "hspace": "The height of the padding between subplots, as a fraction of the average Axes height."
+    },
+    "resultType": "matplotlib.gridspec.SubplotParams",
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotParams)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotParams.reset": {
+    "signature": "gridspec.SubplotParams.reset()",
+    "description": "Restore the subplot positioning parameters to the default rcParams values",
+    "returns": "None",
+    "note": "The example inspects SubplotParams.reset without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotParams.reset)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotParams.to_dict": {
+    "signature": "gridspec.SubplotParams.to_dict()",
+    "description": "Return a copy of the subplot parameters as a dict.",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects SubplotParams.to_dict without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotParams.to_dict)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotParams.update": {
+    "signature": "gridspec.SubplotParams.update(left=None, bottom=None, right=None, top=None, wspace=None, hspace=None)",
+    "description": "Update the dimensions of the passed parameters. None means unchanged.",
+    "returns": "None",
+    "note": "The example inspects SubplotParams.update without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {
+      "left": "Left supplied to update.",
+      "bottom": "Bottom supplied to update.",
+      "right": "Right supplied to update.",
+      "top": "Top supplied to update.",
+      "wspace": "Wspace supplied to update.",
+      "hspace": "Hspace supplied to update."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotParams.update)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec": {
+    "signature": "gridspec.SubplotSpec(gridspec, num1, num2=None)",
+    "description": "The location of a subplot in a GridSpec.",
+    "returns": "SubplotSpec",
+    "note": "The example inspects SubplotSpec without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {
+      "gridspec": "The GridSpec, which the subplot is referencing.",
+      "num1": "The subplot will occupy the num1-th cell of the given gridspec. If num2 is provided, the subplot will span between num1-th cell and num2-th cell *inclusive*.",
+      "num2": "The subplot will occupy the num1-th cell of the given gridspec. If num2 is provided, the subplot will span between num1-th cell and num2-th cell *inclusive*."
+    },
+    "resultType": "matplotlib.gridspec.SubplotSpec",
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec.get_geometry": {
+    "signature": "gridspec.SubplotSpec.get_geometry()",
+    "description": "Return the subplot geometry as tuple (n_rows, n_cols, start, stop).",
+    "returns": "geometry value",
+    "note": "The indices start and stop define the range of the subplot within the GridSpec. stop is inclusive (i.e. for a single cell start == stop).",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec.get_geometry)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec.get_gridspec": {
+    "signature": "gridspec.SubplotSpec.get_gridspec()",
+    "description": "Returns the gridspec for this SubplotSpec.",
+    "returns": "gridspec value",
+    "note": "Call this on the SubplotSpec after configuring it to read the current gridspec.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec.get_gridspec)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec.get_position": {
+    "signature": "gridspec.SubplotSpec.get_position(figure)",
+    "description": "Update the subplot position from figure.subplotpars.",
+    "returns": "position value",
+    "note": "Call this on the SubplotSpec after configuring it to read the current position.",
+    "parameters": {
+      "figure": "Figure supplied to get_position."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec.get_position)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec.get_topmost_subplotspec": {
+    "signature": "gridspec.SubplotSpec.get_topmost_subplotspec()",
+    "description": "Return the topmost SubplotSpec instance associated with the subplot.",
+    "returns": "topmost subplotspec value",
+    "note": "Call this on the SubplotSpec after configuring it to read the current topmost subplotspec.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec.get_topmost_subplotspec)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec.is_first_col": {
+    "signature": "gridspec.SubplotSpec.is_first_col()",
+    "description": "Returns the is first col for this SubplotSpec.",
+    "returns": "bool",
+    "note": "The example inspects SubplotSpec.is_first_col without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec.is_first_col)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec.is_first_row": {
+    "signature": "gridspec.SubplotSpec.is_first_row()",
+    "description": "Returns the is first row for this SubplotSpec.",
+    "returns": "bool",
+    "note": "The example inspects SubplotSpec.is_first_row without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec.is_first_row)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec.is_last_col": {
+    "signature": "gridspec.SubplotSpec.is_last_col()",
+    "description": "Returns the is last col for this SubplotSpec.",
+    "returns": "bool",
+    "note": "The example inspects SubplotSpec.is_last_col without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec.is_last_col)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec.is_last_row": {
+    "signature": "gridspec.SubplotSpec.is_last_row()",
+    "description": "Returns the is last row for this SubplotSpec.",
+    "returns": "bool",
+    "note": "The example inspects SubplotSpec.is_last_row without running it. Import matplotlib.gridspec to use this API.",
+    "parameters": {},
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec.is_last_row)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "gridspec.SubplotSpec.subgridspec": {
+    "signature": "gridspec.SubplotSpec.subgridspec(nrows, ncols, **kwargs)",
+    "description": "Create a GridSpec within this subplot.",
+    "returns": "GridSpecFromSubplotSpec",
+    "note": "The created GridSpecFromSubplotSpec will have this SubplotSpec as a parent.",
+    "parameters": {
+      "nrows": "Number of rows in grid.",
+      "ncols": "Number of columns in grid.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.gridspec\n    target = inspect.getdoc(matplotlib.gridspec.SubplotSpec.subgridspec)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  }
+}

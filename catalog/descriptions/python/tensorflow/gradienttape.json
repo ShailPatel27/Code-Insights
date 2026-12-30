@@ -1,0 +1,126 @@
+{
+  "GradientTape.batch_jacobian": {
+    "signature": "GradientTape.batch_jacobian(target, source, unconnected_gradients=..., parallel_iterations=None, experimental_use_pfor=True)",
+    "description": "Computes and stacks per-example jacobians.",
+    "returns": "A tensor t with shape [b, y_1, ..., y_n, x1, ..., x_m] where t[i, ...]",
+    "parameters": {
+      "target": "A tensor with rank 2 or higher and with shape [b, y1, ..., y_n]. target[i,...] should only depend on source[i,...].",
+      "source": "A tensor with rank 2 or higher and with shape [b, x1, ..., x_m].",
+      "unconnected_gradients": "a value which can either hold 'none' or 'zero' and alters the value which will be returned if the target and sources are unconnected.",
+      "parallel_iterations": "A knob to control how many iterations are dispatched in parallel. This knob can be used to control the total memory usage.",
+      "experimental_use_pfor": "If true, uses pfor for computing the Jacobian. Else uses a tf.while_loop."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.GradientTape.batch_jacobian) or 'GradientTape.batch_jacobian(target, source, unconnected_gradients=..., parallel_iterations=None, experimental_use_pfor=True)\\nComputes and stacks per-example jacobians.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "GradientTape.gradient": {
+    "signature": "GradientTape.gradient(target, sources, output_gradients=None, unconnected_gradients=...)",
+    "description": "Computes the gradient using operations recorded in context of this tape.",
+    "returns": "Tensor, nested tensors or None",
+    "parameters": {
+      "target": "a list or nested structure of Tensors or Variables or CompositeTensors to be differentiated.",
+      "sources": "a list or nested structure of Tensors or Variables or CompositeTensors. target will be differentiated against elements in sources.",
+      "output_gradients": "a list of gradients, one for each differentiable element of target. Defaults to None.",
+      "unconnected_gradients": "a value which can either hold 'none' or 'zero' and alters the value which will be returned if the target and sources are unconnected."
+    },
+    "note": "A disconnected source can return None. Record the calculation inside the tape context.",
+    "example": "import tensorflow as tf\nx = tf.constant([1.0, 2.0, 3.0])\nwith tf.GradientTape() as tape:\n    tape.watch(x)\n    y = x ** 2\nprint(tape.gradient(y, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nwith tf.GradientTape() as tape:\n    tape.watch(x)\n    y = x ** 2\nprint(tape.gradient(y, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "GradientTape.jacobian": {
+    "signature": "GradientTape.jacobian(target, sources, unconnected_gradients=..., parallel_iterations=None, experimental_use_pfor=True)",
+    "description": "Computes the jacobian using operations recorded in context of this tape.",
+    "returns": "Tensor, nested tensors or None",
+    "parameters": {
+      "target": "Tensor to be differentiated.",
+      "sources": "a list or nested structure of Tensors or Variables. target will be differentiated against elements in sources.",
+      "unconnected_gradients": "a value which can either hold 'none' or 'zero' and alters the value which will be returned if the target and sources are unconnected.",
+      "parallel_iterations": "A knob to control how many iterations are dispatched in parallel. This knob can be used to control the total memory usage.",
+      "experimental_use_pfor": "If true, vectorizes the jacobian computation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([1.0, 2.0, 3.0])\nwith tf.GradientTape() as tape:\n    tape.watch(x)\n    y = x ** 2\nprint(tape.jacobian(y, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nwith tf.GradientTape() as tape:\n    tape.watch(x)\n    y = x ** 2\nprint(tape.jacobian(y, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "GradientTape.reset": {
+    "signature": "GradientTape.reset()",
+    "description": "Clears all information stored in this tape.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.GradientTape.reset) or 'GradientTape.reset()\\nClears all information stored in this tape.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "GradientTape.stop_recording": {
+    "signature": "GradientTape.stop_recording()",
+    "description": "Temporarily stops recording operations on this tape.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.GradientTape.stop_recording) or 'GradientTape.stop_recording()\\nTemporarily stops recording operations on this tape.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "GradientTape.watch": {
+    "signature": "GradientTape.watch(tensor)",
+    "description": "Ensures that tensor is being traced by this tape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "tensor": "a Tensor/Variable or list of Tensors/Variables."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([1.0, 2.0, 3.0])\nwith tf.GradientTape() as tape:\n    tape.watch(x)\n    y = x ** 2\nprint(tape.gradient(y, x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nwith tf.GradientTape() as tape:\n    tape.watch(x)\n    y = x ** 2\nprint(tape.gradient(y, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "GradientTape.watched_variables": {
+    "signature": "GradientTape.watched_variables()",
+    "description": "Returns variables watched by this tape in order of construction.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.GradientTape.watched_variables) or 'GradientTape.watched_variables()\\nReturns variables watched by this tape in order of construction.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

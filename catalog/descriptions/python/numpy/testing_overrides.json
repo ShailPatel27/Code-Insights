@@ -1,0 +1,46 @@
+{
+  "testing.overrides.allows_array_function_override": {
+    "signature": "testing.overrides.allows_array_function_override(func)",
+    "description": "Determine if a Numpy function can be overridden via __array_function__",
+    "parameters": {
+      "func": "Function that may be overridable via __array_function__"
+    },
+    "returns": "bool",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nimport numpy.testing.overrides\nprint(np.testing.overrides.allows_array_function_override(np.sum))",
+    "output": "True"
+  },
+  "testing.overrides.allows_array_ufunc_override": {
+    "signature": "testing.overrides.allows_array_ufunc_override(func)",
+    "description": "Determine if a function can be overridden via __array_ufunc__",
+    "parameters": {
+      "func": "Function that may be overridable via __array_ufunc__"
+    },
+    "returns": "bool",
+    "note": "This function is equivalent to isinstance(func, np.ufunc) and will work correctly for ufuncs defined outside of Numpy.",
+    "example": "import numpy as np\nimport numpy.testing.overrides\nprint(np.testing.overrides.allows_array_ufunc_override(np.add))",
+    "output": "True"
+  },
+  "testing.overrides.get_overridable_numpy_array_functions": {
+    "signature": "testing.overrides.get_overridable_numpy_array_functions()",
+    "description": "List all numpy functions overridable via __array_function__",
+    "parameters": {
+      "None": "None"
+    },
+    "returns": "set",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nimport numpy.testing.overrides\nprint(len(np.testing.overrides.get_overridable_numpy_array_functions()))",
+    "output": "351"
+  },
+  "testing.overrides.get_overridable_numpy_ufuncs": {
+    "signature": "testing.overrides.get_overridable_numpy_ufuncs()",
+    "description": "List all numpy ufuncs overridable via __array_ufunc__",
+    "parameters": {
+      "None": "None"
+    },
+    "returns": "set",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nimport numpy.testing.overrides\nprint(len(np.testing.overrides.get_overridable_numpy_ufuncs()))",
+    "output": "131"
+  }
+}

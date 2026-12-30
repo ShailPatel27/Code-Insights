@@ -1,0 +1,3514 @@
+{
+  "gaussian_process.GaussianProcessClassifier": {
+    "signature": "gaussian_process.GaussianProcessClassifier(kernel=None, *, optimizer='fmin_l_bfgs_b', n_restarts_optimizer=0, max_iter_predict=100, warm_start=False, copy_X_train=True, random_state=None, multi_class='one_vs_rest', n_jobs=None)",
+    "description": "Gaussian process classification (GPC) based on Laplace approximation.",
+    "returns": "GaussianProcessClassifier instance",
+    "parameters": {
+      "kernel": "The kernel specifying the covariance function of the GP.",
+      "optimizer": "Can either be one of the internally supported optimizers for optimizing the kernel's parameters, specified by a string, or an externally defined optimizer passed as a callable.",
+      "n_restarts_optimizer": "The number of restarts of the optimizer for finding the kernel's parameters which maximize the log-marginal likelihood.",
+      "max_iter_predict": "The maximum number of iterations in Newton's method for approximating the posterior during predict. Smaller values will reduce computation time at the cost of worse results.",
+      "warm_start": "If warm-starts are enabled, the solution of the last Newton iteration on the Laplace approximation of the posterior mode is used as initialization for the next call of _posterior_mode().",
+      "copy_X_train": "If True, a persistent copy of the training data is stored in the object. Otherwise, just a reference to the training data is stored, which might cause predictions to change if the data is modified externally.",
+      "random_state": "Determines random number generation used to initialize the centers. Pass an int for reproducible results across multiple function calls. See Glossary <random_state>.",
+      "multi_class": "Specifies how multi-class classification problems are handled.",
+      "n_jobs": "The number of jobs to use for the computation: the specified multiclass problems are computed in parallel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.GaussianProcessClassifier",
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nprint(model)"
+  },
+  "gaussian_process.GaussianProcessClassifier.base_estimator_": {
+    "signature": "gaussian_process.GaussianProcessClassifier.base_estimator_",
+    "description": "The estimator instance that defines the likelihood function using the observed data.",
+    "returns": "Estimator instance",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.base_estimator_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.base_estimator_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.classes_": {
+    "signature": "gaussian_process.GaussianProcessClassifier.classes_",
+    "description": "Unique class labels.",
+    "returns": "array-like of shape (n_classes,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.classes_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.feature_names_in_": {
+    "signature": "gaussian_process.GaussianProcessClassifier.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nimport inspect\n\ndef read_after_fit(model: GaussianProcessClassifier):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(GaussianProcessClassifier).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "gaussian_process.GaussianProcessClassifier.fit": {
+    "signature": "gaussian_process.GaussianProcessClassifier.fit(X, y)",
+    "description": "Fit Gaussian process classification model.",
+    "returns": "GaussianProcessClassifier instance",
+    "parameters": {
+      "X": "Feature vectors or other representations of training data.",
+      "y": "Target values, must be binary."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.GaussianProcessClassifier",
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.get_metadata_routing": {
+    "signature": "gaussian_process.GaussianProcessClassifier.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nprint(model.get_metadata_routing())"
+  },
+  "gaussian_process.GaussianProcessClassifier.get_params": {
+    "signature": "gaussian_process.GaussianProcessClassifier.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.GaussianProcessClassifier.kernel_": {
+    "signature": "gaussian_process.GaussianProcessClassifier.kernel_",
+    "description": "The kernel used for prediction.",
+    "returns": "kernel instance",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.kernel_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.kernel_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.latent_mean_and_variance": {
+    "signature": "gaussian_process.GaussianProcessClassifier.latent_mean_and_variance(X)",
+    "description": "Compute the mean and variance of the latent function.",
+    "returns": "latent_mean : array-like of shape (n_samples,) latent_var : array-like of shape (n_samples,)",
+    "parameters": {
+      "X": "Query points where the GP is evaluated for classification."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nimport inspect\nprint(inspect.getdoc(GaussianProcessClassifier.latent_mean_and_variance) or GaussianProcessClassifier.latent_mean_and_variance)"
+  },
+  "gaussian_process.GaussianProcessClassifier.log_marginal_likelihood": {
+    "signature": "gaussian_process.GaussianProcessClassifier.log_marginal_likelihood(theta=None, eval_gradient=False, clone_kernel=True)",
+    "description": "Return log-marginal likelihood of theta for training data.",
+    "returns": "log_likelihood : float log_likelihood_gradient : ndarray of shape (n_kernel_params,), optional",
+    "parameters": {
+      "theta": "Kernel hyperparameters for which the log-marginal likelihood is evaluated.",
+      "eval_gradient": "If True, the gradient of the log-marginal likelihood with respect to the kernel hyperparameters at position theta is returned additionally.",
+      "clone_kernel": "If True, the kernel attribute is copied. If False, the kernel attribute is modified, but may result in a performance improvement."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nimport inspect\nprint(inspect.getdoc(GaussianProcessClassifier.log_marginal_likelihood) or GaussianProcessClassifier.log_marginal_likelihood)"
+  },
+  "gaussian_process.GaussianProcessClassifier.log_marginal_likelihood_value_": {
+    "signature": "gaussian_process.GaussianProcessClassifier.log_marginal_likelihood_value_",
+    "description": "The log-marginal-likelihood of self.kernel_.theta",
+    "returns": "float",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.log_marginal_likelihood_value_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.log_marginal_likelihood_value_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.n_classes_": {
+    "signature": "gaussian_process.GaussianProcessClassifier.n_classes_",
+    "description": "The number of classes in the training data",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_classes_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.n_features_in_": {
+    "signature": "gaussian_process.GaussianProcessClassifier.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.predict": {
+    "signature": "gaussian_process.GaussianProcessClassifier.predict(X)",
+    "description": "Perform classification on an array of test vectors X.",
+    "returns": "C : ndarray of shape (n_samples,)",
+    "parameters": {
+      "X": "Query points where the GP is evaluated for classification."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.predict_proba": {
+    "signature": "gaussian_process.GaussianProcessClassifier.predict_proba(X)",
+    "description": "Return probability estimates for the test vector X.",
+    "returns": "C : array-like of shape (n_samples, n_classes)",
+    "parameters": {
+      "X": "Query points where the GP is evaluated for classification."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.score": {
+    "signature": "gaussian_process.GaussianProcessClassifier.score(X, y, sample_weight=None)",
+    "description": "Return accuracy <accuracy_score> on provided data and labels.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True labels for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessClassifier.set_params": {
+    "signature": "gaussian_process.GaussianProcessClassifier.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "GaussianProcessClassifier instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.GaussianProcessClassifier",
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nprint(model.set_params())"
+  },
+  "gaussian_process.GaussianProcessClassifier.set_score_request": {
+    "signature": "gaussian_process.GaussianProcessClassifier.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "GaussianProcessClassifier instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.gaussian_process.GaussianProcessClassifier",
+    "example": "from sklearn.gaussian_process import GaussianProcessClassifier\nmodel = GaussianProcessClassifier(random_state=42)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "gaussian_process.GaussianProcessRegressor": {
+    "signature": "gaussian_process.GaussianProcessRegressor(kernel=None, *, alpha=1e-10, optimizer='fmin_l_bfgs_b', n_restarts_optimizer=0, normalize_y=False, copy_X_train=True, n_targets=None, random_state=None, n_jobs=None)",
+    "description": "Gaussian process regression (GPR).",
+    "returns": "GaussianProcessRegressor instance",
+    "parameters": {
+      "kernel": "The kernel specifying the covariance function of the GP.",
+      "alpha": "Value added to the diagonal of the kernel matrix during fitting.",
+      "optimizer": "Can either be one of the internally supported optimizers for optimizing the kernel's parameters, specified by a string, or an externally defined optimizer passed as a callable.",
+      "n_restarts_optimizer": "The number of restarts of the optimizer for finding the kernel's parameters which maximize the log-marginal likelihood.",
+      "normalize_y": "Whether or not to normalize the target values y by removing the mean and scaling to unit-variance.",
+      "copy_X_train": "If True, a persistent copy of the training data is stored in the object. Otherwise, just a reference to the training data is stored, which might cause predictions to change if the data is modified externally.",
+      "n_targets": "The number of dimensions of the target values.",
+      "random_state": "Determines random number generation used to initialize the centers. Pass an int for reproducible results across multiple function calls. See Glossary <random_state>.",
+      "n_jobs": "The number of jobs to run in parallel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.GaussianProcessRegressor",
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nprint(model)"
+  },
+  "gaussian_process.GaussianProcessRegressor.L_": {
+    "signature": "gaussian_process.GaussianProcessRegressor.L_",
+    "description": "Lower-triangular Cholesky decomposition of the kernel in X_train_.",
+    "returns": "array-like of shape (n_samples, n_samples)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.L_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.L_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessRegressor.X_train_": {
+    "signature": "gaussian_process.GaussianProcessRegressor.X_train_",
+    "description": "Feature vectors or other representations of training data (also required for prediction).",
+    "returns": "array-like of shape (n_samples, n_features) or list of object",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.X_train_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.X_train_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessRegressor.alpha_": {
+    "signature": "gaussian_process.GaussianProcessRegressor.alpha_",
+    "description": "Dual coefficients of training data points in kernel space.",
+    "returns": "array-like of shape (n_samples,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.alpha_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.alpha_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessRegressor.feature_names_in_": {
+    "signature": "gaussian_process.GaussianProcessRegressor.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nimport inspect\n\ndef read_after_fit(model: GaussianProcessRegressor):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(GaussianProcessRegressor).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "gaussian_process.GaussianProcessRegressor.fit": {
+    "signature": "gaussian_process.GaussianProcessRegressor.fit(X, y)",
+    "description": "Fit Gaussian process regression model.",
+    "returns": "GaussianProcessRegressor instance",
+    "parameters": {
+      "X": "Feature vectors or other representations of training data.",
+      "y": "Target values."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.GaussianProcessRegressor",
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessRegressor.get_metadata_routing": {
+    "signature": "gaussian_process.GaussianProcessRegressor.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nprint(model.get_metadata_routing())"
+  },
+  "gaussian_process.GaussianProcessRegressor.get_params": {
+    "signature": "gaussian_process.GaussianProcessRegressor.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.GaussianProcessRegressor.kernel_": {
+    "signature": "gaussian_process.GaussianProcessRegressor.kernel_",
+    "description": "The kernel used for prediction. The structure of the kernel is the same as the one passed as parameter but with optimized hyperparameters.",
+    "returns": "kernel instance",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.kernel_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.kernel_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessRegressor.log_marginal_likelihood": {
+    "signature": "gaussian_process.GaussianProcessRegressor.log_marginal_likelihood(theta=None, eval_gradient=False, clone_kernel=True)",
+    "description": "Return log-marginal likelihood of theta for training data.",
+    "returns": "log_likelihood : float log_likelihood_gradient : ndarray of shape (n_kernel_params,), optional",
+    "parameters": {
+      "theta": "Kernel hyperparameters for which the log-marginal likelihood is evaluated. If None, the precomputed log_marginal_likelihood of self.kernel_.theta is returned.",
+      "eval_gradient": "If True, the gradient of the log-marginal likelihood with respect to the kernel hyperparameters at position theta is returned additionally. If True, theta must not be None.",
+      "clone_kernel": "If True, the kernel attribute is copied. If False, the kernel attribute is modified, but may result in a performance improvement."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nimport inspect\nprint(inspect.getdoc(GaussianProcessRegressor.log_marginal_likelihood) or GaussianProcessRegressor.log_marginal_likelihood)"
+  },
+  "gaussian_process.GaussianProcessRegressor.log_marginal_likelihood_value_": {
+    "signature": "gaussian_process.GaussianProcessRegressor.log_marginal_likelihood_value_",
+    "description": "The log-marginal-likelihood of self.kernel_.theta.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.log_marginal_likelihood_value_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.log_marginal_likelihood_value_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessRegressor.n_features_in_": {
+    "signature": "gaussian_process.GaussianProcessRegressor.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessRegressor.predict": {
+    "signature": "gaussian_process.GaussianProcessRegressor.predict(X, return_std=False, return_cov=False)",
+    "description": "Predict using the Gaussian process regression model.",
+    "returns": "y_mean : ndarray of shape (n_samples,) or (n_samples, n_targets)",
+    "parameters": {
+      "X": "Query points where the GP is evaluated.",
+      "return_std": "If True, the standard-deviation of the predictive distribution at the query points is returned along with the mean.",
+      "return_cov": "If True, the covariance of the joint predictive distribution at the query points is returned along with the mean."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessRegressor.sample_y": {
+    "signature": "gaussian_process.GaussianProcessRegressor.sample_y(X, n_samples=1, random_state=0)",
+    "description": "Draw samples from Gaussian process and evaluate at X.",
+    "returns": "y_samples : ndarray of shape (n_samples_X, n_samples), or (n_samples_X, n_targets, n_samples)",
+    "parameters": {
+      "X": "Query points where the GP is evaluated.",
+      "n_samples": "Number of samples drawn from the Gaussian process per query point.",
+      "random_state": "Determines random number generation to randomly draw samples. Pass an int for reproducible results across multiple function calls. See Glossary <random_state>."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nimport inspect\nprint(inspect.getdoc(GaussianProcessRegressor.sample_y) or GaussianProcessRegressor.sample_y)"
+  },
+  "gaussian_process.GaussianProcessRegressor.score": {
+    "signature": "gaussian_process.GaussianProcessRegressor.score(X, y, sample_weight=None)",
+    "description": "Return coefficient of determination <r2_score> on test data.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True values for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.GaussianProcessRegressor.set_params": {
+    "signature": "gaussian_process.GaussianProcessRegressor.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "GaussianProcessRegressor instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.GaussianProcessRegressor",
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nprint(model.set_params())"
+  },
+  "gaussian_process.GaussianProcessRegressor.set_predict_request": {
+    "signature": "gaussian_process.GaussianProcessRegressor.set_predict_request(*, return_cov='$UNCHANGED$', return_std='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the predict method.",
+    "returns": "GaussianProcessRegressor instance",
+    "parameters": {
+      "return_cov": "Metadata routing for return_cov parameter in predict.",
+      "return_std": "Metadata routing for return_std parameter in predict."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.gaussian_process.GaussianProcessRegressor",
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_predict_request(return_cov=True)\n    print(model.get_metadata_routing())"
+  },
+  "gaussian_process.GaussianProcessRegressor.set_score_request": {
+    "signature": "gaussian_process.GaussianProcessRegressor.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "GaussianProcessRegressor instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.gaussian_process.GaussianProcessRegressor",
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "gaussian_process.GaussianProcessRegressor.y_train_": {
+    "signature": "gaussian_process.GaussianProcessRegressor.y_train_",
+    "description": "Target values in training data (also required for prediction).",
+    "returns": "array-like of shape (n_samples,) or (n_samples, n_targets)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.y_train_)",
+    "playground": {
+      "template": "from sklearn.gaussian_process import GaussianProcessRegressor\nmodel = GaussianProcessRegressor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.y_train_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gaussian_process.kernels.CompoundKernel": {
+    "signature": "gaussian_process.kernels.CompoundKernel(kernels)",
+    "description": "Kernel which is composed of a set of other kernels.",
+    "returns": "CompoundKernel instance",
+    "parameters": {
+      "kernels": "The other kernels"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.CompoundKernel",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel) or CompoundKernel)"
+  },
+  "gaussian_process.kernels.CompoundKernel.__call__": {
+    "signature": "gaussian_process.kernels.CompoundKernel.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y, n_kernels) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims, n_kernels), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) is evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.__call__) or CompoundKernel.__call__)"
+  },
+  "gaussian_process.kernels.CompoundKernel.bounds": {
+    "signature": "gaussian_process.kernels.CompoundKernel.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : array of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.bounds) or CompoundKernel.bounds)"
+  },
+  "gaussian_process.kernels.CompoundKernel.clone_with_theta": {
+    "signature": "gaussian_process.kernels.CompoundKernel.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.clone_with_theta) or CompoundKernel.clone_with_theta)"
+  },
+  "gaussian_process.kernels.CompoundKernel.diag": {
+    "signature": "gaussian_process.kernels.CompoundKernel.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X, n_kernels)",
+    "parameters": {
+      "X": "Argument to the kernel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.diag) or CompoundKernel.diag)"
+  },
+  "gaussian_process.kernels.CompoundKernel.get_params": {
+    "signature": "gaussian_process.kernels.CompoundKernel.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.get_params) or CompoundKernel.get_params)"
+  },
+  "gaussian_process.kernels.CompoundKernel.hyperparameters": {
+    "signature": "gaussian_process.kernels.CompoundKernel.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.hyperparameters) or CompoundKernel.hyperparameters)"
+  },
+  "gaussian_process.kernels.CompoundKernel.is_stationary": {
+    "signature": "gaussian_process.kernels.CompoundKernel.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.is_stationary) or CompoundKernel.is_stationary)"
+  },
+  "gaussian_process.kernels.CompoundKernel.n_dims": {
+    "signature": "gaussian_process.kernels.CompoundKernel.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.n_dims) or CompoundKernel.n_dims)"
+  },
+  "gaussian_process.kernels.CompoundKernel.requires_vector_input": {
+    "signature": "gaussian_process.kernels.CompoundKernel.requires_vector_input",
+    "description": "Returns whether the kernel is defined on discrete structures.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.requires_vector_input) or CompoundKernel.requires_vector_input)"
+  },
+  "gaussian_process.kernels.CompoundKernel.set_params": {
+    "signature": "gaussian_process.kernels.CompoundKernel.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "CompoundKernel instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.CompoundKernel",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.set_params) or CompoundKernel.set_params)"
+  },
+  "gaussian_process.kernels.CompoundKernel.theta": {
+    "signature": "gaussian_process.kernels.CompoundKernel.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import CompoundKernel\nimport inspect\nprint(inspect.getdoc(CompoundKernel.theta) or CompoundKernel.theta)"
+  },
+  "gaussian_process.kernels.ConstantKernel": {
+    "signature": "gaussian_process.kernels.ConstantKernel(constant_value=1.0, constant_value_bounds=(1e-05, 100000.0))",
+    "description": "Constant kernel.",
+    "returns": "ConstantKernel instance",
+    "parameters": {
+      "constant_value": "The constant value which defines the covariance: k(x_1, x_2) = constant_value",
+      "constant_value_bounds": "The lower and upper bound on constant_value. If set to \"fixed\", constant_value cannot be changed during hyperparameter tuning."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.ConstantKernel",
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nmodel = ConstantKernel()\nprint(model)"
+  },
+  "gaussian_process.kernels.ConstantKernel.__call__": {
+    "signature": "gaussian_process.kernels.ConstantKernel.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) is evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed. Only supported when Y is None."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.__call__) or ConstantKernel.__call__)"
+  },
+  "gaussian_process.kernels.ConstantKernel.bounds": {
+    "signature": "gaussian_process.kernels.ConstantKernel.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.bounds) or ConstantKernel.bounds)"
+  },
+  "gaussian_process.kernels.ConstantKernel.clone_with_theta": {
+    "signature": "gaussian_process.kernels.ConstantKernel.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.clone_with_theta) or ConstantKernel.clone_with_theta)"
+  },
+  "gaussian_process.kernels.ConstantKernel.diag": {
+    "signature": "gaussian_process.kernels.ConstantKernel.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Argument to the kernel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.diag) or ConstantKernel.diag)"
+  },
+  "gaussian_process.kernels.ConstantKernel.get_params": {
+    "signature": "gaussian_process.kernels.ConstantKernel.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nmodel = ConstantKernel()\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.kernels.ConstantKernel.hyperparameter_constant_value": {
+    "signature": "gaussian_process.kernels.ConstantKernel.hyperparameter_constant_value",
+    "description": "Read hyperparameter constant value for gaussian_process.kernels.ConstantKernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.hyperparameter_constant_value) or ConstantKernel.hyperparameter_constant_value)"
+  },
+  "gaussian_process.kernels.ConstantKernel.hyperparameters": {
+    "signature": "gaussian_process.kernels.ConstantKernel.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.hyperparameters) or ConstantKernel.hyperparameters)"
+  },
+  "gaussian_process.kernels.ConstantKernel.is_stationary": {
+    "signature": "gaussian_process.kernels.ConstantKernel.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.is_stationary) or ConstantKernel.is_stationary)"
+  },
+  "gaussian_process.kernels.ConstantKernel.n_dims": {
+    "signature": "gaussian_process.kernels.ConstantKernel.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.n_dims) or ConstantKernel.n_dims)"
+  },
+  "gaussian_process.kernels.ConstantKernel.requires_vector_input": {
+    "signature": "gaussian_process.kernels.ConstantKernel.requires_vector_input",
+    "description": "Whether the kernel works only on fixed-length feature vectors.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.requires_vector_input) or ConstantKernel.requires_vector_input)"
+  },
+  "gaussian_process.kernels.ConstantKernel.set_params": {
+    "signature": "gaussian_process.kernels.ConstantKernel.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "ConstantKernel instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.ConstantKernel",
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nmodel = ConstantKernel()\nprint(model.set_params())"
+  },
+  "gaussian_process.kernels.ConstantKernel.theta": {
+    "signature": "gaussian_process.kernels.ConstantKernel.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ConstantKernel\nimport inspect\nprint(inspect.getdoc(ConstantKernel.theta) or ConstantKernel.theta)"
+  },
+  "gaussian_process.kernels.DotProduct": {
+    "signature": "gaussian_process.kernels.DotProduct(sigma_0=1.0, sigma_0_bounds=(1e-05, 100000.0))",
+    "description": "Dot-Product kernel.",
+    "returns": "DotProduct instance",
+    "parameters": {
+      "sigma_0": "Parameter controlling the inhomogenity of the kernel. If sigma_0=0, the kernel is homogeneous.",
+      "sigma_0_bounds": "The lower and upper bound on 'sigma_0'. If set to \"fixed\", 'sigma_0' cannot be changed during hyperparameter tuning."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.DotProduct",
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nmodel = DotProduct()\nprint(model)"
+  },
+  "gaussian_process.kernels.DotProduct.__call__": {
+    "signature": "gaussian_process.kernels.DotProduct.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) if evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed. Only supported when Y is None."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.__call__) or DotProduct.__call__)"
+  },
+  "gaussian_process.kernels.DotProduct.bounds": {
+    "signature": "gaussian_process.kernels.DotProduct.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.bounds) or DotProduct.bounds)"
+  },
+  "gaussian_process.kernels.DotProduct.clone_with_theta": {
+    "signature": "gaussian_process.kernels.DotProduct.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.clone_with_theta) or DotProduct.clone_with_theta)"
+  },
+  "gaussian_process.kernels.DotProduct.diag": {
+    "signature": "gaussian_process.kernels.DotProduct.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.diag) or DotProduct.diag)"
+  },
+  "gaussian_process.kernels.DotProduct.get_params": {
+    "signature": "gaussian_process.kernels.DotProduct.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nmodel = DotProduct()\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.kernels.DotProduct.hyperparameter_sigma_0": {
+    "signature": "gaussian_process.kernels.DotProduct.hyperparameter_sigma_0",
+    "description": "Read hyperparameter sigma 0 for gaussian_process.kernels.DotProduct.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.hyperparameter_sigma_0) or DotProduct.hyperparameter_sigma_0)"
+  },
+  "gaussian_process.kernels.DotProduct.hyperparameters": {
+    "signature": "gaussian_process.kernels.DotProduct.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.hyperparameters) or DotProduct.hyperparameters)"
+  },
+  "gaussian_process.kernels.DotProduct.is_stationary": {
+    "signature": "gaussian_process.kernels.DotProduct.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.is_stationary) or DotProduct.is_stationary)"
+  },
+  "gaussian_process.kernels.DotProduct.n_dims": {
+    "signature": "gaussian_process.kernels.DotProduct.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.n_dims) or DotProduct.n_dims)"
+  },
+  "gaussian_process.kernels.DotProduct.requires_vector_input": {
+    "signature": "gaussian_process.kernels.DotProduct.requires_vector_input",
+    "description": "Returns whether the kernel is defined on fixed-length feature vectors or generic objects. Defaults to True for backward compatibility.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.requires_vector_input) or DotProduct.requires_vector_input)"
+  },
+  "gaussian_process.kernels.DotProduct.set_params": {
+    "signature": "gaussian_process.kernels.DotProduct.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "DotProduct instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.DotProduct",
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nmodel = DotProduct()\nprint(model.set_params())"
+  },
+  "gaussian_process.kernels.DotProduct.theta": {
+    "signature": "gaussian_process.kernels.DotProduct.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import DotProduct\nimport inspect\nprint(inspect.getdoc(DotProduct.theta) or DotProduct.theta)"
+  },
+  "gaussian_process.kernels.ExpSineSquared": {
+    "signature": "gaussian_process.kernels.ExpSineSquared(length_scale=1.0, periodicity=1.0, length_scale_bounds=(1e-05, 100000.0), periodicity_bounds=(1e-05, 100000.0))",
+    "description": "Exp-Sine-Squared kernel (aka periodic kernel).",
+    "returns": "ExpSineSquared instance",
+    "parameters": {
+      "length_scale": "The length scale of the kernel.",
+      "periodicity": "The periodicity of the kernel.",
+      "length_scale_bounds": "The lower and upper bound on 'length_scale'. If set to \"fixed\", 'length_scale' cannot be changed during hyperparameter tuning.",
+      "periodicity_bounds": "The lower and upper bound on 'periodicity'. If set to \"fixed\", 'periodicity' cannot be changed during hyperparameter tuning."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.ExpSineSquared",
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nmodel = ExpSineSquared()\nprint(model)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.__call__": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) if evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed. Only supported when Y is None."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.__call__) or ExpSineSquared.__call__)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.bounds": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.bounds) or ExpSineSquared.bounds)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.clone_with_theta": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.clone_with_theta) or ExpSineSquared.clone_with_theta)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.diag": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.diag) or ExpSineSquared.diag)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.get_params": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nmodel = ExpSineSquared()\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.kernels.ExpSineSquared.hyperparameter_length_scale": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.hyperparameter_length_scale",
+    "description": "Returns the length scale",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.hyperparameter_length_scale) or ExpSineSquared.hyperparameter_length_scale)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.hyperparameter_periodicity": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.hyperparameter_periodicity",
+    "description": "Read hyperparameter periodicity for gaussian_process.kernels.ExpSineSquared.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.hyperparameter_periodicity) or ExpSineSquared.hyperparameter_periodicity)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.hyperparameters": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.hyperparameters) or ExpSineSquared.hyperparameters)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.is_stationary": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.is_stationary) or ExpSineSquared.is_stationary)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.n_dims": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.n_dims) or ExpSineSquared.n_dims)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.requires_vector_input": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.requires_vector_input",
+    "description": "Returns whether the kernel is defined on fixed-length feature vectors or generic objects. Defaults to True for backward compatibility.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.requires_vector_input) or ExpSineSquared.requires_vector_input)"
+  },
+  "gaussian_process.kernels.ExpSineSquared.set_params": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "ExpSineSquared instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.ExpSineSquared",
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nmodel = ExpSineSquared()\nprint(model.set_params())"
+  },
+  "gaussian_process.kernels.ExpSineSquared.theta": {
+    "signature": "gaussian_process.kernels.ExpSineSquared.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import ExpSineSquared\nimport inspect\nprint(inspect.getdoc(ExpSineSquared.theta) or ExpSineSquared.theta)"
+  },
+  "gaussian_process.kernels.Exponentiation": {
+    "signature": "gaussian_process.kernels.Exponentiation(kernel, exponent)",
+    "description": "The Exponentiation kernel takes one base kernel and a scalar parameter p and combines them via",
+    "returns": "Exponentiation instance",
+    "parameters": {
+      "kernel": "The base kernel",
+      "exponent": "The exponent for the base kernel"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.Exponentiation",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation) or Exponentiation)"
+  },
+  "gaussian_process.kernels.Exponentiation.__call__": {
+    "signature": "gaussian_process.kernels.Exponentiation.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) is evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.__call__) or Exponentiation.__call__)"
+  },
+  "gaussian_process.kernels.Exponentiation.bounds": {
+    "signature": "gaussian_process.kernels.Exponentiation.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.bounds) or Exponentiation.bounds)"
+  },
+  "gaussian_process.kernels.Exponentiation.clone_with_theta": {
+    "signature": "gaussian_process.kernels.Exponentiation.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.clone_with_theta) or Exponentiation.clone_with_theta)"
+  },
+  "gaussian_process.kernels.Exponentiation.diag": {
+    "signature": "gaussian_process.kernels.Exponentiation.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Argument to the kernel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.diag) or Exponentiation.diag)"
+  },
+  "gaussian_process.kernels.Exponentiation.get_params": {
+    "signature": "gaussian_process.kernels.Exponentiation.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.get_params) or Exponentiation.get_params)"
+  },
+  "gaussian_process.kernels.Exponentiation.hyperparameters": {
+    "signature": "gaussian_process.kernels.Exponentiation.hyperparameters",
+    "description": "Returns a list of all hyperparameter.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.hyperparameters) or Exponentiation.hyperparameters)"
+  },
+  "gaussian_process.kernels.Exponentiation.is_stationary": {
+    "signature": "gaussian_process.kernels.Exponentiation.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.is_stationary) or Exponentiation.is_stationary)"
+  },
+  "gaussian_process.kernels.Exponentiation.n_dims": {
+    "signature": "gaussian_process.kernels.Exponentiation.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.n_dims) or Exponentiation.n_dims)"
+  },
+  "gaussian_process.kernels.Exponentiation.requires_vector_input": {
+    "signature": "gaussian_process.kernels.Exponentiation.requires_vector_input",
+    "description": "Returns whether the kernel is defined on discrete structures.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.requires_vector_input) or Exponentiation.requires_vector_input)"
+  },
+  "gaussian_process.kernels.Exponentiation.set_params": {
+    "signature": "gaussian_process.kernels.Exponentiation.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "Exponentiation instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.Exponentiation",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.set_params) or Exponentiation.set_params)"
+  },
+  "gaussian_process.kernels.Exponentiation.theta": {
+    "signature": "gaussian_process.kernels.Exponentiation.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Exponentiation\nimport inspect\nprint(inspect.getdoc(Exponentiation.theta) or Exponentiation.theta)"
+  },
+  "gaussian_process.kernels.Hyperparameter": {
+    "signature": "gaussian_process.kernels.Hyperparameter(name, value_type, bounds, n_elements=1, fixed=None)",
+    "description": "A kernel hyperparameter's specification in form of a namedtuple.",
+    "returns": "Hyperparameter instance",
+    "parameters": {
+      "name": "Controls name for Hyperparameter.",
+      "value_type": "Controls value type for Hyperparameter.",
+      "bounds": "Controls bounds for Hyperparameter.",
+      "n_elements": "Controls n elements for Hyperparameter.",
+      "fixed": "Controls fixed for Hyperparameter."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.Hyperparameter",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Hyperparameter\nimport inspect\nprint(inspect.getdoc(Hyperparameter) or Hyperparameter)"
+  },
+  "gaussian_process.kernels.Hyperparameter.bounds": {
+    "signature": "gaussian_process.kernels.Hyperparameter.bounds",
+    "description": "Alias for field number 2",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Hyperparameter\nimport inspect\nprint(inspect.getdoc(Hyperparameter.bounds) or Hyperparameter.bounds)"
+  },
+  "gaussian_process.kernels.Hyperparameter.count": {
+    "signature": "gaussian_process.kernels.Hyperparameter.count(value, /)",
+    "description": "Return number of occurrences of value.",
+    "returns": "int",
+    "parameters": {
+      "value": "Controls value for count."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Hyperparameter\nimport inspect\nprint(inspect.getdoc(Hyperparameter.count) or Hyperparameter.count)"
+  },
+  "gaussian_process.kernels.Hyperparameter.fixed": {
+    "signature": "gaussian_process.kernels.Hyperparameter.fixed",
+    "description": "Alias for field number 4",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Hyperparameter\nimport inspect\nprint(inspect.getdoc(Hyperparameter.fixed) or Hyperparameter.fixed)"
+  },
+  "gaussian_process.kernels.Hyperparameter.index": {
+    "signature": "gaussian_process.kernels.Hyperparameter.index(value, start=0, stop=9223372036854775807, /)",
+    "description": "Return first index of value.",
+    "returns": "int",
+    "parameters": {
+      "value": "Controls value for index.",
+      "start": "Controls start for index.",
+      "stop": "Controls stop for index."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Hyperparameter\nimport inspect\nprint(inspect.getdoc(Hyperparameter.index) or Hyperparameter.index)"
+  },
+  "gaussian_process.kernels.Hyperparameter.n_elements": {
+    "signature": "gaussian_process.kernels.Hyperparameter.n_elements",
+    "description": "Alias for field number 3",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Hyperparameter\nimport inspect\nprint(inspect.getdoc(Hyperparameter.n_elements) or Hyperparameter.n_elements)"
+  },
+  "gaussian_process.kernels.Hyperparameter.name": {
+    "signature": "gaussian_process.kernels.Hyperparameter.name",
+    "description": "Alias for field number 0",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Hyperparameter\nimport inspect\nprint(inspect.getdoc(Hyperparameter.name) or Hyperparameter.name)"
+  },
+  "gaussian_process.kernels.Hyperparameter.value_type": {
+    "signature": "gaussian_process.kernels.Hyperparameter.value_type",
+    "description": "Alias for field number 1",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Hyperparameter\nimport inspect\nprint(inspect.getdoc(Hyperparameter.value_type) or Hyperparameter.value_type)"
+  },
+  "gaussian_process.kernels.Kernel": {
+    "signature": "gaussian_process.kernels.Kernel()",
+    "description": "Base class for all kernels.",
+    "returns": "Kernel instance",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.Kernel",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel) or Kernel)"
+  },
+  "gaussian_process.kernels.Kernel.__call__": {
+    "signature": "gaussian_process.kernels.Kernel.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Evaluate the kernel.",
+    "returns": "None",
+    "parameters": {
+      "X": "Input samples, one row per observation.",
+      "Y": "Controls Y for __call__.",
+      "eval_gradient": "Controls eval gradient for __call__."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.__call__) or Kernel.__call__)"
+  },
+  "gaussian_process.kernels.Kernel.bounds": {
+    "signature": "gaussian_process.kernels.Kernel.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.bounds) or Kernel.bounds)"
+  },
+  "gaussian_process.kernels.Kernel.clone_with_theta": {
+    "signature": "gaussian_process.kernels.Kernel.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.clone_with_theta) or Kernel.clone_with_theta)"
+  },
+  "gaussian_process.kernels.Kernel.diag": {
+    "signature": "gaussian_process.kernels.Kernel.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.diag) or Kernel.diag)"
+  },
+  "gaussian_process.kernels.Kernel.get_params": {
+    "signature": "gaussian_process.kernels.Kernel.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.get_params) or Kernel.get_params)"
+  },
+  "gaussian_process.kernels.Kernel.hyperparameters": {
+    "signature": "gaussian_process.kernels.Kernel.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.hyperparameters) or Kernel.hyperparameters)"
+  },
+  "gaussian_process.kernels.Kernel.is_stationary": {
+    "signature": "gaussian_process.kernels.Kernel.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.is_stationary) or Kernel.is_stationary)"
+  },
+  "gaussian_process.kernels.Kernel.n_dims": {
+    "signature": "gaussian_process.kernels.Kernel.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.n_dims) or Kernel.n_dims)"
+  },
+  "gaussian_process.kernels.Kernel.requires_vector_input": {
+    "signature": "gaussian_process.kernels.Kernel.requires_vector_input",
+    "description": "Returns whether the kernel is defined on fixed-length feature vectors or generic objects. Defaults to True for backward compatibility.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.requires_vector_input) or Kernel.requires_vector_input)"
+  },
+  "gaussian_process.kernels.Kernel.set_params": {
+    "signature": "gaussian_process.kernels.Kernel.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "Kernel instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.Kernel",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.set_params) or Kernel.set_params)"
+  },
+  "gaussian_process.kernels.Kernel.theta": {
+    "signature": "gaussian_process.kernels.Kernel.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Kernel\nimport inspect\nprint(inspect.getdoc(Kernel.theta) or Kernel.theta)"
+  },
+  "gaussian_process.kernels.Matern": {
+    "signature": "gaussian_process.kernels.Matern(length_scale=1.0, length_scale_bounds=(1e-05, 100000.0), nu=1.5)",
+    "description": "Matern kernel.",
+    "returns": "Matern instance",
+    "parameters": {
+      "length_scale": "The length scale of the kernel. If a float, an isotropic kernel is used. If an array, an anisotropic kernel is used where each dimension of l defines the length-scale of the respective feature dimension.",
+      "length_scale_bounds": "The lower and upper bound on 'length_scale'. If set to \"fixed\", 'length_scale' cannot be changed during hyperparameter tuning.",
+      "nu": "The parameter nu controlling the smoothness of the learned function."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.Matern",
+    "example": "from sklearn.gaussian_process.kernels import Matern\nmodel = Matern()\nprint(model)"
+  },
+  "gaussian_process.kernels.Matern.__call__": {
+    "signature": "gaussian_process.kernels.Matern.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) if evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed. Only supported when Y is None."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.__call__) or Matern.__call__)"
+  },
+  "gaussian_process.kernels.Matern.anisotropic": {
+    "signature": "gaussian_process.kernels.Matern.anisotropic",
+    "description": "Read anisotropic for gaussian_process.kernels.Matern.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.anisotropic) or Matern.anisotropic)"
+  },
+  "gaussian_process.kernels.Matern.bounds": {
+    "signature": "gaussian_process.kernels.Matern.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.bounds) or Matern.bounds)"
+  },
+  "gaussian_process.kernels.Matern.clone_with_theta": {
+    "signature": "gaussian_process.kernels.Matern.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.clone_with_theta) or Matern.clone_with_theta)"
+  },
+  "gaussian_process.kernels.Matern.diag": {
+    "signature": "gaussian_process.kernels.Matern.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.diag) or Matern.diag)"
+  },
+  "gaussian_process.kernels.Matern.get_params": {
+    "signature": "gaussian_process.kernels.Matern.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process.kernels import Matern\nmodel = Matern()\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.kernels.Matern.hyperparameter_length_scale": {
+    "signature": "gaussian_process.kernels.Matern.hyperparameter_length_scale",
+    "description": "Read hyperparameter length scale for gaussian_process.kernels.Matern.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.hyperparameter_length_scale) or Matern.hyperparameter_length_scale)"
+  },
+  "gaussian_process.kernels.Matern.hyperparameters": {
+    "signature": "gaussian_process.kernels.Matern.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.hyperparameters) or Matern.hyperparameters)"
+  },
+  "gaussian_process.kernels.Matern.is_stationary": {
+    "signature": "gaussian_process.kernels.Matern.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.is_stationary) or Matern.is_stationary)"
+  },
+  "gaussian_process.kernels.Matern.n_dims": {
+    "signature": "gaussian_process.kernels.Matern.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.n_dims) or Matern.n_dims)"
+  },
+  "gaussian_process.kernels.Matern.requires_vector_input": {
+    "signature": "gaussian_process.kernels.Matern.requires_vector_input",
+    "description": "Returns whether the kernel is defined on fixed-length feature vectors or generic objects. Defaults to True for backward compatibility.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.requires_vector_input) or Matern.requires_vector_input)"
+  },
+  "gaussian_process.kernels.Matern.set_params": {
+    "signature": "gaussian_process.kernels.Matern.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "Matern instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.Matern",
+    "example": "from sklearn.gaussian_process.kernels import Matern\nmodel = Matern()\nprint(model.set_params())"
+  },
+  "gaussian_process.kernels.Matern.theta": {
+    "signature": "gaussian_process.kernels.Matern.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Matern\nimport inspect\nprint(inspect.getdoc(Matern.theta) or Matern.theta)"
+  },
+  "gaussian_process.kernels.PairwiseKernel": {
+    "signature": "gaussian_process.kernels.PairwiseKernel(gamma=1.0, gamma_bounds=(1e-05, 100000.0), metric='linear', pairwise_kernels_kwargs=None)",
+    "description": "Wrapper for kernels in sklearn.metrics.pairwise.",
+    "returns": "PairwiseKernel instance",
+    "parameters": {
+      "gamma": "Parameter gamma of the pairwise kernel specified by metric. It should be positive.",
+      "gamma_bounds": "The lower and upper bound on 'gamma'. If set to \"fixed\", 'gamma' cannot be changed during hyperparameter tuning.",
+      "metric": "The metric to use when calculating kernel between instances in a feature array.",
+      "pairwise_kernels_kwargs": "All entries of this dict (if any) are passed as keyword arguments to the pairwise kernel function."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.PairwiseKernel",
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nmodel = PairwiseKernel()\nprint(model)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.__call__": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) if evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed. Only supported when Y is None."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.__call__) or PairwiseKernel.__call__)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.bounds": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.bounds) or PairwiseKernel.bounds)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.clone_with_theta": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.clone_with_theta) or PairwiseKernel.clone_with_theta)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.diag": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.diag) or PairwiseKernel.diag)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.get_params": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nmodel = PairwiseKernel()\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.kernels.PairwiseKernel.hyperparameter_gamma": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.hyperparameter_gamma",
+    "description": "Read hyperparameter gamma for gaussian_process.kernels.PairwiseKernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.hyperparameter_gamma) or PairwiseKernel.hyperparameter_gamma)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.hyperparameters": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.hyperparameters) or PairwiseKernel.hyperparameters)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.is_stationary": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.is_stationary) or PairwiseKernel.is_stationary)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.n_dims": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.n_dims) or PairwiseKernel.n_dims)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.requires_vector_input": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.requires_vector_input",
+    "description": "Returns whether the kernel is defined on fixed-length feature vectors or generic objects. Defaults to True for backward compatibility.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.requires_vector_input) or PairwiseKernel.requires_vector_input)"
+  },
+  "gaussian_process.kernels.PairwiseKernel.set_params": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "PairwiseKernel instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.PairwiseKernel",
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nmodel = PairwiseKernel()\nprint(model.set_params())"
+  },
+  "gaussian_process.kernels.PairwiseKernel.theta": {
+    "signature": "gaussian_process.kernels.PairwiseKernel.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import PairwiseKernel\nimport inspect\nprint(inspect.getdoc(PairwiseKernel.theta) or PairwiseKernel.theta)"
+  },
+  "gaussian_process.kernels.Product": {
+    "signature": "gaussian_process.kernels.Product(k1, k2)",
+    "description": "The Product kernel takes two kernels k_1 and k_2 and combines them via",
+    "returns": "Product instance",
+    "parameters": {
+      "k1": "The first base-kernel of the product-kernel",
+      "k2": "The second base-kernel of the product-kernel"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.Product",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product) or Product)"
+  },
+  "gaussian_process.kernels.Product.__call__": {
+    "signature": "gaussian_process.kernels.Product.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) is evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.__call__) or Product.__call__)"
+  },
+  "gaussian_process.kernels.Product.bounds": {
+    "signature": "gaussian_process.kernels.Product.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.bounds) or Product.bounds)"
+  },
+  "gaussian_process.kernels.Product.clone_with_theta": {
+    "signature": "gaussian_process.kernels.Product.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.clone_with_theta) or Product.clone_with_theta)"
+  },
+  "gaussian_process.kernels.Product.diag": {
+    "signature": "gaussian_process.kernels.Product.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Argument to the kernel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.diag) or Product.diag)"
+  },
+  "gaussian_process.kernels.Product.get_params": {
+    "signature": "gaussian_process.kernels.Product.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.get_params) or Product.get_params)"
+  },
+  "gaussian_process.kernels.Product.hyperparameters": {
+    "signature": "gaussian_process.kernels.Product.hyperparameters",
+    "description": "Returns a list of all hyperparameter.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.hyperparameters) or Product.hyperparameters)"
+  },
+  "gaussian_process.kernels.Product.is_stationary": {
+    "signature": "gaussian_process.kernels.Product.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.is_stationary) or Product.is_stationary)"
+  },
+  "gaussian_process.kernels.Product.n_dims": {
+    "signature": "gaussian_process.kernels.Product.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.n_dims) or Product.n_dims)"
+  },
+  "gaussian_process.kernels.Product.requires_vector_input": {
+    "signature": "gaussian_process.kernels.Product.requires_vector_input",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.requires_vector_input) or Product.requires_vector_input)"
+  },
+  "gaussian_process.kernels.Product.set_params": {
+    "signature": "gaussian_process.kernels.Product.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "Product instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.Product",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.set_params) or Product.set_params)"
+  },
+  "gaussian_process.kernels.Product.theta": {
+    "signature": "gaussian_process.kernels.Product.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Product\nimport inspect\nprint(inspect.getdoc(Product.theta) or Product.theta)"
+  },
+  "gaussian_process.kernels.RBF": {
+    "signature": "gaussian_process.kernels.RBF(length_scale=1.0, length_scale_bounds=(1e-05, 100000.0))",
+    "description": "Radial basis function kernel (aka squared-exponential kernel).",
+    "returns": "RBF instance",
+    "parameters": {
+      "length_scale": "The length scale of the kernel. If a float, an isotropic kernel is used. If an array, an anisotropic kernel is used where each dimension of l defines the length-scale of the respective feature dimension.",
+      "length_scale_bounds": "The lower and upper bound on 'length_scale'. If set to \"fixed\", 'length_scale' cannot be changed during hyperparameter tuning."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.RBF",
+    "example": "from sklearn.gaussian_process.kernels import RBF\nmodel = RBF()\nprint(model)"
+  },
+  "gaussian_process.kernels.RBF.__call__": {
+    "signature": "gaussian_process.kernels.RBF.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) if evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed. Only supported when Y is None."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.__call__) or RBF.__call__)"
+  },
+  "gaussian_process.kernels.RBF.anisotropic": {
+    "signature": "gaussian_process.kernels.RBF.anisotropic",
+    "description": "Read anisotropic for gaussian_process.kernels.RBF.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.anisotropic) or RBF.anisotropic)"
+  },
+  "gaussian_process.kernels.RBF.bounds": {
+    "signature": "gaussian_process.kernels.RBF.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.bounds) or RBF.bounds)"
+  },
+  "gaussian_process.kernels.RBF.clone_with_theta": {
+    "signature": "gaussian_process.kernels.RBF.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.clone_with_theta) or RBF.clone_with_theta)"
+  },
+  "gaussian_process.kernels.RBF.diag": {
+    "signature": "gaussian_process.kernels.RBF.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.diag) or RBF.diag)"
+  },
+  "gaussian_process.kernels.RBF.get_params": {
+    "signature": "gaussian_process.kernels.RBF.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process.kernels import RBF\nmodel = RBF()\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.kernels.RBF.hyperparameter_length_scale": {
+    "signature": "gaussian_process.kernels.RBF.hyperparameter_length_scale",
+    "description": "Read hyperparameter length scale for gaussian_process.kernels.RBF.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.hyperparameter_length_scale) or RBF.hyperparameter_length_scale)"
+  },
+  "gaussian_process.kernels.RBF.hyperparameters": {
+    "signature": "gaussian_process.kernels.RBF.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.hyperparameters) or RBF.hyperparameters)"
+  },
+  "gaussian_process.kernels.RBF.is_stationary": {
+    "signature": "gaussian_process.kernels.RBF.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.is_stationary) or RBF.is_stationary)"
+  },
+  "gaussian_process.kernels.RBF.n_dims": {
+    "signature": "gaussian_process.kernels.RBF.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.n_dims) or RBF.n_dims)"
+  },
+  "gaussian_process.kernels.RBF.requires_vector_input": {
+    "signature": "gaussian_process.kernels.RBF.requires_vector_input",
+    "description": "Returns whether the kernel is defined on fixed-length feature vectors or generic objects. Defaults to True for backward compatibility.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.requires_vector_input) or RBF.requires_vector_input)"
+  },
+  "gaussian_process.kernels.RBF.set_params": {
+    "signature": "gaussian_process.kernels.RBF.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "RBF instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.RBF",
+    "example": "from sklearn.gaussian_process.kernels import RBF\nmodel = RBF()\nprint(model.set_params())"
+  },
+  "gaussian_process.kernels.RBF.theta": {
+    "signature": "gaussian_process.kernels.RBF.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RBF\nimport inspect\nprint(inspect.getdoc(RBF.theta) or RBF.theta)"
+  },
+  "gaussian_process.kernels.RationalQuadratic": {
+    "signature": "gaussian_process.kernels.RationalQuadratic(length_scale=1.0, alpha=1.0, length_scale_bounds=(1e-05, 100000.0), alpha_bounds=(1e-05, 100000.0))",
+    "description": "Rational Quadratic kernel.",
+    "returns": "RationalQuadratic instance",
+    "parameters": {
+      "length_scale": "The length scale of the kernel.",
+      "alpha": "Scale mixture parameter",
+      "length_scale_bounds": "The lower and upper bound on 'length_scale'. If set to \"fixed\", 'length_scale' cannot be changed during hyperparameter tuning.",
+      "alpha_bounds": "The lower and upper bound on 'alpha'. If set to \"fixed\", 'alpha' cannot be changed during hyperparameter tuning."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.RationalQuadratic",
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nmodel = RationalQuadratic()\nprint(model)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.__call__": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims)",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) if evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed. Only supported when Y is None."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.__call__) or RationalQuadratic.__call__)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.bounds": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.bounds) or RationalQuadratic.bounds)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.clone_with_theta": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.clone_with_theta) or RationalQuadratic.clone_with_theta)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.diag": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.diag) or RationalQuadratic.diag)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.get_params": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nmodel = RationalQuadratic()\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.kernels.RationalQuadratic.hyperparameter_alpha": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.hyperparameter_alpha",
+    "description": "Read hyperparameter alpha for gaussian_process.kernels.RationalQuadratic.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.hyperparameter_alpha) or RationalQuadratic.hyperparameter_alpha)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.hyperparameter_length_scale": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.hyperparameter_length_scale",
+    "description": "Read hyperparameter length scale for gaussian_process.kernels.RationalQuadratic.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.hyperparameter_length_scale) or RationalQuadratic.hyperparameter_length_scale)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.hyperparameters": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.hyperparameters) or RationalQuadratic.hyperparameters)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.is_stationary": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.is_stationary) or RationalQuadratic.is_stationary)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.n_dims": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.n_dims) or RationalQuadratic.n_dims)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.requires_vector_input": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.requires_vector_input",
+    "description": "Returns whether the kernel is defined on fixed-length feature vectors or generic objects. Defaults to True for backward compatibility.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.requires_vector_input) or RationalQuadratic.requires_vector_input)"
+  },
+  "gaussian_process.kernels.RationalQuadratic.set_params": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "RationalQuadratic instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.RationalQuadratic",
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nmodel = RationalQuadratic()\nprint(model.set_params())"
+  },
+  "gaussian_process.kernels.RationalQuadratic.theta": {
+    "signature": "gaussian_process.kernels.RationalQuadratic.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import RationalQuadratic\nimport inspect\nprint(inspect.getdoc(RationalQuadratic.theta) or RationalQuadratic.theta)"
+  },
+  "gaussian_process.kernels.Sum": {
+    "signature": "gaussian_process.kernels.Sum(k1, k2)",
+    "description": "The Sum kernel takes two kernels k_1 and k_2 and combines them via",
+    "returns": "Sum instance",
+    "parameters": {
+      "k1": "The first base-kernel of the sum-kernel",
+      "k2": "The second base-kernel of the sum-kernel"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.Sum",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum) or Sum)"
+  },
+  "gaussian_process.kernels.Sum.__call__": {
+    "signature": "gaussian_process.kernels.Sum.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) is evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.__call__) or Sum.__call__)"
+  },
+  "gaussian_process.kernels.Sum.bounds": {
+    "signature": "gaussian_process.kernels.Sum.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.bounds) or Sum.bounds)"
+  },
+  "gaussian_process.kernels.Sum.clone_with_theta": {
+    "signature": "gaussian_process.kernels.Sum.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.clone_with_theta) or Sum.clone_with_theta)"
+  },
+  "gaussian_process.kernels.Sum.diag": {
+    "signature": "gaussian_process.kernels.Sum.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Argument to the kernel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.diag) or Sum.diag)"
+  },
+  "gaussian_process.kernels.Sum.get_params": {
+    "signature": "gaussian_process.kernels.Sum.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.get_params) or Sum.get_params)"
+  },
+  "gaussian_process.kernels.Sum.hyperparameters": {
+    "signature": "gaussian_process.kernels.Sum.hyperparameters",
+    "description": "Returns a list of all hyperparameter.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.hyperparameters) or Sum.hyperparameters)"
+  },
+  "gaussian_process.kernels.Sum.is_stationary": {
+    "signature": "gaussian_process.kernels.Sum.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.is_stationary) or Sum.is_stationary)"
+  },
+  "gaussian_process.kernels.Sum.n_dims": {
+    "signature": "gaussian_process.kernels.Sum.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.n_dims) or Sum.n_dims)"
+  },
+  "gaussian_process.kernels.Sum.requires_vector_input": {
+    "signature": "gaussian_process.kernels.Sum.requires_vector_input",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.requires_vector_input) or Sum.requires_vector_input)"
+  },
+  "gaussian_process.kernels.Sum.set_params": {
+    "signature": "gaussian_process.kernels.Sum.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "Sum instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.Sum",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.set_params) or Sum.set_params)"
+  },
+  "gaussian_process.kernels.Sum.theta": {
+    "signature": "gaussian_process.kernels.Sum.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import Sum\nimport inspect\nprint(inspect.getdoc(Sum.theta) or Sum.theta)"
+  },
+  "gaussian_process.kernels.WhiteKernel": {
+    "signature": "gaussian_process.kernels.WhiteKernel(noise_level=1.0, noise_level_bounds=(1e-05, 100000.0))",
+    "description": "White kernel.",
+    "returns": "WhiteKernel instance",
+    "parameters": {
+      "noise_level": "Parameter controlling the noise level (variance)",
+      "noise_level_bounds": "The lower and upper bound on 'noise_level'. If set to \"fixed\", 'noise_level' cannot be changed during hyperparameter tuning."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.gaussian_process.kernels.WhiteKernel",
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nmodel = WhiteKernel()\nprint(model)"
+  },
+  "gaussian_process.kernels.WhiteKernel.__call__": {
+    "signature": "gaussian_process.kernels.WhiteKernel.__call__(X, Y=None, eval_gradient=False)",
+    "description": "Return the kernel k(X, Y) and optionally its gradient.",
+    "returns": "K : ndarray of shape (n_samples_X, n_samples_Y) K_gradient : ndarray of shape (n_samples_X, n_samples_X, n_dims), optional",
+    "parameters": {
+      "X": "Left argument of the returned kernel k(X, Y)",
+      "Y": "Right argument of the returned kernel k(X, Y). If None, k(X, X) is evaluated instead.",
+      "eval_gradient": "Determines whether the gradient with respect to the log of the kernel hyperparameter is computed. Only supported when Y is None."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.__call__) or WhiteKernel.__call__)"
+  },
+  "gaussian_process.kernels.WhiteKernel.bounds": {
+    "signature": "gaussian_process.kernels.WhiteKernel.bounds",
+    "description": "Returns the log-transformed bounds on the theta.",
+    "returns": "bounds : ndarray of shape (n_dims, 2)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.bounds) or WhiteKernel.bounds)"
+  },
+  "gaussian_process.kernels.WhiteKernel.clone_with_theta": {
+    "signature": "gaussian_process.kernels.WhiteKernel.clone_with_theta(theta)",
+    "description": "Returns a clone of self with given hyperparameters theta.",
+    "returns": "Kernel with updated hyperparameters",
+    "parameters": {
+      "theta": "The hyperparameters"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.clone_with_theta) or WhiteKernel.clone_with_theta)"
+  },
+  "gaussian_process.kernels.WhiteKernel.diag": {
+    "signature": "gaussian_process.kernels.WhiteKernel.diag(X)",
+    "description": "Returns the diagonal of the kernel k(X, X).",
+    "returns": "K_diag : ndarray of shape (n_samples_X,)",
+    "parameters": {
+      "X": "Argument to the kernel."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.diag) or WhiteKernel.diag)"
+  },
+  "gaussian_process.kernels.WhiteKernel.get_params": {
+    "signature": "gaussian_process.kernels.WhiteKernel.get_params(deep=True)",
+    "description": "Get parameters of this kernel.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nmodel = WhiteKernel()\nprint(model.get_params(deep=False))"
+  },
+  "gaussian_process.kernels.WhiteKernel.hyperparameter_noise_level": {
+    "signature": "gaussian_process.kernels.WhiteKernel.hyperparameter_noise_level",
+    "description": "Read hyperparameter noise level for gaussian_process.kernels.WhiteKernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.hyperparameter_noise_level) or WhiteKernel.hyperparameter_noise_level)"
+  },
+  "gaussian_process.kernels.WhiteKernel.hyperparameters": {
+    "signature": "gaussian_process.kernels.WhiteKernel.hyperparameters",
+    "description": "Returns a list of all hyperparameter specifications.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.hyperparameters) or WhiteKernel.hyperparameters)"
+  },
+  "gaussian_process.kernels.WhiteKernel.is_stationary": {
+    "signature": "gaussian_process.kernels.WhiteKernel.is_stationary()",
+    "description": "Returns whether the kernel is stationary.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.is_stationary) or WhiteKernel.is_stationary)"
+  },
+  "gaussian_process.kernels.WhiteKernel.n_dims": {
+    "signature": "gaussian_process.kernels.WhiteKernel.n_dims",
+    "description": "Returns the number of non-fixed hyperparameters of the kernel.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.n_dims) or WhiteKernel.n_dims)"
+  },
+  "gaussian_process.kernels.WhiteKernel.requires_vector_input": {
+    "signature": "gaussian_process.kernels.WhiteKernel.requires_vector_input",
+    "description": "Whether the kernel works only on fixed-length feature vectors.",
+    "returns": "Property value",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.requires_vector_input) or WhiteKernel.requires_vector_input)"
+  },
+  "gaussian_process.kernels.WhiteKernel.set_params": {
+    "signature": "gaussian_process.kernels.WhiteKernel.set_params(**params)",
+    "description": "Set the parameters of this kernel.",
+    "returns": "WhiteKernel instance",
+    "parameters": {
+      "params": "Named estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.gaussian_process.kernels.WhiteKernel",
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nmodel = WhiteKernel()\nprint(model.set_params())"
+  },
+  "gaussian_process.kernels.WhiteKernel.theta": {
+    "signature": "gaussian_process.kernels.WhiteKernel.theta",
+    "description": "Returns the (flattened, log-transformed) non-fixed hyperparameters.",
+    "returns": "theta : ndarray of shape (n_dims,)",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.gaussian_process.kernels import WhiteKernel\nimport inspect\nprint(inspect.getdoc(WhiteKernel.theta) or WhiteKernel.theta)"
+  }
+}

@@ -1,0 +1,1040 @@
+{
+  "UserString": {
+    "signature": "UserString(seq)",
+    "description": "Wraps text so subclasses can customize string behavior.",
+    "returns": "UserString",
+    "note": "The data attribute stores a plain string. Some operations such as split return ordinary Python values.",
+    "parameters": {
+      "seq": "String, UserString or object converted to text."
+    },
+    "resultType": "collections.UserString",
+    "example": "from collections import UserString\ntag = UserString(123)\nprint(tag.data, type(tag.data).__name__)",
+    "output": "123 str",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).data)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "banana"
+        }
+      ]
+    }
+  },
+  "UserString.split": {
+    "signature": "UserString.split(sep=None, maxsplit=-1)",
+    "description": "Breaks text into fields.",
+    "returns": "list",
+    "note": "The default groups consecutive whitespace. Explicit separators preserve empty fields.",
+    "example": "from collections import UserString\nprint(UserString(\"a,,b\").split(\",\"))",
+    "output": "['a', '', 'b']",
+    "resultType": "list",
+    "parameters": {
+      "sep": "Exact delimiter. With None, runs of whitespace count as one separator.",
+      "maxsplit": "Maximum number of cuts. A negative value allows all cuts."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).split(\",\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "a,,b"
+        }
+      ]
+    }
+  },
+  "UserString.join": {
+    "signature": "UserString.join(seq)",
+    "description": "Combines strings using the receiver as the separator.",
+    "returns": "str",
+    "note": "The result is a plain string.",
+    "example": "from collections import UserString\nprint(UserString(\"-\").join([\"x\", \"y\"]))",
+    "output": "x-y",
+    "resultType": "str",
+    "parameters": {
+      "seq": "Iterable of plain strings. Convert wrapped elements with str first."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).join([\"x\", \"y\"]))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "-"
+        }
+      ]
+    }
+  },
+  "UserString.strip": {
+    "signature": "UserString.strip(chars=None)",
+    "description": "Removes matching characters from both ends.",
+    "returns": "UserString",
+    "note": "The argument specifies a set of characters, not a complete prefix.",
+    "example": "from collections import UserString\nprint(UserString(\"abbaXba\").strip(\"ab\"))",
+    "output": "X",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "chars": "Characters to trim repeatedly. Omit this argument to trim whitespace."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).strip(\"ab\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "abbaXba"
+        }
+      ]
+    }
+  },
+  "UserString.replace": {
+    "signature": "UserString.replace(old, new, maxsplit=-1)",
+    "description": "Returns text with matching substrings replaced.",
+    "returns": "UserString",
+    "note": "The third argument limits replacements. Negative values replace every occurrence.",
+    "example": "from collections import UserString\nprint(UserString(\"abab\").replace(\"a\", \"z\", 1))",
+    "output": "zbab",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "old": "Text to look for in the original string.",
+      "new": "Replacement text for each matching occurrence.",
+      "maxsplit": "Maximum replacements to perform. The default replaces every occurrence."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).replace(\"a\", \"z\", 1))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "abab"
+        }
+      ]
+    }
+  },
+  "UserString.lower": {
+    "signature": "UserString.lower()",
+    "description": "Converts cased characters to lowercase.",
+    "returns": "UserString",
+    "note": "For caseless Unicode comparisons consider casefold.",
+    "example": "from collections import UserString\nprint(UserString(\"Hello\").lower())",
+    "output": "hello",
+    "resultType": "collections.UserString",
+    "parameters": {},
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).lower())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello"
+        }
+      ]
+    }
+  },
+  "UserString.upper": {
+    "signature": "UserString.upper()",
+    "description": "Converts cased characters to uppercase.",
+    "returns": "UserString",
+    "note": "Unicode conversions can change the length of the result.",
+    "example": "from collections import UserString\nprint(UserString(\"Hello\").upper())",
+    "output": "HELLO",
+    "resultType": "collections.UserString",
+    "parameters": {},
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).upper())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello"
+        }
+      ]
+    }
+  },
+  "UserString.find": {
+    "signature": "UserString.find(sub, start=0, end=...)",
+    "description": "Looks up the first matching substring.",
+    "returns": "int",
+    "note": "Missing matches return -1, which is also a valid negative index.",
+    "example": "from collections import UserString\nprint(UserString(\"abc\").find(\"x\"))",
+    "output": "-1",
+    "parameters": {
+      "sub": "Substring to locate within the selected portion of text.",
+      "start": "First character position included in the search.",
+      "end": "Position where the search stops, excluding that character."
+    },
+    "resultType": "int",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).find(\"x\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "abc"
+        }
+      ]
+    }
+  },
+  "UserString.capitalize": {
+    "signature": "UserString.capitalize()",
+    "description": "Titlecases the first character and lowercases the rest.",
+    "returns": "UserString",
+    "note": "A leading space counts as the first character.",
+    "example": "from collections import UserString\nprint(UserString(\"hELLO THERE\").capitalize())",
+    "output": "Hello there",
+    "resultType": "collections.UserString",
+    "parameters": {},
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).capitalize())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "hELLO THERE"
+        }
+      ]
+    }
+  },
+  "UserString.casefold": {
+    "signature": "UserString.casefold()",
+    "description": "Normalizes case for Unicode text comparisons.",
+    "returns": "UserString",
+    "note": "Some letters expand into multiple characters.",
+    "example": "from collections import UserString\nprint(UserString(\"Straße\").casefold() == UserString(\"STRASSE\").casefold())",
+    "output": "True",
+    "resultType": "collections.UserString",
+    "parameters": {},
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).casefold() == UserString(\"STRASSE\").casefold())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Straße"
+        }
+      ]
+    }
+  },
+  "UserString.center": {
+    "signature": "UserString.center(width, fillchar=' ')",
+    "description": "Pads text on both sides to reach a target width.",
+    "returns": "UserString",
+    "note": "Supply the optional one-character padding positionally.",
+    "example": "from collections import UserString\nprint(UserString(\"go\").center(6, \"-\"))",
+    "output": "--go--",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "width": "Minimum length of the result, including existing characters.",
+      "fillchar": "One character used to pad the string."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).center(6, \"-\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "go"
+        }
+      ]
+    }
+  },
+  "UserString.count": {
+    "signature": "UserString.count(sub[, start[, end]])",
+    "description": "Counts non-overlapping occurrences within a slice.",
+    "returns": "int",
+    "note": "Overlapping matches share characters and are skipped.",
+    "example": "from collections import UserString\nprint(UserString(\"banana\").count(\"ana\"))",
+    "output": "1",
+    "resultType": "int",
+    "parameters": {
+      "sub": "Substring to locate within the selected portion of text.",
+      "start": "First character position included in the search.",
+      "end": "Position where the search stops, excluding that character."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).count(\"ana\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "banana"
+        }
+      ]
+    }
+  },
+  "UserString.encode": {
+    "signature": "UserString.encode(encoding='utf-8', errors='strict')",
+    "description": "Converts text into bytes with the requested codec.",
+    "returns": "bytes",
+    "note": "One Unicode character can require several bytes.",
+    "example": "from collections import UserString\nprint(UserString(\"é\").encode(\"utf-8\"))",
+    "output": "b'\\xc3\\xa9'",
+    "resultType": "bytes",
+    "parameters": {
+      "encoding": "Codec used to turn text into bytes.",
+      "errors": "Policy for characters the codec cannot encode."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).encode(\"utf-8\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "é"
+        }
+      ]
+    }
+  },
+  "UserString.endswith": {
+    "signature": "UserString.endswith(suffix[, start[, end]])",
+    "description": "Checks whether text ends with a suffix.",
+    "returns": "bool",
+    "note": "A tuple tests multiple possible endings.",
+    "example": "from collections import UserString\nprint(UserString(\"data.csv\").endswith((\".csv\", \".tsv\")))",
+    "output": "True",
+    "parameters": {
+      "suffix": "Ending string to test, or a tuple of possible endings.",
+      "start": "First character position included in the search.",
+      "end": "Position where the search stops, excluding that character."
+    },
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).endswith((\".csv\", \".tsv\")))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "data.csv"
+        }
+      ]
+    }
+  },
+  "UserString.expandtabs": {
+    "signature": "UserString.expandtabs(tabsize=8)",
+    "description": "Expands tab characters to the next tab stop.",
+    "returns": "UserString",
+    "note": "The number of inserted spaces depends on the current column.",
+    "example": "from collections import UserString\nprint(UserString(\"ab\\tc\").expandtabs(4))",
+    "output": "ab  c",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "tabsize": "Width between tab stops. Zero or less removes tabs."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).expandtabs(4))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "ab\tc"
+        }
+      ]
+    }
+  },
+  "UserString.format": {
+    "signature": "UserString.format(*args, **kwds)",
+    "description": "Substitutes positional or named fields in a template.",
+    "returns": "str",
+    "note": "Double braces produce literal braces.",
+    "example": "from collections import UserString\nprint(UserString(\"{item} × {0}\").format(3, item=\"Pen\"))",
+    "output": "Pen × 3",
+    "resultType": "str",
+    "parameters": {
+      "args": "Values for positional fields.",
+      "kwds": "Values for named fields."
+    }
+  },
+  "UserString.format_map": {
+    "signature": "UserString.format_map(mapping)",
+    "description": "Fills named fields directly from a mapping.",
+    "returns": "str",
+    "note": "A custom mapping can handle unknown keys with __missing__.",
+    "example": "from collections import UserString\nprint(UserString(\"{a}/{b}\").format_map({\"a\": 3, \"b\": 4}))",
+    "output": "3/4",
+    "resultType": "str",
+    "parameters": {
+      "mapping": "Mapping used directly to resolve named replacement fields."
+    }
+  },
+  "UserString.index": {
+    "signature": "UserString.index(sub[, start[, end]])",
+    "description": "Locates the first occurrence of a substring.",
+    "returns": "int",
+    "note": "Missing text raises ValueError, while find returns -1.",
+    "example": "from collections import UserString\nprint(UserString(\"banana\").index(\"na\"))",
+    "output": "2",
+    "resultType": "int",
+    "parameters": {
+      "sub": "Substring to locate within the selected portion of text.",
+      "start": "First character position included in the search.",
+      "end": "Position where the search stops, excluding that character."
+    }
+  },
+  "UserString.isalnum": {
+    "signature": "UserString.isalnum()",
+    "description": "Checks that every character is a letter or a number.",
+    "returns": "bool",
+    "note": "Underscores and spaces fail this check.",
+    "example": "from collections import UserString\nprint(UserString(\"A12\").isalnum(), UserString(\"A_12\").isalnum())",
+    "output": "True False",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isalnum(), UserString(\"A_12\").isalnum())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "A12"
+        }
+      ]
+    }
+  },
+  "UserString.isalpha": {
+    "signature": "UserString.isalpha()",
+    "description": "Checks for a nonempty sequence of Unicode letters.",
+    "returns": "bool",
+    "note": "Letters outside the ASCII alphabet count too.",
+    "example": "from collections import UserString\nprint(UserString(\"café\").isalpha())",
+    "output": "True",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isalpha())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "café"
+        }
+      ]
+    }
+  },
+  "UserString.isascii": {
+    "signature": "UserString.isascii()",
+    "description": "Checks whether all characters fit in ASCII.",
+    "returns": "bool",
+    "note": "The empty string passes this test.",
+    "example": "from collections import UserString\nprint(UserString(\"hi\").isascii(), UserString(\"é\").isascii())",
+    "output": "True False",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isascii(), UserString(\"é\").isascii())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "hi"
+        }
+      ]
+    }
+  },
+  "UserString.isdecimal": {
+    "signature": "UserString.isdecimal()",
+    "description": "Recognizes nonempty text made entirely of Unicode decimal digits.",
+    "returns": "bool",
+    "note": "Signs and decimal points fail the check.",
+    "example": "from collections import UserString\nprint(UserString(\"42\").isdecimal(), UserString(\"-42\").isdecimal())",
+    "output": "True False",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isdecimal(), UserString(\"-42\").isdecimal())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "42"
+        }
+      ]
+    }
+  },
+  "UserString.isdigit": {
+    "signature": "UserString.isdigit()",
+    "description": "Recognizes digits including some superscripts.",
+    "returns": "bool",
+    "note": "Some accepted strings cannot be parsed by int.",
+    "example": "from collections import UserString\nprint(UserString(\"²\").isdigit(), \"²\".isdecimal())",
+    "output": "True False",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isdigit(), \"²\".isdecimal())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "²"
+        }
+      ]
+    }
+  },
+  "UserString.isidentifier": {
+    "signature": "UserString.isidentifier()",
+    "description": "Checks whether text has the form of a Python identifier.",
+    "returns": "bool",
+    "note": "Use keyword.iskeyword separately to exclude reserved words.",
+    "example": "from collections import UserString\nprint(UserString(\"user_1\").isidentifier(), UserString(\"1user\").isidentifier())",
+    "output": "True False",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isidentifier(), UserString(\"1user\").isidentifier())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "user_1"
+        }
+      ]
+    }
+  },
+  "UserString.islower": {
+    "signature": "UserString.islower()",
+    "description": "Checks that all cased letters are lowercase.",
+    "returns": "bool",
+    "note": "At least one cased character is required.",
+    "example": "from collections import UserString\nprint(UserString(\"abc2\").islower(), UserString(\"123\").islower())",
+    "output": "True False",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).islower(), UserString(\"123\").islower())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "abc2"
+        }
+      ]
+    }
+  },
+  "UserString.isnumeric": {
+    "signature": "UserString.isnumeric()",
+    "description": "Recognizes characters with numeric values including fractions.",
+    "returns": "bool",
+    "note": "The check is broader than isdigit.",
+    "example": "from collections import UserString\nprint(UserString(\"½\").isnumeric(), \"½\".isdigit())",
+    "output": "True False",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isnumeric(), \"½\".isdigit())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "½"
+        }
+      ]
+    }
+  },
+  "UserString.isprintable": {
+    "signature": "UserString.isprintable()",
+    "description": "Checks whether the string contains only printable characters.",
+    "returns": "bool",
+    "note": "Spaces pass the check while tabs and newlines fail.",
+    "example": "from collections import UserString\nprint(UserString(\"a b\").isprintable(), UserString(\"a\\nb\").isprintable())",
+    "output": "True False",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isprintable(), UserString(\"a\\nb\").isprintable())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "a b"
+        }
+      ]
+    }
+  },
+  "UserString.isspace": {
+    "signature": "UserString.isspace()",
+    "description": "Checks for a nonempty string of whitespace characters.",
+    "returns": "bool",
+    "note": "Tabs and newlines count as whitespace.",
+    "example": "from collections import UserString\nprint(UserString(\" \\t\\n\").isspace())",
+    "output": "True",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isspace())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": " \t\n"
+        }
+      ]
+    }
+  },
+  "UserString.istitle": {
+    "signature": "UserString.istitle()",
+    "description": "Tests whether cased words follow title casing.",
+    "returns": "bool",
+    "note": "A digit can begin a new word boundary.",
+    "example": "from collections import UserString\nprint(UserString(\"New York\").istitle())",
+    "output": "True",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).istitle())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "New York"
+        }
+      ]
+    }
+  },
+  "UserString.isupper": {
+    "signature": "UserString.isupper()",
+    "description": "Checks that all cased letters are uppercase.",
+    "returns": "bool",
+    "note": "Digits are ignored when at least one cased letter is present.",
+    "example": "from collections import UserString\nprint(UserString(\"ID42\").isupper())",
+    "output": "True",
+    "parameters": {},
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).isupper())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "ID42"
+        }
+      ]
+    }
+  },
+  "UserString.ljust": {
+    "signature": "UserString.ljust(width, fillchar=' ')",
+    "description": "Pads the right side of text to a minimum width.",
+    "returns": "UserString",
+    "note": "Supply the optional one-character padding positionally.",
+    "example": "from collections import UserString\nprint(UserString(\"A\").ljust(4, \".\"))",
+    "output": "A...",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "width": "Minimum length of the result, including existing characters.",
+      "fillchar": "One character used to pad the string."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).ljust(4, \".\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "A"
+        }
+      ]
+    }
+  },
+  "UserString.lstrip": {
+    "signature": "UserString.lstrip(chars=None)",
+    "description": "Trims matching characters from the left edge.",
+    "returns": "UserString",
+    "note": "Each supplied character can match repeatedly in any order.",
+    "example": "from collections import UserString\nprint(UserString(\"xyyxdata\").lstrip(\"xy\"))",
+    "output": "data",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "chars": "Characters to trim repeatedly. Omit this argument to trim whitespace."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).lstrip(\"xy\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "xyyxdata"
+        }
+      ]
+    }
+  },
+  "UserString.maketrans": {
+    "signature": "UserString.maketrans(x[, y[, z]])",
+    "description": "Builds a translation table for str.translate.",
+    "returns": "dict",
+    "note": "The first two strings must have equal length and the third lists characters to delete.",
+    "example": "from collections import UserString\ntable = UserString.maketrans(\"ab\", \"12\", \"!\")\nprint(\"abba!\".translate(table))",
+    "output": "1221",
+    "resultType": "dict",
+    "parameters": {
+      "x": "A translation dictionary, or the source characters when y is supplied.",
+      "y": "Replacement characters paired by position with x. Both strings must have the same length.",
+      "z": "Characters to remove from the translated text."
+    }
+  },
+  "UserString.partition": {
+    "signature": "UserString.partition(sep)",
+    "description": "Splits at the first separator and retains it as the middle field.",
+    "returns": "tuple",
+    "note": "A missing separator leaves the final two fields empty.",
+    "example": "from collections import UserString\nprint(UserString(\"a=b=c\").partition(\"=\"))",
+    "output": "('a', '=', 'b=c')",
+    "resultType": "tuple",
+    "parameters": {
+      "sep": "Delimiter to find. It must be a nonempty string."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).partition(\"=\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "a=b=c"
+        }
+      ]
+    }
+  },
+  "UserString.removeprefix": {
+    "signature": "UserString.removeprefix(prefix)",
+    "description": "Removes one exact prefix when present.",
+    "returns": "UserString",
+    "note": "Available since Python 3.9. A repeated prefix loses only its first occurrence.",
+    "example": "from collections import UserString\nprint(UserString(\"pre_pre_name\").removeprefix(\"pre_\"))",
+    "output": "pre_name",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "prefix": "Exact text to remove once from the beginning, if present."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).removeprefix(\"pre_\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "pre_pre_name"
+        }
+      ]
+    }
+  },
+  "UserString.removesuffix": {
+    "signature": "UserString.removesuffix(suffix)",
+    "description": "Drops one exact suffix from the end of a string.",
+    "returns": "UserString",
+    "note": "Available since Python 3.9, it leaves unmatched endings unchanged.",
+    "example": "from collections import UserString\nprint(UserString(\"report.csv\").removesuffix(\".csv\"))",
+    "output": "report",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "suffix": "Exact text to remove once from the end, if present."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).removesuffix(\".csv\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "report.csv"
+        }
+      ]
+    }
+  },
+  "UserString.rfind": {
+    "signature": "UserString.rfind(sub[, start[, end]])",
+    "description": "Finds the last match and returns its index from the left.",
+    "returns": "int",
+    "note": "Check for -1 before using the result as an index.",
+    "example": "from collections import UserString\nprint(UserString(\"a.b.c\").rfind(\".\"))",
+    "output": "3",
+    "resultType": "int",
+    "parameters": {
+      "sub": "Substring to locate within the selected portion of text.",
+      "start": "First character position included in the search.",
+      "end": "Position where the search stops, excluding that character."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).rfind(\".\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "a.b.c"
+        }
+      ]
+    }
+  },
+  "UserString.rindex": {
+    "signature": "UserString.rindex(sub[, start[, end]])",
+    "description": "Locates the last occurrence of a substring.",
+    "returns": "int",
+    "note": "Raises ValueError when there is no match.",
+    "example": "from collections import UserString\nprint(UserString(\"banana\").rindex(\"an\"))",
+    "output": "3",
+    "resultType": "int",
+    "parameters": {
+      "sub": "Substring to locate within the selected portion of text.",
+      "start": "First character position included in the search.",
+      "end": "Position where the search stops, excluding that character."
+    }
+  },
+  "UserString.rjust": {
+    "signature": "UserString.rjust(width, fillchar=' ')",
+    "description": "Adds padding on the left to align text to the right.",
+    "returns": "UserString",
+    "note": "Supply the optional one-character padding positionally.",
+    "example": "from collections import UserString\nprint(UserString(\"7\").rjust(3, \"0\"))",
+    "output": "007",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "width": "Minimum length of the result, including existing characters.",
+      "fillchar": "One character used to pad the string."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).rjust(3, \"0\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "7"
+        }
+      ]
+    }
+  },
+  "UserString.rpartition": {
+    "signature": "UserString.rpartition(sep)",
+    "description": "Separates text around the last occurrence of a delimiter.",
+    "returns": "tuple",
+    "note": "A missing delimiter puts the entire string in the last field.",
+    "example": "from collections import UserString\nprint(UserString(\"archive.tar.gz\").rpartition(\".\"))",
+    "output": "('archive.tar', '.', 'gz')",
+    "resultType": "tuple",
+    "parameters": {
+      "sep": "Delimiter to find. It must be a nonempty string."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).rpartition(\".\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "archive.tar.gz"
+        }
+      ]
+    }
+  },
+  "UserString.rsplit": {
+    "signature": "UserString.rsplit(sep=None, maxsplit=-1)",
+    "description": "Splits text starting at the right edge.",
+    "returns": "list",
+    "note": "A split limit preserves the left portion as one field.",
+    "example": "from collections import UserString\nprint(UserString(\"a/b/c\").rsplit(\"/\", 1))",
+    "output": "['a/b', 'c']",
+    "resultType": "list",
+    "parameters": {
+      "sep": "Delimiter to find from the right. None splits on runs of whitespace.",
+      "maxsplit": "Maximum number of cuts. A negative value allows all cuts."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).rsplit(\"/\", 1))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "a/b/c"
+        }
+      ]
+    }
+  },
+  "UserString.rstrip": {
+    "signature": "UserString.rstrip(chars=None)",
+    "description": "Trims characters from the right edge.",
+    "returns": "UserString",
+    "note": "Use removesuffix for an exact ending such as a file extension.",
+    "example": "from collections import UserString\nprint(UserString(\"ready...?!\").rstrip(\".?!\"))",
+    "output": "ready",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "chars": "Characters to trim repeatedly. Omit this argument to trim whitespace."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).rstrip(\".?!\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "ready...?!"
+        }
+      ]
+    }
+  },
+  "UserString.splitlines": {
+    "signature": "UserString.splitlines(keepends=False)",
+    "description": "Breaks text at recognized line boundaries.",
+    "returns": "list",
+    "note": "A final newline does not add a trailing empty line.",
+    "example": "from collections import UserString\nprint(UserString(\"a\\r\\nb\\n\").splitlines())",
+    "output": "['a', 'b']",
+    "resultType": "list",
+    "parameters": {
+      "keepends": "Keep each line break attached to the preceding line."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).splitlines())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "a\r\nb\n"
+        }
+      ]
+    }
+  },
+  "UserString.startswith": {
+    "signature": "UserString.startswith(prefix[, start[, end]])",
+    "description": "Tests a prefix at the beginning of a string or slice.",
+    "returns": "bool",
+    "note": "A tuple of prefixes matches any of its alternatives.",
+    "example": "from collections import UserString\nprint(UserString(\"header\").startswith(\"ad\", 2))",
+    "output": "True",
+    "parameters": {
+      "prefix": "Starting string to test, or a tuple of possible starts.",
+      "start": "First character position included in the search.",
+      "end": "Position where the search stops, excluding that character."
+    },
+    "resultType": "bool",
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).startswith(\"ad\", 2))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "header"
+        }
+      ]
+    }
+  },
+  "UserString.swapcase": {
+    "signature": "UserString.swapcase()",
+    "description": "Switches uppercase letters to lowercase and vice versa.",
+    "returns": "UserString",
+    "note": "Applying this twice can change some Unicode strings.",
+    "example": "from collections import UserString\nprint(UserString(\"Hello 3\").swapcase())",
+    "output": "hELLO 3",
+    "resultType": "collections.UserString",
+    "parameters": {},
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).swapcase())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello 3"
+        }
+      ]
+    }
+  },
+  "UserString.title": {
+    "signature": "UserString.title()",
+    "description": "Capitalizes the start of each word and lowercases remaining letters.",
+    "returns": "UserString",
+    "note": "Apostrophes can create unexpected word boundaries.",
+    "example": "from collections import UserString\nprint(UserString(\"hello WORLD\").title())",
+    "output": "Hello World",
+    "resultType": "collections.UserString",
+    "parameters": {},
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).title())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "hello WORLD"
+        }
+      ]
+    }
+  },
+  "UserString.translate": {
+    "signature": "UserString.translate(table)",
+    "description": "Replaces or deletes characters using a translation table.",
+    "returns": "UserString",
+    "note": "Pass the translation table positionally. Use UserString.maketrans to build it.",
+    "example": "from collections import UserString\nprint(UserString(\"a-b-c\").translate({ord(\"-\"): None}))",
+    "output": "abc",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "table": "Mapping from Unicode code points to strings, other code points or None for deletion."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).translate({ord(\"-\"): None}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "a-b-c"
+        }
+      ]
+    }
+  },
+  "UserString.zfill": {
+    "signature": "UserString.zfill(width)",
+    "description": "Pads text with zeros after an optional sign.",
+    "returns": "UserString",
+    "note": "Width includes the sign itself.",
+    "example": "from collections import UserString\nprint(UserString(\"-42\").zfill(5))",
+    "output": "-0042",
+    "resultType": "collections.UserString",
+    "parameters": {
+      "width": "Minimum output length, including the sign. Shorter widths leave the text unchanged."
+    },
+    "playground": {
+      "template": "from collections import UserString\nprint(UserString({{text}}).zfill(5))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "-42"
+        }
+      ]
+    }
+  }
+}

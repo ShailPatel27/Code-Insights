@@ -1,0 +1,61 @@
+{
+  "util.hash_array": {
+    "signature": "util.hash_array(vals, encoding='utf8', hash_key='0123456789123456', categorize=True)",
+    "description": "Given a 1d array, return an array of deterministic integers.",
+    "returns": "ndarray[np.uint64, ndim=1]",
+    "parameters": {
+      "vals": "The input array to hash.",
+      "encoding": "Encoding for data & key when strings.",
+      "hash_key": "Hash_key for string key to encode.",
+      "categorize": "Whether to first categorize object arrays before hashing. This is more efficient when the array contains duplicate values."
+    },
+    "note": "This function applies a hash function to each element of the input array, producing a fixed set of uint64 values suitable for use in hashing-based algorithms.",
+    "example": "import pandas as pd\nprint(pd.util.hash_array(pd.Series([2, 4, 3, 7]).to_numpy()))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.util.hash_array(pd.Series({{values}}).to_numpy()))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "util.hash_pandas_object": {
+    "signature": "util.hash_pandas_object(obj, index=True, encoding='utf8', hash_key='0123456789123456', categorize=True)",
+    "description": "Return a data hash of the Index/Series/DataFrame.",
+    "returns": "Series of uint64",
+    "parameters": {
+      "obj": "The pandas object to hash.",
+      "index": "Include the index in the hash (if Series/DataFrame). When True, the hash for each row depends on both the value and the index label, so the same value at a different index position will produce a different hash.",
+      "encoding": "Encoding for data & key when strings.",
+      "hash_key": "Hash_key for string key to encode.",
+      "categorize": "Whether to first categorize object arrays before hashing. This is more efficient when the array contains duplicate values."
+    },
+    "note": "The hash is computed element-wise using the underlying data values, and optionally includes the index when hashing a Series or DataFrame.",
+    "example": "import pandas as pd\nprint(pd.util.hash_pandas_object(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.util.hash_pandas_object(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  }
+}

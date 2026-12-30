@@ -62,7 +62,21 @@ async function run() {
     await click('Compare', 'compare');
     await click('Compare with…', 'compare');
     await page.screenshot({ path: '.vscode-test/learn.png', fullPage: true });
-    await render({ tab: 'compare', other: catalog.get('sorted') });
+    await render({ tab: 'compare', comparing: { left: 'list.sort' } });
+    const pickers = page.locator('.function-picker');
+    assert.equal(await pickers.count(), 2);
+    assert.match(await pickers.first().textContent(), /list.sort/);
+    assert.match(await pickers.last().textContent(), /Select a function/);
+    assert.ok(await page.getByRole('button', { name: 'Compare functions' }).isDisabled());
+    for (const [i, side] of ['left', 'right'].entries()) {
+      await pickers.nth(i).click();
+      assert.equal(await page.evaluate(() => window.events.at(-1).value), side);
+    }
+    await render({ comparing: { left: 'list.sort', right: 'sorted' } });
+    await click('Compare functions', 'showComparison');
+    await render({ tab: 'compare', comparing: undefined, other: catalog.get('sorted') });
+    await click('Compare something else', 'compare');
+    assert.equal(await page.evaluate(() => window.events.at(-1).value), 'edit');
     assert.equal(await page.locator('.comparison .parameters').count(), 2);
     assert.equal(
       await page
@@ -149,6 +163,19 @@ async function run() {
     });
     assert.equal(await page.locator('img, iframe').count(), 0);
     assert.ok(await page.getByText('Free · 9/10 left this month').isVisible());
+    const voice = page.getByLabel('Explanation style');
+    const length = page.getByLabel('Answer length');
+    assert.equal(await voice.inputValue(), 'simple');
+    assert.equal(await length.inputValue(), 'short');
+    await voice.selectOption('monkey');
+    await length.selectOption('detailed');
+    await page.getByRole('button', { name: 'History' }).click();
+    await page.getByRole('searchbox').fill('missing');
+    assert.ok(await page.getByText('No matching chats.').isVisible());
+    await page.getByRole('searchbox').fill('sort');
+    await click('Delete ' + chat.title, 'delete');
+    assert.equal(await page.evaluate(() => window.events.at(-1).value), chat.id);
+    await page.getByRole('button', { name: 'Back to chat' }).click();
     await click('Branch here', 'branch');
     await click('Apply to playground', 'apply');
     await page.screenshot({ path: '.vscode-test/chat.png', fullPage: true });
@@ -157,6 +184,8 @@ async function run() {
     await page.locator('textarea').fill('What about arrays?');
     await page.locator('textarea').press('Enter');
     assert.equal(await page.evaluate(() => window.events.at(-1).value), 'What about arrays?');
+    assert.equal(await page.evaluate(() => window.events.at(-1).style), 'monkey');
+    assert.equal(await page.evaluate(() => window.events.at(-1).length), 'detailed');
     await render({ pending: true, draft: 'Why?' });
     await click('Stop', 'stop');
     await page.setViewportSize({ width: 310, height: 540 });

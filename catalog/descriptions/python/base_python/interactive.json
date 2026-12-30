@@ -1,0 +1,51 @@
+{
+  "exit": {
+    "signature": "exit(code=None)",
+    "description": "Requests termination of an interactive Python session.",
+    "returns": "raises SystemExit",
+    "note": "The site module provides this interactive shortcut. Use sys.exit in scripts.",
+    "example": "from io import StringIO\nfrom unittest.mock import patch\nwith patch(\"sys.stdin\", StringIO()):\n    try:\n        exit(0)\n    except SystemExit as stop:\n        print(stop.code)",
+    "output": "0",
+    "parameters": {
+      "code": "Exit status or error message. None indicates success."
+    }
+  },
+  "quit": {
+    "signature": "quit(code=None)",
+    "description": "Requests termination of an interactive Python session.",
+    "returns": "raises SystemExit",
+    "note": "The site module provides this interactive shortcut. Use sys.exit in scripts.",
+    "example": "from io import StringIO\nfrom unittest.mock import patch\nwith patch(\"sys.stdin\", StringIO()):\n    try:\n        quit(0)\n    except SystemExit as stop:\n        print(stop.code)",
+    "output": "0",
+    "parameters": {
+      "code": "Exit status or error message. None indicates success."
+    }
+  },
+  "credits": {
+    "signature": "credits()",
+    "description": "Displays Python’s contributor acknowledgements in an interactive session.",
+    "returns": "None",
+    "note": "Installed by site. Large notices may prompt for input. This example captures the notice.",
+    "example": "from unittest.mock import patch\nfrom contextlib import redirect_stdout\nfrom io import StringIO\ntext = StringIO()\nwith patch(\"builtins.input\", return_value=\"q\"), redirect_stdout(text):\n    credits()\nprint(bool(text.getvalue()))",
+    "output": "True",
+    "parameters": {}
+  },
+  "license": {
+    "signature": "license()",
+    "description": "Displays Python’s licensing terms in an interactive session.",
+    "returns": "None",
+    "note": "Installed by site. Large notices may prompt for input. This example captures the notice.",
+    "example": "from unittest.mock import patch\nfrom contextlib import redirect_stdout\nfrom io import StringIO\ntext = StringIO()\nwith patch(\"builtins.input\", return_value=\"q\"), redirect_stdout(text):\n    license()\nprint(bool(text.getvalue()))",
+    "output": "True",
+    "parameters": {}
+  },
+  "copyright": {
+    "signature": "copyright()",
+    "description": "Displays Python’s copyright information in an interactive session.",
+    "returns": "None",
+    "note": "Installed by site. Large notices may prompt for input. This example captures the notice.",
+    "example": "from unittest.mock import patch\nfrom contextlib import redirect_stdout\nfrom io import StringIO\ntext = StringIO()\nwith patch(\"builtins.input\", return_value=\"q\"), redirect_stdout(text):\n    copyright()\nprint(bool(text.getvalue()))",
+    "output": "True",
+    "parameters": {}
+  }
+}

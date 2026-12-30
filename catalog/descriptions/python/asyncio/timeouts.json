@@ -1,0 +1,201 @@
+{
+  "Timeout": {
+    "signature": "Timeout(when)",
+    "description": "Asynchronous context manager for cancelling overdue coroutines.",
+    "returns": "Timeout",
+    "parameters": {
+      "when": "Absolute deadline in the event loop's monotonic time."
+    },
+    "note": "Catch TimeoutError outside the timeout context.",
+    "resultType": "asyncio.Timeout",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    async with asyncio.Timeout(asyncio.get_running_loop().time() + {{timeout}}) as timer:\n        print(await asyncio.sleep(0, result={{value}}))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    async with asyncio.Timeout(asyncio.get_running_loop().time() + 1) as timer:\n        print(await asyncio.sleep(0, result=42))\n\nasyncio.run(main())"
+  },
+  "Timeout.expired": {
+    "signature": "Timeout.expired()",
+    "description": "Is timeout expired during execution?",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Catch TimeoutError outside the timeout context.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    async with asyncio.timeout_at(asyncio.get_running_loop().time() + {{timeout}}) as timer:\n        print(timer.expired())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    async with asyncio.timeout_at(asyncio.get_running_loop().time() + 1) as timer:\n        print(timer.expired())\n\nasyncio.run(main())"
+  },
+  "Timeout.reschedule": {
+    "signature": "Timeout.reschedule(when)",
+    "description": "Reschedule the timeout.",
+    "returns": "None",
+    "parameters": {
+      "when": "Absolute deadline in the event loop's monotonic time."
+    },
+    "note": "Catch TimeoutError outside the timeout context.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    async with asyncio.timeout_at(asyncio.get_running_loop().time() + {{timeout}}) as timer:\n        timer.reschedule(None)\n        print(timer.when())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    async with asyncio.timeout_at(asyncio.get_running_loop().time() + 1) as timer:\n        timer.reschedule(None)\n        print(timer.when())\n\nasyncio.run(main())"
+  },
+  "Timeout.when": {
+    "signature": "Timeout.when()",
+    "description": "Return the current deadline.",
+    "returns": "float or None",
+    "parameters": {},
+    "note": "Catch TimeoutError outside the timeout context.",
+    "resultType": "float",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    async with asyncio.timeout_at(asyncio.get_running_loop().time() + {{timeout}}) as timer:\n        print(timer.when())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    async with asyncio.timeout_at(asyncio.get_running_loop().time() + 1) as timer:\n        print(timer.when())\n\nasyncio.run(main())"
+  },
+  "timeout": {
+    "signature": "timeout(delay)",
+    "description": "Limit the duration of an async with block using a relative delay.",
+    "returns": "Timeout",
+    "parameters": {
+      "delay": "Relative delay in seconds."
+    },
+    "note": "Catch TimeoutError outside the timeout context.",
+    "resultType": "asyncio.Timeout",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    async with asyncio.timeout({{timeout}}) as timer:\n        print(await asyncio.sleep(0, result={{value}}))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    async with asyncio.timeout(1) as timer:\n        print(await asyncio.sleep(0, result=42))\n\nasyncio.run(main())"
+  },
+  "timeout_at": {
+    "signature": "timeout_at(when)",
+    "description": "Limit an async with block using an absolute event loop deadline.",
+    "returns": "Timeout",
+    "parameters": {
+      "when": "Absolute deadline in the event loop's monotonic time."
+    },
+    "note": "Catch TimeoutError outside the timeout context.",
+    "resultType": "asyncio.Timeout",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    async with asyncio.timeout_at(asyncio.get_running_loop().time() + {{timeout}}) as timer:\n        print(await asyncio.sleep(0, result={{value}}))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    async with asyncio.timeout_at(asyncio.get_running_loop().time() + 1) as timer:\n        print(await asyncio.sleep(0, result=42))\n\nasyncio.run(main())"
+  }
+}

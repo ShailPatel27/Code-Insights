@@ -1,0 +1,112 @@
+{
+  "move_legend": {
+    "signature": "move_legend(obj, loc, **kwargs)",
+    "description": "Recreate a plot's legend at a new location.",
+    "returns": "None",
+    "parameters": {
+      "obj": "This argument can be either a seaborn or matplotlib object:",
+      "loc": "Location argument, as in matplotlib.axes.Axes.legend.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.move_legend(ax, \"upper left\"))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.move_legend(ax, \"upper left\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "despine": {
+    "signature": "despine(fig=None, ax=None, top=True, right=True, left=False, bottom=False, offset=None, trim=False)",
+    "description": "Remove the top and right spines from plot(s).",
+    "returns": "None",
+    "parameters": {
+      "fig": "Figure to despine all axes of, defaults to the current figure.",
+      "ax": "Specific axes object to despine. Ignored if fig is provided.",
+      "top": "If True, remove that spine.",
+      "right": "If True, remove that spine.",
+      "left": "If True, remove that spine.",
+      "bottom": "If True, remove that spine.",
+      "offset": "Absolute distance, in points, spines should be moved away from the axes (negative values move spines inward).",
+      "trim": "If True, limit spines to the smallest and largest major tick on each non-despined axis."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.despine(ax=ax))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.despine(ax=ax))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "get_dataset_names": {
+    "signature": "get_dataset_names()",
+    "description": "Report available example datasets, useful for reporting issues.",
+    "returns": "list of dataset names",
+    "parameters": {},
+    "note": "This operation can access the network. The example only inspects its documentation.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.get_dataset_names) or inspect.signature(sns.get_dataset_names))",
+    "inspection": true
+  },
+  "get_data_home": {
+    "signature": "get_data_home(data_home=None)",
+    "description": "Return a path to the cache directory for example datasets.",
+    "returns": "str",
+    "parameters": {
+      "data_home": "The directory in which to cache data; see get_data_home."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.get_data_home(\".\"))"
+  },
+  "load_dataset": {
+    "signature": "load_dataset(name, cache=True, data_home=None, **kws)",
+    "description": "Load an example dataset from the online repository (requires internet).",
+    "returns": "pandas.DataFrame",
+    "parameters": {
+      "name": "Name of the dataset ({name}.csv on https://github.com/mwaskom/seaborn-data).",
+      "cache": "If True, try to load from the local cache first, and save to the cache if a download is required.",
+      "data_home": "The directory in which to cache data; see get_data_home.",
+      "kws": "Additional keyword arguments are passed to passed through to pandas.read_csv."
+    },
+    "note": "This operation can access the network. The example only inspects its documentation.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.load_dataset) or inspect.signature(sns.load_dataset))",
+    "inspection": true
+  },
+  "dogplot": {
+    "signature": "dogplot(*_, **__)",
+    "description": "Show the Seaborn dog image from an external source.",
+    "returns": "None",
+    "parameters": {
+      "_": "Ignored positional arguments.",
+      "__": "Ignored keyword arguments."
+    },
+    "note": "This operation can access the network. The example only inspects its documentation.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.dogplot) or inspect.signature(sns.dogplot))",
+    "inspection": true
+  }
+}

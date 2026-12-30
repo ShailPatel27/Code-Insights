@@ -1,0 +1,83 @@
+{
+  "cuda.comm.broadcast": {
+    "signature": "cuda.comm.broadcast(tensor, devices=None, *, out=None)",
+    "description": "Broadcasts a tensor to specified GPU devices.",
+    "parameters": {
+      "tensor": "tensor to broadcast.",
+      "devices": "Devices argument for broadcast.",
+      "out": "Destination tensor for the result."
+    },
+    "returns": "- If devices is specified,",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.cuda.comm\n    print(inspect.getdoc(torch.cuda.comm.broadcast) or 'cuda.comm.broadcast(tensor, devices=None, *, out=None)\\nBroadcasts a tensor to specified GPU devices.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.broadcast.html#torch.cuda.comm.broadcast')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.broadcast.html#torch.cuda.comm.broadcast')",
+    "inspection": true
+  },
+  "cuda.comm.broadcast_coalesced": {
+    "signature": "cuda.comm.broadcast_coalesced(tensors, devices, buffer_size=10485760)",
+    "description": "Broadcast a sequence of tensors to the specified GPUs.",
+    "parameters": {
+      "tensors": "tensors to broadcast. Must be on the same device, either CPU or GPU.",
+      "devices": "an iterable of GPU devices, among which to broadcast.",
+      "buffer_size": "maximum size of the buffer used for coalescing"
+    },
+    "returns": "A tuple containing copies of tensor, placed on devices.",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.cuda.comm\n    print(inspect.getdoc(torch.cuda.comm.broadcast_coalesced) or 'cuda.comm.broadcast_coalesced(tensors, devices, buffer_size=10485760)\\nBroadcast a sequence of tensors to the specified GPUs.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.broadcast_coalesced.html#torch.cuda.comm.broadcast_coalesced')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.broadcast_coalesced.html#torch.cuda.comm.broadcast_coalesced')",
+    "inspection": true
+  },
+  "cuda.comm.gather": {
+    "signature": "cuda.comm.gather(tensors, dim=0, destination=None, *, out=None)",
+    "description": "Gathers tensors from multiple GPU devices.",
+    "parameters": {
+      "tensors": "an iterable of tensors to gather.",
+      "dim": "the axis along which to index",
+      "destination": "Destination argument for gather.",
+      "out": "Destination tensor for the result."
+    },
+    "returns": "- If destination is specified,",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.cuda.comm\n    print(inspect.getdoc(torch.cuda.comm.gather) or 'cuda.comm.gather(tensors, dim=0, destination=None, *, out=None)\\nGathers tensors from multiple GPU devices.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.gather.html#torch.cuda.comm.gather')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.gather.html#torch.cuda.comm.gather')",
+    "inspection": true
+  },
+  "cuda.comm.reduce_add": {
+    "signature": "cuda.comm.reduce_add(inputs, destination=None)",
+    "description": "Sum tensors from multiple GPUs.",
+    "parameters": {
+      "inputs": "an iterable of tensors to add.",
+      "destination": "a device on which the output will be placed (default: current device)."
+    },
+    "returns": "A tensor containing an elementwise sum of all inputs, placed on the",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.cuda.comm\n    print(inspect.getdoc(torch.cuda.comm.reduce_add) or 'cuda.comm.reduce_add(inputs, destination=None)\\nSum tensors from multiple GPUs.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.reduce_add.html#torch.cuda.comm.reduce_add')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.reduce_add.html#torch.cuda.comm.reduce_add')",
+    "inspection": true
+  },
+  "cuda.comm.reduce_add_coalesced": {
+    "signature": "cuda.comm.reduce_add_coalesced(inputs, destination=None, buffer_size=10485760)",
+    "description": "Sum tensors from multiple GPUs.",
+    "parameters": {
+      "inputs": "iterable of iterables that contain tensors from a single device.",
+      "destination": "a device on which the output will be placed (default: current device).",
+      "buffer_size": "maximum size of the buffer used for coalescing"
+    },
+    "returns": "A tuple of tensors containing an elementwise sum of each group of",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.cuda.comm\n    print(inspect.getdoc(torch.cuda.comm.reduce_add_coalesced) or 'cuda.comm.reduce_add_coalesced(inputs, destination=None, buffer_size=10485760)\\nSum tensors from multiple GPUs.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.reduce_add_coalesced.html#torch.cuda.comm.reduce_add_coalesced')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.reduce_add_coalesced.html#torch.cuda.comm.reduce_add_coalesced')",
+    "inspection": true
+  },
+  "cuda.comm.scatter": {
+    "signature": "cuda.comm.scatter(tensor, devices=None, chunk_sizes=None, dim=0, streams=None, *, out=None)",
+    "description": "Scatters tensor across multiple GPUs.",
+    "parameters": {
+      "tensor": "tensor to scatter.",
+      "devices": "Devices argument for scatter.",
+      "chunk_sizes": "Chunk sizes argument for scatter.",
+      "dim": "Dimension to operate on. Negative indices count from the last dimension.",
+      "streams": "Streams argument for scatter.",
+      "out": "Destination tensor for the result."
+    },
+    "returns": "- If devices is specified,",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.cuda.comm\n    print(inspect.getdoc(torch.cuda.comm.scatter) or 'cuda.comm.scatter(tensor, devices=None, chunk_sizes=None, dim=0, streams=None, *, out=None)\\nScatters tensor across multiple GPUs.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.scatter.html#torch.cuda.comm.scatter')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.cuda.comm.scatter.html#torch.cuda.comm.scatter')",
+    "inspection": true
+  }
+}

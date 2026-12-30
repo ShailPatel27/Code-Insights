@@ -1,0 +1,64 @@
+{
+  "api.extensions.ExtensionArray": {
+    "signature": "api.extensions.ExtensionArray()",
+    "description": "Abstract base class for custom 1-D array types.",
+    "returns": "api.extensions.ExtensionArray",
+    "parameters": {},
+    "note": "pandas will recognize instances of this class as proper arrays with a custom type and will not attempt to coerce them to objects. They may be stored directly inside a DataFrame or Series.",
+    "resultType": "pandas.api.extensions.ExtensionArray",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.api.extensions\nprint(inspect.getdoc(pd.api.extensions.ExtensionArray) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "api.extensions.ExtensionDtype": {
+    "signature": "api.extensions.ExtensionDtype()",
+    "description": "A custom data type, to be paired with an ExtensionArray.",
+    "returns": "api.extensions.ExtensionDtype",
+    "parameters": {},
+    "note": "This enables support for third-party and custom dtypes within the pandas ecosystem.",
+    "resultType": "pandas.api.extensions.ExtensionDtype",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.api.extensions\nprint(inspect.getdoc(pd.api.extensions.ExtensionDtype) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "api.extensions.register_dataframe_accessor": {
+    "signature": "api.extensions.register_dataframe_accessor(name)",
+    "description": "Register a custom accessor on DataFrame objects.",
+    "returns": "callable",
+    "parameters": {
+      "name": "Name under which the accessor should be registered. A warning is issued if this name conflicts with a preexisting attribute."
+    },
+    "note": "Use as a decorator to add a custom namespace accessor to DataFrame, allowing domain-specific methods to be called via df.<name>.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.api.extensions\nprint(inspect.getdoc(pd.api.extensions.register_dataframe_accessor) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "api.extensions.register_extension_dtype": {
+    "signature": "api.extensions.register_extension_dtype()",
+    "description": "Register an ExtensionType with pandas as class decorator.",
+    "returns": "callable",
+    "parameters": {},
+    "note": "This enables operations like .astype(name) for the name of the ExtensionDtype.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.api.extensions\nprint(inspect.getdoc(pd.api.extensions.register_extension_dtype) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "api.extensions.register_index_accessor": {
+    "signature": "api.extensions.register_index_accessor(name)",
+    "description": "Register a custom accessor on Index objects.",
+    "returns": "callable",
+    "parameters": {
+      "name": "Name under which the accessor should be registered. A warning is issued if this name conflicts with a preexisting attribute."
+    },
+    "note": "Use as a decorator to add a custom namespace accessor to Index, allowing domain-specific methods to be called via idx.<name>.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.api.extensions\nprint(inspect.getdoc(pd.api.extensions.register_index_accessor) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "api.extensions.register_series_accessor": {
+    "signature": "api.extensions.register_series_accessor(name)",
+    "description": "Register a custom accessor on Series objects.",
+    "returns": "callable",
+    "parameters": {
+      "name": "Name under which the accessor should be registered. A warning is issued if this name conflicts with a preexisting attribute."
+    },
+    "note": "Use as a decorator to add a custom namespace accessor to Series, allowing domain-specific methods to be called via ser.<name>.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.api.extensions\nprint(inspect.getdoc(pd.api.extensions.register_series_accessor) or \"No local docstring.\")",
+    "inspection": true
+  }
+}

@@ -6,6 +6,24 @@ const source = path.join(root, 'descriptions');
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const word = /^[a-zA-Z_]\w*$/;
 const nonempty = (x) => typeof x === 'string' && x.trim().length > 0;
+// Defaults such as kernel_size=(3, 3) contain commas within one parameter.
+function* signatureArgs(args) {
+  let start = 0, depth = 0, quote = '';
+  for (let i = 0; i < args.length; i++) {
+    const ch = args[i];
+    if (quote) {
+      if (ch === '\\') i++;
+      else if (ch === quote) quote = '';
+    } else if (ch === '"' || ch === "'") quote = ch;
+    else if ('([{'.includes(ch)) depth++;
+    else if (')]}'.includes(ch)) depth = Math.max(0, depth - 1);
+    else if (ch === ',' && !depth) {
+      yield args.slice(start, i);
+      start = i + 1;
+    }
+  }
+  yield args.slice(start);
+}
 function keyFor(language, library, name) {
   if (language === 'python') return library === 'base_python' ? name : library + '.' + name;
   return [language, library, name].join('.');
@@ -43,11 +61,11 @@ function build() {
             !Object.values(entry.parameters).every(nonempty)
           )
             throw Error('Invalid parameters ' + key);
-          const args = entry.signature.slice(
+          const args = group === 'constants' || entry.attribute ? '' : entry.signature.slice(
             entry.signature.indexOf('(') + 1,
             entry.signature.lastIndexOf(')'),
           );
-          for (const arg of args.split(',')) {
+          for (const arg of signatureArgs(args)) {
             const id = arg
               .trim()
               .replace(/^[\[\]* ]+/, '')
@@ -74,6 +92,10 @@ function build() {
             group,
             name,
             resultType: entry.resultType,
+            returnsSelf: library === 'torch' && entry.returns === 'Self' ? true : undefined,
+            bases: entry.bases,
+            ufunc: entry.ufunc,
+            attribute: entry.attribute,
             mutates: entry.mutates,
           };
         }

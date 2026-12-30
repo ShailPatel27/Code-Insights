@@ -1,0 +1,1323 @@
+{
+  "raw_ops.EagerPyFunc": {
+    "signature": "raw_ops.EagerPyFunc(input, token, Tout, is_async=False, name=None)",
+    "description": "Eagerly executes a python function to compute func(input)->output. The",
+    "returns": "A list of Tensor objects of type Tout.",
+    "parameters": {
+      "input": "A list of Tensor objects.",
+      "token": "A string.",
+      "Tout": "A list of tf.DTypes.",
+      "is_async": "An optional bool. Defaults to False.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EagerPyFunc) or 'raw_ops.EagerPyFunc(input, token, Tout, is_async=False, name=None)\\nEagerly executes a python function to compute func(input)->output. The')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EditDistance": {
+    "signature": "raw_ops.EditDistance(hypothesis_indices, hypothesis_values, hypothesis_shape, truth_indices, truth_values, truth_shape, normalize=True, name=None)",
+    "description": "Computes the (possibly normalized) Levenshtein Edit Distance.",
+    "returns": "A Tensor of type float32.",
+    "parameters": {
+      "hypothesis_indices": "A Tensor of type int64. The indices of the hypothesis list SparseTensor. This is an N x R int64 matrix.",
+      "hypothesis_values": "A Tensor. The values of the hypothesis list SparseTensor. This is an N-length vector.",
+      "hypothesis_shape": "A Tensor of type int64. The shape of the hypothesis list SparseTensor. This is an R-length vector.",
+      "truth_indices": "A Tensor of type int64. The indices of the truth list SparseTensor. This is an M x R int64 matrix.",
+      "truth_values": "A Tensor. Must have the same type as hypothesis_values. The values of the truth list SparseTensor. This is an M-length vector.",
+      "truth_shape": "A Tensor of type int64. truth indices, vector.",
+      "normalize": "An optional bool. Defaults to True. boolean (if true, edit distances are normalized by length of truth). The output is:",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EditDistance) or 'raw_ops.EditDistance(hypothesis_indices, hypothesis_values, hypothesis_shape, truth_indices, truth_values, truth_shape, normalize=True, name=None)\\nComputes the (possibly normalized) Levenshtein Edit Distance.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Eig": {
+    "signature": "raw_ops.Eig(input, Tout, compute_v=True, name=None)",
+    "description": "Computes the eigen decomposition of one or more square matrices.",
+    "returns": "A tuple of Tensor objects (e, v).",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: float32, float64, complex64, complex128. Tensor input of shape [N, N].",
+      "Tout": "A tf.DType from: tf.complex64, tf.complex128.",
+      "compute_v": "An optional bool. Defaults to True. If True then eigenvectors will be computed and returned in v. Otherwise, only the eigenvalues will be computed.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Eig) or 'raw_ops.Eig(input, Tout, compute_v=True, name=None)\\nComputes the eigen decomposition of one or more square matrices.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Einsum": {
+    "signature": "raw_ops.Einsum(inputs, equation, name=None)",
+    "description": "Tensor contraction according to Einstein summation convention.",
+    "returns": "A Tensor. Has the same type as inputs.",
+    "parameters": {
+      "inputs": "A list of at least 1 Tensor objects with the same type. List of 1 or 2 Tensors.",
+      "equation": "A string. String describing the Einstein Summation operation; in the format of np.einsum.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Einsum(inputs=[x, x], equation=\"ij,jk->ik\"))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Einsum(inputs=[x, x], equation=\"ij,jk->ik\"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.Elu": {
+    "signature": "raw_ops.Elu(features, name=None)",
+    "description": "Computes the exponential linear function.",
+    "returns": "A Tensor. Has the same type as features.",
+    "parameters": {
+      "features": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Elu(features=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Elu(features=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.EluGrad": {
+    "signature": "raw_ops.EluGrad(gradients, outputs, name=None)",
+    "description": "Computes gradients for the exponential linear (Elu) operation.",
+    "returns": "A Tensor. Has the same type as gradients.",
+    "parameters": {
+      "gradients": "A Tensor. Must be one of the following types: half, bfloat16, float32, float64. The backpropagated gradients to the corresponding Elu operation.",
+      "outputs": "A Tensor. Must have the same type as gradients. The outputs of the corresponding Elu operation.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EluGrad) or 'raw_ops.EluGrad(gradients, outputs, name=None)\\nComputes gradients for the exponential linear (Elu) operation.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Empty": {
+    "signature": "raw_ops.Empty(shape, dtype, init=False, name=None)",
+    "description": "Creates a tensor with the given shape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "shape": "Lengths of the tensor dimensions.",
+      "dtype": "Data type for the values.",
+      "init": "Init argument for Empty.",
+      "name": "Optional name for this object or operation."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Empty) or 'raw_ops.Empty(shape, dtype, init=False, name=None)\\nCreates a tensor with the given shape.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EmptyTensorList": {
+    "signature": "raw_ops.EmptyTensorList(element_shape, max_num_elements, element_dtype, name=None)",
+    "description": "Creates and returns an empty tensor list.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "element_shape": "A Tensor. Must be one of the following types: int32, int64.",
+      "max_num_elements": "A Tensor of type int32.",
+      "element_dtype": "A tf.DType.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EmptyTensorList) or 'raw_ops.EmptyTensorList(element_shape, max_num_elements, element_dtype, name=None)\\nCreates and returns an empty tensor list.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EmptyTensorMap": {
+    "signature": "raw_ops.EmptyTensorMap(name=None)",
+    "description": "Creates and returns an empty tensor map.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EmptyTensorMap) or 'raw_ops.EmptyTensorMap(name=None)\\nCreates and returns an empty tensor map.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EncodeBase64": {
+    "signature": "raw_ops.EncodeBase64(input, pad=False, name=None)",
+    "description": "Encode strings into web-safe base64 format.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "input": "A Tensor of type string. Strings to be encoded.",
+      "pad": "An optional bool. Defaults to False. Bool whether padding is applied at the ends.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EncodeBase64) or 'raw_ops.EncodeBase64(input, pad=False, name=None)\\nEncode strings into web-safe base64 format.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EncodeJpeg": {
+    "signature": "raw_ops.EncodeJpeg(image, format='', quality=95, progressive=False, optimize_size=False, chroma_downsampling=True, density_unit='in', x_density=300, y_density=300, xmp_metadata='', name=None)",
+    "description": "JPEG-encode an image.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "image": "A Tensor of type uint8. 3-D with shape [height, width, channels].",
+      "format": "An optional string from: \"\", \"grayscale\", \"rgb\". Defaults to \"\". Per pixel image format.",
+      "quality": "An optional int. Defaults to 95. Quality of the compression from 0 to 100 (higher is better and slower).",
+      "progressive": "An optional bool. Defaults to False. If True, create a JPEG that loads progressively (coarse to fine).",
+      "optimize_size": "An optional bool. Defaults to False. If True, spend CPU/RAM to reduce size with no quality change.",
+      "chroma_downsampling": "An optional bool. Defaults to True. See http://en.wikipedia.org/wiki/Chroma_subsampling.",
+      "density_unit": "An optional string from: \"in\", \"cm\". Defaults to \"in\". Unit used to specify x_density and y_density: pixels per inch ('in') or centimeter ('cm').",
+      "x_density": "An optional int. Defaults to 300. Horizontal pixels per density unit.",
+      "y_density": "An optional int. Defaults to 300. Vertical pixels per density unit.",
+      "xmp_metadata": "An optional string. Defaults to \"\". If not empty, embed this XMP metadata in the image header.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EncodeJpeg) or \"raw_ops.EncodeJpeg(image, format='', quality=95, progressive=False, optimize_size=False, chroma_downsampling=True, density_unit='in', x_density=300, y_density=300, xmp_metadata='', name=None)\\nJPEG-encode an image.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EncodeJpegVariableQuality": {
+    "signature": "raw_ops.EncodeJpegVariableQuality(images, quality, name=None)",
+    "description": "JPEG encode input image with provided compression quality.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "images": "A Tensor of type uint8. Images to adjust. At least 3-D.",
+      "quality": "A Tensor of type int32. An int quality to encode to.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EncodeJpegVariableQuality) or 'raw_ops.EncodeJpegVariableQuality(images, quality, name=None)\\nJPEG encode input image with provided compression quality.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EncodePng": {
+    "signature": "raw_ops.EncodePng(image, compression=-1, name=None)",
+    "description": "PNG-encode an image.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "image": "A Tensor. Must be one of the following types: uint8, uint16. 3-D with shape [height, width, channels].",
+      "compression": "An optional int. Defaults to -1. Compression level.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EncodePng) or 'raw_ops.EncodePng(image, compression=-1, name=None)\\nPNG-encode an image.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EncodeProto": {
+    "signature": "raw_ops.EncodeProto(sizes, values, field_names, message_type, descriptor_source='local://', name=None)",
+    "description": "The op serializes protobuf messages provided in the input tensors.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "sizes": "A Tensor of type int32. Tensor of int32 with shape [batch_shape, len(field_names)].",
+      "values": "A list of Tensor objects. List of tensors containing values for the corresponding field.",
+      "field_names": "A list of strings. List of strings containing proto field names.",
+      "message_type": "A string. Name of the proto message type to decode.",
+      "descriptor_source": "An optional string. Defaults to \"local://\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EncodeProto) or \"raw_ops.EncodeProto(sizes, values, field_names, message_type, descriptor_source='local://', name=None)\\nThe op serializes protobuf messages provided in the input tensors.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EncodeWav": {
+    "signature": "raw_ops.EncodeWav(audio, sample_rate, name=None)",
+    "description": "Encode audio data using the WAV file format.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "audio": "A Tensor of type float32. 2-D with shape [length, channels].",
+      "sample_rate": "A Tensor of type int32. Scalar containing the sample frequency.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EncodeWav) or 'raw_ops.EncodeWav(audio, sample_rate, name=None)\\nEncode audio data using the WAV file format.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EnqueueTPUEmbeddingArbitraryTensorBatch": {
+    "signature": "raw_ops.EnqueueTPUEmbeddingArbitraryTensorBatch(sample_indices_or_row_splits, embedding_indices, aggregation_weights, mode_override, device_ordinal=-1, combiners=[], name=None)",
+    "description": "Eases the porting of code that uses tf.nn.embedding_lookup_sparse().",
+    "returns": "The created Operation.",
+    "parameters": {
+      "sample_indices_or_row_splits": "A list of at least 1 Tensor objects with the same type in: int32, int64.",
+      "embedding_indices": "A list with the same length as sample_indices_or_row_splits of Tensor objects with the same type in: int32, int64.",
+      "aggregation_weights": "A list with the same length as sample_indices_or_row_splits of Tensor objects with the same type in: float32, float64.",
+      "mode_override": "A Tensor of type string.",
+      "device_ordinal": "An optional int. Defaults to -1. The TPU device to use. Should be >= 0 and less than the number of TPU cores in the task on which the node is placed.",
+      "combiners": "An optional list of strings.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EnqueueTPUEmbeddingArbitraryTensorBatch) or 'raw_ops.EnqueueTPUEmbeddingArbitraryTensorBatch(sample_indices_or_row_splits, embedding_indices, aggregation_weights, mode_override, device_ordinal=-1, combiners=[], name=None)\\nEases the porting of code that uses tf.nn.embedding_lookup_sparse().')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EnqueueTPUEmbeddingIntegerBatch": {
+    "signature": "raw_ops.EnqueueTPUEmbeddingIntegerBatch(batch, mode_override, device_ordinal=-1, name=None)",
+    "description": "An op that enqueues a list of input batch tensors to TPUEmbedding.",
+    "returns": "The created Operation.",
+    "parameters": {
+      "batch": "A list of at least 1 Tensor objects with type int32. A list of 1D tensors, one for each embedding table, containing the indices into the tables.",
+      "mode_override": "A Tensor of type string.",
+      "device_ordinal": "An optional int. Defaults to -1. The TPU device to use. Should be >= 0 and less than the number of TPU cores in the task on which the node is placed.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EnqueueTPUEmbeddingIntegerBatch) or 'raw_ops.EnqueueTPUEmbeddingIntegerBatch(batch, mode_override, device_ordinal=-1, name=None)\\nAn op that enqueues a list of input batch tensors to TPUEmbedding.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EnqueueTPUEmbeddingRaggedTensorBatch": {
+    "signature": "raw_ops.EnqueueTPUEmbeddingRaggedTensorBatch(sample_splits, embedding_indices, aggregation_weights, mode_override, table_ids, device_ordinal=-1, combiners=[], max_sequence_lengths=[], num_features=[], name=None)",
+    "description": "Eases the porting of code that uses tf.nn.embedding_lookup().",
+    "returns": "The created Operation.",
+    "parameters": {
+      "sample_splits": "A list of at least 1 Tensor objects with the same type in: int32, int64.",
+      "embedding_indices": "A list with the same length as sample_splits of Tensor objects with the same type in: int32, int64.",
+      "aggregation_weights": "A list with the same length as sample_splits of Tensor objects with the same type in: float32, float64.",
+      "mode_override": "A Tensor of type string.",
+      "table_ids": "A list of ints.",
+      "device_ordinal": "An optional int. Defaults to -1. The TPU device to use. Should be >= 0 and less than the number of TPU cores in the task on which the node is placed.",
+      "combiners": "An optional list of strings.",
+      "max_sequence_lengths": "An optional list of ints. Defaults to [].",
+      "num_features": "An optional list of ints. Defaults to [].",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EnqueueTPUEmbeddingRaggedTensorBatch) or 'raw_ops.EnqueueTPUEmbeddingRaggedTensorBatch(sample_splits, embedding_indices, aggregation_weights, mode_override, table_ids, device_ordinal=-1, combiners=[], max_sequence_lengths=[], num_features=[], name=None)\\nEases the porting of code that uses tf.nn.embedding_lookup().')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EnqueueTPUEmbeddingSparseBatch": {
+    "signature": "raw_ops.EnqueueTPUEmbeddingSparseBatch(sample_indices, embedding_indices, aggregation_weights, mode_override, device_ordinal=-1, combiners=[], name=None)",
+    "description": "An op that enqueues TPUEmbedding input indices from a SparseTensor.",
+    "returns": "The created Operation.",
+    "parameters": {
+      "sample_indices": "A list of at least 1 Tensor objects with the same type in: int32, int64.",
+      "embedding_indices": "A list with the same length as sample_indices of Tensor objects with the same type in: int32, int64. A list of rank 1 Tensors, indices into the embedding tables.",
+      "aggregation_weights": "A list with the same length as sample_indices of Tensor objects with the same type in: float32, float64.",
+      "mode_override": "A Tensor of type string.",
+      "device_ordinal": "An optional int. Defaults to -1. The TPU device to use. Should be >= 0 and less than the number of TPU cores in the task on which the node is placed.",
+      "combiners": "An optional list of strings.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EnqueueTPUEmbeddingSparseBatch) or 'raw_ops.EnqueueTPUEmbeddingSparseBatch(sample_indices, embedding_indices, aggregation_weights, mode_override, device_ordinal=-1, combiners=[], name=None)\\nAn op that enqueues TPUEmbedding input indices from a SparseTensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EnqueueTPUEmbeddingSparseTensorBatch": {
+    "signature": "raw_ops.EnqueueTPUEmbeddingSparseTensorBatch(sample_indices, embedding_indices, aggregation_weights, mode_override, table_ids, device_ordinal=-1, combiners=[], max_sequence_lengths=[], num_features=[], name=None)",
+    "description": "Eases the porting of code that uses tf.nn.embedding_lookup_sparse().",
+    "returns": "The created Operation.",
+    "parameters": {
+      "sample_indices": "A list of at least 1 Tensor objects with the same type in: int32, int64.",
+      "embedding_indices": "A list with the same length as sample_indices of Tensor objects with the same type in: int32, int64.",
+      "aggregation_weights": "A list with the same length as sample_indices of Tensor objects with the same type in: float32, float64.",
+      "mode_override": "A Tensor of type string.",
+      "table_ids": "A list of ints.",
+      "device_ordinal": "An optional int. Defaults to -1. The TPU device to use. Should be >= 0 and less than the number of TPU cores in the task on which the node is placed.",
+      "combiners": "An optional list of strings.",
+      "max_sequence_lengths": "An optional list of ints. Defaults to [].",
+      "num_features": "An optional list of ints. Defaults to [].",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EnqueueTPUEmbeddingSparseTensorBatch) or 'raw_ops.EnqueueTPUEmbeddingSparseTensorBatch(sample_indices, embedding_indices, aggregation_weights, mode_override, table_ids, device_ordinal=-1, combiners=[], max_sequence_lengths=[], num_features=[], name=None)\\nEases the porting of code that uses tf.nn.embedding_lookup_sparse().')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EnsureShape": {
+    "signature": "raw_ops.EnsureShape(input, shape, name=None)",
+    "description": "Ensures that the tensor's shape matches the expected shape.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor. A tensor, whose shape is to be validated.",
+      "shape": "A tf.TensorShape or list of ints. The expected (possibly partially specified) shape of the input tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EnsureShape) or \"raw_ops.EnsureShape(input, shape, name=None)\\nEnsures that the tensor's shape matches the expected shape.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Enter": {
+    "signature": "raw_ops.Enter(data, frame_name, is_constant=False, parallel_iterations=10, name=None)",
+    "description": "Creates or finds a child frame, and makes data available to the child frame.",
+    "returns": "A Tensor. Has the same type as data.",
+    "parameters": {
+      "data": "A Tensor. The tensor to be made available to the child frame.",
+      "frame_name": "A string. The name of the child frame.",
+      "is_constant": "An optional bool. Defaults to False. If true, the output is constant within the child frame.",
+      "parallel_iterations": "An optional int. Defaults to 10. The number of iterations allowed to run in parallel.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Enter) or 'raw_ops.Enter(data, frame_name, is_constant=False, parallel_iterations=10, name=None)\\nCreates or finds a child frame, and makes data available to the child frame.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Equal": {
+    "signature": "raw_ops.Equal(x, y, incompatible_shape_error=True, name=None)",
+    "description": "Returns the truth value of (x == y) element-wise.",
+    "returns": "A Tensor of type bool.",
+    "parameters": {
+      "x": "A Tensor.",
+      "y": "A Tensor. Must have the same type as x.",
+      "incompatible_shape_error": "An optional bool. Defaults to True.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Equal(x=x, y=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Equal(x=x, y=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.Erf": {
+    "signature": "raw_ops.Erf(x, name=None)",
+    "description": "Computes the Gauss error function of x element-wise.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Erf(x=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Erf(x=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.Erfc": {
+    "signature": "raw_ops.Erfc(x, name=None)",
+    "description": "Computes the complementary error function of x element-wise.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Erfc(x=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Erfc(x=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.Erfinv": {
+    "signature": "raw_ops.Erfinv(x, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Erfinv) or 'raw_ops.Erfinv(x, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.EuclideanNorm": {
+    "signature": "raw_ops.EuclideanNorm(input, axis, keep_dims=False, name=None)",
+    "description": "Computes the euclidean norm of elements across dimensions of a tensor.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "axis": "A Tensor. Must be one of the following types: int32, int64. The dimensions to reduce. Must be in the range [-rank(input), rank(input)).",
+      "keep_dims": "An optional bool. Defaults to False. If true, retain reduced dimensions with length 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.EuclideanNorm) or 'raw_ops.EuclideanNorm(input, axis, keep_dims=False, name=None)\\nComputes the euclidean norm of elements across dimensions of a tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Exit": {
+    "signature": "raw_ops.Exit(data, name=None)",
+    "description": "Exits the current frame to its parent frame.",
+    "returns": "A Tensor. Has the same type as data.",
+    "parameters": {
+      "data": "A Tensor. The tensor to be made available to the parent frame.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Exit) or 'raw_ops.Exit(data, name=None)\\nExits the current frame to its parent frame.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Exp": {
+    "signature": "raw_ops.Exp(x, name=None)",
+    "description": "Computes exponential of x element-wise. \\\\(y = e^x\\\\).",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64, complex64, complex128.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Exp(x=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Exp(x=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.ExpandDims": {
+    "signature": "raw_ops.ExpandDims(input, axis, name=None)",
+    "description": "Inserts a dimension of 1 into a tensor's shape.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "axis": "A Tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExpandDims) or \"raw_ops.ExpandDims(input, axis, name=None)\\nInserts a dimension of 1 into a tensor's shape.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalAssertNextDataset": {
+    "signature": "raw_ops.ExperimentalAssertNextDataset(input_dataset, transformations, output_types, output_shapes, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "transformations": "A Tensor of type string.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalAssertNextDataset) or 'raw_ops.ExperimentalAssertNextDataset(input_dataset, transformations, output_types, output_shapes, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalAutoShardDataset": {
+    "signature": "raw_ops.ExperimentalAutoShardDataset(input_dataset, num_workers, index, output_types, output_shapes, auto_shard_policy=0, name=None)",
+    "description": "Creates a dataset that shards the input dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the input dataset.",
+      "num_workers": "A Tensor of type int64. A scalar representing the number of workers to distribute this dataset across.",
+      "index": "A Tensor of type int64. A scalar representing the index of the current worker out of num_workers.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "auto_shard_policy": "An optional int. Defaults to 0.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalAutoShardDataset) or 'raw_ops.ExperimentalAutoShardDataset(input_dataset, num_workers, index, output_types, output_shapes, auto_shard_policy=0, name=None)\\nCreates a dataset that shards the input dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalBytesProducedStatsDataset": {
+    "signature": "raw_ops.ExperimentalBytesProducedStatsDataset(input_dataset, tag, output_types, output_shapes, name=None)",
+    "description": "Records the bytes size of each element of input_dataset in a StatsAggregator.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "tag": "A Tensor of type string.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalBytesProducedStatsDataset) or 'raw_ops.ExperimentalBytesProducedStatsDataset(input_dataset, tag, output_types, output_shapes, name=None)\\nRecords the bytes size of each element of input_dataset in a StatsAggregator.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalCSVDataset": {
+    "signature": "raw_ops.ExperimentalCSVDataset(filenames, compression_type, buffer_size, header, field_delim, use_quote_delim, na_value, select_cols, record_defaults, output_shapes, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "filenames": "A Tensor of type string.",
+      "compression_type": "A Tensor of type string.",
+      "buffer_size": "A Tensor of type int64.",
+      "header": "A Tensor of type bool.",
+      "field_delim": "A Tensor of type string.",
+      "use_quote_delim": "A Tensor of type bool.",
+      "na_value": "A Tensor of type string.",
+      "select_cols": "A Tensor of type int64.",
+      "record_defaults": "A list of Tensor objects with types from: float32, float64, int32, int64, string.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalCSVDataset) or 'raw_ops.ExperimentalCSVDataset(filenames, compression_type, buffer_size, header, field_delim, use_quote_delim, na_value, select_cols, record_defaults, output_shapes, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalChooseFastestDataset": {
+    "signature": "raw_ops.ExperimentalChooseFastestDataset(input_datasets, num_experiments, output_types, output_shapes, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_datasets": "A list of at least 2 Tensor objects with type variant.",
+      "num_experiments": "An int.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalChooseFastestDataset) or 'raw_ops.ExperimentalChooseFastestDataset(input_datasets, num_experiments, output_types, output_shapes, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalDatasetCardinality": {
+    "signature": "raw_ops.ExperimentalDatasetCardinality(input_dataset, name=None)",
+    "description": "Returns the cardinality of input_dataset.",
+    "returns": "A Tensor of type int64.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the dataset to return cardinality for.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalDatasetCardinality) or 'raw_ops.ExperimentalDatasetCardinality(input_dataset, name=None)\\nReturns the cardinality of input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalDatasetToTFRecord": {
+    "signature": "raw_ops.ExperimentalDatasetToTFRecord(input_dataset, filename, compression_type, name=None)",
+    "description": "Writes the given dataset to the given file using the TFRecord format.",
+    "returns": "The created Operation.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the dataset to write.",
+      "filename": "A Tensor of type string. A scalar string tensor representing the filename to use.",
+      "compression_type": "A Tensor of type string. A scalar string tensor containing either (i) the empty string (no compression), (ii) \"ZLIB\", or (iii) \"GZIP\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalDatasetToTFRecord) or 'raw_ops.ExperimentalDatasetToTFRecord(input_dataset, filename, compression_type, name=None)\\nWrites the given dataset to the given file using the TFRecord format.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalDenseToSparseBatchDataset": {
+    "signature": "raw_ops.ExperimentalDenseToSparseBatchDataset(input_dataset, batch_size, row_shape, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that batches input elements into a SparseTensor.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A handle to an input dataset. Must have a single component.",
+      "batch_size": "A Tensor of type int64. A scalar representing the number of elements to accumulate in a batch.",
+      "row_shape": "A Tensor of type int64.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalDenseToSparseBatchDataset) or 'raw_ops.ExperimentalDenseToSparseBatchDataset(input_dataset, batch_size, row_shape, output_types, output_shapes, name=None)\\nCreates a dataset that batches input elements into a SparseTensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalDirectedInterleaveDataset": {
+    "signature": "raw_ops.ExperimentalDirectedInterleaveDataset(selector_input_dataset, data_input_datasets, output_types, output_shapes, name=None)",
+    "description": "A substitute for InterleaveDataset on a fixed list of N datasets.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "selector_input_dataset": "A Tensor of type variant. A dataset of scalar DT_INT64 elements that determines which of the N data inputs should produce the next output element.",
+      "data_input_datasets": "A list of at least 1 Tensor objects with type variant. N datasets with the same type that will be interleaved according to the values of selector_input_dataset.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalDirectedInterleaveDataset) or 'raw_ops.ExperimentalDirectedInterleaveDataset(selector_input_dataset, data_input_datasets, output_types, output_shapes, name=None)\\nA substitute for InterleaveDataset on a fixed list of N datasets.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalGroupByReducerDataset": {
+    "signature": "raw_ops.ExperimentalGroupByReducerDataset(input_dataset, key_func_other_arguments, init_func_other_arguments, reduce_func_other_arguments, finalize_func_other_arguments, key_func, init_func, reduce_func, finalize_func, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that computes a group-by on input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the input dataset.",
+      "key_func_other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for key_func.",
+      "init_func_other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for init_func.",
+      "reduce_func_other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for reduce_func.",
+      "finalize_func_other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for finalize_func.",
+      "key_func": "A function decorated with @Defun. A function mapping an element of input_dataset, concatenated with key_func_other_arguments to a scalar value of type DT_INT64.",
+      "init_func": "A function decorated with @Defun. A function mapping a key of type DT_INT64, concatenated with init_func_other_arguments to the initial reducer state.",
+      "reduce_func": "A function decorated with @Defun. A function mapping the current reducer state and an element of input_dataset, concatenated with reduce_func_other_arguments to a new reducer state.",
+      "finalize_func": "A function decorated with @Defun. A function mapping the final reducer state to an output element.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalGroupByReducerDataset) or 'raw_ops.ExperimentalGroupByReducerDataset(input_dataset, key_func_other_arguments, init_func_other_arguments, reduce_func_other_arguments, finalize_func_other_arguments, key_func, init_func, reduce_func, finalize_func, output_types, output_shapes, name=None)\\nCreates a dataset that computes a group-by on input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalGroupByWindowDataset": {
+    "signature": "raw_ops.ExperimentalGroupByWindowDataset(input_dataset, key_func_other_arguments, reduce_func_other_arguments, window_size_func_other_arguments, key_func, reduce_func, window_size_func, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that computes a windowed group-by on input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "key_func_other_arguments": "A list of Tensor objects.",
+      "reduce_func_other_arguments": "A list of Tensor objects.",
+      "window_size_func_other_arguments": "A list of Tensor objects.",
+      "key_func": "A function decorated with @Defun. A function mapping an element of input_dataset, concatenated with key_func_other_arguments to a scalar value of type DT_INT64.",
+      "reduce_func": "A function decorated with @Defun.",
+      "window_size_func": "A function decorated with @Defun.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalGroupByWindowDataset) or 'raw_ops.ExperimentalGroupByWindowDataset(input_dataset, key_func_other_arguments, reduce_func_other_arguments, window_size_func_other_arguments, key_func, reduce_func, window_size_func, output_types, output_shapes, name=None)\\nCreates a dataset that computes a windowed group-by on input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalIgnoreErrorsDataset": {
+    "signature": "raw_ops.ExperimentalIgnoreErrorsDataset(input_dataset, output_types, output_shapes, log_warning=False, name=None)",
+    "description": "Creates a dataset that contains the elements of input_dataset ignoring errors.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "log_warning": "An optional bool. Defaults to False.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalIgnoreErrorsDataset) or 'raw_ops.ExperimentalIgnoreErrorsDataset(input_dataset, output_types, output_shapes, log_warning=False, name=None)\\nCreates a dataset that contains the elements of input_dataset ignoring errors.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalIteratorGetDevice": {
+    "signature": "raw_ops.ExperimentalIteratorGetDevice(resource, name=None)",
+    "description": "Returns the name of the device on which resource has been placed.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "resource": "A Tensor of type resource.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalIteratorGetDevice) or 'raw_ops.ExperimentalIteratorGetDevice(resource, name=None)\\nReturns the name of the device on which resource has been placed.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalLMDBDataset": {
+    "signature": "raw_ops.ExperimentalLMDBDataset(filenames, output_types, output_shapes, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "filenames": "A Tensor of type string.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalLMDBDataset) or 'raw_ops.ExperimentalLMDBDataset(filenames, output_types, output_shapes, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalLatencyStatsDataset": {
+    "signature": "raw_ops.ExperimentalLatencyStatsDataset(input_dataset, tag, output_types, output_shapes, name=None)",
+    "description": "Records the latency of producing input_dataset elements in a StatsAggregator.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "tag": "A Tensor of type string.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalLatencyStatsDataset) or 'raw_ops.ExperimentalLatencyStatsDataset(input_dataset, tag, output_types, output_shapes, name=None)\\nRecords the latency of producing input_dataset elements in a StatsAggregator.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalMapAndBatchDataset": {
+    "signature": "raw_ops.ExperimentalMapAndBatchDataset(input_dataset, other_arguments, batch_size, num_parallel_calls, drop_remainder, f, output_types, output_shapes, preserve_cardinality=False, name=None)",
+    "description": "Creates a dataset that fuses mapping with batching.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the input dataset.",
+      "other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for f.",
+      "batch_size": "A Tensor of type int64.",
+      "num_parallel_calls": "A Tensor of type int64.",
+      "drop_remainder": "A Tensor of type bool. A scalar representing whether the last batch should be dropped in case its size is smaller than desired.",
+      "f": "A function decorated with @Defun. A function to apply to the outputs of input_dataset.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "preserve_cardinality": "An optional bool. Defaults to False.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalMapAndBatchDataset) or 'raw_ops.ExperimentalMapAndBatchDataset(input_dataset, other_arguments, batch_size, num_parallel_calls, drop_remainder, f, output_types, output_shapes, preserve_cardinality=False, name=None)\\nCreates a dataset that fuses mapping with batching.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalMapDataset": {
+    "signature": "raw_ops.ExperimentalMapDataset(input_dataset, other_arguments, f, output_types, output_shapes, use_inter_op_parallelism=True, preserve_cardinality=False, force_synchronous=False, name=None)",
+    "description": "Creates a dataset that applies f to the outputs of input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "other_arguments": "A list of Tensor objects.",
+      "f": "A function decorated with @Defun.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "use_inter_op_parallelism": "An optional bool. Defaults to True.",
+      "preserve_cardinality": "An optional bool. Defaults to False.",
+      "force_synchronous": "An optional bool. Defaults to False.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalMapDataset) or 'raw_ops.ExperimentalMapDataset(input_dataset, other_arguments, f, output_types, output_shapes, use_inter_op_parallelism=True, preserve_cardinality=False, force_synchronous=False, name=None)\\nCreates a dataset that applies f to the outputs of input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalMatchingFilesDataset": {
+    "signature": "raw_ops.ExperimentalMatchingFilesDataset(patterns, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "patterns": "A Tensor of type string.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalMatchingFilesDataset) or 'raw_ops.ExperimentalMatchingFilesDataset(patterns, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalMaxIntraOpParallelismDataset": {
+    "signature": "raw_ops.ExperimentalMaxIntraOpParallelismDataset(input_dataset, max_intra_op_parallelism, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that overrides the maximum intra-op parallelism.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "max_intra_op_parallelism": "A Tensor of type int64. Identifies the maximum intra-op parallelism to use.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalMaxIntraOpParallelismDataset) or 'raw_ops.ExperimentalMaxIntraOpParallelismDataset(input_dataset, max_intra_op_parallelism, output_types, output_shapes, name=None)\\nCreates a dataset that overrides the maximum intra-op parallelism.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalNonSerializableDataset": {
+    "signature": "raw_ops.ExperimentalNonSerializableDataset(input_dataset, output_types, output_shapes, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalNonSerializableDataset) or 'raw_ops.ExperimentalNonSerializableDataset(input_dataset, output_types, output_shapes, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalParallelInterleaveDataset": {
+    "signature": "raw_ops.ExperimentalParallelInterleaveDataset(input_dataset, other_arguments, cycle_length, block_length, sloppy, buffer_output_elements, prefetch_input_elements, f, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that applies f to the outputs of input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "other_arguments": "A list of Tensor objects.",
+      "cycle_length": "A Tensor of type int64.",
+      "block_length": "A Tensor of type int64.",
+      "sloppy": "A Tensor of type bool.",
+      "buffer_output_elements": "A Tensor of type int64.",
+      "prefetch_input_elements": "A Tensor of type int64.",
+      "f": "A function decorated with @Defun.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalParallelInterleaveDataset) or 'raw_ops.ExperimentalParallelInterleaveDataset(input_dataset, other_arguments, cycle_length, block_length, sloppy, buffer_output_elements, prefetch_input_elements, f, output_types, output_shapes, name=None)\\nCreates a dataset that applies f to the outputs of input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalParseExampleDataset": {
+    "signature": "raw_ops.ExperimentalParseExampleDataset(input_dataset, num_parallel_calls, dense_defaults, sparse_keys, dense_keys, sparse_types, dense_shapes, output_types, output_shapes, sloppy=False, name=None)",
+    "description": "Transforms input_dataset containing Example protos as vectors of DT_STRING into a dataset of Tensor or SparseTensor objects representing the parsed features.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "num_parallel_calls": "A Tensor of type int64.",
+      "dense_defaults": "A list of Tensor objects with types from: float32, int64, string. A dict mapping string keys to Tensors. The keys of the dict must match the dense_keys of the feature.",
+      "sparse_keys": "A list of strings. A list of string keys in the examples features. The results for these keys will be returned as SparseTensor objects.",
+      "dense_keys": "A list of strings. A list of Ndense string Tensors (scalars). The keys expected in the Examples features associated with dense values.",
+      "sparse_types": "A list of tf.DTypes from: tf.float32, tf.int64, tf.string.",
+      "dense_shapes": "A list of shapes (each a tf.TensorShape or list of ints).",
+      "output_types": "A list of tf.DTypes that has length >= 1. The type list for the return values.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1. The list of shapes being produced.",
+      "sloppy": "An optional bool. Defaults to False.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalParseExampleDataset) or 'raw_ops.ExperimentalParseExampleDataset(input_dataset, num_parallel_calls, dense_defaults, sparse_keys, dense_keys, sparse_types, dense_shapes, output_types, output_shapes, sloppy=False, name=None)\\nTransforms input_dataset containing Example protos as vectors of DT_STRING into a dataset of Tensor or SparseTensor objects representing the parsed features.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalPrivateThreadPoolDataset": {
+    "signature": "raw_ops.ExperimentalPrivateThreadPoolDataset(input_dataset, num_threads, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that uses a custom thread pool to compute input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "num_threads": "A Tensor of type int64. Identifies the number of threads to use for the private threadpool.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalPrivateThreadPoolDataset) or 'raw_ops.ExperimentalPrivateThreadPoolDataset(input_dataset, num_threads, output_types, output_shapes, name=None)\\nCreates a dataset that uses a custom thread pool to compute input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalRandomDataset": {
+    "signature": "raw_ops.ExperimentalRandomDataset(seed, seed2, output_types, output_shapes, name=None)",
+    "description": "Creates a Dataset that returns pseudorandom numbers.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "seed": "A Tensor of type int64.",
+      "seed2": "A Tensor of type int64. A second scalar seed to avoid seed collision.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalRandomDataset) or 'raw_ops.ExperimentalRandomDataset(seed, seed2, output_types, output_shapes, name=None)\\nCreates a Dataset that returns pseudorandom numbers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalRebatchDataset": {
+    "signature": "raw_ops.ExperimentalRebatchDataset(input_dataset, num_replicas, output_types, output_shapes, use_fallback=True, name=None)",
+    "description": "Creates a dataset that changes the batch size.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant. A variant tensor representing the input dataset.",
+      "num_replicas": "A Tensor of type int64.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "use_fallback": "An optional bool. Defaults to True.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalRebatchDataset) or 'raw_ops.ExperimentalRebatchDataset(input_dataset, num_replicas, output_types, output_shapes, use_fallback=True, name=None)\\nCreates a dataset that changes the batch size.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalScanDataset": {
+    "signature": "raw_ops.ExperimentalScanDataset(input_dataset, initial_state, other_arguments, f, output_types, output_shapes, preserve_cardinality=False, name=None)",
+    "description": "Creates a dataset successively reduces f over the elements of input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "initial_state": "A list of Tensor objects.",
+      "other_arguments": "A list of Tensor objects.",
+      "f": "A function decorated with @Defun.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "preserve_cardinality": "An optional bool. Defaults to False.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalScanDataset) or 'raw_ops.ExperimentalScanDataset(input_dataset, initial_state, other_arguments, f, output_types, output_shapes, preserve_cardinality=False, name=None)\\nCreates a dataset successively reduces f over the elements of input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalSetStatsAggregatorDataset": {
+    "signature": "raw_ops.ExperimentalSetStatsAggregatorDataset(input_dataset, stats_aggregator, tag, counter_prefix, output_types, output_shapes, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "stats_aggregator": "A Tensor of type resource.",
+      "tag": "A Tensor of type string.",
+      "counter_prefix": "A Tensor of type string.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalSetStatsAggregatorDataset) or 'raw_ops.ExperimentalSetStatsAggregatorDataset(input_dataset, stats_aggregator, tag, counter_prefix, output_types, output_shapes, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalSleepDataset": {
+    "signature": "raw_ops.ExperimentalSleepDataset(input_dataset, sleep_microseconds, output_types, output_shapes, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "sleep_microseconds": "A Tensor of type int64.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalSleepDataset) or 'raw_ops.ExperimentalSleepDataset(input_dataset, sleep_microseconds, output_types, output_shapes, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalSlidingWindowDataset": {
+    "signature": "raw_ops.ExperimentalSlidingWindowDataset(input_dataset, window_size, window_shift, window_stride, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that passes a sliding window over input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "window_size": "A Tensor of type int64. A scalar representing the number of elements in the sliding window.",
+      "window_shift": "A Tensor of type int64. A scalar representing the steps moving the sliding window forward in one iteration. It must be positive.",
+      "window_stride": "A Tensor of type int64. A scalar representing the stride of the input elements of the sliding window. It must be positive.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalSlidingWindowDataset) or 'raw_ops.ExperimentalSlidingWindowDataset(input_dataset, window_size, window_shift, window_stride, output_types, output_shapes, name=None)\\nCreates a dataset that passes a sliding window over input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalSqlDataset": {
+    "signature": "raw_ops.ExperimentalSqlDataset(driver_name, data_source_name, query, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that executes a SQL query and emits rows of the result set.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "driver_name": "A Tensor of type string. The database type. Currently, the only supported type is 'sqlite'.",
+      "data_source_name": "A Tensor of type string. A connection string to connect to the database.",
+      "query": "A Tensor of type string. A SQL query to execute.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalSqlDataset) or 'raw_ops.ExperimentalSqlDataset(driver_name, data_source_name, query, output_types, output_shapes, name=None)\\nCreates a dataset that executes a SQL query and emits rows of the result set.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalStatsAggregatorHandle": {
+    "signature": "raw_ops.ExperimentalStatsAggregatorHandle(container='', shared_name='', name=None)",
+    "description": "Creates a statistics manager resource.",
+    "returns": "A Tensor of type resource.",
+    "parameters": {
+      "container": "An optional string. Defaults to \"\".",
+      "shared_name": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalStatsAggregatorHandle) or \"raw_ops.ExperimentalStatsAggregatorHandle(container='', shared_name='', name=None)\\nCreates a statistics manager resource.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalStatsAggregatorSummary": {
+    "signature": "raw_ops.ExperimentalStatsAggregatorSummary(iterator, name=None)",
+    "description": "Produces a summary of any statistics recorded by the given statistics manager.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "iterator": "A Tensor of type resource.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalStatsAggregatorSummary) or 'raw_ops.ExperimentalStatsAggregatorSummary(iterator, name=None)\\nProduces a summary of any statistics recorded by the given statistics manager.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalTakeWhileDataset": {
+    "signature": "raw_ops.ExperimentalTakeWhileDataset(input_dataset, other_arguments, predicate, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that stops iteration when predicate is false.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "other_arguments": "A list of Tensor objects. A list of tensors, typically values that were captured when building a closure for predicate.",
+      "predicate": "A function decorated with @Defun. A function returning a scalar boolean.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalTakeWhileDataset) or 'raw_ops.ExperimentalTakeWhileDataset(input_dataset, other_arguments, predicate, output_types, output_shapes, name=None)\\nCreates a dataset that stops iteration when predicate is false.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalThreadPoolDataset": {
+    "signature": "raw_ops.ExperimentalThreadPoolDataset(input_dataset, thread_pool, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that uses a custom thread pool to compute input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "thread_pool": "A Tensor of type resource. A resource produced by the ThreadPoolHandle op.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalThreadPoolDataset) or 'raw_ops.ExperimentalThreadPoolDataset(input_dataset, thread_pool, output_types, output_shapes, name=None)\\nCreates a dataset that uses a custom thread pool to compute input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalThreadPoolHandle": {
+    "signature": "raw_ops.ExperimentalThreadPoolHandle(num_threads, display_name, max_intra_op_parallelism=1, container='', shared_name='', name=None)",
+    "description": "Creates a dataset that uses a custom thread pool to compute input_dataset.",
+    "returns": "A Tensor of type resource.",
+    "parameters": {
+      "num_threads": "An int. The number of threads in the thread pool.",
+      "display_name": "A string. A human-readable name for the threads that may be visible in some visualizations.",
+      "max_intra_op_parallelism": "An optional int. Defaults to 1. The maximum degree of parallelism to use within operations that execute on this threadpool.",
+      "container": "An optional string. Defaults to \"\". The name of container should start with '.' or letter or digit, with ['-', '.', '/'] or letter or digit follows several times.",
+      "shared_name": "An optional string. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalThreadPoolHandle) or \"raw_ops.ExperimentalThreadPoolHandle(num_threads, display_name, max_intra_op_parallelism=1, container='', shared_name='', name=None)\\nCreates a dataset that uses a custom thread pool to compute input_dataset.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalUnbatchDataset": {
+    "signature": "raw_ops.ExperimentalUnbatchDataset(input_dataset, output_types, output_shapes, name=None)",
+    "description": "A dataset that splits the elements of its input into multiple elements.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalUnbatchDataset) or 'raw_ops.ExperimentalUnbatchDataset(input_dataset, output_types, output_shapes, name=None)\\nA dataset that splits the elements of its input into multiple elements.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExperimentalUniqueDataset": {
+    "signature": "raw_ops.ExperimentalUniqueDataset(input_dataset, output_types, output_shapes, name=None)",
+    "description": "Creates a dataset that contains the unique elements of input_dataset.",
+    "returns": "A Tensor of type variant.",
+    "parameters": {
+      "input_dataset": "A Tensor of type variant.",
+      "output_types": "A list of tf.DTypes that has length >= 1.",
+      "output_shapes": "A list of shapes (each a tf.TensorShape or list of ints) that has length >= 1.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExperimentalUniqueDataset) or 'raw_ops.ExperimentalUniqueDataset(input_dataset, output_types, output_shapes, name=None)\\nCreates a dataset that contains the unique elements of input_dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Expint": {
+    "signature": "raw_ops.Expint(x, name=None)",
+    "description": "TODO: add doc.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.Expint) or 'raw_ops.Expint(x, name=None)\\nTODO: add doc.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.Expm1": {
+    "signature": "raw_ops.Expm1(x, name=None)",
+    "description": "Computes exp(x) - 1 element-wise.",
+    "returns": "A Tensor. Has the same type as x.",
+    "parameters": {
+      "x": "A Tensor. Must be one of the following types: bfloat16, half, float32, float64, complex64, complex128.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.raw_ops.Expm1(x=x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.raw_ops.Expm1(x=x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_ops.ExtractGlimpse": {
+    "signature": "raw_ops.ExtractGlimpse(input, size, offsets, centered=True, normalized=True, uniform_noise=True, noise='uniform', name=None)",
+    "description": "Extracts a glimpse from the input tensor.",
+    "returns": "A Tensor of type float32.",
+    "parameters": {
+      "input": "A Tensor of type float32. A 4-D float tensor of shape [batch_size, height, width, channels].",
+      "size": "A Tensor of type int32. A 1-D tensor of 2 elements containing the size of the glimpses to extract. The glimpse height must be specified first, following by the glimpse width.",
+      "offsets": "A Tensor of type float32. A 2-D integer tensor of shape [batch_size, 2] containing the y, x locations of the center of each window.",
+      "centered": "An optional bool.",
+      "normalized": "An optional bool. Defaults to True. indicates if the offset coordinates are normalized.",
+      "uniform_noise": "An optional bool. Defaults to True. indicates if the noise should be generated using a uniform distribution or a Gaussian distribution. It should not be True when noise is not uniform.",
+      "noise": "An optional string. Defaults to \"uniform\". indicates if the noise should uniform, gaussian, or zero. The default is uniform which means the noise type will be decided by uniform_noise.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExtractGlimpse) or \"raw_ops.ExtractGlimpse(input, size, offsets, centered=True, normalized=True, uniform_noise=True, noise='uniform', name=None)\\nExtracts a glimpse from the input tensor.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExtractGlimpseV2": {
+    "signature": "raw_ops.ExtractGlimpseV2(input, size, offsets, centered=True, normalized=True, uniform_noise=True, noise='uniform', name=None)",
+    "description": "Extracts a glimpse from the input tensor.",
+    "returns": "A Tensor of type float32.",
+    "parameters": {
+      "input": "A Tensor of type float32. A 4-D float tensor of shape [batch_size, height, width, channels].",
+      "size": "A Tensor of type int32. A 1-D tensor of 2 elements containing the size of the glimpses to extract. The glimpse height must be specified first, following by the glimpse width.",
+      "offsets": "A Tensor of type float32. A 2-D integer tensor of shape [batch_size, 2] containing the y, x locations of the center of each window.",
+      "centered": "An optional bool.",
+      "normalized": "An optional bool. Defaults to True. indicates if the offset coordinates are normalized.",
+      "uniform_noise": "An optional bool. Defaults to True. indicates if the noise should be generated using a uniform distribution or a Gaussian distribution. It should not be True when noise is not uniform.",
+      "noise": "An optional string. Defaults to \"uniform\". indicates if the noise should uniform, gaussian, or zero. The default is uniform which means the noise type will be decided by uniform_noise.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExtractGlimpseV2) or \"raw_ops.ExtractGlimpseV2(input, size, offsets, centered=True, normalized=True, uniform_noise=True, noise='uniform', name=None)\\nExtracts a glimpse from the input tensor.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExtractImagePatches": {
+    "signature": "raw_ops.ExtractImagePatches(images, ksizes, strides, rates, padding, name=None)",
+    "description": "Extract patches from images and put them in the \"depth\" output dimension.",
+    "returns": "A Tensor. Has the same type as images.",
+    "parameters": {
+      "images": "A Tensor.",
+      "ksizes": "A list of ints that has length >= 4. The size of the sliding window for each dimension of images.",
+      "strides": "A list of ints that has length >= 4. How far the centers of two consecutive patches are in the images. Must be: [1, stride_rows, stride_cols, 1].",
+      "rates": "A list of ints that has length >= 4.",
+      "padding": "A string from: \"SAME\", \"VALID\". The type of padding algorithm to use.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExtractImagePatches) or 'raw_ops.ExtractImagePatches(images, ksizes, strides, rates, padding, name=None)\\nExtract patches from images and put them in the \"depth\" output dimension.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExtractJpegShape": {
+    "signature": "raw_ops.ExtractJpegShape(contents, output_type=tf.int32, name=None)",
+    "description": "Extract the shape information of a JPEG-encoded image.",
+    "returns": "A Tensor of type output_type.",
+    "parameters": {
+      "contents": "A Tensor of type string. 0-D. The JPEG-encoded image.",
+      "output_type": "An optional tf.DType from: tf.int32, tf.int64. Defaults to tf.int32. (Optional) The output type of the operation (int32 or int64). Defaults to int32.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExtractJpegShape) or 'raw_ops.ExtractJpegShape(contents, output_type=tf.int32, name=None)\\nExtract the shape information of a JPEG-encoded image.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "raw_ops.ExtractVolumePatches": {
+    "signature": "raw_ops.ExtractVolumePatches(input, ksizes, strides, padding, name=None)",
+    "description": "Extract patches from input and put them in the \"depth\" output dimension. 3D extension of extract_image_patches.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input": "A Tensor.",
+      "ksizes": "A list of ints that has length >= 5. The size of the sliding window for each dimension of input.",
+      "strides": "A list of ints that has length >= 5. 1-D of length 5. How far the centers of two consecutive patches are in input. Must be: [1, stride_planes, stride_rows, stride_cols, 1].",
+      "padding": "A string from: \"SAME\", \"VALID\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Low-level operation. Supply arguments by keyword and check device and dtype support.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.raw_ops.ExtractVolumePatches) or 'raw_ops.ExtractVolumePatches(input, ksizes, strides, padding, name=None)\\nExtract patches from input and put them in the \"depth\" output dimension. 3D extension of extract_image_patches.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

@@ -141,22 +141,23 @@
     }
   },
   "DataFrame.groupby": {
-    "signature": "DataFrame.groupby(by=None, ...)",
+    "signature": "DataFrame.groupby(by=None, level=None, *, as_index=True, sort=True, group_keys=True, observed=True, dropna=True)",
     "description": "Splits rows into groups for later operations.",
     "returns": "DataFrameGroupBy",
     "note": "Use an aggregation to compute results. Missing keys are excluded by default.",
     "example": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, 1, 2]})\nprint(df.groupby(\"x\").size().tolist())",
     "output": "[2, 1]",
     "parameters": {
-      "by": "Column labels, mapping, function or values defining each group.",
+      "by": "Column label, mapping, callable, or group key per row.",
       "axis": "Dimension to operate on. 0 identifies the index and 1 the columns.",
-      "level": "Level name or position in a hierarchical index.",
-      "as_index": "Use group labels as the result index. False keeps them as regular columns.",
-      "sort": "Sort the resulting keys or labels.",
-      "group_keys": "Include group labels when combining results of apply.",
-      "observed": "With categorical groupers, return only categories present in the input.",
-      "dropna": "Exclude rows with missing group keys. False keeps them together as a group."
-    }
+      "level": "Index level or levels to group by.",
+      "as_index": "Use group labels as the output index.",
+      "sort": "Sort group keys. Row order within each group stays unchanged.",
+      "group_keys": "Include group labels in the index when applying a function.",
+      "observed": "Show only observed combinations of categorical keys. Defaults to True since pandas 3.0.",
+      "dropna": "Set False to keep groups with missing keys."
+    },
+    "resultType": "pandas.api.typing.DataFrameGroupBy"
   },
   "DataFrame.rename": {
     "signature": "DataFrame.rename(mapper=None, ...)",

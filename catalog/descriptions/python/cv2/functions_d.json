@@ -1,0 +1,677 @@
+{
+  "DISK_create": {
+    "signature": "DISK_create(modelPath, maxKeypoints=..., scoreThreshold=..., imageSize=..., backendId=..., targetId=...)",
+    "description": "Creates a DISK detector.",
+    "returns": "DISK",
+    "parameters": {
+      "modelPath": "Path to the DISK ONNX model.",
+      "maxKeypoints": "Maximum number of keypoints to return per image.",
+      "scoreThreshold": "Discard keypoints with network score strictly below this value.",
+      "imageSize": "Target input size (width, height) fed to the network.",
+      "backendId": "DNN backend identifier (see cv::dnn::Backend); 0 = DNN_BACKEND_DEFAULT.",
+      "targetId": "DNN target identifier (see cv::dnn::Target); 0 = DNN_TARGET_CPU."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.DISK",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK_create) or 'DISK_create(modelPath, maxKeypoints=..., scoreThreshold=..., imageSize=..., backendId=..., targetId=...) -> DISK')"
+  },
+  "DISK_createFromMemory": {
+    "signature": "DISK_createFromMemory(bufferModel, maxKeypoints=..., scoreThreshold=..., imageSize=..., backendId=..., targetId=...)",
+    "description": "Creates a DISK detector from an in-memory model buffer.",
+    "returns": "DISK",
+    "parameters": {
+      "bufferModel": "A buffer containing the contents of the DISK ONNX model.",
+      "maxKeypoints": "Maximum number of keypoints to return per image.",
+      "scoreThreshold": "Discard keypoints with network score strictly below this value.",
+      "imageSize": "Target input size (width, height) fed to the network.",
+      "backendId": "DNN backend identifier (see cv::dnn::Backend); 0 = DNN_BACKEND_DEFAULT.",
+      "targetId": "DNN target identifier (see cv::dnn::Target); 0 = DNN_TARGET_CPU."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.DISK",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK_createFromMemory) or 'DISK_createFromMemory(bufferModel, maxKeypoints=..., scoreThreshold=..., imageSize=..., backendId=..., targetId=...) -> DISK')"
+  },
+  "DISOpticalFlow_create": {
+    "signature": "DISOpticalFlow_create(preset=...)",
+    "description": "Creates an instance of DISOpticalFlow",
+    "returns": "DISOpticalFlow",
+    "parameters": {
+      "preset": "one of PRESET_ULTRAFAST, PRESET_FAST and PRESET_MEDIUM"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.DISOpticalFlow",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow_create) or 'DISOpticalFlow_create(preset=...) -> DISOpticalFlow')"
+  },
+  "DescriptorMatcher_create": {
+    "signature": "DescriptorMatcher_create(descriptorMatcherType)",
+    "description": "Creates a descriptor matcher of a given type with the default parameters (using default constructor).",
+    "returns": "DescriptorMatcher",
+    "parameters": {
+      "descriptorMatcherType": "Descriptor matcher type.",
+      "matcherType": "Matcher type (DescriptorMatcher_MatcherType)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.DescriptorMatcher",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher_create) or 'DescriptorMatcher_create(descriptorMatcherType) -> DescriptorMatcher')"
+  },
+  "dct": {
+    "signature": "dct(src, dst=..., flags=...)",
+    "description": "Performs a forward or inverse discrete Cosine transform of 1D or 2D array.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input floating-point array.",
+      "dst": "output array of the same size and type as src .",
+      "flags": "transformation flags as a combination of cv::DftFlags (DCT_*)"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.dct(a))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.dct(a))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "decodeGaussianSplats": {
+    "signature": "decodeGaussianSplats(attributes, splats=...)",
+    "description": "Decodes 3D Gaussian Splatting attributes into a renderable scene.",
+    "returns": "ndarray",
+    "parameters": {
+      "attributes": "CV_32F matrix with one row per Gaussian and one column per name of cv::getGaussianSplatPlyPropNames, in that order.",
+      "splats": "Decoded scene, see GaussianSplatLayout."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.decodeGaussianSplats) or 'decodeGaussianSplats(attributes, splats=...) -> ndarray')"
+  },
+  "decodeGaussianSplatsPacked": {
+    "signature": "decodeGaussianSplatsPacked(buf, splats=...)",
+    "description": "Decodes the contents of a .splat file into a renderable scene.",
+    "returns": "ndarray",
+    "parameters": {
+      "buf": "CV_8U buffer holding the bytes of a .splat file.",
+      "splats": "Decoded scene, see GaussianSplatLayout."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.decodeGaussianSplatsPacked) or 'decodeGaussianSplatsPacked(buf, splats=...) -> ndarray')"
+  },
+  "decolor": {
+    "signature": "decolor(src, grayscale=..., color_boost=...)",
+    "description": "Transforms a color image to a grayscale image.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "src": "Input 8-bit 3-channel image.",
+      "grayscale": "Output 8-bit 1-channel image.",
+      "color_boost": "Output 8-bit 3-channel image."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.decolor) or 'decolor(src, grayscale=..., color_boost=...) -> tuple[ndarray, ndarray]')"
+  },
+  "decomposeEssentialMat": {
+    "signature": "decomposeEssentialMat(E, R1=..., R2=..., t=...)",
+    "description": "Decompose an essential matrix to possible rotations and translation.",
+    "returns": "tuple[ndarray, ndarray, ndarray]",
+    "parameters": {
+      "E": "The input essential matrix.",
+      "R1": "One possible rotation matrix.",
+      "R2": "Another possible rotation matrix.",
+      "t": "One possible translation."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.decomposeEssentialMat) or 'decomposeEssentialMat(E, R1=..., R2=..., t=...) -> tuple[ndarray, ndarray, ndarray]')"
+  },
+  "decomposeHomographyMat": {
+    "signature": "decomposeHomographyMat(H, K, rotations=..., translations=..., normals=...)",
+    "description": "Decompose a homography matrix to rotation(s), translation(s) and plane normal(s).",
+    "returns": "tuple[int, Sequence[ndarray], Sequence[ndarray], Sequence[ndarray]]",
+    "parameters": {
+      "H": "The input homography matrix between two images.",
+      "K": "The input camera intrinsic matrix.",
+      "rotations": "Array of rotation matrices.",
+      "translations": "Array of translation matrices.",
+      "normals": "Array of plane normal matrices."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.decomposeHomographyMat) or 'decomposeHomographyMat(H, K, rotations=..., translations=..., normals=...) -> tuple[int, Sequence[ndarray], Sequence[ndarray], Sequence[ndarray]]')"
+  },
+  "decomposeProjectionMatrix": {
+    "signature": "decomposeProjectionMatrix(projMatrix, cameraMatrix=..., rotMatrix=..., transVect=..., rotMatrixX=..., rotMatrixY=..., rotMatrixZ=..., eulerAngles=...)",
+    "description": "Decomposes a projection matrix into a rotation matrix and a camera intrinsic matrix.",
+    "returns": "tuple[ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray]",
+    "parameters": {
+      "projMatrix": "3x4 input projection matrix P.",
+      "cameraMatrix": "Output 3x3 camera intrinsic matrix",
+      "rotMatrix": "Output 3x3 external rotation matrix R.",
+      "transVect": "Output 4x1 vector representing the camera position in homogeneous coordinates.",
+      "rotMatrixX": "Optional 3x3 rotation matrix around x-axis.",
+      "rotMatrixY": "Optional 3x3 rotation matrix around y-axis.",
+      "rotMatrixZ": "Optional 3x3 rotation matrix around z-axis.",
+      "eulerAngles": "Optional three-element vector containing three Euler angles of rotation in degrees."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.decomposeProjectionMatrix) or 'decomposeProjectionMatrix(projMatrix, cameraMatrix=..., rotMatrix=..., transVect=..., rotMatrixX=..., rotMatrixY=..., rotMatrixZ=..., eulerAngles=...) -> tuple[ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray]')"
+  },
+  "demosaicing": {
+    "signature": "demosaicing(src, code, dst=..., dstCn=...)",
+    "description": "main function for all demosaicing processes",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input image: 8-bit unsigned or 16-bit unsigned.",
+      "code": "Color space conversion code (see the description below).",
+      "dst": "output image of the same size and depth as src.",
+      "dstCn": "number of channels in the destination image; if the parameter is 0, the number of the channels is derived automatically from src and code."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.demosaicing) or 'demosaicing(src, code, dst=..., dstCn=...) -> ndarray')"
+  },
+  "denoise_TVL1": {
+    "signature": "denoise_TVL1(observations, result, lambda_=..., niters=...)",
+    "description": "Primal-dual algorithm is an algorithm for solving special types of variational problems (that is, finding a function to minimize some functional).",
+    "returns": "None",
+    "parameters": {
+      "observations": "This array should contain one or more noised versions of the image that is to be restored.",
+      "result": "Here the denoised image will be stored.",
+      "lambda_": "Lambda (float).",
+      "niters": "Number of iterations that the algorithm will run."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.denoise_TVL1) or 'denoise_TVL1(observations, result, lambda_=..., niters=...) -> None')"
+  },
+  "depthTo3d": {
+    "signature": "depthTo3d(depth, K, points3d=..., mask=...)",
+    "description": "Converts a depth image to 3d points.",
+    "returns": "ndarray",
+    "parameters": {
+      "depth": "the depth image (if given as short int CV_U, it is assumed to be the depth in millimeters (as done with the Microsoft Kinect), otherwise, if given as CV_32F or CV_64F, it is assumed in meters)",
+      "K": "The calibration matrix",
+      "points3d": "the resulting 3d points (point is represented by 4 channels value [x, y, z, 0]).",
+      "mask": "the mask of the points to consider (can be empty)"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.depthTo3d) or 'depthTo3d(depth, K, points3d=..., mask=...) -> ndarray')"
+  },
+  "depthTo3dSparse": {
+    "signature": "depthTo3dSparse(depth, in_K, in_points, points3d=...)",
+    "description": "Depth to3d sparse for OpenCV.",
+    "returns": "ndarray",
+    "parameters": {
+      "depth": "the depth image",
+      "in_K": "In k (ndarray).",
+      "in_points": "the list of xy coordinates",
+      "points3d": "the resulting 3d points (point is represented by 4 chanels value [x, y, z, 0])"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.depthTo3dSparse) or 'depthTo3dSparse(depth, in_K, in_points, points3d=...) -> ndarray')"
+  },
+  "destroyAllWindows": {
+    "signature": "destroyAllWindows()",
+    "description": "Destroys all of the HighGUI windows.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.destroyAllWindows) or 'destroyAllWindows() -> None')"
+  },
+  "destroyWindow": {
+    "signature": "destroyWindow(winname)",
+    "description": "Destroys the specified window.",
+    "returns": "None",
+    "parameters": {
+      "winname": "Name of the window to be destroyed."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.destroyWindow) or 'destroyWindow(winname) -> None')"
+  },
+  "detailEnhance": {
+    "signature": "detailEnhance(src, dst=..., sigma_s=..., sigma_r=...)",
+    "description": "This filter enhances the details of a particular image.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "Input 8-bit 3-channel image.",
+      "dst": "Output image with the same size and type as src.",
+      "sigma_s": "%Range between 0 to 200.",
+      "sigma_r": "%Range between 0 to 1."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.detailEnhance) or 'detailEnhance(src, dst=..., sigma_s=..., sigma_r=...) -> ndarray')"
+  },
+  "determinant": {
+    "signature": "determinant(mtx)",
+    "description": "Returns the determinant of a square floating-point matrix.",
+    "returns": "float",
+    "parameters": {
+      "mtx": "input matrix that must have CV_32FC1 or CV_64FC1 type and square size."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.determinant(a))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.determinant(a))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "dft": {
+    "signature": "dft(src, dst=..., flags=..., nonzeroRows=...)",
+    "description": "Performs a forward or inverse Discrete Fourier transform of a 1D or 2D floating-point array.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input array that could be real or complex.",
+      "dst": "output array whose size and type depends on the flags .",
+      "flags": "transformation flags, representing a combination of the DftFlags",
+      "nonzeroRows": "when the parameter is not zero, the function assumes that only the first nonzeroRows rows of the input array (DFT_INVERSE is not set) or only the first nonzeroRows of the output array (DFT_INVERSE is set) contain non-zeros, thus, the function can handle…"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.dft(a))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.dft(a))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "dilate": {
+    "signature": "dilate(src, kernel, dst=..., anchor=..., iterations=..., borderType=..., borderValue=...)",
+    "description": "Dilates an image by using a specific structuring element.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input image; the number of channels can be arbitrary, but the depth should be one of CV_8U, CV_16U, CV_16S, CV_32F or CV_64F.",
+      "kernel": "structuring element used for dilation; if kernel=Mat(), a 3 x 3 rectangular structuring element is used.",
+      "dst": "output image of the same size and type as src.",
+      "anchor": "position of the anchor within the element; default value (-1, -1) means that the anchor is at the element center.",
+      "iterations": "number of times dilation is applied.",
+      "borderType": "pixel extrapolation method, see BorderTypes.",
+      "borderValue": "border value in case of a constant border"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.dilate(img, np.ones((3, 3), np.uint8)))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.dilate(img, np.ones((3, 3), np.uint8)))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "displayOverlay": {
+    "signature": "displayOverlay(winname, text, delayms=...)",
+    "description": "Displays a text on a window image as an overlay for a specified duration.",
+    "returns": "None",
+    "parameters": {
+      "winname": "Name of the window.",
+      "text": "Overlay text to write on a window image.",
+      "delayms": "The period (in milliseconds), during which the overlay text is displayed."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.displayOverlay) or 'displayOverlay(winname, text, delayms=...) -> None')"
+  },
+  "displayStatusBar": {
+    "signature": "displayStatusBar(winname, text, delayms=...)",
+    "description": "Displays a text on the window statusbar during the specified period of time.",
+    "returns": "None",
+    "parameters": {
+      "winname": "Name of the window.",
+      "text": "Text to write on the window statusbar.",
+      "delayms": "Duration (in milliseconds) to display the text."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.displayStatusBar) or 'displayStatusBar(winname, text, delayms=...) -> None')"
+  },
+  "distanceTransform": {
+    "signature": "distanceTransform(src, distanceType, maskSize, dst=..., dstType=...)",
+    "description": "Distance transform for OpenCV.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "8-bit, single-channel (binary) source image.",
+      "distanceType": "Type of distance, see DistanceTypes",
+      "maskSize": "Size of the distance transform mask, see DistanceTransformMasks.",
+      "dst": "Output image with calculated distances.",
+      "dstType": "Type of output image."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.distanceTransform(img, cv2.DIST_L2, 3))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.distanceTransform(img, cv2.DIST_L2, 3))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "distanceTransformWithLabels": {
+    "signature": "distanceTransformWithLabels(src, distanceType, maskSize, dst=..., labels=..., labelType=...)",
+    "description": "Calculates the distance to the closest zero pixel for each pixel of the source image.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "src": "8-bit, single-channel (binary) source image.",
+      "distanceType": "Type of distance, see DistanceTypes",
+      "maskSize": "Size of the distance transform mask, see DistanceTransformMasks.",
+      "dst": "Output image with calculated distances.",
+      "labels": "Output 2D array of labels (the discrete Voronoi diagram).",
+      "labelType": "Type of the label array to build, see DistanceTransformLabelTypes."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.distanceTransformWithLabels(img, cv2.DIST_L2, 3))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.distanceTransformWithLabels(img, cv2.DIST_L2, 3))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "divSpectrums": {
+    "signature": "divSpectrums(a, b, flags, c=..., conjB=...)",
+    "description": "Performs the per-element division of the first Fourier spectrum by the second Fourier spectrum.",
+    "returns": "ndarray",
+    "parameters": {
+      "a": "first input array.",
+      "b": "second input array of the same size and type as src1 .",
+      "flags": "operation flags; currently, the only supported flag is cv::DFT_ROWS, which indicates that each row of src1 and src2 is an independent 1D Fourier spectrum.",
+      "c": "output array of the same size and type as src1 .",
+      "conjB": "optional flag that conjugates the second input array before the multiplication (true) or not (false)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.divSpectrums) or 'divSpectrums(a, b, flags, c=..., conjB=...) -> ndarray')"
+  },
+  "divide": {
+    "signature": "divide(src1, src2, dst=..., scale=..., dtype=...)",
+    "description": "Performs per-element division of two arrays or a scalar by an array.",
+    "returns": "ndarray",
+    "parameters": {
+      "src1": "first input array.",
+      "src2": "second input array of the same size and type as src1.",
+      "dst": "output array of the same size and type as src2.",
+      "scale": "scalar factor.",
+      "dtype": "optional depth of the output array; if -1, dst will have depth src2.depth(), but in case of an array-by-array division, you can only pass -1 when src1.depth()==src2.depth()."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.divide(img, img.T))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.divide(img, img.T))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "dnn_registerLayer": {
+    "signature": "dnn_registerLayer(layerTypeName, layerClass)",
+    "description": "Dnn register layer for OpenCV.",
+    "returns": "None",
+    "parameters": {
+      "layerTypeName": "Layer type name (str).",
+      "layerClass": "Layer class (Type[dnn.LayerProtocol])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.dnn_registerLayer) or 'dnn_registerLayer(layerTypeName, layerClass) -> None')"
+  },
+  "dnn_unregisterLayer": {
+    "signature": "dnn_unregisterLayer(layerTypeName)",
+    "description": "Dnn unregister layer for OpenCV.",
+    "returns": "None",
+    "parameters": {
+      "layerTypeName": "Layer type name (str)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.dnn_unregisterLayer) or 'dnn_unregisterLayer(layerTypeName) -> None')"
+  },
+  "drawChessboardCorners": {
+    "signature": "drawChessboardCorners(image, patternSize, corners, patternWasFound)",
+    "description": "Renders the detected chessboard corners.",
+    "returns": "ndarray",
+    "parameters": {
+      "image": "Destination image.",
+      "patternSize": "Number of inner corners per a chessboard row and column (patternSize = cv::Size(points_per_row,points_per_column)).",
+      "corners": "Array of detected corners, the output of findChessboardCorners.",
+      "patternWasFound": "Parameter indicating whether the complete board was found or not."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.drawChessboardCorners) or 'drawChessboardCorners(image, patternSize, corners, patternWasFound) -> ndarray')"
+  },
+  "drawContours": {
+    "signature": "drawContours(image, contours, contourIdx, color, thickness=..., lineType=..., hierarchy=..., maxLevel=..., offset=...)",
+    "description": "Draws contours outlines or filled contours.",
+    "returns": "ndarray",
+    "parameters": {
+      "image": "Destination image.",
+      "contours": "All the input contours.",
+      "contourIdx": "Parameter indicating a contour to draw.",
+      "color": "Color of the contours.",
+      "thickness": "Thickness of lines the contours are drawn with.",
+      "lineType": "Line connectivity.",
+      "hierarchy": "Optional information about hierarchy.",
+      "maxLevel": "Maximal level for drawn contours.",
+      "offset": "Optional contour shift parameter."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\npts = np.array([[0, 0], [3, 0], [2, 3]], np.int32)\nprint(cv2.drawContours(img, [pts], -1, 255))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\npts = np.array([[0, 0], [3, 0], [2, 3]], np.int32)\nprint(cv2.drawContours(img, [pts], -1, 255))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "drawFrameAxes": {
+    "signature": "drawFrameAxes(image, cameraMatrix, distCoeffs, rvec, tvec, length, thickness=...)",
+    "description": "Draw axes of the world/object coordinate system from pose estimation.",
+    "returns": "ndarray",
+    "parameters": {
+      "image": "Input/output image.",
+      "cameraMatrix": "Input 3x3 floating-point matrix of camera intrinsic parameters.",
+      "distCoeffs": "Input vector of distortion coefficients",
+      "rvec": "Rotation vector (see",
+      "tvec": "Translation vector.",
+      "length": "Length of the painted axes in the same unit than tvec (usually in meters).",
+      "thickness": "Line thickness of the painted axes."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.drawFrameAxes) or 'drawFrameAxes(image, cameraMatrix, distCoeffs, rvec, tvec, length, thickness=...) -> ndarray')"
+  },
+  "drawKeypoints": {
+    "signature": "drawKeypoints(image, keypoints, outImage, color=..., flags=...)",
+    "description": "Draws keypoints.",
+    "returns": "ndarray",
+    "parameters": {
+      "image": "Source image.",
+      "keypoints": "Keypoints from the source image.",
+      "outImage": "Output image.",
+      "color": "Color of keypoints.",
+      "flags": "Flags setting drawing features."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.drawKeypoints) or 'drawKeypoints(image, keypoints, outImage, color=..., flags=...) -> ndarray')"
+  },
+  "drawMarker": {
+    "signature": "drawMarker(img, position, color, markerType=..., markerSize=..., thickness=..., line_type=...)",
+    "description": "Draws a marker on a predefined position in an image.",
+    "returns": "ndarray",
+    "parameters": {
+      "img": "Image.",
+      "position": "The point where the crosshair is positioned.",
+      "color": "Line color.",
+      "markerType": "The specific type of marker you want to use, see MarkerTypes",
+      "markerSize": "The length of the marker axis [default = 20 pixels]",
+      "thickness": "Line thickness.",
+      "line_type": "Type of the line, See LineTypes"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.drawMarker(img, (2, 2), 255, markerSize=2))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.drawMarker(img, (2, 2), 255, markerSize=2))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "drawMatches": {
+    "signature": "drawMatches(img1, keypoints1, img2, keypoints2, matches1to2, outImg, matchColor=..., singlePointColor=..., matchesMask=..., flags=...)",
+    "description": "Draws the found matches of keypoints from two images.",
+    "returns": "ndarray",
+    "parameters": {
+      "img1": "First source image.",
+      "keypoints1": "Keypoints from the first source image.",
+      "img2": "Second source image.",
+      "keypoints2": "Keypoints from the second source image.",
+      "matches1to2": "Matches from the first image to the second one, which means that keypoints1[i] has a corresponding point in keypoints2[matches[i]] .",
+      "outImg": "Output image.",
+      "matchColor": "Color of matches (lines and connected keypoints).",
+      "singlePointColor": "Color of single keypoints (circles), which means that keypoints do not have the matches.",
+      "matchesMask": "Mask determining which matches are drawn.",
+      "flags": "Flags setting drawing features.",
+      "matchesThickness": "Matches thickness (int)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.drawMatches) or 'drawMatches(img1, keypoints1, img2, keypoints2, matches1to2, outImg, matchColor=..., singlePointColor=..., matchesMask=..., flags=...) -> ndarray')"
+  },
+  "drawMatchesKnn": {
+    "signature": "drawMatchesKnn(img1, keypoints1, img2, keypoints2, matches1to2, outImg, matchColor=..., singlePointColor=..., matchesMask=..., flags=...)",
+    "description": "Draw matches knn for OpenCV.",
+    "returns": "ndarray",
+    "parameters": {
+      "img1": "Img1 (ndarray).",
+      "keypoints1": "Keypoints1 (Sequence[KeyPoint]).",
+      "img2": "Img2 (ndarray).",
+      "keypoints2": "Keypoints2 (Sequence[KeyPoint]).",
+      "matches1to2": "Matches1to2 (Sequence[Sequence[DMatch]]).",
+      "outImg": "Out img (ndarray | None).",
+      "matchColor": "Match color (Scalar).",
+      "singlePointColor": "Single point color (Scalar).",
+      "matchesMask": "Matches mask (Sequence[Sequence[str]]).",
+      "flags": "Flags (DrawMatchesFlags)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.drawMatchesKnn) or 'drawMatchesKnn(img1, keypoints1, img2, keypoints2, matches1to2, outImg, matchColor=..., singlePointColor=..., matchesMask=..., flags=...) -> ndarray')"
+  }
+}

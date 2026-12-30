@@ -1,0 +1,74 @@
+{
+  "clone": {
+    "signature": "clone(estimator, *, safe=True)",
+    "description": "Construct a new unfitted estimator with the same parameters.",
+    "returns": "estimator : object",
+    "parameters": {
+      "estimator": "The estimator or group of estimators to be cloned.",
+      "safe": "If safe is False, clone will fall back to a deep copy on objects that are not estimators. Ignored if estimator.__sklearn_clone__ exists."
+    },
+    "note": "If the estimator's random_state parameter is an integer (or if the estimator doesn't have a random_state parameter), an *exact clone* is returned: the clone and the original estimator will give the exact same results.",
+    "example": "from sklearn import clone\nfrom sklearn.preprocessing import StandardScaler\nprint(clone(StandardScaler()))"
+  },
+  "config_context": {
+    "signature": "config_context(*, assume_finite=None, working_memory=None, print_changed_only=None, display=None, pairwise_dist_chunk_size=None, enable_cython_pairwise_dist=None, array_api_dispatch=None, transform_output=None, enable_metadata_routing=None, enable_metadata_auto_requests=None, skip_parameter_validation=None, sparse_interface=None)",
+    "description": "Context manager to temporarily change the global scikit-learn configuration.",
+    "returns": "Context manager",
+    "parameters": {
+      "assume_finite": "If True, validation for finiteness will be skipped, saving time, but leading to potential crashes.",
+      "working_memory": "If set, scikit-learn will attempt to limit the size of temporary arrays to this number of MiB (per job when parallelised), often saving both computation time and memory on expensive operations that can be performed in chunks.",
+      "print_changed_only": "If True, only the parameters that were set to non-default values will be printed when printing an estimator.",
+      "display": "If 'diagram', estimators will be displayed as a diagram in a Jupyter lab or notebook context.",
+      "pairwise_dist_chunk_size": "The number of row vectors per chunk for the accelerated pairwise- distances reduction backend. Global default: 256 (suitable for most of modern laptops' caches and architectures).",
+      "enable_cython_pairwise_dist": "Use the accelerated pairwise-distances reduction backend when possible. Global default: True.",
+      "array_api_dispatch": "Use Array API dispatching when inputs follow the Array API standard. Global default: False.",
+      "transform_output": "Configure output of transform and fit_transform.",
+      "enable_metadata_routing": "Enable metadata routing. By default this feature is disabled.",
+      "enable_metadata_auto_requests": "Configure the auto metadata request policy.",
+      "skip_parameter_validation": "If True, disable the validation of the hyper-parameters' types and values in the fit method of estimators and for arguments passed to public helper functions.",
+      "sparse_interface": "The sparse interface used for every sparse object that scikit-learn produces, e.g., function returns, estimator attributes, estimator properties, etc."
+    },
+    "note": "All settings, not just those presently modified, will be returned to their previous values when the context manager is exited.",
+    "inspection": true,
+    "example": "from sklearn import config_context\nimport inspect\nprint(inspect.getdoc(config_context) or config_context)"
+  },
+  "get_config": {
+    "signature": "get_config()",
+    "description": "Retrieve the current scikit-learn configuration.",
+    "returns": "config : dict",
+    "parameters": {},
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "example": "from sklearn import get_config\nprint(get_config())"
+  },
+  "set_config": {
+    "signature": "set_config(assume_finite=None, working_memory=None, print_changed_only=None, display=None, pairwise_dist_chunk_size=None, enable_cython_pairwise_dist=None, array_api_dispatch=None, transform_output=None, enable_metadata_routing=None, enable_metadata_auto_requests=None, skip_parameter_validation=None, sparse_interface=None)",
+    "description": "Set global scikit-learn configuration.",
+    "returns": "None",
+    "parameters": {
+      "assume_finite": "If True, validation for finiteness will be skipped, saving time, but leading to potential crashes. If False, validation for finiteness will be performed, avoiding error. Global default: False.",
+      "working_memory": "If set, scikit-learn will attempt to limit the size of temporary arrays to this number of MiB (per job when parallelised), often saving both computation time and memory on expensive operations that can be performed in chunks.",
+      "print_changed_only": "If True, only the parameters that were set to non-default values will be printed when printing an estimator.",
+      "display": "If 'diagram', estimators will be displayed as a diagram in a Jupyter lab or notebook context. If 'text', estimators will be displayed as text. Global default: 'diagram'.",
+      "pairwise_dist_chunk_size": "The number of row vectors per chunk for the accelerated pairwise- distances reduction backend. Global default: 256 (suitable for most of modern laptops' caches and architectures).",
+      "enable_cython_pairwise_dist": "Use the accelerated pairwise-distances reduction backend when possible. Global default: True.",
+      "array_api_dispatch": "Use Array API dispatching when inputs follow the Array API standard. Global default: False.",
+      "transform_output": "Configure output of transform and fit_transform.",
+      "enable_metadata_routing": "Enable metadata routing. By default this feature is disabled.",
+      "enable_metadata_auto_requests": "Configure the auto metadata request policy.",
+      "skip_parameter_validation": "If True, disable the validation of the hyper-parameters' types and values in the fit method of estimators and for arguments passed to public helper functions.",
+      "sparse_interface": "The sparse interface used for every sparse object that scikit-learn produces, e.g., function returns, estimator attributes, estimator properties, etc."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "inspection": true,
+    "example": "from sklearn import set_config\nimport inspect\nprint(inspect.getdoc(set_config) or set_config)"
+  },
+  "show_versions": {
+    "signature": "show_versions()",
+    "description": "Print useful debugging information.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "inspection": true,
+    "example": "from sklearn import show_versions\nimport inspect\nprint(inspect.getdoc(show_versions) or show_versions)"
+  }
+}

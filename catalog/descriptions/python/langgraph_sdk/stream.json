@@ -1,0 +1,999 @@
+{
+  "stream.SubscribeParams": {
+    "signature": "SubscribeParams(channels, namespaces=..., depth=...)",
+    "description": "Defines the subscribe params type for langgraph_sdk.stream.",
+    "returns": "SubscribeParams",
+    "parameters": {
+      "channels": "Channels (list[Channel]).",
+      "namespaces": "Namespaces (NotRequired[list[Namespace]]).",
+      "depth": "Depth (NotRequired[int])."
+    },
+    "resultType": "langgraph_sdk.stream.SubscribeParams",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langgraph_sdk.stream import SubscribeParams\nprint(getattr(SubscribeParams, \"__doc__\", None) or \"SubscribeParams\")",
+    "inspection": true
+  },
+  "stream.controller.StreamController": {
+    "signature": "StreamController(transport, run_start_gate=None, max_queue_size=1024, seen_event_ids_max=10000, max_reconnect_attempts=5, reconnect_backoff_base=0.1, reconnect_backoff_cap=2.0)",
+    "description": "Manages subscriptions and fan-out against one shared SSE connection.",
+    "returns": "StreamController",
+    "parameters": {
+      "transport": "the AsyncProtocolTransport bound to this thread session.",
+      "run_start_gate": "zero-argument async callable that resolves once the current run.start has committed server-side (no-op when no run is in flight).",
+      "max_queue_size": "per-subscription queue bound (default 1024).",
+      "seen_event_ids_max": "LRU cap for the dedup set (default 10_000).",
+      "max_reconnect_attempts": "Max reconnect attempts (int).",
+      "reconnect_backoff_base": "Reconnect backoff base (float).",
+      "reconnect_backoff_cap": "Reconnect backoff cap (float)."
+    },
+    "resultType": "langgraph_sdk.stream.controller.StreamController",
+    "note": "This preview reads the installed documentation without invoking StreamController.",
+    "example": "from langgraph_sdk.stream.controller import StreamController\nprint(getattr(StreamController, \"__doc__\", None) or \"StreamController\")",
+    "inspection": true
+  },
+  "stream.controller.StreamController.close": {
+    "signature": "StreamController.close()",
+    "description": "Tear down the controller, awaiting any pending rotation closes.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.stream.controller import StreamController\nprint(getattr(StreamController.close, \"__doc__\", None) or \"StreamController.close\")",
+    "inspection": true
+  },
+  "stream.controller.StreamController.ensure_fanout_running": {
+    "signature": "StreamController.ensure_fanout_running()",
+    "description": "Ensure fanout running for StreamController.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking ensure_fanout_running.",
+    "example": "from langgraph_sdk.stream.controller import StreamController\nprint(getattr(StreamController.ensure_fanout_running, \"__doc__\", None) or \"StreamController.ensure_fanout_running\")",
+    "inspection": true
+  },
+  "stream.controller.StreamController.observe_applied_through_seq": {
+    "signature": "StreamController.observe_applied_through_seq(seq)",
+    "description": "Advance the reconnect cursor from a command response meta sequence.",
+    "returns": "None",
+    "parameters": {
+      "seq": "Seq (Any)."
+    },
+    "note": "This preview reads the installed documentation without invoking observe_applied_through_seq.",
+    "example": "from langgraph_sdk.stream.controller import StreamController\nprint(getattr(StreamController.observe_applied_through_seq, \"__doc__\", None) or \"StreamController.observe_applied_through_seq\")",
+    "inspection": true
+  },
+  "stream.controller.StreamController.reconcile_stream": {
+    "signature": "StreamController.reconcile_stream(candidate_filter)",
+    "description": "Public alias for _reconcile_stream.",
+    "returns": "None",
+    "parameters": {
+      "candidate_filter": "Candidate filter (SubscribeParams)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.stream.controller import StreamController\nprint(getattr(StreamController.reconcile_stream, \"__doc__\", None) or \"StreamController.reconcile_stream\")",
+    "inspection": true
+  },
+  "stream.controller.StreamController.register_subscription": {
+    "signature": "StreamController.register_subscription(params)",
+    "description": "Allocate a subscription id, create a bounded queue, add to registry.",
+    "returns": "_Subscription",
+    "parameters": {
+      "params": "Params (SubscribeParams)."
+    },
+    "note": "This preview reads the installed documentation without invoking register_subscription.",
+    "example": "from langgraph_sdk.stream.controller import StreamController\nprint(getattr(StreamController.register_subscription, \"__doc__\", None) or \"StreamController.register_subscription\")",
+    "inspection": true
+  },
+  "stream.controller.StreamController.subscribe": {
+    "signature": "StreamController.subscribe(channels, namespaces=None, depth=None)",
+    "description": "Open a typed subscription against the shared SSE.",
+    "returns": "AsyncIterator[Event]",
+    "parameters": {
+      "channels": "Channels (list[str]).",
+      "namespaces": "Namespaces (list[list[str]] | None).",
+      "depth": "Depth (int | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking subscribe.",
+    "example": "from langgraph_sdk.stream.controller import StreamController\nprint(getattr(StreamController.subscribe, \"__doc__\", None) or \"StreamController.subscribe\")",
+    "inspection": true
+  },
+  "stream.controller.StreamController.unregister_subscription": {
+    "signature": "StreamController.unregister_subscription(subscription_id)",
+    "description": "Remove a subscription from the registry. No-op if already absent.",
+    "returns": "None",
+    "parameters": {
+      "subscription_id": "Subscription id (int)."
+    },
+    "note": "This preview reads the installed documentation without invoking unregister_subscription.",
+    "example": "from langgraph_sdk.stream.controller import StreamController\nprint(getattr(StreamController.unregister_subscription, \"__doc__\", None) or \"StreamController.unregister_subscription\")",
+    "inspection": true
+  },
+  "stream.decoders.DataDecoder": {
+    "signature": "DataDecoder(method, namespace=None)",
+    "description": "Yields params.data from events of a single method.",
+    "returns": "DataDecoder",
+    "parameters": {
+      "method": "The protocol method this decoder consumes.",
+      "namespace": "When not None, events whose namespace differs are ignored (scope filter, mirroring the local transformers' namespace != scope check)."
+    },
+    "resultType": "langgraph_sdk.stream.decoders.DataDecoder",
+    "note": "This preview reads the installed documentation without invoking DataDecoder.",
+    "example": "from langgraph_sdk.stream.decoders import DataDecoder\nprint(getattr(DataDecoder, \"__doc__\", None) or \"DataDecoder\")",
+    "inspection": true
+  },
+  "stream.decoders.DataDecoder.feed": {
+    "signature": "DataDecoder.feed(event)",
+    "description": "Feed for DataDecoder.",
+    "returns": "Iterable[Any]",
+    "parameters": {
+      "event": "Event (Mapping[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking feed.",
+    "example": "from langgraph_sdk.stream.decoders import DataDecoder\nprint(getattr(DataDecoder.feed, \"__doc__\", None) or \"DataDecoder.feed\")",
+    "inspection": true
+  },
+  "stream.decoders.Decoder": {
+    "signature": "Decoder(*args, **kwargs)",
+    "description": "Defines the decoder type for langgraph_sdk.stream.decoders.",
+    "returns": "Decoder",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langgraph_sdk.stream.decoders.Decoder",
+    "note": "This preview reads the installed documentation without invoking Decoder.",
+    "example": "from langgraph_sdk.stream.decoders import Decoder\nprint(getattr(Decoder, \"__doc__\", None) or \"Decoder\")",
+    "inspection": true
+  },
+  "stream.decoders.Decoder.feed": {
+    "signature": "Decoder.feed(event)",
+    "description": "Feed for Decoder.",
+    "returns": "Iterable[Any]",
+    "parameters": {
+      "event": "Event (Mapping[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking feed.",
+    "example": "from langgraph_sdk.stream.decoders import Decoder\nprint(getattr(Decoder.feed, \"__doc__\", None) or \"Decoder.feed\")",
+    "inspection": true
+  },
+  "stream.decoders.ExtensionsDecoder": {
+    "signature": "ExtensionsDecoder(name)",
+    "description": "Yields params.data from one named custom channel.",
+    "returns": "ExtensionsDecoder",
+    "parameters": {
+      "name": "The extension name. Only custom events whose data[\"name\"] matches are consumed."
+    },
+    "resultType": "langgraph_sdk.stream.decoders.ExtensionsDecoder",
+    "note": "This preview reads the installed documentation without invoking ExtensionsDecoder.",
+    "example": "from langgraph_sdk.stream.decoders import ExtensionsDecoder\nprint(getattr(ExtensionsDecoder, \"__doc__\", None) or \"ExtensionsDecoder\")",
+    "inspection": true
+  },
+  "stream.decoders.ExtensionsDecoder.feed": {
+    "signature": "ExtensionsDecoder.feed(event)",
+    "description": "Feed for ExtensionsDecoder.",
+    "returns": "Iterable[Any]",
+    "parameters": {
+      "event": "Event (Mapping[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking feed.",
+    "example": "from langgraph_sdk.stream.decoders import ExtensionsDecoder\nprint(getattr(ExtensionsDecoder.feed, \"__doc__\", None) or \"ExtensionsDecoder.feed\")",
+    "inspection": true
+  },
+  "stream.decoders.MessagesDecoder": {
+    "signature": "MessagesDecoder(namespace, stream_factory)",
+    "description": "Yields one chat-model stream per message-start event.",
+    "returns": "MessagesDecoder",
+    "parameters": {
+      "namespace": "Events whose namespace differs are ignored (scope filter).",
+      "stream_factory": "Keyword-only (namespace, node, message_id) -> stream. Sync binds ChatModelStream; async binds AsyncChatModelStream."
+    },
+    "resultType": "langgraph_sdk.stream.decoders.MessagesDecoder",
+    "note": "This preview reads the installed documentation without invoking MessagesDecoder.",
+    "example": "from langgraph_sdk.stream.decoders import MessagesDecoder\nprint(getattr(MessagesDecoder, \"__doc__\", None) or \"MessagesDecoder\")",
+    "inspection": true
+  },
+  "stream.decoders.MessagesDecoder.feed": {
+    "signature": "MessagesDecoder.feed(event)",
+    "description": "Feed for MessagesDecoder.",
+    "returns": "Iterable[Any]",
+    "parameters": {
+      "event": "Event (Mapping[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking feed.",
+    "example": "from langgraph_sdk.stream.decoders import MessagesDecoder\nprint(getattr(MessagesDecoder.feed, \"__doc__\", None) or \"MessagesDecoder.feed\")",
+    "inspection": true
+  },
+  "stream.decoders.SubgraphsDecoder": {
+    "signature": "SubgraphsDecoder(scope, handle_factory)",
+    "description": "Discovers child subgraph handles and fans out events to active ones.",
+    "returns": "SubgraphsDecoder",
+    "parameters": {
+      "scope": "Tuple-form namespace of this decoder's parent. () for root.",
+      "handle_factory": "Keyword-only (path, graph_name, trigger_call_id) -> handle."
+    },
+    "resultType": "langgraph_sdk.stream.decoders.SubgraphsDecoder",
+    "note": "This preview reads the installed documentation without invoking SubgraphsDecoder.",
+    "example": "from langgraph_sdk.stream.decoders import SubgraphsDecoder\nprint(getattr(SubgraphsDecoder, \"__doc__\", None) or \"SubgraphsDecoder\")",
+    "inspection": true
+  },
+  "stream.decoders.SubgraphsDecoder.feed": {
+    "signature": "SubgraphsDecoder.feed(event)",
+    "description": "Feed for SubgraphsDecoder.",
+    "returns": "Iterable[Any]",
+    "parameters": {
+      "event": "Event (Mapping[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking feed.",
+    "example": "from langgraph_sdk.stream.decoders import SubgraphsDecoder\nprint(getattr(SubgraphsDecoder.feed, \"__doc__\", None) or \"SubgraphsDecoder.feed\")",
+    "inspection": true
+  },
+  "stream.decoders.ToolCallsDecoder": {
+    "signature": "ToolCallsDecoder(namespace, handle_factory)",
+    "description": "Yields one tool-call handle per tool-started event.",
+    "returns": "ToolCallsDecoder",
+    "parameters": {
+      "namespace": "Events whose namespace differs are ignored.",
+      "handle_factory": "Keyword-only (tool_call_id, name, input, namespace) -> handle."
+    },
+    "resultType": "langgraph_sdk.stream.decoders.ToolCallsDecoder",
+    "note": "This preview reads the installed documentation without invoking ToolCallsDecoder.",
+    "example": "from langgraph_sdk.stream.decoders import ToolCallsDecoder\nprint(getattr(ToolCallsDecoder, \"__doc__\", None) or \"ToolCallsDecoder\")",
+    "inspection": true
+  },
+  "stream.decoders.ToolCallsDecoder.feed": {
+    "signature": "ToolCallsDecoder.feed(event)",
+    "description": "Feed for ToolCallsDecoder.",
+    "returns": "Iterable[Any]",
+    "parameters": {
+      "event": "Event (Mapping[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking feed.",
+    "example": "from langgraph_sdk.stream.decoders import ToolCallsDecoder\nprint(getattr(ToolCallsDecoder.feed, \"__doc__\", None) or \"ToolCallsDecoder.feed\")",
+    "inspection": true
+  },
+  "stream.decoders.validate_interleave_channels": {
+    "signature": "validate_interleave_channels(channels)",
+    "description": "Reject reserved protocol channel names before they hit the fallback.",
+    "returns": "None",
+    "parameters": {
+      "channels": "Channels (list[str])."
+    },
+    "note": "This preview reads the installed documentation without invoking validate_interleave_channels.",
+    "example": "from langgraph_sdk.stream.decoders import validate_interleave_channels\nprint(getattr(validate_interleave_channels, \"__doc__\", None) or \"validate_interleave_channels\")",
+    "inspection": true
+  },
+  "stream.errors.is_non_retryable_stream_error": {
+    "signature": "is_non_retryable_stream_error(error)",
+    "description": "Whether reopening the stream would fail the same way.",
+    "returns": "bool",
+    "parameters": {
+      "error": "Error (BaseException | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking is_non_retryable_stream_error.",
+    "example": "from langgraph_sdk.stream.errors import is_non_retryable_stream_error\nprint(getattr(is_non_retryable_stream_error, \"__doc__\", None) or \"is_non_retryable_stream_error\")",
+    "inspection": true
+  },
+  "stream.errors.protocol_error": {
+    "signature": "protocol_error(response)",
+    "description": "Build the error for a protocol {\"type\": \"error\"} envelope.",
+    "returns": "RuntimeError",
+    "parameters": {
+      "response": "Response (dict[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking protocol_error.",
+    "example": "from langgraph_sdk.stream.errors import protocol_error\nprint(getattr(protocol_error, \"__doc__\", None) or \"protocol_error\")",
+    "inspection": true
+  },
+  "stream.errors.stream_error_frame": {
+    "signature": "stream_error_frame(event)",
+    "description": "Return the error in an unsolicited {\"type\": \"error\", \"id\": null} frame.",
+    "returns": "RuntimeError | None",
+    "parameters": {
+      "event": "Event (Any)."
+    },
+    "note": "This preview reads the installed documentation without invoking stream_error_frame.",
+    "example": "from langgraph_sdk.stream.errors import stream_error_frame\nprint(getattr(stream_error_frame, \"__doc__\", None) or \"stream_error_frame\")",
+    "inspection": true
+  },
+  "stream.multi_cursor_buffer.MultiCursorBuffer": {
+    "signature": "MultiCursorBuffer()",
+    "description": "Defines the multi cursor buffer type for langgraph_sdk.stream.multi_cursor_buffer.",
+    "returns": "MultiCursorBuffer",
+    "parameters": {},
+    "resultType": "langgraph_sdk.stream.multi_cursor_buffer.MultiCursorBuffer",
+    "note": "This preview reads the installed documentation without invoking MultiCursorBuffer.",
+    "example": "from langgraph_sdk.stream.multi_cursor_buffer import MultiCursorBuffer\nprint(getattr(MultiCursorBuffer, \"__doc__\", None) or \"MultiCursorBuffer\")",
+    "inspection": true
+  },
+  "stream.multi_cursor_buffer.MultiCursorBuffer.close": {
+    "signature": "MultiCursorBuffer.close()",
+    "description": "Close for MultiCursorBuffer.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking close.",
+    "example": "from langgraph_sdk.stream.multi_cursor_buffer import MultiCursorBuffer\nprint(getattr(MultiCursorBuffer.close, \"__doc__\", None) or \"MultiCursorBuffer.close\")",
+    "inspection": true
+  },
+  "stream.multi_cursor_buffer.MultiCursorBuffer.push": {
+    "signature": "MultiCursorBuffer.push(item)",
+    "description": "Push for MultiCursorBuffer.",
+    "returns": "None",
+    "parameters": {
+      "item": "Item (T)."
+    },
+    "note": "This preview reads the installed documentation without invoking push.",
+    "example": "from langgraph_sdk.stream.multi_cursor_buffer import MultiCursorBuffer\nprint(getattr(MultiCursorBuffer.push, \"__doc__\", None) or \"MultiCursorBuffer.push\")",
+    "inspection": true
+  },
+  "stream.subscription.compute_union_filter": {
+    "signature": "compute_union_filter(subscriptions)",
+    "description": "Aggregate a set of subscription filters into one covering filter.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "subscriptions": "list of SubscribeParams-shaped dicts."
+    },
+    "note": "This preview reads the installed documentation without invoking compute_union_filter.",
+    "example": "from langgraph_sdk.stream.subscription import compute_union_filter\nprint(getattr(compute_union_filter, \"__doc__\", None) or \"compute_union_filter\")",
+    "inspection": true
+  },
+  "stream.subscription.filter_covers": {
+    "signature": "filter_covers(coverer, target)",
+    "description": "Whether coverer is a superset of target.",
+    "returns": "bool",
+    "parameters": {
+      "coverer": "Coverer (dict[str, Any]).",
+      "target": "Target (dict[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking filter_covers.",
+    "example": "from langgraph_sdk.stream.subscription import filter_covers\nprint(getattr(filter_covers, \"__doc__\", None) or \"filter_covers\")",
+    "inspection": true
+  },
+  "stream.subscription.infer_channel": {
+    "signature": "infer_channel(event)",
+    "description": "Map a protocol event's method to its subscription channel.",
+    "returns": "Channel | None",
+    "parameters": {
+      "event": "Event (Event)."
+    },
+    "note": "This preview reads the installed documentation without invoking infer_channel.",
+    "example": "from langgraph_sdk.stream.subscription import infer_channel\nprint(getattr(infer_channel, \"__doc__\", None) or \"infer_channel\")",
+    "inspection": true
+  },
+  "stream.subscription.is_prefix_match": {
+    "signature": "is_prefix_match(event_namespace, prefix)",
+    "description": "Whether event_namespace starts with prefix.",
+    "returns": "bool",
+    "parameters": {
+      "event_namespace": "Event namespace (Namespace).",
+      "prefix": "Prefix (Namespace)."
+    },
+    "note": "This preview reads the installed documentation without invoking is_prefix_match.",
+    "example": "from langgraph_sdk.stream.subscription import is_prefix_match\nprint(getattr(is_prefix_match, \"__doc__\", None) or \"is_prefix_match\")",
+    "inspection": true
+  },
+  "stream.subscription.matches_subscription": {
+    "signature": "matches_subscription(event, definition)",
+    "description": "Whether event should be delivered for definition.",
+    "returns": "bool",
+    "parameters": {
+      "event": "Event (Event).",
+      "definition": "Definition (SubscribeParams)."
+    },
+    "note": "This preview reads the installed documentation without invoking matches_subscription.",
+    "example": "from langgraph_sdk.stream.subscription import matches_subscription\nprint(getattr(matches_subscription, \"__doc__\", None) or \"matches_subscription\")",
+    "inspection": true
+  },
+  "stream.subscription.namespace_matches": {
+    "signature": "namespace_matches(event_namespace, prefixes, depth)",
+    "description": "Whether event_namespace matches any of prefixes within depth.",
+    "returns": "bool",
+    "parameters": {
+      "event_namespace": "Event namespace (Namespace).",
+      "prefixes": "Prefixes (list[Namespace] | None).",
+      "depth": "Depth (int | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking namespace_matches.",
+    "example": "from langgraph_sdk.stream.subscription import namespace_matches\nprint(getattr(namespace_matches, \"__doc__\", None) or \"namespace_matches\")",
+    "inspection": true
+  },
+  "stream.subscription.normalize_segment": {
+    "signature": "normalize_segment(segment)",
+    "description": "Strip the dynamic suffix after : from a namespace segment.",
+    "returns": "str",
+    "parameters": {
+      "segment": "Segment (str)."
+    },
+    "note": "This preview reads the installed documentation without invoking normalize_segment.",
+    "example": "from langgraph_sdk.stream.subscription import normalize_segment\nprint(getattr(normalize_segment, \"__doc__\", None) or \"normalize_segment\")",
+    "inspection": true
+  },
+  "stream.sync_controller.SyncStreamController": {
+    "signature": "SyncStreamController(transport, run_start_gate=None, run_start_timeout=30.0, max_reconnect_attempts=5, reconnect_backoff_base=0.1, reconnect_backoff_cap=10.0)",
+    "description": "Owns the sync shared SSE handle, subscription registry, and fan-out thread.",
+    "returns": "SyncStreamController",
+    "parameters": {
+      "transport": "Transport (SyncProtocolTransport).",
+      "run_start_gate": "Run start gate (threading.Event | None).",
+      "run_start_timeout": "Run start timeout (float).",
+      "max_reconnect_attempts": "Max reconnect attempts (int).",
+      "reconnect_backoff_base": "Reconnect backoff base (float).",
+      "reconnect_backoff_cap": "Reconnect backoff cap (float)."
+    },
+    "resultType": "langgraph_sdk.stream.sync_controller.SyncStreamController",
+    "note": "This preview reads the installed documentation without invoking SyncStreamController.",
+    "example": "from langgraph_sdk.stream.sync_controller import SyncStreamController\nprint(getattr(SyncStreamController, \"__doc__\", None) or \"SyncStreamController\")",
+    "inspection": true
+  },
+  "stream.sync_controller.SyncStreamController.close": {
+    "signature": "SyncStreamController.close()",
+    "description": "Close for SyncStreamController.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking close.",
+    "example": "from langgraph_sdk.stream.sync_controller import SyncStreamController\nprint(getattr(SyncStreamController.close, \"__doc__\", None) or \"SyncStreamController.close\")",
+    "inspection": true
+  },
+  "stream.sync_controller.SyncStreamController.ensure_fanout_running": {
+    "signature": "SyncStreamController.ensure_fanout_running()",
+    "description": "Ensure fanout running for SyncStreamController.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking ensure_fanout_running.",
+    "example": "from langgraph_sdk.stream.sync_controller import SyncStreamController\nprint(getattr(SyncStreamController.ensure_fanout_running, \"__doc__\", None) or \"SyncStreamController.ensure_fanout_running\")",
+    "inspection": true
+  },
+  "stream.sync_controller.SyncStreamController.observe_applied_through_seq": {
+    "signature": "SyncStreamController.observe_applied_through_seq(seq)",
+    "description": "Advance the reconnect cursor from a command response meta sequence.",
+    "returns": "None",
+    "parameters": {
+      "seq": "Seq (Any)."
+    },
+    "note": "This preview reads the installed documentation without invoking observe_applied_through_seq.",
+    "example": "from langgraph_sdk.stream.sync_controller import SyncStreamController\nprint(getattr(SyncStreamController.observe_applied_through_seq, \"__doc__\", None) or \"SyncStreamController.observe_applied_through_seq\")",
+    "inspection": true
+  },
+  "stream.sync_controller.SyncStreamController.reconcile_stream": {
+    "signature": "SyncStreamController.reconcile_stream(candidate_filter)",
+    "description": "Reconcile stream for SyncStreamController.",
+    "returns": "None",
+    "parameters": {
+      "candidate_filter": "Candidate filter (SubscribeParams)."
+    },
+    "note": "This preview reads the installed documentation without invoking reconcile_stream.",
+    "example": "from langgraph_sdk.stream.sync_controller import SyncStreamController\nprint(getattr(SyncStreamController.reconcile_stream, \"__doc__\", None) or \"SyncStreamController.reconcile_stream\")",
+    "inspection": true
+  },
+  "stream.sync_controller.SyncStreamController.register_subscription": {
+    "signature": "SyncStreamController.register_subscription(params)",
+    "description": "Register subscription for SyncStreamController.",
+    "returns": "_SyncSubscription",
+    "parameters": {
+      "params": "Params (SubscribeParams)."
+    },
+    "note": "This preview reads the installed documentation without invoking register_subscription.",
+    "example": "from langgraph_sdk.stream.sync_controller import SyncStreamController\nprint(getattr(SyncStreamController.register_subscription, \"__doc__\", None) or \"SyncStreamController.register_subscription\")",
+    "inspection": true
+  },
+  "stream.sync_controller.SyncStreamController.signal_paused": {
+    "signature": "SyncStreamController.signal_paused()",
+    "description": "Wake every active subscription iterator on interrupt (run pause).",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking signal_paused.",
+    "example": "from langgraph_sdk.stream.sync_controller import SyncStreamController\nprint(getattr(SyncStreamController.signal_paused, \"__doc__\", None) or \"SyncStreamController.signal_paused\")",
+    "inspection": true
+  },
+  "stream.sync_controller.SyncStreamController.unregister_subscription": {
+    "signature": "SyncStreamController.unregister_subscription(subscription_id)",
+    "description": "Unregister subscription for SyncStreamController.",
+    "returns": "None",
+    "parameters": {
+      "subscription_id": "Subscription id (int)."
+    },
+    "note": "This preview reads the installed documentation without invoking unregister_subscription.",
+    "example": "from langgraph_sdk.stream.sync_controller import SyncStreamController\nprint(getattr(SyncStreamController.unregister_subscription, \"__doc__\", None) or \"SyncStreamController.unregister_subscription\")",
+    "inspection": true
+  },
+  "stream.transport.AsyncProtocolTransport": {
+    "signature": "AsyncProtocolTransport(*args, **kwargs)",
+    "description": "Protocol implemented by async SSE and WebSocket transports.",
+    "returns": "AsyncProtocolTransport",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langgraph_sdk.stream.transport.AsyncProtocolTransport",
+    "note": "This preview reads the installed documentation without invoking AsyncProtocolTransport.",
+    "example": "from langgraph_sdk.stream.transport import AsyncProtocolTransport\nprint(getattr(AsyncProtocolTransport, \"__doc__\", None) or \"AsyncProtocolTransport\")",
+    "inspection": true
+  },
+  "stream.transport.AsyncProtocolTransport.close": {
+    "signature": "AsyncProtocolTransport.close()",
+    "description": "Close for AsyncProtocolTransport.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.stream.transport import AsyncProtocolTransport\nprint(getattr(AsyncProtocolTransport.close, \"__doc__\", None) or \"AsyncProtocolTransport.close\")",
+    "inspection": true
+  },
+  "stream.transport.AsyncProtocolTransport.open_event_stream": {
+    "signature": "AsyncProtocolTransport.open_event_stream(params)",
+    "description": "Open event stream for AsyncProtocolTransport.",
+    "returns": "EventStreamHandle",
+    "parameters": {
+      "params": "Params (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.EventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking open_event_stream.",
+    "example": "from langgraph_sdk.stream.transport import AsyncProtocolTransport\nprint(getattr(AsyncProtocolTransport.open_event_stream, \"__doc__\", None) or \"AsyncProtocolTransport.open_event_stream\")",
+    "inspection": true
+  },
+  "stream.transport.AsyncProtocolTransport.send_command": {
+    "signature": "AsyncProtocolTransport.send_command(command)",
+    "description": "Send command for AsyncProtocolTransport.",
+    "returns": "dict[str, Any] | None",
+    "parameters": {
+      "command": "Command (dict[str, Any])."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.stream.transport import AsyncProtocolTransport\nprint(getattr(AsyncProtocolTransport.send_command, \"__doc__\", None) or \"AsyncProtocolTransport.send_command\")",
+    "inspection": true
+  },
+  "stream.transport.EventStreamHandle": {
+    "signature": "EventStreamHandle(events, ready, done, close)",
+    "description": "Handle for one async filtered event stream.",
+    "returns": "EventStreamHandle",
+    "parameters": {
+      "events": "Events (AsyncIterator[Event]).",
+      "ready": "Ready (asyncio.Future[None]).",
+      "done": "Done (asyncio.Future[BaseException | None]).",
+      "close": "Close (Callable[[], Awaitable[None]])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.EventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking EventStreamHandle.",
+    "example": "from langgraph_sdk.stream.transport import EventStreamHandle\nprint(getattr(EventStreamHandle, \"__doc__\", None) or \"EventStreamHandle\")",
+    "inspection": true
+  },
+  "stream.transport.ProtocolSseTransport": {
+    "signature": "ProtocolSseTransport(client, thread_id, commands_path=None, stream_path=None, headers=None, max_queue_size=1024)",
+    "description": "v3 protocol transport bound to a single thread_id.",
+    "returns": "ProtocolSseTransport",
+    "parameters": {
+      "client": "Client (httpx.AsyncClient).",
+      "thread_id": "Thread id (str).",
+      "commands_path": "Commands path (str | None).",
+      "stream_path": "Stream path (str | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "max_queue_size": "Max queue size (int)."
+    },
+    "resultType": "langgraph_sdk.stream.transport.ProtocolSseTransport",
+    "note": "This preview reads the installed documentation without invoking ProtocolSseTransport.",
+    "example": "from langgraph_sdk.stream.transport import ProtocolSseTransport\nprint(getattr(ProtocolSseTransport, \"__doc__\", None) or \"ProtocolSseTransport\")",
+    "inspection": true
+  },
+  "stream.transport.ProtocolSseTransport.close": {
+    "signature": "ProtocolSseTransport.close()",
+    "description": "Cancel any open event streams and mark the transport closed. Idempotent.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.stream.transport import ProtocolSseTransport\nprint(getattr(ProtocolSseTransport.close, \"__doc__\", None) or \"ProtocolSseTransport.close\")",
+    "inspection": true
+  },
+  "stream.transport.ProtocolSseTransport.open_event_stream": {
+    "signature": "ProtocolSseTransport.open_event_stream(params)",
+    "description": "Open an independent filtered SSE event stream.",
+    "returns": "EventStreamHandle",
+    "parameters": {
+      "params": "Params (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.EventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking open_event_stream.",
+    "example": "from langgraph_sdk.stream.transport import ProtocolSseTransport\nprint(getattr(ProtocolSseTransport.open_event_stream, \"__doc__\", None) or \"ProtocolSseTransport.open_event_stream\")",
+    "inspection": true
+  },
+  "stream.transport.ProtocolSseTransport.send_command": {
+    "signature": "ProtocolSseTransport.send_command(command)",
+    "description": "POST a command. Returns the response JSON, or None for 202/204.",
+    "returns": "dict[str, Any] | None",
+    "parameters": {
+      "command": "Command (dict[str, Any])."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.stream.transport import ProtocolSseTransport\nprint(getattr(ProtocolSseTransport.send_command, \"__doc__\", None) or \"ProtocolSseTransport.send_command\")",
+    "inspection": true
+  },
+  "stream.transport.ProtocolWebSocketTransport": {
+    "signature": "ProtocolWebSocketTransport(client, thread_id, commands_path=None, stream_path=None, headers=None, connect=..., max_queue_size=1024, ping_interval=20.0, ping_timeout=20.0)",
+    "description": "v3 protocol transport using HTTP commands and WebSocket events.",
+    "returns": "ProtocolWebSocketTransport",
+    "parameters": {
+      "client": "Client (httpx.AsyncClient).",
+      "thread_id": "Thread id (str).",
+      "commands_path": "Commands path (str | None).",
+      "stream_path": "Stream path (str | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "connect": "Connect (Callable[..., Any]).",
+      "max_queue_size": "Max queue size (int).",
+      "ping_interval": "Ping interval (float | None).",
+      "ping_timeout": "Ping timeout (float | None)."
+    },
+    "resultType": "langgraph_sdk.stream.transport.ProtocolWebSocketTransport",
+    "note": "This preview reads the installed documentation without invoking ProtocolWebSocketTransport.",
+    "example": "from langgraph_sdk.stream.transport import ProtocolWebSocketTransport\nprint(getattr(ProtocolWebSocketTransport, \"__doc__\", None) or \"ProtocolWebSocketTransport\")",
+    "inspection": true
+  },
+  "stream.transport.ProtocolWebSocketTransport.close": {
+    "signature": "ProtocolWebSocketTransport.close()",
+    "description": "Close for ProtocolWebSocketTransport.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.stream.transport import ProtocolWebSocketTransport\nprint(getattr(ProtocolWebSocketTransport.close, \"__doc__\", None) or \"ProtocolWebSocketTransport.close\")",
+    "inspection": true
+  },
+  "stream.transport.ProtocolWebSocketTransport.open_event_stream": {
+    "signature": "ProtocolWebSocketTransport.open_event_stream(params)",
+    "description": "Open event stream for ProtocolWebSocketTransport.",
+    "returns": "EventStreamHandle",
+    "parameters": {
+      "params": "Params (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.EventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking open_event_stream.",
+    "example": "from langgraph_sdk.stream.transport import ProtocolWebSocketTransport\nprint(getattr(ProtocolWebSocketTransport.open_event_stream, \"__doc__\", None) or \"ProtocolWebSocketTransport.open_event_stream\")",
+    "inspection": true
+  },
+  "stream.transport.ProtocolWebSocketTransport.send_command": {
+    "signature": "ProtocolWebSocketTransport.send_command(command)",
+    "description": "Send command for ProtocolWebSocketTransport.",
+    "returns": "dict[str, Any] | None",
+    "parameters": {
+      "command": "Command (dict[str, Any])."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.stream.transport import ProtocolWebSocketTransport\nprint(getattr(ProtocolWebSocketTransport.send_command, \"__doc__\", None) or \"ProtocolWebSocketTransport.send_command\")",
+    "inspection": true
+  },
+  "stream.transport.SyncEventStreamHandle": {
+    "signature": "SyncEventStreamHandle(events, error, close)",
+    "description": "Handle for one sync filtered event stream.",
+    "returns": "SyncEventStreamHandle",
+    "parameters": {
+      "events": "Events (Iterator[Event]).",
+      "error": "Error (Callable[[], BaseException | None]).",
+      "close": "Close (Callable[[], None])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncEventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking SyncEventStreamHandle.",
+    "example": "from langgraph_sdk.stream.transport import SyncEventStreamHandle\nprint(getattr(SyncEventStreamHandle, \"__doc__\", None) or \"SyncEventStreamHandle\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolSseTransport": {
+    "signature": "SyncProtocolSseTransport(client, thread_id, commands_path=None, stream_path=None, headers=None)",
+    "description": "Sync v3 protocol transport bound to one thread id.",
+    "returns": "SyncProtocolSseTransport",
+    "parameters": {
+      "client": "Client (httpx.Client).",
+      "thread_id": "Thread id (str).",
+      "commands_path": "Commands path (str | None).",
+      "stream_path": "Stream path (str | None).",
+      "headers": "Headers (Mapping[str, str] | None)."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncProtocolSseTransport",
+    "note": "This preview reads the installed documentation without invoking SyncProtocolSseTransport.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolSseTransport\nprint(getattr(SyncProtocolSseTransport, \"__doc__\", None) or \"SyncProtocolSseTransport\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolSseTransport.close": {
+    "signature": "SyncProtocolSseTransport.close()",
+    "description": "Close for SyncProtocolSseTransport.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking close.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolSseTransport\nprint(getattr(SyncProtocolSseTransport.close, \"__doc__\", None) or \"SyncProtocolSseTransport.close\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolSseTransport.open_event_stream": {
+    "signature": "SyncProtocolSseTransport.open_event_stream(params)",
+    "description": "Open event stream for SyncProtocolSseTransport.",
+    "returns": "SyncEventStreamHandle",
+    "parameters": {
+      "params": "Params (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncEventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking open_event_stream.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolSseTransport\nprint(getattr(SyncProtocolSseTransport.open_event_stream, \"__doc__\", None) or \"SyncProtocolSseTransport.open_event_stream\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolSseTransport.send_command": {
+    "signature": "SyncProtocolSseTransport.send_command(command)",
+    "description": "Send command for SyncProtocolSseTransport.",
+    "returns": "dict[str, Any] | None",
+    "parameters": {
+      "command": "Command (dict[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking send_command.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolSseTransport\nprint(getattr(SyncProtocolSseTransport.send_command, \"__doc__\", None) or \"SyncProtocolSseTransport.send_command\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolTransport": {
+    "signature": "SyncProtocolTransport(*args, **kwargs)",
+    "description": "Protocol implemented by sync SSE and WebSocket transports.",
+    "returns": "SyncProtocolTransport",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncProtocolTransport",
+    "note": "This preview reads the installed documentation without invoking SyncProtocolTransport.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolTransport\nprint(getattr(SyncProtocolTransport, \"__doc__\", None) or \"SyncProtocolTransport\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolTransport.close": {
+    "signature": "SyncProtocolTransport.close()",
+    "description": "Close for SyncProtocolTransport.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking close.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolTransport\nprint(getattr(SyncProtocolTransport.close, \"__doc__\", None) or \"SyncProtocolTransport.close\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolTransport.open_event_stream": {
+    "signature": "SyncProtocolTransport.open_event_stream(params)",
+    "description": "Open event stream for SyncProtocolTransport.",
+    "returns": "SyncEventStreamHandle",
+    "parameters": {
+      "params": "Params (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncEventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking open_event_stream.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolTransport\nprint(getattr(SyncProtocolTransport.open_event_stream, \"__doc__\", None) or \"SyncProtocolTransport.open_event_stream\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolTransport.send_command": {
+    "signature": "SyncProtocolTransport.send_command(command)",
+    "description": "Send command for SyncProtocolTransport.",
+    "returns": "dict[str, Any] | None",
+    "parameters": {
+      "command": "Command (dict[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking send_command.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolTransport\nprint(getattr(SyncProtocolTransport.send_command, \"__doc__\", None) or \"SyncProtocolTransport.send_command\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolWebSocketTransport": {
+    "signature": "SyncProtocolWebSocketTransport(client, thread_id, commands_path=None, stream_path=None, headers=None, connect=..., ping_interval=20.0, ping_timeout=20.0)",
+    "description": "Sync v3 protocol transport using HTTP commands and WebSocket events.",
+    "returns": "SyncProtocolWebSocketTransport",
+    "parameters": {
+      "client": "Client (httpx.Client).",
+      "thread_id": "Thread id (str).",
+      "commands_path": "Commands path (str | None).",
+      "stream_path": "Stream path (str | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "connect": "Connect (Callable[..., Any]).",
+      "ping_interval": "Ping interval (float | None).",
+      "ping_timeout": "Ping timeout (float | None)."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncProtocolWebSocketTransport",
+    "note": "This preview reads the installed documentation without invoking SyncProtocolWebSocketTransport.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolWebSocketTransport\nprint(getattr(SyncProtocolWebSocketTransport, \"__doc__\", None) or \"SyncProtocolWebSocketTransport\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolWebSocketTransport.close": {
+    "signature": "SyncProtocolWebSocketTransport.close()",
+    "description": "Close for SyncProtocolWebSocketTransport.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking close.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolWebSocketTransport\nprint(getattr(SyncProtocolWebSocketTransport.close, \"__doc__\", None) or \"SyncProtocolWebSocketTransport.close\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolWebSocketTransport.open_event_stream": {
+    "signature": "SyncProtocolWebSocketTransport.open_event_stream(params)",
+    "description": "Open event stream for SyncProtocolWebSocketTransport.",
+    "returns": "SyncEventStreamHandle",
+    "parameters": {
+      "params": "Params (dict[str, Any])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncEventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking open_event_stream.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolWebSocketTransport\nprint(getattr(SyncProtocolWebSocketTransport.open_event_stream, \"__doc__\", None) or \"SyncProtocolWebSocketTransport.open_event_stream\")",
+    "inspection": true
+  },
+  "stream.transport.SyncProtocolWebSocketTransport.send_command": {
+    "signature": "SyncProtocolWebSocketTransport.send_command(command)",
+    "description": "Send command for SyncProtocolWebSocketTransport.",
+    "returns": "dict[str, Any] | None",
+    "parameters": {
+      "command": "Command (dict[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking send_command.",
+    "example": "from langgraph_sdk.stream.transport import SyncProtocolWebSocketTransport\nprint(getattr(SyncProtocolWebSocketTransport.send_command, \"__doc__\", None) or \"SyncProtocolWebSocketTransport.send_command\")",
+    "inspection": true
+  },
+  "stream.transport.base.AsyncProtocolTransport": {
+    "signature": "AsyncProtocolTransport(*args, **kwargs)",
+    "description": "Protocol implemented by async SSE and WebSocket transports.",
+    "returns": "AsyncProtocolTransport",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langgraph_sdk.stream.transport.AsyncProtocolTransport",
+    "note": "This preview reads the installed documentation without invoking AsyncProtocolTransport.",
+    "example": "from langgraph_sdk.stream.transport.base import AsyncProtocolTransport\nprint(getattr(AsyncProtocolTransport, \"__doc__\", None) or \"AsyncProtocolTransport\")",
+    "inspection": true
+  },
+  "stream.transport.base.EventStreamHandle": {
+    "signature": "EventStreamHandle(events, ready, done, close)",
+    "description": "Handle for one async filtered event stream.",
+    "returns": "EventStreamHandle",
+    "parameters": {
+      "events": "Events (AsyncIterator[Event]).",
+      "ready": "Ready (asyncio.Future[None]).",
+      "done": "Done (asyncio.Future[BaseException | None]).",
+      "close": "Close (Callable[[], Awaitable[None]])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.EventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking EventStreamHandle.",
+    "example": "from langgraph_sdk.stream.transport.base import EventStreamHandle\nprint(getattr(EventStreamHandle, \"__doc__\", None) or \"EventStreamHandle\")",
+    "inspection": true
+  },
+  "stream.transport.base.SyncEventStreamHandle": {
+    "signature": "SyncEventStreamHandle(events, error, close)",
+    "description": "Handle for one sync filtered event stream.",
+    "returns": "SyncEventStreamHandle",
+    "parameters": {
+      "events": "Events (Iterator[Event]).",
+      "error": "Error (Callable[[], BaseException | None]).",
+      "close": "Close (Callable[[], None])."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncEventStreamHandle",
+    "note": "This preview reads the installed documentation without invoking SyncEventStreamHandle.",
+    "example": "from langgraph_sdk.stream.transport.base import SyncEventStreamHandle\nprint(getattr(SyncEventStreamHandle, \"__doc__\", None) or \"SyncEventStreamHandle\")",
+    "inspection": true
+  },
+  "stream.transport.base.SyncProtocolTransport": {
+    "signature": "SyncProtocolTransport(*args, **kwargs)",
+    "description": "Protocol implemented by sync SSE and WebSocket transports.",
+    "returns": "SyncProtocolTransport",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncProtocolTransport",
+    "note": "This preview reads the installed documentation without invoking SyncProtocolTransport.",
+    "example": "from langgraph_sdk.stream.transport.base import SyncProtocolTransport\nprint(getattr(SyncProtocolTransport, \"__doc__\", None) or \"SyncProtocolTransport\")",
+    "inspection": true
+  },
+  "stream.transport.base.build_event_stream_body": {
+    "signature": "build_event_stream_body(params)",
+    "description": "Build event stream body for langgraph_sdk.stream.transport.base.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "params": "Params (dict[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking build_event_stream_body.",
+    "example": "from langgraph_sdk.stream.transport.base import build_event_stream_body\nprint(getattr(build_event_stream_body, \"__doc__\", None) or \"build_event_stream_body\")",
+    "inspection": true
+  },
+  "stream.transport.base.build_websocket_url": {
+    "signature": "build_websocket_url(base_url, path)",
+    "description": "Convert an HTTP base URL plus API path into a WebSocket URL.",
+    "returns": "str",
+    "parameters": {
+      "base_url": "Base url (httpx.URL).",
+      "path": "Path (str)."
+    },
+    "note": "This preview reads the installed documentation without invoking build_websocket_url.",
+    "example": "from langgraph_sdk.stream.transport.base import build_websocket_url\nprint(getattr(build_websocket_url, \"__doc__\", None) or \"build_websocket_url\")",
+    "inspection": true
+  },
+  "stream.transport.base.websocket_headers": {
+    "signature": "websocket_headers(headers)",
+    "description": "Websocket headers for langgraph_sdk.stream.transport.base.",
+    "returns": "list[tuple[str, str]]",
+    "parameters": {
+      "headers": "Headers (Mapping[str, str] | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking websocket_headers.",
+    "example": "from langgraph_sdk.stream.transport.base import websocket_headers\nprint(getattr(websocket_headers, \"__doc__\", None) or \"websocket_headers\")",
+    "inspection": true
+  },
+  "stream.transport.build_event_stream_body": {
+    "signature": "build_event_stream_body(params)",
+    "description": "Build event stream body for langgraph_sdk.stream.transport.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "params": "Params (dict[str, Any])."
+    },
+    "note": "This preview reads the installed documentation without invoking build_event_stream_body.",
+    "example": "from langgraph_sdk.stream.transport import build_event_stream_body\nprint(getattr(build_event_stream_body, \"__doc__\", None) or \"build_event_stream_body\")",
+    "inspection": true
+  },
+  "stream.transport.build_websocket_url": {
+    "signature": "build_websocket_url(base_url, path)",
+    "description": "Convert an HTTP base URL plus API path into a WebSocket URL.",
+    "returns": "str",
+    "parameters": {
+      "base_url": "Base url (httpx.URL).",
+      "path": "Path (str)."
+    },
+    "note": "This preview reads the installed documentation without invoking build_websocket_url.",
+    "example": "from langgraph_sdk.stream.transport import build_websocket_url\nprint(getattr(build_websocket_url, \"__doc__\", None) or \"build_websocket_url\")",
+    "inspection": true
+  },
+  "stream.transport.http.ProtocolSseTransport": {
+    "signature": "ProtocolSseTransport(client, thread_id, commands_path=None, stream_path=None, headers=None, max_queue_size=1024)",
+    "description": "v3 protocol transport bound to a single thread_id.",
+    "returns": "ProtocolSseTransport",
+    "parameters": {
+      "client": "Client (httpx.AsyncClient).",
+      "thread_id": "Thread id (str).",
+      "commands_path": "Commands path (str | None).",
+      "stream_path": "Stream path (str | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "max_queue_size": "Max queue size (int)."
+    },
+    "resultType": "langgraph_sdk.stream.transport.ProtocolSseTransport",
+    "note": "This preview reads the installed documentation without invoking ProtocolSseTransport.",
+    "example": "from langgraph_sdk.stream.transport.http import ProtocolSseTransport\nprint(getattr(ProtocolSseTransport, \"__doc__\", None) or \"ProtocolSseTransport\")",
+    "inspection": true
+  },
+  "stream.transport.sync_http.SyncProtocolSseTransport": {
+    "signature": "SyncProtocolSseTransport(client, thread_id, commands_path=None, stream_path=None, headers=None)",
+    "description": "Sync v3 protocol transport bound to one thread id.",
+    "returns": "SyncProtocolSseTransport",
+    "parameters": {
+      "client": "Client (httpx.Client).",
+      "thread_id": "Thread id (str).",
+      "commands_path": "Commands path (str | None).",
+      "stream_path": "Stream path (str | None).",
+      "headers": "Headers (Mapping[str, str] | None)."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncProtocolSseTransport",
+    "note": "This preview reads the installed documentation without invoking SyncProtocolSseTransport.",
+    "example": "from langgraph_sdk.stream.transport.sync_http import SyncProtocolSseTransport\nprint(getattr(SyncProtocolSseTransport, \"__doc__\", None) or \"SyncProtocolSseTransport\")",
+    "inspection": true
+  },
+  "stream.transport.sync_ws.SyncProtocolWebSocketTransport": {
+    "signature": "SyncProtocolWebSocketTransport(client, thread_id, commands_path=None, stream_path=None, headers=None, connect=..., ping_interval=20.0, ping_timeout=20.0)",
+    "description": "Sync v3 protocol transport using HTTP commands and WebSocket events.",
+    "returns": "SyncProtocolWebSocketTransport",
+    "parameters": {
+      "client": "Client (httpx.Client).",
+      "thread_id": "Thread id (str).",
+      "commands_path": "Commands path (str | None).",
+      "stream_path": "Stream path (str | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "connect": "Connect (Callable[..., Any]).",
+      "ping_interval": "Ping interval (float | None).",
+      "ping_timeout": "Ping timeout (float | None)."
+    },
+    "resultType": "langgraph_sdk.stream.transport.SyncProtocolWebSocketTransport",
+    "note": "This preview reads the installed documentation without invoking SyncProtocolWebSocketTransport.",
+    "example": "from langgraph_sdk.stream.transport.sync_ws import SyncProtocolWebSocketTransport\nprint(getattr(SyncProtocolWebSocketTransport, \"__doc__\", None) or \"SyncProtocolWebSocketTransport\")",
+    "inspection": true
+  },
+  "stream.transport.ws.ProtocolWebSocketTransport": {
+    "signature": "ProtocolWebSocketTransport(client, thread_id, commands_path=None, stream_path=None, headers=None, connect=..., max_queue_size=1024, ping_interval=20.0, ping_timeout=20.0)",
+    "description": "v3 protocol transport using HTTP commands and WebSocket events.",
+    "returns": "ProtocolWebSocketTransport",
+    "parameters": {
+      "client": "Client (httpx.AsyncClient).",
+      "thread_id": "Thread id (str).",
+      "commands_path": "Commands path (str | None).",
+      "stream_path": "Stream path (str | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "connect": "Connect (Callable[..., Any]).",
+      "max_queue_size": "Max queue size (int).",
+      "ping_interval": "Ping interval (float | None).",
+      "ping_timeout": "Ping timeout (float | None)."
+    },
+    "resultType": "langgraph_sdk.stream.transport.ProtocolWebSocketTransport",
+    "note": "This preview reads the installed documentation without invoking ProtocolWebSocketTransport.",
+    "example": "from langgraph_sdk.stream.transport.ws import ProtocolWebSocketTransport\nprint(getattr(ProtocolWebSocketTransport, \"__doc__\", None) or \"ProtocolWebSocketTransport\")",
+    "inspection": true
+  }
+}

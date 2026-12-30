@@ -1,6 +1,6 @@
 # Code Insights
 
-Hover over a Python or Java call to see what it returns, which arguments it accepts and what it changes. Compare similar calls or run an editable example beside your code. The library includes **505 offline references** and works without an account.
+Hover over a Python or Java call to see what it returns, which arguments it accepts and what it changes. Compare similar calls or run an editable example beside your code. The library includes **103,318 offline references** and works without an account.
 
 In the hover, choose **Learn More** to open the right sidebar. To see how two calls differ, choose **Compare** and search for a second function.
 
@@ -22,15 +22,51 @@ Hover over `sort` to see why `result` is `None`. Open **Quick Fix** to use `sort
 
 The Library opens in the primary sidebar on the left by default. Selecting a function opens Insight in the secondary sidebar on the right. Learn, Test, Compare and Ask AI share that view. If you previously moved Insight, use **View: Move View** in the Command Palette to move it to the Secondary Side Bar.
 
+In a Python notebook, Code Insights follows imports and assignments from earlier Python cells in document order. For example, put `import pandas as pd` in one cell and hover over `DataFrame` in `pd.DataFrame()` in the next. It does not inspect the running kernel or track out-of-order execution.
+
+**Compare** opens two searchable fields. Change **Comparing with** or keep the current function, then choose **Comparing to**. Select **Compare something else** in the results to edit either choice.
+
 Use the Code Insights icon in the Activity Bar or run **Code Insights: Search Functions**. Try `str.partition`, `Counter.most_common`, `np.linalg.solve`, `DataFrame.explode` or `plt.scatter`. Mark favorites, revisit recent entries or compare two calls side by side.
 
 | Coverage | References |
 | --- | ---: |
-| Python built-ins and methods | 153 |
-| Standard library · collections, itertools, json, math, pathlib, re, statistics | 114 |
-| NumPy | 128 |
-| pandas | 82 |
-| Matplotlib | 23 |
+| Python built-ins and methods | 426 |
+| collections and collections.abc | 217 |
+| itertools | 21 |
+| json | 15 |
+| math and math.integer | 73 |
+| os and os.path | 659 |
+| pathlib | 107 |
+| asyncio | 802 |
+| random | 83 |
+| re | 75 |
+| statistics | 38 |
+| time | 64 |
+| NumPy | 2,234 |
+| pandas | 1,754 |
+| Matplotlib | 5,560 |
+| Seaborn | 238 |
+| scikit-learn (sklearn) | 4,456 |
+| MediaPipe | 876 |
+| OpenCV (cv2) | 10,062 |
+| Ultralytics | 4,920 |
+| LangChain | 702 |
+| LangChain Core | 6,124 |
+| LangGraph | 1,004 |
+| LangGraph SDK | 353 |
+| LangSmith | 3,762 |
+| Pydantic (including v1 compatibility) | 1,660 |
+| Pydantic Core | 282 |
+| Pydantic Settings | 332 |
+| Starlette | 622 |
+| typing | 211 |
+| FastAPI | 680 |
+| Streamlit | 566 |
+| psycopg2 | 1,670 |
+| Django | 32,812 |
+| PyTorch (torch) | 9,094 |
+| Keras | 3,317 |
+| TensorFlow | 7,442 |
 | Java · java.lang | 5 |
 
 - **Learn** shows common call signatures, return values, behavior and argument descriptions. Long signatures are abbreviated, with common options listed under Parameters.
@@ -40,13 +76,57 @@ Use the Code Insights icon in the Activity Bar or run **Code Insights: Search Fu
 
 The Python parser understands nested and multiline calls, imports and aliases, and common assignments. It uses static inference. Dynamic imports, branches, scopes and unusual return types can make a match uncertain. Review any suggested edit before applying it.
 
+[os](https://docs.python.org/3.15/library/os.html) and [os.path](https://docs.python.org/3.15/library/os.path.html) use synthetic paths and metadata for hands-on examples. Operations that could modify files, permissions, processes or environment variables use **Inspect API**. The included examples avoid displaying environment values. Edited code runs with your own permissions.
+
+[asyncio](https://docs.python.org/3.15/library/asyncio.html) includes 186 runnable examples and 616 **Inspect API** entries. Explore tasks, queues, synchronization and in-memory streams without connecting to a server. The catalog counts methods on each event loop class separately and includes Windows-specific APIs and legacy child watchers.
+
+NumPy covers the callable names in the [2.5 API inventory](https://numpy.org/doc/2.5/reference/index.html), additional NumPy 2.6.0 exports and six constants. There are 2,005 direct examples and 229 **Inspect API** entries. Some examples require NumPy 2.6.0.
+
+pandas covers the [3.1.2 API reference](https://pandas.pydata.org/docs/reference/index.html) for functions, classes, methods, exceptions, properties and data. Try hovering over `df.shape`, `df["name"].str.lower()` or a grouped selection. There are 1,674 direct examples and 80 **Inspect API** entries. Some examples use optional packages such as PyArrow or Matplotlib.
+
+Django 6.1.4 includes 626 runnable examples, 595 of them guided, and 32,186 **Inspect API** entries. Counts include inherited methods and re-exported names. Try forms, templates, request handling and ORM queries in a fresh interpreter. Database examples use disposable in-memory SQLite tables. Optional backends and GeoDjango may require extra dependencies.
+
+psycopg2 2.9.13 includes 732 runnable examples, 338 of them guided, and 938 **Inspect API** entries. Explore SQL composition, ranges, adapters and SQLSTATE codes offline. Connection, query execution, pool and replication examples inspect the API without contacting PostgreSQL. The playground offers `psycopg2-binary` when the module is missing.
+
+Streamlit 1.69.0 includes 353 runnable examples, 344 of them guided, and 213 **Inspect API** entries. Try widgets, sidebar layouts, charts and session state with `AppTest`. Tests run in memory and print results without opening a browser. Login, secrets and database connections use inspection examples. A missing `ScriptRunContext` warning is expected in headless mode. If the first chart takes longer than 10 seconds to load, increase `code-insights.playgroundTimeout`.
+
+FastAPI 0.163.2 includes 340 runnable examples, 224 of them guided, and 340 **Inspect API** entries. Test route decorators, dependency injection, request parameters and WebSockets using in-process clients. Some examples require HTTPX, python-multipart or optional JSON serializers.
+
+Python 3.15.3 `typing` includes 211 references covering generics, protocols, annotations, decorators and stream interfaces. There are 200 runnable examples, including 75 guided examples. The 11 **Inspect API** entries cover file-specific behavior, the stub-only decorator and the global overload registry.
+
+Starlette 1.11.2 includes 220 guided examples, 94 status and enum examples and 308 **Inspect API** entries. Try ASGI requests, responses, routing and WebSockets in memory. Use `starlette[full]` for optional dependencies such as form parsing, templates and the test client.
+
+Pydantic 2.14.4, Pydantic Core 2.50.5 and Pydantic Settings 2.16.4 include 245 guided examples and 2,029 **Inspect API** entries. Explore model validation, serialization, schema construction and field constraints. Settings sources use inspection so examples avoid loading local secrets. Some entries require optional packages such as `mypy` or `email-validator`.
+
+LangSmith 0.18.4 includes 49 guided examples, one constant example and 3,712 **Inspect API** entries. Try local run trees, feedback schemas and anonymization without an API key. Examples keep tracing disabled and skip remote operations. Optional integrations require their own dependencies.
+
+LangGraph 1.3.6 and its SDK 0.4.17 include 134 guided examples, six constant examples and 1,217 **Inspect API** entries. Build a local graph, stream updates, resume an interrupt and inspect in-memory checkpoints. Remote SDK operations use inspection only.
+
+LangChain 1.7.1 and LangChain Core 1.9.8 include 403 guided examples for prompts, messages, local tools, fake models, parsers and runnable pipelines. The other 6,423 entries use **Inspect API**. MCP adapter inspection requires the optional `langchain[mcp]` package. The examples need no provider key.
+
+Ultralytics 8.4.265 includes 225 runnable examples and 4,695 **Inspect API** entries. Explore synthetic detection results, box conversions, overlap metrics and small CPU layers. Model loading, inference, training, tracking and exports use inspection. The playground disables Ultralytics automatic installs and sets its offline flag for these entries.
+
+OpenCV 5.1.0 covers the Python bindings in `opencv-contrib-python`, including 3,098 constants. Try filters, contours, transformations and feature detectors on generated arrays. The examples use inspection for cameras, desktop windows, file access and model loading. Some modules require the contrib build or specific hardware.
+
+MediaPipe 1.5.0 includes 626 runnable examples and 250 **Inspect API** entries. Explore images, landmarks, audio samples and task options using synthetic data. Model inference, microphone recording and native memory operations use inspection only. Coverage targets MediaPipe Tasks and excludes the legacy `mp.solutions` API.
+
+[scikit-learn 1.10.0](https://scikit-learn.org/stable/api/index.html) includes 3,427 runnable examples and 1,029 **Inspect API** entries. Fit estimators on small datasets, inspect learned attributes and compare predictions. Remote dataset fetches and cache management use inspection only. Install with `python -m pip install scikit-learn` and import `sklearn`.
+
+[Seaborn 0.13.2](https://seaborn.pydata.org/api.html) includes 187 runnable examples and 51 **Inspect API** entries. Explore plots using local data, follow grid methods and chain layers with `seaborn.objects`. Dataset downloads and notebook widgets are inspection examples.
+
+[Keras](https://keras.io/api/) and [TensorFlow](https://www.tensorflow.org/api_docs/python/tf) include 2,502 CPU examples and 8,257 **Inspect API** entries. The catalog follows public exports, methods and properties in Keras 3.16.0 with the TensorFlow 2.22.1 backend. Shared names such as `tf.keras.layers.Dense` and `keras.layers.Dense` open the same reference. Legacy `tf.compat.v1.layers` and `tf.compat.v1.flags` are excluded.
+
+PyTorch covers the [2.16 torch API](https://docs.pytorch.org/docs/2.16/index.html) and additional runtime exports. The count includes aliases, properties and inherited methods. There are 2,326 CPU examples and 6,768 **Inspect API** entries. Inspections read local documentation or show a reference link. Accelerator and distributed APIs depend on the installed build.
+
+Matplotlib coverage follows the [3.11.2 API inventory](https://matplotlib.org/3.11.2/api/index.html). Each documented method has its own reference, including inherited methods listed under multiple classes. All 170 supported pyplot functions have direct examples. For APIs that require extra setup, **Inspect API** shows the installed documentation. Optional backends may require extra dependencies.
+
 [Browse the complete list of supported functions](catalog/supported.json).
 
 ## Run a local experiment
 
 Hover over a supported call and choose **Test**, or run **Code Insights: Open Playground**. No account is needed.
 
-1. Open `numpy.mean` and switch to **Guided**. Change **Axis** from `None` to `0` or `1`. Inspect the generated Python, then switch to **Code** to edit it. All 505 entries support Code mode and [219 have guided controls](catalog/guided.json).
+1. Open `numpy.mean` and switch to **Guided**. Change **Axis** from `None` to `0` or `1`. Inspect the generated Python, then switch to **Code** to edit it. All 103,318 entries support Code mode and [12,807 have guided controls](catalog/guided.json).
 2. Choose an interpreter or leave it on Auto for the first run. Discovery tries the Microsoft Python extension, workspace virtual environments and PATH. The interpreter picker also lets you browse. The runner needs Python 3.8 or later. Use 3.11 or newer for the full catalog and install the libraries used by each example. Some pandas examples need openpyxl, lxml or pyarrow.
 3. Use **Run** or **Ctrl+Enter** (**Cmd+Enter** on macOS). Enter one line per `input()` call in **Standard input** before running. The console shows output, errors, elapsed time and a static preview of the current open Matplotlib figure. **Insert** adds the snippet at a matching editor cursor or opens an untitled file.
 4. **Explain result**, **Explain error** and **Suggest fix** prepare an editable Ask AI message with code, output and available version information. Review it for sensitive content before sending. **Apply to playground** replaces the draft after confirmation. Review the suggestion before running it.
@@ -80,6 +160,10 @@ Use **Code Insights: Account, Usage and Billing** → **Manage plan and billing 
 **Checkout charges real money.** Subscriptions renew automatically for up to 120 monthly or 10 yearly payments unless cancelled. Billing starts at payment. You can request a refund within seven days for individual review. [Review the refund and cancellation policy](https://lenex.dev/policies/#refunds).
 
 ![Example of a Code Insights conversation with a checkpoint, formatted code and usage counter](images/v1-chat.png)
+
+Select **Simple**, **Complex** or **Monkey** independently of **Short** or **Detailed**. The default is Simple and Short. Monkey uses playful analogies. Ask AI requests self-contained examples. Applying Python code can fill in common missing imports such as `import time`. Always review the resulting draft.
+
+Open **History** to search by title or function. Use **Delete** next to a conversation and confirm to remove it from this device. Separate branches remain available.
 
 Choose **New** for a fresh chat, **Temporary** for a memory-only thread, or **Branch here** at a completed answer to continue from that checkpoint. **Regenerate** creates a branch so the original stays available. Long chats automatically use recent turns and short excerpts of earlier messages. Select **Compact context** in the conversation menu to shorten the context sooner. The excerpts can omit details.
 

@@ -1,18 +1,20 @@
 import { randomBytes } from 'node:crypto';
 import { Playground, type PlayMessage } from '../playground/playground';
 import * as vscode from 'vscode';
+import { answerPreferences, completePythonImports } from '../ai/answers';
 import { AiClient, enabled } from '../ai/aiClient';
 import { ChatStore, type SavedChat } from '../ai/chatStore';
 import type { Insight } from '../data/insightsLoader';
 import type { Library } from './library';
 
-type Message = PlayMessage & { style?: string; general?: boolean };
+type Message = PlayMessage & { style?: string; length?: string; question?: string; general?: boolean };
 export class Panel implements vscode.WebviewViewProvider {
   private sidebar?: vscode.WebviewView;
   readonly play: Playground;
   private review = '';
   private entry?: Insight;
   private other?: Insight;
+  private comparing?: { left: string; right?: string };
   private tab = 'learn';
   private store?: ChatStore;
   private chat?: SavedChat;
@@ -88,13 +90,14 @@ export class Panel implements vscode.WebviewViewProvider {
     this.pending?.abort();
     this.pending = undefined;
   }
-  async open(key: string, mode = 'learn', other?: string) {
+  async open(key: string, mode = 'learn') {
     this.rendered?.(false);
     this.stop();
     this.entry = this.library.catalog.get(key);
-    this.other = other ? this.library.catalog.get(other) : undefined;
+    this.other = undefined;
+    this.comparing = mode === 'compare' ? { left: key } : undefined;
     this.tab =
-      mode === 'ai' && enabled() ? 'ai' : mode === 'test' ? 'test' : this.other ? 'compare' : 'learn';
+      mode === 'ai' && enabled() ? 'ai' : mode === 'test' ? 'test' : this.comparing ? 'compare' : 'learn';
     this.chat = undefined;
     this.error = this.draft = '';
     this.review = '';
@@ -153,6 +156,7 @@ export class Panel implements vscode.WebviewViewProvider {
       play: this.tab === 'test' ? this.play.state(this.entry) : undefined,
       entry: this.entry,
       other: this.other,
+      comparing: this.comparing,
       tab: this.tab,
       enabled: enabled(),
       favorite: this.library.favorite(this.entry.key),
@@ -164,7 +168,7 @@ export class Panel implements vscode.WebviewViewProvider {
       error: this.error,
       draft: this.draft,
       legacy: !!session && this.store?.legacy,
-      chats: chats.map(({ id, title, functionKey }) => ({ id, title, functionKey })),
+      chats: chats.map(({ id, title, functionKey, updatedAt }) => ({ id, title, functionKey, updatedAt })),
       chat: session && this.chat,
     });
   }
@@ -206,7 +210,8 @@ export class Panel implements vscode.WebviewViewProvider {
         }
         this.tab = 'ai';
         break;
-      case 'apply':
+      case 'apply': {
+        const target = this.entry;
         if (this.tab !== 'ai' || !enabled() || !value.trim()) {
           return;
         }
@@ -222,9 +227,13 @@ export class Panel implements vscode.WebviewViewProvider {
         ) {
           return;
         }
-        this.play.apply(this.entry, value);
+        if (this.entry !== target || this.tab !== 'ai') {
+          return;
+        }
+        this.play.apply(target, target.language === 'python' ? completePythonImports(value) : value);
         this.tab = 'test';
         break;
+      }
       case 'stop':
         this.stop();
         this.error = 'Stopped. Your question is ready to retry.';
@@ -243,7 +252,44 @@ export class Panel implements vscode.WebviewViewProvider {
       case 'search':
         return vscode.commands.executeCommand('code-insights.search');
       case 'compare':
-        return vscode.commands.executeCommand('code-insights.compare', this.entry.key);
+        this.comparing = { left: this.entry.key, right: value === 'edit' ? this.other?.key : undefined };
+        this.tab = 'compare';
+        break;
+      case 'pickSide': {
+        const pair = this.comparing;
+        if (!pair || this.tab !== 'compare' || (value !== 'left' && value !== 'right')) {
+          return;
+        }
+        const left = value === 'left';
+        const key = await this.library.pick(
+          left ? pair.right : pair.left,
+          left ? 'Comparing with' : 'Comparing to',
+        );
+        if (!key || pair !== this.comparing || this.tab !== 'compare') {
+          return;
+        }
+        pair[value] = key;
+        break;
+      }
+      case 'cancelCompare':
+        this.comparing = undefined;
+        this.tab = this.other ? 'compare' : 'learn';
+        break;
+      case 'showComparison': {
+        const pair = this.comparing;
+        if (!pair?.right || this.tab !== 'compare' || pair.left === pair.right) {
+          return;
+        }
+        if (this.entry.key !== pair.left) {
+          this.entry = this.library.catalog.get(pair.left);
+          this.chat = undefined;
+          this.draft = '';
+          this.play.select(this.entry);
+        }
+        this.other = this.library.catalog.get(pair.right);
+        this.comparing = undefined;
+        break;
+      }
       case 'configure':
         await this.ai.configure();
         break;
@@ -282,6 +328,7 @@ export class Panel implements vscode.WebviewViewProvider {
               this.chat = selected;
               this.entry = this.library.catalog.get(selected.functionKey);
               this.other = undefined;
+              this.comparing = undefined;
               this.draft = '';
               this.play.select(this.entry);
             }
@@ -302,7 +349,10 @@ export class Panel implements vscode.WebviewViewProvider {
             break;
           }
           case 'delete': {
-            const chat = this.chat;
+            const chat = value ? store.get(value) : this.chat;
+            if (typeof msg.question === 'string') {
+              this.draft = msg.question.slice(0, 8000);
+            }
             if (
               chat &&
               (await vscode.window.showWarningMessage(
@@ -310,11 +360,14 @@ export class Panel implements vscode.WebviewViewProvider {
                 { modal: true },
                 'Delete',
               )) &&
-              this.chat === chat
+              this.store === store &&
+              !this.pending
             ) {
               store.delete(chat.id);
-              this.chat = undefined;
-              this.draft = '';
+              if (this.chat?.id === chat.id) {
+                this.chat = store.create(this.entry.key, false);
+                this.draft = '';
+              }
             }
             break;
           }
@@ -348,7 +401,7 @@ export class Panel implements vscode.WebviewViewProvider {
       throw new Error('Enter up to 8,000 characters.');
     }
     const chat = regenerate ? store.branch(original, original.messages.length - 2) : original;
-    const style = ['short', 'detailed', 'beginner'].includes(msg.style ?? '') ? msg.style! : 'simple';
+    const preferences = answerPreferences(msg.style, msg.length);
     const controller = (this.pending = new AbortController());
     this.chat = original;
     this.draft = question;
@@ -363,7 +416,7 @@ export class Panel implements vscode.WebviewViewProvider {
         this.entry,
         chat.messages,
         question,
-        style,
+        preferences,
         !!msg.general,
         !!chat.compact,
         controller.signal,

@@ -1,0 +1,150 @@
+{
+  "utils.bounding_boxes.affine_transform": {
+    "signature": "utils.bounding_boxes.affine_transform(boxes, angle, translate_x, translate_y, scale, shear_x, shear_y, height, width, center_x=None, center_y=None, bounding_box_format='xyxy')",
+    "description": "Applies an affine transformation to the bounding boxes.",
+    "returns": "The transformed bounding boxes, a tensor/array with the same shape",
+    "parameters": {
+      "boxes": "The bounding boxes to transform, a tensor/array of shape (N, 4) or (batch_size, N, 4).",
+      "angle": "Rotation angle in degrees.",
+      "translate_x": "Horizontal translation fraction.",
+      "translate_y": "Vertical translation fraction.",
+      "scale": "Scaling factor.",
+      "shear_x": "Shear angle in x-direction (degrees).",
+      "shear_y": "Shear angle in y-direction (degrees).",
+      "height": "Height of the image/data.",
+      "width": "Width of the image/data.",
+      "center_x": "x-coordinate of the transformation center (fraction).",
+      "center_y": "y-coordinate of the transformation center (fraction).",
+      "bounding_box_format": "The format of the input bounding boxes. Defaults to \"xyxy\"."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.utils.bounding_boxes.affine_transform) or \"utils.bounding_boxes.affine_transform(boxes, angle, translate_x, translate_y, scale, shear_x, shear_y, height, width, center_x=None, center_y=None, bounding_box_format='xyxy')\\nApplies an affine transformation to the bounding boxes.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "utils.bounding_boxes.clip_to_image_size": {
+    "signature": "utils.bounding_boxes.clip_to_image_size(bounding_boxes, height=None, width=None, bounding_box_format='xyxy')",
+    "description": "Clips bounding boxes to be within the image dimensions.",
+    "returns": "Clipped bounding boxes.",
+    "parameters": {
+      "bounding_boxes": "A dictionary with 'boxes' shape (N, 4) or (batch, N, 4) and 'labels' shape (N,) or (batch, N,).",
+      "height": "Image height.",
+      "width": "Image width.",
+      "bounding_box_format": "The format of the input bounding boxes. Defaults to \"xyxy\"."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.utils.bounding_boxes.clip_to_image_size) or \"utils.bounding_boxes.clip_to_image_size(bounding_boxes, height=None, width=None, bounding_box_format='xyxy')\\nClips bounding boxes to be within the image dimensions.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "utils.bounding_boxes.compute_ciou": {
+    "signature": "utils.bounding_boxes.compute_ciou(boxes1, boxes2, bounding_box_format, image_shape=None)",
+    "description": "Computes the Complete IoU (CIoU) between two bounding boxes or between two batches of bounding boxes.",
+    "returns": "tensor: The CIoU distance between the two bounding boxes.",
+    "parameters": {
+      "boxes1": "tensor representing the first bounding box with shape (..., 4).",
+      "boxes2": "tensor representing the second bounding box with shape (..., 4).",
+      "bounding_box_format": "a case-insensitive string (for example, \"xyxy\").",
+      "image_shape": "Tuple[int]. The shape of the image (height, width, 3). When using relative bounding box format for box_format the image_shape is used for normalization."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.utils.bounding_boxes.compute_ciou) or 'utils.bounding_boxes.compute_ciou(boxes1, boxes2, bounding_box_format, image_shape=None)\\nComputes the Complete IoU (CIoU) between two bounding boxes or between two batches of bounding boxes.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "utils.bounding_boxes.compute_iou": {
+    "signature": "utils.bounding_boxes.compute_iou(boxes1, boxes2, bounding_box_format, use_masking=False, mask_val=-1, image_shape=None)",
+    "description": "Computes a lookup table vector containing the ious for a given set boxes.",
+    "returns": "iou_lookup_table: a vector containing the pairwise ious of boxes1 and",
+    "parameters": {
+      "boxes1": "a list of bounding boxes in 'corners' format. Can be batched or unbatched.",
+      "boxes2": "a list of bounding boxes in 'corners' format. Can be batched or unbatched.",
+      "bounding_box_format": "a case-insensitive string which is one of \"xyxy\", \"rel_xyxy\", \"xyWH\", \"center_xyWH\", \"yxyx\", \"rel_yxyx\". For detailed information on the supported format, see the",
+      "use_masking": "whether masking will be applied. This will mask all boxes1 or boxes2 that have values less than 0 in all its 4 dimensions. Default to False.",
+      "mask_val": "int to mask those returned IOUs if the masking is True, defaults to -1.",
+      "image_shape": "Tuple[int]. The shape of the image (height, width, 3). When using relative bounding box format for box_format the image_shape is used for normalization."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.utils.bounding_boxes.compute_iou) or 'utils.bounding_boxes.compute_iou(boxes1, boxes2, bounding_box_format, use_masking=False, mask_val=-1, image_shape=None)\\nComputes a lookup table vector containing the ious for a given set boxes.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "utils.bounding_boxes.convert_format": {
+    "signature": "utils.bounding_boxes.convert_format(boxes, source, target, height=None, width=None, dtype='float32')",
+    "description": "Converts bounding boxes between formats.",
+    "returns": "Converted boxes.",
+    "parameters": {
+      "boxes": "Bounding boxes tensor/array or dictionary of boxes and labels.",
+      "source": "Source format string.",
+      "target": "Target format string.",
+      "height": "Image height (required for relative target format).",
+      "width": "Image width (required for relative target format).",
+      "dtype": "Data type for conversion (optional)."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.utils.bounding_boxes.convert_format) or \"utils.bounding_boxes.convert_format(boxes, source, target, height=None, width=None, dtype='float32')\\nConverts bounding boxes between formats.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "utils.bounding_boxes.crop": {
+    "signature": "utils.bounding_boxes.crop(boxes, top, left, height, width, bounding_box_format='xyxy')",
+    "description": "Crops bounding boxes based on the given offsets and dimensions.",
+    "returns": "The cropped bounding boxes.",
+    "parameters": {
+      "boxes": "The bounding boxes to crop. A NumPy array or tensor of shape (N, 4) or (batch_size, N, 4).",
+      "top": "The vertical offset of the top-left corner of the cropping region.",
+      "left": "The horizontal offset of the top-left corner of the cropping region.",
+      "height": "The height of the cropping region. Defaults to None.",
+      "width": "The width of the cropping region. Defaults to None.",
+      "bounding_box_format": "The format of the input bounding boxes. Defaults to \"xyxy\"."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.utils.bounding_boxes.crop) or \"utils.bounding_boxes.crop(boxes, top, left, height, width, bounding_box_format='xyxy')\\nCrops bounding boxes based on the given offsets and dimensions.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "utils.bounding_boxes.decode_deltas_to_boxes": {
+    "signature": "utils.bounding_boxes.decode_deltas_to_boxes(anchors, boxes_delta, anchor_format, box_format, encoded_format='center_yxhw', variance=None, image_shape=None)",
+    "description": "Converts bounding boxes from delta format to the specified box_format.",
+    "returns": "Decoded box coordinates. The return type matches the box_format.",
+    "parameters": {
+      "anchors": "Can be Tensors or Dict[Tensors] where keys are level indices and values are corresponding anchor boxes. The shape of the array/tensor should be (N, 4) where N is the number of anchors.",
+      "boxes_delta": "Boxes delta argument for decode_deltas_to_boxes.",
+      "anchor_format": "str. The format of the input anchors. (e.g., \"xyxy\", \"xywh\", etc.)",
+      "box_format": "str. The desired format for the output boxes. (e.g., \"xyxy\", \"xywh\", etc.)",
+      "encoded_format": "str. Raw output format from regression head. Defaults to \"center_yxhw\".",
+      "variance": "List[floats].",
+      "image_shape": "Tuple[int]. The shape of the image (height, width, 3). When using relative bounding box format for box_format the image_shape is used for normalization."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.utils.bounding_boxes.decode_deltas_to_boxes) or \"utils.bounding_boxes.decode_deltas_to_boxes(anchors, boxes_delta, anchor_format, box_format, encoded_format='center_yxhw', variance=None, image_shape=None)\\nConverts bounding boxes from delta format to the specified box_format.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "utils.bounding_boxes.encode_box_to_deltas": {
+    "signature": "utils.bounding_boxes.encode_box_to_deltas(anchors, boxes, anchor_format, box_format, encoding_format='center_yxhw', variance=None, image_shape=None)",
+    "description": "Encodes bounding boxes relative to anchors as deltas.",
+    "returns": "Encoded box deltas. The return type matches the encode_format.",
+    "parameters": {
+      "anchors": "Tensors. Anchor boxes with shape of (N, 4) where N is the number of anchors.",
+      "boxes": "Tensors Bounding boxes to encode. Boxes can be of shape (B, N, 4) or (N, 4).",
+      "anchor_format": "str. The format of the input anchors (e.g., \"xyxy\", \"xywh\", etc.).",
+      "box_format": "str. The format of the input boxes (e.g., \"xyxy\", \"xywh\", etc.).",
+      "encoding_format": "str. The intermediate format to which boxes and anchors are converted before delta calculation. Defaults to \"center_yxhw\".",
+      "variance": "List[float]. A 4-element array/tensor representing variance factors to scale the box deltas. If provided, the calculated deltas are divided by the variance. Defaults to None.",
+      "image_shape": "Tuple[int]. The shape of the image (height, width, 3). When using relative bounding box format for box_format the image_shape is used for normalization."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.utils.bounding_boxes.encode_box_to_deltas) or \"utils.bounding_boxes.encode_box_to_deltas(anchors, boxes, anchor_format, box_format, encoding_format='center_yxhw', variance=None, image_shape=None)\\nEncodes bounding boxes relative to anchors as deltas.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "utils.bounding_boxes.pad": {
+    "signature": "utils.bounding_boxes.pad(boxes, top, left, height=None, width=None, bounding_box_format='xyxy')",
+    "description": "Pads bounding boxes by adding top and left offsets.",
+    "returns": "Padded bounding boxes in the original format.",
+    "parameters": {
+      "boxes": "Bounding boxes to pad. Shape (N, 4) or (batch, N, 4).",
+      "top": "Vertical padding to add.",
+      "left": "Horizontal padding to add.",
+      "height": "Image height. Defaults to None.",
+      "width": "Image width. Defaults to None.",
+      "bounding_box_format": "The format of the input bounding boxes. Defaults to \"xyxy\"."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.utils.bounding_boxes.pad) or \"utils.bounding_boxes.pad(boxes, top, left, height=None, width=None, bounding_box_format='xyxy')\\nPads bounding boxes by adding top and left offsets.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

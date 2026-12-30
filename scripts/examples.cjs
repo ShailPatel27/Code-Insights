@@ -12,8 +12,9 @@ for (const [path, data] of build().files) {
     const [language, library] = path.split('/');
     if (language !== 'python' && !process.env.INSIGHTS_JAVA) continue;
     if (process.argv[2] && ![library, key].includes(process.argv[2])) continue;
-    tasks.push({ key, language, library, code: e.example, expected: e.output });
-    if (e.playground) tasks.push({ key: key + ' (guided)', library, code: generate(e.playground) });
+    const plot = library === 'matplotlib' && e.preview === true;
+    tasks.push({ key, language, library, code: e.example, expected: e.output, plot });
+    if (e.playground) tasks.push({ key: key + ' (guided)', library, code: generate(e.playground), plot });
   }
 }
 if (!tasks.length) throw Error('No matching examples. Check your filter and runtime configuration.');
@@ -33,7 +34,7 @@ async function worker() {
     if (
       result.status !== 'success' ||
       (task.language === 'java' && result.stdout.trim() !== task.expected) ||
-      (task.library === 'matplotlib' && !task.key.endsWith('.close') && !result.image)
+      (task.plot && !result.image)
     ) {
       console.error(task.key, result.status, result.stderr.slice(-500));
       process.exitCode = 1;

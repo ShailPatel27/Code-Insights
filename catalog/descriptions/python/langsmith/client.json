@@ -1,0 +1,135 @@
+{
+  "client.Client": {
+    "signature": "Client(api_url=None, api_key=None, retry_config=None, timeout_ms=None, web_url=None, session=None, auto_batch_tracing=True, anonymizer=None, hide_inputs=None, hide_outputs=None, hide_metadata=None, omit_traced_runtime_info=False, process_buffered_run_ops=None, run_ops_buffer_size=None, run_ops_buffer_timeout_ms=None, info=None, api_urls=None, otel_tracer_provider=None, tracing_mode=None, otel_enabled=None, tracing_sampling_rate=None, workspace_id=None, profile=None, profile_config_path=None, prefer_profile_auth=False, max_batch_size_bytes=None, headers=None, tracing_error_callback=None, disable_prompt_cache=False, cache=None)",
+    "description": "Client for interacting with the LangSmith API.",
+    "returns": "Client",
+    "parameters": {
+      "api_url": "Api url (Optional[str]).",
+      "api_key": "Api key (Optional[str]).",
+      "retry_config": "Retry config (Optional[Retry]).",
+      "timeout_ms": "Timeout ms (Optional[Union[int, tuple[int, int]]]).",
+      "web_url": "Web url (Optional[str]).",
+      "session": "Session (Optional[requests.Session]).",
+      "auto_batch_tracing": "Auto batch tracing (bool).",
+      "anonymizer": "Anonymizer (Optional[Callable[[dict], dict]]).",
+      "hide_inputs": "Hide inputs (Optional[Union[Callable[[dict], dict], bool]]).",
+      "hide_outputs": "Hide outputs (Optional[Union[Callable[[dict], dict], bool]]).",
+      "hide_metadata": "Hide metadata (Optional[Union[Callable[[dict], dict], bool]]).",
+      "omit_traced_runtime_info": "Omit traced runtime info (bool).",
+      "process_buffered_run_ops": "Process buffered run ops (Optional[Callable[[Sequence[dict]], Sequence[dict]]]).",
+      "run_ops_buffer_size": "Run ops buffer size (Optional[int]).",
+      "run_ops_buffer_timeout_ms": "Run ops buffer timeout ms (Optional[float]).",
+      "info": "Info (Optional[Union[dict, ls_schemas.LangSmithInfo]]).",
+      "api_urls": "Api urls (Optional[dict[str, str]]).",
+      "otel_tracer_provider": "Otel tracer provider (Optional[TracerProvider]).",
+      "tracing_mode": "Tracing mode (Optional[TracingMode]).",
+      "otel_enabled": "Otel enabled (Optional[bool]).",
+      "tracing_sampling_rate": "Tracing sampling rate (Optional[float]).",
+      "workspace_id": "Workspace id (Optional[str]).",
+      "profile": "Profile (Optional[str]).",
+      "profile_config_path": "Profile config path (Optional[str]).",
+      "prefer_profile_auth": "Prefer profile auth (bool).",
+      "max_batch_size_bytes": "Max batch size bytes (Optional[int]).",
+      "headers": "Headers (Optional[dict[str, str]]).",
+      "tracing_error_callback": "Tracing error callback (Optional[Callable[[Exception], None]]).",
+      "disable_prompt_cache": "Disable prompt cache (bool).",
+      "cache": "Cache (Optional[Union[bool, PromptCache]])."
+    },
+    "resultType": "langsmith.Client",
+    "note": "This preview reads the installed documentation without invoking Client.",
+    "example": "from langsmith.client import Client\nprint(getattr(Client, \"__doc__\", None) or \"Client\")",
+    "inspection": true
+  },
+  "client.ListThreadsItem": {
+    "signature": "ListThreadsItem(thread_id, runs, count, min_start_time, max_start_time)",
+    "description": "Item returned by :meth:Client.list_threads.",
+    "returns": "ListThreadsItem",
+    "parameters": {
+      "thread_id": "Thread id (str).",
+      "runs": "Runs (list[ls_schemas.Run]).",
+      "count": "Count (int).",
+      "min_start_time": "Min start time (Optional[str]).",
+      "max_start_time": "Max start time (Optional[str])."
+    },
+    "resultType": "langsmith.client.ListThreadsItem",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.client import ListThreadsItem\nprint(getattr(ListThreadsItem, \"__doc__\", None) or \"ListThreadsItem\")",
+    "inspection": true
+  },
+  "client.ReplicaAuth": {
+    "signature": "ReplicaAuth(api_url=None, api_key=None, service_key=None, tenant_id=None, authorization=None, cookie=None)",
+    "description": "One write destination: a server plus the credentials to reach it.",
+    "returns": "ReplicaAuth",
+    "parameters": {
+      "api_url": "Api url (str | None).",
+      "api_key": "Api key (str | None).",
+      "service_key": "Service key (str | None).",
+      "tenant_id": "Tenant id (str | None).",
+      "authorization": "Authorization (str | None).",
+      "cookie": "Cookie (str | None)."
+    },
+    "resultType": "langsmith.client.ReplicaAuth",
+    "note": "This preview reads the installed documentation without invoking ReplicaAuth.",
+    "example": "from langsmith.client import ReplicaAuth\nprint(getattr(ReplicaAuth, \"__doc__\", None) or \"ReplicaAuth\")",
+    "inspection": true
+  },
+  "client.close_session": {
+    "signature": "close_session(session)",
+    "description": "Close the session.",
+    "returns": "None",
+    "parameters": {
+      "session": "The session to close."
+    },
+    "note": "This preview reads the installed documentation without invoking close_session.",
+    "example": "from langsmith.client import close_session\nprint(getattr(close_session, \"__doc__\", None) or \"close_session\")",
+    "inspection": true
+  },
+  "client.convert_prompt_to_anthropic_format": {
+    "signature": "convert_prompt_to_anthropic_format(messages, model_kwargs=None)",
+    "description": "Convert a prompt to Anthropic format.",
+    "returns": "dict",
+    "parameters": {
+      "messages": "The messages to convert.",
+      "model_kwargs": "Model configuration arguments including model_name and stop."
+    },
+    "note": "This preview reads the installed documentation without invoking convert_prompt_to_anthropic_format.",
+    "example": "from langsmith.client import convert_prompt_to_anthropic_format\nprint(getattr(convert_prompt_to_anthropic_format, \"__doc__\", None) or \"convert_prompt_to_anthropic_format\")",
+    "inspection": true
+  },
+  "client.convert_prompt_to_openai_format": {
+    "signature": "convert_prompt_to_openai_format(messages, model_kwargs=None)",
+    "description": "Convert a prompt to OpenAI format.",
+    "returns": "dict",
+    "parameters": {
+      "messages": "The messages to convert.",
+      "model_kwargs": "Model configuration arguments including stop and any other required arguments."
+    },
+    "note": "This preview reads the installed documentation without invoking convert_prompt_to_openai_format.",
+    "example": "from langsmith.client import convert_prompt_to_openai_format\nprint(getattr(convert_prompt_to_openai_format, \"__doc__\", None) or \"convert_prompt_to_openai_format\")",
+    "inspection": true
+  },
+  "client.dump_model": {
+    "signature": "dump_model(model, exclude_none=False, by_alias=False)",
+    "description": "Dump model depending on pydantic version.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "model": "Model instance or provider-qualified model name.",
+      "exclude_none": "Exclude none (bool).",
+      "by_alias": "By alias (bool)."
+    },
+    "note": "This preview reads the installed documentation without invoking dump_model.",
+    "example": "from langsmith.client import dump_model\nprint(getattr(dump_model, \"__doc__\", None) or \"dump_model\")",
+    "inspection": true
+  },
+  "client.prep_obj_for_push": {
+    "signature": "prep_obj_for_push(obj)",
+    "description": "Format the object so its Prompt Hub compatible.",
+    "returns": "Any",
+    "parameters": {
+      "obj": "Obj (Any)."
+    },
+    "note": "This preview reads the installed documentation without invoking prep_obj_for_push.",
+    "example": "from langsmith.client import prep_obj_for_push\nprint(getattr(prep_obj_for_push, \"__doc__\", None) or \"prep_obj_for_push\")",
+    "inspection": true
+  }
+}

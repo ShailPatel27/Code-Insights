@@ -1,0 +1,25 @@
+{
+  "validate_call_decorator.validate_call": {
+    "signature": "validate_call(func=None, *, config=None, validate_return=False)",
+    "description": "Returns a wrapper around the function that validates the arguments and, optionally, the return value.",
+    "returns": "AnyCallableT | Callable[[AnyCallableT], AnyCallableT]",
+    "parameters": {
+      "func": "The function to be wrapped.",
+      "config": "The configuration dictionary.",
+      "validate_return": "Whether to validate the return value."
+    },
+    "note": "Validation runs locally on the sample input.",
+    "example": "from pydantic.validate_call_decorator import validate_call\n\n@validate_call\ndef greet(name: str):\n    return \"Hi \" + name\n\nprint(greet(\"Ada\"))",
+    "playground": {
+      "template": "from pydantic.validate_call_decorator import validate_call\n\n@validate_call\ndef greet(name: str):\n    return \"Hi \" + name\n\nprint(greet({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  }
+}

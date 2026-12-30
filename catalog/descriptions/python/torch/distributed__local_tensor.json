@@ -1,0 +1,131 @@
+{
+  "distributed._local_tensor.LocalIntNode": {
+    "signature": "distributed._local_tensor.LocalIntNode(local_ints)",
+    "description": "Like a LocalTensor, but for an int. We can't use a 0D tensor to represent this because often only a SymInt is accepted where we wish to use this.",
+    "parameters": {
+      "local_ints": "Local ints argument for LocalIntNode."
+    },
+    "returns": "distributed._local_tensor.LocalIntNode",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.distributed._local_tensor.LocalIntNode",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.LocalIntNode) or \"distributed._local_tensor.LocalIntNode(local_ints)\\nLike a LocalTensor, but for an int. We can't use a 0D tensor to represent this because often only a SymInt is accepted where we wish to use this.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalIntNode\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalIntNode')",
+    "inspection": true
+  },
+  "distributed._local_tensor.LocalTensor": {
+    "signature": "distributed._local_tensor.LocalTensor(local_tensors, requires_grad=False)",
+    "description": "LocalTensor is a Tensor subclass that simulates a tensor distributed across multiple SPMD (Single Program, Multiple Data) ranks.",
+    "parameters": {
+      "local_tensors": "Local tensors argument for LocalTensor.",
+      "requires_grad": "Track operations for automatic differentiation."
+    },
+    "returns": "distributed._local_tensor.LocalTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "bases": [
+      "torch.Tensor"
+    ],
+    "resultType": "torch.distributed._local_tensor.LocalTensor",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.LocalTensor) or 'distributed._local_tensor.LocalTensor(local_tensors, requires_grad=False)\\nLocalTensor is a Tensor subclass that simulates a tensor distributed across multiple SPMD (Single Program, Multiple Data) ranks.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensor')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensor')",
+    "inspection": true
+  },
+  "distributed._local_tensor.LocalTensor.reconcile": {
+    "signature": "distributed._local_tensor.LocalTensor.reconcile()",
+    "description": "Reconciles the LocalTensor into a single torch.Tensor by ensuring all local shards are identical and returning a detached clone of one of them.",
+    "parameters": {},
+    "returns": "Tensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.Tensor",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.LocalTensor.reconcile) or 'distributed._local_tensor.LocalTensor.reconcile()\\nReconciles the LocalTensor into a single torch.Tensor by ensuring all local shards are identical and returning a detached clone of one of them.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensor.reconcile')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensor.reconcile')",
+    "inspection": true
+  },
+  "distributed._local_tensor.LocalTensor.tolist": {
+    "signature": "distributed._local_tensor.LocalTensor.tolist()",
+    "description": "Try to reconcile, if successful convert to list, otherwise if dtype is integer, convert to list of local integers.",
+    "parameters": {},
+    "returns": "list[typing.Any]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.LocalTensor.tolist) or 'distributed._local_tensor.LocalTensor.tolist()\\nTry to reconcile, if successful convert to list, otherwise if dtype is integer, convert to list of local integers.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensor.tolist')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensor.tolist')",
+    "inspection": true
+  },
+  "distributed._local_tensor.LocalTensorMode": {
+    "signature": "distributed._local_tensor.LocalTensorMode(ranks)",
+    "description": "A TorchDispatchMode that simulates SPMD (Single Program, Multiple Data) execution for LocalTensor objects across a set of ranks.",
+    "parameters": {
+      "ranks": "Ranks argument for LocalTensorMode."
+    },
+    "returns": "distributed._local_tensor.LocalTensorMode",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.distributed._local_tensor.LocalTensorMode",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.LocalTensorMode) or 'distributed._local_tensor.LocalTensorMode(ranks)\\nA TorchDispatchMode that simulates SPMD (Single Program, Multiple Data) execution for LocalTensor objects across a set of ranks.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensorMode')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensorMode')",
+    "inspection": true
+  },
+  "distributed._local_tensor.LocalTensorMode.disable": {
+    "signature": "distributed._local_tensor.LocalTensorMode.disable()",
+    "description": "Disables LocalTensorMode temporarily. Primarily is intended to be used to perform rank specific computations and merge results back before enabling LocalTensorMode back.",
+    "parameters": {},
+    "returns": "collections.abc.Generator[None, None, None]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.LocalTensorMode.disable) or 'distributed._local_tensor.LocalTensorMode.disable()\\nDisables LocalTensorMode temporarily. Primarily is intended to be used to perform rank specific computations and merge results back before enabling LocalTensorMode back.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensorMode.disable')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensorMode.disable')",
+    "inspection": true
+  },
+  "distributed._local_tensor.LocalTensorMode.rank_map": {
+    "signature": "distributed._local_tensor.LocalTensorMode.rank_map(cb)",
+    "description": "Creates a LocalTensor instance by mapping rank id to its local shard.",
+    "parameters": {
+      "cb": "Cb argument for rank_map."
+    },
+    "returns": "distributed._local_tensor.LocalTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.LocalTensorMode.rank_map) or 'distributed._local_tensor.LocalTensorMode.rank_map(cb)\\nCreates a LocalTensor instance by mapping rank id to its local shard.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensorMode.rank_map')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensorMode.rank_map')",
+    "inspection": true
+  },
+  "distributed._local_tensor.LocalTensorMode.tensor_map": {
+    "signature": "distributed._local_tensor.LocalTensorMode.tensor_map(tensor, cb)",
+    "description": "Creates a LocalTensor instance by mapping rank id to its local shard.",
+    "parameters": {
+      "tensor": "Tensor argument for tensor_map.",
+      "cb": "Cb argument for tensor_map."
+    },
+    "returns": "distributed._local_tensor.LocalTensor",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.LocalTensorMode.tensor_map) or 'distributed._local_tensor.LocalTensorMode.tensor_map(tensor, cb)\\nCreates a LocalTensor instance by mapping rank id to its local shard.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensorMode.tensor_map')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.LocalTensorMode.tensor_map')",
+    "inspection": true
+  },
+  "distributed._local_tensor.enabled_local_tensor_mode": {
+    "signature": "distributed._local_tensor.enabled_local_tensor_mode()",
+    "description": "Returns the current active LocalTensorMode only if it's enabled.",
+    "parameters": {},
+    "returns": "distributed._local_tensor.LocalTensorMode | None",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.enabled_local_tensor_mode) or \"distributed._local_tensor.enabled_local_tensor_mode()\\nReturns the current active LocalTensorMode only if it's enabled.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.enabled_local_tensor_mode\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.enabled_local_tensor_mode')",
+    "inspection": true
+  },
+  "distributed._local_tensor.local_tensor_mode": {
+    "signature": "distributed._local_tensor.local_tensor_mode()",
+    "description": "Returns the current active LocalTensorMode if one exists.",
+    "parameters": {},
+    "returns": "distributed._local_tensor.LocalTensorMode | None",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.local_tensor_mode) or 'distributed._local_tensor.local_tensor_mode()\\nReturns the current active LocalTensorMode if one exists.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.local_tensor_mode')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.local_tensor_mode')",
+    "inspection": true
+  },
+  "distributed._local_tensor.maybe_disable_local_tensor_mode": {
+    "signature": "distributed._local_tensor.maybe_disable_local_tensor_mode()",
+    "description": "Context manager that disables LocalTensorMode for the duration of the context.",
+    "parameters": {},
+    "returns": "contextlib.AbstractContextManager",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.maybe_disable_local_tensor_mode) or 'distributed._local_tensor.maybe_disable_local_tensor_mode()\\nContext manager that disables LocalTensorMode for the duration of the context.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.maybe_disable_local_tensor_mode')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.maybe_disable_local_tensor_mode')",
+    "inspection": true
+  },
+  "distributed._local_tensor.maybe_run_for_local_tensor": {
+    "signature": "distributed._local_tensor.maybe_run_for_local_tensor(func)",
+    "description": "Decorator that ensures a function is executed for each local tensor shard when running under LocalTensorMode.",
+    "parameters": {
+      "func": "The function to be decorated."
+    },
+    "returns": "collections.abc.Callable[~_P, ~_R]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed._local_tensor\n    print(inspect.getdoc(torch.distributed._local_tensor.maybe_run_for_local_tensor) or 'distributed._local_tensor.maybe_run_for_local_tensor(func)\\nDecorator that ensures a function is executed for each local tensor shard when running under LocalTensorMode.\\nhttps://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.maybe_run_for_local_tensor')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/notes/local_tensor_tutorial.html#torch.distributed._local_tensor.maybe_run_for_local_tensor')",
+    "inspection": true
+  }
+}

@@ -28,6 +28,12 @@ exports.run = async () => {
       'np.random.default_rng(42).normal()',
       'import matplotlib.pyplot as plt',
       'plt.scatter([1], [2])',
+      'bytearray(b"abc").take_bytes(1)',
+      'with open(path) as stream:',
+      '    stream.read()',
+      'fig, ax = plt.subplots()',
+      'ax.scatter(x, y).set_alpha(0.5)',
+      'fig.savefig("chart.png")',
     ].join('\n'),
   });
   await vscode.window.showTextDocument(doc);
@@ -47,6 +53,11 @@ exports.run = async () => {
   assert.match(await hover(7, 9), /Counter\.most_common/);
   assert.match(await hover(8, 28), /Generator\.normal/);
   assert.match(await hover(10, 6), /pyplot\.scatter/);
+  assert.match(await hover(11, 20), /take_bytes/);
+  assert.match(await hover(13, 12), /read\(/);
+  assert.match(await hover(15, 5), /Axes\.scatter/);
+  assert.match(await hover(15, 20), /PathCollection\.set_alpha/);
+  assert.match(await hover(16, 7), /Figure\.savefig/);
   const hoverActions = await hover(1, 7);
   assert.ok(hoverActions.includes('**Note**  \n'));
   assert.equal((hoverActions.match(/vscode-button-background/g) ?? []).length, 4);
@@ -71,6 +82,8 @@ exports.run = async () => {
   const warned = () => vscode.languages.getDiagnostics(doc.uri).some((d) => d.source === 'Code Insights');
   for (let i = 0; i < 50 && !warned(); i++) await new Promise((r) => setTimeout(r, 100));
   assert.ok(warned(), 'No in-place assignment warning after five seconds');
+  await require('./notebook-test.cjs').run();
+  assert.equal(await execute('code-insights.compare', 'np.sort'), 'numpy.sort');
   const report = await execute('code-insights.check');
   assert.match(report, /references loaded/);
   for (const mode of ['learn', 'test', 'ai'])

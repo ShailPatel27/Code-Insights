@@ -1,0 +1,298 @@
+{
+  "library.Library": {
+    "signature": "library.Library(ns, kind, dispatch_key='')",
+    "description": "A class to create libraries that can be used to register new operators or override operators in existing libraries from Python.",
+    "parameters": {
+      "ns": "library name",
+      "kind": "\"DEF\", \"IMPL\", \"FRAGMENT\"",
+      "dispatch_key": "PyTorch dispatch key (default: \"\")"
+    },
+    "returns": "library.Library",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.library.Library",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.Library) or \"library.Library(ns, kind, dispatch_key='')\\nA class to create libraries that can be used to register new operators or override operators in existing libraries from Python.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.Library\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.Library')",
+    "inspection": true
+  },
+  "library.Library.define": {
+    "signature": "library.Library.define(schema, alias_analysis='', *, tags=())",
+    "description": "Defines a new operator and its semantics in the ns namespace.",
+    "parameters": {
+      "schema": "function schema to define a new operator.",
+      "alias_analysis": "Indicates if the aliasing properties of the operator arguments can be inferred from the schema (default behavior) or not (\"CONSERVATIVE\").",
+      "tags": "one or more torch.Tag to apply to this operator. Tagging an operator changes the operator's behavior under various PyTorch subsystems; please read the docs for the torch.Tag carefully before applying it."
+    },
+    "returns": "name of the operator as inferred from the schema.",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.Library.define) or \"library.Library.define(schema, alias_analysis='', *, tags=())\\nDefines a new operator and its semantics in the ns namespace.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.Library.define\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.Library.define')",
+    "inspection": true
+  },
+  "library.Library.fallback": {
+    "signature": "library.Library.fallback(fn, dispatch_key='', *, with_keyset=False)",
+    "description": "Registers the function implementation as the fallback for the given key.",
+    "parameters": {
+      "fn": "function used as fallback for the given dispatch key or fallthrough_kernel to register a fallthrough.",
+      "dispatch_key": "Dispatch key argument for fallback.",
+      "with_keyset": "With keyset argument for fallback."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.Library.fallback) or \"library.Library.fallback(fn, dispatch_key='', *, with_keyset=False)\\nRegisters the function implementation as the fallback for the given key.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.Library.fallback\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.Library.fallback')",
+    "inspection": true
+  },
+  "library.Library.impl": {
+    "signature": "library.Library.impl(op_name, fn, dispatch_key='', *, with_keyset=False, allow_override=True)",
+    "description": "Registers the function implementation for an operator defined in the library.",
+    "parameters": {
+      "op_name": "operator name (along with the overload) or OpOverload object.",
+      "fn": "Fn argument for impl.",
+      "dispatch_key": "Dispatch key argument for impl.",
+      "with_keyset": "With keyset argument for impl.",
+      "allow_override": "Allow override argument for impl."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.Library.impl) or \"library.Library.impl(op_name, fn, dispatch_key='', *, with_keyset=False, allow_override=True)\\nRegisters the function implementation for an operator defined in the library.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.Library.impl\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.Library.impl')",
+    "inspection": true
+  },
+  "library.Library.register_symm_mem_args": {
+    "signature": "library.Library.register_symm_mem_args(op_name, arg_names)",
+    "description": "Registers which arguments require symmetric memory allocation for an operator.",
+    "parameters": {
+      "op_name": "operator name (along with the overload) or OpOverload object. arg_names: list of argument names that require symmetric memory allocation.",
+      "arg_names": "Arg names argument for register_symm_mem_args."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.Library.register_symm_mem_args) or 'library.Library.register_symm_mem_args(op_name, arg_names)\\nRegisters which arguments require symmetric memory allocation for an operator.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.Library.register_symm_mem_args')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.Library.register_symm_mem_args')",
+    "inspection": true
+  },
+  "library.custom_op": {
+    "signature": "library.custom_op(name, fn=None, /, *, mutates_args, device_types=None, schema=None, tags=None)",
+    "description": "Wraps a function into custom operator.",
+    "parameters": {
+      "name": "A name for the custom op that looks like \"{namespace}::{name}\", e.g.",
+      "fn": "Fn argument for custom_op.",
+      "mutates_args": "Mutates args argument for custom_op.",
+      "device_types": "Device types argument for custom_op.",
+      "schema": "Schema argument for custom_op.",
+      "tags": "Tags argument for custom_op."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.custom_op) or 'library.custom_op(name, fn=None, /, *, mutates_args, device_types=None, schema=None, tags=None)\\nWraps a function into custom operator.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.custom_op')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.custom_op')",
+    "inspection": true
+  },
+  "library.define": {
+    "signature": "library.define(qualname, schema, *, lib=None, tags=())",
+    "description": "Defines a new operator.",
+    "parameters": {
+      "qualname": "The qualified name for the operator.",
+      "schema": "Schema argument for define.",
+      "lib": "Lib argument for define.",
+      "tags": "Tags argument for define."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.define) or 'library.define(qualname, schema, *, lib=None, tags=())\\nDefines a new operator.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.define')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.define')",
+    "inspection": true
+  },
+  "library.fallthrough_kernel": {
+    "signature": "library.fallthrough_kernel()",
+    "description": "A dummy function to pass to Library.impl in order to register a fallthrough.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.fallthrough_kernel) or 'library.fallthrough_kernel()\\nA dummy function to pass to Library.impl in order to register a fallthrough.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.fallthrough_kernel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.fallthrough_kernel')",
+    "inspection": true
+  },
+  "library.get_ctx": {
+    "signature": "library.get_ctx()",
+    "description": "get_ctx() returns the current AbstractImplCtx object.",
+    "parameters": {},
+    "returns": "_library.fake_impl.FakeImplCtx",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.get_ctx) or 'library.get_ctx()\\nget_ctx() returns the current AbstractImplCtx object.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.get_ctx')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.get_ctx')",
+    "inspection": true
+  },
+  "library.get_kernel": {
+    "signature": "library.get_kernel(op, dispatch_key)",
+    "description": "Returns the computed kernel for a given operator and dispatch key.",
+    "parameters": {
+      "op": "Operator name (along with the overload) or OpOverload object Can be a string (e.g., \"aten::add.Tensor\"), an OpOverload, or a CustomOpDef.",
+      "dispatch_key": "The dispatch key to get the kernel for. Can be a string (e.g., \"CPU\", \"CUDA\") or a DispatchKey enum value."
+    },
+    "returns": "_C._SafeKernelFunction",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.get_kernel) or 'library.get_kernel(op, dispatch_key)\\nReturns the computed kernel for a given operator and dispatch key.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.get_kernel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.get_kernel')",
+    "inspection": true
+  },
+  "library.impl": {
+    "signature": "library.impl(qualname, types, func=None, *, lib=None)",
+    "description": "Register an implementation for a device type for this operator.",
+    "parameters": {
+      "qualname": "Should be a string that looks like \"namespace::operator_name\".",
+      "types": "The device types to register an impl to.",
+      "func": "Func argument for impl.",
+      "lib": "If provided, the lifetime of this registration will be tied to the lifetime of the Library object."
+    },
+    "returns": "object",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.impl) or 'library.impl(qualname, types, func=None, *, lib=None)\\nRegister an implementation for a device type for this operator.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.impl')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.impl')",
+    "inspection": true
+  },
+  "library.impl_abstract": {
+    "signature": "library.impl_abstract(qualname, func=None, *, lib=None, _stacklevel=1)",
+    "description": "This API was renamed to torch.library.register_fake in PyTorch 2.4. Please use that instead.",
+    "parameters": {
+      "qualname": "Qualname argument for impl_abstract.",
+      "func": "Func argument for impl_abstract.",
+      "lib": "Lib argument for impl_abstract.",
+      "_stacklevel": "stacklevel argument for impl_abstract."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.impl_abstract) or 'library.impl_abstract(qualname, func=None, *, lib=None, _stacklevel=1)\\nThis API was renamed to torch.library.register_fake in PyTorch 2.4. Please use that instead.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.impl_abstract')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.impl_abstract')",
+    "inspection": true
+  },
+  "library.infer_schema": {
+    "signature": "library.infer_schema(prototype_function, /, *, mutates_args, op_name=None, tags=())",
+    "description": "Parses the schema of a given function with type hints. The schema is inferred from the function's type hints, and can be used to define a new operator.",
+    "parameters": {
+      "prototype_function": "The function from which to infer a schema for from its type annotations.",
+      "mutates_args": "The arguments that are mutated in the function.",
+      "op_name": "The name of the operator in the schema. If name is None, then the name is not included in the inferred schema. Note that the input schema to torch.library.Library.define requires an operator name.",
+      "tags": "one or more tags to apply to the inferred schema. Use torch.Tag.inplace or torch.Tag.out to infer the conventional aliasing for those operator kinds."
+    },
+    "returns": "str",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.infer_schema) or \"library.infer_schema(prototype_function, /, *, mutates_args, op_name=None, tags=())\\nParses the schema of a given function with type hints. The schema is inferred from the function's type hints, and can be used to define a new operator.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.infer_schema\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.infer_schema')",
+    "inspection": true
+  },
+  "library.opcheck": {
+    "signature": "library.opcheck(op, args, kwargs=None, *, test_utils=..., raise_exception=True, atol=None, rtol=None)",
+    "description": "Given an operator and some sample arguments, tests if the operator is registered correctly.",
+    "parameters": {
+      "op": "The operator.",
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword options.",
+      "test_utils": "Test utils argument for opcheck.",
+      "raise_exception": "Raise exception argument for opcheck.",
+      "atol": "Atol argument for opcheck.",
+      "rtol": "Rtol argument for opcheck."
+    },
+    "returns": "dict[str, str]",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.opcheck) or 'library.opcheck(op, args, kwargs=None, *, test_utils=..., raise_exception=True, atol=None, rtol=None)\\nGiven an operator and some sample arguments, tests if the operator is registered correctly.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.opcheck')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.opcheck')",
+    "inspection": true
+  },
+  "library.register_autocast": {
+    "signature": "library.register_autocast(op, device_type, cast_inputs, /, *, lib=None)",
+    "description": "Register an autocast dispatch rule for this custom op.",
+    "parameters": {
+      "op": "The operator to register an autocast dispatch rule to.",
+      "device_type": "Device type argument for register_autocast.",
+      "cast_inputs": "Cast inputs argument for register_autocast.",
+      "lib": "Lib argument for register_autocast."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.register_autocast) or 'library.register_autocast(op, device_type, cast_inputs, /, *, lib=None)\\nRegister an autocast dispatch rule for this custom op.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.register_autocast')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.register_autocast')",
+    "inspection": true
+  },
+  "library.register_autograd": {
+    "signature": "library.register_autograd(op, backward, /, *, setup_context=None, lib=None)",
+    "description": "Register a backward formula for this custom op.",
+    "parameters": {
+      "op": "Op argument for register_autograd.",
+      "backward": "Backward argument for register_autograd.",
+      "setup_context": "Setup context argument for register_autograd.",
+      "lib": "Lib argument for register_autograd."
+    },
+    "returns": "None",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.register_autograd) or 'library.register_autograd(op, backward, /, *, setup_context=None, lib=None)\\nRegister a backward formula for this custom op.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.register_autograd')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.register_autograd')",
+    "inspection": true
+  },
+  "library.register_fake": {
+    "signature": "library.register_fake(op, func=None, /, *, lib=None, _stacklevel=1, allow_override=True)",
+    "description": "Register a FakeTensor implementation (\"fake impl\") for this operator.",
+    "parameters": {
+      "op": "Op argument for register_fake.",
+      "func": "Fake tensor implementation.",
+      "lib": "Library to register the fake tensor to.",
+      "_stacklevel": "stacklevel argument for register_fake.",
+      "allow_override": "Flag controlling if we want to override an existing registered fake impl.",
+      "op_name": "Operator name (along with the overload) or OpOverload object."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.register_fake) or 'library.register_fake(op, func=None, /, *, lib=None, _stacklevel=1, allow_override=True)\\nRegister a FakeTensor implementation (\"fake impl\") for this operator.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.register_fake')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.register_fake')",
+    "inspection": true
+  },
+  "library.register_kernel": {
+    "signature": "library.register_kernel(op, device_types, func=None, /, *, lib=None)",
+    "description": "Register an implementation for a device type for this operator.",
+    "parameters": {
+      "op": "The operator to register an impl to.",
+      "device_types": "Device types argument for register_kernel.",
+      "func": "Func argument for register_kernel.",
+      "lib": "Lib argument for register_kernel."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.register_kernel) or 'library.register_kernel(op, device_types, func=None, /, *, lib=None)\\nRegister an implementation for a device type for this operator.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.register_kernel')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.register_kernel')",
+    "inspection": true
+  },
+  "library.register_torch_dispatch": {
+    "signature": "library.register_torch_dispatch(op, torch_dispatch_class, func=None, /, *, lib=None)",
+    "description": "Registers a torch_dispatch rule for the given operator and torch_dispatch_class.",
+    "parameters": {
+      "op": "Op argument for register_torch_dispatch.",
+      "torch_dispatch_class": "Torch dispatch class argument for register_torch_dispatch.",
+      "func": "Func argument for register_torch_dispatch.",
+      "lib": "Lib argument for register_torch_dispatch."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.register_torch_dispatch) or 'library.register_torch_dispatch(op, torch_dispatch_class, func=None, /, *, lib=None)\\nRegisters a torch_dispatch rule for the given operator and torch_dispatch_class.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.register_torch_dispatch')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.register_torch_dispatch')",
+    "inspection": true
+  },
+  "library.register_vmap": {
+    "signature": "library.register_vmap(op, func=None, /, *, lib=None)",
+    "description": "Register a vmap implementation to support torch.vmap for this custom op.",
+    "parameters": {
+      "op": "Op argument for register_vmap.",
+      "func": "Func argument for register_vmap.",
+      "lib": "Lib argument for register_vmap."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.register_vmap) or 'library.register_vmap(op, func=None, /, *, lib=None)\\nRegister a vmap implementation to support torch.vmap for this custom op.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.register_vmap')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.register_vmap')",
+    "inspection": true
+  },
+  "library.triton_op": {
+    "signature": "library.triton_op(name, fn=None, /, *, mutates_args, schema=None)",
+    "description": "Create a custom operator whose implementation is backed by 1+ triton kernels.",
+    "parameters": {
+      "name": "A name for the custom op that looks like \"{namespace}::{name}\", e.g.",
+      "fn": "Fn argument for triton_op.",
+      "mutates_args": "Mutates args argument for triton_op.",
+      "schema": "Schema argument for triton_op."
+    },
+    "returns": "collections.abc.Callable",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.triton_op) or 'library.triton_op(name, fn=None, /, *, mutates_args, schema=None)\\nCreate a custom operator whose implementation is backed by 1+ triton kernels.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.triton_op')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.triton_op')",
+    "inspection": true
+  },
+  "library.wrap_triton": {
+    "signature": "library.wrap_triton(triton_kernel, /)",
+    "description": "Allows capture of a triton kernel into a graph via make_fx or non-strict torch.export.",
+    "parameters": {
+      "triton_kernel": "Triton kernel argument for wrap_triton."
+    },
+    "returns": "Any",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.library\n    print(inspect.getdoc(torch.library.wrap_triton) or 'library.wrap_triton(triton_kernel, /)\\nAllows capture of a triton kernel into a graph via make_fx or non-strict torch.export.\\nhttps://docs.pytorch.org/docs/2.16/library.html#torch.library.wrap_triton')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/library.html#torch.library.wrap_triton')",
+    "inspection": true
+  }
+}

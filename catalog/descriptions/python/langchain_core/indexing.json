@@ -1,0 +1,1909 @@
+{
+  "indexing.DeleteResponse": {
+    "signature": "DeleteResponse(num_deleted=..., succeeded=..., failed=..., num_failed=...)",
+    "description": "A generic response for delete operation.",
+    "returns": "DeleteResponse",
+    "parameters": {
+      "num_deleted": "Num deleted (int).",
+      "succeeded": "Succeeded (Sequence[str]).",
+      "failed": "Failed (Sequence[str]).",
+      "num_failed": "Num failed (int)."
+    },
+    "resultType": "langchain_core.indexing.DeleteResponse",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langchain_core.indexing import DeleteResponse\nprint(getattr(DeleteResponse, \"__doc__\", None) or \"DeleteResponse\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex": {
+    "signature": "DocumentIndex(*args, name=None, tags=None, metadata=None)",
+    "description": ".. beta:: Added in 0.2.29. The abstraction is subject to change.",
+    "returns": "DocumentIndex",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "name": "Name used to identify this object.",
+      "tags": "Labels attached to this run.",
+      "metadata": "Additional structured information."
+    },
+    "resultType": "langchain_core.indexing.DocumentIndex",
+    "note": "This preview reads the installed documentation without invoking DocumentIndex.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex, \"__doc__\", None) or \"DocumentIndex\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.InputType": {
+    "signature": "DocumentIndex.InputType",
+    "description": "Input type.",
+    "returns": "type[Input]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.InputType, \"__doc__\", None) or \"DocumentIndex.InputType\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.OutputType": {
+    "signature": "DocumentIndex.OutputType",
+    "description": "Output Type.",
+    "returns": "type[Output]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.OutputType, \"__doc__\", None) or \"DocumentIndex.OutputType\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.abatch": {
+    "signature": "DocumentIndex.abatch(inputs, config=None, return_exceptions=False, **kwargs)",
+    "description": "Default implementation runs ainvoke in parallel using asyncio.gather.",
+    "returns": "list[Output]",
+    "parameters": {
+      "inputs": "A list of inputs to the Runnable.",
+      "config": "A config to use when invoking the Runnable.",
+      "return_exceptions": "Whether to return exceptions instead of raising them.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.abatch, \"__doc__\", None) or \"DocumentIndex.abatch\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.abatch_as_completed": {
+    "signature": "DocumentIndex.abatch_as_completed(inputs, config=None, return_exceptions=False, **kwargs)",
+    "description": "Run ainvoke in parallel on a list of inputs.",
+    "returns": "AsyncIterator[tuple[int, Output | Exception]]",
+    "parameters": {
+      "inputs": "A list of inputs to the Runnable.",
+      "config": "A config to use when invoking the Runnable.",
+      "return_exceptions": "Whether to return exceptions instead of raising them.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.abatch_as_completed, \"__doc__\", None) or \"DocumentIndex.abatch_as_completed\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.adelete": {
+    "signature": "DocumentIndex.adelete(ids=None, **kwargs)",
+    "description": "Delete by IDs or other criteria. Async variant.",
+    "returns": "DeleteResponse",
+    "parameters": {
+      "ids": "List of IDs to delete.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.indexing.DeleteResponse",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.adelete, \"__doc__\", None) or \"DocumentIndex.adelete\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.aget": {
+    "signature": "DocumentIndex.aget(ids, **kwargs)",
+    "description": "Get documents by id.",
+    "returns": "list[Document]",
+    "parameters": {
+      "ids": "List of IDs to get.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.aget, \"__doc__\", None) or \"DocumentIndex.aget\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.ainvoke": {
+    "signature": "DocumentIndex.ainvoke(input, config=None, **kwargs)",
+    "description": "Asynchronously invoke the retriever to get relevant documents.",
+    "returns": "list[Document]",
+    "parameters": {
+      "input": "The query string.",
+      "config": "Configuration for the retriever.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.ainvoke, \"__doc__\", None) or \"DocumentIndex.ainvoke\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.as_tool": {
+    "signature": "DocumentIndex.as_tool(args_schema=None, name=None, description=None, arg_types=None)",
+    "description": ".. beta:: This API is in beta and may change in the future.",
+    "returns": "BaseTool",
+    "parameters": {
+      "args_schema": "The schema for the tool.",
+      "name": "The name of the tool.",
+      "description": "The description of the tool.",
+      "arg_types": "A dictionary of argument names to types."
+    },
+    "resultType": "langchain.tools.BaseTool",
+    "note": "This preview reads the installed documentation without invoking as_tool.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.as_tool, \"__doc__\", None) or \"DocumentIndex.as_tool\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.assign": {
+    "signature": "DocumentIndex.assign(**kwargs)",
+    "description": "Assigns new fields to the dict output of this Runnable.",
+    "returns": "RunnableSerializable[Any, Any]",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking assign.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.assign, \"__doc__\", None) or \"DocumentIndex.assign\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.astream": {
+    "signature": "DocumentIndex.astream(input, config=None, **kwargs)",
+    "description": "Default implementation of astream, which calls ainvoke.",
+    "returns": "AsyncIterator[Output]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.astream, \"__doc__\", None) or \"DocumentIndex.astream\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.astream_events": {
+    "signature": "DocumentIndex.astream_events(input, config=None, version='v2', include_names=None, include_types=None, include_tags=None, exclude_names=None, exclude_types=None, exclude_tags=None, **kwargs)",
+    "description": "Generate a stream of events.",
+    "returns": "AsyncIterator[StreamEvent] | Awaitable[Any]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "version": "The version of the schema to use. One of 'v1', 'v2', or 'v3'.",
+      "include_names": "Only include events from Runnable objects with matching names.",
+      "include_types": "Only include events from Runnable objects with matching types.",
+      "include_tags": "Only include events from Runnable objects with matching tags.",
+      "exclude_names": "Exclude events from Runnable objects with matching names.",
+      "exclude_types": "Exclude events from Runnable objects with matching types.",
+      "exclude_tags": "Exclude events from Runnable objects with matching tags.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking astream_events.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.astream_events, \"__doc__\", None) or \"DocumentIndex.astream_events\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.astream_log": {
+    "signature": "DocumentIndex.astream_log(input, config=None, diff=True, with_streamed_output_list=True, include_names=None, include_types=None, include_tags=None, exclude_names=None, exclude_types=None, exclude_tags=None, **kwargs)",
+    "description": "Stream all output from a Runnable, as reported to the callback system.",
+    "returns": "AsyncIterator[RunLogPatch] | AsyncIterator[RunLog]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "diff": "Whether to yield diffs between each step or the current state.",
+      "with_streamed_output_list": "Whether to yield the streamed_output list.",
+      "include_names": "Only include logs with these names.",
+      "include_types": "Only include logs with these types.",
+      "include_tags": "Only include logs with these tags.",
+      "exclude_names": "Exclude logs with these names.",
+      "exclude_types": "Exclude logs with these types.",
+      "exclude_tags": "Exclude logs with these tags.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.astream_log, \"__doc__\", None) or \"DocumentIndex.astream_log\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.atransform": {
+    "signature": "DocumentIndex.atransform(input, config=None, **kwargs)",
+    "description": "Transform inputs to outputs.",
+    "returns": "AsyncIterator[Output]",
+    "parameters": {
+      "input": "An async iterator of inputs to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.atransform, \"__doc__\", None) or \"DocumentIndex.atransform\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.aupsert": {
+    "signature": "DocumentIndex.aupsert(items, **kwargs)",
+    "description": "Add or update documents in the VectorStore. Async version of upsert.",
+    "returns": "UpsertResponse",
+    "parameters": {
+      "items": "Sequence of documents to add to the VectorStore.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.indexing.UpsertResponse",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.aupsert, \"__doc__\", None) or \"DocumentIndex.aupsert\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.batch": {
+    "signature": "DocumentIndex.batch(inputs, config=None, return_exceptions=False, **kwargs)",
+    "description": "Default implementation runs invoke in parallel using a thread pool executor.",
+    "returns": "list[Output]",
+    "parameters": {
+      "inputs": "A list of inputs to the Runnable.",
+      "config": "A config to use when invoking the Runnable. The config supports standard keys like 'tags', 'metadata' for tracing purposes, 'max_concurrency' for controlling how much work to do in parallel, and other keys.",
+      "return_exceptions": "Whether to return exceptions instead of raising them.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking batch.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.batch, \"__doc__\", None) or \"DocumentIndex.batch\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.batch_as_completed": {
+    "signature": "DocumentIndex.batch_as_completed(inputs, config=None, return_exceptions=False, **kwargs)",
+    "description": "Run invoke in parallel on a list of inputs.",
+    "returns": "Iterator[tuple[int, Output | Exception]]",
+    "parameters": {
+      "inputs": "A list of inputs to the Runnable.",
+      "config": "A config to use when invoking the Runnable.",
+      "return_exceptions": "Whether to return exceptions instead of raising them.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking batch_as_completed.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.batch_as_completed, \"__doc__\", None) or \"DocumentIndex.batch_as_completed\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.bind": {
+    "signature": "DocumentIndex.bind(**kwargs)",
+    "description": "Bind arguments to a Runnable, returning a new Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking bind.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.bind, \"__doc__\", None) or \"DocumentIndex.bind\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.config_schema": {
+    "signature": "DocumentIndex.config_schema(include=None)",
+    "description": "The type of config this Runnable accepts specified as a Pydantic model.",
+    "returns": "type[BaseModel]",
+    "parameters": {
+      "include": "A list of fields to include in the config schema."
+    },
+    "note": "This preview reads the installed documentation without invoking config_schema.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.config_schema, \"__doc__\", None) or \"DocumentIndex.config_schema\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.config_specs": {
+    "signature": "DocumentIndex.config_specs",
+    "description": "List configurable fields for this Runnable.",
+    "returns": "list[ConfigurableFieldSpec]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.config_specs, \"__doc__\", None) or \"DocumentIndex.config_specs\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.configurable_alternatives": {
+    "signature": "DocumentIndex.configurable_alternatives(which, default_key='default', prefix_keys=False, **kwargs)",
+    "description": "Configure alternatives for Runnable objects that can be set at runtime.",
+    "returns": "RunnableSerializable[Input, Output]",
+    "parameters": {
+      "which": "The ConfigurableField instance that will be used to select the alternative.",
+      "default_key": "The default key to use if no alternative is selected.",
+      "prefix_keys": "Whether to prefix the keys with the ConfigurableField id.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking configurable_alternatives.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.configurable_alternatives, \"__doc__\", None) or \"DocumentIndex.configurable_alternatives\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.configurable_fields": {
+    "signature": "DocumentIndex.configurable_fields(**kwargs)",
+    "description": "Configure particular Runnable fields at runtime.",
+    "returns": "RunnableSerializable[Input, Output]",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking configurable_fields.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.configurable_fields, \"__doc__\", None) or \"DocumentIndex.configurable_fields\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.delete": {
+    "signature": "DocumentIndex.delete(ids=None, **kwargs)",
+    "description": "Delete by IDs or other criteria.",
+    "returns": "DeleteResponse",
+    "parameters": {
+      "ids": "List of IDs to delete.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.indexing.DeleteResponse",
+    "note": "This preview reads the installed documentation without invoking delete.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.delete, \"__doc__\", None) or \"DocumentIndex.delete\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get": {
+    "signature": "DocumentIndex.get(ids, **kwargs)",
+    "description": "Get documents by id.",
+    "returns": "list[Document]",
+    "parameters": {
+      "ids": "List of IDs to get.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking get.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get, \"__doc__\", None) or \"DocumentIndex.get\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get_config_jsonschema": {
+    "signature": "DocumentIndex.get_config_jsonschema(include=None)",
+    "description": "Get a JSON schema that represents the config of the Runnable.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "include": "A list of fields to include in the config schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_config_jsonschema.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get_config_jsonschema, \"__doc__\", None) or \"DocumentIndex.get_config_jsonschema\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get_graph": {
+    "signature": "DocumentIndex.get_graph(config=None)",
+    "description": "Return a graph representation of this Runnable.",
+    "returns": "Graph",
+    "parameters": {
+      "config": "Execution settings such as callbacks, tags and concurrency."
+    },
+    "resultType": "langchain_core.runnables.graph.Graph",
+    "note": "This preview reads the installed documentation without invoking get_graph.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get_graph, \"__doc__\", None) or \"DocumentIndex.get_graph\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get_input_jsonschema": {
+    "signature": "DocumentIndex.get_input_jsonschema(config=None)",
+    "description": "Get a JSON schema that represents the input to the Runnable.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "config": "A config to use when generating the schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_input_jsonschema.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get_input_jsonschema, \"__doc__\", None) or \"DocumentIndex.get_input_jsonschema\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get_input_schema": {
+    "signature": "DocumentIndex.get_input_schema(config=None)",
+    "description": "Get a Pydantic model that can be used to validate input to the Runnable.",
+    "returns": "TypeBaseModel",
+    "parameters": {
+      "config": "A config to use when generating the schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_input_schema.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get_input_schema, \"__doc__\", None) or \"DocumentIndex.get_input_schema\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get_lc_namespace": {
+    "signature": "DocumentIndex.get_lc_namespace()",
+    "description": "Get the namespace of the LangChain object.",
+    "returns": "list[str]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking get_lc_namespace.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get_lc_namespace, \"__doc__\", None) or \"DocumentIndex.get_lc_namespace\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get_name": {
+    "signature": "DocumentIndex.get_name(suffix=None, name=None)",
+    "description": "Get the name of the Runnable.",
+    "returns": "str",
+    "parameters": {
+      "suffix": "An optional suffix to append to the name.",
+      "name": "An optional name to use instead of the Runnable's name."
+    },
+    "note": "This preview reads the installed documentation without invoking get_name.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get_name, \"__doc__\", None) or \"DocumentIndex.get_name\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get_output_jsonschema": {
+    "signature": "DocumentIndex.get_output_jsonschema(config=None)",
+    "description": "Get a JSON schema that represents the output of the Runnable.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "config": "A config to use when generating the schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_output_jsonschema.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get_output_jsonschema, \"__doc__\", None) or \"DocumentIndex.get_output_jsonschema\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get_output_schema": {
+    "signature": "DocumentIndex.get_output_schema(config=None)",
+    "description": "Get a Pydantic model that can be used to validate output to the Runnable.",
+    "returns": "TypeBaseModel",
+    "parameters": {
+      "config": "A config to use when generating the schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_output_schema.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get_output_schema, \"__doc__\", None) or \"DocumentIndex.get_output_schema\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.get_prompts": {
+    "signature": "DocumentIndex.get_prompts(config=None)",
+    "description": "Return a list of prompts used by this Runnable.",
+    "returns": "list[BasePromptTemplate[Any]]",
+    "parameters": {
+      "config": "Execution settings such as callbacks, tags and concurrency."
+    },
+    "note": "This preview reads the installed documentation without invoking get_prompts.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.get_prompts, \"__doc__\", None) or \"DocumentIndex.get_prompts\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.input_schema": {
+    "signature": "DocumentIndex.input_schema",
+    "description": "The type of input this Runnable accepts specified as a Pydantic model.",
+    "returns": "TypeBaseModel",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.input_schema, \"__doc__\", None) or \"DocumentIndex.input_schema\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.invoke": {
+    "signature": "DocumentIndex.invoke(input, config=None, **kwargs)",
+    "description": "Invoke the retriever to get relevant documents.",
+    "returns": "list[Document]",
+    "parameters": {
+      "input": "The query string.",
+      "config": "Configuration for the retriever.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking invoke.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.invoke, \"__doc__\", None) or \"DocumentIndex.invoke\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.is_lc_serializable": {
+    "signature": "DocumentIndex.is_lc_serializable()",
+    "description": "Is this class serializable?",
+    "returns": "bool",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking is_lc_serializable.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.is_lc_serializable, \"__doc__\", None) or \"DocumentIndex.is_lc_serializable\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.lc_attributes": {
+    "signature": "DocumentIndex.lc_attributes",
+    "description": "List of attribute names that should be included in the serialized kwargs.",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.lc_attributes, \"__doc__\", None) or \"DocumentIndex.lc_attributes\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.lc_id": {
+    "signature": "DocumentIndex.lc_id()",
+    "description": "Return a unique identifier for this class for serialization purposes.",
+    "returns": "list[str]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking lc_id.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.lc_id, \"__doc__\", None) or \"DocumentIndex.lc_id\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.lc_secrets": {
+    "signature": "DocumentIndex.lc_secrets",
+    "description": "A map of constructor argument names to secret ids.",
+    "returns": "dict[str, str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.lc_secrets, \"__doc__\", None) or \"DocumentIndex.lc_secrets\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.map": {
+    "signature": "DocumentIndex.map()",
+    "description": "Return a new Runnable that maps a list of inputs to a list of outputs.",
+    "returns": "Runnable[Sequence[Input], list[Output]]",
+    "parameters": {},
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking map.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.map, \"__doc__\", None) or \"DocumentIndex.map\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.model_post_init": {
+    "signature": "DocumentIndex.model_post_init(context)",
+    "description": "This function is meant to behave like a BaseModel method to initialize private attributes.",
+    "returns": "None",
+    "parameters": {
+      "context": "The context."
+    },
+    "note": "This preview reads the installed documentation without invoking model_post_init.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.model_post_init, \"__doc__\", None) or \"DocumentIndex.model_post_init\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.output_schema": {
+    "signature": "DocumentIndex.output_schema",
+    "description": "Output schema.",
+    "returns": "TypeBaseModel",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.output_schema, \"__doc__\", None) or \"DocumentIndex.output_schema\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.pick": {
+    "signature": "DocumentIndex.pick(keys)",
+    "description": "Pick keys from the output dict of this Runnable.",
+    "returns": "RunnableSerializable[Any, Any]",
+    "parameters": {
+      "keys": "A key or list of keys to pick from the output dict."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking pick.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.pick, \"__doc__\", None) or \"DocumentIndex.pick\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.pipe": {
+    "signature": "DocumentIndex.pipe(*others, name=None)",
+    "description": "Pipe Runnable objects.",
+    "returns": "RunnableSerializable[Input, Other]",
+    "parameters": {
+      "others": "Others (Runnable[Any, Other] | Callable[[Any], Other]).",
+      "name": "An optional name for the resulting RunnableSequence."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking pipe.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.pipe, \"__doc__\", None) or \"DocumentIndex.pipe\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.stream": {
+    "signature": "DocumentIndex.stream(input, config=None, **kwargs)",
+    "description": "Default implementation of stream, which calls invoke.",
+    "returns": "Iterator[Output]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking stream.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.stream, \"__doc__\", None) or \"DocumentIndex.stream\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.stream_events": {
+    "signature": "DocumentIndex.stream_events(input, config=None, version='v2', include_names=None, include_types=None, include_tags=None, exclude_names=None, exclude_types=None, exclude_tags=None, **kwargs)",
+    "description": "Generate a stream of events synchronously.",
+    "returns": "Iterator[StreamEvent] | Iterator[Any]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "version": "The version of the schema to use. 'v3' requires a subclass that implements the v3 streaming protocol. 'v1' and 'v2' are not supported on the sync path.",
+      "include_names": "Only include events from Runnable objects with matching names.",
+      "include_types": "Only include events from Runnable objects with matching types.",
+      "include_tags": "Only include events from Runnable objects with matching tags.",
+      "exclude_names": "Exclude events from Runnable objects with matching names.",
+      "exclude_types": "Exclude events from Runnable objects with matching types.",
+      "exclude_tags": "Exclude events from Runnable objects with matching tags.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking stream_events.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.stream_events, \"__doc__\", None) or \"DocumentIndex.stream_events\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.to_json": {
+    "signature": "DocumentIndex.to_json()",
+    "description": "Serialize the Runnable to JSON.",
+    "returns": "SerializedConstructor | SerializedNotImplemented",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking to_json.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.to_json, \"__doc__\", None) or \"DocumentIndex.to_json\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.to_json_not_implemented": {
+    "signature": "DocumentIndex.to_json_not_implemented()",
+    "description": "Serialize a \"not implemented\" object.",
+    "returns": "SerializedNotImplemented",
+    "parameters": {},
+    "resultType": "langchain_core.load.serializable.SerializedNotImplemented",
+    "note": "This preview reads the installed documentation without invoking to_json_not_implemented.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.to_json_not_implemented, \"__doc__\", None) or \"DocumentIndex.to_json_not_implemented\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.transform": {
+    "signature": "DocumentIndex.transform(input, config=None, **kwargs)",
+    "description": "Transform inputs to outputs.",
+    "returns": "Iterator[Output]",
+    "parameters": {
+      "input": "An iterator of inputs to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking transform.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.transform, \"__doc__\", None) or \"DocumentIndex.transform\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.upsert": {
+    "signature": "DocumentIndex.upsert(items, **kwargs)",
+    "description": "Upsert documents into the index.",
+    "returns": "UpsertResponse",
+    "parameters": {
+      "items": "Sequence of documents to add to the VectorStore.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.indexing.UpsertResponse",
+    "note": "This preview reads the installed documentation without invoking upsert.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.upsert, \"__doc__\", None) or \"DocumentIndex.upsert\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.with_alisteners": {
+    "signature": "DocumentIndex.with_alisteners(on_start=None, on_end=None, on_error=None)",
+    "description": "Bind async lifecycle listeners to a Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "on_start": "Called asynchronously before the Runnable starts running, with the Run object.",
+      "on_end": "Called asynchronously after the Runnable finishes running, with the Run object.",
+      "on_error": "Called asynchronously if the Runnable throws an error, with the Run object."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_alisteners.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.with_alisteners, \"__doc__\", None) or \"DocumentIndex.with_alisteners\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.with_config": {
+    "signature": "DocumentIndex.with_config(config=None, **kwargs)",
+    "description": "Bind config to a Runnable, returning a new Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "config": "The config to bind to the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_config.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.with_config, \"__doc__\", None) or \"DocumentIndex.with_config\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.with_fallbacks": {
+    "signature": "DocumentIndex.with_fallbacks(fallbacks, exceptions_to_handle=..., exception_key=None)",
+    "description": "Add fallbacks to a Runnable, returning a new Runnable.",
+    "returns": "RunnableWithFallbacksT[Input, Output]",
+    "parameters": {
+      "fallbacks": "A sequence of runnables to try if the original Runnable fails.",
+      "exceptions_to_handle": "A tuple of exception types to handle.",
+      "exception_key": "If string is specified then handled exceptions will be passed to fallbacks as part of the input under the specified key."
+    },
+    "note": "This preview reads the installed documentation without invoking with_fallbacks.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.with_fallbacks, \"__doc__\", None) or \"DocumentIndex.with_fallbacks\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.with_listeners": {
+    "signature": "DocumentIndex.with_listeners(on_start=None, on_end=None, on_error=None)",
+    "description": "Bind lifecycle listeners to a Runnable, returning a new Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "on_start": "Called before the Runnable starts running, with the Run object.",
+      "on_end": "Called after the Runnable finishes running, with the Run object.",
+      "on_error": "Called if the Runnable throws an error, with the Run object."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_listeners.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.with_listeners, \"__doc__\", None) or \"DocumentIndex.with_listeners\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.with_retry": {
+    "signature": "DocumentIndex.with_retry(retry_if_exception_type=..., wait_exponential_jitter=True, exponential_jitter_params=None, stop_after_attempt=3)",
+    "description": "Create a new Runnable that retries the original Runnable on exceptions.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "retry_if_exception_type": "A tuple of exception types to retry on, or a callable that receives the raised exception and returns whether to retry it.",
+      "wait_exponential_jitter": "Whether to add jitter to the wait time between retries.",
+      "exponential_jitter_params": "Parameters for tenacity.wait_exponential_jitter. Namely: initial, max, exp_base, and jitter (all float values).",
+      "stop_after_attempt": "The maximum number of attempts to make before giving up."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_retry.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.with_retry, \"__doc__\", None) or \"DocumentIndex.with_retry\")",
+    "inspection": true
+  },
+  "indexing.DocumentIndex.with_types": {
+    "signature": "DocumentIndex.with_types(input_type=None, output_type=None)",
+    "description": "Bind input and output types to a Runnable, returning a new Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "input_type": "The input type to bind to the Runnable.",
+      "output_type": "The output type to bind to the Runnable."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_types.",
+    "example": "from langchain_core.indexing import DocumentIndex\nprint(getattr(DocumentIndex.with_types, \"__doc__\", None) or \"DocumentIndex.with_types\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager": {
+    "signature": "InMemoryRecordManager(namespace)",
+    "description": "An in-memory record manager for testing purposes.",
+    "returns": "InMemoryRecordManager",
+    "parameters": {
+      "namespace": "Namespace (str)."
+    },
+    "resultType": "langchain_core.indexing.InMemoryRecordManager",
+    "note": "This preview reads the installed documentation without invoking InMemoryRecordManager.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager, \"__doc__\", None) or \"InMemoryRecordManager\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.acreate_schema": {
+    "signature": "InMemoryRecordManager.acreate_schema()",
+    "description": "In-memory schema creation is simply ensuring the structure is initialized.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.acreate_schema, \"__doc__\", None) or \"InMemoryRecordManager.acreate_schema\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.adelete_keys": {
+    "signature": "InMemoryRecordManager.adelete_keys(keys)",
+    "description": "Async delete specified records from the database.",
+    "returns": "None",
+    "parameters": {
+      "keys": "A list of keys to delete."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.adelete_keys, \"__doc__\", None) or \"InMemoryRecordManager.adelete_keys\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.aexists": {
+    "signature": "InMemoryRecordManager.aexists(keys)",
+    "description": "Async check if the provided keys exist in the database.",
+    "returns": "list[bool]",
+    "parameters": {
+      "keys": "A list of keys to check."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.aexists, \"__doc__\", None) or \"InMemoryRecordManager.aexists\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.aget_time": {
+    "signature": "InMemoryRecordManager.aget_time()",
+    "description": "Asynchronously get the current server time as a high resolution timestamp.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.aget_time, \"__doc__\", None) or \"InMemoryRecordManager.aget_time\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.alist_keys": {
+    "signature": "InMemoryRecordManager.alist_keys(before=None, after=None, group_ids=None, limit=None)",
+    "description": "Async list records in the database based on the provided filters.",
+    "returns": "list[str]",
+    "parameters": {
+      "before": "Filter to list records updated before this time.",
+      "after": "Filter to list records updated after this time.",
+      "group_ids": "Filter to list records with specific group IDs.",
+      "limit": "optional limit on the number of records to return."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.alist_keys, \"__doc__\", None) or \"InMemoryRecordManager.alist_keys\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.aupdate": {
+    "signature": "InMemoryRecordManager.aupdate(keys, group_ids=None, time_at_least=None)",
+    "description": "Async upsert records into the database.",
+    "returns": "None",
+    "parameters": {
+      "keys": "A list of record keys to upsert.",
+      "group_ids": "A list of group IDs corresponding to the keys.",
+      "time_at_least": "Optional timestamp."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.aupdate, \"__doc__\", None) or \"InMemoryRecordManager.aupdate\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.create_schema": {
+    "signature": "InMemoryRecordManager.create_schema()",
+    "description": "In-memory schema creation is simply ensuring the structure is initialized.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking create_schema.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.create_schema, \"__doc__\", None) or \"InMemoryRecordManager.create_schema\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.delete_keys": {
+    "signature": "InMemoryRecordManager.delete_keys(keys)",
+    "description": "Delete specified records from the database.",
+    "returns": "None",
+    "parameters": {
+      "keys": "A list of keys to delete."
+    },
+    "note": "This preview reads the installed documentation without invoking delete_keys.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.delete_keys, \"__doc__\", None) or \"InMemoryRecordManager.delete_keys\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.exists": {
+    "signature": "InMemoryRecordManager.exists(keys)",
+    "description": "Check if the provided keys exist in the database.",
+    "returns": "list[bool]",
+    "parameters": {
+      "keys": "A list of keys to check."
+    },
+    "note": "This preview reads the installed documentation without invoking exists.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.exists, \"__doc__\", None) or \"InMemoryRecordManager.exists\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.get_time": {
+    "signature": "InMemoryRecordManager.get_time()",
+    "description": "Get the current server time as a high resolution timestamp!",
+    "returns": "float",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking get_time.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.get_time, \"__doc__\", None) or \"InMemoryRecordManager.get_time\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.list_keys": {
+    "signature": "InMemoryRecordManager.list_keys(before=None, after=None, group_ids=None, limit=None)",
+    "description": "List records in the database based on the provided filters.",
+    "returns": "list[str]",
+    "parameters": {
+      "before": "Filter to list records updated before this time.",
+      "after": "Filter to list records updated after this time.",
+      "group_ids": "Filter to list records with specific group IDs.",
+      "limit": "optional limit on the number of records to return."
+    },
+    "note": "This preview reads the installed documentation without invoking list_keys.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.list_keys, \"__doc__\", None) or \"InMemoryRecordManager.list_keys\")",
+    "inspection": true
+  },
+  "indexing.InMemoryRecordManager.update": {
+    "signature": "InMemoryRecordManager.update(keys, group_ids=None, time_at_least=None)",
+    "description": "Upsert records into the database.",
+    "returns": "None",
+    "parameters": {
+      "keys": "A list of record keys to upsert.",
+      "group_ids": "A list of group IDs corresponding to the keys.",
+      "time_at_least": "Optional timestamp."
+    },
+    "note": "This preview reads the installed documentation without invoking update.",
+    "example": "from langchain_core.indexing import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager.update, \"__doc__\", None) or \"InMemoryRecordManager.update\")",
+    "inspection": true
+  },
+  "indexing.IndexingResult": {
+    "signature": "IndexingResult(num_added, num_updated, num_deleted, num_skipped)",
+    "description": "Return a detailed a breakdown of the result of the indexing operation.",
+    "returns": "IndexingResult",
+    "parameters": {
+      "num_added": "Num added (int).",
+      "num_updated": "Num updated (int).",
+      "num_deleted": "Num deleted (int).",
+      "num_skipped": "Num skipped (int)."
+    },
+    "resultType": "langchain_core.indexing.IndexingResult",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langchain_core.indexing import IndexingResult\nprint(getattr(IndexingResult, \"__doc__\", None) or \"IndexingResult\")",
+    "inspection": true
+  },
+  "indexing.RecordManager": {
+    "signature": "RecordManager(namespace)",
+    "description": "Abstract base class representing the interface for a record manager.",
+    "returns": "RecordManager",
+    "parameters": {
+      "namespace": "Namespace (str)."
+    },
+    "resultType": "langchain_core.indexing.RecordManager",
+    "note": "This preview reads the installed documentation without invoking RecordManager.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager, \"__doc__\", None) or \"RecordManager\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.acreate_schema": {
+    "signature": "RecordManager.acreate_schema()",
+    "description": "Asynchronously create the database schema for the record manager.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.acreate_schema, \"__doc__\", None) or \"RecordManager.acreate_schema\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.adelete_keys": {
+    "signature": "RecordManager.adelete_keys(keys)",
+    "description": "Asynchronously delete specified records from the database.",
+    "returns": "None",
+    "parameters": {
+      "keys": "A list of keys to delete."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.adelete_keys, \"__doc__\", None) or \"RecordManager.adelete_keys\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.aexists": {
+    "signature": "RecordManager.aexists(keys)",
+    "description": "Asynchronously check if the provided keys exist in the database.",
+    "returns": "list[bool]",
+    "parameters": {
+      "keys": "A list of keys to check."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.aexists, \"__doc__\", None) or \"RecordManager.aexists\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.aget_time": {
+    "signature": "RecordManager.aget_time()",
+    "description": "Asynchronously get the current server time as a high resolution timestamp.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.aget_time, \"__doc__\", None) or \"RecordManager.aget_time\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.alist_keys": {
+    "signature": "RecordManager.alist_keys(before=None, after=None, group_ids=None, limit=None)",
+    "description": "Asynchronously list records in the database based on the provided filters.",
+    "returns": "list[str]",
+    "parameters": {
+      "before": "Filter to list records updated before this time.",
+      "after": "Filter to list records updated after this time.",
+      "group_ids": "Filter to list records with specific group IDs.",
+      "limit": "optional limit on the number of records to return."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.alist_keys, \"__doc__\", None) or \"RecordManager.alist_keys\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.aupdate": {
+    "signature": "RecordManager.aupdate(keys, group_ids=None, time_at_least=None)",
+    "description": "Asynchronously upsert records into the database.",
+    "returns": "None",
+    "parameters": {
+      "keys": "A list of record keys to upsert.",
+      "group_ids": "A list of group IDs corresponding to the keys.",
+      "time_at_least": "Optional timestamp. Implementation can use this to optionally verify that the timestamp IS at least this time in the system that stores the data."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.aupdate, \"__doc__\", None) or \"RecordManager.aupdate\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.create_schema": {
+    "signature": "RecordManager.create_schema()",
+    "description": "Create the database schema for the record manager.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking create_schema.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.create_schema, \"__doc__\", None) or \"RecordManager.create_schema\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.delete_keys": {
+    "signature": "RecordManager.delete_keys(keys)",
+    "description": "Delete specified records from the database.",
+    "returns": "None",
+    "parameters": {
+      "keys": "A list of keys to delete."
+    },
+    "note": "This preview reads the installed documentation without invoking delete_keys.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.delete_keys, \"__doc__\", None) or \"RecordManager.delete_keys\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.exists": {
+    "signature": "RecordManager.exists(keys)",
+    "description": "Check if the provided keys exist in the database.",
+    "returns": "list[bool]",
+    "parameters": {
+      "keys": "A list of keys to check."
+    },
+    "note": "This preview reads the installed documentation without invoking exists.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.exists, \"__doc__\", None) or \"RecordManager.exists\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.get_time": {
+    "signature": "RecordManager.get_time()",
+    "description": "Get the current server time as a high resolution timestamp!",
+    "returns": "float",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking get_time.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.get_time, \"__doc__\", None) or \"RecordManager.get_time\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.list_keys": {
+    "signature": "RecordManager.list_keys(before=None, after=None, group_ids=None, limit=None)",
+    "description": "List records in the database based on the provided filters.",
+    "returns": "list[str]",
+    "parameters": {
+      "before": "Filter to list records updated before this time.",
+      "after": "Filter to list records updated after this time.",
+      "group_ids": "Filter to list records with specific group IDs.",
+      "limit": "optional limit on the number of records to return."
+    },
+    "note": "This preview reads the installed documentation without invoking list_keys.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.list_keys, \"__doc__\", None) or \"RecordManager.list_keys\")",
+    "inspection": true
+  },
+  "indexing.RecordManager.update": {
+    "signature": "RecordManager.update(keys, group_ids=None, time_at_least=None)",
+    "description": "Upsert records into the database.",
+    "returns": "None",
+    "parameters": {
+      "keys": "A list of record keys to upsert.",
+      "group_ids": "A list of group IDs corresponding to the keys.",
+      "time_at_least": "Optional timestamp. Implementation can use this to optionally verify that the timestamp IS at least this time in the system that stores the data."
+    },
+    "note": "This preview reads the installed documentation without invoking update.",
+    "example": "from langchain_core.indexing import RecordManager\nprint(getattr(RecordManager.update, \"__doc__\", None) or \"RecordManager.update\")",
+    "inspection": true
+  },
+  "indexing.UpsertResponse": {
+    "signature": "UpsertResponse(succeeded, failed)",
+    "description": "A generic response for upsert operations.",
+    "returns": "UpsertResponse",
+    "parameters": {
+      "succeeded": "Succeeded (list[str]).",
+      "failed": "Failed (list[str])."
+    },
+    "resultType": "langchain_core.indexing.UpsertResponse",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langchain_core.indexing import UpsertResponse\nprint(getattr(UpsertResponse, \"__doc__\", None) or \"UpsertResponse\")",
+    "inspection": true
+  },
+  "indexing.aindex": {
+    "signature": "aindex(docs_source, record_manager, vector_store, batch_size=100, cleanup=None, source_id_key=None, cleanup_batch_size=1000, force_update=False, key_encoder='sha1', upsert_kwargs=None)",
+    "description": "Async index data from the loader into the vector store.",
+    "returns": "IndexingResult",
+    "parameters": {
+      "docs_source": "Data loader or iterable of documents to index.",
+      "record_manager": "Timestamped set to keep track of which documents were updated.",
+      "vector_store": "VectorStore or DocumentIndex to index the documents into.",
+      "batch_size": "Batch size to use when indexing.",
+      "cleanup": "How to handle clean up of documents.",
+      "source_id_key": "Optional key that helps identify the original source of the document.",
+      "cleanup_batch_size": "Batch size to use when cleaning up documents.",
+      "force_update": "Force update documents even if they are present in the record manager. Useful if you are re-indexing with updated embeddings.",
+      "key_encoder": "Hashing algorithm to use for hashing the document content and metadata. Options include \"blake2b\", \"sha256\", and \"sha512\".",
+      "upsert_kwargs": "Additional keyword arguments to pass to the add_documents method of the VectorStore or the upsert method of the DocumentIndex."
+    },
+    "resultType": "langchain_core.indexing.IndexingResult",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing import aindex\nprint(getattr(aindex, \"__doc__\", None) or \"aindex\")",
+    "inspection": true
+  },
+  "indexing.api.IndexingException": {
+    "signature": "IndexingException()",
+    "description": "Raised when an indexing operation fails.",
+    "returns": "IndexingException",
+    "parameters": {},
+    "resultType": "langchain_core.indexing.api.IndexingException",
+    "note": "This preview reads the installed documentation without invoking IndexingException.",
+    "example": "from langchain_core.indexing.api import IndexingException\nprint(getattr(IndexingException, \"__doc__\", None) or \"IndexingException\")",
+    "inspection": true
+  },
+  "indexing.api.IndexingResult": {
+    "signature": "IndexingResult(num_added, num_updated, num_deleted, num_skipped)",
+    "description": "Return a detailed a breakdown of the result of the indexing operation.",
+    "returns": "IndexingResult",
+    "parameters": {
+      "num_added": "Num added (int).",
+      "num_updated": "Num updated (int).",
+      "num_deleted": "Num deleted (int).",
+      "num_skipped": "Num skipped (int)."
+    },
+    "resultType": "langchain_core.indexing.IndexingResult",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langchain_core.indexing.api import IndexingResult\nprint(getattr(IndexingResult, \"__doc__\", None) or \"IndexingResult\")",
+    "inspection": true
+  },
+  "indexing.api.aindex": {
+    "signature": "aindex(docs_source, record_manager, vector_store, batch_size=100, cleanup=None, source_id_key=None, cleanup_batch_size=1000, force_update=False, key_encoder='sha1', upsert_kwargs=None)",
+    "description": "Async index data from the loader into the vector store.",
+    "returns": "IndexingResult",
+    "parameters": {
+      "docs_source": "Data loader or iterable of documents to index.",
+      "record_manager": "Timestamped set to keep track of which documents were updated.",
+      "vector_store": "VectorStore or DocumentIndex to index the documents into.",
+      "batch_size": "Batch size to use when indexing.",
+      "cleanup": "How to handle clean up of documents.",
+      "source_id_key": "Optional key that helps identify the original source of the document.",
+      "cleanup_batch_size": "Batch size to use when cleaning up documents.",
+      "force_update": "Force update documents even if they are present in the record manager. Useful if you are re-indexing with updated embeddings.",
+      "key_encoder": "Hashing algorithm to use for hashing the document content and metadata. Options include \"blake2b\", \"sha256\", and \"sha512\".",
+      "upsert_kwargs": "Additional keyword arguments to pass to the add_documents method of the VectorStore or the upsert method of the DocumentIndex."
+    },
+    "resultType": "langchain_core.indexing.IndexingResult",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing.api import aindex\nprint(getattr(aindex, \"__doc__\", None) or \"aindex\")",
+    "inspection": true
+  },
+  "indexing.api.index": {
+    "signature": "index(docs_source, record_manager, vector_store, batch_size=100, cleanup=None, source_id_key=None, cleanup_batch_size=1000, force_update=False, key_encoder='sha1', upsert_kwargs=None)",
+    "description": "Index data from the loader into the vector store.",
+    "returns": "IndexingResult",
+    "parameters": {
+      "docs_source": "Data loader or iterable of documents to index.",
+      "record_manager": "Timestamped set to keep track of which documents were updated.",
+      "vector_store": "VectorStore or DocumentIndex to index the documents into.",
+      "batch_size": "Batch size to use when indexing.",
+      "cleanup": "How to handle clean up of documents.",
+      "source_id_key": "Optional key that helps identify the original source of the document.",
+      "cleanup_batch_size": "Batch size to use when cleaning up documents.",
+      "force_update": "Force update documents even if they are present in the record manager. Useful if you are re-indexing with updated embeddings.",
+      "key_encoder": "Hashing algorithm to use for hashing the document content and metadata. Options include \"blake2b\", \"sha256\", and \"sha512\".",
+      "upsert_kwargs": "Additional keyword arguments to pass to the add_documents method of the VectorStore or the upsert method of the DocumentIndex."
+    },
+    "resultType": "langchain_core.indexing.IndexingResult",
+    "note": "This preview reads the installed documentation without invoking index.",
+    "example": "from langchain_core.indexing.api import index\nprint(getattr(index, \"__doc__\", None) or \"index\")",
+    "inspection": true
+  },
+  "indexing.base.DeleteResponse": {
+    "signature": "DeleteResponse(num_deleted=..., succeeded=..., failed=..., num_failed=...)",
+    "description": "A generic response for delete operation.",
+    "returns": "DeleteResponse",
+    "parameters": {
+      "num_deleted": "Num deleted (int).",
+      "succeeded": "Succeeded (Sequence[str]).",
+      "failed": "Failed (Sequence[str]).",
+      "num_failed": "Num failed (int)."
+    },
+    "resultType": "langchain_core.indexing.DeleteResponse",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langchain_core.indexing.base import DeleteResponse\nprint(getattr(DeleteResponse, \"__doc__\", None) or \"DeleteResponse\")",
+    "inspection": true
+  },
+  "indexing.base.DocumentIndex": {
+    "signature": "DocumentIndex(*args, name=None, tags=None, metadata=None)",
+    "description": ".. beta:: Added in 0.2.29. The abstraction is subject to change.",
+    "returns": "DocumentIndex",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "name": "Name used to identify this object.",
+      "tags": "Labels attached to this run.",
+      "metadata": "Additional structured information."
+    },
+    "resultType": "langchain_core.indexing.DocumentIndex",
+    "note": "This preview reads the installed documentation without invoking DocumentIndex.",
+    "example": "from langchain_core.indexing.base import DocumentIndex\nprint(getattr(DocumentIndex, \"__doc__\", None) or \"DocumentIndex\")",
+    "inspection": true
+  },
+  "indexing.base.InMemoryRecordManager": {
+    "signature": "InMemoryRecordManager(namespace)",
+    "description": "An in-memory record manager for testing purposes.",
+    "returns": "InMemoryRecordManager",
+    "parameters": {
+      "namespace": "Namespace (str)."
+    },
+    "resultType": "langchain_core.indexing.InMemoryRecordManager",
+    "note": "This preview reads the installed documentation without invoking InMemoryRecordManager.",
+    "example": "from langchain_core.indexing.base import InMemoryRecordManager\nprint(getattr(InMemoryRecordManager, \"__doc__\", None) or \"InMemoryRecordManager\")",
+    "inspection": true
+  },
+  "indexing.base.RecordManager": {
+    "signature": "RecordManager(namespace)",
+    "description": "Abstract base class representing the interface for a record manager.",
+    "returns": "RecordManager",
+    "parameters": {
+      "namespace": "Namespace (str)."
+    },
+    "resultType": "langchain_core.indexing.RecordManager",
+    "note": "This preview reads the installed documentation without invoking RecordManager.",
+    "example": "from langchain_core.indexing.base import RecordManager\nprint(getattr(RecordManager, \"__doc__\", None) or \"RecordManager\")",
+    "inspection": true
+  },
+  "indexing.base.UpsertResponse": {
+    "signature": "UpsertResponse(succeeded, failed)",
+    "description": "A generic response for upsert operations.",
+    "returns": "UpsertResponse",
+    "parameters": {
+      "succeeded": "Succeeded (list[str]).",
+      "failed": "Failed (list[str])."
+    },
+    "resultType": "langchain_core.indexing.UpsertResponse",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langchain_core.indexing.base import UpsertResponse\nprint(getattr(UpsertResponse, \"__doc__\", None) or \"UpsertResponse\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex": {
+    "signature": "InMemoryDocumentIndex(*args, name=None, tags=None, metadata=None, store=..., top_k=4)",
+    "description": ".. beta:: Introduced in version 0.2.29. Underlying abstraction subject to change.",
+    "returns": "InMemoryDocumentIndex",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "name": "Name used to identify this object.",
+      "tags": "Labels attached to this run.",
+      "metadata": "Additional structured information.",
+      "store": "Store (dict[str, Document]).",
+      "top_k": "Top k (int)."
+    },
+    "resultType": "langchain_core.indexing.in_memory.InMemoryDocumentIndex",
+    "note": "This preview reads the installed documentation without invoking InMemoryDocumentIndex.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex, \"__doc__\", None) or \"InMemoryDocumentIndex\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.InputType": {
+    "signature": "InMemoryDocumentIndex.InputType",
+    "description": "Input type.",
+    "returns": "type[Input]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.InputType, \"__doc__\", None) or \"InMemoryDocumentIndex.InputType\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.OutputType": {
+    "signature": "InMemoryDocumentIndex.OutputType",
+    "description": "Output Type.",
+    "returns": "type[Output]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.OutputType, \"__doc__\", None) or \"InMemoryDocumentIndex.OutputType\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.abatch": {
+    "signature": "InMemoryDocumentIndex.abatch(inputs, config=None, return_exceptions=False, **kwargs)",
+    "description": "Default implementation runs ainvoke in parallel using asyncio.gather.",
+    "returns": "list[Output]",
+    "parameters": {
+      "inputs": "A list of inputs to the Runnable.",
+      "config": "A config to use when invoking the Runnable.",
+      "return_exceptions": "Whether to return exceptions instead of raising them.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.abatch, \"__doc__\", None) or \"InMemoryDocumentIndex.abatch\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.abatch_as_completed": {
+    "signature": "InMemoryDocumentIndex.abatch_as_completed(inputs, config=None, return_exceptions=False, **kwargs)",
+    "description": "Run ainvoke in parallel on a list of inputs.",
+    "returns": "AsyncIterator[tuple[int, Output | Exception]]",
+    "parameters": {
+      "inputs": "A list of inputs to the Runnable.",
+      "config": "A config to use when invoking the Runnable.",
+      "return_exceptions": "Whether to return exceptions instead of raising them.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.abatch_as_completed, \"__doc__\", None) or \"InMemoryDocumentIndex.abatch_as_completed\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.adelete": {
+    "signature": "InMemoryDocumentIndex.adelete(ids=None, **kwargs)",
+    "description": "Delete by IDs or other criteria. Async variant.",
+    "returns": "DeleteResponse",
+    "parameters": {
+      "ids": "List of IDs to delete.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.indexing.DeleteResponse",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.adelete, \"__doc__\", None) or \"InMemoryDocumentIndex.adelete\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.aget": {
+    "signature": "InMemoryDocumentIndex.aget(ids, **kwargs)",
+    "description": "Get documents by id.",
+    "returns": "list[Document]",
+    "parameters": {
+      "ids": "List of IDs to get.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.aget, \"__doc__\", None) or \"InMemoryDocumentIndex.aget\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.ainvoke": {
+    "signature": "InMemoryDocumentIndex.ainvoke(input, config=None, **kwargs)",
+    "description": "Asynchronously invoke the retriever to get relevant documents.",
+    "returns": "list[Document]",
+    "parameters": {
+      "input": "The query string.",
+      "config": "Configuration for the retriever.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.ainvoke, \"__doc__\", None) or \"InMemoryDocumentIndex.ainvoke\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.as_tool": {
+    "signature": "InMemoryDocumentIndex.as_tool(args_schema=None, name=None, description=None, arg_types=None)",
+    "description": ".. beta:: This API is in beta and may change in the future.",
+    "returns": "BaseTool",
+    "parameters": {
+      "args_schema": "The schema for the tool.",
+      "name": "The name of the tool.",
+      "description": "The description of the tool.",
+      "arg_types": "A dictionary of argument names to types."
+    },
+    "resultType": "langchain.tools.BaseTool",
+    "note": "This preview reads the installed documentation without invoking as_tool.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.as_tool, \"__doc__\", None) or \"InMemoryDocumentIndex.as_tool\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.assign": {
+    "signature": "InMemoryDocumentIndex.assign(**kwargs)",
+    "description": "Assigns new fields to the dict output of this Runnable.",
+    "returns": "RunnableSerializable[Any, Any]",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking assign.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.assign, \"__doc__\", None) or \"InMemoryDocumentIndex.assign\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.astream": {
+    "signature": "InMemoryDocumentIndex.astream(input, config=None, **kwargs)",
+    "description": "Default implementation of astream, which calls ainvoke.",
+    "returns": "AsyncIterator[Output]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.astream, \"__doc__\", None) or \"InMemoryDocumentIndex.astream\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.astream_events": {
+    "signature": "InMemoryDocumentIndex.astream_events(input, config=None, version='v2', include_names=None, include_types=None, include_tags=None, exclude_names=None, exclude_types=None, exclude_tags=None, **kwargs)",
+    "description": "Generate a stream of events.",
+    "returns": "AsyncIterator[StreamEvent] | Awaitable[Any]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "version": "The version of the schema to use. One of 'v1', 'v2', or 'v3'.",
+      "include_names": "Only include events from Runnable objects with matching names.",
+      "include_types": "Only include events from Runnable objects with matching types.",
+      "include_tags": "Only include events from Runnable objects with matching tags.",
+      "exclude_names": "Exclude events from Runnable objects with matching names.",
+      "exclude_types": "Exclude events from Runnable objects with matching types.",
+      "exclude_tags": "Exclude events from Runnable objects with matching tags.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking astream_events.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.astream_events, \"__doc__\", None) or \"InMemoryDocumentIndex.astream_events\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.astream_log": {
+    "signature": "InMemoryDocumentIndex.astream_log(input, config=None, diff=True, with_streamed_output_list=True, include_names=None, include_types=None, include_tags=None, exclude_names=None, exclude_types=None, exclude_tags=None, **kwargs)",
+    "description": "Stream all output from a Runnable, as reported to the callback system.",
+    "returns": "AsyncIterator[RunLogPatch] | AsyncIterator[RunLog]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "diff": "Whether to yield diffs between each step or the current state.",
+      "with_streamed_output_list": "Whether to yield the streamed_output list.",
+      "include_names": "Only include logs with these names.",
+      "include_types": "Only include logs with these types.",
+      "include_tags": "Only include logs with these tags.",
+      "exclude_names": "Exclude logs with these names.",
+      "exclude_types": "Exclude logs with these types.",
+      "exclude_tags": "Exclude logs with these tags.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.astream_log, \"__doc__\", None) or \"InMemoryDocumentIndex.astream_log\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.atransform": {
+    "signature": "InMemoryDocumentIndex.atransform(input, config=None, **kwargs)",
+    "description": "Transform inputs to outputs.",
+    "returns": "AsyncIterator[Output]",
+    "parameters": {
+      "input": "An async iterator of inputs to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.atransform, \"__doc__\", None) or \"InMemoryDocumentIndex.atransform\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.aupsert": {
+    "signature": "InMemoryDocumentIndex.aupsert(items, **kwargs)",
+    "description": "Add or update documents in the VectorStore. Async version of upsert.",
+    "returns": "UpsertResponse",
+    "parameters": {
+      "items": "Sequence of documents to add to the VectorStore.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.indexing.UpsertResponse",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.aupsert, \"__doc__\", None) or \"InMemoryDocumentIndex.aupsert\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.batch": {
+    "signature": "InMemoryDocumentIndex.batch(inputs, config=None, return_exceptions=False, **kwargs)",
+    "description": "Default implementation runs invoke in parallel using a thread pool executor.",
+    "returns": "list[Output]",
+    "parameters": {
+      "inputs": "A list of inputs to the Runnable.",
+      "config": "A config to use when invoking the Runnable. The config supports standard keys like 'tags', 'metadata' for tracing purposes, 'max_concurrency' for controlling how much work to do in parallel, and other keys.",
+      "return_exceptions": "Whether to return exceptions instead of raising them.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking batch.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.batch, \"__doc__\", None) or \"InMemoryDocumentIndex.batch\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.batch_as_completed": {
+    "signature": "InMemoryDocumentIndex.batch_as_completed(inputs, config=None, return_exceptions=False, **kwargs)",
+    "description": "Run invoke in parallel on a list of inputs.",
+    "returns": "Iterator[tuple[int, Output | Exception]]",
+    "parameters": {
+      "inputs": "A list of inputs to the Runnable.",
+      "config": "A config to use when invoking the Runnable.",
+      "return_exceptions": "Whether to return exceptions instead of raising them.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking batch_as_completed.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.batch_as_completed, \"__doc__\", None) or \"InMemoryDocumentIndex.batch_as_completed\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.bind": {
+    "signature": "InMemoryDocumentIndex.bind(**kwargs)",
+    "description": "Bind arguments to a Runnable, returning a new Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking bind.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.bind, \"__doc__\", None) or \"InMemoryDocumentIndex.bind\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.config_schema": {
+    "signature": "InMemoryDocumentIndex.config_schema(include=None)",
+    "description": "The type of config this Runnable accepts specified as a Pydantic model.",
+    "returns": "type[BaseModel]",
+    "parameters": {
+      "include": "A list of fields to include in the config schema."
+    },
+    "note": "This preview reads the installed documentation without invoking config_schema.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.config_schema, \"__doc__\", None) or \"InMemoryDocumentIndex.config_schema\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.config_specs": {
+    "signature": "InMemoryDocumentIndex.config_specs",
+    "description": "List configurable fields for this Runnable.",
+    "returns": "list[ConfigurableFieldSpec]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.config_specs, \"__doc__\", None) or \"InMemoryDocumentIndex.config_specs\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.configurable_alternatives": {
+    "signature": "InMemoryDocumentIndex.configurable_alternatives(which, default_key='default', prefix_keys=False, **kwargs)",
+    "description": "Configure alternatives for Runnable objects that can be set at runtime.",
+    "returns": "RunnableSerializable[Input, Output]",
+    "parameters": {
+      "which": "The ConfigurableField instance that will be used to select the alternative.",
+      "default_key": "The default key to use if no alternative is selected.",
+      "prefix_keys": "Whether to prefix the keys with the ConfigurableField id.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking configurable_alternatives.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.configurable_alternatives, \"__doc__\", None) or \"InMemoryDocumentIndex.configurable_alternatives\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.configurable_fields": {
+    "signature": "InMemoryDocumentIndex.configurable_fields(**kwargs)",
+    "description": "Configure particular Runnable fields at runtime.",
+    "returns": "RunnableSerializable[Input, Output]",
+    "parameters": {
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking configurable_fields.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.configurable_fields, \"__doc__\", None) or \"InMemoryDocumentIndex.configurable_fields\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.delete": {
+    "signature": "InMemoryDocumentIndex.delete(ids=None, **kwargs)",
+    "description": "Delete by IDs.",
+    "returns": "DeleteResponse",
+    "parameters": {
+      "ids": "List of IDs to delete.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.indexing.DeleteResponse",
+    "note": "This preview reads the installed documentation without invoking delete.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.delete, \"__doc__\", None) or \"InMemoryDocumentIndex.delete\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get": {
+    "signature": "InMemoryDocumentIndex.get(ids, **kwargs)",
+    "description": "Get documents by id.",
+    "returns": "list[Document]",
+    "parameters": {
+      "ids": "List of IDs to get.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking get.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get, \"__doc__\", None) or \"InMemoryDocumentIndex.get\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get_config_jsonschema": {
+    "signature": "InMemoryDocumentIndex.get_config_jsonschema(include=None)",
+    "description": "Get a JSON schema that represents the config of the Runnable.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "include": "A list of fields to include in the config schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_config_jsonschema.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get_config_jsonschema, \"__doc__\", None) or \"InMemoryDocumentIndex.get_config_jsonschema\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get_graph": {
+    "signature": "InMemoryDocumentIndex.get_graph(config=None)",
+    "description": "Return a graph representation of this Runnable.",
+    "returns": "Graph",
+    "parameters": {
+      "config": "Execution settings such as callbacks, tags and concurrency."
+    },
+    "resultType": "langchain_core.runnables.graph.Graph",
+    "note": "This preview reads the installed documentation without invoking get_graph.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get_graph, \"__doc__\", None) or \"InMemoryDocumentIndex.get_graph\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get_input_jsonschema": {
+    "signature": "InMemoryDocumentIndex.get_input_jsonschema(config=None)",
+    "description": "Get a JSON schema that represents the input to the Runnable.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "config": "A config to use when generating the schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_input_jsonschema.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get_input_jsonschema, \"__doc__\", None) or \"InMemoryDocumentIndex.get_input_jsonschema\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get_input_schema": {
+    "signature": "InMemoryDocumentIndex.get_input_schema(config=None)",
+    "description": "Get a Pydantic model that can be used to validate input to the Runnable.",
+    "returns": "TypeBaseModel",
+    "parameters": {
+      "config": "A config to use when generating the schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_input_schema.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get_input_schema, \"__doc__\", None) or \"InMemoryDocumentIndex.get_input_schema\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get_lc_namespace": {
+    "signature": "InMemoryDocumentIndex.get_lc_namespace()",
+    "description": "Get the namespace of the LangChain object.",
+    "returns": "list[str]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking get_lc_namespace.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get_lc_namespace, \"__doc__\", None) or \"InMemoryDocumentIndex.get_lc_namespace\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get_name": {
+    "signature": "InMemoryDocumentIndex.get_name(suffix=None, name=None)",
+    "description": "Get the name of the Runnable.",
+    "returns": "str",
+    "parameters": {
+      "suffix": "An optional suffix to append to the name.",
+      "name": "An optional name to use instead of the Runnable's name."
+    },
+    "note": "This preview reads the installed documentation without invoking get_name.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get_name, \"__doc__\", None) or \"InMemoryDocumentIndex.get_name\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get_output_jsonschema": {
+    "signature": "InMemoryDocumentIndex.get_output_jsonschema(config=None)",
+    "description": "Get a JSON schema that represents the output of the Runnable.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "config": "A config to use when generating the schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_output_jsonschema.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get_output_jsonschema, \"__doc__\", None) or \"InMemoryDocumentIndex.get_output_jsonschema\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get_output_schema": {
+    "signature": "InMemoryDocumentIndex.get_output_schema(config=None)",
+    "description": "Get a Pydantic model that can be used to validate output to the Runnable.",
+    "returns": "TypeBaseModel",
+    "parameters": {
+      "config": "A config to use when generating the schema."
+    },
+    "note": "This preview reads the installed documentation without invoking get_output_schema.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get_output_schema, \"__doc__\", None) or \"InMemoryDocumentIndex.get_output_schema\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.get_prompts": {
+    "signature": "InMemoryDocumentIndex.get_prompts(config=None)",
+    "description": "Return a list of prompts used by this Runnable.",
+    "returns": "list[BasePromptTemplate[Any]]",
+    "parameters": {
+      "config": "Execution settings such as callbacks, tags and concurrency."
+    },
+    "note": "This preview reads the installed documentation without invoking get_prompts.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.get_prompts, \"__doc__\", None) or \"InMemoryDocumentIndex.get_prompts\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.input_schema": {
+    "signature": "InMemoryDocumentIndex.input_schema",
+    "description": "The type of input this Runnable accepts specified as a Pydantic model.",
+    "returns": "TypeBaseModel",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.input_schema, \"__doc__\", None) or \"InMemoryDocumentIndex.input_schema\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.invoke": {
+    "signature": "InMemoryDocumentIndex.invoke(input, config=None, **kwargs)",
+    "description": "Invoke the retriever to get relevant documents.",
+    "returns": "list[Document]",
+    "parameters": {
+      "input": "The query string.",
+      "config": "Configuration for the retriever.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking invoke.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.invoke, \"__doc__\", None) or \"InMemoryDocumentIndex.invoke\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.is_lc_serializable": {
+    "signature": "InMemoryDocumentIndex.is_lc_serializable()",
+    "description": "Is this class serializable?",
+    "returns": "bool",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking is_lc_serializable.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.is_lc_serializable, \"__doc__\", None) or \"InMemoryDocumentIndex.is_lc_serializable\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.lc_attributes": {
+    "signature": "InMemoryDocumentIndex.lc_attributes",
+    "description": "List of attribute names that should be included in the serialized kwargs.",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.lc_attributes, \"__doc__\", None) or \"InMemoryDocumentIndex.lc_attributes\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.lc_id": {
+    "signature": "InMemoryDocumentIndex.lc_id()",
+    "description": "Return a unique identifier for this class for serialization purposes.",
+    "returns": "list[str]",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking lc_id.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.lc_id, \"__doc__\", None) or \"InMemoryDocumentIndex.lc_id\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.lc_secrets": {
+    "signature": "InMemoryDocumentIndex.lc_secrets",
+    "description": "A map of constructor argument names to secret ids.",
+    "returns": "dict[str, str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.lc_secrets, \"__doc__\", None) or \"InMemoryDocumentIndex.lc_secrets\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.map": {
+    "signature": "InMemoryDocumentIndex.map()",
+    "description": "Return a new Runnable that maps a list of inputs to a list of outputs.",
+    "returns": "Runnable[Sequence[Input], list[Output]]",
+    "parameters": {},
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking map.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.map, \"__doc__\", None) or \"InMemoryDocumentIndex.map\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.model_post_init": {
+    "signature": "InMemoryDocumentIndex.model_post_init(context)",
+    "description": "This function is meant to behave like a BaseModel method to initialize private attributes.",
+    "returns": "None",
+    "parameters": {
+      "context": "The context."
+    },
+    "note": "This preview reads the installed documentation without invoking model_post_init.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.model_post_init, \"__doc__\", None) or \"InMemoryDocumentIndex.model_post_init\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.output_schema": {
+    "signature": "InMemoryDocumentIndex.output_schema",
+    "description": "Output schema.",
+    "returns": "TypeBaseModel",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.output_schema, \"__doc__\", None) or \"InMemoryDocumentIndex.output_schema\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.pick": {
+    "signature": "InMemoryDocumentIndex.pick(keys)",
+    "description": "Pick keys from the output dict of this Runnable.",
+    "returns": "RunnableSerializable[Any, Any]",
+    "parameters": {
+      "keys": "A key or list of keys to pick from the output dict."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking pick.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.pick, \"__doc__\", None) or \"InMemoryDocumentIndex.pick\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.pipe": {
+    "signature": "InMemoryDocumentIndex.pipe(*others, name=None)",
+    "description": "Pipe Runnable objects.",
+    "returns": "RunnableSerializable[Input, Other]",
+    "parameters": {
+      "others": "Others (Runnable[Any, Other] | Callable[[Any], Other]).",
+      "name": "An optional name for the resulting RunnableSequence."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking pipe.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.pipe, \"__doc__\", None) or \"InMemoryDocumentIndex.pipe\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.stream": {
+    "signature": "InMemoryDocumentIndex.stream(input, config=None, **kwargs)",
+    "description": "Default implementation of stream, which calls invoke.",
+    "returns": "Iterator[Output]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking stream.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.stream, \"__doc__\", None) or \"InMemoryDocumentIndex.stream\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.stream_events": {
+    "signature": "InMemoryDocumentIndex.stream_events(input, config=None, version='v2', include_names=None, include_types=None, include_tags=None, exclude_names=None, exclude_types=None, exclude_tags=None, **kwargs)",
+    "description": "Generate a stream of events synchronously.",
+    "returns": "Iterator[StreamEvent] | Iterator[Any]",
+    "parameters": {
+      "input": "The input to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "version": "The version of the schema to use. 'v3' requires a subclass that implements the v3 streaming protocol. 'v1' and 'v2' are not supported on the sync path.",
+      "include_names": "Only include events from Runnable objects with matching names.",
+      "include_types": "Only include events from Runnable objects with matching types.",
+      "include_tags": "Only include events from Runnable objects with matching tags.",
+      "exclude_names": "Exclude events from Runnable objects with matching names.",
+      "exclude_types": "Exclude events from Runnable objects with matching types.",
+      "exclude_tags": "Exclude events from Runnable objects with matching tags.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking stream_events.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.stream_events, \"__doc__\", None) or \"InMemoryDocumentIndex.stream_events\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.to_json": {
+    "signature": "InMemoryDocumentIndex.to_json()",
+    "description": "Serialize the Runnable to JSON.",
+    "returns": "SerializedConstructor | SerializedNotImplemented",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking to_json.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.to_json, \"__doc__\", None) or \"InMemoryDocumentIndex.to_json\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.to_json_not_implemented": {
+    "signature": "InMemoryDocumentIndex.to_json_not_implemented()",
+    "description": "Serialize a \"not implemented\" object.",
+    "returns": "SerializedNotImplemented",
+    "parameters": {},
+    "resultType": "langchain_core.load.serializable.SerializedNotImplemented",
+    "note": "This preview reads the installed documentation without invoking to_json_not_implemented.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.to_json_not_implemented, \"__doc__\", None) or \"InMemoryDocumentIndex.to_json_not_implemented\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.transform": {
+    "signature": "InMemoryDocumentIndex.transform(input, config=None, **kwargs)",
+    "description": "Transform inputs to outputs.",
+    "returns": "Iterator[Output]",
+    "parameters": {
+      "input": "An iterator of inputs to the Runnable.",
+      "config": "The config to use for the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "note": "This preview reads the installed documentation without invoking transform.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.transform, \"__doc__\", None) or \"InMemoryDocumentIndex.transform\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.upsert": {
+    "signature": "InMemoryDocumentIndex.upsert(items, **kwargs)",
+    "description": "Upsert documents into the index.",
+    "returns": "UpsertResponse",
+    "parameters": {
+      "items": "Sequence of documents to add to the index.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.indexing.UpsertResponse",
+    "note": "This preview reads the installed documentation without invoking upsert.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.upsert, \"__doc__\", None) or \"InMemoryDocumentIndex.upsert\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.with_alisteners": {
+    "signature": "InMemoryDocumentIndex.with_alisteners(on_start=None, on_end=None, on_error=None)",
+    "description": "Bind async lifecycle listeners to a Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "on_start": "Called asynchronously before the Runnable starts running, with the Run object.",
+      "on_end": "Called asynchronously after the Runnable finishes running, with the Run object.",
+      "on_error": "Called asynchronously if the Runnable throws an error, with the Run object."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_alisteners.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.with_alisteners, \"__doc__\", None) or \"InMemoryDocumentIndex.with_alisteners\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.with_config": {
+    "signature": "InMemoryDocumentIndex.with_config(config=None, **kwargs)",
+    "description": "Bind config to a Runnable, returning a new Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "config": "The config to bind to the Runnable.",
+      "kwargs": "Additional keyword arguments forwarded to the implementation."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_config.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.with_config, \"__doc__\", None) or \"InMemoryDocumentIndex.with_config\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.with_fallbacks": {
+    "signature": "InMemoryDocumentIndex.with_fallbacks(fallbacks, exceptions_to_handle=..., exception_key=None)",
+    "description": "Add fallbacks to a Runnable, returning a new Runnable.",
+    "returns": "RunnableWithFallbacksT[Input, Output]",
+    "parameters": {
+      "fallbacks": "A sequence of runnables to try if the original Runnable fails.",
+      "exceptions_to_handle": "A tuple of exception types to handle.",
+      "exception_key": "If string is specified then handled exceptions will be passed to fallbacks as part of the input under the specified key."
+    },
+    "note": "This preview reads the installed documentation without invoking with_fallbacks.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.with_fallbacks, \"__doc__\", None) or \"InMemoryDocumentIndex.with_fallbacks\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.with_listeners": {
+    "signature": "InMemoryDocumentIndex.with_listeners(on_start=None, on_end=None, on_error=None)",
+    "description": "Bind lifecycle listeners to a Runnable, returning a new Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "on_start": "Called before the Runnable starts running, with the Run object.",
+      "on_end": "Called after the Runnable finishes running, with the Run object.",
+      "on_error": "Called if the Runnable throws an error, with the Run object."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_listeners.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.with_listeners, \"__doc__\", None) or \"InMemoryDocumentIndex.with_listeners\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.with_retry": {
+    "signature": "InMemoryDocumentIndex.with_retry(retry_if_exception_type=..., wait_exponential_jitter=True, exponential_jitter_params=None, stop_after_attempt=3)",
+    "description": "Create a new Runnable that retries the original Runnable on exceptions.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "retry_if_exception_type": "A tuple of exception types to retry on, or a callable that receives the raised exception and returns whether to retry it.",
+      "wait_exponential_jitter": "Whether to add jitter to the wait time between retries.",
+      "exponential_jitter_params": "Parameters for tenacity.wait_exponential_jitter. Namely: initial, max, exp_base, and jitter (all float values).",
+      "stop_after_attempt": "The maximum number of attempts to make before giving up."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_retry.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.with_retry, \"__doc__\", None) or \"InMemoryDocumentIndex.with_retry\")",
+    "inspection": true
+  },
+  "indexing.in_memory.InMemoryDocumentIndex.with_types": {
+    "signature": "InMemoryDocumentIndex.with_types(input_type=None, output_type=None)",
+    "description": "Bind input and output types to a Runnable, returning a new Runnable.",
+    "returns": "Runnable[Input, Output]",
+    "parameters": {
+      "input_type": "The input type to bind to the Runnable.",
+      "output_type": "The output type to bind to the Runnable."
+    },
+    "resultType": "langchain_core.runnables.Runnable",
+    "note": "This preview reads the installed documentation without invoking with_types.",
+    "example": "from langchain_core.indexing.in_memory import InMemoryDocumentIndex\nprint(getattr(InMemoryDocumentIndex.with_types, \"__doc__\", None) or \"InMemoryDocumentIndex.with_types\")",
+    "inspection": true
+  },
+  "indexing.index": {
+    "signature": "index(docs_source, record_manager, vector_store, batch_size=100, cleanup=None, source_id_key=None, cleanup_batch_size=1000, force_update=False, key_encoder='sha1', upsert_kwargs=None)",
+    "description": "Index data from the loader into the vector store.",
+    "returns": "IndexingResult",
+    "parameters": {
+      "docs_source": "Data loader or iterable of documents to index.",
+      "record_manager": "Timestamped set to keep track of which documents were updated.",
+      "vector_store": "VectorStore or DocumentIndex to index the documents into.",
+      "batch_size": "Batch size to use when indexing.",
+      "cleanup": "How to handle clean up of documents.",
+      "source_id_key": "Optional key that helps identify the original source of the document.",
+      "cleanup_batch_size": "Batch size to use when cleaning up documents.",
+      "force_update": "Force update documents even if they are present in the record manager. Useful if you are re-indexing with updated embeddings.",
+      "key_encoder": "Hashing algorithm to use for hashing the document content and metadata. Options include \"blake2b\", \"sha256\", and \"sha512\".",
+      "upsert_kwargs": "Additional keyword arguments to pass to the add_documents method of the VectorStore or the upsert method of the DocumentIndex."
+    },
+    "resultType": "langchain_core.indexing.IndexingResult",
+    "note": "This preview reads the installed documentation without invoking index.",
+    "example": "from langchain_core.indexing import index\nprint(getattr(index, \"__doc__\", None) or \"index\")",
+    "inspection": true
+  }
+}

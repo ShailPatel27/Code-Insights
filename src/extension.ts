@@ -77,15 +77,7 @@ export function activate(context: vscode.ExtensionContext) {
       await panel.open(key);
     }
   });
-  register('compare', async (key) => {
-    key ??= current() ?? (await library.pick());
-    if (key) {
-      const other = await library.pick(key);
-      if (other) {
-        await panel.open(key, 'compare', other);
-      }
-    }
-  });
+  register('compare', (key) => open(key, 'compare'));
   register('favorite', async (key) => {
     key ??= current() ?? (await library.pick());
     if (key) {

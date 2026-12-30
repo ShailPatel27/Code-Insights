@@ -1,0 +1,123 @@
+{
+  "defaultdict.get": {
+    "signature": "defaultdict.get(key, default=None)",
+    "description": "Looks up a key with a fallback.",
+    "returns": "value or default",
+    "note": "This operation bypasses default_factory. A missing key is left absent. An existing None value is returned as is.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nprint(d.get(\"missing\", 0), \"missing\" in d)",
+    "output": "0 False",
+    "parameters": {
+      "key": "Hashable lookup key. A missing key leaves the dictionary unchanged.",
+      "default": "Result for a missing key. Omit it to return None."
+    }
+  },
+  "defaultdict.setdefault": {
+    "signature": "defaultdict.setdefault(key, default=None)",
+    "description": "Returns a value and inserts the default if the key is absent.",
+    "returns": "value",
+    "note": "This operation bypasses default_factory. Unlike get this can change the dictionary.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nprint(d.setdefault(\"new\", 3), dict(d))",
+    "output": "3 {'x': 2, 'new': 3}",
+    "parameters": {
+      "key": "Key to look up or create if absent.",
+      "default": "Value to insert and return when the key is missing. Defaults to None."
+    }
+  },
+  "defaultdict.update": {
+    "signature": "defaultdict.update(other=(), **kwargs)",
+    "description": "Merges values into the original mapping.",
+    "returns": "None",
+    "note": "Matching keys are overwritten. Nested dictionaries are replaced as whole values.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nd.update(z=4)\nprint(dict(d))",
+    "output": "{'x': 2, 'z': 4}",
+    "mutates": true,
+    "parameters": {
+      "other": "Mapping or iterable of key/value pairs whose entries overwrite matching keys.",
+      "kwargs": "Named entries to add. A repeated key replaces the earlier value."
+    }
+  },
+  "defaultdict.items": {
+    "signature": "defaultdict.items()",
+    "description": "Creates a live view of key and value pairs.",
+    "returns": "dict_items",
+    "note": "Changing dictionary size during iteration can raise RuntimeError.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nprint(list(d.items()))",
+    "output": "[('x', 2)]",
+    "parameters": {},
+    "resultType": "dict_items"
+  },
+  "defaultdict.keys": {
+    "signature": "defaultdict.keys()",
+    "description": "Creates a live view of keys.",
+    "returns": "dict_keys",
+    "note": "Changes to the mapping are reflected in the view.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nprint(list(d.keys()))",
+    "output": "['x']",
+    "parameters": {},
+    "resultType": "dict_keys"
+  },
+  "defaultdict.values": {
+    "signature": "defaultdict.values()",
+    "description": "Creates a live view of values.",
+    "returns": "dict_values",
+    "note": "Repeated values are preserved.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nprint(list(d.values()))",
+    "output": "[2]",
+    "parameters": {}
+  },
+  "defaultdict.pop": {
+    "signature": "defaultdict.pop(key, default=...)",
+    "description": "Removes a key and returns its old value.",
+    "returns": "value or default",
+    "note": "This operation bypasses default_factory. Missing keys raise KeyError unless a default is supplied.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nprint(d.pop(\"x\"), dict(d))",
+    "output": "2 {}",
+    "parameters": {
+      "key": "Key of the entry to remove and return the value from.",
+      "default": "Fallback if the key is absent. Omit it to raise KeyError instead."
+    }
+  },
+  "defaultdict.clear": {
+    "signature": "defaultdict.clear()",
+    "description": "Removes every entry from a dictionary in place.",
+    "returns": "None",
+    "note": "Other references to the same dictionary see the empty mapping.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nd.clear()\nprint(dict(d))",
+    "output": "{}",
+    "mutates": true,
+    "parameters": {}
+  },
+  "defaultdict.copy": {
+    "signature": "defaultdict.copy()",
+    "description": "Creates a shallow copy of the defaultdict.",
+    "returns": "defaultdict",
+    "note": "The copy keeps the same default factory and shares nested values.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nother = d.copy()\nother[\"x\"] = 9\nprint(d[\"x\"], other[\"x\"])",
+    "output": "2 9",
+    "resultType": "collections.defaultdict",
+    "parameters": {}
+  },
+  "defaultdict.fromkeys": {
+    "signature": "defaultdict.fromkeys(iterable, value=None)",
+    "description": "Builds a defaultdict with one shared initial value for all keys.",
+    "returns": "defaultdict",
+    "note": "The new mapping has no default factory. Each key refers to the same value.",
+    "example": "from collections import defaultdict\nprint(dict(defaultdict.fromkeys([\"a\", \"b\"], 0)))",
+    "output": "{'a': 0, 'b': 0}",
+    "resultType": "collections.defaultdict",
+    "parameters": {
+      "iterable": "Keys of the new dictionary. Duplicates collapse into one entry.",
+      "value": "Object shared by every key. Use a comprehension for separate mutable values."
+    }
+  },
+  "defaultdict.popitem": {
+    "signature": "defaultdict.popitem()",
+    "description": "Removes and returns the most recently inserted key and value.",
+    "returns": "tuple",
+    "note": "An empty dictionary raises KeyError.",
+    "example": "from collections import defaultdict\nd = defaultdict(int, {\"x\": 2})\nprint(d.popitem(), dict(d))",
+    "output": "('x', 2) {}",
+    "resultType": "tuple",
+    "parameters": {}
+  }
+}

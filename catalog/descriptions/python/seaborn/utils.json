@@ -1,0 +1,267 @@
+{
+  "utils.ci_to_errsize": {
+    "signature": "utils.ci_to_errsize(cis, heights)",
+    "description": "Convert intervals to error arguments relative to plot heights.",
+    "returns": "Array of shape (2, n)",
+    "parameters": {
+      "cis": "sequence of confidence interval limits",
+      "heights": "sequence of plot heights"
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.ci_to_errsize(np.array([[1, 3], [3, 5]]), np.array([2, 4])))"
+  },
+  "utils.axlabel": {
+    "signature": "utils.axlabel(xlabel, ylabel, **kwargs)",
+    "description": "Grab current axis and label it.",
+    "returns": "None",
+    "parameters": {
+      "xlabel": "Label names for the x and y variables.",
+      "ylabel": "Label names for the x and y variables.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.axlabel(\"Trial\", \"Score\"))"
+  },
+  "utils.remove_na": {
+    "signature": "utils.remove_na(vector)",
+    "description": "Helper method for removing null values from data vectors.",
+    "returns": "Same type as the input vector",
+    "parameters": {
+      "vector": "Must implement boolean masking with [] subscript syntax."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.remove_na(np.array([2, np.nan, 4])))"
+  },
+  "utils.get_color_cycle": {
+    "signature": "utils.get_color_cycle()",
+    "description": "Return the list of colors in the current matplotlib color cycle",
+    "returns": "List of colors",
+    "parameters": {},
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.get_color_cycle())"
+  },
+  "utils.despine": {
+    "signature": "utils.despine(fig=None, ax=None, top=True, right=True, left=False, bottom=False, offset=None, trim=False)",
+    "description": "Remove the top and right spines from plot(s).",
+    "returns": "None",
+    "parameters": {
+      "fig": "Figure to despine all axes of, defaults to the current figure.",
+      "ax": "Specific axes object to despine. Ignored if fig is provided.",
+      "top": "If True, remove that spine.",
+      "right": "If True, remove that spine.",
+      "left": "If True, remove that spine.",
+      "bottom": "If True, remove that spine.",
+      "offset": "Absolute distance, in points, spines should be moved away from the axes (negative values move spines inward).",
+      "trim": "If True, limit spines to the smallest and largest major tick on each non-despined axis."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.utils.despine(ax=ax))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.utils.despine(ax=ax))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "utils.move_legend": {
+    "signature": "utils.move_legend(obj, loc, **kwargs)",
+    "description": "Recreate a plot's legend at a new location.",
+    "returns": "None",
+    "parameters": {
+      "obj": "This argument can be either a seaborn or matplotlib object:",
+      "loc": "Location argument, as in matplotlib.axes.Axes.legend.",
+      "kwargs": "Additional keyword arguments passed to the underlying operation."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.utils.move_legend(ax, \"upper left\"))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.utils.move_legend(ax, \"upper left\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "utils.ci": {
+    "signature": "utils.ci(a, which=95, axis=None)",
+    "description": "Return a percentile range from an array of values.",
+    "returns": "Pair of percentile bounds",
+    "parameters": {
+      "a": "func:pointplot will",
+      "which": "Percentage of the distribution to include in the interval.",
+      "axis": "The axis on which to apply the formatting."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.ci([2, 5, 3, 6, 4, 8]))",
+    "playground": {
+      "template": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.ci({{scores}}))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "utils.get_dataset_names": {
+    "signature": "utils.get_dataset_names()",
+    "description": "Report available example datasets, useful for reporting issues.",
+    "returns": "list of dataset names",
+    "parameters": {},
+    "note": "This operation can access the network. The example only inspects its documentation.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.utils.get_dataset_names) or inspect.signature(sns.utils.get_dataset_names))",
+    "inspection": true
+  },
+  "utils.get_data_home": {
+    "signature": "utils.get_data_home(data_home=None)",
+    "description": "Return a path to the cache directory for example datasets.",
+    "returns": "str",
+    "parameters": {
+      "data_home": "The directory in which to cache data; see get_data_home."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.get_data_home(\".\"))"
+  },
+  "utils.load_dataset": {
+    "signature": "utils.load_dataset(name, cache=True, data_home=None, **kws)",
+    "description": "Load an example dataset from the online repository (requires internet).",
+    "returns": "pandas.DataFrame",
+    "parameters": {
+      "name": "Name of the dataset ({name}.csv on https://github.com/mwaskom/seaborn-data).",
+      "cache": "If True, try to load from the local cache first, and save to the cache if a download is required.",
+      "data_home": "The directory in which to cache data; see get_data_home.",
+      "kws": "Additional keyword arguments are passed to passed through to pandas.read_csv."
+    },
+    "note": "This operation can access the network. The example only inspects its documentation.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.utils.load_dataset) or inspect.signature(sns.utils.load_dataset))",
+    "inspection": true
+  },
+  "utils.axis_ticklabels_overlap": {
+    "signature": "utils.axis_ticklabels_overlap(labels)",
+    "description": "Return a boolean for whether the list of ticklabels have overlaps.",
+    "returns": "overlap : boolean True if any of the labels overlap.",
+    "parameters": {
+      "labels": "list of matplotlib ticklabels"
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.axis_ticklabels_overlap(plt.gca().get_xticklabels()))"
+  },
+  "utils.axes_ticklabels_overlap": {
+    "signature": "utils.axes_ticklabels_overlap(ax)",
+    "description": "Return booleans for whether the x and y ticklabels on an Axes overlap.",
+    "returns": "Pair of booleans",
+    "parameters": {
+      "ax": "matplotlib Axes"
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.axes_ticklabels_overlap(plt.gca()))"
+  },
+  "utils.locator_to_legend_entries": {
+    "signature": "utils.locator_to_legend_entries(locator, limits, dtype)",
+    "description": "Return levels and formatted levels for brief numeric legends.",
+    "returns": "Tick levels and formatted labels",
+    "parameters": {
+      "locator": "Pre-configured matplotlib locator; other parameters will not be used.",
+      "limits": "Lower and upper bounds for tick selection.",
+      "dtype": "Data type of the levels used for the legend."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.locator_to_legend_entries(plt.MaxNLocator(4), (0, 8), float))"
+  },
+  "utils.relative_luminance": {
+    "signature": "utils.relative_luminance(color)",
+    "description": "Calculate the relative luminance of a color according to W3C standards",
+    "returns": "luminance : float(s) between 0 and 1",
+    "parameters": {
+      "color": "Hex code, rgb-tuple, or html color name."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.relative_luminance(\"coral\"))",
+    "playground": {
+      "template": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.relative_luminance({{color}}))",
+      "inputs": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "select",
+          "default": "coral",
+          "options": [
+            "coral",
+            "teal",
+            "navy"
+          ]
+        }
+      ]
+    }
+  },
+  "utils.to_utf8": {
+    "signature": "utils.to_utf8(obj)",
+    "description": "Return a string representing a Python object.",
+    "returns": "s : str UTF-8-decoded string representation of obj",
+    "parameters": {
+      "obj": "Any Python object"
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport numpy as np\nimport matplotlib.pyplot as plt\nprint(sns.utils.to_utf8(b\"hello\"))"
+  },
+  "utils.adjust_legend_subtitles": {
+    "signature": "utils.adjust_legend_subtitles(legend)",
+    "description": "Make invisible-handle \"subtitles\" entries look more like titles.",
+    "returns": "None",
+    "parameters": {
+      "legend": "How to draw the legend."
+    },
+    "note": "Use the same data and plotting context when comparing figures.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.utils.adjust_legend_subtitles(ax.legend_))",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nax = sns.scatterplot(data=df, x=\"x\", y=\"y\", hue=\"group\")\nprint(sns.utils.adjust_legend_subtitles(ax.legend_))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  }
+}

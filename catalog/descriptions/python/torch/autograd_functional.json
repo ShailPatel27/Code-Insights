@@ -1,0 +1,122 @@
+{
+  "autograd.functional.hessian": {
+    "signature": "autograd.functional.hessian(func, inputs, create_graph=False, strict=False, vectorize=False, outer_jacobian_strategy='reverse-mode')",
+    "description": "Compute the Hessian of a given scalar function.",
+    "parameters": {
+      "func": "a Python function that takes Tensor inputs and returns a Tensor with a single element.",
+      "inputs": "inputs to the function func.",
+      "create_graph": "If True, the Hessian will be computed in a differentiable manner. Note that when strict is False, the result can not require gradients or be disconnected from the inputs. Defaults to False.",
+      "strict": "If True, an error will be raised when we detect that there exists an input such that all the outputs are independent of it.",
+      "vectorize": "This feature is experimental.",
+      "outer_jacobian_strategy": "The Hessian is computed by computing the Jacobian of a Jacobian."
+    },
+    "returns": "Hessian (Tensor or a tuple of tuple of Tensors): if there is a single input,",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(torch.autograd.functional.hessian(lambda a: a.square().sum(), x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.autograd.functional.hessian(lambda a: a.square().sum(), x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "autograd.functional.hvp": {
+    "signature": "autograd.functional.hvp(func, inputs, v=None, create_graph=False, strict=False)",
+    "description": "Compute the dot product between the scalar function's Hessian and a vector v at a specified point.",
+    "parameters": {
+      "func": "a Python function that takes Tensor inputs and returns a Tensor with a single element.",
+      "inputs": "inputs to the function func.",
+      "v": "The vector for which the Hessian vector product is computed.",
+      "create_graph": "If True, both the output and result will be computed in a differentiable way. Note that when strict is False, the result can not require gradients or be disconnected from the inputs. Defaults to False.",
+      "strict": "If True, an error will be raised when we detect that there exists an input such that all the outputs are independent of it."
+    },
+    "returns": "output (tuple): tuple with:",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.autograd.functional\n    print(inspect.getdoc(torch.autograd.functional.hvp) or \"autograd.functional.hvp(func, inputs, v=None, create_graph=False, strict=False)\\nCompute the dot product between the scalar function's Hessian and a vector v at a specified point.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.autograd.functional.hvp.html#torch.autograd.functional.hvp\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.autograd.functional.hvp.html#torch.autograd.functional.hvp')",
+    "inspection": true
+  },
+  "autograd.functional.jacobian": {
+    "signature": "autograd.functional.jacobian(func, inputs, create_graph=False, strict=False, vectorize=False, strategy='reverse-mode')",
+    "description": "Compute the Jacobian of a given function.",
+    "parameters": {
+      "func": "a Python function that takes Tensor inputs and returns a tuple of Tensors or a Tensor.",
+      "inputs": "inputs to the function func.",
+      "create_graph": "If True, the Jacobian will be computed in a differentiable manner. Note that when strict is False, the result can not require gradients or be disconnected from the inputs. Defaults to False.",
+      "strict": "If True, an error will be raised when we detect that there exists an input such that all the outputs are independent of it.",
+      "vectorize": "This feature is experimental.",
+      "strategy": "Set to \"forward-mode\" or \"reverse-mode\" to determine whether the Jacobian will be computed with forward or reverse mode AD."
+    },
+    "returns": "Jacobian (Tensor or nested tuple of Tensors): if there is a single",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import torch\nx = torch.tensor([1., 2., 3.])\nprint(torch.autograd.functional.jacobian(lambda a: a.square().sum(), x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.autograd.functional.jacobian(lambda a: a.square().sum(), x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        }
+      ]
+    }
+  },
+  "autograd.functional.jvp": {
+    "signature": "autograd.functional.jvp(func, inputs, v=None, create_graph=False, strict=False)",
+    "description": "Compute the dot product between the Jacobian of the given function at the point given by the inputs and a vector v.",
+    "parameters": {
+      "func": "a Python function that takes Tensor inputs and returns a tuple of Tensors or a Tensor.",
+      "inputs": "inputs to the function func.",
+      "v": "The vector for which the Jacobian vector product is computed.",
+      "create_graph": "If True, both the output and result will be computed in a differentiable way. Note that when strict is False, the result can not require gradients or be disconnected from the inputs. Defaults to False.",
+      "strict": "If True, an error will be raised when we detect that there exists an input such that all the outputs are independent of it."
+    },
+    "returns": "output (tuple): tuple with:",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.autograd.functional\n    print(inspect.getdoc(torch.autograd.functional.jvp) or 'autograd.functional.jvp(func, inputs, v=None, create_graph=False, strict=False)\\nCompute the dot product between the Jacobian of the given function at the point given by the inputs and a vector v.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.autograd.functional.jvp.html#torch.autograd.functional.jvp')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.autograd.functional.jvp.html#torch.autograd.functional.jvp')",
+    "inspection": true
+  },
+  "autograd.functional.vhp": {
+    "signature": "autograd.functional.vhp(func, inputs, v=None, create_graph=False, strict=False)",
+    "description": "Compute the dot product between vector v and Hessian of a given scalar function at a specified point.",
+    "parameters": {
+      "func": "a Python function that takes Tensor inputs and returns a Tensor with a single element.",
+      "inputs": "inputs to the function func.",
+      "v": "The vector for which the vector Hessian product is computed.",
+      "create_graph": "If True, both the output and result will be computed in a differentiable way. Note that when strict is False, the result can not require gradients or be disconnected from the inputs. Defaults to False.",
+      "strict": "If True, an error will be raised when we detect that there exists an input such that all the outputs are independent of it."
+    },
+    "returns": "output (tuple): tuple with:",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.autograd.functional\n    print(inspect.getdoc(torch.autograd.functional.vhp) or 'autograd.functional.vhp(func, inputs, v=None, create_graph=False, strict=False)\\nCompute the dot product between vector v and Hessian of a given scalar function at a specified point.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.autograd.functional.vhp.html#torch.autograd.functional.vhp')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.autograd.functional.vhp.html#torch.autograd.functional.vhp')",
+    "inspection": true
+  },
+  "autograd.functional.vjp": {
+    "signature": "autograd.functional.vjp(func, inputs, v=None, create_graph=False, strict=False)",
+    "description": "Compute the dot product between a vector v and the Jacobian of the given function at the point given by the inputs.",
+    "parameters": {
+      "func": "a Python function that takes Tensor inputs and returns a tuple of Tensors or a Tensor.",
+      "inputs": "inputs to the function func.",
+      "v": "The vector for which the vector Jacobian product is computed.",
+      "create_graph": "If True, both the output and result will be computed in a differentiable way. Note that when strict is False, the result can not require gradients or be disconnected from the inputs. Defaults to False.",
+      "strict": "If True, an error will be raised when we detect that there exists an input such that all the outputs are independent of it."
+    },
+    "returns": "output (tuple): tuple with:",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.autograd.functional\n    print(inspect.getdoc(torch.autograd.functional.vjp) or 'autograd.functional.vjp(func, inputs, v=None, create_graph=False, strict=False)\\nCompute the dot product between a vector v and the Jacobian of the given function at the point given by the inputs.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.autograd.functional.vjp.html#torch.autograd.functional.vjp')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.autograd.functional.vjp.html#torch.autograd.functional.vjp')",
+    "inspection": true
+  }
+}

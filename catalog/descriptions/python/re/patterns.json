@@ -10,6 +10,17 @@
     "parameters": {
       "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
       "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "playground": {
+      "template": "import re\nrx = re.compile(r\"\\d+\")\nprint(rx.findall({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "a12 b7"
+        }
+      ]
     }
   },
   "search": {
@@ -23,19 +34,43 @@
       "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
       "string": "Text or bytes to search. Its type must match the pattern.",
       "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "resultType": "re.Match",
+    "playground": {
+      "template": "import re\nm = re.search(r\"\\d+\", {{text}})\nprint(m.group() if m else \"missing\")",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "item 42"
+        }
+      ]
     }
   },
   "match": {
     "signature": "match(pattern, string, flags=0)",
     "description": "Tests for a match starting at the beginning of a string.",
     "returns": "Match or None",
-    "note": "A successful match may cover only a prefix.",
+    "note": "Checks only the beginning of the input. Python 3.15 also calls this prefixmatch.",
     "example": "import re\nprint(re.match(r\"\\d+\", \"id 42\") is None)",
     "output": "True",
     "parameters": {
       "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
       "string": "Text or bytes to search. Its type must match the pattern.",
       "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "resultType": "re.Match",
+    "playground": {
+      "template": "import re\nprint(re.match(r\"\\d+\", {{text}}) is None)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "id 42"
+        }
+      ]
     }
   },
   "fullmatch": {
@@ -49,6 +84,18 @@
       "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
       "string": "Text or bytes to search. Its type must match the pattern.",
       "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "resultType": "re.Match",
+    "playground": {
+      "template": "import re\nprint(bool(re.fullmatch(r\"[A-Z]{2}\\d{2}\", {{text}})))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "AB12"
+        }
+      ]
     }
   },
   "findall": {
@@ -63,6 +110,17 @@
       "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
       "string": "Text or bytes to search. Its type must match the pattern.",
       "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "playground": {
+      "template": "import re\nprint(re.findall(r\"(\\w+)=(\\d+)\", {{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "a=2 b=5"
+        }
+      ]
     }
   },
   "finditer": {
@@ -76,10 +134,22 @@
       "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
       "string": "Text or bytes to search. Its type must match the pattern.",
       "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "resultType": "#matches",
+    "playground": {
+      "template": "import re\nprint([m.span() for m in re.finditer(r\"\\d+\", {{text}})])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "a1 b23"
+        }
+      ]
     }
   },
   "split": {
-    "signature": "split(pattern, string, maxsplit=0, flags=0)",
+    "signature": "split(pattern, string, *, maxsplit=0, flags=0)",
     "description": "Splits text at matches of a regular expression.",
     "returns": "list",
     "note": "Capturing groups include the separators in the output.",
@@ -91,10 +161,21 @@
       "string": "Text or bytes to search. Its type must match the pattern.",
       "maxsplit": "Maximum number of splits. Zero permits all splits.",
       "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "playground": {
+      "template": "import re\nprint(re.split(r\"[,;]\\s*\", {{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "red, blue;green"
+        }
+      ]
     }
   },
   "sub": {
-    "signature": "sub(pattern, repl, string, count=0, flags=0)",
+    "signature": "sub(pattern, repl, string, *, count=0, flags=0)",
     "description": "Replaces matching substrings with text or a callable’s result.",
     "returns": "str or bytes",
     "note": "The default count of zero replaces every occurrence.",
@@ -106,10 +187,21 @@
       "string": "Text or bytes to search. Its type must match the pattern.",
       "count": "Maximum replacements, with zero for all matches.",
       "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "playground": {
+      "template": "import re\nprint(re.sub(r\"\\s+\", \" \", {{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "two   words"
+        }
+      ]
     }
   },
   "subn": {
-    "signature": "subn(pattern, repl, string, count=0, flags=0)",
+    "signature": "subn(pattern, repl, string, *, count=0, flags=0)",
     "description": "Returns the replaced text together with the substitution count.",
     "returns": "tuple",
     "note": "The second value is zero when there are no matches.",
@@ -122,6 +214,17 @@
       "string": "Text or bytes to search. Its type must match the pattern.",
       "count": "Maximum number of substitutions. Zero replaces all matches.",
       "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "playground": {
+      "template": "import re\nprint(re.subn(r\"\\d\", \"#\", {{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "a2b3"
+        }
+      ]
     }
   },
   "escape": {
@@ -133,10 +236,21 @@
     "output": "a\\+b",
     "parameters": {
       "pattern": "Literal text whose special regex characters need escaping."
+    },
+    "playground": {
+      "template": "import re\nprint(re.escape({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "a+b"
+        }
+      ]
     }
   },
   "Pattern.findall": {
-    "signature": "Pattern.findall(string[, pos[, endpos]])",
+    "signature": "Pattern.findall(string, pos=0, endpos=...)",
     "description": "Collects matches of a compiled pattern inside a region.",
     "returns": "list",
     "note": "The start and end positions can limit scanning without slicing the text.",
@@ -147,10 +261,21 @@
       "string": "Text or bytes to search. Its type must match the pattern.",
       "pos": "Position in the string where the search begins.",
       "endpos": "Exclusive upper bound on the search region."
+    },
+    "playground": {
+      "template": "import re\nrx = re.compile(r\"\\d+\")\nprint(rx.findall({{text}}, 2))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "a1b22"
+        }
+      ]
     }
   },
   "Pattern.search": {
-    "signature": "Pattern.search(string[, pos[, endpos]])",
+    "signature": "Pattern.search(string, pos=0, endpos=...)",
     "description": "Searches with a previously compiled pattern.",
     "returns": "Match or None",
     "note": "A start position can skip earlier occurrences.",
@@ -160,6 +285,61 @@
       "string": "Text or bytes to search. Its type must match the pattern.",
       "pos": "Position in the string where the search begins.",
       "endpos": "Exclusive upper bound on the search region."
+    },
+    "resultType": "re.Match",
+    "playground": {
+      "template": "import re\nrx = re.compile(r\"\\d\")\nm = rx.search({{text}}, 2)\nprint(m.start() if m else None)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "a1b2"
+        }
+      ]
+    }
+  },
+  "prefixmatch": {
+    "signature": "prefixmatch(pattern, string, flags=0)",
+    "description": "Checks for a match at the start of the input.",
+    "returns": "Match or None",
+    "note": "Python 3.15+. Use search to look anywhere in the string.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    import re\n    print(bool(re.prefixmatch(r\"A\\d+\", \"A12 B34\")))\nelse:\n    print(\"Requires Python 3.15 or later.\")",
+    "parameters": {
+      "pattern": "Regular expression to compile or match. Use a raw string for backslash escapes.",
+      "string": "Text or bytes to search. Its type must match the pattern.",
+      "flags": "Matching options such as re.IGNORECASE for case-insensitive searches."
+    },
+    "resultType": "re.Match",
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 15):\n    import re\n    print(bool(re.prefixmatch(r\"A\\d+\", {{text}})))\nelse:\n    print(\"Requires Python 3.15 or later.\")",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "A12 B34"
+        }
+      ]
+    }
+  },
+  "purge": {
+    "signature": "purge()",
+    "description": "Clears the regular expression compilation cache.",
+    "returns": "None",
+    "note": "Existing compiled patterns continue to work. Normal applications rarely need to clear this cache.",
+    "example": "import re\np = re.compile(\"A\")\nre.purge()\nprint(p.findall(\"A12 B34\"))",
+    "parameters": {},
+    "playground": {
+      "template": "import re\np = re.compile(\"A\")\nre.purge()\nprint(p.findall({{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Input text",
+          "type": "string",
+          "default": "A12 B34"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,658 @@
+{
+  "optim.ASGD": {
+    "signature": "optim.ASGD(params, lr=0.01, lambd=0.0001, alpha=0.75, t0=1000000.0, weight_decay=0, foreach=None, maximize=False, differentiable=False, capturable=False)",
+    "description": "Implements Averaged Stochastic Gradient Descent.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "lambd": "Lambd argument for ASGD.",
+      "alpha": "Alpha argument for ASGD.",
+      "t0": "T0 argument for ASGD.",
+      "weight_decay": "Weight decay argument for ASGD.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "maximize": "Maximize argument for ASGD.",
+      "differentiable": "Differentiable argument for ASGD.",
+      "capturable": "Capturable argument for ASGD."
+    },
+    "returns": "optim.ASGD",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.ASGD",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.ASGD([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.ASGD([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.Adadelta": {
+    "signature": "optim.Adadelta(params, lr=1.0, rho=0.9, eps=1e-06, weight_decay=0, foreach=None, *, capturable=False, maximize=False, differentiable=False)",
+    "description": "Implements Adadelta algorithm.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "rho": "Rho argument for Adadelta.",
+      "eps": "Small numerical stability term.",
+      "weight_decay": "Weight decay argument for Adadelta.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "capturable": "Capturable argument for Adadelta.",
+      "maximize": "Maximize argument for Adadelta.",
+      "differentiable": "Differentiable argument for Adadelta."
+    },
+    "returns": "optim.Adadelta",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.Adadelta",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adadelta([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adadelta([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.Adafactor": {
+    "signature": "optim.Adafactor(params, lr=0.01, beta2_decay=-0.8, eps=..., d=1.0, weight_decay=0.0, *, foreach=None, maximize=False)",
+    "description": "Implements Adafactor algorithm.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "beta2_decay": "Beta2 decay argument for Adafactor.",
+      "eps": "Small numerical stability term.",
+      "d": "D argument for Adafactor.",
+      "weight_decay": "Weight decay argument for Adafactor.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "maximize": "Maximize argument for Adafactor."
+    },
+    "returns": "optim.Adafactor",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.Adafactor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adafactor([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adafactor([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.Adagrad": {
+    "signature": "optim.Adagrad(params, lr=0.01, lr_decay=0, weight_decay=0, initial_accumulator_value=0, eps=1e-10, foreach=None, *, maximize=False, differentiable=False, fused=None)",
+    "description": "Implements Adagrad algorithm.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "lr_decay": "Lr decay argument for Adagrad.",
+      "weight_decay": "Weight decay argument for Adagrad.",
+      "initial_accumulator_value": "Initial accumulator value argument for Adagrad.",
+      "eps": "Small numerical stability term.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "maximize": "Maximize argument for Adagrad.",
+      "differentiable": "Differentiable argument for Adagrad.",
+      "fused": "Fused argument for Adagrad."
+    },
+    "returns": "optim.Adagrad",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.Adagrad",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adagrad([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adagrad([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.Adam": {
+    "signature": "optim.Adam(params, lr=0.001, betas=..., eps=1e-08, weight_decay=0, amsgrad=False, *, foreach=None, maximize=False, capturable=False, differentiable=False, fused=None, decoupled_weight_decay=False)",
+    "description": "Implements Adam algorithm.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "betas": "Betas argument for Adam.",
+      "eps": "Small numerical stability term.",
+      "weight_decay": "Weight decay argument for Adam.",
+      "amsgrad": "Amsgrad argument for Adam.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "maximize": "Maximize argument for Adam.",
+      "capturable": "Capturable argument for Adam.",
+      "differentiable": "Differentiable argument for Adam.",
+      "fused": "Fused argument for Adam.",
+      "decoupled_weight_decay": "Decoupled weight decay argument for Adam."
+    },
+    "returns": "optim.Adam",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.Adam",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adam([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adam([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.AdamW": {
+    "signature": "optim.AdamW(params, lr=0.001, betas=..., eps=1e-08, weight_decay=0.01, amsgrad=False, *, maximize=False, foreach=None, capturable=False, differentiable=False, fused=None)",
+    "description": "Implements AdamW algorithm, where weight decay does not accumulate in the momentum nor variance.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "betas": "Betas argument for AdamW.",
+      "eps": "Small numerical stability term.",
+      "weight_decay": "Weight decay argument for AdamW.",
+      "amsgrad": "Amsgrad argument for AdamW.",
+      "maximize": "Maximize argument for AdamW.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "capturable": "Capturable argument for AdamW.",
+      "differentiable": "Differentiable argument for AdamW.",
+      "fused": "Fused argument for AdamW."
+    },
+    "returns": "optim.AdamW",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.adam.Adam",
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.AdamW",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.AdamW([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.AdamW([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.Adamax": {
+    "signature": "optim.Adamax(params, lr=0.002, betas=..., eps=1e-08, weight_decay=0, foreach=None, *, maximize=False, differentiable=False, capturable=False)",
+    "description": "Implements Adamax algorithm (a variant of Adam based on infinity norm).",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "betas": "Betas argument for Adamax.",
+      "eps": "Small numerical stability term.",
+      "weight_decay": "Weight decay argument for Adamax.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "maximize": "Maximize argument for Adamax.",
+      "differentiable": "Differentiable argument for Adamax.",
+      "capturable": "Capturable argument for Adamax."
+    },
+    "returns": "optim.Adamax",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.Adamax",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adamax([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.Adamax([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.LBFGS": {
+    "signature": "optim.LBFGS(params, lr=1, max_iter=20, max_eval=None, tolerance_grad=1e-07, tolerance_change=1e-09, history_size=100, line_search_fn=None, *, maximize=False)",
+    "description": "Implements L-BFGS algorithm.",
+    "parameters": {
+      "params": "iterable of parameters to optimize. Parameters must be real.",
+      "lr": "learning rate (default: 1)",
+      "max_iter": "maximal number of iterations per optimization step (default: 20)",
+      "max_eval": "maximal number of function evaluations per optimization step (default: max_iter * 1.25).",
+      "tolerance_grad": "termination tolerance on first order optimality (default: 1e-7).",
+      "tolerance_change": "termination tolerance on function value/parameter changes (default: 1e-9).",
+      "history_size": "update history size (default: 100).",
+      "line_search_fn": "either 'strong_wolfe' or None (default: None).",
+      "maximize": "maximize the objective with respect to the params, instead of minimizing (default: False)"
+    },
+    "returns": "optim.LBFGS",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.LBFGS",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.LBFGS([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.LBFGS([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.Muon": {
+    "signature": "optim.Muon(params, lr=0.001, weight_decay=0.1, momentum=0.95, nesterov=True, ns_coefficients=..., eps=1e-07, ns_steps=5, adjust_lr_fn=None)",
+    "description": "Implements Muon algorithm.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "learning rate (default: 1e-3).",
+      "weight_decay": "weight decay (L2 penalty). (default: 0.1)",
+      "momentum": "momentum factor (default: 0.95)",
+      "nesterov": "enables Nesterov momentum. Only applicable when momentum is non-zero",
+      "ns_coefficients": "coefficients \\(a,b,c\\) for the Newton–Schulz orthogonalization polynomial (default: (3.4445, -4.775, 2.0315))",
+      "eps": "term added to the denominator for numerical stability. (default: 1e-07)",
+      "ns_steps": "number of Newton–Schulz iteration steps. (default: 5)",
+      "adjust_lr_fn": "function to adjust learning rate. One of \"original\", \"match_rms_adamw\", and \"spectral_unclamped\". If not specified, we will default to use \"original\". (default: None)"
+    },
+    "returns": "optim.Muon",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.Muon",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.Muon([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.Muon([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.NAdam": {
+    "signature": "optim.NAdam(params, lr=0.002, betas=..., eps=1e-08, weight_decay=0, momentum_decay=0.004, decoupled_weight_decay=False, *, foreach=None, maximize=False, capturable=False, differentiable=False)",
+    "description": "Implements NAdam algorithm.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "betas": "Betas argument for NAdam.",
+      "eps": "Small numerical stability term.",
+      "weight_decay": "Weight decay argument for NAdam.",
+      "momentum_decay": "Momentum decay argument for NAdam.",
+      "decoupled_weight_decay": "Decoupled weight decay argument for NAdam.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "maximize": "Maximize argument for NAdam.",
+      "capturable": "Capturable argument for NAdam.",
+      "differentiable": "Differentiable argument for NAdam."
+    },
+    "returns": "optim.NAdam",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.NAdam",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.NAdam([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.NAdam([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.Optimizer": {
+    "signature": "optim.Optimizer(params, defaults)",
+    "description": "Base class for all optimizers.",
+    "parameters": {
+      "params": "an iterable of torch.Tensor s or dict s. Specifies what Tensors should be optimized.",
+      "defaults": "(dict): a dict containing default values of optimization options (used when a parameter group doesn't specify them)."
+    },
+    "returns": "optim.Optimizer",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "resultType": "torch.optim.Optimizer",
+    "example": "import inspect\ntry:\n    import torch.optim\n    print(inspect.getdoc(torch.optim.Optimizer) or 'optim.Optimizer(params, defaults)\\nBase class for all optimizers.\\nhttps://docs.pytorch.org/docs/2.16/optim.html#torch.optim.Optimizer')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/optim.html#torch.optim.Optimizer')",
+    "inspection": true
+  },
+  "optim.RAdam": {
+    "signature": "optim.RAdam(params, lr=0.001, betas=..., eps=1e-08, weight_decay=0, decoupled_weight_decay=False, *, foreach=None, maximize=False, capturable=False, differentiable=False)",
+    "description": "Implements RAdam algorithm.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "betas": "Betas argument for RAdam.",
+      "eps": "Small numerical stability term.",
+      "weight_decay": "Weight decay argument for RAdam.",
+      "decoupled_weight_decay": "Decoupled weight decay argument for RAdam.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "maximize": "Maximize argument for RAdam.",
+      "capturable": "Capturable argument for RAdam.",
+      "differentiable": "Differentiable argument for RAdam."
+    },
+    "returns": "optim.RAdam",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.RAdam",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.RAdam([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.RAdam([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.RMSprop": {
+    "signature": "optim.RMSprop(params, lr=0.01, alpha=0.99, eps=1e-08, weight_decay=0, momentum=0, centered=False, capturable=False, foreach=None, maximize=False, differentiable=False)",
+    "description": "Implements RMSprop algorithm.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups. When using named_parameters, all parameters in all groups should be named",
+      "lr": "learning rate (default: 1e-2)",
+      "alpha": "smoothing constant in [0, 1] (default: 0.99)",
+      "eps": "term added to the denominator to improve numerical stability (default: 1e-8)",
+      "weight_decay": "weight decay (L2 penalty) (default: 0)",
+      "momentum": "momentum factor (default: 0)",
+      "centered": "if True, compute the centered RMSProp, the gradient is normalized by an estimation of its variance",
+      "capturable": "whether this instance is safe to capture in a graph, whether for CUDA graphs or for torch.compile support.",
+      "foreach": "whether foreach implementation of optimizer is used.",
+      "maximize": "maximize the objective with respect to the params, instead of minimizing (default: False)",
+      "differentiable": "whether autograd should occur through the optimizer step in training."
+    },
+    "returns": "optim.RMSprop",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.RMSprop",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.RMSprop([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.RMSprop([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.Rprop": {
+    "signature": "optim.Rprop(params, lr=0.01, etas=..., step_sizes=..., *, capturable=False, foreach=None, maximize=False, differentiable=False)",
+    "description": "Implements the resilient backpropagation algorithm.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups. When using named_parameters, all parameters in all groups should be named",
+      "lr": "learning rate (default: 1e-2)",
+      "etas": "pair of (etaminus, etaplus), that are multiplicative increase and decrease factors (default: (0.5, 1.2))",
+      "step_sizes": "a pair of minimal and maximal allowed step sizes with 0 <= min <= max (default: (1e-6, 50))",
+      "capturable": "whether this instance is safe to capture in a graph, whether for CUDA graphs or for torch.compile support.",
+      "foreach": "whether foreach implementation of optimizer is used.",
+      "maximize": "maximize the objective with respect to the params, instead of minimizing (default: False)",
+      "differentiable": "whether autograd should occur through the optimizer step in training."
+    },
+    "returns": "optim.Rprop",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.Rprop",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.Rprop([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.Rprop([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.SGD": {
+    "signature": "optim.SGD(params, lr=0.001, momentum=0, dampening=0, weight_decay=0, nesterov=False, *, maximize=False, foreach=None, differentiable=False, fused=None)",
+    "description": "Implements stochastic gradient descent (optionally with momentum).",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "momentum": "Momentum argument for SGD.",
+      "dampening": "Dampening argument for SGD.",
+      "weight_decay": "Weight decay argument for SGD.",
+      "nesterov": "Nesterov argument for SGD.",
+      "maximize": "Maximize argument for SGD.",
+      "foreach": "Use grouped tensor operations when supported.",
+      "differentiable": "Differentiable argument for SGD.",
+      "fused": "Fused argument for SGD."
+    },
+    "returns": "optim.SGD",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.SGD",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nw = torch.nn.Parameter(x)\nopt = torch.optim.SGD([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nw = torch.nn.Parameter(x)\nopt = torch.optim.SGD([w], lr=0.01)\nprint(opt.param_groups[0][\"lr\"])",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "optim.SparseAdam": {
+    "signature": "optim.SparseAdam(params, lr=0.001, betas=..., eps=1e-08, maximize=False)",
+    "description": "SparseAdam implements a masked version of the Adam algorithm suitable for sparse gradients.",
+    "parameters": {
+      "params": "iterable of parameters or named_parameters to optimize or iterable of dicts defining parameter groups.",
+      "lr": "Learning rate for parameter updates.",
+      "betas": "Betas argument for SparseAdam.",
+      "eps": "Small numerical stability term.",
+      "maximize": "Maximize argument for SparseAdam."
+    },
+    "returns": "optim.SparseAdam",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "bases": [
+      "torch.optim.optimizer.Optimizer"
+    ],
+    "resultType": "torch.optim.SparseAdam",
+    "example": "import inspect\ntry:\n    import torch.optim\n    print(inspect.getdoc(torch.optim.SparseAdam) or 'optim.SparseAdam(params, lr=0.001, betas=..., eps=1e-08, maximize=False)\\nSparseAdam implements a masked version of the Adam algorithm suitable for sparse gradients.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.optim.SparseAdam.html#torch.optim.SparseAdam')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.optim.SparseAdam.html#torch.optim.SparseAdam')",
+    "inspection": true
+  },
+  "optim.preserve_state_dtype_on_load": {
+    "signature": "optim.preserve_state_dtype_on_load(preserve_dtype=True)",
+    "description": "Control the dtype of state tensors loaded by torch.optim.Optimizer.load_state_dict within this context.",
+    "parameters": {
+      "preserve_dtype": "If True, preserve the dtype of saved state tensors versus casting to the parameter's dtype."
+    },
+    "returns": "collections.abc.Iterator[None]",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "example": "import inspect\ntry:\n    import torch.optim\n    print(inspect.getdoc(torch.optim.preserve_state_dtype_on_load) or 'optim.preserve_state_dtype_on_load(preserve_dtype=True)\\nControl the dtype of state tensors loaded by torch.optim.Optimizer.load_state_dict within this context.\\nhttps://docs.pytorch.org/docs/2.16/optim.html#torch.optim.preserve_state_dtype_on_load')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/optim.html#torch.optim.preserve_state_dtype_on_load')",
+    "inspection": true
+  },
+  "optim.swap_in_optimizer_params_and_state": {
+    "signature": "optim.swap_in_optimizer_params_and_state(optimizer, swapin_parameters, swapin_optim_state)",
+    "description": "Temporarily replace an optimizer's parameters and state with the supplied params and optim states, then restore them on exit.",
+    "parameters": {
+      "optimizer": "the live optimizer; its state must already be initialized.",
+      "swapin_parameters": "tensors to use as parameters during the context, provided in the same order as the existing input parameters to the optimizer (most commonly in model.named_parameters() order).",
+      "swapin_optim_state": "an optimizer.state_dict()-shaped dict ({\"state\": ..., \"param_groups\": ...}) holding the state to install."
+    },
+    "returns": "Depends on input",
+    "note": "Check parameter groups and learning rates before updating the model.",
+    "example": "import inspect\ntry:\n    import torch.optim\n    print(inspect.getdoc(torch.optim.swap_in_optimizer_params_and_state) or \"optim.swap_in_optimizer_params_and_state(optimizer, swapin_parameters, swapin_optim_state)\\nTemporarily replace an optimizer's parameters and state with the supplied params and optim states, then restore them on exit.\\nhttps://docs.pytorch.org/docs/2.16/optim.html#torch.optim.swap_in_optimizer_params_and_state\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/optim.html#torch.optim.swap_in_optimizer_params_and_state')",
+    "inspection": true
+  }
+}

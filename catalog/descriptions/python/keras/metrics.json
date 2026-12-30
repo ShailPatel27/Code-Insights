@@ -1,0 +1,3256 @@
+{
+  "metrics.AUC": {
+    "signature": "metrics.AUC(num_thresholds=200, curve='ROC', summation_method='interpolation', name=None, dtype=None, thresholds=None, multi_label=False, num_labels=None, label_weights=None, from_logits=False)",
+    "description": "Approximates the AUC (Area under the curve) of the ROC or PR curves.",
+    "returns": "metrics.AUC",
+    "parameters": {
+      "num_thresholds": "(Optional) The number of thresholds to use when discretizing the roc curve. Values must be > 1. Defaults to 200.",
+      "curve": "(Optional) Specifies the name of the curve to be computed, 'ROC' (default) or 'PR' for the Precision-Recall-curve.",
+      "summation_method": "(Optional) Specifies the Riemann summation method used.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "thresholds": "(Optional) A list of floating point values to use as the thresholds for discretizing the curve.",
+      "multi_label": "boolean indicating whether multilabel data should be treated as such, wherein AUC is computed separately for each label and then averaged across labels, or (when False) if the data should be flattened into a single label before AUC computation.",
+      "num_labels": "(Optional) The number of labels, used when multi_label is True. If num_labels is not specified, then state variables get created on the first call to update_state.",
+      "label_weights": "(Optional) list, array, or tensor of non-negative weights used to compute AUCs for multilabel data.",
+      "from_logits": "boolean indicating whether the predictions (y_pred in"
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.AUC",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.AUC()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.AUC()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Accuracy": {
+    "signature": "metrics.Accuracy(name='accuracy', dtype=None)",
+    "description": "Calculates how often predictions equal labels.",
+    "returns": "metrics.Accuracy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.Accuracy",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.Accuracy()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.Accuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.BinaryAccuracy": {
+    "signature": "metrics.BinaryAccuracy(name='binary_accuracy', dtype=None, threshold=0.5)",
+    "description": "Calculates how often predictions match binary labels.",
+    "returns": "metrics.BinaryAccuracy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "threshold": "(Optional) Float representing the threshold for deciding"
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.BinaryAccuracy",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.BinaryAccuracy()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.BinaryAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.BinaryCrossentropy": {
+    "signature": "metrics.BinaryCrossentropy(name='binary_crossentropy', dtype=None, from_logits=False, label_smoothing=0)",
+    "description": "Computes the crossentropy metric between the labels and predictions.",
+    "returns": "metrics.BinaryCrossentropy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "from_logits": "(Optional) Whether output is expected to be a logits tensor. By default, we consider that output encodes a probability distribution.",
+      "label_smoothing": "(Optional) Float in [0, 1]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.BinaryCrossentropy",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.BinaryCrossentropy()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.BinaryCrossentropy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.BinaryIoU": {
+    "signature": "metrics.BinaryIoU(target_class_ids=(0, 1), threshold=0.5, name=None, dtype=None)",
+    "description": "Computes the Intersection-Over-Union metric for class 0 and/or 1.",
+    "returns": "metrics.BinaryIoU",
+    "parameters": {
+      "target_class_ids": "A tuple or list of target class ids for which the metric is returned.",
+      "threshold": "A threshold that applies to the prediction logits to convert them to either predicted class 0 if the logit is below threshold or predicted class 1 if the logit is above threshold.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.BinaryIoU",
+    "bases": [
+      "keras.metrics.IoU",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.BinaryIoU()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.BinaryIoU()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.CategoricalAccuracy": {
+    "signature": "metrics.CategoricalAccuracy(name='categorical_accuracy', dtype=None)",
+    "description": "Calculates how often predictions match one-hot labels.",
+    "returns": "metrics.CategoricalAccuracy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.CategoricalAccuracy",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.CategoricalAccuracy()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.CategoricalAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.CategoricalCrossentropy": {
+    "signature": "metrics.CategoricalCrossentropy(name='categorical_crossentropy', dtype=None, from_logits=False, label_smoothing=0, axis=-1)",
+    "description": "Computes the crossentropy metric between the labels and predictions.",
+    "returns": "metrics.CategoricalCrossentropy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "from_logits": "(Optional) Whether output is expected to be a logits tensor. By default, we consider that output encodes a probability distribution.",
+      "label_smoothing": "(Optional) Float in [0, 1].",
+      "axis": "(Optional) Defaults to -1. The dimension along which entropy is computed."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.CategoricalCrossentropy",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.CategoricalCrossentropy()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.CategoricalCrossentropy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.CategoricalHinge": {
+    "signature": "metrics.CategoricalHinge(name='categorical_hinge', dtype=None)",
+    "description": "Computes the categorical hinge metric between y_true and y_pred.",
+    "returns": "metrics.CategoricalHinge",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.CategoricalHinge",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.CategoricalHinge()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.CategoricalHinge()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.ConcordanceCorrelation": {
+    "signature": "metrics.ConcordanceCorrelation(name='concordance_correlation', dtype=None, axis=-1)",
+    "description": "Calculates the Concordance Correlation Coefficient (CCC).",
+    "returns": "metrics.ConcordanceCorrelation",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "axis": "(Optional) integer or tuple of integers of the axis/axes along which to compute the metric. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.ConcordanceCorrelation",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.ConcordanceCorrelation()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.ConcordanceCorrelation()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.CosineSimilarity": {
+    "signature": "metrics.CosineSimilarity(name='cosine_similarity', dtype=None, axis=-1)",
+    "description": "Computes the cosine similarity between the labels and predictions.",
+    "returns": "metrics.CosineSimilarity",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "axis": "(Optional) Defaults to -1. The dimension along which the cosine similarity is computed."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.CosineSimilarity",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.CosineSimilarity()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.CosineSimilarity()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.F1Score": {
+    "signature": "metrics.F1Score(average=None, threshold=None, name='f1_score', dtype=None)",
+    "description": "Computes F-1 Score.",
+    "returns": "metrics.F1Score",
+    "parameters": {
+      "average": "Type of averaging to be performed on data.",
+      "threshold": "Elements of y_pred greater than threshold are converted to be 1, and the rest 0. If threshold is None, the argmax of y_pred is converted to 1, and the rest to 0.",
+      "name": "Optional. String name of the metric instance.",
+      "dtype": "Optional. Data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.F1Score",
+    "bases": [
+      "keras.metrics.FBetaScore",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.F1Score()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.F1Score()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.FBetaScore": {
+    "signature": "metrics.FBetaScore(average=None, beta=1.0, threshold=None, name='fbeta_score', dtype=None)",
+    "description": "Computes F-Beta score.",
+    "returns": "metrics.FBetaScore",
+    "parameters": {
+      "average": "Type of averaging to be performed across per-class results in the multi-class case.",
+      "beta": "Determines the weight of given to recall in the harmonic mean between precision and recall (see pseudocode equation above). Defaults to 1.",
+      "threshold": "Elements of y_pred greater than threshold are converted to be 1, and the rest 0. If threshold is None, the argmax of y_pred is converted to 1, and the rest to 0.",
+      "name": "Optional. String name of the metric instance.",
+      "dtype": "Optional. Data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.FBetaScore",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.FBetaScore(beta=1.0)(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.FBetaScore(beta=1.0)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.FalseNegatives": {
+    "signature": "metrics.FalseNegatives(thresholds=None, name=None, dtype=None)",
+    "description": "Calculates the number of false negatives.",
+    "returns": "metrics.FalseNegatives",
+    "parameters": {
+      "thresholds": "(Optional) Defaults to 0.5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.FalseNegatives",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.FalseNegatives()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.FalseNegatives()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.FalsePositives": {
+    "signature": "metrics.FalsePositives(thresholds=None, name=None, dtype=None)",
+    "description": "Calculates the number of false positives.",
+    "returns": "metrics.FalsePositives",
+    "parameters": {
+      "thresholds": "(Optional) Defaults to 0.5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.FalsePositives",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.FalsePositives()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.FalsePositives()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Hinge": {
+    "signature": "metrics.Hinge(name='hinge', dtype=None)",
+    "description": "Computes the hinge metric between y_true and y_pred.",
+    "returns": "metrics.Hinge",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.Hinge",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.Hinge()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.Hinge()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.IoU": {
+    "signature": "metrics.IoU(num_classes, target_class_ids, name=None, dtype=None, ignore_class=None, sparse_y_true=True, sparse_y_pred=True, axis=-1)",
+    "description": "Computes the Intersection-Over-Union metric for specific target classes.",
+    "returns": "metrics.IoU",
+    "parameters": {
+      "num_classes": "The possible number of labels the prediction task can have.",
+      "target_class_ids": "A tuple or list of target class ids for which the metric is returned. To compute IoU for a specific class, a list (or tuple) of a single id value should be provided.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "ignore_class": "Optional integer.",
+      "sparse_y_true": "Whether labels are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "sparse_y_pred": "Whether predictions are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "axis": "(Optional) -1 is the dimension containing the logits. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.IoU",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.IoU(2, [1])(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.IoU(2, [1])(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.KLDivergence": {
+    "signature": "metrics.KLDivergence(name='kl_divergence', dtype=None)",
+    "description": "Computes Kullback-Leibler divergence metric between y_true and y_pred.",
+    "returns": "metrics.KLDivergence",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.KLDivergence",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.KLDivergence()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.KLDivergence()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.LogCoshError": {
+    "signature": "metrics.LogCoshError(name='logcosh', dtype=None)",
+    "description": "Computes the logarithm of the hyperbolic cosine of the prediction error.",
+    "returns": "metrics.LogCoshError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.LogCoshError",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.LogCoshError()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.LogCoshError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Mean": {
+    "signature": "metrics.Mean(name='mean', dtype=None)",
+    "description": "Compute the (weighted) mean of the given values.",
+    "returns": "metrics.Mean",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.Mean",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.Mean()(p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.Mean()(p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanAbsoluteError": {
+    "signature": "metrics.MeanAbsoluteError(name='mean_absolute_error', dtype=None)",
+    "description": "Computes the mean absolute error between the labels and predictions.",
+    "returns": "metrics.MeanAbsoluteError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.MeanAbsoluteError",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanAbsoluteError()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanAbsoluteError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanAbsolutePercentageError": {
+    "signature": "metrics.MeanAbsolutePercentageError(name='mean_absolute_percentage_error', dtype=None)",
+    "description": "Computes mean absolute percentage error between y_true and y_pred.",
+    "returns": "metrics.MeanAbsolutePercentageError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.MeanAbsolutePercentageError",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanAbsolutePercentageError()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanAbsolutePercentageError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanIoU": {
+    "signature": "metrics.MeanIoU(num_classes, name=None, dtype=None, ignore_class=None, sparse_y_true=True, sparse_y_pred=True, axis=-1)",
+    "description": "Computes the mean Intersection-Over-Union metric.",
+    "returns": "metrics.MeanIoU",
+    "parameters": {
+      "num_classes": "The possible number of labels the prediction task can have. This value must be provided, since a confusion matrix of dimension = [num_classes, num_classes] will be allocated.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "ignore_class": "Optional integer.",
+      "sparse_y_true": "Whether labels are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "sparse_y_pred": "Whether predictions are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "axis": "(Optional) The dimension containing the logits. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.MeanIoU",
+    "bases": [
+      "keras.metrics.IoU",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanIoU(2)(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanIoU(2)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanMetricWrapper": {
+    "signature": "metrics.MeanMetricWrapper(fn, name=None, dtype=None, **kwargs)",
+    "description": "Wrap a stateless metric function with the Mean metric.",
+    "returns": "metrics.MeanMetricWrapper",
+    "parameters": {
+      "fn": "The metric function to wrap, with signature fn(y_true, y_pred, kwargs).",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "kwargs": "Keyword arguments to pass on to fn."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.MeanMetricWrapper",
+    "bases": [
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.MeanMetricWrapper) or 'metrics.MeanMetricWrapper(fn, name=None, dtype=None, **kwargs)\\nWrap a stateless metric function with the Mean metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanSquaredError": {
+    "signature": "metrics.MeanSquaredError(name='mean_squared_error', dtype=None)",
+    "description": "Computes the mean squared error between y_true and y_pred.",
+    "returns": "metrics.MeanSquaredError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.MeanSquaredError",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanSquaredError()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanSquaredError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.MeanSquaredLogarithmicError": {
+    "signature": "metrics.MeanSquaredLogarithmicError(name='mean_squared_logarithmic_error', dtype=None)",
+    "description": "Computes mean squared logarithmic error between y_true and y_pred.",
+    "returns": "metrics.MeanSquaredLogarithmicError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.MeanSquaredLogarithmicError",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanSquaredLogarithmicError()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.MeanSquaredLogarithmicError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Metric": {
+    "signature": "metrics.Metric(dtype=None, name=None)",
+    "description": "Encapsulates metric logic and state.",
+    "returns": "metrics.Metric",
+    "parameters": {
+      "dtype": "The dtype of the metric's computations.",
+      "name": "Optional name for the metric instance."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.Metric",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Metric) or 'metrics.Metric(dtype=None, name=None)\\nEncapsulates metric logic and state.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.OneHotIoU": {
+    "signature": "metrics.OneHotIoU(num_classes, target_class_ids, name=None, dtype=None, ignore_class=None, sparse_y_pred=False, axis=-1)",
+    "description": "Computes the Intersection-Over-Union metric for one-hot encoded labels.",
+    "returns": "metrics.OneHotIoU",
+    "parameters": {
+      "num_classes": "The possible number of labels the prediction task can have.",
+      "target_class_ids": "A tuple or list of target class ids for which the metric is returned. To compute IoU for a specific class, a list (or tuple) of a single id value should be provided.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "ignore_class": "Optional integer.",
+      "sparse_y_pred": "Whether predictions are encoded using integers or dense floating point vectors. If False, the argmax function is used to determine each sample's most likely associated label.",
+      "axis": "(Optional) The dimension containing the logits. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.OneHotIoU",
+    "bases": [
+      "keras.metrics.IoU",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.OneHotIoU(2, [1])(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.OneHotIoU(2, [1])(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.OneHotMeanIoU": {
+    "signature": "metrics.OneHotMeanIoU(num_classes, name=None, dtype=None, ignore_class=None, sparse_y_pred=False, axis=-1)",
+    "description": "Computes mean Intersection-Over-Union metric for one-hot encoded labels.",
+    "returns": "metrics.OneHotMeanIoU",
+    "parameters": {
+      "num_classes": "The possible number of labels the prediction task can have.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "ignore_class": "Optional integer.",
+      "sparse_y_pred": "Whether predictions are encoded using natural numbers or probability distribution vectors. If False, the argmax function will be used to determine each sample's most likely associated label.",
+      "axis": "(Optional) The dimension containing the logits. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.OneHotMeanIoU",
+    "bases": [
+      "keras.metrics.MeanIoU",
+      "keras.metrics.IoU",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.OneHotMeanIoU(2)(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.OneHotMeanIoU(2)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.PearsonCorrelation": {
+    "signature": "metrics.PearsonCorrelation(name='pearson_correlation', dtype=None, axis=-1)",
+    "description": "Calculates the Pearson Correlation Coefficient (PCC).",
+    "returns": "metrics.PearsonCorrelation",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "axis": "(Optional) integer or tuple of integers of the axis/axes along which to compute the metric. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.PearsonCorrelation",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.PearsonCorrelation()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.PearsonCorrelation()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Poisson": {
+    "signature": "metrics.Poisson(name='poisson', dtype=None)",
+    "description": "Computes the Poisson metric between y_true and y_pred.",
+    "returns": "metrics.Poisson",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.Poisson",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.Poisson()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.Poisson()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Precision": {
+    "signature": "metrics.Precision(thresholds=None, top_k=None, class_id=None, name=None, dtype=None)",
+    "description": "Computes the precision of the predictions with respect to the labels.",
+    "returns": "metrics.Precision",
+    "parameters": {
+      "thresholds": "(Optional) A float value, or a Python list/tuple of float threshold values in [0, 1].",
+      "top_k": "(Optional) Unset by default. An int value specifying the top-k predictions to consider when calculating precision.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.Precision",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.Precision()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.Precision()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.PrecisionAtRecall": {
+    "signature": "metrics.PrecisionAtRecall(recall, num_thresholds=200, class_id=None, name=None, dtype=None)",
+    "description": "Computes best precision where recall is >= specified value.",
+    "returns": "metrics.PrecisionAtRecall",
+    "parameters": {
+      "recall": "A scalar value in range [0, 1].",
+      "num_thresholds": "(Optional) Defaults to 200. The number of thresholds to use for matching the given recall.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.PrecisionAtRecall",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.PrecisionAtRecall(0.5)(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.PrecisionAtRecall(0.5)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.R2Score": {
+    "signature": "metrics.R2Score(class_aggregation='uniform_average', num_regressors=0, name='r2_score', dtype=None)",
+    "description": "Computes R2 score.",
+    "returns": "metrics.R2Score",
+    "parameters": {
+      "class_aggregation": "Specifies how to aggregate scores corresponding to different output classes (or target dimensions), i.e.",
+      "num_regressors": "Number of independent regressors used (\"Adjusted R2\" score). 0 is the standard R2 score. Defaults to 0.",
+      "name": "Optional. string name of the metric instance.",
+      "dtype": "Optional. data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.R2Score",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.R2Score()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.R2Score()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Recall": {
+    "signature": "metrics.Recall(thresholds=None, top_k=None, class_id=None, name=None, dtype=None)",
+    "description": "Computes the recall of the predictions with respect to the labels.",
+    "returns": "metrics.Recall",
+    "parameters": {
+      "thresholds": "(Optional) A float value, or a Python list/tuple of float threshold values in [0, 1].",
+      "top_k": "(Optional) Unset by default. An int value specifying the top-k predictions to consider when calculating recall.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.Recall",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.Recall()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.Recall()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.RecallAtPrecision": {
+    "signature": "metrics.RecallAtPrecision(precision, num_thresholds=200, class_id=None, name=None, dtype=None)",
+    "description": "Computes best recall where precision is >= specified value.",
+    "returns": "metrics.RecallAtPrecision",
+    "parameters": {
+      "precision": "A scalar value in range [0, 1].",
+      "num_thresholds": "(Optional) Defaults to 200. The number of thresholds to use for matching the given precision.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.RecallAtPrecision",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.RecallAtPrecision(0.5)(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.RecallAtPrecision(0.5)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.RootMeanSquaredError": {
+    "signature": "metrics.RootMeanSquaredError(name='root_mean_squared_error', dtype=None)",
+    "description": "Computes root mean squared error metric between y_true and y_pred.",
+    "returns": "metrics.RootMeanSquaredError",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.RootMeanSquaredError",
+    "bases": [
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.RootMeanSquaredError()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.RootMeanSquaredError()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SensitivityAtSpecificity": {
+    "signature": "metrics.SensitivityAtSpecificity(specificity, num_thresholds=200, class_id=None, name=None, dtype=None)",
+    "description": "Computes best sensitivity where specificity is >= specified value.",
+    "returns": "metrics.SensitivityAtSpecificity",
+    "parameters": {
+      "specificity": "A scalar value in range [0, 1].",
+      "num_thresholds": "(Optional) Defaults to 200. The number of thresholds to use for matching the given specificity.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.SensitivityAtSpecificity",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.SensitivityAtSpecificity(0.5)(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.SensitivityAtSpecificity(0.5)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SparseCategoricalAccuracy": {
+    "signature": "metrics.SparseCategoricalAccuracy(name='sparse_categorical_accuracy', dtype=None)",
+    "description": "Calculates how often predictions match integer labels.",
+    "returns": "metrics.SparseCategoricalAccuracy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.SparseCategoricalAccuracy",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\ny = [0, 1]\nprint(keras.metrics.SparseCategoricalAccuracy()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\ny = [0, 1]\nprint(keras.metrics.SparseCategoricalAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SparseCategoricalCrossentropy": {
+    "signature": "metrics.SparseCategoricalCrossentropy(name='sparse_categorical_crossentropy', dtype=None, from_logits=False, ignore_class=None, axis=-1)",
+    "description": "Computes the crossentropy metric between the labels and predictions.",
+    "returns": "metrics.SparseCategoricalCrossentropy",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "from_logits": "(Optional) Whether output is expected to be a logits tensor. By default, we consider that output encodes a probability distribution.",
+      "ignore_class": "(Optional) Integer. Class to ignore. If None, no class is ignored.",
+      "axis": "(Optional) Defaults to -1. The dimension along which entropy is computed."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.SparseCategoricalCrossentropy",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SparseCategoricalCrossentropy) or \"metrics.SparseCategoricalCrossentropy(name='sparse_categorical_crossentropy', dtype=None, from_logits=False, ignore_class=None, axis=-1)\\nComputes the crossentropy metric between the labels and predictions.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SparseTopKCategoricalAccuracy": {
+    "signature": "metrics.SparseTopKCategoricalAccuracy(k=5, name='sparse_top_k_categorical_accuracy', dtype=None, from_sorted_ids=False)",
+    "description": "Computes how often integer targets are in the top K predictions.",
+    "returns": "metrics.SparseTopKCategoricalAccuracy",
+    "parameters": {
+      "k": "(Optional) Number of top elements to look at for computing accuracy. Defaults to 5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result.",
+      "from_sorted_ids": "(Optional) When False, the default, the tensor passed in y_pred contains the unsorted scores of all possible categories."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.SparseTopKCategoricalAccuracy",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\ny = [0, 1]\nprint(keras.metrics.SparseTopKCategoricalAccuracy()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\ny = [0, 1]\nprint(keras.metrics.SparseTopKCategoricalAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SpecificityAtSensitivity": {
+    "signature": "metrics.SpecificityAtSensitivity(sensitivity, num_thresholds=200, class_id=None, name=None, dtype=None)",
+    "description": "Computes best specificity where sensitivity is >= specified value.",
+    "returns": "metrics.SpecificityAtSensitivity",
+    "parameters": {
+      "sensitivity": "A scalar value in range [0, 1].",
+      "num_thresholds": "(Optional) Defaults to 200. The number of thresholds to use for matching the given sensitivity.",
+      "class_id": "(Optional) Integer class ID for which we want binary metrics. This must be in the half-open interval [0, num_classes), where num_classes is the last dimension of predictions.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.SpecificityAtSensitivity",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.SpecificityAtSensitivity(0.5)(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.SpecificityAtSensitivity(0.5)(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.SquaredHinge": {
+    "signature": "metrics.SquaredHinge(name='squared_hinge', dtype=None)",
+    "description": "Computes the hinge metric between y_true and y_pred.",
+    "returns": "metrics.SquaredHinge",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.SquaredHinge",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.SquaredHinge()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.SquaredHinge()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.Sum": {
+    "signature": "metrics.Sum(name='sum', dtype=None)",
+    "description": "Compute the (weighted) sum of the given values.",
+    "returns": "metrics.Sum",
+    "parameters": {
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.Sum",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.Sum()(p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.Sum()(p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.TopKCategoricalAccuracy": {
+    "signature": "metrics.TopKCategoricalAccuracy(k=5, name='top_k_categorical_accuracy', dtype=None)",
+    "description": "Computes how often targets are in the top K predictions.",
+    "returns": "metrics.TopKCategoricalAccuracy",
+    "parameters": {
+      "k": "(Optional) Number of top elements to look at for computing accuracy. Defaults to 5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.TopKCategoricalAccuracy",
+    "bases": [
+      "keras.metrics.MeanMetricWrapper",
+      "keras.metrics.Mean",
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.TopKCategoricalAccuracy()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.TopKCategoricalAccuracy()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.TrueNegatives": {
+    "signature": "metrics.TrueNegatives(thresholds=None, name=None, dtype=None)",
+    "description": "Calculates the number of true negatives.",
+    "returns": "metrics.TrueNegatives",
+    "parameters": {
+      "thresholds": "(Optional) Defaults to 0.5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.TrueNegatives",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.TrueNegatives()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.TrueNegatives()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.TruePositives": {
+    "signature": "metrics.TruePositives(thresholds=None, name=None, dtype=None)",
+    "description": "Calculates the number of true positives.",
+    "returns": "metrics.TruePositives",
+    "parameters": {
+      "thresholds": "(Optional) Defaults to 0.5.",
+      "name": "(Optional) string name of the metric instance.",
+      "dtype": "(Optional) data type of the metric result."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.TruePositives",
+    "bases": [
+      "keras.Metric"
+    ],
+    "example": "import keras\ny = keras.ops.convert_to_tensor([[1., 0.], [0., 1.]])\np = y * 0.6 + 0.2\nprint(keras.metrics.TruePositives()(y, p))",
+    "playground": {
+      "template": "import keras\ny = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\np = y * 0.6 + 0.2\nprint(keras.metrics.TruePositives()(y, p))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.binary_accuracy": {
+    "signature": "metrics.binary_accuracy(y_true, y_pred, threshold=0.5)",
+    "description": "Provides binary accuracy for metrics.",
+    "returns": "Depends on input",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions.",
+      "threshold": "Threshold argument for binary_accuracy."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[0.2, 0.8], [0.7, 0.3]])\nprint(keras.metrics.binary_accuracy(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.binary_accuracy(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.binary_crossentropy": {
+    "signature": "metrics.binary_crossentropy(y_true, y_pred, from_logits=False, label_smoothing=0.0, axis=-1)",
+    "description": "Computes the binary crossentropy loss.",
+    "returns": "Binary crossentropy loss value. shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values. shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values. shape = [batch_size, d0, .. dN].",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "label_smoothing": "Float in [0, 1].",
+      "axis": "The axis along which the mean is computed. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[0.2, 0.8], [0.7, 0.3]])\nprint(keras.metrics.binary_crossentropy(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.binary_crossentropy(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.binary_focal_crossentropy": {
+    "signature": "metrics.binary_focal_crossentropy(y_true, y_pred, apply_class_balancing=False, alpha=0.25, gamma=2.0, from_logits=False, label_smoothing=0.0, axis=-1)",
+    "description": "Computes the binary focal crossentropy loss.",
+    "returns": "Binary focal crossentropy loss value",
+    "parameters": {
+      "y_true": "Ground truth values, of shape (batch_size, d0, .. dN).",
+      "y_pred": "The predicted values, of shape (batch_size, d0, .. dN).",
+      "apply_class_balancing": "A bool, whether to apply weight balancing on the binary classes 0 and 1.",
+      "alpha": "A weight balancing factor for class 1, default is 0.25 as mentioned in the reference. The weight for class 0 is 1.0 - alpha.",
+      "gamma": "A focusing parameter, default is 2.0 as mentioned in the reference.",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "label_smoothing": "Float in [0, 1].",
+      "axis": "The axis along which the mean is computed. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.binary_focal_crossentropy) or 'metrics.binary_focal_crossentropy(y_true, y_pred, apply_class_balancing=False, alpha=0.25, gamma=2.0, from_logits=False, label_smoothing=0.0, axis=-1)\\nComputes the binary focal crossentropy loss.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.categorical_accuracy": {
+    "signature": "metrics.categorical_accuracy(y_true, y_pred)",
+    "description": "Provides categorical accuracy for metrics.",
+    "returns": "Depends on input",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[0.2, 0.8], [0.7, 0.3]])\nprint(keras.metrics.categorical_accuracy(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.categorical_accuracy(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.categorical_crossentropy": {
+    "signature": "metrics.categorical_crossentropy(y_true, y_pred, from_logits=False, label_smoothing=0.0, axis=-1)",
+    "description": "Computes the categorical crossentropy loss.",
+    "returns": "Categorical crossentropy loss value.",
+    "parameters": {
+      "y_true": "Tensor of one-hot true targets.",
+      "y_pred": "Tensor of predicted targets.",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "label_smoothing": "Float in [0, 1]. If > 0 then smooth the labels. For example, if 0.1, use 0.1 / num_classes for non-target labels and 0.9 + 0.1 / num_classes for target labels.",
+      "axis": "Defaults to -1. The dimension along which the entropy is computed."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[0.2, 0.8], [0.7, 0.3]])\nprint(keras.metrics.categorical_crossentropy(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.categorical_crossentropy(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.categorical_focal_crossentropy": {
+    "signature": "metrics.categorical_focal_crossentropy(y_true, y_pred, alpha=0.25, gamma=2.0, from_logits=False, label_smoothing=0.0, axis=-1)",
+    "description": "Computes the categorical focal crossentropy loss.",
+    "returns": "Categorical focal crossentropy loss value.",
+    "parameters": {
+      "y_true": "Tensor of one-hot true targets.",
+      "y_pred": "Tensor of predicted targets.",
+      "alpha": "A weight balancing factor for all classes, default is 0.25 as mentioned in the reference.",
+      "gamma": "A focusing parameter, default is 2.0 as mentioned in the reference.",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "label_smoothing": "Float in [0, 1]. If > 0 then smooth the labels. For example, if 0.1, use 0.1 / num_classes for non-target labels and 0.9 + 0.1 / num_classes for target labels.",
+      "axis": "Defaults to -1. The dimension along which the entropy is computed."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.categorical_focal_crossentropy) or 'metrics.categorical_focal_crossentropy(y_true, y_pred, alpha=0.25, gamma=2.0, from_logits=False, label_smoothing=0.0, axis=-1)\\nComputes the categorical focal crossentropy loss.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.categorical_hinge": {
+    "signature": "metrics.categorical_hinge(y_true, y_pred)",
+    "description": "Computes the categorical hinge loss between y_true & y_pred.",
+    "returns": "Categorical hinge loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "The ground truth values. y_true values are expected to be either {-1, +1} or {0, 1} (i.e. a one-hot-encoded tensor) with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.categorical_hinge(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.categorical_hinge(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.concordance_correlation": {
+    "signature": "metrics.concordance_correlation(y_true, y_pred, axis=-1)",
+    "description": "Computes the Concordance coefficient between labels and predictions.",
+    "returns": "Concordance Correlation Coefficient tensor.",
+    "parameters": {
+      "y_true": "Tensor of true targets.",
+      "y_pred": "Tensor of predicted targets.",
+      "axis": "Axis along which to determine similarity. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.concordance_correlation) or 'metrics.concordance_correlation(y_true, y_pred, axis=-1)\\nComputes the Concordance coefficient between labels and predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.deserialize": {
+    "signature": "metrics.deserialize(config, custom_objects=None)",
+    "description": "Deserializes a serialized metric class/function instance.",
+    "returns": "A Keras Metric instance or a metric function.",
+    "parameters": {
+      "config": "Metric configuration.",
+      "custom_objects": "Optional dictionary mapping names (strings) to custom objects (classes and functions) to be considered during deserialization."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nprint(keras.metrics.deserialize(keras.metrics.serialize(keras.metrics.Mean())))"
+  },
+  "metrics.get": {
+    "signature": "metrics.get(identifier)",
+    "description": "Retrieves a Keras metric as a function/Metric class instance.",
+    "returns": "A Keras metric as a function/ Metric class instance.",
+    "parameters": {
+      "identifier": "A metric identifier. One of None or string name of a metric function/class or metric configuration dictionary or a metric function or a metric class instance"
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nprint(keras.metrics.get(keras.metrics.serialize(keras.metrics.Mean())))"
+  },
+  "metrics.hinge": {
+    "signature": "metrics.hinge(y_true, y_pred)",
+    "description": "Computes the hinge loss between y_true & y_pred.",
+    "returns": "Hinge loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "The ground truth values. y_true values are expected to be -1 or 1. If binary (0 or 1) labels are provided they will be converted to -1 or 1 with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.hinge(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.hinge(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.huber": {
+    "signature": "metrics.huber(y_true, y_pred, delta=1.0)",
+    "description": "Computes Huber loss value.",
+    "returns": "Tensor with one scalar loss entry per sample.",
+    "parameters": {
+      "y_true": "tensor of true targets.",
+      "y_pred": "tensor of predicted targets.",
+      "delta": "A float, the point where the Huber loss function changes from a quadratic to linear. Defaults to 1.0."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.huber(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.huber(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.kl_divergence": {
+    "signature": "metrics.kl_divergence(y_true, y_pred)",
+    "description": "Computes Kullback-Leibler divergence loss between y_true & y_pred.",
+    "returns": "KL Divergence loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Tensor of true targets.",
+      "y_pred": "Tensor of predicted targets."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[0.2, 0.8], [0.7, 0.3]])\nprint(keras.metrics.kl_divergence(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.kl_divergence(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.7,
+              0.3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.log_cosh": {
+    "signature": "metrics.log_cosh(y_true, y_pred)",
+    "description": "Logarithm of the hyperbolic cosine of the prediction error.",
+    "returns": "Logcosh error values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.log_cosh(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.log_cosh(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.mean_absolute_error": {
+    "signature": "metrics.mean_absolute_error(y_true, y_pred)",
+    "description": "Computes the mean absolute error between labels and predictions.",
+    "returns": "Mean absolute error values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.mean_absolute_error(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.mean_absolute_error(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.mean_absolute_percentage_error": {
+    "signature": "metrics.mean_absolute_percentage_error(y_true, y_pred)",
+    "description": "Computes the mean absolute percentage error between y_true & y_pred.",
+    "returns": "Mean absolute percentage error values with shape = [batch_size, d0, ..",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.mean_absolute_percentage_error(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.mean_absolute_percentage_error(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.mean_squared_error": {
+    "signature": "metrics.mean_squared_error(y_true, y_pred)",
+    "description": "Computes the mean squared error between labels and predictions.",
+    "returns": "Mean squared error values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.mean_squared_error(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.mean_squared_error(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.mean_squared_logarithmic_error": {
+    "signature": "metrics.mean_squared_logarithmic_error(y_true, y_pred)",
+    "description": "Computes the mean squared logarithmic error between y_true & y_pred.",
+    "returns": "Mean squared logarithmic error values with shape = [batch_size, d0, ..",
+    "parameters": {
+      "y_true": "Ground truth values with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.mean_squared_logarithmic_error(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.mean_squared_logarithmic_error(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.pearson_correlation": {
+    "signature": "metrics.pearson_correlation(y_true, y_pred, axis=-1)",
+    "description": "Computes the Pearson coefficient between labels and predictions.",
+    "returns": "Pearson Correlation Coefficient tensor.",
+    "parameters": {
+      "y_true": "Tensor of true targets.",
+      "y_pred": "Tensor of predicted targets.",
+      "axis": "Axis along which to determine similarity. Defaults to -1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.pearson_correlation) or 'metrics.pearson_correlation(y_true, y_pred, axis=-1)\\nComputes the Pearson coefficient between labels and predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.poisson": {
+    "signature": "metrics.poisson(y_true, y_pred)",
+    "description": "Computes the Poisson loss between y_true and y_pred.",
+    "returns": "Poisson loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "Ground truth values. shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values. shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.poisson(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.poisson(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.serialize": {
+    "signature": "metrics.serialize(metric)",
+    "description": "Serializes metric function or Metric instance.",
+    "returns": "Metric configuration dictionary.",
+    "parameters": {
+      "metric": "A Keras Metric instance or a metric function."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nprint(keras.metrics.serialize(keras.metrics.Mean()))"
+  },
+  "metrics.sparse_categorical_accuracy": {
+    "signature": "metrics.sparse_categorical_accuracy(y_true, y_pred)",
+    "description": "Provides sparse categorical accuracy for metrics.",
+    "returns": "Depends on input",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.sparse_categorical_accuracy([0, 1], x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.sparse_categorical_accuracy([0, 1], x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.sparse_categorical_crossentropy": {
+    "signature": "metrics.sparse_categorical_crossentropy(y_true, y_pred, from_logits=False, ignore_class=None, axis=-1, label_smoothing=0.0)",
+    "description": "Computes the sparse categorical crossentropy loss.",
+    "returns": "Sparse categorical crossentropy loss value.",
+    "parameters": {
+      "y_true": "Ground truth values.",
+      "y_pred": "The predicted values.",
+      "from_logits": "Whether y_pred is expected to be a logits tensor. By default, we assume that y_pred encodes a probability distribution.",
+      "ignore_class": "Optional integer.",
+      "axis": "Defaults to -1. The dimension along which the entropy is computed.",
+      "label_smoothing": "Float in [0, 1]. If > 0 then smooth the labels. For example, if 0.1, use 0.1 / num_classes for non-target labels and 0.9 + 0.1 / num_classes for target labels. Defaults to 0.0."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.sparse_categorical_crossentropy(keras.ops.convert_to_tensor([0, 1]), x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.sparse_categorical_crossentropy(keras.ops.convert_to_tensor([0, 1]), x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.sparse_top_k_categorical_accuracy": {
+    "signature": "metrics.sparse_top_k_categorical_accuracy(y_true, y_pred, k=5, from_sorted_ids=False)",
+    "description": "Computes how often integer targets are in the top K predictions.",
+    "returns": "A tensor with the same shape as y_true containing ones where y_true",
+    "parameters": {
+      "y_true": "A tensor of shape (batch_size) representing indices or IDs of true categories.",
+      "y_pred": "If from_sorted_ids=False, a tensor of shape (batch_size, num_categories) containing the scores for each sample for all possible categories.",
+      "k": "(Optional) Number of top elements to look at for computing accuracy. Defaults to 5.",
+      "from_sorted_ids": "(Optional) Whether y_pred is sorted category IDs or scores for all categories (the default)."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.sparse_top_k_categorical_accuracy) or 'metrics.sparse_top_k_categorical_accuracy(y_true, y_pred, k=5, from_sorted_ids=False)\\nComputes how often integer targets are in the top K predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.squared_hinge": {
+    "signature": "metrics.squared_hinge(y_true, y_pred)",
+    "description": "Computes the squared hinge loss between y_true & y_pred.",
+    "returns": "Squared hinge loss values with shape = [batch_size, d0, .. dN-1].",
+    "parameters": {
+      "y_true": "The ground truth values. y_true values are expected to be -1 or 1. If binary (0 or 1) labels are provided we will convert them to -1 or 1 with shape = [batch_size, d0, .. dN].",
+      "y_pred": "The predicted values with shape = [batch_size, d0, .. dN]."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nprint(keras.metrics.squared_hinge(x, x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nprint(keras.metrics.squared_hinge(x, x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metrics.top_k_categorical_accuracy": {
+    "signature": "metrics.top_k_categorical_accuracy(y_true, y_pred, k=5)",
+    "description": "Provides top k categorical accuracy for metrics.",
+    "returns": "Depends on input",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions.",
+      "k": "K argument for top_k_categorical_accuracy."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.top_k_categorical_accuracy) or 'metrics.top_k_categorical_accuracy(y_true, y_pred, k=5)\\nProvides top k categorical accuracy for metrics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.AUC.get_config": {
+    "signature": "metrics.AUC.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.AUC.get_config) or 'metrics.AUC.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.AUC.interpolate_pr_auc": {
+    "signature": "metrics.AUC.interpolate_pr_auc()",
+    "description": "Interpolation formula inspired by section 4 of Davis & Goadrich 2006.",
+    "returns": "pr_auc: an approximation of the area under the P-R curve.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.AUC.interpolate_pr_auc) or 'metrics.AUC.interpolate_pr_auc()\\nInterpolation formula inspired by section 4 of Davis & Goadrich 2006.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.AUC.reset_state": {
+    "signature": "metrics.AUC.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.AUC.reset_state) or 'metrics.AUC.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.AUC.result": {
+    "signature": "metrics.AUC.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.AUC.result) or 'metrics.AUC.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.AUC.thresholds": {
+    "signature": "metrics.AUC.thresholds",
+    "description": "The thresholds used for evaluating AUC.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.metrics.AUC.thresholds)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.AUC.update_state": {
+    "signature": "metrics.AUC.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates confusion matrix statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true. Defaults to 1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.AUC.update_state) or 'metrics.AUC.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates confusion matrix statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Accuracy.get_config": {
+    "signature": "metrics.Accuracy.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Accuracy.get_config) or 'metrics.Accuracy.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.BinaryAccuracy.get_config": {
+    "signature": "metrics.BinaryAccuracy.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.BinaryAccuracy.get_config) or 'metrics.BinaryAccuracy.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.BinaryCrossentropy.get_config": {
+    "signature": "metrics.BinaryCrossentropy.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.BinaryCrossentropy.get_config) or 'metrics.BinaryCrossentropy.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.BinaryIoU.get_config": {
+    "signature": "metrics.BinaryIoU.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.BinaryIoU.get_config) or 'metrics.BinaryIoU.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.BinaryIoU.update_state": {
+    "signature": "metrics.BinaryIoU.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates the confusion matrix statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Can be a Tensor whose rank is either 0, or the same as y_true, and must be broadcastable to y_true. Defaults to 1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.BinaryIoU.update_state) or 'metrics.BinaryIoU.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates the confusion matrix statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.CategoricalAccuracy.get_config": {
+    "signature": "metrics.CategoricalAccuracy.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.CategoricalAccuracy.get_config) or 'metrics.CategoricalAccuracy.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.CategoricalCrossentropy.get_config": {
+    "signature": "metrics.CategoricalCrossentropy.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.CategoricalCrossentropy.get_config) or 'metrics.CategoricalCrossentropy.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.CategoricalHinge.get_config": {
+    "signature": "metrics.CategoricalHinge.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.CategoricalHinge.get_config) or 'metrics.CategoricalHinge.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.ConcordanceCorrelation.get_config": {
+    "signature": "metrics.ConcordanceCorrelation.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.ConcordanceCorrelation.get_config) or 'metrics.ConcordanceCorrelation.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.CosineSimilarity.get_config": {
+    "signature": "metrics.CosineSimilarity.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.CosineSimilarity.get_config) or 'metrics.CosineSimilarity.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.F1Score.get_config": {
+    "signature": "metrics.F1Score.get_config()",
+    "description": "Returns the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.F1Score.get_config) or 'metrics.F1Score.get_config()\\nReturns the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FBetaScore.get_config": {
+    "signature": "metrics.FBetaScore.get_config()",
+    "description": "Returns the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FBetaScore.get_config) or 'metrics.FBetaScore.get_config()\\nReturns the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FBetaScore.reset_state": {
+    "signature": "metrics.FBetaScore.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FBetaScore.reset_state) or 'metrics.FBetaScore.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FBetaScore.result": {
+    "signature": "metrics.FBetaScore.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FBetaScore.result) or 'metrics.FBetaScore.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FBetaScore.update_state": {
+    "signature": "metrics.FBetaScore.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulate statistics for the metric.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions.",
+      "sample_weight": "Optional weights for individual observations."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FBetaScore.update_state) or 'metrics.FBetaScore.update_state(y_true, y_pred, sample_weight=None)\\nAccumulate statistics for the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FalseNegatives.get_config": {
+    "signature": "metrics.FalseNegatives.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FalseNegatives.get_config) or 'metrics.FalseNegatives.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FalseNegatives.result": {
+    "signature": "metrics.FalseNegatives.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FalseNegatives.result) or 'metrics.FalseNegatives.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FalseNegatives.update_state": {
+    "signature": "metrics.FalseNegatives.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates the metric statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FalseNegatives.update_state) or 'metrics.FalseNegatives.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates the metric statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FalsePositives.get_config": {
+    "signature": "metrics.FalsePositives.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FalsePositives.get_config) or 'metrics.FalsePositives.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FalsePositives.result": {
+    "signature": "metrics.FalsePositives.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FalsePositives.result) or 'metrics.FalsePositives.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.FalsePositives.update_state": {
+    "signature": "metrics.FalsePositives.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates the metric statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.FalsePositives.update_state) or 'metrics.FalsePositives.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates the metric statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Hinge.get_config": {
+    "signature": "metrics.Hinge.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Hinge.get_config) or 'metrics.Hinge.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.IoU.get_config": {
+    "signature": "metrics.IoU.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.IoU.get_config) or 'metrics.IoU.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.IoU.reset_state": {
+    "signature": "metrics.IoU.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.IoU.reset_state) or 'metrics.IoU.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.IoU.result": {
+    "signature": "metrics.IoU.result()",
+    "description": "Compute the intersection-over-union via the confusion matrix.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.IoU.result) or 'metrics.IoU.result()\\nCompute the intersection-over-union via the confusion matrix.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.IoU.update_state": {
+    "signature": "metrics.IoU.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates the confusion matrix statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Can be a Tensor whose rank is either 0, or the same as y_true, and must be broadcastable to y_true. Defaults to 1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.IoU.update_state) or 'metrics.IoU.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates the confusion matrix statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.KLDivergence.get_config": {
+    "signature": "metrics.KLDivergence.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.KLDivergence.get_config) or 'metrics.KLDivergence.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.LogCoshError.get_config": {
+    "signature": "metrics.LogCoshError.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.LogCoshError.get_config) or 'metrics.LogCoshError.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Mean.reset_state": {
+    "signature": "metrics.Mean.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Mean.reset_state) or 'metrics.Mean.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Mean.result": {
+    "signature": "metrics.Mean.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Mean.result) or 'metrics.Mean.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Mean.update_state": {
+    "signature": "metrics.Mean.update_state(values, sample_weight=None)",
+    "description": "Accumulate statistics for the metric.",
+    "returns": "None",
+    "parameters": {
+      "values": "Values argument for update_state.",
+      "sample_weight": "Optional weights for individual observations."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Mean.update_state) or 'metrics.Mean.update_state(values, sample_weight=None)\\nAccumulate statistics for the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanAbsoluteError.get_config": {
+    "signature": "metrics.MeanAbsoluteError.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.MeanAbsoluteError.get_config) or 'metrics.MeanAbsoluteError.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanAbsolutePercentageError.get_config": {
+    "signature": "metrics.MeanAbsolutePercentageError.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.MeanAbsolutePercentageError.get_config) or 'metrics.MeanAbsolutePercentageError.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanIoU.get_config": {
+    "signature": "metrics.MeanIoU.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.MeanIoU.get_config) or 'metrics.MeanIoU.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanMetricWrapper.from_config": {
+    "signature": "metrics.MeanMetricWrapper.from_config(config)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "MeanMetricWrapper",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config()."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "resultType": "keras.metrics.MeanMetricWrapper",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.MeanMetricWrapper.from_config) or 'metrics.MeanMetricWrapper.from_config(config)\\nRecreates the object from a serialized configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanMetricWrapper.get_config": {
+    "signature": "metrics.MeanMetricWrapper.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.MeanMetricWrapper.get_config) or 'metrics.MeanMetricWrapper.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanMetricWrapper.update_state": {
+    "signature": "metrics.MeanMetricWrapper.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulate statistics for the metric.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "Expected values.",
+      "y_pred": "Model predictions.",
+      "sample_weight": "Optional weights for individual observations."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.MeanMetricWrapper.update_state) or 'metrics.MeanMetricWrapper.update_state(y_true, y_pred, sample_weight=None)\\nAccumulate statistics for the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanSquaredError.get_config": {
+    "signature": "metrics.MeanSquaredError.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.MeanSquaredError.get_config) or 'metrics.MeanSquaredError.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.MeanSquaredLogarithmicError.get_config": {
+    "signature": "metrics.MeanSquaredLogarithmicError.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.MeanSquaredLogarithmicError.get_config) or 'metrics.MeanSquaredLogarithmicError.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.OneHotIoU.get_config": {
+    "signature": "metrics.OneHotIoU.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.OneHotIoU.get_config) or 'metrics.OneHotIoU.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.OneHotMeanIoU.get_config": {
+    "signature": "metrics.OneHotMeanIoU.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.OneHotMeanIoU.get_config) or 'metrics.OneHotMeanIoU.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.PearsonCorrelation.get_config": {
+    "signature": "metrics.PearsonCorrelation.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.PearsonCorrelation.get_config) or 'metrics.PearsonCorrelation.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Poisson.get_config": {
+    "signature": "metrics.Poisson.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Poisson.get_config) or 'metrics.Poisson.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Precision.get_config": {
+    "signature": "metrics.Precision.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Precision.get_config) or 'metrics.Precision.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Precision.reset_state": {
+    "signature": "metrics.Precision.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Precision.reset_state) or 'metrics.Precision.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Precision.result": {
+    "signature": "metrics.Precision.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Precision.result) or 'metrics.Precision.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Precision.update_state": {
+    "signature": "metrics.Precision.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates true positive and false positive statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values, with the same dimensions as y_pred. Will be cast to bool.",
+      "y_pred": "The predicted values. Each element must be in the range [0, 1].",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Precision.update_state) or 'metrics.Precision.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates true positive and false positive statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.PrecisionAtRecall.get_config": {
+    "signature": "metrics.PrecisionAtRecall.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.PrecisionAtRecall.get_config) or 'metrics.PrecisionAtRecall.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.PrecisionAtRecall.reset_state": {
+    "signature": "metrics.PrecisionAtRecall.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.PrecisionAtRecall.reset_state) or 'metrics.PrecisionAtRecall.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.PrecisionAtRecall.result": {
+    "signature": "metrics.PrecisionAtRecall.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.PrecisionAtRecall.result) or 'metrics.PrecisionAtRecall.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.PrecisionAtRecall.update_state": {
+    "signature": "metrics.PrecisionAtRecall.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates confusion matrix statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.PrecisionAtRecall.update_state) or 'metrics.PrecisionAtRecall.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates confusion matrix statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.R2Score.get_config": {
+    "signature": "metrics.R2Score.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.R2Score.get_config) or 'metrics.R2Score.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.R2Score.reset_state": {
+    "signature": "metrics.R2Score.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.R2Score.reset_state) or 'metrics.R2Score.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.R2Score.result": {
+    "signature": "metrics.R2Score.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.R2Score.result) or 'metrics.R2Score.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.R2Score.update_state": {
+    "signature": "metrics.R2Score.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates root mean squared error statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Can be a Tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true. Defaults to 1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.R2Score.update_state) or 'metrics.R2Score.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates root mean squared error statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Recall.get_config": {
+    "signature": "metrics.Recall.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Recall.get_config) or 'metrics.Recall.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Recall.reset_state": {
+    "signature": "metrics.Recall.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Recall.reset_state) or 'metrics.Recall.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Recall.result": {
+    "signature": "metrics.Recall.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Recall.result) or 'metrics.Recall.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Recall.update_state": {
+    "signature": "metrics.Recall.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates true positive and false negative statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values, with the same dimensions as y_pred. Will be cast to bool.",
+      "y_pred": "The predicted values. Each element must be in the range [0, 1].",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Recall.update_state) or 'metrics.Recall.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates true positive and false negative statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.RecallAtPrecision.get_config": {
+    "signature": "metrics.RecallAtPrecision.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.RecallAtPrecision.get_config) or 'metrics.RecallAtPrecision.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.RecallAtPrecision.reset_state": {
+    "signature": "metrics.RecallAtPrecision.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.RecallAtPrecision.reset_state) or 'metrics.RecallAtPrecision.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.RecallAtPrecision.result": {
+    "signature": "metrics.RecallAtPrecision.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.RecallAtPrecision.result) or 'metrics.RecallAtPrecision.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.RecallAtPrecision.update_state": {
+    "signature": "metrics.RecallAtPrecision.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates confusion matrix statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.RecallAtPrecision.update_state) or 'metrics.RecallAtPrecision.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates confusion matrix statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.RootMeanSquaredError.result": {
+    "signature": "metrics.RootMeanSquaredError.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.RootMeanSquaredError.result) or 'metrics.RootMeanSquaredError.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.RootMeanSquaredError.update_state": {
+    "signature": "metrics.RootMeanSquaredError.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates root mean squared error statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Can be a Tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true. Defaults to 1."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.RootMeanSquaredError.update_state) or 'metrics.RootMeanSquaredError.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates root mean squared error statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SensitivityAtSpecificity.get_config": {
+    "signature": "metrics.SensitivityAtSpecificity.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SensitivityAtSpecificity.get_config) or 'metrics.SensitivityAtSpecificity.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SensitivityAtSpecificity.reset_state": {
+    "signature": "metrics.SensitivityAtSpecificity.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SensitivityAtSpecificity.reset_state) or 'metrics.SensitivityAtSpecificity.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SensitivityAtSpecificity.result": {
+    "signature": "metrics.SensitivityAtSpecificity.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SensitivityAtSpecificity.result) or 'metrics.SensitivityAtSpecificity.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SensitivityAtSpecificity.update_state": {
+    "signature": "metrics.SensitivityAtSpecificity.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates confusion matrix statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SensitivityAtSpecificity.update_state) or 'metrics.SensitivityAtSpecificity.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates confusion matrix statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SparseCategoricalAccuracy.get_config": {
+    "signature": "metrics.SparseCategoricalAccuracy.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SparseCategoricalAccuracy.get_config) or 'metrics.SparseCategoricalAccuracy.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SparseCategoricalCrossentropy.get_config": {
+    "signature": "metrics.SparseCategoricalCrossentropy.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SparseCategoricalCrossentropy.get_config) or 'metrics.SparseCategoricalCrossentropy.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SparseTopKCategoricalAccuracy.get_config": {
+    "signature": "metrics.SparseTopKCategoricalAccuracy.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SparseTopKCategoricalAccuracy.get_config) or 'metrics.SparseTopKCategoricalAccuracy.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SpecificityAtSensitivity.get_config": {
+    "signature": "metrics.SpecificityAtSensitivity.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SpecificityAtSensitivity.get_config) or 'metrics.SpecificityAtSensitivity.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SpecificityAtSensitivity.reset_state": {
+    "signature": "metrics.SpecificityAtSensitivity.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SpecificityAtSensitivity.reset_state) or 'metrics.SpecificityAtSensitivity.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SpecificityAtSensitivity.result": {
+    "signature": "metrics.SpecificityAtSensitivity.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SpecificityAtSensitivity.result) or 'metrics.SpecificityAtSensitivity.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SpecificityAtSensitivity.update_state": {
+    "signature": "metrics.SpecificityAtSensitivity.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates confusion matrix statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SpecificityAtSensitivity.update_state) or 'metrics.SpecificityAtSensitivity.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates confusion matrix statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.SquaredHinge.get_config": {
+    "signature": "metrics.SquaredHinge.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.SquaredHinge.get_config) or 'metrics.SquaredHinge.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Sum.reset_state": {
+    "signature": "metrics.Sum.reset_state()",
+    "description": "Reset all of the metric state variables.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Sum.reset_state) or 'metrics.Sum.reset_state()\\nReset all of the metric state variables.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Sum.result": {
+    "signature": "metrics.Sum.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Sum.result) or 'metrics.Sum.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.Sum.update_state": {
+    "signature": "metrics.Sum.update_state(values, sample_weight=None)",
+    "description": "Accumulate statistics for the metric.",
+    "returns": "None",
+    "parameters": {
+      "values": "Values argument for update_state.",
+      "sample_weight": "Optional weights for individual observations."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.Sum.update_state) or 'metrics.Sum.update_state(values, sample_weight=None)\\nAccumulate statistics for the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.TopKCategoricalAccuracy.get_config": {
+    "signature": "metrics.TopKCategoricalAccuracy.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.TopKCategoricalAccuracy.get_config) or 'metrics.TopKCategoricalAccuracy.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.TrueNegatives.get_config": {
+    "signature": "metrics.TrueNegatives.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.TrueNegatives.get_config) or 'metrics.TrueNegatives.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.TrueNegatives.result": {
+    "signature": "metrics.TrueNegatives.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.TrueNegatives.result) or 'metrics.TrueNegatives.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.TrueNegatives.update_state": {
+    "signature": "metrics.TrueNegatives.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates the metric statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.TrueNegatives.update_state) or 'metrics.TrueNegatives.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates the metric statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.TruePositives.get_config": {
+    "signature": "metrics.TruePositives.get_config()",
+    "description": "Return the serializable config of the metric.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.TruePositives.get_config) or 'metrics.TruePositives.get_config()\\nReturn the serializable config of the metric.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.TruePositives.result": {
+    "signature": "metrics.TruePositives.result()",
+    "description": "Compute the current metric value.",
+    "returns": "A scalar tensor, or a dictionary of scalar tensors.",
+    "parameters": {},
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.TruePositives.result) or 'metrics.TruePositives.result()\\nCompute the current metric value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "metrics.TruePositives.update_state": {
+    "signature": "metrics.TruePositives.update_state(y_true, y_pred, sample_weight=None)",
+    "description": "Accumulates the metric statistics.",
+    "returns": "None",
+    "parameters": {
+      "y_true": "The ground truth values.",
+      "y_pred": "The predicted values.",
+      "sample_weight": "Optional weighting of each example. Defaults to 1. Can be a tensor whose rank is either 0, or the same rank as y_true, and must be broadcastable to y_true."
+    },
+    "note": "Reset state between independent evaluations to avoid mixing their measurements.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.metrics.TruePositives.update_state) or 'metrics.TruePositives.update_state(y_true, y_pred, sample_weight=None)\\nAccumulates the metric statistics.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

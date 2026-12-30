@@ -1,0 +1,615 @@
+{
+  "api.typing.Rolling.agg": {
+    "signature": "api.typing.Rolling.agg(func=None, *args, **kwargs)",
+    "description": "Aggregate using one or more operations over the specified axis.",
+    "returns": "scalar, Series or DataFrame",
+    "parameters": {
+      "func": "Function to use for aggregating the data.",
+      "args": "Positional arguments to pass to func.",
+      "kwargs": "Keyword arguments to pass to func."
+    },
+    "note": "This method allows combining multiple aggregation functions (e.g. 'sum', 'mean') in a single call, returning a result for each function applied to each rolling window.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.agg(\"sum\"))",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.agg(\"sum\"))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.aggregate": {
+    "signature": "api.typing.Rolling.aggregate(func=None, *args, **kwargs)",
+    "description": "Aggregate using one or more operations over the specified axis.",
+    "returns": "scalar, Series or DataFrame",
+    "parameters": {
+      "func": "Function to use for aggregating the data.",
+      "args": "Positional arguments to pass to func.",
+      "kwargs": "Keyword arguments to pass to func."
+    },
+    "note": "This method allows combining multiple aggregation functions (e.g. 'sum', 'mean') in a single call, returning a result for each function applied to each rolling window.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.aggregate(\"mean\"))",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.aggregate(\"mean\"))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.apply": {
+    "signature": "api.typing.Rolling.apply(func, raw=False, engine=None, engine_kwargs=None, args=None, kwargs=None)",
+    "description": "Calculate the rolling custom aggregation function.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "func": "Must produce a single value from an ndarray input if raw=True or a single value from a Series if raw=False. Can also accept a Numba JIT function with engine='numba' specified.",
+      "raw": "* False : passes each row or column as a Series to the function.",
+      "engine": "* 'cython' : Runs rolling apply through C-extensions from cython.",
+      "engine_kwargs": "* For 'cython' engine, there are no accepted engine_kwargs * For 'numba' engine, the engine can accept nogil and parallel dictionary keys.",
+      "args": "Positional arguments to be passed into func.",
+      "kwargs": "Keyword arguments to be passed into func."
+    },
+    "note": "Applies an arbitrary function to each rolling window. This is useful when the built-in rolling methods do not cover the desired computation.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.apply(lambda a: a.sum()))",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.apply(lambda a: a.sum()))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.corr": {
+    "signature": "api.typing.Rolling.corr(other=None, pairwise=None, ddof=1, numeric_only=False)",
+    "description": "Calculate the rolling correlation.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "other": "If not supplied then will default to self and produce pairwise output.",
+      "pairwise": "If False then only matching columns between self and other will be used and the output will be a DataFrame.",
+      "ddof": "Delta Degrees of Freedom. The divisor used in calculations is N - ddof, where N represents the number of elements.",
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "Compute the Pearson correlation coefficient between the calling object and other over each rolling window. If other is not supplied, pairwise correlations of the columns are computed.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.corr(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.corr(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.count": {
+    "signature": "api.typing.Rolling.count(numeric_only=False)",
+    "description": "Calculate the rolling count of non NaN observations.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "This is useful for identifying windows with missing data, as it counts only non-NaN entries within each window.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.count())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.count())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.cov": {
+    "signature": "api.typing.Rolling.cov(other=None, pairwise=None, ddof=1, numeric_only=False)",
+    "description": "Calculate the rolling sample covariance.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "other": "If not supplied then will default to self and produce pairwise output.",
+      "pairwise": "If False then only matching columns between self and other will be used and the output will be a DataFrame.",
+      "ddof": "Delta Degrees of Freedom. The divisor used in calculations is N - ddof, where N represents the number of elements.",
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "Compute the sample covariance between the calling object and other over each rolling window. If other is not supplied, pairwise covariances of the columns are computed.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.cov(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.cov(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.first": {
+    "signature": "api.typing.Rolling.first(numeric_only=False)",
+    "description": "Calculate the rolling First (left-most) element of the window.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "Return the first observed value in each rolling window. This is useful for tracking the starting value of a window as it slides forward.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.first())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.first())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.kurt": {
+    "signature": "api.typing.Rolling.kurt(numeric_only=False)",
+    "description": "Calculate the rolling Fisher's definition of kurtosis without bias.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "This is equivalent to applying scipy.stats.kurtosis (with bias=False) over each rolling window. A minimum of four periods is required.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.kurt())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.kurt())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.last": {
+    "signature": "api.typing.Rolling.last(numeric_only=False)",
+    "description": "Calculate the rolling Last (right-most) element of the window.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "Return the last observed value in each rolling window. This is useful for tracking the most recent value of a window as it slides forward.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.last())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.last())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.max": {
+    "signature": "api.typing.Rolling.max(numeric_only=False, *args, engine=None, engine_kwargs=None, **kwargs)",
+    "description": "Calculate the rolling maximum.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns.",
+      "args": "Positional arguments passed into func.",
+      "engine": "* 'cython' : Runs the operation through C-extensions from cython. * 'numba' : Runs the operation through JIT compiled code from numba. * None : Defaults to 'cython' or globally setting compute.use_numba",
+      "engine_kwargs": "* For 'cython' engine, there are no accepted engine_kwargs * For 'numba' engine, the engine can accept nogil and parallel dictionary keys.",
+      "kwargs": "A dictionary of keyword arguments passed into func."
+    },
+    "note": "This is equivalent to applying numpy.max over each rolling window.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.max())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.max())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.mean": {
+    "signature": "api.typing.Rolling.mean(numeric_only=False, engine=None, engine_kwargs=None)",
+    "description": "Calculate the rolling mean.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns.",
+      "engine": "* 'cython' : Runs the operation through C-extensions from cython. * 'numba' : Runs the operation through JIT compiled code from numba. * None : Defaults to 'cython' or globally setting compute.use_numba",
+      "engine_kwargs": "* For 'cython' engine, there are no accepted engine_kwargs * For 'numba' engine, the engine can accept nogil and parallel dictionary keys."
+    },
+    "note": "This is equivalent to applying numpy.mean over each rolling window.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.mean())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.mean())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.median": {
+    "signature": "api.typing.Rolling.median(numeric_only=False, engine=None, engine_kwargs=None)",
+    "description": "Calculate the rolling median.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns.",
+      "engine": "* 'cython' : Runs the operation through C-extensions from cython. * 'numba' : Runs the operation through JIT compiled code from numba. * None : Defaults to 'cython' or globally setting compute.use_numba",
+      "engine_kwargs": "* For 'cython' engine, there are no accepted engine_kwargs * For 'numba' engine, the engine can accept nogil and parallel dictionary keys."
+    },
+    "note": "This is equivalent to applying numpy.median over each rolling window.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.median())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.median())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.min": {
+    "signature": "api.typing.Rolling.min(numeric_only=False, engine=None, engine_kwargs=None)",
+    "description": "Calculate the rolling minimum.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns.",
+      "engine": "* 'cython' : Runs the operation through C-extensions from cython. * 'numba' : Runs the operation through JIT compiled code from numba. * None : Defaults to 'cython' or globally setting compute.use_numba",
+      "engine_kwargs": "* For 'cython' engine, there are no accepted engine_kwargs * For 'numba' engine, the engine can accept nogil and parallel dictionary keys."
+    },
+    "note": "This is equivalent to applying numpy.min over each rolling window.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.min())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.min())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.nunique": {
+    "signature": "api.typing.Rolling.nunique(numeric_only=False)",
+    "description": "Calculate the rolling nunique.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "The window size and min_periods control which rows have enough observations for a result.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.nunique())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.nunique())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.pipe": {
+    "signature": "api.typing.Rolling.pipe(func, *args, **kwargs)",
+    "description": "Apply a func with arguments to this Rolling object and return its result.",
+    "returns": "Rolling",
+    "parameters": {
+      "func": "Function to apply to this Rolling object or, alternatively, a (callable, data_keyword) tuple where data_keyword is a string indicating the keyword of callable that expects the Rolling object.",
+      "args": "Positional arguments passed into func.",
+      "kwargs": "A dictionary of keyword arguments passed into func."
+    },
+    "note": "which is much more readable.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.pipe(lambda a: a.sum()))",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.pipe(lambda a: a.sum()))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.quantile": {
+    "signature": "api.typing.Rolling.quantile(q, interpolation='linear', numeric_only=False)",
+    "description": "Calculate the rolling quantile.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "q": "Quantile to compute. 0 <= quantile <= 1.",
+      "interpolation": "This optional parameter specifies the interpolation method to use, when the desired quantile lies between two data points i and j: * linear: i + (j - i) * fraction, where fraction is the fractional part of the index…",
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "Return the q-th quantile of the values in each rolling window. The interpolation parameter controls how quantiles falling between two data points are handled.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.quantile(0.5))",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.quantile(0.5))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.rank": {
+    "signature": "api.typing.Rolling.rank(method='average', ascending=True, pct=False, numeric_only=False)",
+    "description": "Calculate the rolling rank.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "method": "How to rank the group of records that have the same value (i.e. ties): * average: average rank of the group * min: lowest rank in the group * max: highest rank in the group",
+      "ascending": "Whether or not the elements should be ranked in ascending order.",
+      "pct": "Whether or not to display the returned rankings in percentile form.",
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "Compute the rank of each value within each rolling window. Ties are resolved using the method parameter.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.rank())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.rank())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.sem": {
+    "signature": "api.typing.Rolling.sem(ddof=1, numeric_only=False)",
+    "description": "Calculate the rolling standard error of mean.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "ddof": "Delta Degrees of Freedom. The divisor used in calculations is N - ddof, where N represents the number of elements.",
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "This is computed as the rolling standard deviation divided by the square root of the rolling count. A minimum of one period is required.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.sem())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.sem())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.skew": {
+    "signature": "api.typing.Rolling.skew(numeric_only=False)",
+    "description": "Calculate the rolling unbiased skewness.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns."
+    },
+    "note": "This is equivalent to applying scipy.stats.skew over each rolling window. A minimum of three periods is required.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.skew())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.skew())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.std": {
+    "signature": "api.typing.Rolling.std(ddof=1, numeric_only=False, engine=None, engine_kwargs=None)",
+    "description": "Calculate the rolling standard deviation.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "ddof": "Delta Degrees of Freedom. The divisor used in calculations is N - ddof, where N represents the number of elements.",
+      "numeric_only": "Include only float, int, boolean columns.",
+      "engine": "* 'cython' : Runs the operation through C-extensions from cython. * 'numba' : Runs the operation through JIT compiled code from numba. * None : Defaults to 'cython' or globally setting compute.use_numba",
+      "engine_kwargs": "* For 'cython' engine, there are no accepted engine_kwargs * For 'numba' engine, the engine can accept nogil and parallel dictionary keys."
+    },
+    "note": "This is equivalent to applying numpy.std (with the specified ddof) over each rolling window.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.std())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.std())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.sum": {
+    "signature": "api.typing.Rolling.sum(numeric_only=False, engine=None, engine_kwargs=None)",
+    "description": "Calculate the rolling sum.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "numeric_only": "Include only float, int, boolean columns.",
+      "engine": "* 'cython' : Runs the operation through C-extensions from cython. * 'numba' : Runs the operation through JIT compiled code from numba. * None : Defaults to 'cython' or globally setting compute.use_numba",
+      "engine_kwargs": "* For 'cython' engine, there are no accepted engine_kwargs * For 'numba' engine, the engine can accept nogil and parallel dictionary keys."
+    },
+    "note": "This is equivalent to applying numpy.sum over each rolling window. Missing values (NaN) are excluded from the calculation.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.sum())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.sum())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.typing.Rolling.var": {
+    "signature": "api.typing.Rolling.var(ddof=1, numeric_only=False, engine=None, engine_kwargs=None)",
+    "description": "Calculate the rolling variance.",
+    "returns": "Series or DataFrame",
+    "parameters": {
+      "ddof": "Delta Degrees of Freedom. The divisor used in calculations is N - ddof, where N represents the number of elements.",
+      "numeric_only": "Include only float, int, boolean columns.",
+      "engine": "* 'cython' : Runs the operation through C-extensions from cython. * 'numba' : Runs the operation through JIT compiled code from numba. * None : Defaults to 'cython' or globally setting compute.use_numba",
+      "engine_kwargs": "* For 'cython' engine, there are no accepted engine_kwargs * For 'numba' engine, the engine can accept nogil and parallel dictionary keys."
+    },
+    "note": "This is equivalent to applying numpy.var (with the specified ddof) over each rolling window.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).rolling(2)\nprint(x.var())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).rolling(2)\nprint(x.var())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  }
+}

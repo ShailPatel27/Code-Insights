@@ -1,0 +1,113 @@
+{
+  "Path.iterdir": {
+    "signature": "Path.iterdir()",
+    "description": "Yields the direct children of a directory.",
+    "returns": "iterator of paths",
+    "note": "Filesystem order is unspecified. Sort the results for stable ordering.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(sorted(x.name for x in root.iterdir()))",
+    "parameters": {},
+    "resultType": "#paths",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(sorted(x.name for x in root.iterdir()))",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.glob": {
+    "signature": "Path.glob(pattern, *, case_sensitive=None, recurse_symlinks=False)",
+    "description": "Finds paths matching a relative glob pattern.",
+    "returns": "iterator of paths",
+    "note": "Filesystem order is unspecified. Sort the results for stable ordering.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(sorted(x.name for x in root.glob(\"*.txt\")))",
+    "parameters": {
+      "pattern": "Relative glob pattern such as *.txt.",
+      "case_sensitive": "Override platform case rules from Python 3.12.",
+      "recurse_symlinks": "Traverse linked directories under recursive wildcards from Python 3.13."
+    },
+    "resultType": "#paths",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(sorted(x.name for x in root.glob(\"*.txt\")))",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.rglob": {
+    "signature": "Path.rglob(pattern, *, case_sensitive=None, recurse_symlinks=False)",
+    "description": "Finds matching names at every directory depth.",
+    "returns": "iterator of paths",
+    "note": "Filesystem order is unspecified. Sort the results for stable ordering.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(sorted(x.name for x in root.rglob(\"*.txt\")))",
+    "parameters": {
+      "pattern": "Relative glob pattern such as *.txt.",
+      "case_sensitive": "Override platform case rules from Python 3.12.",
+      "recurse_symlinks": "Traverse linked directories under recursive wildcards from Python 3.13."
+    },
+    "resultType": "#paths",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    print(sorted(x.name for x in root.rglob(\"*.txt\")))",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.walk": {
+    "signature": "Path.walk(top_down=True, on_error=None, follow_symlinks=False)",
+    "description": "Traverses a tree and yields the directory, subdirectory names and filenames.",
+    "returns": "iterator of triples",
+    "note": "Python 3.12+. Filesystem order is unspecified. Sort the results for stable ordering.",
+    "example": "import sys\nif sys.version_info >= (3, 12):\n    import pathlib\n    from tempfile import TemporaryDirectory\n    with TemporaryDirectory() as folder:\n        root = pathlib.Path(folder)\n        p = root.joinpath(\"demo.txt\")\n        p.write_text(\"Hello\", encoding=\"utf-8\")\n        print([files for path, dirs, files in root.walk()])\nelse:\n    print(\"Requires Python 3.12 or later.\")",
+    "parameters": {
+      "top_down": "Visit parents before their children.",
+      "on_error": "Callback for directory scanning errors.",
+      "follow_symlinks": "Traverse links to directories. Cycles can cause infinite recursion."
+    },
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 12):\n    import pathlib\n    from tempfile import TemporaryDirectory\n    with TemporaryDirectory() as folder:\n        root = pathlib.Path(folder)\n        p = root.joinpath({{name}})\n        p.write_text(\"Hello\", encoding=\"utf-8\")\n        print([files for path, dirs, files in root.walk()])\nelse:\n    print(\"Requires Python 3.12 or later.\")",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  }
+}

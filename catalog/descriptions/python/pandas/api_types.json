@@ -1,0 +1,930 @@
+{
+  "api.types.CategoricalDtype": {
+    "signature": "api.types.CategoricalDtype(categories=None, ordered=False)",
+    "description": "Type for categorical data with the categories and orderedness.",
+    "returns": "api.types.CategoricalDtype",
+    "parameters": {
+      "categories": "Must be unique, and must not contain any nulls. The categories are stored in an Index, and if an index is provided the dtype of that index will be used.",
+      "ordered": "Whether or not this categorical is treated as an ordered categorical."
+    },
+    "note": "It is a dtype representation for categorical data, which allows users to define a fixed set of values and optionally impose an ordering.",
+    "resultType": "pandas.api.types.CategoricalDtype",
+    "example": "import pandas as pd\nprint(pd.api.types.CategoricalDtype([\"a\", \"b\"]))"
+  },
+  "api.types.DatetimeTZDtype": {
+    "signature": "api.types.DatetimeTZDtype(unit='ns', tz=None)",
+    "description": "An ExtensionDtype for timezone-aware datetime data.",
+    "returns": "api.types.DatetimeTZDtype",
+    "parameters": {
+      "unit": "The precision of the datetime data. Valid options are \"s\", \"ms\", \"us\", \"ns\".",
+      "tz": "The timezone."
+    },
+    "note": "A Series and its dtype describe different things. Check which one the predicate expects.",
+    "resultType": "pandas.api.types.DatetimeTZDtype",
+    "example": "import pandas as pd\nprint(pd.api.types.DatetimeTZDtype(tz=\"UTC\"))"
+  },
+  "api.types.IntervalDtype": {
+    "signature": "api.types.IntervalDtype(subtype=None, closed=None)",
+    "description": "An ExtensionDtype for Interval data.",
+    "returns": "api.types.IntervalDtype",
+    "parameters": {
+      "subtype": "The dtype of the Interval bounds.",
+      "closed": "Whether the interval is closed on the left-side, right-side, both or neither. See the Notes for more detailed explanation."
+    },
+    "note": "A Series and its dtype describe different things. Check which one the predicate expects.",
+    "resultType": "pandas.api.types.IntervalDtype",
+    "example": "import pandas as pd\nprint(pd.api.types.IntervalDtype(\"int64\"))"
+  },
+  "api.types.PeriodDtype": {
+    "signature": "api.types.PeriodDtype(freq)",
+    "description": "An ExtensionDtype for Period data.",
+    "returns": "api.types.PeriodDtype",
+    "parameters": {
+      "freq": "The frequency of this PeriodDtype."
+    },
+    "note": "A Series and its dtype describe different things. Check which one the predicate expects.",
+    "resultType": "pandas.api.types.PeriodDtype",
+    "example": "import pandas as pd\nprint(pd.api.types.PeriodDtype(freq=\"M\"))"
+  },
+  "api.types.infer_dtype": {
+    "signature": "api.types.infer_dtype(value, skipna=True)",
+    "description": "Return a string label of the type of the elements in a list-like input.",
+    "returns": "str",
+    "parameters": {
+      "value": "The input data to infer the dtype.",
+      "skipna": "Ignore NaN values when inferring the type."
+    },
+    "note": "This method inspects the elements of the provided input and determines classification of its data type.",
+    "example": "import pandas as pd\nprint(pd.api.types.infer_dtype([2, 4, 3, 7]))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.infer_dtype({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_any_real_numeric_dtype": {
+    "signature": "api.types.is_any_real_numeric_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of a real number dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "Real number dtypes include integer and float types but exclude complex and boolean dtypes. This is useful when operations require real-valued numeric input only.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_any_real_numeric_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_any_real_numeric_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_array_like": {
+    "signature": "api.types.is_array_like(obj)",
+    "description": "Check if the object is array-like.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check"
+    },
+    "note": "For an object to be considered array-like, it must be list-like and have a dtype attribute.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_array_like(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_array_like(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_bool": {
+    "signature": "api.types.is_bool(obj)",
+    "description": "Return True if given object is boolean.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "Object to check."
+    },
+    "note": "This function checks whether obj is an instance of Python's built-in bool type. It does not return True for numeric values like 0 or 1 that can evaluate as booleans.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_bool(True))"
+  },
+  "api.types.is_bool_dtype": {
+    "signature": "api.types.is_bool_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of a boolean dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "This function verifies whether a given object is a boolean data type.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_bool_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_bool_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_categorical_dtype": {
+    "signature": "api.types.is_categorical_dtype(arr_or_dtype)",
+    "description": "Check whether an array-like or dtype is of the Categorical dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array-like or dtype to check."
+    },
+    "note": "A Series and its dtype describe different things. Check which one the predicate expects.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_categorical_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_categorical_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_complex": {
+    "signature": "api.types.is_complex(obj)",
+    "description": "Return True if given object is complex.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "Object to check."
+    },
+    "note": "This function checks whether obj is an instance of Python's built-in complex type or numpy's complex type (e.g., numpy.complex128).",
+    "example": "import pandas as pd\nprint(pd.api.types.is_complex(1j))"
+  },
+  "api.types.is_complex_dtype": {
+    "signature": "api.types.is_complex_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of a complex dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "Complex dtypes represent numbers with both real and imaginary parts, such as np.complex64 and np.complex128.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_complex_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_complex_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_datetime64_any_dtype": {
+    "signature": "api.types.is_datetime64_any_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of the datetime64 dtype.",
+    "returns": "bool",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "Unlike api.types.is_datetime64_dtype, this function also considers timezone-aware dtypes such as DatetimeTZDtype to be datetime64 dtypes.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_datetime64_any_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_datetime64_any_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_datetime64_dtype": {
+    "signature": "api.types.is_datetime64_dtype(arr_or_dtype)",
+    "description": "Check whether an array-like or dtype is of the datetime64 dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array-like or dtype to check."
+    },
+    "note": "This function checks for the base datetime64 dtype without regard to timezone information. For timezone-aware checks, use api.types.is_datetime64_any_dtype instead.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_datetime64_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_datetime64_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_datetime64_ns_dtype": {
+    "signature": "api.types.is_datetime64_ns_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of the datetime64[ns] dtype.",
+    "returns": "bool",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "This function is more restrictive than api.types.is_datetime64_dtype because it requires the dtype to have nanosecond resolution specifically, including timezone-aware DatetimeTZDtype with nanosecond units.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_datetime64_ns_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_datetime64_ns_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_datetime64tz_dtype": {
+    "signature": "api.types.is_datetime64tz_dtype(arr_or_dtype)",
+    "description": "Check whether an array-like or dtype is of a DatetimeTZDtype dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array-like or dtype to check."
+    },
+    "note": "A Series and its dtype describe different things. Check which one the predicate expects.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_datetime64tz_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_datetime64tz_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_dict_like": {
+    "signature": "api.types.is_dict_like(obj)",
+    "description": "Check if the object is dict-like.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check. This can be any Python object, and the function will determine whether it behaves like a dictionary."
+    },
+    "note": "An object is considered dict-like if it has the __getitem__, keys, and __contains__ attributes but is not a type itself.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_dict_like({\"a\": 1}))"
+  },
+  "api.types.is_dtype_equal": {
+    "signature": "api.types.is_dtype_equal(source, target)",
+    "description": "Check if two dtypes are equal.",
+    "returns": "boolean",
+    "parameters": {
+      "source": "The first dtype to compare.",
+      "target": "The second dtype to compare."
+    },
+    "note": "This function compares two dtype specifications, handling both NumPy dtypes and pandas ExtensionDtypes. String representations of dtypes are also supported and will be resolved before comparison.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_dtype_equal(\"int64\", \"int64\"))"
+  },
+  "api.types.is_extension_array_dtype": {
+    "signature": "api.types.is_extension_array_dtype(arr_or_dtype)",
+    "description": "Check if an object is a pandas extension array type.",
+    "returns": "bool",
+    "parameters": {
+      "arr_or_dtype": "For array-like input, the .dtype attribute will be extracted."
+    },
+    "note": "See the Use Guide <extending.extension-types> for more.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_extension_array_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_extension_array_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_file_like": {
+    "signature": "api.types.is_file_like(obj)",
+    "description": "Check if the object is a file-like object.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check for file-like properties. This can be any Python object, and the function will check if it has attributes typically associated with file-like objects (e.g., read, write)."
+    },
+    "note": "For objects to be considered file-like, they must have a read and/or write method as an attribute.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_file_like(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_file_like(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_float": {
+    "signature": "api.types.is_float(obj)",
+    "description": "Return True if given object is float.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check for float type."
+    },
+    "note": "This method checks whether the passed object is a float type. It returns True if the object is a float, and False otherwise.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_float(2.0))"
+  },
+  "api.types.is_float_dtype": {
+    "signature": "api.types.is_float_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of a float dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "The function checks for floating-point data types, which represent real numbers that may have fractional components.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_float_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_float_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_hashable": {
+    "signature": "api.types.is_hashable(obj, allow_slice=True)",
+    "description": "Return True if hash(obj) will succeed, False otherwise.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check for hashability. Any Python object can be passed here.",
+      "allow_slice": "If True, return True if the object is hashable (including slices). If False, return True if the object is hashable and not a slice."
+    },
+    "note": "Some types will pass a test against collections.abc.Hashable but fail when they are actually hashed with hash().",
+    "example": "import pandas as pd\nprint(pd.api.types.is_hashable(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_hashable(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_int64_dtype": {
+    "signature": "api.types.is_int64_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of the int64 dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "Depending on system architecture, the return value of is_int64_dtype( int) will be True if the OS uses 64-bit integers and False if the OS uses 32-bit integers.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_int64_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_int64_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_integer": {
+    "signature": "api.types.is_integer(obj)",
+    "description": "Return True if given object is integer.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check for integer type."
+    },
+    "note": "This method checks whether the passed object is an integer type. It returns True if the object is an integer, and False otherwise.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_integer(2))"
+  },
+  "api.types.is_integer_dtype": {
+    "signature": "api.types.is_integer_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of an integer dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "Unlike in is_any_int_dtype, timedelta64 instances will return False.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_integer_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_integer_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_interval_dtype": {
+    "signature": "api.types.is_interval_dtype(arr_or_dtype)",
+    "description": "Check whether an array-like or dtype is of the Interval dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array-like or dtype to check."
+    },
+    "note": "A Series and its dtype describe different things. Check which one the predicate expects.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_interval_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_interval_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_iterator": {
+    "signature": "api.types.is_iterator(obj)",
+    "description": "Check if the object is an iterator.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check for iterator type."
+    },
+    "note": "This is intended for generators, not list-like objects. This method checks whether the passed object is an iterator. It returns True if the object is an iterator, and False otherwise.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_iterator(iter([1])))"
+  },
+  "api.types.is_list_like": {
+    "signature": "api.types.is_list_like(obj, allow_sets=True)",
+    "description": "Check if the object is list-like.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "Object to check.",
+      "allow_sets": "If this parameter is False, sets will not be considered list-like."
+    },
+    "note": "Objects that are considered list-like are for example Python lists, tuples, sets, NumPy arrays, and Pandas Series.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_list_like(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_list_like(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_named_tuple": {
+    "signature": "api.types.is_named_tuple(obj)",
+    "description": "Check if the object is a named tuple.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object that will be checked to determine whether it is a named tuple."
+    },
+    "note": "A named tuple is a subclass of tuple that has named fields, as created by collections.namedtuple.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_named_tuple(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_named_tuple(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_number": {
+    "signature": "api.types.is_number(obj)",
+    "description": "Check if the object is a number.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check if is a number."
+    },
+    "note": "Returns True when the object is a number, and False if is not.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_number(2))"
+  },
+  "api.types.is_numeric_dtype": {
+    "signature": "api.types.is_numeric_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of a numeric dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "Numeric dtypes include integer, float, complex, and boolean types. Datetime and timedelta dtypes are not considered numeric.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_numeric_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_numeric_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_object_dtype": {
+    "signature": "api.types.is_object_dtype(arr_or_dtype)",
+    "description": "Check whether an array-like or dtype is of the object dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array-like or dtype to check."
+    },
+    "note": "This method examines the input to determine if it is of the object data type. Object dtype is a generic data type that can hold any Python objects, including strings, lists, and custom objects.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_object_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_object_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_period_dtype": {
+    "signature": "api.types.is_period_dtype(arr_or_dtype)",
+    "description": "Check whether an array-like or dtype is of the Period dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array-like or dtype to check."
+    },
+    "note": "A Series and its dtype describe different things. Check which one the predicate expects.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_period_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_period_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_re": {
+    "signature": "api.types.is_re(obj)",
+    "description": "Check if the object is a regex pattern instance.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check for being a regex pattern. Typically, this would be an object that you expect to be a compiled pattern from the re module."
+    },
+    "note": "This function tests whether obj is an instance of a compiled regular expression pattern, as created by re.compile.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_re(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_re(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_re_compilable": {
+    "signature": "api.types.is_re_compilable(obj)",
+    "description": "Check if the object can be compiled into a regex pattern instance.",
+    "returns": "bool",
+    "parameters": {
+      "obj": "The object to check if the object can be compiled into a regex pattern instance."
+    },
+    "note": "This function attempts to compile obj as a regular expression using re.compile and returns whether the compilation succeeds.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_re_compilable(\"[ab]\"))"
+  },
+  "api.types.is_scalar": {
+    "signature": "api.types.is_scalar(val)",
+    "description": "Return True if given object is scalar.",
+    "returns": "bool",
+    "parameters": {
+      "val": "This includes: - numpy array scalar (e.g."
+    },
+    "note": "This function determines whether a given Python object is a scalar value rather than a collection. Scalars include numeric types, strings, bytes, dates, timedeltas, intervals, periods, and None.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_scalar(3))"
+  },
+  "api.types.is_signed_integer_dtype": {
+    "signature": "api.types.is_signed_integer_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of a signed integer dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "Unlike in is_any_int_dtype, timedelta64 instances will return False.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_signed_integer_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_signed_integer_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_sparse": {
+    "signature": "api.types.is_sparse(arr)",
+    "description": "Check whether an array-like is a 1-D pandas sparse array.",
+    "returns": "bool",
+    "parameters": {
+      "arr": "Array-like to check."
+    },
+    "note": "Check that the one-dimensional array-like is a pandas sparse array. Returns True if it is a pandas sparse array, not another type of sparse array.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_sparse(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_sparse(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_string_dtype": {
+    "signature": "api.types.is_string_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of the string dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "If an array is passed with an object dtype, the elements must be inferred as strings.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_string_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_string_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_timedelta64_dtype": {
+    "signature": "api.types.is_timedelta64_dtype(arr_or_dtype)",
+    "description": "Check whether an array-like or dtype is of the timedelta64 dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array-like or dtype to check."
+    },
+    "note": "This function checks if the provided array-like object or dtype corresponds to a timedelta64 dtype, which is used to represent differences between two datetime values.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_timedelta64_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_timedelta64_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_timedelta64_ns_dtype": {
+    "signature": "api.types.is_timedelta64_ns_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of the timedelta64[ns] dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "This is a very specific dtype, so generic ones like np.timedelta64 will return False if passed into this function.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_timedelta64_ns_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_timedelta64_ns_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.is_unsigned_integer_dtype": {
+    "signature": "api.types.is_unsigned_integer_dtype(arr_or_dtype)",
+    "description": "Check whether the provided array or dtype is of an unsigned integer dtype.",
+    "returns": "boolean",
+    "parameters": {
+      "arr_or_dtype": "The array or dtype to check."
+    },
+    "note": "The nullable Integer dtypes (e.g. pandas.UInt64Dtype) are also considered as integer by this function.",
+    "example": "import pandas as pd\nprint(pd.api.types.is_unsigned_integer_dtype(pd.Series([2, 4, 3, 7])))",
+    "playground": {
+      "template": "import pandas as pd\nprint(pd.api.types.is_unsigned_integer_dtype(pd.Series({{values}})))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "api.types.pandas_dtype": {
+    "signature": "api.types.pandas_dtype(dtype)",
+    "description": "Convert input into a pandas only dtype object or a numpy dtype object.",
+    "returns": "np.dtype or a pandas dtype",
+    "parameters": {
+      "dtype": "The object to be converted into a dtype."
+    },
+    "note": "This function first checks for pandas extension types registered in the dtype registry, then falls back to NumPy dtype resolution. It accepts strings, types, numpy dtypes, and pandas ExtensionDtype instances.",
+    "example": "import pandas as pd\nprint(pd.api.types.pandas_dtype(\"int64\"))"
+  },
+  "api.types.union_categoricals": {
+    "signature": "api.types.union_categoricals(to_union, sort_categories=False, ignore_order=False)",
+    "description": "Combine list-like of Categorical-like, unioning categories.",
+    "returns": "Categorical",
+    "parameters": {
+      "to_union": "Categorical, CategoricalIndex, or Series with dtype='category'.",
+      "sort_categories": "If true, resulting categories will be lexsorted, otherwise they will be ordered as they appear in the data.",
+      "ignore_order": "If true, the ordered attribute of the Categoricals will be ignored. Results in an unordered categorical."
+    },
+    "note": "All categories must have the same dtype.",
+    "resultType": "pandas.Categorical",
+    "example": "import pandas as pd\nprint(pd.api.types.union_categoricals([pd.Categorical([\"a\", \"b\", \"a\"]), pd.Categorical([\"a\", \"b\", \"a\"])]))"
+  }
+}

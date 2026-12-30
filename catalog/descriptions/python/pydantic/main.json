@@ -1,0 +1,55 @@
+{
+  "main.BaseModel": {
+    "signature": "BaseModel(**data)",
+    "description": "Base class for models that validate input against annotated fields.",
+    "returns": "BaseModel",
+    "parameters": {
+      "data": "Keyword values for the fields declared on your model subclass."
+    },
+    "resultType": "pydantic.BaseModel",
+    "note": "Validation runs locally on the sample input.",
+    "example": "from pydantic.main import BaseModel\n\nclass Person(BaseModel):\n    name: str\n    age: int = 30\n\nprint(Person(name=\"Ada\"))",
+    "playground": {
+      "template": "from pydantic.main import BaseModel\n\nclass Person(BaseModel):\n    name: str\n    age: int = 30\n\nprint(Person(name={{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "main.create_model": {
+    "signature": "create_model(model_name, *, __config__=None, __doc__=None, __base__=None, __module__=None, __validators__=None, __namespace__=None, __cls_kwargs__=None, __qualname__=None, **field_definitions)",
+    "description": "Dynamically creates and returns a new Pydantic model. In other words, create_model() dynamically creates a subclass of [BaseModel][BaseModel].",
+    "returns": "type[ModelT]",
+    "parameters": {
+      "model_name": "The name of the newly created model.",
+      "__config__": "The configuration of the new model.",
+      "__doc__": "The docstring of the new model.",
+      "__base__": "The base class or classes for the new model.",
+      "__module__": "The name of the module that the model belongs to; if None, the value is taken from sys._getframe(1)",
+      "__validators__": "A dictionary of methods that validate fields.",
+      "__namespace__": "A dictionary of attributes to add to the class namespace of the new model, such as [validators](../concepts/validators.md), methods or [computed fields][computed_field].",
+      "__cls_kwargs__": "A dictionary of keyword arguments for class creation, such as metaclass.",
+      "__qualname__": "The qualified name of the newly created model.",
+      "field_definitions": "Field definitions (TypeForm[Any] | tuple[TypeForm[Any], Any])."
+    },
+    "resultType": "pydantic.BaseModel",
+    "note": "Validation runs locally on the sample input.",
+    "example": "from pydantic.main import create_model\nprint(create_model(\"User\", name=(str, ...))(name=\"Ada\"))",
+    "playground": {
+      "template": "from pydantic.main import create_model\nprint(create_model(\"User\", name=(str, ...))(name={{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  }
+}

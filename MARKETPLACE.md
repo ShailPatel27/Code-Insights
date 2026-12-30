@@ -2,7 +2,7 @@
 
 **What does this call return? Does it change my data?** Hover over a supported Python or Java call for the answer, then open a working example beside your code. The library, comparisons and playground work without signing in.
 
-In the hover, choose **Learn More** to open the right sidebar. To compare two ways of counting items, hover over `Counter`, choose **Compare** and search for `list.count`.
+In the hover, choose **Learn More** to open the right sidebar. To compare two ways of counting items, hover over `Counter`, choose **Compare**, select `list.count` under **Comparing to** and click **Compare functions**.
 
 ![Hovering over Counter in VS Code with collections.Counter and list.count side by side in the Compare tab](https://raw.githubusercontent.com/ShailPatel27/Code-Insights/38fa7e9b58661571108026e4d4b750333540746d/images/v1-hover.png)
 
@@ -15,30 +15,52 @@ print(ranked)  # None
 ```
 
 1. Hover over `sort`. Code Insights explains why the original list changed and the assignment stored `None`.
-2. Choose **Compare** and search for `sorted` to see the two calls side by side.
+2. Choose **Compare**, select `sorted` under **Comparing to** and click **Compare functions**. Use **Compare something else** to edit either selection.
 3. Choose **Test** to edit a separate example. Your source file stays untouched.
 4. If you want to keep the original order, use **Quick Fix** on the warning to switch to `ranked = sorted(scores)`.
 
 ![Learn shows that list.sort changes the original list and returns None](https://raw.githubusercontent.com/ShailPatel27/Code-Insights/74b107193d19e7091546dcdda355289ce608440b/images/v1-learn.png)
 
-## Explore 505 offline references
+## Explore 103,318 offline references
 
 Open the **Code Insights** icon in the Activity Bar or run **Code Insights: Search Functions**. The Library keeps favorites and recent lookups on the left. The Insight view opens on the right.
 
 | Explore | Try |
 | --- | --- |
 | Python built-ins and methods | `enumerate`, `zip`, `str.split`, `dict.get` |
-| Standard library | `Counter.most_common`, `Path.with_suffix`, `re.findall` |
+| Standard library | `random.sample`, `Counter.most_common`, `Path.with_suffix`, `re.findall` |
+| Paths and files | `os.path.join`, `os.stat`, `DirEntry.is_file` |
+| Async Python | `asyncio.gather`, `TaskGroup.create_task`, `Queue.get` |
+| Django | `models.CharField`, `QuerySet.filter`, `forms.Form.is_valid`, `path` |
+| psycopg2 | `connect`, `cursor.execute`, `sql.Identifier`, `extras.execute_values` |
+| Streamlit | `st.button`, `st.sidebar.selectbox`, `st.session_state`, `AppTest.run` |
+| FastAPI | `FastAPI.get`, `APIRouter.post`, `Depends`, `Query` |
+| typing | `TypedDict`, `TypeVar`, `get_type_hints` |
+| Starlette | `Route`, `Request.json`, `TestClient.websocket_connect` |
+| Pydantic, Core and Settings | `BaseModel.model_validate`, `field_validator`, `TypeAdapter.dump_json` |
+| LangSmith | `traceable`, `RunTree.add_metadata`, `Client.list_runs` |
+| LangGraph and LangGraph SDK | `StateGraph.compile`, `interrupt`, `InMemorySaver.get` |
+| LangChain and LangChain Core | `create_agent`, `ChatPromptTemplate.from_messages`, `RunnableLambda.invoke` |
+| Ultralytics | `YOLO.predict`, `Results.plot`, `Boxes.xyxy` |
+| OpenCV | `cv2.resize`, `cv2.Canny`, `cv2.ORB_create` |
+| MediaPipe | `mp.Image`, `HandLandmarker.detect`, `AudioData.create_from_array` |
+| scikit-learn | `train_test_split`, `StandardScaler.fit_transform`, `LinearRegression.predict` |
+| Seaborn | `sns.scatterplot`, `FacetGrid.map`, `so.Plot.add` |
+| Keras | `layers.Dense`, `Model.fit`, `ops.ones` |
+| TensorFlow | `tf.constant`, `tf.GradientTape`, `Dataset.batch` |
+| PyTorch | `torch.tensor`, `nn.Linear`, `Tensor.backward` |
 | NumPy, pandas and Matplotlib | `np.mean`, `DataFrame.groupby`, `plt.bar` |
 | Java | `Math.abs`, `Math.max`, `Math.sqrt`, `Integer.parseInt`, `System.out.println` |
 
-The catalog covers 500 Python references and five Java methods. The Python parser recognizes nested calls, common import aliases and many chained calls. Dynamic types can make detection uncertain. Search the Library directly when a hover is missing.
+Matplotlib and PyTorch include inherited methods under each documented class. **Inspect API** reads local documentation for entries without a direct demonstration.
+
+The catalog covers 103,313 Python references and five Java methods. The Python parser recognizes nested calls, common import aliases and many chained calls. Dynamic types can make detection uncertain. Search the Library directly when a hover is missing.
 
 ## Change an input and see the result
 
 Open `numpy.mean` and choose **Test → Guided**. Change the axis for a two-dimensional array and run the example again. Switch to **Code** to edit the generated snippet.
 
-The playground includes **219 guided Python examples**, standard input, plot previews and local run history. You can also edit any of the 505 examples directly.
+The playground includes **12,807 guided Python examples**, standard input, plot previews and local run history. You can also edit any of the 103,318 examples directly.
 
 ![The guided NumPy playground shows how axis and keepdims affect the mean of an array](https://raw.githubusercontent.com/ShailPatel27/Code-Insights/74b107193d19e7091546dcdda355289ce608440b/images/v1-playground.png)
 

@@ -1,0 +1,126 @@
+{
+  "nn.modules.upsampling.Upsample": {
+    "signature": "nn.modules.upsampling.Upsample(size=None, scale_factor=None, mode='nearest', align_corners=None, recompute_scale_factor=None)",
+    "description": "Upsamples a given multi-channel 1D (temporal), 2D (spatial) or 3D (volumetric) data.",
+    "parameters": {
+      "size": "output spatial sizes",
+      "scale_factor": "multiplier for spatial size. Has to match input size if it is a tuple.",
+      "mode": "the upsampling algorithm: one of 'nearest', 'linear', 'bilinear', 'bicubic' and 'trilinear'. Default: 'nearest'",
+      "align_corners": "if True, the corner pixels of the input and output tensors are aligned, and thus preserving the values at those pixels. This only has effect when mode is 'linear', 'bilinear', 'bicubic', or 'trilinear'. Default: False",
+      "recompute_scale_factor": "recompute the scale_factor for use in the interpolation calculation."
+    },
+    "returns": "nn.modules.upsampling.Upsample",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.nn.modules.upsampling.Upsample",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.Upsample(2)\nprint(layer(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.Upsample(2)\nprint(layer(x))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.upsampling.Upsample.extra_repr": {
+    "signature": "nn.modules.upsampling.Upsample.extra_repr()",
+    "description": "Return the extra representation of the module.",
+    "parameters": {},
+    "returns": "str",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.Upsample(2)\nprint(repr(layer.extra_repr()))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.Upsample(2)\nprint(repr(layer.extra_repr()))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.upsampling.Upsample.forward": {
+    "signature": "nn.modules.upsampling.Upsample.forward(input)",
+    "description": "Upsamples a given multi-channel 1D (temporal), 2D (spatial) or 3D (volumetric) data.",
+    "parameters": {
+      "input": "Input tensor."
+    },
+    "returns": "Tensor",
+    "note": "Call the module directly in application code so registered hooks also run.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.Upsample(2)\nprint(layer.forward(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.Upsample(2)\nprint(layer.forward(x))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.upsampling.UpsamplingBilinear2d": {
+    "signature": "nn.modules.upsampling.UpsamplingBilinear2d(size=None, scale_factor=None)",
+    "description": "Applies a 2D bilinear upsampling to an input signal composed of several input channels.",
+    "parameters": {
+      "size": "output spatial sizes scale_factor (float or Tuple[float, float], optional): multiplier for spatial size.",
+      "scale_factor": "Scale factor argument for UpsamplingBilinear2d."
+    },
+    "returns": "nn.modules.upsampling.UpsamplingBilinear2d",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.modules.upsampling.Upsample",
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.nn.modules.upsampling.UpsamplingBilinear2d",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.UpsamplingBilinear2d(2)\nprint(layer(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.UpsamplingBilinear2d(2)\nprint(layer(x))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  },
+  "nn.modules.upsampling.UpsamplingNearest2d": {
+    "signature": "nn.modules.upsampling.UpsamplingNearest2d(size=None, scale_factor=None)",
+    "description": "Applies a 2D nearest neighbor upsampling to an input signal composed of several input channels.",
+    "parameters": {
+      "size": "output spatial sizes scale_factor (float or Tuple[float, float], optional): multiplier for spatial size.",
+      "scale_factor": "Scale factor argument for UpsamplingNearest2d."
+    },
+    "returns": "nn.modules.upsampling.UpsamplingNearest2d",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.modules.upsampling.Upsample",
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.nn.modules.upsampling.UpsamplingNearest2d",
+    "example": "import torch\ntorch.manual_seed(7)\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.UpsamplingNearest2d(2)\nprint(layer(x))",
+    "playground": {
+      "template": "import torch\ntorch.manual_seed({{seed}})\nx = torch.arange(16.).reshape(1, 1, 4, 4)\nlayer = torch.nn.modules.upsampling.UpsamplingNearest2d(2)\nprint(layer(x))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Random seed",
+          "type": "integer",
+          "default": 7
+        }
+      ]
+    }
+  }
+}

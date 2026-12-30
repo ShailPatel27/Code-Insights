@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { createHash, randomBytes } from 'node:crypto';
 import { compact, direct, endpoint, providers, type Profile, type Provider, type Turn } from './providers';
+import { answerPreferences } from './answers';
 import type { Insight } from '../data/insightsLoader';
 
 const host = 'https://code-insights-ai-api.shailpatel2709.workers.dev';
@@ -45,7 +46,7 @@ export class AiClient {
       signal: signal ?? AbortSignal.timeout(15000),
       headers: {
         'Content-Type': 'application/json',
-        'X-Code-Insights-Version': '1.0.0',
+        'X-Code-Insights-Version': this.context.extension.packageJSON.version,
         ...(token ? { Authorization: 'Bearer ' + token } : {}),
       },
       body: JSON.stringify(payload),
@@ -315,7 +316,7 @@ export class AiClient {
     entry: Insight,
     history: Turn[],
     question: string,
-    style: string,
+    preferences: ReturnType<typeof answerPreferences>,
     general: boolean,
     force: boolean,
     cancel: AbortSignal,
@@ -325,6 +326,9 @@ export class AiClient {
     }
     const signal = AbortSignal.any([cancel, AbortSignal.timeout(60000)]);
     const { messages, summary, omitted } = compact(history, question, force);
+    // The published Worker accepts a single legacy style. Include the full
+    // preferences on this request only, keeping saved questions unchanged.
+    messages[messages.length - 1].content += '\n\nAnswer preferences: ' + preferences.instruction;
     const reference = general
       ? ''
       : [entry.language, entry.key, entry.signature, entry.description, entry.returns, entry.note]
@@ -335,7 +339,7 @@ export class AiClient {
     if (mode === 'hosted') {
       const data = await this.call<{ answer: string; paid: boolean; remaining: number; quota: number }>(
         'chat',
-        { context, messages, style },
+        { context, messages, style: preferences.detail },
         session.token,
         signal,
       );
@@ -359,7 +363,7 @@ export class AiClient {
     await this.call('session', {}, session.token, signal);
     const system =
       'Teach programming in the language of the reference or question. Answer accurately in a ' +
-      style +
+      preferences.detail +
       ' style. Do not claim to run code. Use Markdown.\n' +
       context;
     return { text: await direct(JSON.parse(profile), system, messages, signal), omitted };

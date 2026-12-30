@@ -147,7 +147,7 @@
     }
   },
   "correlation": {
-    "signature": "correlation(x, y)",
+    "signature": "correlation(x, y, /, *, method='linear')",
     "description": "Estimates the Pearson correlation of paired measurements by default.",
     "returns": "float",
     "note": "A constant sequence makes the coefficient undefined.",
@@ -156,11 +156,37 @@
     "resultType": "float",
     "parameters": {
       "x": "First series of paired observations.",
-      "y": "Second series, paired by position with x."
+      "y": "Second series, paired by position with x.",
+      "method": "Use linear for Pearson correlation or ranked for Spearman rank correlation (Python 3.12+)."
+    },
+    "playground": {
+      "template": "import statistics\nprint(round(statistics.correlation({{x}}, {{y}}), 3))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "First series",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Second series",
+          "type": "array",
+          "default": [
+            6,
+            4,
+            2
+          ]
+        }
+      ]
     }
   },
   "covariance": {
-    "signature": "covariance(x, y)",
+    "signature": "covariance(x, y, /)",
     "description": "Estimates how two samples vary together.",
     "returns": "float",
     "note": "Both sequences must have equal length and at least two observations.",
@@ -170,10 +196,35 @@
     "parameters": {
       "x": "First series of paired observations.",
       "y": "Second series, paired by position with x."
+    },
+    "playground": {
+      "template": "import statistics\nprint(statistics.covariance({{x}}, {{y}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "First series",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Second series",
+          "type": "array",
+          "default": [
+            2,
+            4,
+            6
+          ]
+        }
+      ]
     }
   },
   "linear_regression": {
-    "signature": "linear_regression(x, y, *, proportional=False)",
+    "signature": "linear_regression(x, y, /, *, proportional=False)",
     "description": "Fits a straight line to paired observations by least squares.",
     "returns": "LinearRegression",
     "note": "Available since Python 3.10 and requires variation in x.",
@@ -183,6 +234,32 @@
       "x": "First series of paired observations.",
       "y": "Second series, paired by position with x.",
       "proportional": "Force the fitted line through the origin when True."
+    },
+    "resultType": "statistics.LinearRegression",
+    "playground": {
+      "template": "import statistics\nfit = statistics.linear_regression({{x}}, {{y}})\nprint(fit.slope, fit.intercept)",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "First series",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Second series",
+          "type": "array",
+          "default": [
+            3,
+            5,
+            7
+          ]
+        }
+      ]
     }
   }
 }

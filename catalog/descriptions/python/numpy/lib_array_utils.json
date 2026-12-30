@@ -1,0 +1,59 @@
+{
+  "lib.array_utils.byte_bounds": {
+    "signature": "lib.array_utils.byte_bounds(a)",
+    "description": "Returns pointers to the end-points of an array.",
+    "parameters": {
+      "a": "Input array. It must conform to the Python-side of the array interface."
+    },
+    "returns": "tuple of 2 integers",
+    "note": "Check the installed NumPy version with np.__version__ if this API is unavailable.",
+    "example": "import numpy as np\nimport numpy.lib.array_utils\nprint(np.lib.array_utils.byte_bounds(np.array([[4, 1], [1, 3]])))",
+    "playground": {
+      "template": "import numpy as np\nimport numpy.lib.array_utils\nprint(np.lib.array_utils.byte_bounds(np.array({{matrix}})))",
+      "inputs": [
+        {
+          "name": "matrix",
+          "label": "Matrix",
+          "type": "array",
+          "default": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "lib.array_utils.normalize_axis_index": {
+    "signature": "lib.array_utils.normalize_axis_index(axis, ndim, msg_prefix=None)",
+    "description": "Normalizes an axis index, axis, such that is a valid positive index into the shape of array with ndim dimensions. Raises an AxisError with an appropriate message if this is not possible.",
+    "parameters": {
+      "axis": "The un-normalized index of the axis. Can be negative",
+      "ndim": "The number of dimensions of the array that axis should be normalized against",
+      "msg_prefix": "A prefix to put before the message, typically the name of the argument"
+    },
+    "returns": "int",
+    "note": "Used internally by all axis-checking logic.",
+    "example": "import numpy as np\nimport numpy.lib.array_utils\nprint(np.lib.array_utils.normalize_axis_index(-1, 3))",
+    "output": "2"
+  },
+  "lib.array_utils.normalize_axis_tuple": {
+    "signature": "lib.array_utils.normalize_axis_tuple(axis, ndim, argname=None, allow_duplicate=False)",
+    "description": "Normalizes an axis argument into a tuple of non-negative integer axes.",
+    "parameters": {
+      "axis": "The un-normalized index or indices of the axis.",
+      "ndim": "The number of dimensions of the array that axis should be normalized against.",
+      "argname": "A prefix to put before the error message, typically the name of the argument.",
+      "allow_duplicate": "If False, the default, disallow an axis from being specified twice."
+    },
+    "returns": "tuple of int",
+    "note": "This handles shorthands such as 1 and converts them to (1,), as well as performing the handling of negative indices covered by normalize_axis_index.",
+    "example": "import numpy as np\nimport numpy.lib.array_utils\nprint(np.lib.array_utils.normalize_axis_tuple((0, -1), 3))",
+    "output": "(0, 2)"
+  }
+}

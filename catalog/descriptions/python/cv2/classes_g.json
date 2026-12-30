@@ -1,0 +1,1551 @@
+{
+  "GArrayT.type": {
+    "signature": "GArrayT.type()",
+    "description": "Type for GArrayT.",
+    "returns": "gapi.ArgType",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GArrayT.type) or 'GArrayT.type() -> gapi.ArgType')"
+  },
+  "GComputation.apply": {
+    "signature": "GComputation.apply(callback, args=...)",
+    "description": "Compile graph on-the-fly and immediately execute it on the inputs data vectors.",
+    "returns": "Sequence[GRunArg]",
+    "parameters": {
+      "callback": "Callback (ExtractArgsCallback).",
+      "args": "a list of compilation arguments to pass to the underlying compilation process."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GComputation.apply) or 'GComputation.apply(callback, args=...) -> Sequence[GRunArg]')"
+  },
+  "GComputation.compileStreaming": {
+    "signature": "GComputation.compileStreaming(in_metas, args=...)",
+    "description": "Compile the computation for streaming mode.",
+    "returns": "GStreamingCompiled",
+    "parameters": {
+      "in_metas": "vector of input metadata configuration.",
+      "args": "compilation arguments for this compilation process.",
+      "callback": "Callback (ExtractMetaCallback)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.GStreamingCompiled",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GComputation.compileStreaming) or 'GComputation.compileStreaming(in_metas, args=...) -> GStreamingCompiled')"
+  },
+  "GFTTDetector.clear": {
+    "signature": "GFTTDetector.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.clear) or 'GFTTDetector.clear() -> None')"
+  },
+  "GFTTDetector.compute": {
+    "signature": "GFTTDetector.compute(image, keypoints, descriptors=...)",
+    "description": "Computes the descriptors for a set of keypoints detected in an image (first variant) or image set (second variant).",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image.",
+      "keypoints": "Input collection of keypoints.",
+      "descriptors": "Computed descriptors.",
+      "images": "Image set."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.compute) or 'GFTTDetector.compute(image, keypoints, descriptors=...) -> tuple[Sequence[KeyPoint], ndarray]')"
+  },
+  "GFTTDetector.create": {
+    "signature": "GFTTDetector.create(maxCorners=..., qualityLevel=..., minDistance=..., blockSize=..., useHarrisDetector=..., k=...)",
+    "description": "Create for GFTTDetector.",
+    "returns": "GFTTDetector",
+    "parameters": {
+      "maxCorners": "Max corners (int).",
+      "qualityLevel": "Quality level (float).",
+      "minDistance": "Min distance (float).",
+      "blockSize": "Block size (int).",
+      "useHarrisDetector": "Use harris detector (bool).",
+      "k": "K (float).",
+      "gradientSize": "Gradient size (int)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.GFTTDetector",
+    "example": "import cv2\nprint(type(cv2.GFTTDetector.create()).__name__)"
+  },
+  "GFTTDetector.defaultNorm": {
+    "signature": "GFTTDetector.defaultNorm()",
+    "description": "Default norm for GFTTDetector.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.defaultNorm())"
+  },
+  "GFTTDetector.descriptorSize": {
+    "signature": "GFTTDetector.descriptorSize()",
+    "description": "Descriptor size for GFTTDetector.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.descriptorSize())"
+  },
+  "GFTTDetector.descriptorType": {
+    "signature": "GFTTDetector.descriptorType()",
+    "description": "Descriptor type for GFTTDetector.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.descriptorType())"
+  },
+  "GFTTDetector.detect": {
+    "signature": "GFTTDetector.detect(image, mask=...)",
+    "description": "Detects keypoints in an image (first variant) or image set (second variant).",
+    "returns": "Sequence[KeyPoint]",
+    "parameters": {
+      "image": "Image.",
+      "mask": "Mask specifying where to look for keypoints (optional).",
+      "images": "Image set.",
+      "masks": "Masks for each input image specifying where to look for keypoints (optional)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.tile(img, (24, 24))\nobj = cv2.GFTTDetector_create()\nprint(len(obj.detect(img, None)))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nimg = np.tile(img, (24, 24))\nobj = cv2.GFTTDetector_create()\nprint(len(obj.detect(img, None)))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "GFTTDetector.detectAndCompute": {
+    "signature": "GFTTDetector.detectAndCompute(image, mask, descriptors=..., useProvidedKeypoints=...)",
+    "description": "Detects keypoints and computes the descriptors",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image (ndarray).",
+      "mask": "Mask (ndarray | None).",
+      "descriptors": "Descriptors (ndarray | None).",
+      "useProvidedKeypoints": "Use provided keypoints (bool)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.detectAndCompute) or 'GFTTDetector.detectAndCompute(image, mask, descriptors=..., useProvidedKeypoints=...) -> tuple[Sequence[KeyPoint], ndarray]')"
+  },
+  "GFTTDetector.empty": {
+    "signature": "GFTTDetector.empty()",
+    "description": "Empty for GFTTDetector.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.empty())"
+  },
+  "GFTTDetector.getBlockSize": {
+    "signature": "GFTTDetector.getBlockSize()",
+    "description": "Returns the block size.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.getBlockSize())"
+  },
+  "GFTTDetector.getDefaultName": {
+    "signature": "GFTTDetector.getDefaultName()",
+    "description": "Returns the default name.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.getDefaultName())"
+  },
+  "GFTTDetector.getGradientSize": {
+    "signature": "GFTTDetector.getGradientSize()",
+    "description": "Returns the gradient size.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.getGradientSize())"
+  },
+  "GFTTDetector.getHarrisDetector": {
+    "signature": "GFTTDetector.getHarrisDetector()",
+    "description": "Returns the harris detector.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.getHarrisDetector())"
+  },
+  "GFTTDetector.getK": {
+    "signature": "GFTTDetector.getK()",
+    "description": "Returns the k.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.getK())"
+  },
+  "GFTTDetector.getMaxFeatures": {
+    "signature": "GFTTDetector.getMaxFeatures()",
+    "description": "Returns the max features.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.getMaxFeatures())"
+  },
+  "GFTTDetector.getMinDistance": {
+    "signature": "GFTTDetector.getMinDistance()",
+    "description": "Returns the min distance.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.getMinDistance())"
+  },
+  "GFTTDetector.getQualityLevel": {
+    "signature": "GFTTDetector.getQualityLevel()",
+    "description": "Returns the quality level.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nobj = cv2.GFTTDetector_create()\nprint(obj.getQualityLevel())"
+  },
+  "GFTTDetector.read": {
+    "signature": "GFTTDetector.read(fileName)",
+    "description": "Read for GFTTDetector.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "arg1": "Arg1 (FileNode)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.read) or 'GFTTDetector.read(fileName) -> None')"
+  },
+  "GFTTDetector.save": {
+    "signature": "GFTTDetector.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.save) or 'GFTTDetector.save(filename) -> None')"
+  },
+  "GFTTDetector.setBlockSize": {
+    "signature": "GFTTDetector.setBlockSize(blockSize)",
+    "description": "Sets the block size.",
+    "returns": "None",
+    "parameters": {
+      "blockSize": "Block size (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.setBlockSize) or 'GFTTDetector.setBlockSize(blockSize) -> None')"
+  },
+  "GFTTDetector.setGradientSize": {
+    "signature": "GFTTDetector.setGradientSize(gradientSize_)",
+    "description": "Sets the gradient size.",
+    "returns": "None",
+    "parameters": {
+      "gradientSize_": "Gradient size (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.setGradientSize) or 'GFTTDetector.setGradientSize(gradientSize_) -> None')"
+  },
+  "GFTTDetector.setHarrisDetector": {
+    "signature": "GFTTDetector.setHarrisDetector(val)",
+    "description": "Sets the harris detector.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (bool)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.setHarrisDetector) or 'GFTTDetector.setHarrisDetector(val) -> None')"
+  },
+  "GFTTDetector.setK": {
+    "signature": "GFTTDetector.setK(k)",
+    "description": "Sets the k.",
+    "returns": "None",
+    "parameters": {
+      "k": "K (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.setK) or 'GFTTDetector.setK(k) -> None')"
+  },
+  "GFTTDetector.setMaxFeatures": {
+    "signature": "GFTTDetector.setMaxFeatures(maxFeatures)",
+    "description": "Sets the max features.",
+    "returns": "None",
+    "parameters": {
+      "maxFeatures": "Max features (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.setMaxFeatures) or 'GFTTDetector.setMaxFeatures(maxFeatures) -> None')"
+  },
+  "GFTTDetector.setMinDistance": {
+    "signature": "GFTTDetector.setMinDistance(minDistance)",
+    "description": "Sets the min distance.",
+    "returns": "None",
+    "parameters": {
+      "minDistance": "Min distance (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.setMinDistance) or 'GFTTDetector.setMinDistance(minDistance) -> None')"
+  },
+  "GFTTDetector.setQualityLevel": {
+    "signature": "GFTTDetector.setQualityLevel(qlevel)",
+    "description": "Sets the quality level.",
+    "returns": "None",
+    "parameters": {
+      "qlevel": "Qlevel (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.setQualityLevel) or 'GFTTDetector.setQualityLevel(qlevel) -> None')"
+  },
+  "GFTTDetector.write": {
+    "signature": "GFTTDetector.write(fileName)",
+    "description": "Write for GFTTDetector.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GFTTDetector.write) or 'GFTTDetector.write(fileName) -> None')"
+  },
+  "GInferInputs.setInput": {
+    "signature": "GInferInputs.setInput(name, value)",
+    "description": "Sets the input.",
+    "returns": "GInferInputs",
+    "parameters": {
+      "name": "Name (str).",
+      "value": "Value (GMat)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "resultType": "cv2.GInferInputs",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GInferInputs.setInput) or 'GInferInputs.setInput(name, value) -> GInferInputs')"
+  },
+  "GInferListInputs.setInput": {
+    "signature": "GInferListInputs.setInput(name, value)",
+    "description": "Sets the input.",
+    "returns": "GInferListInputs",
+    "parameters": {
+      "name": "Name (str).",
+      "value": "Value (GArrayT)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "resultType": "cv2.GInferListInputs",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GInferListInputs.setInput) or 'GInferListInputs.setInput(name, value) -> GInferListInputs')"
+  },
+  "GInferListOutputs.at": {
+    "signature": "GInferListOutputs.at(name)",
+    "description": "At for GInferListOutputs.",
+    "returns": "GArrayT",
+    "parameters": {
+      "name": "Name (str)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.GArrayT",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GInferListOutputs.at) or 'GInferListOutputs.at(name) -> GArrayT')"
+  },
+  "GInferOutputs.at": {
+    "signature": "GInferOutputs.at(name)",
+    "description": "At for GInferOutputs.",
+    "returns": "GMat",
+    "parameters": {
+      "name": "Name (str)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.GMat",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GInferOutputs.at) or 'GInferOutputs.at(name) -> GMat')"
+  },
+  "GKernelPackage.size": {
+    "signature": "GKernelPackage.size()",
+    "description": "Returns total number of kernels in the package (across all backends included)",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GKernelPackage.size) or 'GKernelPackage.size() -> int')"
+  },
+  "GMatDesc.asInterleaved": {
+    "signature": "GMatDesc.asInterleaved()",
+    "description": "As interleaved for GMatDesc.",
+    "returns": "GMatDesc",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.GMatDesc",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.asInterleaved) or 'GMatDesc.asInterleaved() -> GMatDesc')"
+  },
+  "GMatDesc.asPlanar": {
+    "signature": "GMatDesc.asPlanar()",
+    "description": "As planar for GMatDesc.",
+    "returns": "GMatDesc",
+    "parameters": {
+      "planes": "Planes (int)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.GMatDesc",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.asPlanar) or 'GMatDesc.asPlanar() -> GMatDesc')"
+  },
+  "GMatDesc.chan": {
+    "signature": "GMatDesc.chan",
+    "description": "The chan field of GMatDesc.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Check the field type before assigning a new value. Some fields are read-only.",
+    "attribute": true,
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.chan) or 'GMatDesc.chan -> int')"
+  },
+  "GMatDesc.depth": {
+    "signature": "GMatDesc.depth",
+    "description": "The depth field of GMatDesc.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Check the field type before assigning a new value. Some fields are read-only.",
+    "attribute": true,
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.depth) or 'GMatDesc.depth -> int')"
+  },
+  "GMatDesc.dims": {
+    "signature": "GMatDesc.dims",
+    "description": "The dims field of GMatDesc.",
+    "returns": "Sequence[int]",
+    "parameters": {},
+    "note": "Check the field type before assigning a new value. Some fields are read-only.",
+    "attribute": true,
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.dims) or 'GMatDesc.dims -> Sequence[int]')"
+  },
+  "GMatDesc.planar": {
+    "signature": "GMatDesc.planar",
+    "description": "The planar field of GMatDesc.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Check the field type before assigning a new value. Some fields are read-only.",
+    "attribute": true,
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.planar) or 'GMatDesc.planar -> bool')"
+  },
+  "GMatDesc.size": {
+    "signature": "GMatDesc.size",
+    "description": "The size field of GMatDesc.",
+    "returns": "Size",
+    "parameters": {},
+    "note": "Check the field type before assigning a new value. Some fields are read-only.",
+    "attribute": true,
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.size) or 'GMatDesc.size -> Size')"
+  },
+  "GMatDesc.withDepth": {
+    "signature": "GMatDesc.withDepth(ddepth)",
+    "description": "With depth for GMatDesc.",
+    "returns": "GMatDesc",
+    "parameters": {
+      "ddepth": "Ddepth (int)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.GMatDesc",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.withDepth) or 'GMatDesc.withDepth(ddepth) -> GMatDesc')"
+  },
+  "GMatDesc.withSize": {
+    "signature": "GMatDesc.withSize(sz)",
+    "description": "With size for GMatDesc.",
+    "returns": "GMatDesc",
+    "parameters": {
+      "sz": "Sz (Size)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.GMatDesc",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.withSize) or 'GMatDesc.withSize(sz) -> GMatDesc')"
+  },
+  "GMatDesc.withSizeDelta": {
+    "signature": "GMatDesc.withSizeDelta(delta)",
+    "description": "With size delta for GMatDesc.",
+    "returns": "GMatDesc",
+    "parameters": {
+      "delta": "Delta (Size).",
+      "dx": "Dx (int).",
+      "dy": "Dy (int)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.GMatDesc",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.withSizeDelta) or 'GMatDesc.withSizeDelta(delta) -> GMatDesc')"
+  },
+  "GMatDesc.withType": {
+    "signature": "GMatDesc.withType(ddepth, dchan)",
+    "description": "With type for GMatDesc.",
+    "returns": "GMatDesc",
+    "parameters": {
+      "ddepth": "Ddepth (int).",
+      "dchan": "Dchan (int)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.GMatDesc",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GMatDesc.withType) or 'GMatDesc.withType(ddepth, dchan) -> GMatDesc')"
+  },
+  "GOpaqueT.type": {
+    "signature": "GOpaqueT.type()",
+    "description": "Type for GOpaqueT.",
+    "returns": "gapi.ArgType",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GOpaqueT.type) or 'GOpaqueT.type() -> gapi.ArgType')"
+  },
+  "GStreamingCompiled.pull": {
+    "signature": "GStreamingCompiled.pull()",
+    "description": "Get the next processed frame from the pipeline.",
+    "returns": "tuple[bool, Sequence[GRunArg] | Sequence[GOptRunArg]]",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GStreamingCompiled.pull) or 'GStreamingCompiled.pull() -> tuple[bool, Sequence[GRunArg] | Sequence[GOptRunArg]]')"
+  },
+  "GStreamingCompiled.running": {
+    "signature": "GStreamingCompiled.running()",
+    "description": "Test if the pipeline is running.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GStreamingCompiled.running) or 'GStreamingCompiled.running() -> bool')"
+  },
+  "GStreamingCompiled.setSource": {
+    "signature": "GStreamingCompiled.setSource(callback)",
+    "description": "Specify the input data to GStreamingCompiled for processing, a generic version.",
+    "returns": "None",
+    "parameters": {
+      "callback": "Callback (ExtractArgsCallback)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GStreamingCompiled.setSource) or 'GStreamingCompiled.setSource(callback) -> None')"
+  },
+  "GStreamingCompiled.start": {
+    "signature": "GStreamingCompiled.start()",
+    "description": "Start the pipeline execution.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GStreamingCompiled.start) or 'GStreamingCompiled.start() -> None')"
+  },
+  "GStreamingCompiled.stop": {
+    "signature": "GStreamingCompiled.stop()",
+    "description": "Stop (abort) processing the pipeline.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GStreamingCompiled.stop) or 'GStreamingCompiled.stop() -> None')"
+  },
+  "GeneralizedHough.clear": {
+    "signature": "GeneralizedHough.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.clear) or 'GeneralizedHough.clear() -> None')"
+  },
+  "GeneralizedHough.detect": {
+    "signature": "GeneralizedHough.detect(image, positions=..., votes=...)",
+    "description": "Detect for GeneralizedHough.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "image": "Image (ndarray).",
+      "positions": "Positions (ndarray | None).",
+      "votes": "Votes (ndarray | None).",
+      "edges": "Edges (ndarray).",
+      "dx": "Dx (ndarray).",
+      "dy": "Dy (ndarray)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.detect) or 'GeneralizedHough.detect(image, positions=..., votes=...) -> tuple[ndarray, ndarray]')"
+  },
+  "GeneralizedHough.empty": {
+    "signature": "GeneralizedHough.empty()",
+    "description": "Returns true if the Algorithm is empty (e.g.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.empty) or 'GeneralizedHough.empty() -> bool')"
+  },
+  "GeneralizedHough.getCannyHighThresh": {
+    "signature": "GeneralizedHough.getCannyHighThresh()",
+    "description": "Returns the canny high thresh.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.getCannyHighThresh) or 'GeneralizedHough.getCannyHighThresh() -> int')"
+  },
+  "GeneralizedHough.getCannyLowThresh": {
+    "signature": "GeneralizedHough.getCannyLowThresh()",
+    "description": "Returns the canny low thresh.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.getCannyLowThresh) or 'GeneralizedHough.getCannyLowThresh() -> int')"
+  },
+  "GeneralizedHough.getDefaultName": {
+    "signature": "GeneralizedHough.getDefaultName()",
+    "description": "Returns the algorithm string identifier.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.getDefaultName) or 'GeneralizedHough.getDefaultName() -> str')"
+  },
+  "GeneralizedHough.getDp": {
+    "signature": "GeneralizedHough.getDp()",
+    "description": "Returns the dp.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.getDp) or 'GeneralizedHough.getDp() -> float')"
+  },
+  "GeneralizedHough.getMaxBufferSize": {
+    "signature": "GeneralizedHough.getMaxBufferSize()",
+    "description": "Returns the max buffer size.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.getMaxBufferSize) or 'GeneralizedHough.getMaxBufferSize() -> int')"
+  },
+  "GeneralizedHough.getMinDist": {
+    "signature": "GeneralizedHough.getMinDist()",
+    "description": "Returns the min dist.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.getMinDist) or 'GeneralizedHough.getMinDist() -> float')"
+  },
+  "GeneralizedHough.read": {
+    "signature": "GeneralizedHough.read(fn)",
+    "description": "Reads algorithm parameters from a file storage",
+    "returns": "None",
+    "parameters": {
+      "fn": "Fn (FileNode)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.read) or 'GeneralizedHough.read(fn) -> None')"
+  },
+  "GeneralizedHough.save": {
+    "signature": "GeneralizedHough.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.save) or 'GeneralizedHough.save(filename) -> None')"
+  },
+  "GeneralizedHough.setCannyHighThresh": {
+    "signature": "GeneralizedHough.setCannyHighThresh(cannyHighThresh)",
+    "description": "Sets the canny high thresh.",
+    "returns": "None",
+    "parameters": {
+      "cannyHighThresh": "Canny high thresh (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.setCannyHighThresh) or 'GeneralizedHough.setCannyHighThresh(cannyHighThresh) -> None')"
+  },
+  "GeneralizedHough.setCannyLowThresh": {
+    "signature": "GeneralizedHough.setCannyLowThresh(cannyLowThresh)",
+    "description": "Sets the canny low thresh.",
+    "returns": "None",
+    "parameters": {
+      "cannyLowThresh": "Canny low thresh (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.setCannyLowThresh) or 'GeneralizedHough.setCannyLowThresh(cannyLowThresh) -> None')"
+  },
+  "GeneralizedHough.setDp": {
+    "signature": "GeneralizedHough.setDp(dp)",
+    "description": "Sets the dp.",
+    "returns": "None",
+    "parameters": {
+      "dp": "Dp (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.setDp) or 'GeneralizedHough.setDp(dp) -> None')"
+  },
+  "GeneralizedHough.setMaxBufferSize": {
+    "signature": "GeneralizedHough.setMaxBufferSize(maxBufferSize)",
+    "description": "Sets the max buffer size.",
+    "returns": "None",
+    "parameters": {
+      "maxBufferSize": "Max buffer size (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.setMaxBufferSize) or 'GeneralizedHough.setMaxBufferSize(maxBufferSize) -> None')"
+  },
+  "GeneralizedHough.setMinDist": {
+    "signature": "GeneralizedHough.setMinDist(minDist)",
+    "description": "Sets the min dist.",
+    "returns": "None",
+    "parameters": {
+      "minDist": "Min dist (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.setMinDist) or 'GeneralizedHough.setMinDist(minDist) -> None')"
+  },
+  "GeneralizedHough.setTemplate": {
+    "signature": "GeneralizedHough.setTemplate(templ, templCenter=...)",
+    "description": "Sets the template.",
+    "returns": "None",
+    "parameters": {
+      "templ": "Templ (ndarray).",
+      "templCenter": "Templ center (Point).",
+      "edges": "Edges (ndarray).",
+      "dx": "Dx (ndarray).",
+      "dy": "Dy (ndarray)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.setTemplate) or 'GeneralizedHough.setTemplate(templ, templCenter=...) -> None')"
+  },
+  "GeneralizedHough.write": {
+    "signature": "GeneralizedHough.write(fs)",
+    "description": "Write for GeneralizedHough.",
+    "returns": "None",
+    "parameters": {
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHough.write) or 'GeneralizedHough.write(fs) -> None')"
+  },
+  "GeneralizedHoughBallard.clear": {
+    "signature": "GeneralizedHoughBallard.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.clear) or 'GeneralizedHoughBallard.clear() -> None')"
+  },
+  "GeneralizedHoughBallard.detect": {
+    "signature": "GeneralizedHoughBallard.detect(image, positions=..., votes=...)",
+    "description": "Detect for GeneralizedHoughBallard.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "image": "Image (ndarray).",
+      "positions": "Positions (ndarray | None).",
+      "votes": "Votes (ndarray | None).",
+      "edges": "Edges (ndarray).",
+      "dx": "Dx (ndarray).",
+      "dy": "Dy (ndarray)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.detect) or 'GeneralizedHoughBallard.detect(image, positions=..., votes=...) -> tuple[ndarray, ndarray]')"
+  },
+  "GeneralizedHoughBallard.empty": {
+    "signature": "GeneralizedHoughBallard.empty()",
+    "description": "Returns true if the Algorithm is empty (e.g.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.empty) or 'GeneralizedHoughBallard.empty() -> bool')"
+  },
+  "GeneralizedHoughBallard.getCannyHighThresh": {
+    "signature": "GeneralizedHoughBallard.getCannyHighThresh()",
+    "description": "Returns the canny high thresh.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.getCannyHighThresh) or 'GeneralizedHoughBallard.getCannyHighThresh() -> int')"
+  },
+  "GeneralizedHoughBallard.getCannyLowThresh": {
+    "signature": "GeneralizedHoughBallard.getCannyLowThresh()",
+    "description": "Returns the canny low thresh.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.getCannyLowThresh) or 'GeneralizedHoughBallard.getCannyLowThresh() -> int')"
+  },
+  "GeneralizedHoughBallard.getDefaultName": {
+    "signature": "GeneralizedHoughBallard.getDefaultName()",
+    "description": "Returns the algorithm string identifier.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.getDefaultName) or 'GeneralizedHoughBallard.getDefaultName() -> str')"
+  },
+  "GeneralizedHoughBallard.getDp": {
+    "signature": "GeneralizedHoughBallard.getDp()",
+    "description": "Returns the dp.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.getDp) or 'GeneralizedHoughBallard.getDp() -> float')"
+  },
+  "GeneralizedHoughBallard.getLevels": {
+    "signature": "GeneralizedHoughBallard.getLevels()",
+    "description": "Returns the levels.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.getLevels) or 'GeneralizedHoughBallard.getLevels() -> int')"
+  },
+  "GeneralizedHoughBallard.getMaxBufferSize": {
+    "signature": "GeneralizedHoughBallard.getMaxBufferSize()",
+    "description": "Returns the max buffer size.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.getMaxBufferSize) or 'GeneralizedHoughBallard.getMaxBufferSize() -> int')"
+  },
+  "GeneralizedHoughBallard.getMinDist": {
+    "signature": "GeneralizedHoughBallard.getMinDist()",
+    "description": "Returns the min dist.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.getMinDist) or 'GeneralizedHoughBallard.getMinDist() -> float')"
+  },
+  "GeneralizedHoughBallard.getVotesThreshold": {
+    "signature": "GeneralizedHoughBallard.getVotesThreshold()",
+    "description": "Returns the votes threshold.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.getVotesThreshold) or 'GeneralizedHoughBallard.getVotesThreshold() -> int')"
+  },
+  "GeneralizedHoughBallard.read": {
+    "signature": "GeneralizedHoughBallard.read(fn)",
+    "description": "Reads algorithm parameters from a file storage",
+    "returns": "None",
+    "parameters": {
+      "fn": "Fn (FileNode)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.read) or 'GeneralizedHoughBallard.read(fn) -> None')"
+  },
+  "GeneralizedHoughBallard.save": {
+    "signature": "GeneralizedHoughBallard.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.save) or 'GeneralizedHoughBallard.save(filename) -> None')"
+  },
+  "GeneralizedHoughBallard.setCannyHighThresh": {
+    "signature": "GeneralizedHoughBallard.setCannyHighThresh(cannyHighThresh)",
+    "description": "Sets the canny high thresh.",
+    "returns": "None",
+    "parameters": {
+      "cannyHighThresh": "Canny high thresh (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.setCannyHighThresh) or 'GeneralizedHoughBallard.setCannyHighThresh(cannyHighThresh) -> None')"
+  },
+  "GeneralizedHoughBallard.setCannyLowThresh": {
+    "signature": "GeneralizedHoughBallard.setCannyLowThresh(cannyLowThresh)",
+    "description": "Sets the canny low thresh.",
+    "returns": "None",
+    "parameters": {
+      "cannyLowThresh": "Canny low thresh (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.setCannyLowThresh) or 'GeneralizedHoughBallard.setCannyLowThresh(cannyLowThresh) -> None')"
+  },
+  "GeneralizedHoughBallard.setDp": {
+    "signature": "GeneralizedHoughBallard.setDp(dp)",
+    "description": "Sets the dp.",
+    "returns": "None",
+    "parameters": {
+      "dp": "Dp (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.setDp) or 'GeneralizedHoughBallard.setDp(dp) -> None')"
+  },
+  "GeneralizedHoughBallard.setLevels": {
+    "signature": "GeneralizedHoughBallard.setLevels(levels)",
+    "description": "Sets the levels.",
+    "returns": "None",
+    "parameters": {
+      "levels": "Levels (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.setLevels) or 'GeneralizedHoughBallard.setLevels(levels) -> None')"
+  },
+  "GeneralizedHoughBallard.setMaxBufferSize": {
+    "signature": "GeneralizedHoughBallard.setMaxBufferSize(maxBufferSize)",
+    "description": "Sets the max buffer size.",
+    "returns": "None",
+    "parameters": {
+      "maxBufferSize": "Max buffer size (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.setMaxBufferSize) or 'GeneralizedHoughBallard.setMaxBufferSize(maxBufferSize) -> None')"
+  },
+  "GeneralizedHoughBallard.setMinDist": {
+    "signature": "GeneralizedHoughBallard.setMinDist(minDist)",
+    "description": "Sets the min dist.",
+    "returns": "None",
+    "parameters": {
+      "minDist": "Min dist (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.setMinDist) or 'GeneralizedHoughBallard.setMinDist(minDist) -> None')"
+  },
+  "GeneralizedHoughBallard.setTemplate": {
+    "signature": "GeneralizedHoughBallard.setTemplate(templ, templCenter=...)",
+    "description": "Sets the template.",
+    "returns": "None",
+    "parameters": {
+      "templ": "Templ (ndarray).",
+      "templCenter": "Templ center (Point).",
+      "edges": "Edges (ndarray).",
+      "dx": "Dx (ndarray).",
+      "dy": "Dy (ndarray)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.setTemplate) or 'GeneralizedHoughBallard.setTemplate(templ, templCenter=...) -> None')"
+  },
+  "GeneralizedHoughBallard.setVotesThreshold": {
+    "signature": "GeneralizedHoughBallard.setVotesThreshold(votesThreshold)",
+    "description": "Sets the votes threshold.",
+    "returns": "None",
+    "parameters": {
+      "votesThreshold": "Votes threshold (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.setVotesThreshold) or 'GeneralizedHoughBallard.setVotesThreshold(votesThreshold) -> None')"
+  },
+  "GeneralizedHoughBallard.write": {
+    "signature": "GeneralizedHoughBallard.write(fs)",
+    "description": "Write for GeneralizedHoughBallard.",
+    "returns": "None",
+    "parameters": {
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughBallard.write) or 'GeneralizedHoughBallard.write(fs) -> None')"
+  },
+  "GeneralizedHoughGuil.clear": {
+    "signature": "GeneralizedHoughGuil.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.clear) or 'GeneralizedHoughGuil.clear() -> None')"
+  },
+  "GeneralizedHoughGuil.detect": {
+    "signature": "GeneralizedHoughGuil.detect(image, positions=..., votes=...)",
+    "description": "Detect for GeneralizedHoughGuil.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "image": "Image (ndarray).",
+      "positions": "Positions (ndarray | None).",
+      "votes": "Votes (ndarray | None).",
+      "edges": "Edges (ndarray).",
+      "dx": "Dx (ndarray).",
+      "dy": "Dy (ndarray)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.detect) or 'GeneralizedHoughGuil.detect(image, positions=..., votes=...) -> tuple[ndarray, ndarray]')"
+  },
+  "GeneralizedHoughGuil.empty": {
+    "signature": "GeneralizedHoughGuil.empty()",
+    "description": "Returns true if the Algorithm is empty (e.g.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.empty) or 'GeneralizedHoughGuil.empty() -> bool')"
+  },
+  "GeneralizedHoughGuil.getAngleEpsilon": {
+    "signature": "GeneralizedHoughGuil.getAngleEpsilon()",
+    "description": "Returns the angle epsilon.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getAngleEpsilon) or 'GeneralizedHoughGuil.getAngleEpsilon() -> float')"
+  },
+  "GeneralizedHoughGuil.getAngleStep": {
+    "signature": "GeneralizedHoughGuil.getAngleStep()",
+    "description": "Returns the angle step.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getAngleStep) or 'GeneralizedHoughGuil.getAngleStep() -> float')"
+  },
+  "GeneralizedHoughGuil.getAngleThresh": {
+    "signature": "GeneralizedHoughGuil.getAngleThresh()",
+    "description": "Returns the angle thresh.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getAngleThresh) or 'GeneralizedHoughGuil.getAngleThresh() -> int')"
+  },
+  "GeneralizedHoughGuil.getCannyHighThresh": {
+    "signature": "GeneralizedHoughGuil.getCannyHighThresh()",
+    "description": "Returns the canny high thresh.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getCannyHighThresh) or 'GeneralizedHoughGuil.getCannyHighThresh() -> int')"
+  },
+  "GeneralizedHoughGuil.getCannyLowThresh": {
+    "signature": "GeneralizedHoughGuil.getCannyLowThresh()",
+    "description": "Returns the canny low thresh.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getCannyLowThresh) or 'GeneralizedHoughGuil.getCannyLowThresh() -> int')"
+  },
+  "GeneralizedHoughGuil.getDefaultName": {
+    "signature": "GeneralizedHoughGuil.getDefaultName()",
+    "description": "Returns the algorithm string identifier.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getDefaultName) or 'GeneralizedHoughGuil.getDefaultName() -> str')"
+  },
+  "GeneralizedHoughGuil.getDp": {
+    "signature": "GeneralizedHoughGuil.getDp()",
+    "description": "Returns the dp.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getDp) or 'GeneralizedHoughGuil.getDp() -> float')"
+  },
+  "GeneralizedHoughGuil.getLevels": {
+    "signature": "GeneralizedHoughGuil.getLevels()",
+    "description": "Returns the levels.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getLevels) or 'GeneralizedHoughGuil.getLevels() -> int')"
+  },
+  "GeneralizedHoughGuil.getMaxAngle": {
+    "signature": "GeneralizedHoughGuil.getMaxAngle()",
+    "description": "Returns the max angle.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getMaxAngle) or 'GeneralizedHoughGuil.getMaxAngle() -> float')"
+  },
+  "GeneralizedHoughGuil.getMaxBufferSize": {
+    "signature": "GeneralizedHoughGuil.getMaxBufferSize()",
+    "description": "Returns the max buffer size.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getMaxBufferSize) or 'GeneralizedHoughGuil.getMaxBufferSize() -> int')"
+  },
+  "GeneralizedHoughGuil.getMaxScale": {
+    "signature": "GeneralizedHoughGuil.getMaxScale()",
+    "description": "Returns the max scale.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getMaxScale) or 'GeneralizedHoughGuil.getMaxScale() -> float')"
+  },
+  "GeneralizedHoughGuil.getMinAngle": {
+    "signature": "GeneralizedHoughGuil.getMinAngle()",
+    "description": "Returns the min angle.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getMinAngle) or 'GeneralizedHoughGuil.getMinAngle() -> float')"
+  },
+  "GeneralizedHoughGuil.getMinDist": {
+    "signature": "GeneralizedHoughGuil.getMinDist()",
+    "description": "Returns the min dist.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getMinDist) or 'GeneralizedHoughGuil.getMinDist() -> float')"
+  },
+  "GeneralizedHoughGuil.getMinScale": {
+    "signature": "GeneralizedHoughGuil.getMinScale()",
+    "description": "Returns the min scale.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getMinScale) or 'GeneralizedHoughGuil.getMinScale() -> float')"
+  },
+  "GeneralizedHoughGuil.getPosThresh": {
+    "signature": "GeneralizedHoughGuil.getPosThresh()",
+    "description": "Returns the pos thresh.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getPosThresh) or 'GeneralizedHoughGuil.getPosThresh() -> int')"
+  },
+  "GeneralizedHoughGuil.getScaleStep": {
+    "signature": "GeneralizedHoughGuil.getScaleStep()",
+    "description": "Returns the scale step.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getScaleStep) or 'GeneralizedHoughGuil.getScaleStep() -> float')"
+  },
+  "GeneralizedHoughGuil.getScaleThresh": {
+    "signature": "GeneralizedHoughGuil.getScaleThresh()",
+    "description": "Returns the scale thresh.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getScaleThresh) or 'GeneralizedHoughGuil.getScaleThresh() -> int')"
+  },
+  "GeneralizedHoughGuil.getXi": {
+    "signature": "GeneralizedHoughGuil.getXi()",
+    "description": "Returns the xi.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.getXi) or 'GeneralizedHoughGuil.getXi() -> float')"
+  },
+  "GeneralizedHoughGuil.read": {
+    "signature": "GeneralizedHoughGuil.read(fn)",
+    "description": "Reads algorithm parameters from a file storage",
+    "returns": "None",
+    "parameters": {
+      "fn": "Fn (FileNode)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.read) or 'GeneralizedHoughGuil.read(fn) -> None')"
+  },
+  "GeneralizedHoughGuil.save": {
+    "signature": "GeneralizedHoughGuil.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.save) or 'GeneralizedHoughGuil.save(filename) -> None')"
+  },
+  "GeneralizedHoughGuil.setAngleEpsilon": {
+    "signature": "GeneralizedHoughGuil.setAngleEpsilon(angleEpsilon)",
+    "description": "Sets the angle epsilon.",
+    "returns": "None",
+    "parameters": {
+      "angleEpsilon": "Angle epsilon (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setAngleEpsilon) or 'GeneralizedHoughGuil.setAngleEpsilon(angleEpsilon) -> None')"
+  },
+  "GeneralizedHoughGuil.setAngleStep": {
+    "signature": "GeneralizedHoughGuil.setAngleStep(angleStep)",
+    "description": "Sets the angle step.",
+    "returns": "None",
+    "parameters": {
+      "angleStep": "Angle step (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setAngleStep) or 'GeneralizedHoughGuil.setAngleStep(angleStep) -> None')"
+  },
+  "GeneralizedHoughGuil.setAngleThresh": {
+    "signature": "GeneralizedHoughGuil.setAngleThresh(angleThresh)",
+    "description": "Sets the angle thresh.",
+    "returns": "None",
+    "parameters": {
+      "angleThresh": "Angle thresh (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setAngleThresh) or 'GeneralizedHoughGuil.setAngleThresh(angleThresh) -> None')"
+  },
+  "GeneralizedHoughGuil.setCannyHighThresh": {
+    "signature": "GeneralizedHoughGuil.setCannyHighThresh(cannyHighThresh)",
+    "description": "Sets the canny high thresh.",
+    "returns": "None",
+    "parameters": {
+      "cannyHighThresh": "Canny high thresh (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setCannyHighThresh) or 'GeneralizedHoughGuil.setCannyHighThresh(cannyHighThresh) -> None')"
+  },
+  "GeneralizedHoughGuil.setCannyLowThresh": {
+    "signature": "GeneralizedHoughGuil.setCannyLowThresh(cannyLowThresh)",
+    "description": "Sets the canny low thresh.",
+    "returns": "None",
+    "parameters": {
+      "cannyLowThresh": "Canny low thresh (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setCannyLowThresh) or 'GeneralizedHoughGuil.setCannyLowThresh(cannyLowThresh) -> None')"
+  },
+  "GeneralizedHoughGuil.setDp": {
+    "signature": "GeneralizedHoughGuil.setDp(dp)",
+    "description": "Sets the dp.",
+    "returns": "None",
+    "parameters": {
+      "dp": "Dp (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setDp) or 'GeneralizedHoughGuil.setDp(dp) -> None')"
+  },
+  "GeneralizedHoughGuil.setLevels": {
+    "signature": "GeneralizedHoughGuil.setLevels(levels)",
+    "description": "Sets the levels.",
+    "returns": "None",
+    "parameters": {
+      "levels": "Levels (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setLevels) or 'GeneralizedHoughGuil.setLevels(levels) -> None')"
+  },
+  "GeneralizedHoughGuil.setMaxAngle": {
+    "signature": "GeneralizedHoughGuil.setMaxAngle(maxAngle)",
+    "description": "Sets the max angle.",
+    "returns": "None",
+    "parameters": {
+      "maxAngle": "Max angle (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setMaxAngle) or 'GeneralizedHoughGuil.setMaxAngle(maxAngle) -> None')"
+  },
+  "GeneralizedHoughGuil.setMaxBufferSize": {
+    "signature": "GeneralizedHoughGuil.setMaxBufferSize(maxBufferSize)",
+    "description": "Sets the max buffer size.",
+    "returns": "None",
+    "parameters": {
+      "maxBufferSize": "Max buffer size (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setMaxBufferSize) or 'GeneralizedHoughGuil.setMaxBufferSize(maxBufferSize) -> None')"
+  },
+  "GeneralizedHoughGuil.setMaxScale": {
+    "signature": "GeneralizedHoughGuil.setMaxScale(maxScale)",
+    "description": "Sets the max scale.",
+    "returns": "None",
+    "parameters": {
+      "maxScale": "Max scale (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setMaxScale) or 'GeneralizedHoughGuil.setMaxScale(maxScale) -> None')"
+  },
+  "GeneralizedHoughGuil.setMinAngle": {
+    "signature": "GeneralizedHoughGuil.setMinAngle(minAngle)",
+    "description": "Sets the min angle.",
+    "returns": "None",
+    "parameters": {
+      "minAngle": "Min angle (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setMinAngle) or 'GeneralizedHoughGuil.setMinAngle(minAngle) -> None')"
+  },
+  "GeneralizedHoughGuil.setMinDist": {
+    "signature": "GeneralizedHoughGuil.setMinDist(minDist)",
+    "description": "Sets the min dist.",
+    "returns": "None",
+    "parameters": {
+      "minDist": "Min dist (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setMinDist) or 'GeneralizedHoughGuil.setMinDist(minDist) -> None')"
+  },
+  "GeneralizedHoughGuil.setMinScale": {
+    "signature": "GeneralizedHoughGuil.setMinScale(minScale)",
+    "description": "Sets the min scale.",
+    "returns": "None",
+    "parameters": {
+      "minScale": "Min scale (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setMinScale) or 'GeneralizedHoughGuil.setMinScale(minScale) -> None')"
+  },
+  "GeneralizedHoughGuil.setPosThresh": {
+    "signature": "GeneralizedHoughGuil.setPosThresh(posThresh)",
+    "description": "Sets the pos thresh.",
+    "returns": "None",
+    "parameters": {
+      "posThresh": "Pos thresh (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setPosThresh) or 'GeneralizedHoughGuil.setPosThresh(posThresh) -> None')"
+  },
+  "GeneralizedHoughGuil.setScaleStep": {
+    "signature": "GeneralizedHoughGuil.setScaleStep(scaleStep)",
+    "description": "Sets the scale step.",
+    "returns": "None",
+    "parameters": {
+      "scaleStep": "Scale step (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setScaleStep) or 'GeneralizedHoughGuil.setScaleStep(scaleStep) -> None')"
+  },
+  "GeneralizedHoughGuil.setScaleThresh": {
+    "signature": "GeneralizedHoughGuil.setScaleThresh(scaleThresh)",
+    "description": "Sets the scale thresh.",
+    "returns": "None",
+    "parameters": {
+      "scaleThresh": "Scale thresh (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setScaleThresh) or 'GeneralizedHoughGuil.setScaleThresh(scaleThresh) -> None')"
+  },
+  "GeneralizedHoughGuil.setTemplate": {
+    "signature": "GeneralizedHoughGuil.setTemplate(templ, templCenter=...)",
+    "description": "Sets the template.",
+    "returns": "None",
+    "parameters": {
+      "templ": "Templ (ndarray).",
+      "templCenter": "Templ center (Point).",
+      "edges": "Edges (ndarray).",
+      "dx": "Dx (ndarray).",
+      "dy": "Dy (ndarray)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setTemplate) or 'GeneralizedHoughGuil.setTemplate(templ, templCenter=...) -> None')"
+  },
+  "GeneralizedHoughGuil.setXi": {
+    "signature": "GeneralizedHoughGuil.setXi(xi)",
+    "description": "Sets the xi.",
+    "returns": "None",
+    "parameters": {
+      "xi": "Xi (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.setXi) or 'GeneralizedHoughGuil.setXi(xi) -> None')"
+  },
+  "GeneralizedHoughGuil.write": {
+    "signature": "GeneralizedHoughGuil.write(fs)",
+    "description": "Write for GeneralizedHoughGuil.",
+    "returns": "None",
+    "parameters": {
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GeneralizedHoughGuil.write) or 'GeneralizedHoughGuil.write(fs) -> None')"
+  },
+  "GraphicalCodeDetector.decode": {
+    "signature": "GraphicalCodeDetector.decode(img, points, straight_code=...)",
+    "description": "Decodes graphical code in image once it's found by the detect() method.",
+    "returns": "tuple[str, ndarray]",
+    "parameters": {
+      "img": "grayscale or color (BGR) image containing graphical code.",
+      "points": "Quadrangle vertices found by detect() method (or some other algorithm).",
+      "straight_code": "The optional output image containing binarized code, will be empty if not found."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.decode) or 'GraphicalCodeDetector.decode(img, points, straight_code=...) -> tuple[str, ndarray]')"
+  },
+  "GraphicalCodeDetector.decodeBytes": {
+    "signature": "GraphicalCodeDetector.decodeBytes(img, points, straight_code=...)",
+    "description": "Decode bytes for GraphicalCodeDetector.",
+    "returns": "tuple[bytes, ndarray]",
+    "parameters": {
+      "img": "Img (ndarray).",
+      "points": "Points (ndarray).",
+      "straight_code": "Straight code (ndarray | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.decodeBytes) or 'GraphicalCodeDetector.decodeBytes(img, points, straight_code=...) -> tuple[bytes, ndarray]')"
+  },
+  "GraphicalCodeDetector.decodeBytesMulti": {
+    "signature": "GraphicalCodeDetector.decodeBytesMulti(img, points, straight_code=...)",
+    "description": "Decode bytes multi for GraphicalCodeDetector.",
+    "returns": "tuple[bool, Sequence[bytes], Sequence[ndarray]]",
+    "parameters": {
+      "img": "Img (ndarray).",
+      "points": "Points (ndarray).",
+      "straight_code": "Straight code (Sequence[ndarray] | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.decodeBytesMulti) or 'GraphicalCodeDetector.decodeBytesMulti(img, points, straight_code=...) -> tuple[bool, Sequence[bytes], Sequence[ndarray]]')"
+  },
+  "GraphicalCodeDetector.decodeMulti": {
+    "signature": "GraphicalCodeDetector.decodeMulti(img, points, straight_code=...)",
+    "description": "Decodes graphical codes in image once it's found by the detect() method.",
+    "returns": "tuple[bool, Sequence[str], Sequence[ndarray]]",
+    "parameters": {
+      "img": "grayscale or color (BGR) image containing graphical codes.",
+      "points": "vector of Quadrangle vertices found by detect() method (or some other algorithm).",
+      "straight_code": "The optional output vector of images containing binarized codes"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.decodeMulti) or 'GraphicalCodeDetector.decodeMulti(img, points, straight_code=...) -> tuple[bool, Sequence[str], Sequence[ndarray]]')"
+  },
+  "GraphicalCodeDetector.detect": {
+    "signature": "GraphicalCodeDetector.detect(img, points=...)",
+    "description": "Detects graphical code in image and returns the quadrangle containing the code.",
+    "returns": "tuple[bool, ndarray]",
+    "parameters": {
+      "img": "grayscale or color (BGR) image containing (or not) graphical code.",
+      "points": "Output vector of vertices of the minimum-area quadrangle containing the code."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.detect) or 'GraphicalCodeDetector.detect(img, points=...) -> tuple[bool, ndarray]')"
+  },
+  "GraphicalCodeDetector.detectAndDecode": {
+    "signature": "GraphicalCodeDetector.detectAndDecode(img, points=..., straight_code=...)",
+    "description": "Both detects and decodes graphical code",
+    "returns": "tuple[str, ndarray, ndarray]",
+    "parameters": {
+      "img": "grayscale or color (BGR) image containing graphical code.",
+      "points": "optional output array of vertices of the found graphical code quadrangle, will be empty if not found.",
+      "straight_code": "The optional output image containing binarized code"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.detectAndDecode) or 'GraphicalCodeDetector.detectAndDecode(img, points=..., straight_code=...) -> tuple[str, ndarray, ndarray]')"
+  },
+  "GraphicalCodeDetector.detectAndDecodeBytes": {
+    "signature": "GraphicalCodeDetector.detectAndDecodeBytes(img, points=..., straight_code=...)",
+    "description": "Detect and decode bytes for GraphicalCodeDetector.",
+    "returns": "tuple[bytes, ndarray, ndarray]",
+    "parameters": {
+      "img": "Img (ndarray).",
+      "points": "Points (ndarray | None).",
+      "straight_code": "Straight code (ndarray | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.detectAndDecodeBytes) or 'GraphicalCodeDetector.detectAndDecodeBytes(img, points=..., straight_code=...) -> tuple[bytes, ndarray, ndarray]')"
+  },
+  "GraphicalCodeDetector.detectAndDecodeBytesMulti": {
+    "signature": "GraphicalCodeDetector.detectAndDecodeBytesMulti(img, points=..., straight_code=...)",
+    "description": "Detect and decode bytes multi for GraphicalCodeDetector.",
+    "returns": "tuple[bool, Sequence[bytes], ndarray, Sequence[ndarray]]",
+    "parameters": {
+      "img": "Img (ndarray).",
+      "points": "Points (ndarray | None).",
+      "straight_code": "Straight code (Sequence[ndarray] | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.detectAndDecodeBytesMulti) or 'GraphicalCodeDetector.detectAndDecodeBytesMulti(img, points=..., straight_code=...) -> tuple[bool, Sequence[bytes], ndarray, Sequence[ndarray]]')"
+  },
+  "GraphicalCodeDetector.detectAndDecodeMulti": {
+    "signature": "GraphicalCodeDetector.detectAndDecodeMulti(img, points=..., straight_code=...)",
+    "description": "Both detects and decodes graphical codes",
+    "returns": "tuple[bool, Sequence[str], ndarray, Sequence[ndarray]]",
+    "parameters": {
+      "img": "grayscale or color (BGR) image containing graphical codes.",
+      "points": "optional output vector of vertices of the found graphical code quadrangles.",
+      "straight_code": "The optional vector of images containing binarized codes - If there are QR codes encoded with a Structured Append mode on the image and all of them detected and decoded correctly, method writes a full message to position corresponds to 0-th code in a…"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.detectAndDecodeMulti) or 'GraphicalCodeDetector.detectAndDecodeMulti(img, points=..., straight_code=...) -> tuple[bool, Sequence[str], ndarray, Sequence[ndarray]]')"
+  },
+  "GraphicalCodeDetector.detectMulti": {
+    "signature": "GraphicalCodeDetector.detectMulti(img, points=...)",
+    "description": "Detects graphical codes in image and returns the vector of the quadrangles containing the codes.",
+    "returns": "tuple[bool, ndarray]",
+    "parameters": {
+      "img": "grayscale or color (BGR) image containing (or not) graphical codes.",
+      "points": "Output vector of vector of vertices of the minimum-area quadrangle containing the codes."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.GraphicalCodeDetector.detectMulti) or 'GraphicalCodeDetector.detectMulti(img, points=...) -> tuple[bool, ndarray]')"
+  }
+}

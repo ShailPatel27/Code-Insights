@@ -1,0 +1,115 @@
+{
+  "frozen.FrozenEstimator": {
+    "signature": "frozen.FrozenEstimator(estimator)",
+    "description": "Estimator that wraps a fitted estimator to prevent re-fitting.",
+    "returns": "FrozenEstimator instance",
+    "parameters": {
+      "estimator": "The estimator which is to be kept frozen."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.frozen.FrozenEstimator",
+    "example": "from sklearn.frozen import FrozenEstimator\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = FrozenEstimator(DecisionTreeClassifier(random_state=42).fit([[0], [1]], [0, 1]))\nprint(model)"
+  },
+  "frozen.FrozenEstimator.fit": {
+    "signature": "frozen.FrozenEstimator.fit(X, y, *args, **kwargs)",
+    "description": "No-op.",
+    "returns": "FrozenEstimator instance",
+    "parameters": {
+      "X": "Ignored.",
+      "y": "Ignored.",
+      "args": "Additional positional arguments. Ignored, but present for API compatibility with self.estimator.",
+      "kwargs": "Additional keyword arguments. Ignored, but present for API compatibility with self.estimator."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.frozen.FrozenEstimator",
+    "example": "from sklearn.frozen import FrozenEstimator\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = FrozenEstimator(DecisionTreeClassifier(random_state=42).fit([[0], [1]], [0, 1]))\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.frozen import FrozenEstimator\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = FrozenEstimator(DecisionTreeClassifier(random_state=42).fit([[0], [1]], [0, 1]))\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "frozen.FrozenEstimator.get_metadata_routing": {
+    "signature": "frozen.FrozenEstimator.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.frozen import FrozenEstimator\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = FrozenEstimator(DecisionTreeClassifier(random_state=42).fit([[0], [1]], [0, 1]))\nprint(model.get_metadata_routing())"
+  },
+  "frozen.FrozenEstimator.get_params": {
+    "signature": "frozen.FrozenEstimator.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "Ignored."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.frozen import FrozenEstimator\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = FrozenEstimator(DecisionTreeClassifier(random_state=42).fit([[0], [1]], [0, 1]))\nprint(model.get_params(deep=False))"
+  },
+  "frozen.FrozenEstimator.set_params": {
+    "signature": "frozen.FrozenEstimator.set_params(**kwargs)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "FrozenEstimator instance",
+    "parameters": {
+      "kwargs": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.frozen.FrozenEstimator",
+    "example": "from sklearn.frozen import FrozenEstimator\nfrom sklearn.tree import DecisionTreeClassifier\nmodel = FrozenEstimator(DecisionTreeClassifier(random_state=42).fit([[0], [1]], [0, 1]))\nprint(model.set_params())"
+  }
+}

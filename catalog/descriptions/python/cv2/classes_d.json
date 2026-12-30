@@ -1,0 +1,870 @@
+{
+  "DISK.clear": {
+    "signature": "DISK.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.clear) or 'DISK.clear() -> None')"
+  },
+  "DISK.compute": {
+    "signature": "DISK.compute(image, keypoints, descriptors=...)",
+    "description": "Computes the descriptors for a set of keypoints detected in an image (first variant) or image set (second variant).",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image.",
+      "keypoints": "Input collection of keypoints.",
+      "descriptors": "Computed descriptors.",
+      "images": "Image set."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.compute) or 'DISK.compute(image, keypoints, descriptors=...) -> tuple[Sequence[KeyPoint], ndarray]')"
+  },
+  "DISK.create": {
+    "signature": "DISK.create(modelPath, maxKeypoints=..., scoreThreshold=..., imageSize=..., backendId=..., targetId=...)",
+    "description": "Creates a DISK detector.",
+    "returns": "DISK",
+    "parameters": {
+      "modelPath": "Path to the DISK ONNX model.",
+      "maxKeypoints": "Maximum number of keypoints to return per image.",
+      "scoreThreshold": "Discard keypoints with network score strictly below this value.",
+      "imageSize": "Target input size (width, height) fed to the network.",
+      "backendId": "DNN backend identifier (see cv::dnn::Backend); 0 = DNN_BACKEND_DEFAULT.",
+      "targetId": "DNN target identifier (see cv::dnn::Target); 0 = DNN_TARGET_CPU."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.DISK",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.create) or 'DISK.create(modelPath, maxKeypoints=..., scoreThreshold=..., imageSize=..., backendId=..., targetId=...) -> DISK')"
+  },
+  "DISK.createFromMemory": {
+    "signature": "DISK.createFromMemory(bufferModel, maxKeypoints=..., scoreThreshold=..., imageSize=..., backendId=..., targetId=...)",
+    "description": "Creates a DISK detector from an in-memory model buffer.",
+    "returns": "DISK",
+    "parameters": {
+      "bufferModel": "A buffer containing the contents of the DISK ONNX model.",
+      "maxKeypoints": "Maximum number of keypoints to return per image.",
+      "scoreThreshold": "Discard keypoints with network score strictly below this value.",
+      "imageSize": "Target input size (width, height) fed to the network.",
+      "backendId": "DNN backend identifier (see cv::dnn::Backend); 0 = DNN_BACKEND_DEFAULT.",
+      "targetId": "DNN target identifier (see cv::dnn::Target); 0 = DNN_TARGET_CPU."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.DISK",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.createFromMemory) or 'DISK.createFromMemory(bufferModel, maxKeypoints=..., scoreThreshold=..., imageSize=..., backendId=..., targetId=...) -> DISK')"
+  },
+  "DISK.defaultNorm": {
+    "signature": "DISK.defaultNorm()",
+    "description": "Default norm for DISK.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.defaultNorm) or 'DISK.defaultNorm() -> int')"
+  },
+  "DISK.descriptorSize": {
+    "signature": "DISK.descriptorSize()",
+    "description": "Descriptor size for DISK.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.descriptorSize) or 'DISK.descriptorSize() -> int')"
+  },
+  "DISK.descriptorType": {
+    "signature": "DISK.descriptorType()",
+    "description": "Descriptor type for DISK.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.descriptorType) or 'DISK.descriptorType() -> int')"
+  },
+  "DISK.detect": {
+    "signature": "DISK.detect(image, mask=...)",
+    "description": "Detects keypoints in an image (first variant) or image set (second variant).",
+    "returns": "Sequence[KeyPoint]",
+    "parameters": {
+      "image": "Image.",
+      "mask": "Mask specifying where to look for keypoints (optional).",
+      "images": "Image set.",
+      "masks": "Masks for each input image specifying where to look for keypoints (optional)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.detect) or 'DISK.detect(image, mask=...) -> Sequence[KeyPoint]')"
+  },
+  "DISK.detectAndCompute": {
+    "signature": "DISK.detectAndCompute(image, mask, descriptors=..., useProvidedKeypoints=...)",
+    "description": "Detects keypoints and computes the descriptors",
+    "returns": "tuple[Sequence[KeyPoint], ndarray]",
+    "parameters": {
+      "image": "Image (ndarray).",
+      "mask": "Mask (ndarray | None).",
+      "descriptors": "Descriptors (ndarray | None).",
+      "useProvidedKeypoints": "Use provided keypoints (bool)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.detectAndCompute) or 'DISK.detectAndCompute(image, mask, descriptors=..., useProvidedKeypoints=...) -> tuple[Sequence[KeyPoint], ndarray]')"
+  },
+  "DISK.empty": {
+    "signature": "DISK.empty()",
+    "description": "Empty for DISK.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.empty) or 'DISK.empty() -> bool')"
+  },
+  "DISK.getDefaultName": {
+    "signature": "DISK.getDefaultName()",
+    "description": "Returns the default name.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.getDefaultName) or 'DISK.getDefaultName() -> str')"
+  },
+  "DISK.getImageSize": {
+    "signature": "DISK.getImageSize()",
+    "description": "Returns the image size.",
+    "returns": "Size",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.getImageSize) or 'DISK.getImageSize() -> Size')"
+  },
+  "DISK.getMaxKeypoints": {
+    "signature": "DISK.getMaxKeypoints()",
+    "description": "Returns the max keypoints.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.getMaxKeypoints) or 'DISK.getMaxKeypoints() -> int')"
+  },
+  "DISK.getScoreThreshold": {
+    "signature": "DISK.getScoreThreshold()",
+    "description": "Returns the score threshold.",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.getScoreThreshold) or 'DISK.getScoreThreshold() -> float')"
+  },
+  "DISK.read": {
+    "signature": "DISK.read(fileName)",
+    "description": "Read for DISK.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "arg1": "Arg1 (FileNode)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.read) or 'DISK.read(fileName) -> None')"
+  },
+  "DISK.save": {
+    "signature": "DISK.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.save) or 'DISK.save(filename) -> None')"
+  },
+  "DISK.setImageSize": {
+    "signature": "DISK.setImageSize(size)",
+    "description": "Sets the image size.",
+    "returns": "None",
+    "parameters": {
+      "size": "Size (Size)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.setImageSize) or 'DISK.setImageSize(size) -> None')"
+  },
+  "DISK.setMaxKeypoints": {
+    "signature": "DISK.setMaxKeypoints(maxKeypoints)",
+    "description": "Sets the max keypoints.",
+    "returns": "None",
+    "parameters": {
+      "maxKeypoints": "Max keypoints (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.setMaxKeypoints) or 'DISK.setMaxKeypoints(maxKeypoints) -> None')"
+  },
+  "DISK.setScoreThreshold": {
+    "signature": "DISK.setScoreThreshold(threshold)",
+    "description": "Sets the score threshold.",
+    "returns": "None",
+    "parameters": {
+      "threshold": "Threshold (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.setScoreThreshold) or 'DISK.setScoreThreshold(threshold) -> None')"
+  },
+  "DISK.write": {
+    "signature": "DISK.write(fileName)",
+    "description": "Write for DISK.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISK.write) or 'DISK.write(fileName) -> None')"
+  },
+  "DISOpticalFlow.calc": {
+    "signature": "DISOpticalFlow.calc(I0, I1, flow)",
+    "description": "Calculates an optical flow.",
+    "returns": "ndarray",
+    "parameters": {
+      "I0": "first 8-bit single-channel input image.",
+      "I1": "second input image of the same size and the same type as prev.",
+      "flow": "computed flow image that has the same size as prev and type CV_32FC2."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.calc) or 'DISOpticalFlow.calc(I0, I1, flow) -> ndarray')"
+  },
+  "DISOpticalFlow.clear": {
+    "signature": "DISOpticalFlow.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.clear) or 'DISOpticalFlow.clear() -> None')"
+  },
+  "DISOpticalFlow.collectGarbage": {
+    "signature": "DISOpticalFlow.collectGarbage()",
+    "description": "Releases all inner buffers.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.collectGarbage) or 'DISOpticalFlow.collectGarbage() -> None')"
+  },
+  "DISOpticalFlow.create": {
+    "signature": "DISOpticalFlow.create(preset=...)",
+    "description": "Creates an instance of DISOpticalFlow",
+    "returns": "DISOpticalFlow",
+    "parameters": {
+      "preset": "one of PRESET_ULTRAFAST, PRESET_FAST and PRESET_MEDIUM"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.DISOpticalFlow",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.create) or 'DISOpticalFlow.create(preset=...) -> DISOpticalFlow')"
+  },
+  "DISOpticalFlow.empty": {
+    "signature": "DISOpticalFlow.empty()",
+    "description": "Returns true if the Algorithm is empty (e.g.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.empty) or 'DISOpticalFlow.empty() -> bool')"
+  },
+  "DISOpticalFlow.getCoarsestScale": {
+    "signature": "DISOpticalFlow.getCoarsestScale()",
+    "description": "Gets the coarsest scale",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getCoarsestScale) or 'DISOpticalFlow.getCoarsestScale() -> int')"
+  },
+  "DISOpticalFlow.getDefaultName": {
+    "signature": "DISOpticalFlow.getDefaultName()",
+    "description": "Returns the algorithm string identifier.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getDefaultName) or 'DISOpticalFlow.getDefaultName() -> str')"
+  },
+  "DISOpticalFlow.getFinestScale": {
+    "signature": "DISOpticalFlow.getFinestScale()",
+    "description": "Finest level of the Gaussian pyramid on which the flow is computed (zero level corresponds to the original image resolution).",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getFinestScale) or 'DISOpticalFlow.getFinestScale() -> int')"
+  },
+  "DISOpticalFlow.getGradientDescentIterations": {
+    "signature": "DISOpticalFlow.getGradientDescentIterations()",
+    "description": "Maximum number of gradient descent iterations in the patch inverse search stage.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getGradientDescentIterations) or 'DISOpticalFlow.getGradientDescentIterations() -> int')"
+  },
+  "DISOpticalFlow.getPatchSize": {
+    "signature": "DISOpticalFlow.getPatchSize()",
+    "description": "Size of an image patch for matching (in pixels).",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getPatchSize) or 'DISOpticalFlow.getPatchSize() -> int')"
+  },
+  "DISOpticalFlow.getPatchStride": {
+    "signature": "DISOpticalFlow.getPatchStride()",
+    "description": "Stride between neighbor patches.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getPatchStride) or 'DISOpticalFlow.getPatchStride() -> int')"
+  },
+  "DISOpticalFlow.getUseMeanNormalization": {
+    "signature": "DISOpticalFlow.getUseMeanNormalization()",
+    "description": "Whether to use mean-normalization of patches when computing patch distance.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getUseMeanNormalization) or 'DISOpticalFlow.getUseMeanNormalization() -> bool')"
+  },
+  "DISOpticalFlow.getUseSpatialPropagation": {
+    "signature": "DISOpticalFlow.getUseSpatialPropagation()",
+    "description": "Whether to use spatial propagation of good optical flow vectors.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getUseSpatialPropagation) or 'DISOpticalFlow.getUseSpatialPropagation() -> bool')"
+  },
+  "DISOpticalFlow.getVariationalRefinementAlpha": {
+    "signature": "DISOpticalFlow.getVariationalRefinementAlpha()",
+    "description": "Weight of the smoothness term",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getVariationalRefinementAlpha) or 'DISOpticalFlow.getVariationalRefinementAlpha() -> float')"
+  },
+  "DISOpticalFlow.getVariationalRefinementDelta": {
+    "signature": "DISOpticalFlow.getVariationalRefinementDelta()",
+    "description": "Weight of the color constancy term",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getVariationalRefinementDelta) or 'DISOpticalFlow.getVariationalRefinementDelta() -> float')"
+  },
+  "DISOpticalFlow.getVariationalRefinementEpsilon": {
+    "signature": "DISOpticalFlow.getVariationalRefinementEpsilon()",
+    "description": "Norm value shift for robust penalizer",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getVariationalRefinementEpsilon) or 'DISOpticalFlow.getVariationalRefinementEpsilon() -> float')"
+  },
+  "DISOpticalFlow.getVariationalRefinementGamma": {
+    "signature": "DISOpticalFlow.getVariationalRefinementGamma()",
+    "description": "Weight of the gradient constancy term",
+    "returns": "float",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getVariationalRefinementGamma) or 'DISOpticalFlow.getVariationalRefinementGamma() -> float')"
+  },
+  "DISOpticalFlow.getVariationalRefinementIterations": {
+    "signature": "DISOpticalFlow.getVariationalRefinementIterations()",
+    "description": "Number of fixed point iterations of variational refinement per scale.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.getVariationalRefinementIterations) or 'DISOpticalFlow.getVariationalRefinementIterations() -> int')"
+  },
+  "DISOpticalFlow.read": {
+    "signature": "DISOpticalFlow.read(fn)",
+    "description": "Reads algorithm parameters from a file storage",
+    "returns": "None",
+    "parameters": {
+      "fn": "Fn (FileNode)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.read) or 'DISOpticalFlow.read(fn) -> None')"
+  },
+  "DISOpticalFlow.save": {
+    "signature": "DISOpticalFlow.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.save) or 'DISOpticalFlow.save(filename) -> None')"
+  },
+  "DISOpticalFlow.setCoarsestScale": {
+    "signature": "DISOpticalFlow.setCoarsestScale(val)",
+    "description": "Sets the coarsest scale",
+    "returns": "None",
+    "parameters": {
+      "val": "Coarsest level of the Gaussian pyramid on which the flow is computed."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setCoarsestScale) or 'DISOpticalFlow.setCoarsestScale(val) -> None')"
+  },
+  "DISOpticalFlow.setFinestScale": {
+    "signature": "DISOpticalFlow.setFinestScale(val)",
+    "description": "Sets the finest scale.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setFinestScale) or 'DISOpticalFlow.setFinestScale(val) -> None')"
+  },
+  "DISOpticalFlow.setGradientDescentIterations": {
+    "signature": "DISOpticalFlow.setGradientDescentIterations(val)",
+    "description": "Sets the gradient descent iterations.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setGradientDescentIterations) or 'DISOpticalFlow.setGradientDescentIterations(val) -> None')"
+  },
+  "DISOpticalFlow.setPatchSize": {
+    "signature": "DISOpticalFlow.setPatchSize(val)",
+    "description": "Sets the patch size.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setPatchSize) or 'DISOpticalFlow.setPatchSize(val) -> None')"
+  },
+  "DISOpticalFlow.setPatchStride": {
+    "signature": "DISOpticalFlow.setPatchStride(val)",
+    "description": "Sets the patch stride.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setPatchStride) or 'DISOpticalFlow.setPatchStride(val) -> None')"
+  },
+  "DISOpticalFlow.setUseMeanNormalization": {
+    "signature": "DISOpticalFlow.setUseMeanNormalization(val)",
+    "description": "Sets the use mean normalization.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (bool)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setUseMeanNormalization) or 'DISOpticalFlow.setUseMeanNormalization(val) -> None')"
+  },
+  "DISOpticalFlow.setUseSpatialPropagation": {
+    "signature": "DISOpticalFlow.setUseSpatialPropagation(val)",
+    "description": "Sets the use spatial propagation.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (bool)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setUseSpatialPropagation) or 'DISOpticalFlow.setUseSpatialPropagation(val) -> None')"
+  },
+  "DISOpticalFlow.setVariationalRefinementAlpha": {
+    "signature": "DISOpticalFlow.setVariationalRefinementAlpha(val)",
+    "description": "Sets the variational refinement alpha.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setVariationalRefinementAlpha) or 'DISOpticalFlow.setVariationalRefinementAlpha(val) -> None')"
+  },
+  "DISOpticalFlow.setVariationalRefinementDelta": {
+    "signature": "DISOpticalFlow.setVariationalRefinementDelta(val)",
+    "description": "Sets the variational refinement delta.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setVariationalRefinementDelta) or 'DISOpticalFlow.setVariationalRefinementDelta(val) -> None')"
+  },
+  "DISOpticalFlow.setVariationalRefinementEpsilon": {
+    "signature": "DISOpticalFlow.setVariationalRefinementEpsilon(val)",
+    "description": "Sets the variational refinement epsilon.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setVariationalRefinementEpsilon) or 'DISOpticalFlow.setVariationalRefinementEpsilon(val) -> None')"
+  },
+  "DISOpticalFlow.setVariationalRefinementGamma": {
+    "signature": "DISOpticalFlow.setVariationalRefinementGamma(val)",
+    "description": "Sets the variational refinement gamma.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (float)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setVariationalRefinementGamma) or 'DISOpticalFlow.setVariationalRefinementGamma(val) -> None')"
+  },
+  "DISOpticalFlow.setVariationalRefinementIterations": {
+    "signature": "DISOpticalFlow.setVariationalRefinementIterations(val)",
+    "description": "Sets the variational refinement iterations.",
+    "returns": "None",
+    "parameters": {
+      "val": "Val (int)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.setVariationalRefinementIterations) or 'DISOpticalFlow.setVariationalRefinementIterations(val) -> None')"
+  },
+  "DISOpticalFlow.write": {
+    "signature": "DISOpticalFlow.write(fs)",
+    "description": "Write for DISOpticalFlow.",
+    "returns": "None",
+    "parameters": {
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DISOpticalFlow.write) or 'DISOpticalFlow.write(fs) -> None')"
+  },
+  "DMatch.distance": {
+    "signature": "DMatch.distance",
+    "description": "The distance field of DMatch.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Check the field type before assigning a new value. Some fields are read-only.",
+    "attribute": true,
+    "example": "import cv2\nobj = cv2.DMatch(0, 1, 0.25)\nprint(obj.distance)"
+  },
+  "DMatch.imgIdx": {
+    "signature": "DMatch.imgIdx",
+    "description": "The img idx field of DMatch.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Check the field type before assigning a new value. Some fields are read-only.",
+    "attribute": true,
+    "example": "import cv2\nobj = cv2.DMatch(0, 1, 0.25)\nprint(obj.imgIdx)"
+  },
+  "DMatch.queryIdx": {
+    "signature": "DMatch.queryIdx",
+    "description": "The query idx field of DMatch.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Check the field type before assigning a new value. Some fields are read-only.",
+    "attribute": true,
+    "example": "import cv2\nobj = cv2.DMatch(0, 1, 0.25)\nprint(obj.queryIdx)"
+  },
+  "DMatch.trainIdx": {
+    "signature": "DMatch.trainIdx",
+    "description": "The train idx field of DMatch.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Check the field type before assigning a new value. Some fields are read-only.",
+    "attribute": true,
+    "example": "import cv2\nobj = cv2.DMatch(0, 1, 0.25)\nprint(obj.trainIdx)"
+  },
+  "DenseOpticalFlow.calc": {
+    "signature": "DenseOpticalFlow.calc(I0, I1, flow)",
+    "description": "Calculates an optical flow.",
+    "returns": "ndarray",
+    "parameters": {
+      "I0": "first 8-bit single-channel input image.",
+      "I1": "second input image of the same size and the same type as prev.",
+      "flow": "computed flow image that has the same size as prev and type CV_32FC2."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DenseOpticalFlow.calc) or 'DenseOpticalFlow.calc(I0, I1, flow) -> ndarray')"
+  },
+  "DenseOpticalFlow.clear": {
+    "signature": "DenseOpticalFlow.clear()",
+    "description": "Clears the algorithm state",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DenseOpticalFlow.clear) or 'DenseOpticalFlow.clear() -> None')"
+  },
+  "DenseOpticalFlow.collectGarbage": {
+    "signature": "DenseOpticalFlow.collectGarbage()",
+    "description": "Releases all inner buffers.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DenseOpticalFlow.collectGarbage) or 'DenseOpticalFlow.collectGarbage() -> None')"
+  },
+  "DenseOpticalFlow.empty": {
+    "signature": "DenseOpticalFlow.empty()",
+    "description": "Returns true if the Algorithm is empty (e.g.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DenseOpticalFlow.empty) or 'DenseOpticalFlow.empty() -> bool')"
+  },
+  "DenseOpticalFlow.getDefaultName": {
+    "signature": "DenseOpticalFlow.getDefaultName()",
+    "description": "Returns the algorithm string identifier.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DenseOpticalFlow.getDefaultName) or 'DenseOpticalFlow.getDefaultName() -> str')"
+  },
+  "DenseOpticalFlow.read": {
+    "signature": "DenseOpticalFlow.read(fn)",
+    "description": "Reads algorithm parameters from a file storage",
+    "returns": "None",
+    "parameters": {
+      "fn": "Fn (FileNode)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DenseOpticalFlow.read) or 'DenseOpticalFlow.read(fn) -> None')"
+  },
+  "DenseOpticalFlow.save": {
+    "signature": "DenseOpticalFlow.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DenseOpticalFlow.save) or 'DenseOpticalFlow.save(filename) -> None')"
+  },
+  "DenseOpticalFlow.write": {
+    "signature": "DenseOpticalFlow.write(fs)",
+    "description": "Write for DenseOpticalFlow.",
+    "returns": "None",
+    "parameters": {
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DenseOpticalFlow.write) or 'DenseOpticalFlow.write(fs) -> None')"
+  },
+  "DescriptorMatcher.add": {
+    "signature": "DescriptorMatcher.add(descriptors)",
+    "description": "Adds descriptors to train a CPU(trainDescCollectionis) or GPU(utrainDescCollectionis) descriptor collection.",
+    "returns": "None",
+    "parameters": {
+      "descriptors": "Descriptors to add."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.add) or 'DescriptorMatcher.add(descriptors) -> None')"
+  },
+  "DescriptorMatcher.clear": {
+    "signature": "DescriptorMatcher.clear()",
+    "description": "Clears the train descriptor collections.",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.clear) or 'DescriptorMatcher.clear() -> None')"
+  },
+  "DescriptorMatcher.clone": {
+    "signature": "DescriptorMatcher.clone(emptyTrainData=...)",
+    "description": "Clones the matcher.",
+    "returns": "DescriptorMatcher",
+    "parameters": {
+      "emptyTrainData": "If emptyTrainData is false, the method creates a deep copy of the object, that is, copies both parameters and train data."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.DescriptorMatcher",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.clone) or 'DescriptorMatcher.clone(emptyTrainData=...) -> DescriptorMatcher')"
+  },
+  "DescriptorMatcher.create": {
+    "signature": "DescriptorMatcher.create(descriptorMatcherType)",
+    "description": "Creates a descriptor matcher of a given type with the default parameters (using default constructor).",
+    "returns": "DescriptorMatcher",
+    "parameters": {
+      "descriptorMatcherType": "Descriptor matcher type.",
+      "matcherType": "Matcher type (DescriptorMatcher_MatcherType)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.DescriptorMatcher",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.create) or 'DescriptorMatcher.create(descriptorMatcherType) -> DescriptorMatcher')"
+  },
+  "DescriptorMatcher.empty": {
+    "signature": "DescriptorMatcher.empty()",
+    "description": "Returns true if there are no train descriptors in the both collections.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.empty) or 'DescriptorMatcher.empty() -> bool')"
+  },
+  "DescriptorMatcher.getDefaultName": {
+    "signature": "DescriptorMatcher.getDefaultName()",
+    "description": "Returns the algorithm string identifier.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.getDefaultName) or 'DescriptorMatcher.getDefaultName() -> str')"
+  },
+  "DescriptorMatcher.getTrainDescriptors": {
+    "signature": "DescriptorMatcher.getTrainDescriptors()",
+    "description": "Returns a constant link to the train descriptor collection trainDescCollection .",
+    "returns": "Sequence[ndarray]",
+    "parameters": {},
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.getTrainDescriptors) or 'DescriptorMatcher.getTrainDescriptors() -> Sequence[ndarray]')"
+  },
+  "DescriptorMatcher.isMaskSupported": {
+    "signature": "DescriptorMatcher.isMaskSupported()",
+    "description": "Returns true if the descriptor matcher supports masking permissible matches.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.isMaskSupported) or 'DescriptorMatcher.isMaskSupported() -> bool')"
+  },
+  "DescriptorMatcher.knnMatch": {
+    "signature": "DescriptorMatcher.knnMatch(queryDescriptors, trainDescriptors, k, mask=..., compactResult=...)",
+    "description": "Finds the k best matches for each descriptor from a query set.",
+    "returns": "Sequence[Sequence[DMatch]]",
+    "parameters": {
+      "queryDescriptors": "Query set of descriptors.",
+      "trainDescriptors": "Train set of descriptors.",
+      "k": "Count of best matches found per each query descriptor or less if a query descriptor has less than k possible matches in total.",
+      "mask": "Mask specifying permissible matches between an input query and train matrices of descriptors.",
+      "compactResult": "Parameter used when the mask (or masks) is not empty.",
+      "masks": "Set of masks."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.knnMatch) or 'DescriptorMatcher.knnMatch(queryDescriptors, trainDescriptors, k, mask=..., compactResult=...) -> Sequence[Sequence[DMatch]]')"
+  },
+  "DescriptorMatcher.match": {
+    "signature": "DescriptorMatcher.match(queryDescriptors, trainDescriptors, mask=...)",
+    "description": "Finds the best match for each descriptor from a query set.",
+    "returns": "Sequence[DMatch]",
+    "parameters": {
+      "queryDescriptors": "Query set of descriptors.",
+      "trainDescriptors": "Train set of descriptors.",
+      "mask": "Mask specifying permissible matches between an input query and train matrices of descriptors.",
+      "masks": "Set of masks."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.match) or 'DescriptorMatcher.match(queryDescriptors, trainDescriptors, mask=...) -> Sequence[DMatch]')"
+  },
+  "DescriptorMatcher.radiusMatch": {
+    "signature": "DescriptorMatcher.radiusMatch(queryDescriptors, trainDescriptors, maxDistance, mask=..., compactResult=...)",
+    "description": "For each query descriptor, finds the training descriptors not farther than the specified distance.",
+    "returns": "Sequence[Sequence[DMatch]]",
+    "parameters": {
+      "queryDescriptors": "Query set of descriptors.",
+      "trainDescriptors": "Train set of descriptors.",
+      "maxDistance": "Threshold for the distance between matched descriptors.",
+      "mask": "Mask specifying permissible matches between an input query and train matrices of descriptors.",
+      "compactResult": "Parameter used when the mask (or masks) is not empty.",
+      "masks": "Set of masks."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.radiusMatch) or 'DescriptorMatcher.radiusMatch(queryDescriptors, trainDescriptors, maxDistance, mask=..., compactResult=...) -> Sequence[Sequence[DMatch]]')"
+  },
+  "DescriptorMatcher.read": {
+    "signature": "DescriptorMatcher.read(fileName)",
+    "description": "Read for DescriptorMatcher.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "arg1": "Arg1 (FileNode)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.read) or 'DescriptorMatcher.read(fileName) -> None')"
+  },
+  "DescriptorMatcher.save": {
+    "signature": "DescriptorMatcher.save(filename)",
+    "description": "Saves the algorithm to a file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Filename (str | os.PathLike[str])."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.save) or 'DescriptorMatcher.save(filename) -> None')"
+  },
+  "DescriptorMatcher.setImagePairInfo": {
+    "signature": "DescriptorMatcher.setImagePairInfo(queryKpts, trainKpts, queryImageSize=..., trainImageSize=...)",
+    "description": "Provides keypoint and image-size context for matchers that need it (e.g.",
+    "returns": "None",
+    "parameters": {
+      "queryKpts": "Query image keypoints.",
+      "trainKpts": "Train image keypoints.",
+      "queryImageSize": "Size of the query image (width, height).",
+      "trainImageSize": "Size of the train image (width, height)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.setImagePairInfo) or 'DescriptorMatcher.setImagePairInfo(queryKpts, trainKpts, queryImageSize=..., trainImageSize=...) -> None')"
+  },
+  "DescriptorMatcher.train": {
+    "signature": "DescriptorMatcher.train()",
+    "description": "Trains a descriptor matcher",
+    "returns": "None",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.train) or 'DescriptorMatcher.train() -> None')"
+  },
+  "DescriptorMatcher.write": {
+    "signature": "DescriptorMatcher.write(fileName)",
+    "description": "Write for DescriptorMatcher.",
+    "returns": "None",
+    "parameters": {
+      "fileName": "File name (str | os.PathLike[str]).",
+      "fs": "Fs (FileStorage).",
+      "name": "Name (str)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.DescriptorMatcher.write) or 'DescriptorMatcher.write(fileName) -> None')"
+  }
+}

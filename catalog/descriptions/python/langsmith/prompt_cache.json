@@ -1,0 +1,144 @@
+{
+  "prompt_cache.AsyncCache": {
+    "signature": "AsyncCache(max_size=100, ttl_seconds=300, refresh_interval_seconds=60)",
+    "description": "Deprecated alias for AsyncPromptCache. Use AsyncPromptCache instead.",
+    "returns": "AsyncCache",
+    "parameters": {
+      "max_size": "Max size (int).",
+      "ttl_seconds": "Ttl seconds (Optional[float]).",
+      "refresh_interval_seconds": "Refresh interval seconds (float)."
+    },
+    "resultType": "langsmith.AsyncCache",
+    "note": "This preview reads the installed documentation without invoking AsyncCache.",
+    "example": "from langsmith.prompt_cache import AsyncCache\nprint(getattr(AsyncCache, \"__doc__\", None) or \"AsyncCache\")",
+    "inspection": true
+  },
+  "prompt_cache.AsyncPromptCache": {
+    "signature": "AsyncPromptCache(max_size=100, ttl_seconds=300, refresh_interval_seconds=60)",
+    "description": "Thread-safe LRU cache with asyncio task refresh.",
+    "returns": "AsyncPromptCache",
+    "parameters": {
+      "max_size": "Max size (int).",
+      "ttl_seconds": "Ttl seconds (Optional[float]).",
+      "refresh_interval_seconds": "Refresh interval seconds (float)."
+    },
+    "resultType": "langsmith.AsyncPromptCache",
+    "note": "This preview reads the installed documentation without invoking AsyncPromptCache.",
+    "example": "from langsmith.prompt_cache import AsyncPromptCache\nprint(getattr(AsyncPromptCache, \"__doc__\", None) or \"AsyncPromptCache\")",
+    "inspection": true
+  },
+  "prompt_cache.Cache": {
+    "signature": "Cache(max_size=100, ttl_seconds=300, refresh_interval_seconds=60)",
+    "description": "Deprecated alias for PromptCache. Use PromptCache instead.",
+    "returns": "Cache",
+    "parameters": {
+      "max_size": "Max size (int).",
+      "ttl_seconds": "Ttl seconds (Optional[float]).",
+      "refresh_interval_seconds": "Refresh interval seconds (float)."
+    },
+    "resultType": "langsmith.Cache",
+    "note": "This preview reads the installed documentation without invoking Cache.",
+    "example": "from langsmith.prompt_cache import Cache\nprint(getattr(Cache, \"__doc__\", None) or \"Cache\")",
+    "inspection": true
+  },
+  "prompt_cache.CacheEntry": {
+    "signature": "CacheEntry(value, created_at, refresh_func=None)",
+    "description": "A single cache entry with metadata for TTL tracking.",
+    "returns": "CacheEntry",
+    "parameters": {
+      "value": "Value (Any).",
+      "created_at": "Created at (float).",
+      "refresh_func": "Refresh func (Optional[Callable[[], Any]])."
+    },
+    "resultType": "langsmith.prompt_cache.CacheEntry",
+    "note": "This preview reads the installed documentation without invoking CacheEntry.",
+    "example": "from langsmith.prompt_cache import CacheEntry\nprint(getattr(CacheEntry, \"__doc__\", None) or \"CacheEntry\")",
+    "inspection": true
+  },
+  "prompt_cache.CacheEntry.is_stale": {
+    "signature": "CacheEntry.is_stale(ttl_seconds)",
+    "description": "Check if entry is past its TTL (needs refresh).",
+    "returns": "bool",
+    "parameters": {
+      "ttl_seconds": "Ttl seconds (Optional[float])."
+    },
+    "note": "This preview reads the installed documentation without invoking is_stale.",
+    "example": "from langsmith.prompt_cache import CacheEntry\nprint(getattr(CacheEntry.is_stale, \"__doc__\", None) or \"CacheEntry.is_stale\")",
+    "inspection": true
+  },
+  "prompt_cache.CacheMetrics": {
+    "signature": "CacheMetrics(hits=0, misses=0, refreshes=0, refresh_errors=0)",
+    "description": "Cache performance metrics.",
+    "returns": "CacheMetrics",
+    "parameters": {
+      "hits": "Hits (int).",
+      "misses": "Misses (int).",
+      "refreshes": "Refreshes (int).",
+      "refresh_errors": "Refresh errors (int)."
+    },
+    "resultType": "langsmith.prompt_cache.CacheMetrics",
+    "note": "This preview reads the installed documentation without invoking CacheMetrics.",
+    "example": "from langsmith.prompt_cache import CacheMetrics\nprint(getattr(CacheMetrics, \"__doc__\", None) or \"CacheMetrics\")",
+    "inspection": true
+  },
+  "prompt_cache.CacheMetrics.hit_rate": {
+    "signature": "CacheMetrics.hit_rate",
+    "description": "Cache hit rate (0.0 to 1.0).",
+    "returns": "float",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.prompt_cache import CacheMetrics\nprint(getattr(CacheMetrics.hit_rate, \"__doc__\", None) or \"CacheMetrics.hit_rate\")",
+    "inspection": true
+  },
+  "prompt_cache.CacheMetrics.total_requests": {
+    "signature": "CacheMetrics.total_requests",
+    "description": "Total cache requests (hits + misses).",
+    "returns": "int",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from langsmith.prompt_cache import CacheMetrics\nprint(getattr(CacheMetrics.total_requests, \"__doc__\", None) or \"CacheMetrics.total_requests\")",
+    "inspection": true
+  },
+  "prompt_cache.PromptCache": {
+    "signature": "PromptCache(max_size=100, ttl_seconds=300, refresh_interval_seconds=60)",
+    "description": "Thread-safe LRU cache with background thread refresh.",
+    "returns": "PromptCache",
+    "parameters": {
+      "max_size": "Max size (int).",
+      "ttl_seconds": "Ttl seconds (Optional[float]).",
+      "refresh_interval_seconds": "Refresh interval seconds (float)."
+    },
+    "resultType": "langsmith.PromptCache",
+    "note": "This preview reads the installed documentation without invoking PromptCache.",
+    "example": "from langsmith.prompt_cache import PromptCache\nprint(getattr(PromptCache, \"__doc__\", None) or \"PromptCache\")",
+    "inspection": true
+  },
+  "prompt_cache.configure_global_async_prompt_cache": {
+    "signature": "configure_global_async_prompt_cache(max_size=100, ttl_seconds=300, refresh_interval_seconds=60)",
+    "description": "Configure the global prompt cache.",
+    "returns": "None",
+    "parameters": {
+      "max_size": "Maximum entries in cache (LRU eviction when exceeded).",
+      "ttl_seconds": "Time before entry is considered stale.",
+      "refresh_interval_seconds": "How often to check for stale entries."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langsmith.prompt_cache import configure_global_async_prompt_cache\nprint(getattr(configure_global_async_prompt_cache, \"__doc__\", None) or \"configure_global_async_prompt_cache\")",
+    "inspection": true
+  },
+  "prompt_cache.configure_global_prompt_cache": {
+    "signature": "configure_global_prompt_cache(max_size=100, ttl_seconds=300, refresh_interval_seconds=60)",
+    "description": "Configure the global prompt cache.",
+    "returns": "None",
+    "parameters": {
+      "max_size": "Maximum entries in cache (LRU eviction when exceeded).",
+      "ttl_seconds": "Time before entry is considered stale.",
+      "refresh_interval_seconds": "How often to check for stale entries."
+    },
+    "note": "This preview reads the installed documentation without invoking configure_global_prompt_cache.",
+    "example": "from langsmith.prompt_cache import configure_global_prompt_cache\nprint(getattr(configure_global_prompt_cache, \"__doc__\", None) or \"configure_global_prompt_cache\")",
+    "inspection": true
+  }
+}

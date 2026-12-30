@@ -51,6 +51,11 @@ async function run() {
   page.setDefaultTimeout(30000);
   try {
     await page.locator('.monaco-workbench').waitFor();
+    // Wait for contributed views before querying the command palette on a cold start.
+    await page.locator('.activitybar [aria-label*="Code Insights"]').first().waitFor({
+      state: 'attached',
+      timeout: 60000,
+    });
     async function focus(name) {
       await page.keyboard.press('F1');
       const input = page.locator('.quick-input-widget input').first();

@@ -1,0 +1,123 @@
+{
+  "testing.assert_extension_array_equal": {
+    "signature": "testing.assert_extension_array_equal(left, right, check_dtype=True, index_values=None, check_exact=..., rtol=..., atol=..., obj='ExtensionArray')",
+    "description": "Check that left and right ExtensionArrays are equal.",
+    "returns": "None",
+    "parameters": {
+      "left": "The two arrays to compare.",
+      "right": "The two arrays to compare.",
+      "check_dtype": "Whether to check if the ExtensionArray dtypes are identical.",
+      "index_values": "Optional index (shared by both left and right), used in output.",
+      "check_exact": "Whether to compare number exactly.",
+      "rtol": "Relative tolerance. Only used when check_exact is False, and only applied to numeric dtypes; values of other dtypes, such as interval, are always compared exactly.",
+      "atol": "Absolute tolerance. Only used when check_exact is False, and only applied to numeric dtypes; values of other dtypes, such as interval, are always compared exactly.",
+      "obj": "Specify object name being compared, internally used to show appropriate assertion message."
+    },
+    "note": "This method compares two ExtensionArray instances for equality, including checks for missing values, the dtype of the arrays, and the exactness of the comparison (or tolerance when comparing floats).",
+    "example": "import pandas as pd\npd.testing.assert_extension_array_equal(pd.array([1]), pd.array([1]))\nprint(\"Equal\")"
+  },
+  "testing.assert_frame_equal": {
+    "signature": "testing.assert_frame_equal(left, right, check_dtype=True, check_index_type='equiv', check_column_type='equiv', check_frame_type=True, check_names=True, by_blocks=False, check_exact=..., check_datetimelike_compat=False, check_categorical=True, check_like=False, check_freq=..., check_flags=True, rtol=..., atol=..., obj='DataFrame')",
+    "description": "Check that left and right DataFrame are equal.",
+    "returns": "None",
+    "parameters": {
+      "left": "First DataFrame to compare.",
+      "right": "Second DataFrame to compare.",
+      "check_dtype": "Whether to check the DataFrame dtype is identical.",
+      "check_index_type": "Whether to check the Index class, dtype and inferred_type are identical.",
+      "check_column_type": "Whether to check the columns class, dtype and inferred_type are identical. Is passed as the exact argument of assert_index_equal.",
+      "check_frame_type": "Whether to check the DataFrame class is identical.",
+      "check_names": "Whether to check that the names attribute for both the index and column attributes of the DataFrame is identical.",
+      "by_blocks": "Specify how to compare internal data. If False, compare by columns. If True, compare by blocks.",
+      "check_exact": "Whether to compare number exactly.",
+      "check_datetimelike_compat": "Compare datetime-like which is comparable ignoring dtype.",
+      "check_categorical": "Whether to compare internal Categorical exactly.",
+      "check_like": "If True, ignore the order of index & columns. Note: index labels must match their respective rows (same as in columns) - same labels must be with the same data.",
+      "check_freq": "Whether to check the freq attribute on a DatetimeIndex or TimedeltaIndex index or columns. The index and columns checks are skipped if check_like=True.",
+      "check_flags": "Whether to check the flags attribute.",
+      "rtol": "Relative tolerance. Only used when check_exact is False, and only applied to numeric dtypes; values of other dtypes, such as interval, are always compared exactly.",
+      "atol": "Absolute tolerance. Only used when check_exact is False, and only applied to numeric dtypes; values of other dtypes, such as interval, are always compared exactly.",
+      "obj": "Specify object name being compared, internally used to show appropriate assertion message."
+    },
+    "note": "This function is intended to compare two DataFrames and output any differences. It is mostly intended for use in unit tests. Additional parameters allow varying the strictness of the equality checks performed.",
+    "example": "import pandas as pd\npd.testing.assert_frame_equal(pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}), pd.DataFrame({\"x\": [2, 4, 3, 7], \"y\": [1, 3, 2, 5]}))\nprint(\"Equal\")",
+    "playground": {
+      "template": "import pandas as pd\npd.testing.assert_frame_equal(pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}), pd.DataFrame({\"x\": {{values}}, \"y\": [1, 3, 2, 5]}))\nprint(\"Equal\")",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "testing.assert_index_equal": {
+    "signature": "testing.assert_index_equal(left, right, exact=..., check_names=True, check_exact=True, check_categorical=True, check_order=True, rtol=1e-05, atol=1e-08, obj=None, *, check_freq=...)",
+    "description": "Check that left and right Index are equal.",
+    "returns": "None",
+    "parameters": {
+      "left": "The first index to compare.",
+      "right": "The second index to compare.",
+      "exact": "Whether to check the Index class, dtype and inferred_type are identical. If 'equiv', then RangeIndex can be substituted for Index with an int64 dtype as well.",
+      "check_names": "Whether to check the names attribute.",
+      "check_exact": "Whether to compare number exactly.",
+      "check_categorical": "Whether to compare internal Categorical exactly.",
+      "check_order": "Whether to compare the order of index entries as well as their values.",
+      "rtol": "Relative tolerance. Only used when check_exact is False, and only applied to numeric dtypes; values of other dtypes, such as interval, are always compared exactly.",
+      "atol": "Absolute tolerance. Only used when check_exact is False, and only applied to numeric dtypes; values of other dtypes, such as interval, are always compared exactly.",
+      "obj": "Specify object name being compared, internally used to show appropriate assertion message.",
+      "check_freq": "Whether to check the freq attribute on a DatetimeIndex or TimedeltaIndex. This check is skipped when check_order=False, as sorting does not preserve freq."
+    },
+    "note": "This function compares two Index objects and raises an AssertionError if they are not equal. It provides fine-grained control over which attributes to check, including dtype, names, and categorical properties.",
+    "example": "import pandas as pd\npd.testing.assert_index_equal(pd.Index([1, 2, 3, 4]), pd.Index([1, 2, 3, 4]))\nprint(\"Equal\")"
+  },
+  "testing.assert_series_equal": {
+    "signature": "testing.assert_series_equal(left, right, check_dtype=True, check_index_type='equiv', check_series_type=True, check_names=True, check_exact=..., check_datetimelike_compat=False, check_categorical=True, check_category_order=True, check_freq=..., check_flags=True, rtol=..., atol=..., obj='Series', *, check_index=True, check_like=False)",
+    "description": "Check that left and right Series are equal.",
+    "returns": "None",
+    "parameters": {
+      "left": "First Series to compare.",
+      "right": "Second Series to compare.",
+      "check_dtype": "Whether to check the Series dtype is identical.",
+      "check_index_type": "Whether to check the Index class, dtype and inferred_type are identical.",
+      "check_series_type": "Whether to check the Series class is identical.",
+      "check_names": "Whether to check the Series and Index names attribute.",
+      "check_exact": "Whether to compare number exactly. This also applies when checking Index equivalence.",
+      "check_datetimelike_compat": "Compare datetime-like which is comparable ignoring dtype.",
+      "check_categorical": "Whether to compare internal Categorical exactly.",
+      "check_category_order": "Whether to compare category order of internal Categoricals.",
+      "check_freq": "Whether to check the freq attribute on a DatetimeIndex or TimedeltaIndex. The index check is skipped if check_index=False or check_like=True.",
+      "check_flags": "Whether to check the flags attribute.",
+      "rtol": "Relative tolerance. Only used when check_exact is False, and only applied to numeric dtypes; values of other dtypes, such as interval, are always compared exactly.",
+      "atol": "Absolute tolerance. Only used when check_exact is False, and only applied to numeric dtypes; values of other dtypes, such as interval, are always compared exactly.",
+      "obj": "Specify object name being compared, internally used to show appropriate assertion message.",
+      "check_index": "Whether to check index equivalence. If False, then compare only values.",
+      "check_like": "If True, ignore the order of the index. Must be False if check_index is False. Note: same labels must be with the same data."
+    },
+    "note": "This function compares two Series and raises an AssertionError if they are not equal. It provides fine-grained control over which attributes to check, including dtype, index, names, and categorical properties.",
+    "example": "import pandas as pd\npd.testing.assert_series_equal(pd.Series([2, 4, 3, 7]), pd.Series([2, 4, 3, 7]))\nprint(\"Equal\")",
+    "playground": {
+      "template": "import pandas as pd\npd.testing.assert_series_equal(pd.Series({{values}}), pd.Series({{values}}))\nprint(\"Equal\")",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "sse.EventSourceResponse": {
+    "signature": "EventSourceResponse(content, status_code=200, headers=None, media_type=None, background=None)",
+    "description": "Streaming response with text/event-stream media type.",
+    "returns": "EventSourceResponse",
+    "parameters": {
+      "content": "Value to render as the response body.",
+      "status_code": "Numeric HTTP response status.",
+      "headers": "HTTP header names and values.",
+      "media_type": "MIME type used for the Content-Type header.",
+      "background": "Task to run after sending the response."
+    },
+    "resultType": "fastapi.responses.EventSourceResponse",
+    "note": "This preview reads the installed documentation without invoking EventSourceResponse.",
+    "example": "from fastapi.sse import EventSourceResponse\nprint(getattr(EventSourceResponse, \"__doc__\", None) or \"EventSourceResponse\")",
+    "inspection": true
+  },
+  "sse.ServerSentEvent": {
+    "signature": "ServerSentEvent(*, data=None, raw_data=None, event=None, id=None, retry=None, comment=None)",
+    "description": "Represents a single Server-Sent Event.",
+    "returns": "ServerSentEvent",
+    "parameters": {
+      "data": "The event payload.",
+      "raw_data": "Raw string to send as the data: field without JSON encoding.",
+      "event": "Optional event type name.",
+      "id": "Optional event ID.",
+      "retry": "Optional reconnection time in milliseconds.",
+      "comment": "Optional comment line(s)."
+    },
+    "resultType": "fastapi.sse.ServerSentEvent",
+    "note": "The example uses a local application without starting a server.",
+    "example": "from fastapi.sse import ServerSentEvent\nprint(ServerSentEvent(data=\"Ada\"))",
+    "playground": {
+      "template": "from fastapi.sse import ServerSentEvent\nprint(ServerSentEvent(data={{text}}))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "sse.format_sse_event": {
+    "signature": "format_sse_event(*, data_str=None, event=None, id=None, retry=None, comment=None)",
+    "description": "Build SSE wire-format bytes from pre-serialized data.",
+    "returns": "bytes",
+    "parameters": {
+      "data_str": "Pre-serialized data string to use as the data: field.",
+      "event": "Optional event type name (event: field).",
+      "id": "Optional event ID (id: field).",
+      "retry": "Optional reconnection time in milliseconds (retry: field).",
+      "comment": "Optional comment line(s) (: prefix)."
+    },
+    "note": "This preview reads the installed documentation without invoking format_sse_event.",
+    "example": "from fastapi.sse import format_sse_event\nprint(getattr(format_sse_event, \"__doc__\", None) or \"format_sse_event\")",
+    "inspection": true
+  }
+}

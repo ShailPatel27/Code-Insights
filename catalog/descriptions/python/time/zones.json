@@ -1,0 +1,115 @@
+{
+  "altzone": {
+    "signature": "altzone",
+    "description": "Daylight saving time offset in seconds west of UTC.",
+    "returns": "int",
+    "parameters": {},
+    "note": "For historical timestamps use localtime(timestamp).tm_gmtoff, which is positive east of UTC. Only meaningful when time.daylight is nonzero.",
+    "example": "import time\nprint(time.altzone / 3600)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nprint(time.altzone / {{scale}})",
+      "inputs": [
+        {
+          "name": "scale",
+          "type": "select",
+          "label": "Seconds per unit",
+          "default": 3600,
+          "options": [
+            1,
+            60,
+            3600
+          ]
+        }
+      ]
+    }
+  },
+  "timezone": {
+    "signature": "timezone",
+    "description": "Standard time offset in seconds west of UTC.",
+    "returns": "int",
+    "parameters": {},
+    "note": "For historical timestamps use localtime(timestamp).tm_gmtoff, which is positive east of UTC.",
+    "example": "import time\nprint(time.timezone / 3600)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nprint(time.timezone / {{scale}})",
+      "inputs": [
+        {
+          "name": "scale",
+          "type": "select",
+          "label": "Seconds per unit",
+          "default": 3600,
+          "options": [
+            1,
+            60,
+            3600
+          ]
+        }
+      ]
+    }
+  },
+  "daylight": {
+    "signature": "daylight",
+    "description": "Indicate whether the local zone has a daylight saving rule.",
+    "returns": "int",
+    "parameters": {},
+    "note": "For a specific date inspect localtime(timestamp).tm_isdst.",
+    "example": "import time\nprint(time.daylight, time.localtime(1704067200).tm_isdst)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nprint(time.daylight, time.localtime({{epoch}}).tm_isdst)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "tzname": {
+    "signature": "tzname",
+    "description": "Read the local standard and daylight saving time names.",
+    "returns": "tuple",
+    "parameters": {},
+    "note": "Index 0 is standard time. The second name may be empty or identical to the first.",
+    "example": "import time\nprint(repr(time.tzname[0]))",
+    "resultType": "tuple",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nprint(repr(time.tzname[{{zone}}]))",
+      "inputs": [
+        {
+          "name": "zone",
+          "type": "select",
+          "label": "Zone index",
+          "default": 0,
+          "options": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "tzset": {
+    "signature": "tzset()",
+    "description": "Reload process-local time zone rules from the TZ environment variable.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Available on Unix. Changing the process time zone can affect all threads.",
+    "example": "import time\nif hasattr(time, \"tzset\"):\n    time.tzset()\n    print(time.tzname)\nelse:\n    print(\"time.tzset is unavailable on this platform\")"
+  }
+}

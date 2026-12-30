@@ -1,0 +1,865 @@
+{
+  "layers.Dense.build": {
+    "signature": "layers.Dense.build(input_shape)",
+    "description": "Creates weights and state for the input shape.",
+    "returns": "None",
+    "parameters": {
+      "input_shape": "Input shape argument for build."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dense(3, activation=\"relu\", kernel_initializer=\"ones\")\nlayer.build(x.shape)\nprint(layer.built)",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dense({{units}}, activation={{activation}}, kernel_initializer=\"ones\")\nlayer.build(x.shape)\nprint(layer.built)",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "units",
+          "label": "Output units",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        {
+          "name": "activation",
+          "label": "Activation",
+          "type": "select",
+          "default": "relu",
+          "options": [
+            "relu",
+            "sigmoid",
+            "linear",
+            "tanh"
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dense.call": {
+    "signature": "layers.Dense.call(inputs, training=None)",
+    "description": "Runs the computation on the provided inputs.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors.",
+      "training": "Enable training behavior such as dropout."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dense(3, activation=\"relu\", kernel_initializer=\"ones\")\nlayer(x)\nprint(layer.call(x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dense({{units}}, activation={{activation}}, kernel_initializer=\"ones\")\nlayer(x)\nprint(layer.call(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "units",
+          "label": "Output units",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        {
+          "name": "activation",
+          "label": "Activation",
+          "type": "select",
+          "default": "relu",
+          "options": [
+            "relu",
+            "sigmoid",
+            "linear",
+            "tanh"
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dense.compute_output_shape": {
+    "signature": "layers.Dense.compute_output_shape(input_shape)",
+    "description": "Infers output dimensions from the input shape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "input_shape": "Input shape argument for compute_output_shape."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dense(3, activation=\"relu\", kernel_initializer=\"ones\")\nprint(layer.compute_output_shape(x.shape))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dense({{units}}, activation={{activation}}, kernel_initializer=\"ones\")\nprint(layer.compute_output_shape(x.shape))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "units",
+          "label": "Output units",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        {
+          "name": "activation",
+          "label": "Activation",
+          "type": "select",
+          "default": "relu",
+          "options": [
+            "relu",
+            "sigmoid",
+            "linear",
+            "tanh"
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dense.enable_lora": {
+    "signature": "layers.Dense.enable_lora(rank, lora_alpha=None, a_initializer='he_uniform', b_initializer='zeros')",
+    "description": "Provides enable lora for Dense.",
+    "returns": "Depends on input",
+    "parameters": {
+      "rank": "Rank argument for enable_lora.",
+      "lora_alpha": "Lora alpha argument for enable_lora.",
+      "a_initializer": "A initializer argument for enable_lora.",
+      "b_initializer": "B initializer argument for enable_lora."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dense(3)\nlayer(x)\nlayer.enable_lora(rank=1)\nprint(layer.trainable_weights)",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dense(3)\nlayer(x)\nlayer.enable_lora(rank=1)\nprint(layer.trainable_weights)",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dense.from_config": {
+    "signature": "layers.Dense.from_config(config)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "Dense",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config()."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "resultType": "keras.layers.Dense",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dense(3, activation=\"relu\", kernel_initializer=\"ones\")\nprint(keras.layers.Dense.from_config(layer.get_config()).name)",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dense({{units}}, activation={{activation}}, kernel_initializer=\"ones\")\nprint(keras.layers.Dense.from_config(layer.get_config()).name)",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "units",
+          "label": "Output units",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        {
+          "name": "activation",
+          "label": "Activation",
+          "type": "select",
+          "default": "relu",
+          "options": [
+            "relu",
+            "sigmoid",
+            "linear",
+            "tanh"
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dense.get_config": {
+    "signature": "layers.Dense.get_config()",
+    "description": "Returns the config of the object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dense(3, activation=\"relu\", kernel_initializer=\"ones\")\nlayer(x)\nprint(layer.get_config())",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dense({{units}}, activation={{activation}}, kernel_initializer=\"ones\")\nlayer(x)\nprint(layer.get_config())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "units",
+          "label": "Output units",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        {
+          "name": "activation",
+          "label": "Activation",
+          "type": "select",
+          "default": "relu",
+          "options": [
+            "relu",
+            "sigmoid",
+            "linear",
+            "tanh"
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dense.kernel": {
+    "signature": "layers.Dense.kernel",
+    "description": "The kernel value exposed by Dense.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "attribute": true,
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dense(3, activation=\"relu\", kernel_initializer=\"ones\")\nlayer(x)\nprint(layer.kernel)",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dense({{units}}, activation={{activation}}, kernel_initializer=\"ones\")\nlayer(x)\nprint(layer.kernel)",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "units",
+          "label": "Output units",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        {
+          "name": "activation",
+          "label": "Activation",
+          "type": "select",
+          "default": "relu",
+          "options": [
+            "relu",
+            "sigmoid",
+            "linear",
+            "tanh"
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dense.load_own_variables": {
+    "signature": "layers.Dense.load_own_variables(store)",
+    "description": "Loads the state of the layer.",
+    "returns": "Depends on input",
+    "parameters": {
+      "store": "Dict from which the state of the model will be loaded."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Dense.load_own_variables) or 'layers.Dense.load_own_variables(store)\\nLoads the state of the layer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Dense.save_own_variables": {
+    "signature": "layers.Dense.save_own_variables(store)",
+    "description": "Saves the state of the layer.",
+    "returns": "Depends on input",
+    "parameters": {
+      "store": "Dict where the state of the model will be saved."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Dense.save_own_variables) or 'layers.Dense.save_own_variables(store)\\nSaves the state of the layer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Dense.variable_serialization_spec": {
+    "signature": "layers.Dense.variable_serialization_spec",
+    "description": "Returns a dict mapping quantization modes to variable names in order.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "attribute": true,
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dense(3, activation=\"relu\", kernel_initializer=\"ones\")\nlayer(x)\nprint(layer.variable_serialization_spec)",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dense({{units}}, activation={{activation}}, kernel_initializer=\"ones\")\nlayer(x)\nprint(layer.variable_serialization_spec)",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        {
+          "name": "units",
+          "label": "Output units",
+          "type": "select",
+          "default": 3,
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ]
+        },
+        {
+          "name": "activation",
+          "label": "Activation",
+          "type": "select",
+          "default": "relu",
+          "options": [
+            "relu",
+            "sigmoid",
+            "linear",
+            "tanh"
+          ]
+        }
+      ]
+    }
+  },
+  "layers.DepthwiseConv1D.build": {
+    "signature": "layers.DepthwiseConv1D.build(input_shape)",
+    "description": "Creates weights and state for the input shape.",
+    "returns": "None",
+    "parameters": {
+      "input_shape": "Input shape argument for build."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 2))\nlayer = keras.layers.DepthwiseConv1D(2)\nlayer.build(x.shape)\nprint(layer.built)"
+  },
+  "layers.DepthwiseConv1D.call": {
+    "signature": "layers.DepthwiseConv1D.call(inputs)",
+    "description": "Runs the computation on the provided inputs.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 2))\nlayer = keras.layers.DepthwiseConv1D(2)\nlayer(x)\nprint(layer.call(x))"
+  },
+  "layers.DepthwiseConv1D.compute_output_shape": {
+    "signature": "layers.DepthwiseConv1D.compute_output_shape(input_shape)",
+    "description": "Infers output dimensions from the input shape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "input_shape": "Input shape argument for compute_output_shape."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 2))\nlayer = keras.layers.DepthwiseConv1D(2)\nprint(layer.compute_output_shape(x.shape))"
+  },
+  "layers.DepthwiseConv1D.get_config": {
+    "signature": "layers.DepthwiseConv1D.get_config()",
+    "description": "Returns the config of the object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 2))\nlayer = keras.layers.DepthwiseConv1D(2)\nlayer(x)\nprint(layer.get_config())"
+  },
+  "layers.DepthwiseConv2D.build": {
+    "signature": "layers.DepthwiseConv2D.build(input_shape)",
+    "description": "Creates weights and state for the input shape.",
+    "returns": "None",
+    "parameters": {
+      "input_shape": "Input shape argument for build."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 4, 2))\nlayer = keras.layers.DepthwiseConv2D(2)\nlayer.build(x.shape)\nprint(layer.built)"
+  },
+  "layers.DepthwiseConv2D.call": {
+    "signature": "layers.DepthwiseConv2D.call(inputs)",
+    "description": "Runs the computation on the provided inputs.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 4, 2))\nlayer = keras.layers.DepthwiseConv2D(2)\nlayer(x)\nprint(layer.call(x))"
+  },
+  "layers.DepthwiseConv2D.compute_output_shape": {
+    "signature": "layers.DepthwiseConv2D.compute_output_shape(input_shape)",
+    "description": "Infers output dimensions from the input shape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "input_shape": "Input shape argument for compute_output_shape."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 4, 2))\nlayer = keras.layers.DepthwiseConv2D(2)\nprint(layer.compute_output_shape(x.shape))"
+  },
+  "layers.DepthwiseConv2D.get_config": {
+    "signature": "layers.DepthwiseConv2D.get_config()",
+    "description": "Returns the config of the object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.ones((1, 4, 4, 2))\nlayer = keras.layers.DepthwiseConv2D(2)\nlayer(x)\nprint(layer.get_config())"
+  },
+  "layers.Discretization.adapt": {
+    "signature": "layers.Discretization.adapt(data, steps=None)",
+    "description": "Computes bin boundaries from quantiles in a input dataset.",
+    "returns": "Depends on input",
+    "parameters": {
+      "data": "The data to train on.",
+      "steps": "Integer or None."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.adapt) or 'layers.Discretization.adapt(data, steps=None)\\nComputes bin boundaries from quantiles in a input dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.call": {
+    "signature": "layers.Discretization.call(inputs)",
+    "description": "Runs the computation on the provided inputs.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.call) or 'layers.Discretization.call(inputs)\\nRuns the computation on the provided inputs.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.compute_output_shape": {
+    "signature": "layers.Discretization.compute_output_shape(input_shape)",
+    "description": "Infers output dimensions from the input shape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "input_shape": "Input shape argument for compute_output_shape."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.compute_output_shape) or 'layers.Discretization.compute_output_shape(input_shape)\\nInfers output dimensions from the input shape.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.compute_output_spec": {
+    "signature": "layers.Discretization.compute_output_spec(inputs)",
+    "description": "Provides compute output spec for Discretization.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.compute_output_spec) or 'layers.Discretization.compute_output_spec(inputs)\\nProvides compute output spec for Discretization.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.convert_weight": {
+    "signature": "layers.Discretization.convert_weight(weight)",
+    "description": "Convert the weight if it is from the a different backend.",
+    "returns": "Depends on input",
+    "parameters": {
+      "weight": "Weight argument for convert_weight."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.convert_weight) or 'layers.Discretization.convert_weight(weight)\\nConvert the weight if it is from the a different backend.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.finalize_state": {
+    "signature": "layers.Discretization.finalize_state()",
+    "description": "Provides finalize state for Discretization.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.finalize_state) or 'layers.Discretization.finalize_state()\\nProvides finalize state for Discretization.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.from_config": {
+    "signature": "layers.Discretization.from_config(config, custom_objects=None)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "Discretization",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config().",
+      "custom_objects": "Custom objects argument for from_config."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "resultType": "keras.layers.Discretization",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.from_config) or 'layers.Discretization.from_config(config, custom_objects=None)\\nRecreates the object from a serialized configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.get_config": {
+    "signature": "layers.Discretization.get_config()",
+    "description": "Returns the config of the object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.get_config) or 'layers.Discretization.get_config()\\nReturns the config of the object.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.input_dtype": {
+    "signature": "layers.Discretization.input_dtype",
+    "description": "The dtype layer inputs should be converted to.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.layers.Discretization.input_dtype)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.load_own_variables": {
+    "signature": "layers.Discretization.load_own_variables(store)",
+    "description": "Loads the state of the layer.",
+    "returns": "Depends on input",
+    "parameters": {
+      "store": "Dict from which the state of the model will be loaded."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.load_own_variables) or 'layers.Discretization.load_own_variables(store)\\nLoads the state of the layer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.output_dtype": {
+    "signature": "layers.Discretization.output_dtype",
+    "description": "The output dtype value exposed by Discretization.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.layers.Discretization.output_dtype)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.reset_state": {
+    "signature": "layers.Discretization.reset_state()",
+    "description": "Clears the accumulated metric state.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.reset_state) or 'layers.Discretization.reset_state()\\nClears the accumulated metric state.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Discretization.update_state": {
+    "signature": "layers.Discretization.update_state(data)",
+    "description": "Accumulates a batch of observations.",
+    "returns": "None",
+    "parameters": {
+      "data": "Input values or a batch of examples."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Discretization.update_state) or 'layers.Discretization.update_state(data)\\nAccumulates a batch of observations.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Dot.build": {
+    "signature": "layers.Dot.build(input_shape)",
+    "description": "Creates weights and state for the input shape.",
+    "returns": "None",
+    "parameters": {
+      "input_shape": "Input shape argument for build."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Dot.build) or 'layers.Dot.build(input_shape)\\nCreates weights and state for the input shape.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Dot.call": {
+    "signature": "layers.Dot.call(inputs)",
+    "description": "Runs the computation on the provided inputs.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dot(axes=1)\nlayer([x, x])\nprint(layer.call([x, x]))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dot(axes=1)\nlayer([x, x])\nprint(layer.call([x, x]))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dot.compute_mask": {
+    "signature": "layers.Dot.compute_mask(inputs, mask=None)",
+    "description": "Determines which output steps are valid.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors.",
+      "mask": "Boolean mask indicating which input steps are valid."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dot(axes=1)\nlayer([x, x])\nprint(layer.compute_mask(x, None))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dot(axes=1)\nlayer([x, x])\nprint(layer.compute_mask(x, None))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dot.compute_output_shape": {
+    "signature": "layers.Dot.compute_output_shape(input_shape)",
+    "description": "Infers output dimensions from the input shape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "input_shape": "Input shape argument for compute_output_shape."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Dot.compute_output_shape) or 'layers.Dot.compute_output_shape(input_shape)\\nInfers output dimensions from the input shape.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Dot.compute_output_spec": {
+    "signature": "layers.Dot.compute_output_spec(inputs)",
+    "description": "Provides compute output spec for Dot.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.layers.Dot.compute_output_spec) or 'layers.Dot.compute_output_spec(inputs)\\nProvides compute output spec for Dot.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "layers.Dot.get_config": {
+    "signature": "layers.Dot.get_config()",
+    "description": "Returns the config of the object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dot(axes=1)\nlayer([x, x])\nprint(layer.get_config())",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dot(axes=1)\nlayer([x, x])\nprint(layer.get_config())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dropout.call": {
+    "signature": "layers.Dropout.call(inputs, training=False)",
+    "description": "Runs the computation on the provided inputs.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors.",
+      "training": "Enable training behavior such as dropout."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dropout(0.2)\nlayer(x)\nprint(layer.call(x))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dropout(0.2)\nlayer(x)\nprint(layer.call(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dropout.compute_output_shape": {
+    "signature": "layers.Dropout.compute_output_shape(input_shape)",
+    "description": "Infers output dimensions from the input shape.",
+    "returns": "Depends on input",
+    "parameters": {
+      "input_shape": "Input shape argument for compute_output_shape."
+    },
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dropout(0.2)\nprint(layer.compute_output_shape(x.shape))",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dropout(0.2)\nprint(layer.compute_output_shape(x.shape))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "layers.Dropout.get_config": {
+    "signature": "layers.Dropout.get_config()",
+    "description": "Returns the config of the object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Call a layer on inputs to build its weights. Reusing a layer shares those weights.",
+    "example": "import keras\nx = keras.ops.convert_to_tensor([[4.0, 1.0], [1.0, 3.0]])\nlayer = keras.layers.Dropout(0.2)\nlayer(x)\nprint(layer.get_config())",
+    "playground": {
+      "template": "import keras\nx = keras.ops.convert_to_tensor({{data}}, dtype=\"float32\")\nlayer = keras.layers.Dropout(0.2)\nlayer(x)\nprint(layer.get_config())",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

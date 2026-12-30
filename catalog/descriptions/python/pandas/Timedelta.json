@@ -1,0 +1,210 @@
+{
+  "Timedelta.as_unit": {
+    "signature": "Timedelta.as_unit(unit, round_ok=True)",
+    "description": "Convert the underlying int64 representation to the given unit.",
+    "returns": "Timedelta",
+    "parameters": {
+      "unit": "{\"ns\", \"us\", \"ms\", \"s\"}",
+      "round_ok": "If False and the conversion requires rounding, raise."
+    },
+    "note": "Converts the Timedelta to a new resolution specified by unit. If the conversion would require rounding (loss of precision), this is allowed by default. Set round_ok=False to raise an error instead.",
+    "resultType": "pandas.Timedelta",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.as_unit(\"ms\"))"
+  },
+  "Timedelta.asm8": {
+    "signature": "Timedelta.asm8",
+    "description": "Return a numpy timedelta64 array scalar view.",
+    "returns": "numpy timedelta64 array scalar view",
+    "parameters": {},
+    "note": "Provides access to the array scalar view (i.e.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.asm8)"
+  },
+  "Timedelta.ceil": {
+    "signature": "Timedelta.ceil(freq)",
+    "description": "Return a new Timedelta ceiled to this resolution.",
+    "returns": "Timedelta",
+    "parameters": {
+      "freq": "Frequency string or timedelta value indicating the ceiling resolution."
+    },
+    "note": "Rounds the Timedelta up to the nearest multiple of the given frequency, rounding toward positive infinity.",
+    "resultType": "pandas.Timedelta",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.ceil(\"h\"))"
+  },
+  "Timedelta.components": {
+    "signature": "Timedelta.components",
+    "description": "Return a components namedtuple-like.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Each component represents a different time unit, allowing you to access the breakdown of the total duration in terms of days, hours, minutes, seconds, milliseconds, microseconds, and nanoseconds.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.components)"
+  },
+  "Timedelta.days": {
+    "signature": "Timedelta.days",
+    "description": "Returns the days of the timedelta.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The days attribute of a pandas.Timedelta object provides the number of days represented by the Timedelta.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.days)"
+  },
+  "Timedelta.floor": {
+    "signature": "Timedelta.floor(freq)",
+    "description": "Return a new Timedelta floored to this resolution.",
+    "returns": "Timedelta",
+    "parameters": {
+      "freq": "Frequency string or timedelta value indicating the flooring resolution. It uses the same units as class constructor pandas.Timedelta."
+    },
+    "note": "Truncates the Timedelta to the nearest multiple of the given frequency, rounding toward negative infinity.",
+    "resultType": "pandas.Timedelta",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.floor(\"h\"))"
+  },
+  "Timedelta.isoformat": {
+    "signature": "Timedelta.isoformat()",
+    "description": "Format the Timedelta as ISO 8601 Duration.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.isoformat())"
+  },
+  "Timedelta.max": {
+    "signature": "Timedelta.max",
+    "description": "Returns the maximum bound possible for Timedelta.",
+    "returns": "Timedelta",
+    "parameters": {},
+    "note": "Accessed on the class (pd.Timedelta.max), this returns the maximum bound for nanosecond resolution. Accessed on an instance, it returns the maximum bound for that instance's resolution (see Timedelta.unit).",
+    "attribute": true,
+    "resultType": "pandas.Timedelta",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.max)"
+  },
+  "Timedelta.microseconds": {
+    "signature": "Timedelta.microseconds",
+    "description": "Return the number of microseconds (n), where 0 <= n < 1 millisecond.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Timedelta.microseconds = milliseconds * 1000 + microseconds.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.microseconds)"
+  },
+  "Timedelta.min": {
+    "signature": "Timedelta.min",
+    "description": "Returns the minimum bound possible for Timedelta.",
+    "returns": "Timedelta",
+    "parameters": {},
+    "note": "Accessed on the class (pd.Timedelta.min), this returns the minimum bound for nanosecond resolution. Accessed on an instance, it returns the minimum bound for that instance's resolution (see Timedelta.unit).",
+    "attribute": true,
+    "resultType": "pandas.Timedelta",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.min)"
+  },
+  "Timedelta.nanoseconds": {
+    "signature": "Timedelta.nanoseconds",
+    "description": "Return the number of nanoseconds (n), where 0 <= n < 1 microsecond.",
+    "returns": "int",
+    "parameters": {},
+    "note": "This is the nanoseconds component of the Timedelta, which represents the residual nanoseconds that are not captured by higher-order components such as days, seconds, or microseconds.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.nanoseconds)"
+  },
+  "Timedelta.resolution": {
+    "signature": "Timedelta.resolution",
+    "description": "Returns the smallest possible difference between non-equal Timedelta objects.",
+    "returns": "Timedelta",
+    "parameters": {},
+    "note": "Accessed on the class (pd.Timedelta.resolution), this returns the resolution for nanosecond-unit Timedeltas (one nanosecond).",
+    "attribute": true,
+    "resultType": "pandas.Timedelta",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.resolution)"
+  },
+  "Timedelta.resolution_string": {
+    "signature": "Timedelta.resolution_string",
+    "description": "Return a string representing the lowest timedelta resolution.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.resolution_string)"
+  },
+  "Timedelta.round": {
+    "signature": "Timedelta.round(freq)",
+    "description": "Round the Timedelta to the specified resolution.",
+    "returns": "a new Timedelta rounded to the given resolution of freq",
+    "parameters": {
+      "freq": "Frequency string or timedelta value indicating the rounding resolution. It uses the same units as class constructor pandas.Timedelta."
+    },
+    "note": "Rounds the Timedelta value to the nearest multiple of the given frequency using half-even rounding.",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.round(\"h\"))"
+  },
+  "Timedelta.seconds": {
+    "signature": "Timedelta.seconds",
+    "description": "Return the total hours, minutes, and seconds of the timedelta as seconds.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Timedelta.seconds = hours * 3600 + minutes * 60 + seconds.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.seconds)"
+  },
+  "Timedelta.to_numpy": {
+    "signature": "Timedelta.to_numpy(dtype=None, copy=False)",
+    "description": "Convert the Timedelta to a NumPy timedelta64.",
+    "returns": "numpy.timedelta64",
+    "parameters": {
+      "dtype": "It is available here only for compatibility. Its value will not affect the return value.",
+      "copy": "It is available here only for compatibility. Its value will not affect the return value."
+    },
+    "note": "This is an alias method for Timedelta.to_timedelta64().",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.to_numpy())"
+  },
+  "Timedelta.to_pytimedelta": {
+    "signature": "Timedelta.to_pytimedelta()",
+    "description": "Convert a pandas Timedelta object into a python datetime.timedelta object.",
+    "returns": "datetime.timedelta or numpy.array of datetime.timedelta",
+    "parameters": {},
+    "note": "Timedelta objects are internally saved as numpy datetime64[ns] dtype. Use to_pytimedelta() to convert to object dtype.",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.to_pytimedelta())"
+  },
+  "Timedelta.to_timedelta64": {
+    "signature": "Timedelta.to_timedelta64()",
+    "description": "Return a numpy.timedelta64 object with 'ns' precision.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Since NumPy uses timedelta64 objects for its time operations, converting a pandas Timedelta into a NumPy timedelta64 provides seamless integration between the two libraries, especially when working in environments…",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.to_timedelta64())"
+  },
+  "Timedelta.total_seconds": {
+    "signature": "Timedelta.total_seconds()",
+    "description": "Total seconds in the duration.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "This method calculates the total duration in seconds by combining the days, seconds, microseconds, and nanoseconds of the Timedelta object.",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.total_seconds())"
+  },
+  "Timedelta.unit": {
+    "signature": "Timedelta.unit",
+    "description": "Return the unit of Timedelta object.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The unit of Timedelta object is nanosecond, i.e., 'ns' by default.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.unit)"
+  },
+  "Timedelta.value": {
+    "signature": "Timedelta.value",
+    "description": "Return the value of Timedelta object in nanoseconds.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Return the total seconds, milliseconds and microseconds of the timedelta as nanoseconds.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.value)"
+  },
+  "Timedelta.view": {
+    "signature": "Timedelta.view(dtype)",
+    "description": "Array view compatibility.",
+    "returns": "Depends on input",
+    "parameters": {
+      "dtype": "The dtype to view the underlying data as."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "example": "import pandas as pd\nx = pd.Timedelta(\"1 day 03:15:00\")\nprint(x.view(\"int64\"))"
+  }
+}

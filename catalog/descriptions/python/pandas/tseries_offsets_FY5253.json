@@ -1,0 +1,47 @@
+{
+  "tseries.offsets.FY5253.get_rule_code_suffix": {
+    "signature": "tseries.offsets.FY5253.get_rule_code_suffix()",
+    "description": "Return the suffix component of the rule code.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The suffix combines the variation prefix, starting month abbreviation, and weekday abbreviation into a string format.",
+    "example": "import pandas as pd\nprint(pd.tseries.offsets.FY5253().get_rule_code_suffix())"
+  },
+  "tseries.offsets.FY5253.get_year_end": {
+    "signature": "tseries.offsets.FY5253.get_year_end(dt)",
+    "description": "Get the fiscal year end date for the given datetime.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "A timezone-naive datetime for which to determine the fiscal year end. The year component of this datetime is used to determine which fiscal year end to calculate."
+    },
+    "note": "This method calculates the fiscal year end date based on the offset's weekday, starting month, and variation parameters.",
+    "example": "import pandas as pd\noffset = pd.tseries.offsets.FY5253()\nprint(offset.get_year_end(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.offsets.FY5253.startingMonth": {
+    "signature": "tseries.offsets.FY5253.startingMonth",
+    "description": "Return the starting month of the fiscal year.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The starting month is the month in which the fiscal year begins. The value is an integer from 1 (January) to 12 (December).",
+    "attribute": true,
+    "example": "import pandas as pd\noffset = pd.tseries.offsets.FY5253()\nprint(offset.startingMonth)"
+  },
+  "tseries.offsets.FY5253.variation": {
+    "signature": "tseries.offsets.FY5253.variation",
+    "description": "Return the variation of the fiscal year.",
+    "returns": "str",
+    "parameters": {},
+    "note": "The variation determines how the fiscal year end is calculated. It can be either \"nearest\" or \"last\".",
+    "attribute": true,
+    "example": "import pandas as pd\noffset = pd.tseries.offsets.FY5253()\nprint(offset.variation)"
+  },
+  "tseries.offsets.FY5253.weekday": {
+    "signature": "tseries.offsets.FY5253.weekday",
+    "description": "Return the weekday used by the fiscal year.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "This is the day of the week on which the fiscal year ends. The value is an integer from 0 (Monday) to 6 (Sunday).",
+    "attribute": true,
+    "example": "import pandas as pd\noffset = pd.tseries.offsets.FY5253()\nprint(offset.weekday)"
+  }
+}

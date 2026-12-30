@@ -1,0 +1,612 @@
+{
+  "strings.as_string": {
+    "signature": "strings.as_string(input, precision=-1, scientific=False, shortest=False, width=-1, fill='', name=None)",
+    "description": "Converts each entry in the given tensor to strings.",
+    "returns": "Annotated[Any, <class 'tensorflow.security.fuzzing.py.annotation_types.String'>]",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: float32, float64, int32, uint8, int16, int8, int64, bfloat16, uint16, half, uint32, uint64, complex64, complex128, bool, variant, string.",
+      "precision": "An optional int. Defaults to -1. The post-decimal precision to use for floating point numbers. Only used if precision > -1.",
+      "scientific": "An optional bool. Defaults to False. Use scientific notation for floating point numbers. Can't be specified to True when shortest is set to True.",
+      "shortest": "An optional bool. Defaults to False. Use shortest representation (either scientific or standard) for floating point numbers. Can't be specified to True when scientific is set to True.",
+      "width": "An optional int. Defaults to -1. Pad pre-decimal numbers to this width. Applies to both floating point and integer numbers. Only used if width > -1.",
+      "fill": "An optional string. Defaults to \"\". The value to pad if width > -1. If empty, pads with spaces. Another typical value is '0'. String cannot be longer than 1 character.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.as_string([1, 2]))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.as_string([1, 2]))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.bytes_split": {
+    "signature": "strings.bytes_split(input, name=None)",
+    "description": "Split string elements of input into bytes.",
+    "returns": "A RaggedTensor of rank N+1: the bytes that make up the source strings.",
+    "parameters": {
+      "input": "A string Tensor or RaggedTensor: the strings to split. Must have a statically known rank (N).",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.bytes_split(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.bytes_split(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.format": {
+    "signature": "strings.format(template, inputs, placeholder='{}', summarize=3, name=None)",
+    "description": "Formats a string template using a list of tensors.",
+    "returns": "A scalar Tensor of type string.",
+    "parameters": {
+      "template": "A string template to format tensor values into.",
+      "inputs": "A list of Tensor objects, or a single Tensor.",
+      "placeholder": "An optional string. Defaults to {}. At each placeholder occurring in the template, a subsequent tensor will be inserted.",
+      "summarize": "An optional int.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.format(\"values {}\", x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.format(\"values {}\", x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.join": {
+    "signature": "strings.join(inputs, separator='', name=None)",
+    "description": "Perform element-wise concatenation of a list of string tensors.",
+    "returns": "A tf.string tensor.",
+    "parameters": {
+      "inputs": "A list of tf.Tensor objects of same size and tf.string dtype.",
+      "separator": "A string added between each string being joined.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.join([x, x], separator=\" / \"))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.join([x, x], separator=\" / \"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.length": {
+    "signature": "strings.length(input, unit='BYTE', name=None)",
+    "description": "String lengths of input.",
+    "returns": "A Tensor of type int32.",
+    "parameters": {
+      "input": "A Tensor of type string. The strings for which to compute the length for each element.",
+      "unit": "An optional string from: \"BYTE\", \"UTF8_CHAR\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.length(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.length(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.lower": {
+    "signature": "strings.lower(input, encoding='', name=None)",
+    "description": "Converts all uppercase characters into their respective lowercase replacements.",
+    "returns": "Annotated[Any, <class 'tensorflow.security.fuzzing.py.annotation_types.String'>]",
+    "parameters": {
+      "input": "A Tensor of type string. The input to be lower-cased.",
+      "encoding": "An optional string. Defaults to \"\". Character encoding of input. Allowed values are '' and 'utf-8'. Value '' is interpreted as ASCII.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.lower(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.lower(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.ngrams": {
+    "signature": "strings.ngrams(data, ngram_width, separator=' ', pad_values=None, padding_width=None, preserve_short_sequences=False, name=None)",
+    "description": "Create a tensor of n-grams based on data.",
+    "returns": "A RaggedTensor of ngrams. If data.shape=[D1...DN, S], then",
+    "parameters": {
+      "data": "A Tensor or RaggedTensor containing the source data for the ngrams.",
+      "ngram_width": "The width(s) of the ngrams to create. If this is a list or tuple, the op will return ngrams of all specified arities in list order. Values must be non-Tensor integers greater than 0.",
+      "separator": "The separator string used between ngram elements. Must be a string constant, not a Tensor.",
+      "pad_values": "A tuple of (left_pad_value, right_pad_value), a single string, or None.",
+      "padding_width": "If set, padding_width pad values will be added to both sides of each sequence.",
+      "preserve_short_sequences": "If true, then ensure that at least one ngram is generated for each input sequence.",
+      "name": "The op name."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.ngrams([[\"a\", \"b\", \"c\"]], 2))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.ngrams([[\"a\", \"b\", \"c\"]], 2))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.reduce_join": {
+    "signature": "strings.reduce_join(inputs, axis=None, keepdims=False, separator='', name=None)",
+    "description": "Joins all strings into a single string, or joins along an axis.",
+    "returns": "A tf.string tensor.",
+    "parameters": {
+      "inputs": "A tf.string tensor.",
+      "axis": "Which axis to join along. The default behavior is to join all elements, producing a scalar.",
+      "keepdims": "If true, retains reduced dimensions with length 1.",
+      "separator": "a string added between each string being joined.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.reduce_join(x, separator=\", \"))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.reduce_join(x, separator=\", \"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.regex_full_match": {
+    "signature": "strings.regex_full_match(input, pattern, name=None)",
+    "description": "Check if the input matches the regex pattern.",
+    "returns": "A Tensor of type bool.",
+    "parameters": {
+      "input": "A Tensor of type string. A string tensor of the text to be processed.",
+      "pattern": "A Tensor of type string. A scalar string tensor containing the regular expression to match the input.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.regex_full_match(x, \"Red.*\"))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.regex_full_match(x, \"Red.*\"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.regex_replace": {
+    "signature": "strings.regex_replace(input, pattern, rewrite, replace_global=True, name=None)",
+    "description": "Replace elements of input matching regex pattern with rewrite.",
+    "returns": "string Tensor of the same shape as input with specified replacements.",
+    "parameters": {
+      "input": "string Tensor, the source strings to process.",
+      "pattern": "string or scalar string Tensor, regular expression to use, see more details at https://github.com/google/re2/wiki/Syntax",
+      "rewrite": "string or scalar string Tensor, value to use in match replacement, supports backslash-escaped digits (\\1 to \\9) which can be to insert text matching corresponding parenthesized group.",
+      "replace_global": "bool, if True replace all non-overlapping matches, else replace only the first match.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.regex_replace(x, \"cat\", \"fox\"))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.regex_replace(x, \"cat\", \"fox\"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.split": {
+    "signature": "strings.split(input, sep=None, maxsplit=-1, name=None)",
+    "description": "Split elements of input based on sep into a RaggedTensor.",
+    "returns": "A RaggedTensor of rank N+1, the strings split according to the",
+    "parameters": {
+      "input": "A string Tensor of rank N, the strings to split. If rank(input) is not known statically, then it is assumed to be 1.",
+      "sep": "0-D string Tensor, the delimiter string.",
+      "maxsplit": "An int. If maxsplit > 0, limit of the split of the result.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.split(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.split(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.strip": {
+    "signature": "strings.strip(input, name=None)",
+    "description": "Strip leading and trailing whitespaces from the Tensor.",
+    "returns": "Annotated[Any, <class 'tensorflow.security.fuzzing.py.annotation_types.String'>]",
+    "parameters": {
+      "input": "A Tensor of type string. A string Tensor of any shape.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.strip(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.strip(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.substr": {
+    "signature": "strings.substr(input, pos, len, unit='BYTE', name=None)",
+    "description": "Return substrings from Tensor of strings.",
+    "returns": "A Tensor of type string.",
+    "parameters": {
+      "input": "A Tensor of type string. Tensor of strings",
+      "pos": "A Tensor. Must be one of the following types: int32, int64. Scalar defining the position of first character in each substring",
+      "len": "A Tensor. Must have the same type as pos. Scalar defining the number of characters to include in each substring",
+      "unit": "An optional string from: \"BYTE\", \"UTF8_CHAR\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.substr(x, 0, 3))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.substr(x, 0, 3))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.to_hash_bucket": {
+    "signature": "strings.to_hash_bucket(input, num_buckets, name=None)",
+    "description": "Converts each string in the input Tensor to its hash mod by a number of buckets.",
+    "returns": "A Tensor of type int64.",
+    "parameters": {
+      "input": "A Tensor of type string.",
+      "num_buckets": "An int that is >= 1. The number of buckets.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.strings.to_hash_bucket) or 'strings.to_hash_bucket(input, num_buckets, name=None)\\nConverts each string in the input Tensor to its hash mod by a number of buckets.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "strings.to_hash_bucket_fast": {
+    "signature": "strings.to_hash_bucket_fast(input, num_buckets, name=None)",
+    "description": "Converts each string in the input Tensor to its hash mod by a number of buckets.",
+    "returns": "Annotated[Any, <class 'tensorflow.security.fuzzing.py.annotation_types.Int64'>]",
+    "parameters": {
+      "input": "A Tensor of type string. The strings to assign a hash bucket.",
+      "num_buckets": "An int that is >= 1. The number of buckets.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.to_hash_bucket_fast(x, 16))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.to_hash_bucket_fast(x, 16))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.to_hash_bucket_strong": {
+    "signature": "strings.to_hash_bucket_strong(input, num_buckets, key, name=None)",
+    "description": "Converts each string in the input Tensor to its hash mod by a number of buckets.",
+    "returns": "Annotated[Any, <class 'tensorflow.security.fuzzing.py.annotation_types.Int64'>]",
+    "parameters": {
+      "input": "A Tensor of type string. The strings to assign a hash bucket.",
+      "num_buckets": "An int that is >= 1. The number of buckets.",
+      "key": "A list of ints. The key used to seed the hash function, passed as a list of two uint64 elements.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.strings.to_hash_bucket_strong) or 'strings.to_hash_bucket_strong(input, num_buckets, key, name=None)\\nConverts each string in the input Tensor to its hash mod by a number of buckets.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "strings.to_number": {
+    "signature": "strings.to_number(input, out_type=tf.float32, name=None)",
+    "description": "Converts each string in the input Tensor to the specified numeric type.",
+    "returns": "A Tensor of type out_type.",
+    "parameters": {
+      "input": "A Tensor of type string.",
+      "out_type": "An optional tf.DType from: tf.float32, tf.float64, tf.int32, tf.int64, tf.uint32, tf.uint64. Defaults to tf.float32. The numeric type to interpret each string in string_tensor as.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.to_number([\"1\", \"2\"]))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.to_number([\"1\", \"2\"]))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.unicode_decode": {
+    "signature": "strings.unicode_decode(input, input_encoding, errors='replace', replacement_char=65533, replace_control_characters=False, name=None)",
+    "description": "Decodes each string in input into a sequence of Unicode code points.",
+    "returns": "A N+1 dimensional int32 tensor with shape [D1...DN, (num_chars)].",
+    "parameters": {
+      "input": "An N dimensional potentially ragged string tensor with shape [D1...DN]. N must be statically known.",
+      "input_encoding": "String name for the unicode encoding that should be used to decode each string.",
+      "errors": "Specifies the response when an input string can't be converted using the indicated encoding.",
+      "replacement_char": "The replacement codepoint to be used in place of invalid substrings in input when errors='replace'; and in place of C0 control characters in input when replace_control_characters=True.",
+      "replace_control_characters": "Whether to replace the C0 control characters (U+0000 - U+001F) with the replacement_char.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.unicode_decode(x, \"UTF-8\"))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.unicode_decode(x, \"UTF-8\"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.unicode_decode_with_offsets": {
+    "signature": "strings.unicode_decode_with_offsets(input, input_encoding, errors='replace', replacement_char=65533, replace_control_characters=False, name=None)",
+    "description": "Decodes each string into a sequence of code points with start offsets.",
+    "returns": "A tuple of N+1 dimensional tensors (codepoints, start_offsets).",
+    "parameters": {
+      "input": "An N dimensional potentially ragged string tensor with shape [D1...DN]. N must be statically known.",
+      "input_encoding": "String name for the unicode encoding that should be used to decode each string.",
+      "errors": "Specifies the response when an input string can't be converted using the indicated encoding.",
+      "replacement_char": "The replacement codepoint to be used in place of invalid substrings in input when errors='replace'; and in place of C0 control characters in input when replace_control_characters=True.",
+      "replace_control_characters": "Whether to replace the C0 control characters (U+0000 - U+001F) with the replacement_char.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.strings.unicode_decode_with_offsets) or \"strings.unicode_decode_with_offsets(input, input_encoding, errors='replace', replacement_char=65533, replace_control_characters=False, name=None)\\nDecodes each string into a sequence of code points with start offsets.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "strings.unicode_encode": {
+    "signature": "strings.unicode_encode(input, output_encoding, errors='replace', replacement_char=65533, name=None)",
+    "description": "Encodes each sequence of Unicode code points in input into a string.",
+    "returns": "A N dimensional string tensor with shape [D1...DN].",
+    "parameters": {
+      "input": "An N+1 dimensional potentially ragged integer tensor with shape [D1...DN, num_chars].",
+      "output_encoding": "Unicode encoding that should be used to encode each code point sequence. Can be \"UTF-8\", \"UTF-16-BE\", or \"UTF-32-BE\".",
+      "errors": "Specifies the response when a code point that is not a Unicode scalar value is encountered (optional).",
+      "replacement_char": "The replacement character to be used in place of any invalid input when errors='replace'.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.strings.unicode_encode) or \"strings.unicode_encode(input, output_encoding, errors='replace', replacement_char=65533, name=None)\\nEncodes each sequence of Unicode code points in input into a string.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "strings.unicode_script": {
+    "signature": "strings.unicode_script(input, name=None)",
+    "description": "Determine the script codes of a given tensor of Unicode integer code points.",
+    "returns": "Annotated[Any, <class 'tensorflow.security.fuzzing.py.annotation_types.Int32'>]",
+    "parameters": {
+      "input": "A Tensor of type int32. A Tensor of int32 Unicode code points.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.strings.unicode_script) or 'strings.unicode_script(input, name=None)\\nDetermine the script codes of a given tensor of Unicode integer code points.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "strings.unicode_split": {
+    "signature": "strings.unicode_split(input, input_encoding, errors='replace', replacement_char=65533, name=None)",
+    "description": "Splits each string in input into a sequence of Unicode code points.",
+    "returns": "A N+1 dimensional int32 tensor with shape [D1...DN, (num_chars)].",
+    "parameters": {
+      "input": "An N dimensional potentially ragged string tensor with shape [D1...DN]. N must be statically known.",
+      "input_encoding": "String name for the unicode encoding that should be used to decode each string.",
+      "errors": "Specifies the response when an input string can't be converted using the indicated encoding.",
+      "replacement_char": "The replacement codepoint to be used in place of invalid substrings in input when errors='replace'.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.unicode_split(x, \"UTF-8\"))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.unicode_split(x, \"UTF-8\"))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  },
+  "strings.unicode_split_with_offsets": {
+    "signature": "strings.unicode_split_with_offsets(input, input_encoding, errors='replace', replacement_char=65533, name=None)",
+    "description": "Splits each string into a sequence of code points with start offsets.",
+    "returns": "A tuple of N+1 dimensional tensors (codepoints, start_offsets).",
+    "parameters": {
+      "input": "An N dimensional potentially ragged string tensor with shape [D1...DN]. N must be statically known.",
+      "input_encoding": "String name for the unicode encoding that should be used to decode each string.",
+      "errors": "Specifies the response when an input string can't be converted using the indicated encoding.",
+      "replacement_char": "The replacement codepoint to be used in place of invalid substrings in input when errors='replace'.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.strings.unicode_split_with_offsets) or \"strings.unicode_split_with_offsets(input, input_encoding, errors='replace', replacement_char=65533, name=None)\\nSplits each string into a sequence of code points with start offsets.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "strings.unicode_transcode": {
+    "signature": "strings.unicode_transcode(input, input_encoding, output_encoding, errors='replace', replacement_char=65533, replace_control_characters=False, name=None)",
+    "description": "Transcode the input text from a source encoding to a destination encoding.",
+    "returns": "Annotated[Any, <class 'tensorflow.security.fuzzing.py.annotation_types.String'>]",
+    "parameters": {
+      "input": "A Tensor of type string. The text to be processed. Can have any shape.",
+      "input_encoding": "A string. Text encoding of the input strings. This is any of the encodings supported by ICU ucnv algorithmic converters. Examples: \"UTF-16\", \"US ASCII\", \"UTF-8\".",
+      "output_encoding": "A string from: \"UTF-8\", \"UTF-16-BE\", \"UTF-32-BE\". The unicode encoding to use in the output. Must be one of \"UTF-8\", \"UTF-16-BE\", \"UTF-32-BE\". Multi-byte encodings will be big-endian.",
+      "errors": "An optional string from: \"strict\", \"replace\", \"ignore\".",
+      "replacement_char": "An optional int.",
+      "replace_control_characters": "An optional bool. Defaults to False. Whether to replace the C0 control characters (00-1F) with the replacement_char. Default is false.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.strings.unicode_transcode) or \"strings.unicode_transcode(input, input_encoding, output_encoding, errors='replace', replacement_char=65533, replace_control_characters=False, name=None)\\nTranscode the input text from a source encoding to a destination encoding.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "strings.unsorted_segment_join": {
+    "signature": "strings.unsorted_segment_join(inputs, segment_ids, num_segments, separator='', name=None)",
+    "description": "Joins the elements of inputs based on segment_ids.",
+    "returns": "A tf.string tensor representing the concatenated values, using the given",
+    "parameters": {
+      "inputs": "A list of tf.Tensor objects of type tf.string.",
+      "segment_ids": "A tensor whose shape is a prefix of inputs.shape and whose type must be tf.int32 or tf.int64. Negative segment ids are not supported.",
+      "num_segments": "A scalar of type tf.int32 or tf.int64. Must be non-negative and larger than any segment id.",
+      "separator": "The separator to use when joining. Defaults to \"\".",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.strings.unsorted_segment_join) or \"strings.unsorted_segment_join(inputs, segment_ids, num_segments, separator='', name=None)\\nJoins the elements of inputs based on segment_ids.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "strings.upper": {
+    "signature": "strings.upper(input, encoding='', name=None)",
+    "description": "Converts all lowercase characters into their respective uppercase replacements.",
+    "returns": "Annotated[Any, <class 'tensorflow.security.fuzzing.py.annotation_types.String'>]",
+    "parameters": {
+      "input": "A Tensor of type string. The input to be upper-cased.",
+      "encoding": "An optional string. Defaults to \"\". Character encoding of input. Allowed values are '' and 'utf-8'. Value '' is interpreted as ASCII.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([\"Red cat\", \"Blue dog\"])\nprint(tf.strings.upper(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}})\nprint(tf.strings.upper(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            "Red cat",
+            "Blue dog"
+          ]
+        }
+      ]
+    }
+  }
+}

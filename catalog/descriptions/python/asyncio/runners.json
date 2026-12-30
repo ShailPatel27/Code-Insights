@@ -1,0 +1,369 @@
+{
+  "Handle": {
+    "signature": "Handle(callback, args, loop, context=None)",
+    "description": "Object returned by callback registration methods.",
+    "returns": "Handle",
+    "parameters": {
+      "callback": "Callable to invoke.",
+      "args": "Arguments passed to the callable.",
+      "loop": "Event loop that owns this operation.",
+      "context": "Execution context for the callback or coroutine."
+    },
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "resultType": "asyncio.Handle",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = asyncio.Handle(print, ({{value}},), loop)\n    h.cancel()\n    print(h.cancelled())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = asyncio.Handle(print, (42,), loop)\n    h.cancel()\n    print(h.cancelled())\n\nasyncio.run(main())"
+  },
+  "Handle.cancel": {
+    "signature": "Handle.cancel()",
+    "description": "Request cancellation of the pending operation.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = loop.call_soon(print, \"soon\")\n    h.cancel()\n    print(h.cancelled())\n\nasyncio.run(main())"
+  },
+  "Handle.cancelled": {
+    "signature": "Handle.cancelled()",
+    "description": "Check whether the operation was cancelled.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "resultType": "bool",
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = loop.call_soon(print, \"soon\")\n    h.cancel()\n    print(h.cancelled())\n\nasyncio.run(main())"
+  },
+  "Handle.get_context": {
+    "signature": "Handle.get_context()",
+    "description": "Read the context variables associated with this object.",
+    "returns": "contextvars.Context",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "example": "import asyncio\nif hasattr(asyncio.Handle, \"get_context\"):\n    async def main():\n        loop = asyncio.get_running_loop()\n        h = loop.call_soon(print, \"soon\")\n        print(h.get_context())\n        h.cancel()\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")"
+  },
+  "TimerHandle": {
+    "signature": "TimerHandle(when, callback, args, loop, context=None)",
+    "description": "Object returned by timed callback registration methods.",
+    "returns": "TimerHandle",
+    "parameters": {
+      "when": "Absolute deadline in the event loop's monotonic time.",
+      "callback": "Callable to invoke.",
+      "args": "Arguments passed to the callable.",
+      "loop": "Event loop that owns this operation.",
+      "context": "Execution context for the callback or coroutine."
+    },
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "resultType": "asyncio.TimerHandle",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = asyncio.TimerHandle(loop.time() + {{timeout}}, print, (), loop)\n    print(h.when())\n    h.cancel()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = asyncio.TimerHandle(loop.time() + 1, print, (), loop)\n    print(h.when())\n    h.cancel()\n\nasyncio.run(main())"
+  },
+  "TimerHandle.cancel": {
+    "signature": "TimerHandle.cancel()",
+    "description": "Request cancellation of the pending operation.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = loop.call_later({{timeout}}, print, \"later\")\n    h.cancel()\n    print(h.cancelled())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = loop.call_later(1, print, \"later\")\n    h.cancel()\n    print(h.cancelled())\n\nasyncio.run(main())"
+  },
+  "TimerHandle.cancelled": {
+    "signature": "TimerHandle.cancelled()",
+    "description": "Check whether the operation was cancelled.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = loop.call_later({{timeout}}, print, \"later\")\n    h.cancel()\n    print(h.cancelled())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = loop.call_later(1, print, \"later\")\n    h.cancel()\n    print(h.cancelled())\n\nasyncio.run(main())"
+  },
+  "TimerHandle.get_context": {
+    "signature": "TimerHandle.get_context()",
+    "description": "Read the context variables associated with this object.",
+    "returns": "contextvars.Context",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "playground": {
+      "template": "import asyncio\nif hasattr(asyncio.TimerHandle, \"get_context\"):\n    async def main():\n        loop = asyncio.get_running_loop()\n        h = loop.call_later({{timeout}}, print, \"later\")\n        print(h.get_context())\n        h.cancel()\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nif hasattr(asyncio.TimerHandle, \"get_context\"):\n    async def main():\n        loop = asyncio.get_running_loop()\n        h = loop.call_later(1, print, \"later\")\n        print(h.get_context())\n        h.cancel()\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")"
+  },
+  "TimerHandle.when": {
+    "signature": "TimerHandle.when()",
+    "description": "Return a scheduled callback time.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "resultType": "float",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = loop.call_later({{timeout}}, print, \"later\")\n    print(h.when())\n    h.cancel()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "timeout",
+          "type": "select",
+          "label": "Timeout in seconds",
+          "default": 1,
+          "options": [
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    loop = asyncio.get_running_loop()\n    h = loop.call_later(1, print, \"later\")\n    print(h.when())\n    h.cancel()\n\nasyncio.run(main())"
+  },
+  "get_event_loop_policy": {
+    "signature": "get_event_loop_policy()",
+    "description": "Read the policy that manages event loops in this process.",
+    "returns": "AbstractEventLoopPolicy",
+    "parameters": {},
+    "note": "Deprecated in Python 3.14. Prefer an explicit loop_factory when configuring a runner.",
+    "resultType": "asyncio.AbstractEventLoopPolicy",
+    "example": "import asyncio\nif hasattr(asyncio, \"get_event_loop_policy\"):\n    async def main():\n        print(asyncio.get_event_loop_policy())\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")"
+  },
+  "set_event_loop_policy": {
+    "signature": "set_event_loop_policy(policy)",
+    "description": "Replace the process-wide event loop policy.",
+    "returns": "None",
+    "parameters": {
+      "policy": "Policy controlling event loop creation and lookup."
+    },
+    "note": "Deprecated in Python 3.14. Prefer an explicit loop_factory when configuring a runner.",
+    "inspection": true,
+    "example": "import asyncio\ntry:\n    import inspect\n    print(inspect.getdoc(asyncio.set_event_loop_policy) or 'set_event_loop_policy(policy) — Replace the process-wide event loop policy.')\nexcept AttributeError:\n    print('set_event_loop_policy(policy) — Replace the process-wide event loop policy.')"
+  },
+  "get_event_loop": {
+    "signature": "get_event_loop()",
+    "description": "Obtain the running or configured event loop for this thread.",
+    "returns": "AbstractEventLoop",
+    "parameters": {},
+    "note": "Python 3.14 raises RuntimeError if there is no current loop. Inside a coroutine use get_running_loop.",
+    "resultType": "asyncio.AbstractEventLoop",
+    "example": "import asyncio\nasync def main():\n    print(asyncio.get_event_loop())\n\nasyncio.run(main())"
+  },
+  "set_event_loop": {
+    "signature": "set_event_loop(loop)",
+    "description": "Equivalent to calling get_event_loop_policy().set_event_loop(loop).",
+    "returns": "None",
+    "parameters": {
+      "loop": "Event loop that owns this operation."
+    },
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "example": "import asyncio\nloop = asyncio.new_event_loop()\ntry:\n    asyncio.set_event_loop(loop)\n    print(asyncio.get_event_loop() is loop)\nfinally:\n    asyncio.set_event_loop(None)\n    loop.close()"
+  },
+  "new_event_loop": {
+    "signature": "new_event_loop()",
+    "description": "Equivalent to calling get_event_loop_policy().new_event_loop().",
+    "returns": "AbstractEventLoop",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "resultType": "asyncio.AbstractEventLoop",
+    "example": "import asyncio\nloop = asyncio.new_event_loop()\ntry:\n    print(loop.is_running())\nfinally:\n    loop.close()"
+  },
+  "get_running_loop": {
+    "signature": "get_running_loop()",
+    "description": "Return the active event loop in the current OS thread.",
+    "returns": "AbstractEventLoop",
+    "parameters": {},
+    "note": "Calling outside a running loop raises RuntimeError.",
+    "resultType": "asyncio.AbstractEventLoop",
+    "example": "import asyncio\nasync def main():\n    print(asyncio.get_running_loop())\n\nasyncio.run(main())"
+  },
+  "Runner": {
+    "signature": "Runner(*, debug=None, loop_factory=None)",
+    "description": "A context manager that controls event loop life cycle.",
+    "returns": "Runner",
+    "parameters": {
+      "debug": "Enable extra runtime diagnostics.",
+      "loop_factory": "Callable returning a new event loop for the runner."
+    },
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "resultType": "asyncio.Runner",
+    "playground": {
+      "template": "import asyncio\nwith asyncio.Runner() as runner:\n    print(runner.run(asyncio.sleep(0, result={{value}})))",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nwith asyncio.Runner() as runner:\n    print(runner.run(asyncio.sleep(0, result=42)))"
+  },
+  "Runner.close": {
+    "signature": "Runner.close()",
+    "description": "Shutdown and close event loop.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "playground": {
+      "template": "import asyncio\nrunner = asyncio.Runner()\nprint(runner.run(asyncio.sleep(0, result={{value}})))\nrunner.close()",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nrunner = asyncio.Runner()\nprint(runner.run(asyncio.sleep(0, result=42)))\nrunner.close()"
+  },
+  "Runner.get_loop": {
+    "signature": "Runner.get_loop()",
+    "description": "Return embedded event loop.",
+    "returns": "AbstractEventLoop",
+    "parameters": {},
+    "note": "Prefer asyncio.run for a single top-level entry point.",
+    "resultType": "asyncio.AbstractEventLoop",
+    "example": "import asyncio\nwith asyncio.Runner() as runner:\n    print(runner.get_loop())"
+  },
+  "Runner.run": {
+    "signature": "Runner.run(coro, *, context=None)",
+    "description": "Run code in the embedded event loop.",
+    "returns": "Awaitable result",
+    "parameters": {
+      "coro": "Coroutine or awaitable to run.",
+      "context": "Execution context for the callback or coroutine."
+    },
+    "note": "A second event loop cannot run in the same thread. Inside a coroutine, await the operation directly.",
+    "playground": {
+      "template": "import asyncio\nwith asyncio.Runner() as runner:\n    print(runner.run(asyncio.sleep(0, result={{value}})))",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nwith asyncio.Runner() as runner:\n    print(runner.run(asyncio.sleep(0, result=42)))"
+  },
+  "run": {
+    "signature": "run(main, *, debug=None, loop_factory=None)",
+    "description": "Run the supplied awaitable to completion and clean up the event loop.",
+    "returns": "Awaitable result",
+    "parameters": {
+      "main": "Coroutine or awaitable to run.",
+      "debug": "Enable extra runtime diagnostics.",
+      "loop_factory": "Callable returning a new event loop for the runner."
+    },
+    "note": "A second event loop cannot run in the same thread. Inside a coroutine, await the operation directly.",
+    "playground": {
+      "template": "import asyncio\nprint(asyncio.run(asyncio.sleep(0, result={{value}})))",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nprint(asyncio.run(asyncio.sleep(0, result=42)))"
+  }
+}

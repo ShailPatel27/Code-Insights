@@ -1,6 +1,6 @@
 {
   "ceil": {
-    "signature": "ceil(x)",
+    "signature": "ceil(x, /)",
     "description": "Rounds upward to the smallest integer at least as large as x.",
     "returns": "int",
     "note": "For negative numbers the result moves toward zero.",
@@ -19,11 +19,11 @@
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
+      "x": "Value to round toward positive infinity."
     }
   },
   "floor": {
-    "signature": "floor(x)",
+    "signature": "floor(x, /)",
     "description": "Rounds down to the largest integer no greater than x.",
     "returns": "int",
     "note": "A negative fractional value rounds away from zero.",
@@ -42,11 +42,11 @@
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
+      "x": "Value to round toward negative infinity."
     }
   },
   "trunc": {
-    "signature": "trunc(x)",
+    "signature": "trunc(x, /)",
     "description": "Drops the fractional part toward zero.",
     "returns": "int",
     "note": "Floor and truncation differ for negative fractions.",
@@ -65,11 +65,11 @@
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
+      "x": "Value whose fractional part is discarded toward zero."
     }
   },
   "copysign": {
-    "signature": "copysign(x, y)",
+    "signature": "copysign(x, y, /)",
     "description": "Combines the magnitude of x with the sign of y.",
     "returns": "float",
     "note": "The result is a float even for integer arguments.",
@@ -99,7 +99,7 @@
     }
   },
   "fabs": {
-    "signature": "fabs(x)",
+    "signature": "fabs(x, /)",
     "description": "Takes the absolute value of a real number.",
     "returns": "float",
     "note": "Use the built-in abs for complex numbers.",
@@ -118,11 +118,11 @@
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
+      "x": "Real number whose magnitude to return as a float."
     }
   },
   "fmod": {
-    "signature": "fmod(x, y)",
+    "signature": "fmod(x, y, /)",
     "description": "Computes a floating-point remainder with the dividend’s sign.",
     "returns": "float",
     "note": "Python’s percent operator instead follows the divisor’s sign.",
@@ -152,7 +152,7 @@
     }
   },
   "modf": {
-    "signature": "modf(x)",
+    "signature": "modf(x, /)",
     "description": "Splits a number into fractional and integral parts.",
     "returns": "tuple",
     "note": "Both values are floats with the original sign.",
@@ -171,11 +171,11 @@
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
+      "x": "Value to split into signed fractional and integral parts."
     }
   },
   "fsum": {
-    "signature": "fsum(iterable)",
+    "signature": "fsum(seq, /)",
     "description": "Sums floating-point terms while tracking rounding losses.",
     "returns": "float",
     "note": "Useful when large values nearly cancel.",
@@ -200,30 +200,34 @@
       ]
     },
     "parameters": {
-      "iterable": "Numbers to combine, read once in order."
+      "seq": "Iterable of numbers to add using multiple partial sums."
     }
   },
   "prod": {
-    "signature": "prod(iterable, *, start=1)",
+    "signature": "prod(iterable, /, *, start=1)",
     "description": "Multiplies the elements starting from an initial value.",
     "returns": "number",
     "note": "Empty input returns the starting value.",
     "example": "import math\nprint(math.prod([2, 3, 4], start=2))",
     "output": "48",
     "playground": {
-      "template": "import math\nprint(math.prod({{values}}))",
+      "template": "import math\nprint(math.prod({{values}}, start={{start}}))",
       "inputs": [
         {
           "name": "values",
-          "label": "Values",
+          "label": "Factors",
           "type": "array",
           "default": [
-            1,
             2,
             3,
-            4,
-            5
+            4
           ]
+        },
+        {
+          "name": "start",
+          "label": "Initial factor",
+          "type": "number",
+          "default": 2.0
         }
       ]
     },
@@ -233,7 +237,7 @@
     }
   },
   "isclose": {
-    "signature": "isclose(a, b, *, rel_tol=1e-9, abs_tol=0.0)",
+    "signature": "isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)",
     "description": "Compares two numbers within a tolerance.",
     "returns": "bool",
     "note": "Use an absolute tolerance for comparisons near zero.",
@@ -246,87 +250,528 @@
       "abs_tol": "Minimum absolute tolerance even near zero."
     },
     "playground": {
-      "template": "import math\nprint(math.isclose({{x}}, {{y}}))",
+      "template": "import math\nprint(math.isclose({{a}}, {{b}}, rel_tol={{rel}}, abs_tol={{abs}}))",
       "inputs": [
         {
-          "name": "x",
-          "label": "Number",
+          "name": "a",
+          "label": "First value",
           "type": "number",
-          "default": 3.5
+          "default": 1.0
         },
         {
-          "name": "y",
-          "label": "Second number",
+          "name": "b",
+          "label": "Second value",
           "type": "number",
-          "default": 2
+          "default": 1.000001
+        },
+        {
+          "name": "rel",
+          "label": "Relative tolerance",
+          "type": "number",
+          "default": 1e-05
+        },
+        {
+          "name": "abs",
+          "label": "Absolute tolerance",
+          "type": "number",
+          "default": 0.0
         }
       ]
-    }
+    },
+    "resultType": "bool"
   },
   "isfinite": {
-    "signature": "isfinite(x)",
+    "signature": "isfinite(x, /)",
     "description": "Checks that a number is neither infinite nor NaN.",
     "returns": "bool",
     "note": "Zero is a finite value.",
     "example": "import math\nprint(math.isfinite(float(\"inf\")), math.isfinite(0))",
     "output": "False True",
     "playground": {
-      "template": "import math\nprint(math.isfinite({{x}}))",
+      "template": "import math\nx = float({{sample}})\nprint(math.isfinite(x))",
       "inputs": [
         {
-          "name": "x",
-          "label": "Number",
-          "type": "number",
-          "default": 3.5
+          "name": "sample",
+          "label": "Float as text",
+          "type": "select",
+          "default": "1.0",
+          "options": [
+            "1.0",
+            "-3.0",
+            "0.0",
+            "-0.0",
+            "5e-324",
+            "inf",
+            "-inf",
+            "nan"
+          ]
         }
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
-    }
+      "x": "Value to check for neither infinity nor NaN."
+    },
+    "resultType": "bool"
   },
   "isnan": {
-    "signature": "isnan(x)",
+    "signature": "isnan(x, /)",
     "description": "Detects a floating-point NaN.",
     "returns": "bool",
     "note": "A NaN fails equality comparisons even with itself.",
     "example": "import math\nprint(math.isnan(float(\"nan\")))",
     "output": "True",
     "playground": {
-      "template": "import math\nprint(math.isnan({{x}}))",
+      "template": "import math\nx = float({{sample}})\nprint(math.isnan(x))",
       "inputs": [
         {
-          "name": "x",
-          "label": "Number",
-          "type": "number",
-          "default": 3.5
+          "name": "sample",
+          "label": "Float as text",
+          "type": "select",
+          "default": "nan",
+          "options": [
+            "1.0",
+            "-3.0",
+            "0.0",
+            "-0.0",
+            "5e-324",
+            "inf",
+            "-inf",
+            "nan"
+          ]
         }
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
-    }
+      "x": "Value to test for NaN, which compares unequal to itself."
+    },
+    "resultType": "bool"
   },
   "isinf": {
-    "signature": "isinf(x)",
+    "signature": "isinf(x, /)",
     "description": "Checks for positive or negative infinity.",
     "returns": "bool",
     "note": "NaN is a separate case.",
     "example": "import math\nprint(math.isinf(-math.inf))",
     "output": "True",
     "playground": {
-      "template": "import math\nprint(math.isinf({{x}}))",
+      "template": "import math\nx = float({{sample}})\nprint(math.isinf(x))",
       "inputs": [
         {
-          "name": "x",
-          "label": "Number",
-          "type": "number",
-          "default": 3.5
+          "name": "sample",
+          "label": "Float as text",
+          "type": "select",
+          "default": "inf",
+          "options": [
+            "1.0",
+            "-3.0",
+            "0.0",
+            "-0.0",
+            "5e-324",
+            "inf",
+            "-inf",
+            "nan"
+          ]
         }
       ]
     },
     "parameters": {
-      "x": "Numeric input for the calculation."
-    }
+      "x": "Value to check for positive or negative infinity."
+    },
+    "resultType": "bool"
+  },
+  "frexp": {
+    "description": "Splits a float into its binary mantissa and exponent.",
+    "returns": "tuple of (float mantissa, int exponent)",
+    "note": "For nonzero finite inputs, the absolute mantissa is at least 0.5 and less than 1. Rebuild the value with ldexp().",
+    "parameters": {
+      "x": "Number to express as mantissa times two raised to the exponent."
+    },
+    "resultType": "tuple",
+    "example": "import math\nprint(math.frexp(12.5))",
+    "playground": {
+      "template": "import math\nprint(math.frexp({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Value",
+          "type": "number",
+          "default": 12.5
+        }
+      ]
+    },
+    "signature": "frexp(x, /)",
+    "output": "(0.78125, 4)"
+  },
+  "ldexp": {
+    "description": "Scales a float by an integer power of two.",
+    "returns": "float",
+    "note": "This reverses frexp(). Negative exponents divide by a power of two.",
+    "parameters": {
+      "x": "Floating-point factor.",
+      "i": "Integer power of two to apply."
+    },
+    "resultType": "float",
+    "example": "import math\nprint(math.ldexp(0.78125, 4))",
+    "playground": {
+      "template": "import math\nprint(math.ldexp({{x}}, {{i}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Mantissa",
+          "type": "number",
+          "default": 0.78125
+        },
+        {
+          "name": "i",
+          "label": "Binary exponent",
+          "type": "integer",
+          "default": 4
+        }
+      ]
+    },
+    "signature": "ldexp(x, i, /)",
+    "output": "12.5"
+  },
+  "remainder": {
+    "description": "Subtracts the nearest integer multiple of the divisor from the dividend.",
+    "returns": "float",
+    "note": "Halfway cases choose the even quotient. This can give a different sign from fmod().",
+    "parameters": {
+      "x": "Finite dividend for the IEEE 754 remainder.",
+      "y": "Nonzero divisor. Zero raises ValueError."
+    },
+    "resultType": "float",
+    "example": "import math\nprint(math.remainder(7, 2), math.fmod(7, 2))",
+    "playground": {
+      "template": "import math\nprint(math.remainder({{x}}, {{y}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Dividend",
+          "type": "number",
+          "default": 7.0
+        },
+        {
+          "name": "y",
+          "label": "Divisor",
+          "type": "number",
+          "default": 2.0
+        }
+      ]
+    },
+    "signature": "remainder(x, y, /)",
+    "output": "-1.0 1.0"
+  },
+  "ulp": {
+    "description": "Returns the weight of the least significant bit of a float.",
+    "returns": "float",
+    "note": "At zero the result is the smallest positive subnormal float. Negative values use their magnitude.",
+    "parameters": {
+      "x": "Number whose floating-point spacing to inspect."
+    },
+    "resultType": "float",
+    "example": "import math\nprint(math.ulp(1.0))",
+    "playground": {
+      "template": "import math\nprint(math.ulp({{x}}))",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Value",
+          "type": "number",
+          "default": 1.0
+        }
+      ]
+    },
+    "signature": "ulp(x, /)",
+    "output": "2.220446049250313e-16"
+  },
+  "nextafter": {
+    "description": "Moves a floating-point value toward a target by representable steps.",
+    "returns": "float",
+    "note": "The optional steps keyword requires Python 3.12+. A single step can reveal precision differences hidden by decimal rounding.",
+    "parameters": {
+      "x": "Starting floating-point value.",
+      "y": "Direction and stopping value.",
+      "steps": "Nonnegative number of representable steps. Defaults to one. Zero leaves x unchanged."
+    },
+    "resultType": "float",
+    "example": "import math\nprint(math.nextafter(1.0, 2.0))",
+    "playground": {
+      "template": "import math\nimport sys\nif {{steps}} == 1:\n    print(math.nextafter({{x}}, {{y}}))\nelif sys.version_info >= (3, 12):\n    print(math.nextafter({{x}}, {{y}}, steps={{steps}}))\nelse:\n    print(\"Multiple steps require Python 3.12+\")",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "Start",
+          "type": "number",
+          "default": 1.0
+        },
+        {
+          "name": "y",
+          "label": "Target",
+          "type": "number",
+          "default": 2.0
+        },
+        {
+          "name": "steps",
+          "label": "Steps",
+          "type": "select",
+          "default": 1,
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            10
+          ]
+        }
+      ]
+    },
+    "signature": "nextafter(x, y, /, *, steps=1)",
+    "output": "1.0000000000000002"
+  },
+  "fma": {
+    "description": "Multiplies x by y and adds z with a single final rounding.",
+    "returns": "float",
+    "note": "Python 3.13+. Separate multiplication and addition may round twice and lose a small residual.",
+    "parameters": {
+      "x": "First factor in the product.",
+      "y": "Second factor in the product.",
+      "z": "Value added before the final rounding."
+    },
+    "resultType": "float",
+    "example": "import math\nif hasattr(math, \"fma\"):\n    print(math.fma(1.1, 10, -11))\n    print(1.1 * 10 - 11)\nelse:\n    print(\"Requires Python 3.13+\")",
+    "playground": {
+      "template": "import math\nif hasattr(math, \"fma\"):\n    print(math.fma({{x}}, {{y}}, {{z}}))\nelse:\n    print(\"Requires Python 3.13+\")",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "First factor",
+          "type": "number",
+          "default": 1.1
+        },
+        {
+          "name": "y",
+          "label": "Second factor",
+          "type": "number",
+          "default": 10.0
+        },
+        {
+          "name": "z",
+          "label": "Addend",
+          "type": "number",
+          "default": -11.0
+        }
+      ]
+    },
+    "signature": "fma(x, y, z, /)",
+    "output": "8.881784197001252e-16\n0.0"
+  },
+  "sumprod": {
+    "description": "Sums the products of corresponding items from two iterables.",
+    "returns": "number",
+    "note": "Python 3.12+. The iterables must have equal length. Floating-point and mixed integer and float inputs use extended precision for intermediate calculations.",
+    "parameters": {
+      "p": "First iterable of numeric factors.",
+      "q": "Second iterable of matching length."
+    },
+    "example": "import math\nif hasattr(math, \"sumprod\"):\n    print(math.sumprod([1, 2, 3], [4, 5, 6]))\nelse:\n    print(\"Requires Python 3.12+\")",
+    "playground": {
+      "template": "import math\nif hasattr(math, \"sumprod\"):\n    print(math.sumprod({{p}}, {{q}}))\nelse:\n    print(\"Requires Python 3.12+\")",
+      "inputs": [
+        {
+          "name": "p",
+          "label": "First vector",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "q",
+          "label": "Second vector",
+          "type": "array",
+          "default": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    "signature": "sumprod(p, q, /)",
+    "output": "32"
+  },
+  "fmax": {
+    "description": "Returns the larger of two values as a float.",
+    "returns": "float",
+    "note": "Python 3.15+. A single NaN is treated as missing. Two NaNs produce NaN.",
+    "parameters": {
+      "x": "First value to compare.",
+      "y": "Second value to compare."
+    },
+    "resultType": "float",
+    "example": "import math\nif hasattr(math, \"fmax\"):\n    print(math.fmax(math.nan, 5.0))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "playground": {
+      "template": "import math\nif hasattr(math, \"fmax\"):\n    x = math.nan if {{missing}} else {{x}}\n    print(math.fmax(x, {{y}}))\nelse:\n    print(\"Requires Python 3.15+\")",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "First value",
+          "type": "number",
+          "default": 2.0
+        },
+        {
+          "name": "y",
+          "label": "Second value",
+          "type": "number",
+          "default": 5.0
+        },
+        {
+          "name": "missing",
+          "label": "Use NaN for first value",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "signature": "fmax(x, y, /)",
+    "output": "5.0"
+  },
+  "fmin": {
+    "description": "Returns the smaller of two values as a float.",
+    "returns": "float",
+    "note": "Python 3.15+. A single NaN is treated as missing. Two NaNs produce NaN.",
+    "parameters": {
+      "x": "First value to compare.",
+      "y": "Second value to compare."
+    },
+    "resultType": "float",
+    "example": "import math\nif hasattr(math, \"fmin\"):\n    print(math.fmin(math.nan, 5.0))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "playground": {
+      "template": "import math\nif hasattr(math, \"fmin\"):\n    x = math.nan if {{missing}} else {{x}}\n    print(math.fmin(x, {{y}}))\nelse:\n    print(\"Requires Python 3.15+\")",
+      "inputs": [
+        {
+          "name": "x",
+          "label": "First value",
+          "type": "number",
+          "default": 2.0
+        },
+        {
+          "name": "y",
+          "label": "Second value",
+          "type": "number",
+          "default": 5.0
+        },
+        {
+          "name": "missing",
+          "label": "Use NaN for first value",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "signature": "fmin(x, y, /)",
+    "output": "5.0"
+  },
+  "isnormal": {
+    "description": "Checks whether a float is finite, nonzero and outside the subnormal range.",
+    "returns": "bool",
+    "note": "Python 3.15+. Zero, infinities and NaNs are excluded.",
+    "parameters": {
+      "x": "Floating-point value to classify."
+    },
+    "resultType": "bool",
+    "example": "import math\nif hasattr(math, \"isnormal\"):\n    print(math.isnormal(1.0))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "playground": {
+      "template": "import math\nif hasattr(math, \"isnormal\"):\n    x = float({{sample}})\n    print(math.isnormal(x))\nelse:\n    print(\"Requires Python 3.15+\")",
+      "inputs": [
+        {
+          "name": "sample",
+          "label": "Float as text",
+          "type": "select",
+          "default": "1.0",
+          "options": [
+            "1.0",
+            "-3.0",
+            "0.0",
+            "-0.0",
+            "5e-324",
+            "inf",
+            "-inf",
+            "nan"
+          ]
+        }
+      ]
+    },
+    "signature": "isnormal(x, /)",
+    "output": "True"
+  },
+  "issubnormal": {
+    "description": "Checks for a nonzero float smaller in magnitude than the smallest positive normal float.",
+    "returns": "bool",
+    "note": "Python 3.15+. Subnormal values fill the gap between zero and normal floats with reduced precision.",
+    "parameters": {
+      "x": "Floating-point value to classify."
+    },
+    "resultType": "bool",
+    "example": "import math\nif hasattr(math, \"issubnormal\"):\n    print(math.issubnormal(math.ulp(0.0)))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "playground": {
+      "template": "import math\nif hasattr(math, \"issubnormal\"):\n    x = float({{sample}})\n    print(math.issubnormal(x))\nelse:\n    print(\"Requires Python 3.15+\")",
+      "inputs": [
+        {
+          "name": "sample",
+          "label": "Float as text",
+          "type": "select",
+          "default": "5e-324",
+          "options": [
+            "1.0",
+            "-3.0",
+            "0.0",
+            "-0.0",
+            "5e-324",
+            "inf",
+            "-inf",
+            "nan"
+          ]
+        }
+      ]
+    },
+    "signature": "issubnormal(x, /)",
+    "output": "True"
+  },
+  "signbit": {
+    "description": "Checks whether the sign bit is set.",
+    "returns": "bool",
+    "note": "Python 3.15+. Unlike x < 0, this distinguishes negative zero from positive zero.",
+    "parameters": {
+      "x": "Floating-point value to classify."
+    },
+    "resultType": "bool",
+    "example": "import math\nif hasattr(math, \"signbit\"):\n    print(math.signbit(-0.0))\nelse:\n    print(\"Requires Python 3.15+\")",
+    "playground": {
+      "template": "import math\nif hasattr(math, \"signbit\"):\n    x = float({{sample}})\n    print(math.signbit(x))\nelse:\n    print(\"Requires Python 3.15+\")",
+      "inputs": [
+        {
+          "name": "sample",
+          "label": "Float as text",
+          "type": "select",
+          "default": "-0.0",
+          "options": [
+            "1.0",
+            "-3.0",
+            "0.0",
+            "-0.0",
+            "5e-324",
+            "inf",
+            "-inf",
+            "nan"
+          ]
+        }
+      ]
+    },
+    "signature": "signbit(x, /)",
+    "output": "True"
   }
 }

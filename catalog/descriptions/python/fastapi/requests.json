@@ -1,0 +1,267 @@
+{
+  "requests.HTTPConnection": {
+    "signature": "HTTPConnection(scope, receive=None)",
+    "description": "Expose shared HTTP and WebSocket connection information.",
+    "returns": "HTTPConnection",
+    "parameters": {
+      "scope": "ASGI connection metadata, including protocol and path.",
+      "receive": "Async callable that reads the next ASGI event."
+    },
+    "resultType": "fastapi.requests.HTTPConnection",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.url, request.query_params[\"q\"])",
+    "playground": {
+      "template": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.url, request.query_params[\"q\"])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "requests.HTTPConnection.app": {
+    "signature": "HTTPConnection.app",
+    "description": "ASGI application to wrap or dispatch to.",
+    "returns": "Any",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.requests import HTTPConnection\nprint(getattr(HTTPConnection.app, \"__doc__\", None) or \"HTTPConnection.app\")",
+    "inspection": true
+  },
+  "requests.HTTPConnection.auth": {
+    "signature": "HTTPConnection.auth",
+    "description": "Access authorization scopes supplied by authentication middleware.",
+    "returns": "Any",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.requests import HTTPConnection\nprint(getattr(HTTPConnection.auth, \"__doc__\", None) or \"HTTPConnection.auth\")",
+    "inspection": true
+  },
+  "requests.HTTPConnection.base_url": {
+    "signature": "HTTPConnection.base_url",
+    "description": "Construct the base URL from the incoming ASGI scope.",
+    "returns": "URL",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "fastapi.datastructures.URL",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.base_url, request.query_params[\"q\"])",
+    "playground": {
+      "template": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.base_url, request.query_params[\"q\"])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "requests.HTTPConnection.client": {
+    "signature": "HTTPConnection.client",
+    "description": "Read the client address, if the server supplied one.",
+    "returns": "Address | None",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "fastapi.datastructures.Address",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.client, request.query_params[\"q\"])",
+    "playground": {
+      "template": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.client, request.query_params[\"q\"])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "requests.HTTPConnection.cookies": {
+    "signature": "HTTPConnection.cookies",
+    "description": "Read cookies supplied by the client.",
+    "returns": "dict[str, str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.cookies, request.query_params[\"q\"])",
+    "playground": {
+      "template": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.cookies, request.query_params[\"q\"])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "requests.HTTPConnection.headers": {
+    "signature": "HTTPConnection.headers",
+    "description": "Access HTTP headers by case-insensitive name.",
+    "returns": "Headers",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "fastapi.datastructures.Headers",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.headers, request.query_params[\"q\"])",
+    "playground": {
+      "template": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.headers, request.query_params[\"q\"])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "requests.HTTPConnection.path_params": {
+    "signature": "HTTPConnection.path_params",
+    "description": "Read named values captured by the matching route.",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.path_params, request.query_params[\"q\"])",
+    "playground": {
+      "template": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.path_params, request.query_params[\"q\"])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "requests.HTTPConnection.query_params": {
+    "signature": "HTTPConnection.query_params",
+    "description": "Access URL query parameters, preserving repeated keys.",
+    "returns": "QueryParams",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "fastapi.datastructures.QueryParams",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.query_params, request.query_params[\"q\"])",
+    "playground": {
+      "template": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.query_params, request.query_params[\"q\"])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "requests.HTTPConnection.session": {
+    "signature": "HTTPConnection.session",
+    "description": "Read or update the session provided by SessionMiddleware.",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.requests import HTTPConnection\nprint(getattr(HTTPConnection.session, \"__doc__\", None) or \"HTTPConnection.session\")",
+    "inspection": true
+  },
+  "requests.HTTPConnection.state": {
+    "signature": "HTTPConnection.state",
+    "description": "Access per-connection application state.",
+    "returns": "StateT",
+    "parameters": {},
+    "attribute": true,
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nrequest.state.label = \"Ada\"\nprint(request.state.label)",
+    "playground": {
+      "template": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nrequest.state.label = {{text}}\nprint(request.state.label)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "requests.HTTPConnection.url": {
+    "signature": "HTTPConnection.url",
+    "description": "Build the absolute URL for this connection.",
+    "returns": "URL",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "fastapi.datastructures.URL",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.url, request.query_params[\"q\"])",
+    "playground": {
+      "template": "from fastapi.requests import HTTPConnection\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = HTTPConnection(scope)\nprint(request.url, request.query_params[\"q\"])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "requests.HTTPConnection.url_for": {
+    "signature": "HTTPConnection.url_for(name, **path_params)",
+    "description": "Resolve a named route against this connection’s base URL.",
+    "returns": "URL",
+    "parameters": {
+      "name": "Name for reverse URL lookups.",
+      "path_params": "Values for named segments in the route."
+    },
+    "resultType": "fastapi.datastructures.URL",
+    "note": "This preview reads the installed documentation without invoking url_for.",
+    "example": "from fastapi.requests import HTTPConnection\nprint(getattr(HTTPConnection.url_for, \"__doc__\", None) or \"HTTPConnection.url_for\")",
+    "inspection": true
+  },
+  "requests.HTTPConnection.user": {
+    "signature": "HTTPConnection.user",
+    "description": "Access the user established by authentication middleware.",
+    "returns": "Any",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from fastapi.requests import HTTPConnection\nprint(getattr(HTTPConnection.user, \"__doc__\", None) or \"HTTPConnection.user\")",
+    "inspection": true
+  },
+  "requests.Request": {
+    "signature": "Request(scope, receive=..., send=...)",
+    "description": "Read method, headers, parameters and body data from an ASGI HTTP scope.",
+    "returns": "Request",
+    "parameters": {
+      "scope": "ASGI connection metadata, including protocol and path.",
+      "receive": "Async callable that reads the next ASGI event.",
+      "send": "Async callable that sends an ASGI event."
+    },
+    "resultType": "fastapi.Request",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from fastapi.requests import Request\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": \"Ada\"}).encode(), \"path_params\": {\"name\": \"Ada\"}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = Request(scope)\nprint(request.url, request.query_params[\"q\"])",
+    "playground": {
+      "template": "from fastapi.requests import Request\nfrom urllib.parse import urlencode\nscope = {\"type\": \"http\", \"method\": \"GET\", \"path\": \"/items\", \"headers\": [(b\"host\", b\"example.org\"), (b\"cookie\", b\"demo=ok\")], \"query_string\": urlencode({\"q\": {{text}}}).encode(), \"path_params\": {\"name\": {{text}}}, \"client\": (\"127.0.0.1\", 8000)}\nrequest = Request(scope)\nprint(request.url, request.query_params[\"q\"])",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  }
+}

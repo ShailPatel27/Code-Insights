@@ -1,0 +1,525 @@
+{
+  "websockets.WebSocket": {
+    "signature": "WebSocket(scope, receive, send)",
+    "description": "Manage a WebSocket connection and its send and receive state.",
+    "returns": "WebSocket",
+    "parameters": {
+      "scope": "ASGI connection metadata, including protocol and path.",
+      "receive": "Async callable that reads the next ASGI event.",
+      "send": "Async callable that sends an ASGI event."
+    },
+    "resultType": "starlette.websockets.WebSocket",
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text(\"Ada\")\n        print(session.receive_text())",
+    "playground": {
+      "template": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text({{text}})\n        print(session.receive_text())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "websockets.WebSocket.accept": {
+    "signature": "WebSocket.accept(subprotocol=None, headers=None)",
+    "description": "Accept the WebSocket handshake before exchanging data.",
+    "returns": "None",
+    "parameters": {
+      "subprotocol": "Subprotocol (str | None).",
+      "headers": "HTTP header names and values."
+    },
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text(\"Ada\")\n        print(session.receive_text())",
+    "playground": {
+      "template": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text({{text}})\n        print(session.receive_text())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "websockets.WebSocket.app": {
+    "signature": "WebSocket.app",
+    "description": "ASGI application to wrap or dispatch to.",
+    "returns": "Any",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.app, \"__doc__\", None) or \"WebSocket.app\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.application_state": {
+    "signature": "WebSocket.application_state",
+    "attribute": true,
+    "returns": "WebSocketState",
+    "description": "Connection state after outgoing events.",
+    "parameters": {},
+    "note": "Read this attribute on an instance.",
+    "inspection": true,
+    "example": "from starlette.websockets import WebSocket\n\ndef inspect_value(obj: WebSocket):\n    return obj.application_state\n\nprint(\"WebSocket.application_state\")",
+    "resultType": "starlette.websockets.WebSocketState"
+  },
+  "websockets.WebSocket.auth": {
+    "signature": "WebSocket.auth",
+    "description": "Access authorization scopes supplied by authentication middleware.",
+    "returns": "Any",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.auth, \"__doc__\", None) or \"WebSocket.auth\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.base_url": {
+    "signature": "WebSocket.base_url",
+    "description": "Construct the base URL from the incoming ASGI scope.",
+    "returns": "URL",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "starlette.datastructures.URL",
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.base_url, \"__doc__\", None) or \"WebSocket.base_url\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.client": {
+    "signature": "WebSocket.client",
+    "description": "Read the client address, if the server supplied one.",
+    "returns": "Address | None",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "starlette.datastructures.Address",
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.client, \"__doc__\", None) or \"WebSocket.client\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.client_state": {
+    "signature": "WebSocket.client_state",
+    "attribute": true,
+    "returns": "WebSocketState",
+    "description": "Connection state observed from incoming events.",
+    "parameters": {},
+    "note": "Read this attribute on an instance.",
+    "inspection": true,
+    "example": "from starlette.websockets import WebSocket\n\ndef inspect_value(obj: WebSocket):\n    return obj.client_state\n\nprint(\"WebSocket.client_state\")",
+    "resultType": "starlette.websockets.WebSocketState"
+  },
+  "websockets.WebSocket.close": {
+    "signature": "WebSocket.close(code=1000, reason=None)",
+    "description": "Close the web socket and release its resources.",
+    "returns": "None",
+    "parameters": {
+      "code": "Code (int).",
+      "reason": "Reason (str | None)."
+    },
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text(\"Ada\")\n        print(session.receive_text())",
+    "playground": {
+      "template": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text({{text}})\n        print(session.receive_text())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "websockets.WebSocket.cookies": {
+    "signature": "WebSocket.cookies",
+    "description": "Read cookies supplied by the client.",
+    "returns": "dict[str, str]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.cookies, \"__doc__\", None) or \"WebSocket.cookies\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.headers": {
+    "signature": "WebSocket.headers",
+    "description": "Access HTTP headers by case-insensitive name.",
+    "returns": "Headers",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "starlette.datastructures.Headers",
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.headers, \"__doc__\", None) or \"WebSocket.headers\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.iter_bytes": {
+    "signature": "WebSocket.iter_bytes()",
+    "description": "Yield bytes messages until the WebSocket disconnects.",
+    "returns": "AsyncIterator[bytes]",
+    "parameters": {},
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.iter_bytes, \"__doc__\", None) or \"WebSocket.iter_bytes\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.iter_json": {
+    "signature": "WebSocket.iter_json()",
+    "description": "Yield json messages until the WebSocket disconnects.",
+    "returns": "AsyncIterator[Any]",
+    "parameters": {},
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.iter_json, \"__doc__\", None) or \"WebSocket.iter_json\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.iter_text": {
+    "signature": "WebSocket.iter_text()",
+    "description": "Yield text messages until the WebSocket disconnects.",
+    "returns": "AsyncIterator[str]",
+    "parameters": {},
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.iter_text, \"__doc__\", None) or \"WebSocket.iter_text\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.path_params": {
+    "signature": "WebSocket.path_params",
+    "description": "Read named values captured by the matching route.",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.path_params, \"__doc__\", None) or \"WebSocket.path_params\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.query_params": {
+    "signature": "WebSocket.query_params",
+    "description": "Access URL query parameters, preserving repeated keys.",
+    "returns": "QueryParams",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "starlette.datastructures.QueryParams",
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.query_params, \"__doc__\", None) or \"WebSocket.query_params\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.receive": {
+    "signature": "WebSocket.receive()",
+    "description": "Async callable that reads the next ASGI event.",
+    "returns": "Message",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.receive, \"__doc__\", None) or \"WebSocket.receive\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.receive_bytes": {
+    "signature": "WebSocket.receive_bytes()",
+    "description": "Read the next binary WebSocket message.",
+    "returns": "bytes",
+    "parameters": {},
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_bytes()\n    await ws.send_bytes(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_bytes(\"Ada\".encode())\n        print(session.receive_bytes())",
+    "playground": {
+      "template": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_bytes()\n    await ws.send_bytes(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_bytes({{text}}.encode())\n        print(session.receive_bytes())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "websockets.WebSocket.receive_json": {
+    "signature": "WebSocket.receive_json(mode='text')",
+    "description": "Read a frame and decode its JSON payload.",
+    "returns": "Any",
+    "parameters": {
+      "mode": "Mode (str)."
+    },
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_json()\n    await ws.send_json(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_json(\"Ada\")\n        print(session.receive_json())",
+    "playground": {
+      "template": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_json()\n    await ws.send_json(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_json({{text}})\n        print(session.receive_json())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "websockets.WebSocket.receive_text": {
+    "signature": "WebSocket.receive_text()",
+    "description": "Wait for a text frame or raise WebSocketDisconnect.",
+    "returns": "str",
+    "parameters": {},
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text(\"Ada\")\n        print(session.receive_text())",
+    "playground": {
+      "template": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text({{text}})\n        print(session.receive_text())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "websockets.WebSocket.scope": {
+    "signature": "WebSocket.scope",
+    "attribute": true,
+    "returns": "Scope",
+    "description": "ASGI connection metadata supplied by the server.",
+    "parameters": {},
+    "note": "Read this attribute on an instance.",
+    "inspection": true,
+    "example": "from starlette.websockets import WebSocket\n\ndef inspect_value(obj: WebSocket):\n    return obj.scope\n\nprint(\"WebSocket.scope\")"
+  },
+  "websockets.WebSocket.send": {
+    "signature": "WebSocket.send(message)",
+    "description": "Async callable that sends an ASGI event.",
+    "returns": "None",
+    "parameters": {
+      "message": "Message (Message)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.send, \"__doc__\", None) or \"WebSocket.send\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.send_bytes": {
+    "signature": "WebSocket.send_bytes(data)",
+    "description": "Send a binary WebSocket message.",
+    "returns": "None",
+    "parameters": {
+      "data": "Data (bytes)."
+    },
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_bytes()\n    await ws.send_bytes(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_bytes(\"Ada\".encode())\n        print(session.receive_bytes())",
+    "playground": {
+      "template": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_bytes()\n    await ws.send_bytes(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_bytes({{text}}.encode())\n        print(session.receive_bytes())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "websockets.WebSocket.send_denial_response": {
+    "signature": "WebSocket.send_denial_response(response)",
+    "description": "Reject the handshake with an HTTP response when the server supports it.",
+    "returns": "None",
+    "parameters": {
+      "response": "Response (Response)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.send_denial_response, \"__doc__\", None) or \"WebSocket.send_denial_response\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.send_json": {
+    "signature": "WebSocket.send_json(data, mode='text')",
+    "description": "Serialize a Python value as JSON and send it in a frame.",
+    "returns": "None",
+    "parameters": {
+      "data": "Data (Any).",
+      "mode": "Mode (str)."
+    },
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_json()\n    await ws.send_json(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_json(\"Ada\")\n        print(session.receive_json())",
+    "playground": {
+      "template": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_json()\n    await ws.send_json(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_json({{text}})\n        print(session.receive_json())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "websockets.WebSocket.send_text": {
+    "signature": "WebSocket.send_text(data)",
+    "description": "Send a text frame over the accepted WebSocket.",
+    "returns": "None",
+    "parameters": {
+      "data": "Data (str)."
+    },
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text(\"Ada\")\n        print(session.receive_text())",
+    "playground": {
+      "template": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\nfrom starlette.testclient import TestClient\nfrom starlette.websockets import WebSocket\n\nasync def echo(ws: WebSocket):\n    await ws.accept()\n    data = await ws.receive_text()\n    await ws.send_text(data)\n    await ws.close()\n\napp = Starlette(routes=[WebSocketRoute(\"/echo\", echo)])\nwith TestClient(app) as client:\n    with client.websocket_connect(\"/echo\") as session:\n        session.send_text({{text}})\n        print(session.receive_text())",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "websockets.WebSocket.session": {
+    "signature": "WebSocket.session",
+    "description": "Read or update the session provided by SessionMiddleware.",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.session, \"__doc__\", None) or \"WebSocket.session\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.state": {
+    "signature": "WebSocket.state",
+    "description": "Access per-connection application state.",
+    "returns": "StateT",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.state, \"__doc__\", None) or \"WebSocket.state\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.url": {
+    "signature": "WebSocket.url",
+    "description": "Build the absolute URL for this connection.",
+    "returns": "URL",
+    "parameters": {},
+    "attribute": true,
+    "resultType": "starlette.datastructures.URL",
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.url, \"__doc__\", None) or \"WebSocket.url\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.url_for": {
+    "signature": "WebSocket.url_for(name, **path_params)",
+    "description": "Resolve a named route against this connection’s base URL.",
+    "returns": "URL",
+    "parameters": {
+      "name": "Name for reverse URL lookups.",
+      "path_params": "Values for named segments in the route."
+    },
+    "resultType": "starlette.datastructures.URL",
+    "note": "This preview reads the installed documentation without invoking url_for.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.url_for, \"__doc__\", None) or \"WebSocket.url_for\")",
+    "inspection": true
+  },
+  "websockets.WebSocket.user": {
+    "signature": "WebSocket.user",
+    "description": "Access the user established by authentication middleware.",
+    "returns": "Any",
+    "parameters": {},
+    "attribute": true,
+    "note": "Read this property without parentheses.",
+    "example": "from starlette.websockets import WebSocket\nprint(getattr(WebSocket.user, \"__doc__\", None) or \"WebSocket.user\")",
+    "inspection": true
+  },
+  "websockets.WebSocketClose": {
+    "signature": "WebSocketClose(code=1000, reason=None)",
+    "description": "ASGI application that sends a WebSocket close event.",
+    "returns": "WebSocketClose",
+    "parameters": {
+      "code": "Code (int).",
+      "reason": "Reason (str | None)."
+    },
+    "resultType": "starlette.websockets.WebSocketClose",
+    "note": "This preview reads the installed documentation without invoking WebSocketClose.",
+    "example": "from starlette.websockets import WebSocketClose\nprint(getattr(WebSocketClose, \"__doc__\", None) or \"WebSocketClose\")",
+    "inspection": true
+  },
+  "websockets.WebSocketDisconnect": {
+    "signature": "WebSocketDisconnect(code=1000, reason=None)",
+    "description": "Report a closed WebSocket and its close code.",
+    "returns": "WebSocketDisconnect",
+    "parameters": {
+      "code": "Code (int).",
+      "reason": "Reason (str | None)."
+    },
+    "resultType": "starlette.websockets.WebSocketDisconnect",
+    "note": "This preview reads the installed documentation without invoking WebSocketDisconnect.",
+    "example": "from starlette.websockets import WebSocketDisconnect\nprint(getattr(WebSocketDisconnect, \"__doc__\", None) or \"WebSocketDisconnect\")",
+    "inspection": true
+  },
+  "websockets.WebSocketDisconnect.code": {
+    "signature": "WebSocketDisconnect.code",
+    "attribute": true,
+    "returns": "int",
+    "description": "WebSocket close code.",
+    "parameters": {},
+    "note": "Read this attribute on an instance.",
+    "inspection": true,
+    "example": "from starlette.websockets import WebSocketDisconnect\n\ndef inspect_value(obj: WebSocketDisconnect):\n    return obj.code\n\nprint(\"WebSocketDisconnect.code\")"
+  },
+  "websockets.WebSocketDisconnect.reason": {
+    "signature": "WebSocketDisconnect.reason",
+    "attribute": true,
+    "returns": "str",
+    "description": "Reason provided when closing the connection.",
+    "parameters": {},
+    "note": "Read this attribute on an instance.",
+    "inspection": true,
+    "example": "from starlette.websockets import WebSocketDisconnect\n\ndef inspect_value(obj: WebSocketDisconnect):\n    return obj.reason\n\nprint(\"WebSocketDisconnect.reason\")"
+  },
+  "websockets.WebSocketDisconnected": {
+    "signature": "WebSocketDisconnected()",
+    "description": "Raised when attempting to use a disconnected WebSocket.",
+    "returns": "WebSocketDisconnected",
+    "parameters": {},
+    "resultType": "starlette.websockets.WebSocketDisconnected",
+    "note": "This preview reads the installed documentation without invoking WebSocketDisconnected.",
+    "example": "from starlette.websockets import WebSocketDisconnected\nprint(getattr(WebSocketDisconnected, \"__doc__\", None) or \"WebSocketDisconnected\")",
+    "inspection": true
+  },
+  "websockets.WebSocketState": {
+    "signature": "WebSocketState(*values)",
+    "description": "Track a WebSocket handshake, acceptance, denial or disconnection.",
+    "returns": "WebSocketState",
+    "parameters": {
+      "values": "Values for WebSocketState."
+    },
+    "resultType": "starlette.websockets.WebSocketState",
+    "note": "This preview reads the installed documentation without invoking WebSocketState.",
+    "example": "from starlette.websockets import WebSocketState\nprint(getattr(WebSocketState, \"__doc__\", None) or \"WebSocketState\")",
+    "inspection": true
+  },
+  "websockets.WebSocketState.CONNECTED": {
+    "signature": "WebSocketState.CONNECTED",
+    "attribute": true,
+    "returns": "WebSocketState",
+    "description": "Connected member of WebSocketState.",
+    "parameters": {},
+    "example": "from starlette.websockets import WebSocketState\nprint(WebSocketState.CONNECTED)",
+    "note": "Compare against the named member without calling it."
+  },
+  "websockets.WebSocketState.CONNECTING": {
+    "signature": "WebSocketState.CONNECTING",
+    "attribute": true,
+    "returns": "WebSocketState",
+    "description": "Connecting member of WebSocketState.",
+    "parameters": {},
+    "example": "from starlette.websockets import WebSocketState\nprint(WebSocketState.CONNECTING)",
+    "note": "Compare against the named member without calling it."
+  },
+  "websockets.WebSocketState.DISCONNECTED": {
+    "signature": "WebSocketState.DISCONNECTED",
+    "attribute": true,
+    "returns": "WebSocketState",
+    "description": "Disconnected member of WebSocketState.",
+    "parameters": {},
+    "example": "from starlette.websockets import WebSocketState\nprint(WebSocketState.DISCONNECTED)",
+    "note": "Compare against the named member without calling it."
+  },
+  "websockets.WebSocketState.RESPONSE": {
+    "signature": "WebSocketState.RESPONSE",
+    "attribute": true,
+    "returns": "WebSocketState",
+    "description": "Response member of WebSocketState.",
+    "parameters": {},
+    "example": "from starlette.websockets import WebSocketState\nprint(WebSocketState.RESPONSE)",
+    "note": "Compare against the named member without calling it."
+  }
+}

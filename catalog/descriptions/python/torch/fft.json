@@ -1,0 +1,780 @@
+{
+  "fft.Tensor": {
+    "signature": "fft.Tensor(...)",
+    "description": "Legacy tensor constructor for  elements. Prefer torch.tensor with an explicit dtype.",
+    "parameters": {},
+    "returns": "fft.Tensor",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.fft.Tensor",
+    "example": "import inspect\ntry:\n    import torch.fft\n    print(inspect.getdoc(torch.fft.Tensor) or 'fft.Tensor(...)\\nLegacy tensor constructor for  elements. Prefer torch.tensor with an explicit dtype.\\nhttps://docs.pytorch.org/docs/2.16/index.html')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/index.html')",
+    "inspection": true
+  },
+  "fft.fft": {
+    "signature": "fft.fft(input, n=None, dim=-1, norm=None, *, out=None)",
+    "description": "Computes the one dimensional discrete Fourier transform of input.",
+    "parameters": {
+      "input": "the input tensor",
+      "n": "Signal length. If given, the input will either be zero-padded or trimmed to this length before computing the FFT.",
+      "dim": "The dimension along which to take the one dimensional FFT.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.fft(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.fft(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.fft2": {
+    "signature": "fft.fft2(input, s=None, dim=..., norm=None, *, out=None)",
+    "description": "Computes the 2 dimensional discrete Fourier transform of input. Equivalent to torch.fft.fftn but FFTs only the last two dimensions by default.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. Default: last two dimensions.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.fft2(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.fft2(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.fftfreq": {
+    "signature": "fft.fftfreq(n, d=1.0, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Computes the discrete Fourier Transform sample frequencies for a signal of size n.",
+    "parameters": {
+      "n": "the FFT length",
+      "d": "The sampling length scale. The spacing between individual samples of the FFT input. The default assumes unit spacing, dividing that result by the actual spacing gives the result in physical frequency units.",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "If autograd should record operations on the returned tensor. Default: False."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.fftfreq(6))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.fftfreq(6))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.fftn": {
+    "signature": "fft.fftn(input, s=None, dim=None, norm=None, *, out=None)",
+    "description": "Computes the N dimensional discrete Fourier transform of input.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. Default: all dimensions, or the last len(s) dimensions if s is given.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.fftn(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.fftn(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.fftshift": {
+    "signature": "fft.fftshift(input, dim=None)",
+    "description": "Reorders n-dimensional FFT data, as provided by torch.fft.fftn, to have negative frequency terms first.",
+    "parameters": {
+      "input": "the tensor in FFT order",
+      "dim": "The dimensions to rearrange. Only dimensions specified here will be rearranged, any other dimensions will be left in their original order. Default: All dimensions of input."
+    },
+    "returns": "Tensor",
+    "note": "A negative dimension counts back from the final axis.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.fftshift(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.fftshift(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.hfft": {
+    "signature": "fft.hfft(input, n=None, dim=-1, norm=None, *, out=None)",
+    "description": "Computes the one dimensional discrete Fourier transform of a Hermitian symmetric input signal.",
+    "parameters": {
+      "input": "the input tensor representing a half-Hermitian signal",
+      "n": "Output signal length.",
+      "dim": "The dimension along which to take the one dimensional Hermitian FFT.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.hfft(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.hfft(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.hfft2": {
+    "signature": "fft.hfft2(input, s=None, dim=..., norm=None, *, out=None)",
+    "description": "Computes the 2-dimensional discrete Fourier transform of a Hermitian symmetric input signal. Equivalent to torch.fft.hfftn but only transforms the last two dimensions by default.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. The last dimension must be the half-Hermitian compressed dimension. Default: last two dimensions.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.hfft2(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.hfft2(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.hfftn": {
+    "signature": "fft.hfftn(input, s=None, dim=None, norm=None, *, out=None)",
+    "description": "Computes the n-dimensional discrete Fourier transform of a Hermitian symmetric input signal.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. The last dimension must be the half-Hermitian compressed dimension. Default: all dimensions, or the last len(s) dimensions if s is given.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.hfftn(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.hfftn(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.ifft": {
+    "signature": "fft.ifft(input, n=None, dim=-1, norm=None, *, out=None)",
+    "description": "Computes the one dimensional inverse discrete Fourier transform of input.",
+    "parameters": {
+      "input": "the input tensor",
+      "n": "Signal length. If given, the input will either be zero-padded or trimmed to this length before computing the IFFT.",
+      "dim": "The dimension along which to take the one dimensional IFFT.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.ifft(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.ifft(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.ifft2": {
+    "signature": "fft.ifft2(input, s=None, dim=..., norm=None, *, out=None)",
+    "description": "Computes the 2 dimensional inverse discrete Fourier transform of input. Equivalent to torch.fft.ifftn but IFFTs only the last two dimensions by default.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. Default: last two dimensions.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.ifft2(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.ifft2(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.ifftn": {
+    "signature": "fft.ifftn(input, s=None, dim=None, norm=None, *, out=None)",
+    "description": "Computes the N dimensional inverse discrete Fourier transform of input.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. Default: all dimensions, or the last len(s) dimensions if s is given.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.ifftn(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.ifftn(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.ifftshift": {
+    "signature": "fft.ifftshift(input, dim=None)",
+    "description": "Inverse of torch.fft.fftshift.",
+    "parameters": {
+      "input": "the tensor in FFT order",
+      "dim": "The dimensions to rearrange. Only dimensions specified here will be rearranged, any other dimensions will be left in their original order. Default: All dimensions of input."
+    },
+    "returns": "Tensor",
+    "note": "A negative dimension counts back from the final axis.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.ifftshift(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.ifftshift(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.ihfft": {
+    "signature": "fft.ihfft(input, n=None, dim=-1, norm=None, *, out=None)",
+    "description": "Computes the inverse of torch.fft.hfft.",
+    "parameters": {
+      "input": "the real input tensor",
+      "n": "Signal length. If given, the input will either be zero-padded or trimmed to this length before computing the Hermitian IFFT.",
+      "dim": "The dimension along which to take the one dimensional Hermitian IFFT.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.ihfft(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.ihfft(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.ihfft2": {
+    "signature": "fft.ihfft2(input, s=None, dim=..., norm=None, *, out=None)",
+    "description": "Computes the 2-dimensional inverse discrete Fourier transform of real input. Equivalent to torch.fft.ihfftn but transforms only the two last dimensions by default.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. Default: last two dimensions.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.ihfft2(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.ihfft2(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.ihfftn": {
+    "signature": "fft.ihfftn(input, s=None, dim=None, norm=None, *, out=None)",
+    "description": "Computes the N-dimensional inverse discrete Fourier transform of real input.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. Default: all dimensions, or the last len(s) dimensions if s is given.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.ihfftn(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.ihfftn(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.irfft": {
+    "signature": "fft.irfft(input, n=None, dim=-1, norm=None, *, out=None)",
+    "description": "Computes the inverse of torch.fft.rfft.",
+    "parameters": {
+      "input": "the input tensor representing a half-Hermitian signal",
+      "n": "Output signal length.",
+      "dim": "The dimension along which to take the one dimensional real IFFT.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.irfft(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.irfft(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.irfft2": {
+    "signature": "fft.irfft2(input, s=None, dim=..., norm=None, *, out=None)",
+    "description": "Computes the inverse of torch.fft.rfft2. Equivalent to torch.fft.irfftn but IFFTs only the last two dimensions by default.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. The last dimension must be the half-Hermitian compressed dimension. Default: last two dimensions.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.irfft2(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.irfft2(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.irfftn": {
+    "signature": "fft.irfftn(input, s=None, dim=None, norm=None, *, out=None)",
+    "description": "Computes the inverse of torch.fft.rfftn.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. The last dimension must be the half-Hermitian compressed dimension. Default: all dimensions, or the last len(s) dimensions if s is given.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.irfftn(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.irfftn(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.rfft": {
+    "signature": "fft.rfft(input, n=None, dim=-1, norm=None, *, out=None)",
+    "description": "Computes the one dimensional Fourier transform of real-valued input.",
+    "parameters": {
+      "input": "the real input tensor",
+      "n": "Signal length. If given, the input will either be zero-padded or trimmed to this length before computing the real FFT.",
+      "dim": "The dimension along which to take the one dimensional real FFT.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.rfft(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.rfft(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.rfft2": {
+    "signature": "fft.rfft2(input, s=None, dim=..., norm=None, *, out=None)",
+    "description": "Computes the 2-dimensional discrete Fourier transform of real input. Equivalent to torch.fft.rfftn but FFTs only the last two dimensions by default.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. Default: last two dimensions.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.rfft2(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.rfft2(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.rfftfreq": {
+    "signature": "fft.rfftfreq(n, d=1.0, *, out=None, dtype=None, layout=torch.strided, device=None, requires_grad=False)",
+    "description": "Computes the sample frequencies for torch.fft.rfft with a signal of size n.",
+    "parameters": {
+      "n": "the real FFT length",
+      "d": "The sampling length scale. The spacing between individual samples of the FFT input. The default assumes unit spacing, dividing that result by the actual spacing gives the result in physical frequency units.",
+      "out": "the output tensor.",
+      "dtype": "Element type of the tensor.",
+      "layout": "Storage layout for the tensor.",
+      "device": "Device on which to allocate the tensor.",
+      "requires_grad": "If autograd should record operations on the returned tensor. Default: False."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.rfftfreq(6))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.rfftfreq(6))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "fft.rfftn": {
+    "signature": "fft.rfftn(input, s=None, dim=None, norm=None, *, out=None)",
+    "description": "Computes the N-dimensional discrete Fourier transform of real input.",
+    "parameters": {
+      "input": "the input tensor",
+      "s": "Signal size in the transformed dimensions.",
+      "dim": "Dimensions to be transformed. Default: all dimensions, or the last len(s) dimensions if s is given.",
+      "norm": "Normalization mode.",
+      "out": "the output tensor."
+    },
+    "returns": "Tensor",
+    "note": "An explicit output tensor must have compatible shape, device and dtype.",
+    "resultType": "torch.Tensor",
+    "example": "import torch\nx = torch.tensor([[4., 1.], [1., 3.]])\nprint(torch.fft.rfftn(x))",
+    "playground": {
+      "template": "import torch\nx = torch.tensor({{data}}, dtype=torch.float32)\nprint(torch.fft.rfftn(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input matrix",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2275 @@
+{
+  "client.AssistantsClient": {
+    "signature": "AssistantsClient(http)",
+    "description": "Client for managing assistants in LangGraph.",
+    "returns": "AssistantsClient",
+    "parameters": {
+      "http": "Http (HttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.AssistantsClient",
+    "note": "This preview reads the installed documentation without invoking AssistantsClient.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient, \"__doc__\", None) or \"AssistantsClient\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.count": {
+    "signature": "AssistantsClient.count(metadata=None, graph_id=None, name=None, headers=None, params=None)",
+    "description": "Count assistants matching filters.",
+    "returns": "int",
+    "parameters": {
+      "metadata": "Metadata to filter by. Exact match for each key/value.",
+      "graph_id": "Optional graph id to filter by.",
+      "name": "Optional name to filter by. The filtering logic will match assistants where 'name' is a substring (case insensitive) of the assistant name.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.count, \"__doc__\", None) or \"AssistantsClient.count\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.create": {
+    "signature": "AssistantsClient.create(graph_id, config=None, context=None, metadata=None, assistant_id=None, if_exists=None, name=None, headers=None, description=None, params=None)",
+    "description": "Create a new assistant.",
+    "returns": "Assistant",
+    "parameters": {
+      "graph_id": "The ID of the graph the assistant should use. The graph ID is normally set in your json configuration.",
+      "config": "Configuration to use for the graph.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "metadata": "Metadata to add to assistant.",
+      "assistant_id": "Assistant ID to use, will default to a random UUID if not provided.",
+      "if_exists": "How to handle duplicate creation. Defaults to 'raise' under the hood. Must be either 'raise' (raise error if duplicate), or 'do_nothing' (return existing assistant).",
+      "name": "The name of the assistant. Defaults to 'Untitled' under the hood.",
+      "headers": "Optional custom headers to include with the request.",
+      "description": "Optional description of the assistant. The description field is available for langgraph-api server version>=0.0.45",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Assistant",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.create, \"__doc__\", None) or \"AssistantsClient.create\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.delete": {
+    "signature": "AssistantsClient.delete(assistant_id, delete_threads=False, headers=None, params=None)",
+    "description": "Delete an assistant.",
+    "returns": "None",
+    "parameters": {
+      "assistant_id": "The assistant ID to delete.",
+      "delete_threads": "If true, delete all threads with metadata.assistant_id matching this assistant, along with runs and checkpoints belonging to those threads.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.delete, \"__doc__\", None) or \"AssistantsClient.delete\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.get": {
+    "signature": "AssistantsClient.get(assistant_id, headers=None, params=None)",
+    "description": "Get an assistant by ID.",
+    "returns": "Assistant",
+    "parameters": {
+      "assistant_id": "The ID of the assistant to get.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Assistant",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.get, \"__doc__\", None) or \"AssistantsClient.get\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.get_graph": {
+    "signature": "AssistantsClient.get_graph(assistant_id, xray=False, headers=None, params=None)",
+    "description": "Get the graph of an assistant by ID.",
+    "returns": "dict[str, list[dict[str, Any]]]",
+    "parameters": {
+      "assistant_id": "The ID of the assistant to get the graph of.",
+      "xray": "Include graph representation of subgraphs. If an integer value is provided, only subgraphs with a depth less than or equal to the value will be included.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.get_graph, \"__doc__\", None) or \"AssistantsClient.get_graph\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.get_schemas": {
+    "signature": "AssistantsClient.get_schemas(assistant_id, headers=None, params=None)",
+    "description": "Get the schemas of an assistant by ID.",
+    "returns": "GraphSchema",
+    "parameters": {
+      "assistant_id": "The ID of the assistant to get the schema of.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.GraphSchema",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.get_schemas, \"__doc__\", None) or \"AssistantsClient.get_schemas\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.get_subgraphs": {
+    "signature": "AssistantsClient.get_subgraphs(assistant_id, namespace=None, recurse=False, headers=None, params=None)",
+    "description": "Get the schemas of an assistant by ID.",
+    "returns": "Subgraphs",
+    "parameters": {
+      "assistant_id": "The ID of the assistant to get the schema of.",
+      "namespace": "Optional namespace to filter by.",
+      "recurse": "Whether to recursively get subgraphs.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.get_subgraphs, \"__doc__\", None) or \"AssistantsClient.get_subgraphs\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.get_versions": {
+    "signature": "AssistantsClient.get_versions(assistant_id, metadata=None, limit=10, offset=0, headers=None, params=None)",
+    "description": "List all versions of an assistant.",
+    "returns": "list[AssistantVersion]",
+    "parameters": {
+      "assistant_id": "The assistant ID to get versions for.",
+      "metadata": "Metadata to filter versions by. Exact match filter for each KV pair.",
+      "limit": "The maximum number of versions to return.",
+      "offset": "The number of versions to skip.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.get_versions, \"__doc__\", None) or \"AssistantsClient.get_versions\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.search": {
+    "signature": "AssistantsClient.search(metadata=None, graph_id=None, name=None, limit=10, offset=0, sort_by=None, sort_order=None, select=None, response_format='array', headers=None, params=None)",
+    "description": "Search for assistants.",
+    "returns": "AssistantsSearchResponse | list[Assistant]",
+    "parameters": {
+      "metadata": "Metadata to filter by. Exact match filter for each KV pair.",
+      "graph_id": "The ID of the graph to filter by. The graph ID is normally set in your json configuration.",
+      "name": "The name of the assistant to filter by. The filtering logic will match assistants where 'name' is a substring (case insensitive) of the assistant name.",
+      "limit": "The maximum number of results to return.",
+      "offset": "The number of results to skip.",
+      "sort_by": "The field to sort by.",
+      "sort_order": "The order to sort by.",
+      "select": "Specific assistant fields to include in the response.",
+      "response_format": "Controls the response shape.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.search, \"__doc__\", None) or \"AssistantsClient.search\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.set_latest": {
+    "signature": "AssistantsClient.set_latest(assistant_id, version, headers=None, params=None)",
+    "description": "Change the version of an assistant.",
+    "returns": "Assistant",
+    "parameters": {
+      "assistant_id": "The assistant ID to delete.",
+      "version": "The version to change to.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Assistant",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.set_latest, \"__doc__\", None) or \"AssistantsClient.set_latest\")",
+    "inspection": true
+  },
+  "client.AssistantsClient.update": {
+    "signature": "AssistantsClient.update(assistant_id, graph_id=None, config=None, context=None, metadata=None, name=None, headers=None, description=None, params=None)",
+    "description": "Update an assistant.",
+    "returns": "Assistant",
+    "parameters": {
+      "assistant_id": "Assistant to update.",
+      "graph_id": "The ID of the graph the assistant should use. The graph ID is normally set in your json configuration. If None, assistant will keep pointing to same graph.",
+      "config": "Configuration to use for the graph.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "metadata": "Metadata to merge with existing assistant metadata.",
+      "name": "The new name for the assistant.",
+      "headers": "Optional custom headers to include with the request.",
+      "description": "Optional description of the assistant. The description field is available for langgraph-api server version>=0.0.45",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Assistant",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import AssistantsClient\nprint(getattr(AssistantsClient.update, \"__doc__\", None) or \"AssistantsClient.update\")",
+    "inspection": true
+  },
+  "client.CronClient": {
+    "signature": "CronClient(http_client)",
+    "description": "Client for managing recurrent runs (cron jobs) in LangGraph.",
+    "returns": "CronClient",
+    "parameters": {
+      "http_client": "Http client (HttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.CronClient",
+    "note": "This preview reads the installed documentation without invoking CronClient.",
+    "example": "from langgraph_sdk.client import CronClient\nprint(getattr(CronClient, \"__doc__\", None) or \"CronClient\")",
+    "inspection": true
+  },
+  "client.CronClient.count": {
+    "signature": "CronClient.count(assistant_id=None, thread_id=None, metadata=None, headers=None, params=None)",
+    "description": "Count cron jobs matching filters.",
+    "returns": "int",
+    "parameters": {
+      "assistant_id": "Assistant ID to filter by.",
+      "thread_id": "Thread ID to filter by.",
+      "metadata": "Metadata to filter by. Exact match filter for each KV pair. !!! version-added \"Added in Agent Server version 0.9.0\"",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import CronClient\nprint(getattr(CronClient.count, \"__doc__\", None) or \"CronClient.count\")",
+    "inspection": true
+  },
+  "client.CronClient.create": {
+    "signature": "CronClient.create(assistant_id, schedule, input=None, metadata=None, config=None, context=None, checkpoint_during=None, interrupt_before=None, interrupt_after=None, webhook=None, on_run_completed=None, multitask_strategy=None, end_time=None, enabled=None, timezone=None, stream_mode=None, stream_subgraphs=None, stream_resumable=None, durability=None, headers=None, params=None)",
+    "description": "Create a cron run.",
+    "returns": "Run",
+    "parameters": {
+      "assistant_id": "The assistant ID or graph name to use for the cron job. If using graph name, will default to first assistant created from that graph.",
+      "schedule": "The cron schedule to execute this job on. Schedules are interpreted in UTC unless a timezone is specified.",
+      "input": "The input to the graph.",
+      "metadata": "Metadata to assign to the cron job runs.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "on_run_completed": "What to do with the thread after the run completes.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "end_time": "The time to stop running the cron job. If not provided, the cron job will run indefinitely.",
+      "enabled": "Whether the cron job is enabled or not.",
+      "timezone": "IANA timezone for the cron schedule. Accepts a string (e.g. 'America/New_York') or a datetime.tzinfo instance (e.g. ZoneInfo(\"America/New_York\")).",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "durability": "Durability level for the run.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Run",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import CronClient\nprint(getattr(CronClient.create, \"__doc__\", None) or \"CronClient.create\")",
+    "inspection": true
+  },
+  "client.CronClient.create_for_thread": {
+    "signature": "CronClient.create_for_thread(thread_id, assistant_id, schedule, input=None, metadata=None, config=None, context=None, checkpoint_during=None, interrupt_before=None, interrupt_after=None, webhook=None, multitask_strategy=None, end_time=None, enabled=None, timezone=None, stream_mode=None, stream_subgraphs=None, stream_resumable=None, durability=None, headers=None, params=None)",
+    "description": "Create a cron job for a thread.",
+    "returns": "Run",
+    "parameters": {
+      "thread_id": "the thread ID to run the cron job on.",
+      "assistant_id": "The assistant ID or graph name to use for the cron job. If using graph name, will default to first assistant created from that graph.",
+      "schedule": "The cron schedule to execute this job on. Schedules are interpreted in UTC unless a timezone is specified.",
+      "input": "The input to the graph.",
+      "metadata": "Metadata to assign to the cron job runs.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "end_time": "The time to stop running the cron job. If not provided, the cron job will run indefinitely.",
+      "enabled": "Whether the cron job is enabled or not.",
+      "timezone": "IANA timezone for the cron schedule. Accepts a string (e.g. 'America/New_York') or a datetime.tzinfo instance (e.g. ZoneInfo(\"America/New_York\")).",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "durability": "Durability level for the run.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Run",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import CronClient\nprint(getattr(CronClient.create_for_thread, \"__doc__\", None) or \"CronClient.create_for_thread\")",
+    "inspection": true
+  },
+  "client.CronClient.delete": {
+    "signature": "CronClient.delete(cron_id, headers=None, params=None)",
+    "description": "Delete a cron.",
+    "returns": "None",
+    "parameters": {
+      "cron_id": "The cron ID to delete.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import CronClient\nprint(getattr(CronClient.delete, \"__doc__\", None) or \"CronClient.delete\")",
+    "inspection": true
+  },
+  "client.CronClient.search": {
+    "signature": "CronClient.search(assistant_id=None, thread_id=None, enabled=None, metadata=None, limit=10, offset=0, sort_by=None, sort_order=None, select=None, headers=None, params=None)",
+    "description": "Get a list of cron jobs.",
+    "returns": "list[Cron]",
+    "parameters": {
+      "assistant_id": "The assistant ID or graph name to search for.",
+      "thread_id": "the thread ID to search for.",
+      "enabled": "The enabled status to search for.",
+      "metadata": "Metadata to filter by. Exact match filter for each KV pair. !!! version-added \"Added in Agent Server version 0.9.0\"",
+      "limit": "The maximum number of results to return.",
+      "offset": "The number of results to skip.",
+      "sort_by": "Sort by (CronSortBy | None).",
+      "sort_order": "Sort order (SortOrder | None).",
+      "select": "Select (list[CronSelectField] | None).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import CronClient\nprint(getattr(CronClient.search, \"__doc__\", None) or \"CronClient.search\")",
+    "inspection": true
+  },
+  "client.CronClient.update": {
+    "signature": "CronClient.update(cron_id, schedule=None, end_time=..., input=None, metadata=None, config=None, context=None, webhook=None, interrupt_before=None, interrupt_after=None, on_run_completed=None, enabled=None, timezone=None, stream_mode=None, stream_subgraphs=None, stream_resumable=None, durability=None, headers=None, params=None)",
+    "description": "Update a cron job by ID.",
+    "returns": "Cron",
+    "parameters": {
+      "cron_id": "The cron ID to update.",
+      "schedule": "The cron schedule to execute this job on. Schedules are interpreted in UTC unless a timezone is specified.",
+      "end_time": "The end date to stop running the cron. Pass None to clear a previously set end time; omit to leave it unchanged.",
+      "input": "The input to the graph.",
+      "metadata": "Metadata to assign to the cron job runs.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context added to the assistant.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to interrupt immediately after they get executed.",
+      "on_run_completed": "What to do with the thread after the run completes. Must be one of 'delete' or 'keep'. 'delete' removes the thread after execution. 'keep' creates a new thread for each execution but does not clean them up.",
+      "enabled": "Enable or disable the cron job.",
+      "timezone": "IANA timezone for the cron schedule. Accepts a string (e.g. 'America/New_York') or a datetime.tzinfo instance (e.g. ZoneInfo(\"America/New_York\")).",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "durability": "Durability level for the run. Must be one of 'sync', 'async', or 'exit'.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Cron",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import CronClient\nprint(getattr(CronClient.update, \"__doc__\", None) or \"CronClient.update\")",
+    "inspection": true
+  },
+  "client.HttpClient": {
+    "signature": "HttpClient(client)",
+    "description": "Handle async requests to the LangGraph API.",
+    "returns": "HttpClient",
+    "parameters": {
+      "client": "Underlying HTTPX async client."
+    },
+    "resultType": "langgraph_sdk.client.HttpClient",
+    "note": "This preview reads the installed documentation without invoking HttpClient.",
+    "example": "from langgraph_sdk.client import HttpClient\nprint(getattr(HttpClient, \"__doc__\", None) or \"HttpClient\")",
+    "inspection": true
+  },
+  "client.HttpClient.delete": {
+    "signature": "HttpClient.delete(path, json=None, params=None, headers=None, on_response=None)",
+    "description": "Send a DELETE request.",
+    "returns": "None",
+    "parameters": {
+      "path": "Path (str).",
+      "json": "Json (Any | None).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import HttpClient\nprint(getattr(HttpClient.delete, \"__doc__\", None) or \"HttpClient.delete\")",
+    "inspection": true
+  },
+  "client.HttpClient.get": {
+    "signature": "HttpClient.get(path, params=None, headers=None, on_response=None)",
+    "description": "Send a GET request.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import HttpClient\nprint(getattr(HttpClient.get, \"__doc__\", None) or \"HttpClient.get\")",
+    "inspection": true
+  },
+  "client.HttpClient.patch": {
+    "signature": "HttpClient.patch(path, json, params=None, headers=None, on_response=None)",
+    "description": "Send a PATCH request.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "json": "Json (dict).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import HttpClient\nprint(getattr(HttpClient.patch, \"__doc__\", None) or \"HttpClient.patch\")",
+    "inspection": true
+  },
+  "client.HttpClient.post": {
+    "signature": "HttpClient.post(path, json, params=None, headers=None, on_response=None)",
+    "description": "Send a POST request.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "json": "Json (dict[str, Any] | list | None).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import HttpClient\nprint(getattr(HttpClient.post, \"__doc__\", None) or \"HttpClient.post\")",
+    "inspection": true
+  },
+  "client.HttpClient.put": {
+    "signature": "HttpClient.put(path, json, params=None, headers=None, on_response=None)",
+    "description": "Send a PUT request.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "json": "Json (dict).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import HttpClient\nprint(getattr(HttpClient.put, \"__doc__\", None) or \"HttpClient.put\")",
+    "inspection": true
+  },
+  "client.HttpClient.request_reconnect": {
+    "signature": "HttpClient.request_reconnect(path, method, json=None, params=None, headers=None, on_response=None, reconnect_limit=5)",
+    "description": "Send a request that reconnects to its Location header if the response is cut off, with backoff between attempts.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "method": "Method (str).",
+      "json": "Json (dict[str, Any] | None).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None).",
+      "reconnect_limit": "Reconnect limit (int)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import HttpClient\nprint(getattr(HttpClient.request_reconnect, \"__doc__\", None) or \"HttpClient.request_reconnect\")",
+    "inspection": true
+  },
+  "client.HttpClient.stream": {
+    "signature": "HttpClient.stream(path, method, json=None, params=None, headers=None, on_response=None)",
+    "description": "Stream results using SSE.",
+    "returns": "AsyncIterator[StreamPart]",
+    "parameters": {
+      "path": "Path (str).",
+      "method": "Method (str).",
+      "json": "Json (dict[str, Any] | None).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from langgraph_sdk.client import HttpClient\nprint(getattr(HttpClient.stream, \"__doc__\", None) or \"HttpClient.stream\")",
+    "inspection": true
+  },
+  "client.LangGraphClient": {
+    "signature": "LangGraphClient(client)",
+    "description": "Top-level client for LangGraph API.",
+    "returns": "LangGraphClient",
+    "parameters": {
+      "client": "Client (httpx.AsyncClient)."
+    },
+    "resultType": "langgraph_sdk.client.LangGraphClient",
+    "note": "This preview reads the installed documentation without invoking LangGraphClient.",
+    "example": "from langgraph_sdk.client import LangGraphClient\nprint(getattr(LangGraphClient, \"__doc__\", None) or \"LangGraphClient\")",
+    "inspection": true
+  },
+  "client.LangGraphClient.aclose": {
+    "signature": "LangGraphClient.aclose()",
+    "description": "Close the underlying HTTP client.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import LangGraphClient\nprint(getattr(LangGraphClient.aclose, \"__doc__\", None) or \"LangGraphClient.aclose\")",
+    "inspection": true
+  },
+  "client.LangGraphClient.assistants": {
+    "signature": "LangGraphClient.assistants",
+    "description": "Access the AssistantsClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "AssistantsClient",
+    "resultType": "langgraph_sdk.client.AssistantsClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import LangGraphClient, AssistantsClient\n\ndef resource(client: LangGraphClient):\n    return client.assistants\n\nprint(AssistantsClient.__name__)"
+  },
+  "client.LangGraphClient.crons": {
+    "signature": "LangGraphClient.crons",
+    "description": "Access the CronClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "CronClient",
+    "resultType": "langgraph_sdk.client.CronClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import LangGraphClient, CronClient\n\ndef resource(client: LangGraphClient):\n    return client.crons\n\nprint(CronClient.__name__)"
+  },
+  "client.LangGraphClient.http": {
+    "signature": "LangGraphClient.http",
+    "description": "Access the HttpClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "HttpClient",
+    "resultType": "langgraph_sdk.client.HttpClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import LangGraphClient, HttpClient\n\ndef resource(client: LangGraphClient):\n    return client.http\n\nprint(HttpClient.__name__)"
+  },
+  "client.LangGraphClient.runs": {
+    "signature": "LangGraphClient.runs",
+    "description": "Access the RunsClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "RunsClient",
+    "resultType": "langgraph_sdk.client.RunsClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import LangGraphClient, RunsClient\n\ndef resource(client: LangGraphClient):\n    return client.runs\n\nprint(RunsClient.__name__)"
+  },
+  "client.LangGraphClient.store": {
+    "signature": "LangGraphClient.store",
+    "description": "Access the StoreClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "StoreClient",
+    "resultType": "langgraph_sdk.client.StoreClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import LangGraphClient, StoreClient\n\ndef resource(client: LangGraphClient):\n    return client.store\n\nprint(StoreClient.__name__)"
+  },
+  "client.LangGraphClient.threads": {
+    "signature": "LangGraphClient.threads",
+    "description": "Access the ThreadsClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "ThreadsClient",
+    "resultType": "langgraph_sdk.client.ThreadsClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import LangGraphClient, ThreadsClient\n\ndef resource(client: LangGraphClient):\n    return client.threads\n\nprint(ThreadsClient.__name__)"
+  },
+  "client.RunsClient": {
+    "signature": "RunsClient(http)",
+    "description": "Client for managing runs in LangGraph.",
+    "returns": "RunsClient",
+    "parameters": {
+      "http": "Http (HttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.RunsClient",
+    "note": "This preview reads the installed documentation without invoking RunsClient.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient, \"__doc__\", None) or \"RunsClient\")",
+    "inspection": true
+  },
+  "client.RunsClient.cancel": {
+    "signature": "RunsClient.cancel(thread_id, run_id, wait=False, action='interrupt', headers=None, params=None)",
+    "description": "Get a run.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The thread ID to cancel.",
+      "run_id": "The run ID to cancel.",
+      "wait": "Whether to wait until run has completed.",
+      "action": "Action to take when cancelling the run. Possible values are interrupt or rollback. Default is interrupt.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.cancel, \"__doc__\", None) or \"RunsClient.cancel\")",
+    "inspection": true
+  },
+  "client.RunsClient.cancel_many": {
+    "signature": "RunsClient.cancel_many(thread_id=None, run_ids=None, status=None, action='interrupt', headers=None, params=None)",
+    "description": "Cancel one or more runs.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The ID of the thread containing runs to cancel.",
+      "run_ids": "List of run IDs to cancel.",
+      "status": "Filter runs by status to cancel. Must be one of \"pending\", \"running\", or \"all\".",
+      "action": "Action to take when cancelling the run. Possible values are \"interrupt\" or \"rollback\". Default is \"interrupt\".",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.cancel_many, \"__doc__\", None) or \"RunsClient.cancel_many\")",
+    "inspection": true
+  },
+  "client.RunsClient.create": {
+    "signature": "RunsClient.create(thread_id, assistant_id, input=None, command=None, stream_mode='values', stream_subgraphs=False, stream_resumable=False, metadata=None, config=None, context=None, checkpoint=None, checkpoint_id=None, checkpoint_during=None, interrupt_before=None, interrupt_after=None, webhook=None, multitask_strategy=None, if_not_exists=None, on_completion=None, after_seconds=None, langsmith_tracing=None, headers=None, params=None, on_run_created=None, durability=None, strict_resume=None)",
+    "description": "Create a background run.",
+    "returns": "Run",
+    "parameters": {
+      "thread_id": "the thread ID to assign to the thread. If None will create a stateless run.",
+      "assistant_id": "The assistant ID or graph name to stream from. If using graph name, will default to first assistant created from that graph.",
+      "input": "The input to the graph.",
+      "command": "A command to execute. Cannot be combined with input.",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "metadata": "Metadata to assign to the run.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint": "The checkpoint to resume from.",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "if_not_exists": "How to handle missing thread. Defaults to 'reject'. Must be either 'reject' (raise error if missing), or 'create' (create new thread).",
+      "on_completion": "Whether to delete or keep the thread created for a stateless run. Must be one of 'delete' or 'keep'.",
+      "after_seconds": "The number of seconds to wait before starting the run. Use to schedule future runs.",
+      "langsmith_tracing": "LangSmith tracing configuration. Allows routing traces to a specific project or associating with a dataset example.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None).",
+      "on_run_created": "Optional callback to call when a run is created.",
+      "durability": "The durability to use for the run.",
+      "strict_resume": "Refuse a resume that answers an interrupt that isn't waiting, instead of ignoring the answer: the run fails with UnknownInterruptError and the thread stays as it was. Takes effect on servers whose /info reports strict_resume."
+    },
+    "resultType": "langgraph_sdk.schema.Run",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.create, \"__doc__\", None) or \"RunsClient.create\")",
+    "inspection": true
+  },
+  "client.RunsClient.create_batch": {
+    "signature": "RunsClient.create_batch(payloads, headers=None, params=None)",
+    "description": "Create a batch of stateless background runs.",
+    "returns": "builtins.list[Run]",
+    "parameters": {
+      "payloads": "Payloads (builtins.list[RunCreate]).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.create_batch, \"__doc__\", None) or \"RunsClient.create_batch\")",
+    "inspection": true
+  },
+  "client.RunsClient.delete": {
+    "signature": "RunsClient.delete(thread_id, run_id, headers=None, params=None)",
+    "description": "Delete a run.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The thread ID to delete.",
+      "run_id": "The run ID to delete.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.delete, \"__doc__\", None) or \"RunsClient.delete\")",
+    "inspection": true
+  },
+  "client.RunsClient.get": {
+    "signature": "RunsClient.get(thread_id, run_id, headers=None, params=None)",
+    "description": "Get a run.",
+    "returns": "Run",
+    "parameters": {
+      "thread_id": "The thread ID to get.",
+      "run_id": "The run ID to get.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Run",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.get, \"__doc__\", None) or \"RunsClient.get\")",
+    "inspection": true
+  },
+  "client.RunsClient.join": {
+    "signature": "RunsClient.join(thread_id, run_id, headers=None, params=None)",
+    "description": "Block until a run is done. Returns the final state of the thread.",
+    "returns": "dict",
+    "parameters": {
+      "thread_id": "The thread ID to join.",
+      "run_id": "The run ID to join.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.join, \"__doc__\", None) or \"RunsClient.join\")",
+    "inspection": true
+  },
+  "client.RunsClient.join_stream": {
+    "signature": "RunsClient.join_stream(thread_id, run_id, cancel_on_disconnect=False, stream_mode=None, headers=None, params=None, last_event_id=None)",
+    "description": "Stream output from a run in real-time, until the run is done. Output is not buffered, so any output produced before this call will not be received here.",
+    "returns": "AsyncIterator[StreamPart]",
+    "parameters": {
+      "thread_id": "The thread ID to join.",
+      "run_id": "The run ID to join.",
+      "cancel_on_disconnect": "Whether to cancel the run when the stream is disconnected.",
+      "stream_mode": "The stream mode(s) to use. Must be a subset of the stream modes passed when creating the run. Background runs default to having the union of all stream modes.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request.",
+      "last_event_id": "The last event ID to use for the stream."
+    },
+    "note": "This preview reads the installed documentation without invoking join_stream.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.join_stream, \"__doc__\", None) or \"RunsClient.join_stream\")",
+    "inspection": true
+  },
+  "client.RunsClient.list": {
+    "signature": "RunsClient.list(thread_id, limit=10, offset=0, status=None, select=None, headers=None, params=None)",
+    "description": "List runs.",
+    "returns": "builtins.list[Run]",
+    "parameters": {
+      "thread_id": "The thread ID to list runs for.",
+      "limit": "The maximum number of results to return.",
+      "offset": "The number of results to skip.",
+      "status": "The status of the run to filter by.",
+      "select": "Select (builtins.list[RunSelectField] | None).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.list, \"__doc__\", None) or \"RunsClient.list\")",
+    "inspection": true
+  },
+  "client.RunsClient.stream": {
+    "signature": "RunsClient.stream(thread_id, assistant_id, input=None, command=None, stream_mode='values', stream_subgraphs=False, stream_resumable=False, metadata=None, config=None, context=None, checkpoint=None, checkpoint_id=None, checkpoint_during=None, interrupt_before=None, interrupt_after=None, feedback_keys=None, on_disconnect=None, on_completion=None, webhook=None, multitask_strategy=None, if_not_exists=None, after_seconds=None, langsmith_tracing=None, headers=None, params=None, on_run_created=None, durability=None, strict_resume=None, version='v1')",
+    "description": "Create a run and stream the results.",
+    "returns": "AsyncIterator[StreamPart | StreamPartV2]",
+    "parameters": {
+      "thread_id": "the thread ID to assign to the thread. If None will create a stateless run.",
+      "assistant_id": "The assistant ID or graph name to stream from. If using graph name, will default to first assistant created from that graph.",
+      "input": "The input to the graph.",
+      "command": "A command to execute. Cannot be combined with input.",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "metadata": "Metadata to assign to the run.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint": "The checkpoint to resume from.",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "feedback_keys": "Feedback keys to assign to run.",
+      "on_disconnect": "The disconnect mode to use. Must be one of 'cancel' or 'continue'.",
+      "on_completion": "Whether to delete or keep the thread created for a stateless run. Must be one of 'delete' or 'keep'.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "if_not_exists": "How to handle missing thread. Defaults to 'reject'. Must be either 'reject' (raise error if missing), or 'create' (create new thread).",
+      "after_seconds": "The number of seconds to wait before starting the run. Use to schedule future runs.",
+      "langsmith_tracing": "LangSmith tracing configuration. Allows routing traces to a specific project or associating with a dataset example.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request.",
+      "on_run_created": "Callback when a run is created.",
+      "durability": "The durability to use for the run.",
+      "strict_resume": "Refuse a resume that answers an interrupt that isn't waiting, instead of ignoring the answer: the run fails with UnknownInterruptError and the thread stays as it was. Takes effect on servers whose /info reports strict_resume.",
+      "version": "Stream format version. \"v1\" (default) returns raw SSE StreamPart NamedTuples. \"v2\" returns typed dicts with type, ns, and data keys."
+    },
+    "note": "This preview reads the installed documentation without invoking stream.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.stream, \"__doc__\", None) or \"RunsClient.stream\")",
+    "inspection": true
+  },
+  "client.RunsClient.wait": {
+    "signature": "RunsClient.wait(thread_id, assistant_id, input=None, command=None, metadata=None, config=None, context=None, checkpoint=None, checkpoint_id=None, checkpoint_during=None, interrupt_before=None, interrupt_after=None, webhook=None, on_disconnect=None, on_completion=None, multitask_strategy=None, if_not_exists=None, after_seconds=None, langsmith_tracing=None, raise_error=True, headers=None, params=None, on_run_created=None, durability=None, strict_resume=None)",
+    "description": "Create a run, wait until it finishes and return the final state.",
+    "returns": "builtins.list[dict] | dict[str, Any]",
+    "parameters": {
+      "thread_id": "the thread ID to create the run on. If None will create a stateless run.",
+      "assistant_id": "The assistant ID or graph name to run. If using graph name, will default to first assistant created from that graph.",
+      "input": "The input to the graph.",
+      "command": "A command to execute. Cannot be combined with input.",
+      "metadata": "Metadata to assign to the run.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint": "The checkpoint to resume from.",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "on_disconnect": "The disconnect mode to use. Must be one of 'cancel' or 'continue'.",
+      "on_completion": "Whether to delete or keep the thread created for a stateless run. Must be one of 'delete' or 'keep'.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "if_not_exists": "How to handle missing thread. Defaults to 'reject'. Must be either 'reject' (raise error if missing), or 'create' (create new thread).",
+      "after_seconds": "The number of seconds to wait before starting the run. Use to schedule future runs.",
+      "langsmith_tracing": "LangSmith tracing configuration. Allows routing traces to a specific project or associating with a dataset example.",
+      "raise_error": "Raise error (bool).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None).",
+      "on_run_created": "Optional callback to call when a run is created.",
+      "durability": "The durability to use for the run.",
+      "strict_resume": "Refuse a resume that answers an interrupt that isn't waiting, instead of ignoring the answer: the run fails with UnknownInterruptError and the thread stays as it was. Takes effect on servers whose /info reports strict_resume."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import RunsClient\nprint(getattr(RunsClient.wait, \"__doc__\", None) or \"RunsClient.wait\")",
+    "inspection": true
+  },
+  "client.StoreClient": {
+    "signature": "StoreClient(http)",
+    "description": "Client for interacting with the graph's shared storage.",
+    "returns": "StoreClient",
+    "parameters": {
+      "http": "Http (HttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.StoreClient",
+    "note": "This preview reads the installed documentation without invoking StoreClient.",
+    "example": "from langgraph_sdk.client import StoreClient\nprint(getattr(StoreClient, \"__doc__\", None) or \"StoreClient\")",
+    "inspection": true
+  },
+  "client.StoreClient.delete_item": {
+    "signature": "StoreClient.delete_item(namespace, key, headers=None, params=None)",
+    "description": "Delete an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Optional list of strings representing the namespace path.",
+      "key": "The unique identifier for the item.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import StoreClient\nprint(getattr(StoreClient.delete_item, \"__doc__\", None) or \"StoreClient.delete_item\")",
+    "inspection": true
+  },
+  "client.StoreClient.get_item": {
+    "signature": "StoreClient.get_item(namespace, key, refresh_ttl=None, headers=None, params=None)",
+    "description": "Retrieve a single item.",
+    "returns": "Item",
+    "parameters": {
+      "namespace": "Optional list of strings representing the namespace path.",
+      "key": "The unique identifier for the item.",
+      "refresh_ttl": "Whether to refresh the TTL on this read operation. If None, uses the store's default behavior.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Item",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import StoreClient\nprint(getattr(StoreClient.get_item, \"__doc__\", None) or \"StoreClient.get_item\")",
+    "inspection": true
+  },
+  "client.StoreClient.list_namespaces": {
+    "signature": "StoreClient.list_namespaces(prefix=None, suffix=None, max_depth=None, limit=100, offset=0, headers=None, params=None)",
+    "description": "List namespaces with optional match conditions.",
+    "returns": "ListNamespaceResponse",
+    "parameters": {
+      "prefix": "Optional list of strings representing the prefix to filter namespaces.",
+      "suffix": "Optional list of strings representing the suffix to filter namespaces.",
+      "max_depth": "Optional integer specifying the maximum depth of namespaces to return.",
+      "limit": "Maximum number of namespaces to return (default is 100).",
+      "offset": "Number of namespaces to skip before returning results (default is 0).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.ListNamespaceResponse",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import StoreClient\nprint(getattr(StoreClient.list_namespaces, \"__doc__\", None) or \"StoreClient.list_namespaces\")",
+    "inspection": true
+  },
+  "client.StoreClient.put_item": {
+    "signature": "StoreClient.put_item(namespace, key, value, index=None, ttl=None, headers=None, params=None)",
+    "description": "Store or update an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "A list of strings representing the namespace path.",
+      "key": "The unique identifier for the item within the namespace.",
+      "value": "A dictionary containing the item's data.",
+      "index": "Controls search indexing - None (use defaults), False (disable), or list of field paths to index.",
+      "ttl": "Optional time-to-live in minutes for the item, or None for no expiration.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import StoreClient\nprint(getattr(StoreClient.put_item, \"__doc__\", None) or \"StoreClient.put_item\")",
+    "inspection": true
+  },
+  "client.StoreClient.search_items": {
+    "signature": "StoreClient.search_items(namespace_prefix, filter=None, limit=10, offset=0, query=None, refresh_ttl=None, headers=None, params=None)",
+    "description": "Search for items within a namespace prefix.",
+    "returns": "SearchItemsResponse",
+    "parameters": {
+      "namespace_prefix": "List of strings representing the namespace prefix.",
+      "filter": "Optional dictionary of key-value pairs to filter results.",
+      "limit": "Maximum number of items to return (default is 10).",
+      "offset": "Number of items to skip before returning results (default is 0).",
+      "query": "Optional query for natural language search.",
+      "refresh_ttl": "Whether to refresh the TTL on items returned by this search. If None, uses the store's default behavior.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.SearchItemsResponse",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import StoreClient\nprint(getattr(StoreClient.search_items, \"__doc__\", None) or \"StoreClient.search_items\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient": {
+    "signature": "SyncAssistantsClient(http)",
+    "description": "Client for managing assistants in LangGraph synchronously.",
+    "returns": "SyncAssistantsClient",
+    "parameters": {
+      "http": "Http (SyncHttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.SyncAssistantsClient",
+    "note": "This preview reads the installed documentation without invoking SyncAssistantsClient.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient, \"__doc__\", None) or \"SyncAssistantsClient\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.count": {
+    "signature": "SyncAssistantsClient.count(metadata=None, graph_id=None, name=None, headers=None, params=None)",
+    "description": "Count assistants matching filters.",
+    "returns": "int",
+    "parameters": {
+      "metadata": "Metadata to filter by. Exact match for each key/value.",
+      "graph_id": "Optional graph id to filter by.",
+      "name": "Optional name to filter by. The filtering logic will match assistants where 'name' is a substring (case insensitive) of the assistant name.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking count.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.count, \"__doc__\", None) or \"SyncAssistantsClient.count\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.create": {
+    "signature": "SyncAssistantsClient.create(graph_id, config=None, context=None, metadata=None, assistant_id=None, if_exists=None, name=None, headers=None, description=None, params=None)",
+    "description": "Create a new assistant.",
+    "returns": "Assistant",
+    "parameters": {
+      "graph_id": "The ID of the graph the assistant should use. The graph ID is normally set in your json configuration.",
+      "config": "Configuration to use for the graph.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "metadata": "Metadata to add to assistant.",
+      "assistant_id": "Assistant ID to use, will default to a random UUID if not provided.",
+      "if_exists": "How to handle duplicate creation. Defaults to 'raise' under the hood. Must be either 'raise' (raise error if duplicate), or 'do_nothing' (return existing assistant).",
+      "name": "The name of the assistant. Defaults to 'Untitled' under the hood.",
+      "headers": "Optional custom headers to include with the request.",
+      "description": "Optional description of the assistant. The description field is available for langgraph-api server version>=0.0.45",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Assistant",
+    "note": "This preview reads the installed documentation without invoking create.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.create, \"__doc__\", None) or \"SyncAssistantsClient.create\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.delete": {
+    "signature": "SyncAssistantsClient.delete(assistant_id, delete_threads=False, headers=None, params=None)",
+    "description": "Delete an assistant.",
+    "returns": "None",
+    "parameters": {
+      "assistant_id": "The assistant ID to delete.",
+      "delete_threads": "If true, delete all threads with metadata.assistant_id matching this assistant, along with runs and checkpoints belonging to those threads.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking delete.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.delete, \"__doc__\", None) or \"SyncAssistantsClient.delete\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.get": {
+    "signature": "SyncAssistantsClient.get(assistant_id, headers=None, params=None)",
+    "description": "Get an assistant by ID.",
+    "returns": "Assistant",
+    "parameters": {
+      "assistant_id": "The ID of the assistant to get OR the name of the graph (to use the default assistant).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Assistant",
+    "note": "This preview reads the installed documentation without invoking get.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.get, \"__doc__\", None) or \"SyncAssistantsClient.get\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.get_graph": {
+    "signature": "SyncAssistantsClient.get_graph(assistant_id, xray=False, headers=None, params=None)",
+    "description": "Get the graph of an assistant by ID.",
+    "returns": "dict[str, list[dict[str, Any]]]",
+    "parameters": {
+      "assistant_id": "The ID of the assistant to get the graph of.",
+      "xray": "Include graph representation of subgraphs. If an integer value is provided, only subgraphs with a depth less than or equal to the value will be included.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking get_graph.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.get_graph, \"__doc__\", None) or \"SyncAssistantsClient.get_graph\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.get_schemas": {
+    "signature": "SyncAssistantsClient.get_schemas(assistant_id, headers=None, params=None)",
+    "description": "Get the schemas of an assistant by ID.",
+    "returns": "GraphSchema",
+    "parameters": {
+      "assistant_id": "The ID of the assistant to get the schema of.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.GraphSchema",
+    "note": "This preview reads the installed documentation without invoking get_schemas.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.get_schemas, \"__doc__\", None) or \"SyncAssistantsClient.get_schemas\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.get_subgraphs": {
+    "signature": "SyncAssistantsClient.get_subgraphs(assistant_id, namespace=None, recurse=False, headers=None, params=None)",
+    "description": "Get the schemas of an assistant by ID.",
+    "returns": "Subgraphs",
+    "parameters": {
+      "assistant_id": "The ID of the assistant to get the schema of.",
+      "namespace": "Namespace (str | None).",
+      "recurse": "Recurse (bool).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking get_subgraphs.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.get_subgraphs, \"__doc__\", None) or \"SyncAssistantsClient.get_subgraphs\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.get_versions": {
+    "signature": "SyncAssistantsClient.get_versions(assistant_id, metadata=None, limit=10, offset=0, headers=None, params=None)",
+    "description": "List all versions of an assistant.",
+    "returns": "list[AssistantVersion]",
+    "parameters": {
+      "assistant_id": "The assistant ID to get versions for.",
+      "metadata": "Metadata to filter versions by. Exact match filter for each KV pair.",
+      "limit": "The maximum number of versions to return.",
+      "offset": "The number of versions to skip.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking get_versions.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.get_versions, \"__doc__\", None) or \"SyncAssistantsClient.get_versions\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.search": {
+    "signature": "SyncAssistantsClient.search(metadata=None, graph_id=None, name=None, limit=10, offset=0, sort_by=None, sort_order=None, select=None, response_format='array', headers=None, params=None)",
+    "description": "Search for assistants.",
+    "returns": "AssistantsSearchResponse | list[Assistant]",
+    "parameters": {
+      "metadata": "Metadata to filter by. Exact match filter for each KV pair.",
+      "graph_id": "The ID of the graph to filter by. The graph ID is normally set in your json configuration.",
+      "name": "The name of the assistant to filter by. The filtering logic will match assistants where 'name' is a substring (case insensitive) of the assistant name.",
+      "limit": "The maximum number of results to return.",
+      "offset": "The number of results to skip.",
+      "sort_by": "The field to sort by.",
+      "sort_order": "The order to sort by.",
+      "select": "Specific assistant fields to include in the response.",
+      "response_format": "Controls the response shape.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking search.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.search, \"__doc__\", None) or \"SyncAssistantsClient.search\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.set_latest": {
+    "signature": "SyncAssistantsClient.set_latest(assistant_id, version, headers=None, params=None)",
+    "description": "Change the version of an assistant.",
+    "returns": "Assistant",
+    "parameters": {
+      "assistant_id": "The assistant ID to delete.",
+      "version": "The version to change to.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph_sdk.schema.Assistant",
+    "note": "This preview reads the installed documentation without invoking set_latest.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.set_latest, \"__doc__\", None) or \"SyncAssistantsClient.set_latest\")",
+    "inspection": true
+  },
+  "client.SyncAssistantsClient.update": {
+    "signature": "SyncAssistantsClient.update(assistant_id, graph_id=None, config=None, context=None, metadata=None, name=None, headers=None, description=None, params=None)",
+    "description": "Update an assistant.",
+    "returns": "Assistant",
+    "parameters": {
+      "assistant_id": "Assistant to update.",
+      "graph_id": "The ID of the graph the assistant should use. The graph ID is normally set in your json configuration. If None, assistant will keep pointing to same graph.",
+      "config": "Configuration to use for the graph.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "metadata": "Metadata to merge with existing assistant metadata.",
+      "name": "The new name for the assistant.",
+      "headers": "Optional custom headers to include with the request.",
+      "description": "Optional description of the assistant. The description field is available for langgraph-api server version>=0.0.45",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph_sdk.schema.Assistant",
+    "note": "This preview reads the installed documentation without invoking update.",
+    "example": "from langgraph_sdk.client import SyncAssistantsClient\nprint(getattr(SyncAssistantsClient.update, \"__doc__\", None) or \"SyncAssistantsClient.update\")",
+    "inspection": true
+  },
+  "client.SyncCronClient": {
+    "signature": "SyncCronClient(http_client)",
+    "description": "Synchronous client for managing cron jobs in LangGraph.",
+    "returns": "SyncCronClient",
+    "parameters": {
+      "http_client": "Http client (SyncHttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.SyncCronClient",
+    "note": "This preview reads the installed documentation without invoking SyncCronClient.",
+    "example": "from langgraph_sdk.client import SyncCronClient\nprint(getattr(SyncCronClient, \"__doc__\", None) or \"SyncCronClient\")",
+    "inspection": true
+  },
+  "client.SyncCronClient.count": {
+    "signature": "SyncCronClient.count(assistant_id=None, thread_id=None, metadata=None, headers=None, params=None)",
+    "description": "Count cron jobs matching filters.",
+    "returns": "int",
+    "parameters": {
+      "assistant_id": "Assistant ID to filter by.",
+      "thread_id": "Thread ID to filter by.",
+      "metadata": "Metadata to filter by. Exact match filter for each KV pair. !!! version-added \"Added in Agent Server version 0.9.0\"",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking count.",
+    "example": "from langgraph_sdk.client import SyncCronClient\nprint(getattr(SyncCronClient.count, \"__doc__\", None) or \"SyncCronClient.count\")",
+    "inspection": true
+  },
+  "client.SyncCronClient.create": {
+    "signature": "SyncCronClient.create(assistant_id, schedule, input=None, metadata=None, config=None, context=None, checkpoint_during=None, interrupt_before=None, interrupt_after=None, webhook=None, on_run_completed=None, multitask_strategy=None, end_time=None, enabled=None, timezone=None, stream_mode=None, stream_subgraphs=None, stream_resumable=None, durability=None, headers=None, params=None)",
+    "description": "Create a cron run.",
+    "returns": "Run",
+    "parameters": {
+      "assistant_id": "The assistant ID or graph name to use for the cron job. If using graph name, will default to first assistant created from that graph.",
+      "schedule": "The cron schedule to execute this job on. Schedules are interpreted in UTC unless a timezone is specified.",
+      "input": "The input to the graph.",
+      "metadata": "Metadata to assign to the cron job runs.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "on_run_completed": "What to do with the thread after the run completes.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "end_time": "The time to stop running the cron job. If not provided, the cron job will run indefinitely.",
+      "enabled": "Whether the cron job is enabled. By default, it is considered enabled.",
+      "timezone": "IANA timezone for the cron schedule. Accepts a string (e.g. 'America/New_York') or a datetime.tzinfo instance (e.g. ZoneInfo(\"America/New_York\")).",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "durability": "Durability level for the run.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph_sdk.schema.Run",
+    "note": "This preview reads the installed documentation without invoking create.",
+    "example": "from langgraph_sdk.client import SyncCronClient\nprint(getattr(SyncCronClient.create, \"__doc__\", None) or \"SyncCronClient.create\")",
+    "inspection": true
+  },
+  "client.SyncCronClient.create_for_thread": {
+    "signature": "SyncCronClient.create_for_thread(thread_id, assistant_id, schedule, input=None, metadata=None, config=None, context=None, checkpoint_during=None, interrupt_before=None, interrupt_after=None, webhook=None, multitask_strategy=None, end_time=None, enabled=None, timezone=None, stream_mode=None, stream_subgraphs=None, stream_resumable=None, durability=None, headers=None, params=None)",
+    "description": "Create a cron job for a thread.",
+    "returns": "Run",
+    "parameters": {
+      "thread_id": "the thread ID to run the cron job on.",
+      "assistant_id": "The assistant ID or graph name to use for the cron job. If using graph name, will default to first assistant created from that graph.",
+      "schedule": "The cron schedule to execute this job on. Schedules are interpreted in UTC unless a timezone is specified.",
+      "input": "The input to the graph.",
+      "metadata": "Metadata to assign to the cron job runs.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "end_time": "The time to stop running the cron job. If not provided, the cron job will run indefinitely.",
+      "enabled": "Whether the cron job is enabled. By default, it is considered enabled.",
+      "timezone": "IANA timezone for the cron schedule. Accepts a string (e.g. 'America/New_York') or a datetime.tzinfo instance (e.g. ZoneInfo(\"America/New_York\")).",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "durability": "Durability level for the run.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph_sdk.schema.Run",
+    "note": "This preview reads the installed documentation without invoking create_for_thread.",
+    "example": "from langgraph_sdk.client import SyncCronClient\nprint(getattr(SyncCronClient.create_for_thread, \"__doc__\", None) or \"SyncCronClient.create_for_thread\")",
+    "inspection": true
+  },
+  "client.SyncCronClient.delete": {
+    "signature": "SyncCronClient.delete(cron_id, headers=None, params=None)",
+    "description": "Delete a cron.",
+    "returns": "None",
+    "parameters": {
+      "cron_id": "The cron ID to delete.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking delete.",
+    "example": "from langgraph_sdk.client import SyncCronClient\nprint(getattr(SyncCronClient.delete, \"__doc__\", None) or \"SyncCronClient.delete\")",
+    "inspection": true
+  },
+  "client.SyncCronClient.search": {
+    "signature": "SyncCronClient.search(assistant_id=None, thread_id=None, enabled=None, metadata=None, limit=10, offset=0, sort_by=None, sort_order=None, select=None, headers=None, params=None)",
+    "description": "Get a list of cron jobs.",
+    "returns": "list[Cron]",
+    "parameters": {
+      "assistant_id": "The assistant ID or graph name to search for.",
+      "thread_id": "the thread ID to search for.",
+      "enabled": "Whether the cron job is enabled.",
+      "metadata": "Metadata to filter by. Exact match filter for each KV pair. !!! version-added \"Added in Agent Server version 0.9.0\"",
+      "limit": "The maximum number of results to return.",
+      "offset": "The number of results to skip.",
+      "sort_by": "Sort by (CronSortBy | None).",
+      "sort_order": "Sort order (SortOrder | None).",
+      "select": "Select (list[CronSelectField] | None).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking search.",
+    "example": "from langgraph_sdk.client import SyncCronClient\nprint(getattr(SyncCronClient.search, \"__doc__\", None) or \"SyncCronClient.search\")",
+    "inspection": true
+  },
+  "client.SyncCronClient.update": {
+    "signature": "SyncCronClient.update(cron_id, schedule=None, end_time=..., input=None, metadata=None, config=None, context=None, webhook=None, interrupt_before=None, interrupt_after=None, on_run_completed=None, enabled=None, timezone=None, stream_mode=None, stream_subgraphs=None, stream_resumable=None, durability=None, headers=None, params=None)",
+    "description": "Update a cron job by ID.",
+    "returns": "Cron",
+    "parameters": {
+      "cron_id": "The cron ID to update.",
+      "schedule": "The cron schedule to execute this job on. Schedules are interpreted in UTC unless a timezone is specified.",
+      "end_time": "The end date to stop running the cron. Pass None to clear a previously set end time; omit to leave it unchanged.",
+      "input": "The input to the graph.",
+      "metadata": "Metadata to assign to the cron job runs.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context added to the assistant.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to interrupt immediately after they get executed.",
+      "on_run_completed": "What to do with the thread after the run completes. Must be one of 'delete' or 'keep'. 'delete' removes the thread after execution. 'keep' creates a new thread for each execution but does not clean them up.",
+      "enabled": "Enable or disable the cron job.",
+      "timezone": "IANA timezone for the cron schedule. Accepts a string (e.g. 'America/New_York') or a datetime.tzinfo instance (e.g. ZoneInfo(\"America/New_York\")).",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "durability": "Durability level for the run. Must be one of 'sync', 'async', or 'exit'.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Cron",
+    "note": "This preview reads the installed documentation without invoking update.",
+    "example": "from langgraph_sdk.client import SyncCronClient\nprint(getattr(SyncCronClient.update, \"__doc__\", None) or \"SyncCronClient.update\")",
+    "inspection": true
+  },
+  "client.SyncHttpClient": {
+    "signature": "SyncHttpClient(client)",
+    "description": "Handle synchronous requests to the LangGraph API.",
+    "returns": "SyncHttpClient",
+    "parameters": {
+      "client": "Underlying HTTPX sync client."
+    },
+    "resultType": "langgraph_sdk.client.SyncHttpClient",
+    "note": "This preview reads the installed documentation without invoking SyncHttpClient.",
+    "example": "from langgraph_sdk.client import SyncHttpClient\nprint(getattr(SyncHttpClient, \"__doc__\", None) or \"SyncHttpClient\")",
+    "inspection": true
+  },
+  "client.SyncHttpClient.delete": {
+    "signature": "SyncHttpClient.delete(path, json=None, params=None, headers=None, on_response=None)",
+    "description": "Send a DELETE request.",
+    "returns": "None",
+    "parameters": {
+      "path": "Path (str).",
+      "json": "Json (Any | None).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking delete.",
+    "example": "from langgraph_sdk.client import SyncHttpClient\nprint(getattr(SyncHttpClient.delete, \"__doc__\", None) or \"SyncHttpClient.delete\")",
+    "inspection": true
+  },
+  "client.SyncHttpClient.get": {
+    "signature": "SyncHttpClient.get(path, params=None, headers=None, on_response=None)",
+    "description": "Send a GET request.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking get.",
+    "example": "from langgraph_sdk.client import SyncHttpClient\nprint(getattr(SyncHttpClient.get, \"__doc__\", None) or \"SyncHttpClient.get\")",
+    "inspection": true
+  },
+  "client.SyncHttpClient.patch": {
+    "signature": "SyncHttpClient.patch(path, json, params=None, headers=None, on_response=None)",
+    "description": "Send a PATCH request.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "json": "Json (dict).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking patch.",
+    "example": "from langgraph_sdk.client import SyncHttpClient\nprint(getattr(SyncHttpClient.patch, \"__doc__\", None) or \"SyncHttpClient.patch\")",
+    "inspection": true
+  },
+  "client.SyncHttpClient.post": {
+    "signature": "SyncHttpClient.post(path, json, params=None, headers=None, on_response=None)",
+    "description": "Send a POST request.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "json": "Json (dict[str, Any] | list | None).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking post.",
+    "example": "from langgraph_sdk.client import SyncHttpClient\nprint(getattr(SyncHttpClient.post, \"__doc__\", None) or \"SyncHttpClient.post\")",
+    "inspection": true
+  },
+  "client.SyncHttpClient.put": {
+    "signature": "SyncHttpClient.put(path, json, params=None, headers=None, on_response=None)",
+    "description": "Send a PUT request.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "json": "Json (dict).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking put.",
+    "example": "from langgraph_sdk.client import SyncHttpClient\nprint(getattr(SyncHttpClient.put, \"__doc__\", None) or \"SyncHttpClient.put\")",
+    "inspection": true
+  },
+  "client.SyncHttpClient.request_reconnect": {
+    "signature": "SyncHttpClient.request_reconnect(path, method, json=None, params=None, headers=None, on_response=None, reconnect_limit=5)",
+    "description": "Send a request that reconnects to its Location header if the response is cut off, with backoff between attempts.",
+    "returns": "Any",
+    "parameters": {
+      "path": "Path (str).",
+      "method": "Method (str).",
+      "json": "Json (dict[str, Any] | None).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None).",
+      "reconnect_limit": "Reconnect limit (int)."
+    },
+    "note": "This preview reads the installed documentation without invoking request_reconnect.",
+    "example": "from langgraph_sdk.client import SyncHttpClient\nprint(getattr(SyncHttpClient.request_reconnect, \"__doc__\", None) or \"SyncHttpClient.request_reconnect\")",
+    "inspection": true
+  },
+  "client.SyncHttpClient.stream": {
+    "signature": "SyncHttpClient.stream(path, method, json=None, params=None, headers=None, on_response=None)",
+    "description": "Stream the results of a request using SSE.",
+    "returns": "Iterator[StreamPart]",
+    "parameters": {
+      "path": "Path (str).",
+      "method": "Method (str).",
+      "json": "Json (dict[str, Any] | None).",
+      "params": "Params (QueryParamTypes | None).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "on_response": "On response (Callable[[httpx.Response], None] | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking stream.",
+    "example": "from langgraph_sdk.client import SyncHttpClient\nprint(getattr(SyncHttpClient.stream, \"__doc__\", None) or \"SyncHttpClient.stream\")",
+    "inspection": true
+  },
+  "client.SyncLangGraphClient": {
+    "signature": "SyncLangGraphClient(client)",
+    "description": "Synchronous client for interacting with the LangGraph API.",
+    "returns": "SyncLangGraphClient",
+    "parameters": {
+      "client": "Client (httpx.Client)."
+    },
+    "resultType": "langgraph_sdk.client.SyncLangGraphClient",
+    "note": "This preview reads the installed documentation without invoking SyncLangGraphClient.",
+    "example": "from langgraph_sdk.client import SyncLangGraphClient\nprint(getattr(SyncLangGraphClient, \"__doc__\", None) or \"SyncLangGraphClient\")",
+    "inspection": true
+  },
+  "client.SyncLangGraphClient.assistants": {
+    "signature": "SyncLangGraphClient.assistants",
+    "description": "Access the SyncAssistantsClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "SyncAssistantsClient",
+    "resultType": "langgraph_sdk.client.SyncAssistantsClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import SyncLangGraphClient, SyncAssistantsClient\n\ndef resource(client: SyncLangGraphClient):\n    return client.assistants\n\nprint(SyncAssistantsClient.__name__)"
+  },
+  "client.SyncLangGraphClient.close": {
+    "signature": "SyncLangGraphClient.close()",
+    "description": "Close the underlying HTTP client.",
+    "returns": "None",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking close.",
+    "example": "from langgraph_sdk.client import SyncLangGraphClient\nprint(getattr(SyncLangGraphClient.close, \"__doc__\", None) or \"SyncLangGraphClient.close\")",
+    "inspection": true
+  },
+  "client.SyncLangGraphClient.crons": {
+    "signature": "SyncLangGraphClient.crons",
+    "description": "Access the SyncCronClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "SyncCronClient",
+    "resultType": "langgraph_sdk.client.SyncCronClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import SyncLangGraphClient, SyncCronClient\n\ndef resource(client: SyncLangGraphClient):\n    return client.crons\n\nprint(SyncCronClient.__name__)"
+  },
+  "client.SyncLangGraphClient.http": {
+    "signature": "SyncLangGraphClient.http",
+    "description": "Access the SyncHttpClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "SyncHttpClient",
+    "resultType": "langgraph_sdk.client.SyncHttpClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import SyncLangGraphClient, SyncHttpClient\n\ndef resource(client: SyncLangGraphClient):\n    return client.http\n\nprint(SyncHttpClient.__name__)"
+  },
+  "client.SyncLangGraphClient.runs": {
+    "signature": "SyncLangGraphClient.runs",
+    "description": "Access the SyncRunsClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "SyncRunsClient",
+    "resultType": "langgraph_sdk.client.SyncRunsClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import SyncLangGraphClient, SyncRunsClient\n\ndef resource(client: SyncLangGraphClient):\n    return client.runs\n\nprint(SyncRunsClient.__name__)"
+  },
+  "client.SyncLangGraphClient.store": {
+    "signature": "SyncLangGraphClient.store",
+    "description": "Access the SyncStoreClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "SyncStoreClient",
+    "resultType": "langgraph_sdk.client.SyncStoreClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import SyncLangGraphClient, SyncStoreClient\n\ndef resource(client: SyncLangGraphClient):\n    return client.store\n\nprint(SyncStoreClient.__name__)"
+  },
+  "client.SyncLangGraphClient.threads": {
+    "signature": "SyncLangGraphClient.threads",
+    "description": "Access the SyncThreadsClient interface through an existing client.",
+    "attribute": true,
+    "parameters": {},
+    "returns": "SyncThreadsClient",
+    "resultType": "langgraph_sdk.client.SyncThreadsClient",
+    "inspection": true,
+    "note": "Reading this attribute does not send a request.",
+    "example": "from langgraph_sdk.client import SyncLangGraphClient, SyncThreadsClient\n\ndef resource(client: SyncLangGraphClient):\n    return client.threads\n\nprint(SyncThreadsClient.__name__)"
+  },
+  "client.SyncRunsClient": {
+    "signature": "SyncRunsClient(http)",
+    "description": "Synchronous client for managing runs in LangGraph.",
+    "returns": "SyncRunsClient",
+    "parameters": {
+      "http": "Http (SyncHttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.SyncRunsClient",
+    "note": "This preview reads the installed documentation without invoking SyncRunsClient.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient, \"__doc__\", None) or \"SyncRunsClient\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.cancel": {
+    "signature": "SyncRunsClient.cancel(thread_id, run_id, wait=False, action='interrupt', headers=None, params=None)",
+    "description": "Get a run.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The thread ID to cancel.",
+      "run_id": "The run ID to cancel.",
+      "wait": "Whether to wait until run has completed.",
+      "action": "Action to take when cancelling the run. Possible values are interrupt or rollback. Default is interrupt.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking cancel.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.cancel, \"__doc__\", None) or \"SyncRunsClient.cancel\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.cancel_many": {
+    "signature": "SyncRunsClient.cancel_many(thread_id=None, run_ids=None, status=None, action='interrupt', headers=None, params=None)",
+    "description": "Cancel one or more runs.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The ID of the thread containing runs to cancel.",
+      "run_ids": "List of run IDs to cancel.",
+      "status": "Filter runs by status to cancel. Must be one of \"pending\", \"running\", or \"all\".",
+      "action": "Action to take when cancelling the run. Possible values are \"interrupt\" or \"rollback\". Default is \"interrupt\".",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking cancel_many.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.cancel_many, \"__doc__\", None) or \"SyncRunsClient.cancel_many\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.create": {
+    "signature": "SyncRunsClient.create(thread_id, assistant_id, input=None, command=None, stream_mode='values', stream_subgraphs=False, stream_resumable=False, metadata=None, config=None, context=None, checkpoint=None, checkpoint_id=None, checkpoint_during=None, interrupt_before=None, interrupt_after=None, webhook=None, multitask_strategy=None, if_not_exists=None, on_completion=None, after_seconds=None, langsmith_tracing=None, headers=None, params=None, on_run_created=None, durability=None, strict_resume=None)",
+    "description": "Create a background run.",
+    "returns": "Run",
+    "parameters": {
+      "thread_id": "the thread ID to assign to the thread. If None will create a stateless run.",
+      "assistant_id": "The assistant ID or graph name to stream from. If using graph name, will default to first assistant created from that graph.",
+      "input": "The input to the graph.",
+      "command": "The command to execute.",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "metadata": "Metadata to assign to the run.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint": "The checkpoint to resume from.",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "if_not_exists": "How to handle missing thread. Defaults to 'reject'. Must be either 'reject' (raise error if missing), or 'create' (create new thread).",
+      "on_completion": "Whether to delete or keep the thread created for a stateless run. Must be one of 'delete' or 'keep'.",
+      "after_seconds": "The number of seconds to wait before starting the run. Use to schedule future runs.",
+      "langsmith_tracing": "LangSmith tracing configuration. Allows routing traces to a specific project or associating with a dataset example.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None).",
+      "on_run_created": "Optional callback to call when a run is created.",
+      "durability": "The durability to use for the run.",
+      "strict_resume": "Refuse a resume that answers an interrupt that isn't waiting, instead of ignoring the answer: the run fails with UnknownInterruptError and the thread stays as it was. Takes effect on servers whose /info reports strict_resume."
+    },
+    "resultType": "langgraph_sdk.schema.Run",
+    "note": "This preview reads the installed documentation without invoking create.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.create, \"__doc__\", None) or \"SyncRunsClient.create\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.create_batch": {
+    "signature": "SyncRunsClient.create_batch(payloads, headers=None, params=None)",
+    "description": "Create a batch of stateless background runs.",
+    "returns": "builtins.list[Run]",
+    "parameters": {
+      "payloads": "Payloads (builtins.list[RunCreate]).",
+      "headers": "Headers (Mapping[str, str] | None).",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking create_batch.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.create_batch, \"__doc__\", None) or \"SyncRunsClient.create_batch\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.delete": {
+    "signature": "SyncRunsClient.delete(thread_id, run_id, headers=None, params=None)",
+    "description": "Delete a run.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The thread ID to delete.",
+      "run_id": "The run ID to delete.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking delete.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.delete, \"__doc__\", None) or \"SyncRunsClient.delete\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.get": {
+    "signature": "SyncRunsClient.get(thread_id, run_id, headers=None, params=None)",
+    "description": "Get a run.",
+    "returns": "Run",
+    "parameters": {
+      "thread_id": "The thread ID to get.",
+      "run_id": "The run ID to get.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph_sdk.schema.Run",
+    "note": "This preview reads the installed documentation without invoking get.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.get, \"__doc__\", None) or \"SyncRunsClient.get\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.join": {
+    "signature": "SyncRunsClient.join(thread_id, run_id, headers=None, params=None)",
+    "description": "Block until a run is done. Returns the final state of the thread.",
+    "returns": "dict",
+    "parameters": {
+      "thread_id": "The thread ID to join.",
+      "run_id": "The run ID to join.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking join.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.join, \"__doc__\", None) or \"SyncRunsClient.join\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.join_stream": {
+    "signature": "SyncRunsClient.join_stream(thread_id, run_id, cancel_on_disconnect=False, stream_mode=None, headers=None, params=None, last_event_id=None)",
+    "description": "Stream output from a run in real-time, until the run is done. Output is not buffered, so any output produced before this call will not be received here.",
+    "returns": "Iterator[StreamPart]",
+    "parameters": {
+      "thread_id": "The thread ID to join.",
+      "run_id": "The run ID to join.",
+      "cancel_on_disconnect": "Whether to cancel the run when the stream is disconnected.",
+      "stream_mode": "The stream mode(s) to use. Must be a subset of the stream modes passed when creating the run. Background runs default to having the union of all stream modes.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request.",
+      "last_event_id": "The last event ID to use for the stream."
+    },
+    "note": "This preview reads the installed documentation without invoking join_stream.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.join_stream, \"__doc__\", None) or \"SyncRunsClient.join_stream\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.list": {
+    "signature": "SyncRunsClient.list(thread_id, limit=10, offset=0, status=None, select=None, headers=None, params=None)",
+    "description": "List runs.",
+    "returns": "builtins.list[Run]",
+    "parameters": {
+      "thread_id": "The thread ID to list runs for.",
+      "limit": "The maximum number of results to return.",
+      "offset": "The number of results to skip.",
+      "status": "Status (RunStatus | None).",
+      "select": "Select (builtins.list[RunSelectField] | None).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking list.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.list, \"__doc__\", None) or \"SyncRunsClient.list\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.stream": {
+    "signature": "SyncRunsClient.stream(thread_id, assistant_id, input=None, command=None, stream_mode='values', stream_subgraphs=False, stream_resumable=False, metadata=None, config=None, context=None, checkpoint=None, checkpoint_id=None, checkpoint_during=None, interrupt_before=None, interrupt_after=None, feedback_keys=None, on_disconnect=None, on_completion=None, webhook=None, multitask_strategy=None, if_not_exists=None, after_seconds=None, langsmith_tracing=None, headers=None, params=None, on_run_created=None, durability=None, strict_resume=None, version='v1')",
+    "description": "Create a run and stream the results.",
+    "returns": "Iterator[StreamPart | StreamPartV2]",
+    "parameters": {
+      "thread_id": "the thread ID to assign to the thread. If None will create a stateless run.",
+      "assistant_id": "The assistant ID or graph name to stream from. If using graph name, will default to first assistant created from that graph.",
+      "input": "The input to the graph.",
+      "command": "The command to execute.",
+      "stream_mode": "The stream mode(s) to use.",
+      "stream_subgraphs": "Whether to stream output from subgraphs.",
+      "stream_resumable": "Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID.",
+      "metadata": "Metadata to assign to the run.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint": "The checkpoint to resume from.",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "feedback_keys": "Feedback keys to assign to run.",
+      "on_disconnect": "The disconnect mode to use. Must be one of 'cancel' or 'continue'.",
+      "on_completion": "Whether to delete or keep the thread created for a stateless run. Must be one of 'delete' or 'keep'.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "if_not_exists": "How to handle missing thread. Defaults to 'reject'. Must be either 'reject' (raise error if missing), or 'create' (create new thread).",
+      "after_seconds": "The number of seconds to wait before starting the run. Use to schedule future runs.",
+      "langsmith_tracing": "LangSmith tracing configuration. Allows routing traces to a specific project or associating with a dataset example.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None).",
+      "on_run_created": "Optional callback to call when a run is created.",
+      "durability": "The durability to use for the run.",
+      "strict_resume": "Refuse a resume that answers an interrupt that isn't waiting, instead of ignoring the answer: the run fails with UnknownInterruptError and the thread stays as it was. Takes effect on servers whose /info reports strict_resume.",
+      "version": "Stream format version. \"v1\" (default) returns raw SSE StreamPart NamedTuples. \"v2\" returns typed dicts with type, ns, and data keys."
+    },
+    "note": "This preview reads the installed documentation without invoking stream.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.stream, \"__doc__\", None) or \"SyncRunsClient.stream\")",
+    "inspection": true
+  },
+  "client.SyncRunsClient.wait": {
+    "signature": "SyncRunsClient.wait(thread_id, assistant_id, input=None, command=None, metadata=None, config=None, context=None, checkpoint_during=None, checkpoint=None, checkpoint_id=None, interrupt_before=None, interrupt_after=None, webhook=None, on_disconnect=None, on_completion=None, multitask_strategy=None, if_not_exists=None, after_seconds=None, langsmith_tracing=None, raise_error=True, headers=None, params=None, on_run_created=None, durability=None, strict_resume=None)",
+    "description": "Create a run, wait until it finishes and return the final state.",
+    "returns": "builtins.list[dict] | dict[str, Any]",
+    "parameters": {
+      "thread_id": "the thread ID to create the run on. If None will create a stateless run.",
+      "assistant_id": "The assistant ID or graph name to run. If using graph name, will default to first assistant created from that graph.",
+      "input": "The input to the graph.",
+      "command": "The command to execute.",
+      "metadata": "Metadata to assign to the run.",
+      "config": "The configuration for the assistant.",
+      "context": "Static context to add to the assistant. !!! version-added \"Added in version 0.6.0\"",
+      "checkpoint_during": "(deprecated) Whether to checkpoint during the run (or only at the end/interruption).",
+      "checkpoint": "The checkpoint to resume from.",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "interrupt_before": "Nodes to interrupt immediately before they get executed.",
+      "interrupt_after": "Nodes to Nodes to interrupt immediately after they get executed.",
+      "webhook": "Webhook to call after LangGraph API call is done.",
+      "on_disconnect": "The disconnect mode to use. Must be one of 'cancel' or 'continue'.",
+      "on_completion": "Whether to delete or keep the thread created for a stateless run. Must be one of 'delete' or 'keep'.",
+      "multitask_strategy": "Multitask strategy to use. Must be one of 'reject', 'interrupt', 'rollback', or 'enqueue'.",
+      "if_not_exists": "How to handle missing thread. Defaults to 'reject'. Must be either 'reject' (raise error if missing), or 'create' (create new thread).",
+      "after_seconds": "The number of seconds to wait before starting the run. Use to schedule future runs.",
+      "langsmith_tracing": "LangSmith tracing configuration. Allows routing traces to a specific project or associating with a dataset example.",
+      "raise_error": "Whether to raise an error if the run fails.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None).",
+      "on_run_created": "Optional callback to call when a run is created.",
+      "durability": "The durability to use for the run.",
+      "strict_resume": "Refuse a resume that answers an interrupt that isn't waiting, instead of ignoring the answer: the run fails with UnknownInterruptError and the thread stays as it was. Takes effect on servers whose /info reports strict_resume."
+    },
+    "note": "This preview reads the installed documentation without invoking wait.",
+    "example": "from langgraph_sdk.client import SyncRunsClient\nprint(getattr(SyncRunsClient.wait, \"__doc__\", None) or \"SyncRunsClient.wait\")",
+    "inspection": true
+  },
+  "client.SyncStoreClient": {
+    "signature": "SyncStoreClient(http)",
+    "description": "A client for synchronous operations on a key-value store.",
+    "returns": "SyncStoreClient",
+    "parameters": {
+      "http": "Http (SyncHttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.SyncStoreClient",
+    "note": "This preview reads the installed documentation without invoking SyncStoreClient.",
+    "example": "from langgraph_sdk.client import SyncStoreClient\nprint(getattr(SyncStoreClient, \"__doc__\", None) or \"SyncStoreClient\")",
+    "inspection": true
+  },
+  "client.SyncStoreClient.delete_item": {
+    "signature": "SyncStoreClient.delete_item(namespace, key, headers=None, params=None)",
+    "description": "Delete an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "Optional list of strings representing the namespace path.",
+      "key": "The unique identifier for the item.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking delete_item.",
+    "example": "from langgraph_sdk.client import SyncStoreClient\nprint(getattr(SyncStoreClient.delete_item, \"__doc__\", None) or \"SyncStoreClient.delete_item\")",
+    "inspection": true
+  },
+  "client.SyncStoreClient.get_item": {
+    "signature": "SyncStoreClient.get_item(namespace, key, refresh_ttl=None, headers=None, params=None)",
+    "description": "Retrieve a single item.",
+    "returns": "Item",
+    "parameters": {
+      "namespace": "Optional list of strings representing the namespace path.",
+      "key": "The unique identifier for the item.",
+      "refresh_ttl": "Whether to refresh the TTL on this read operation. If None, uses the store's default behavior.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph_sdk.schema.Item",
+    "note": "This preview reads the installed documentation without invoking get_item.",
+    "example": "from langgraph_sdk.client import SyncStoreClient\nprint(getattr(SyncStoreClient.get_item, \"__doc__\", None) or \"SyncStoreClient.get_item\")",
+    "inspection": true
+  },
+  "client.SyncStoreClient.list_namespaces": {
+    "signature": "SyncStoreClient.list_namespaces(prefix=None, suffix=None, max_depth=None, limit=100, offset=0, headers=None, params=None)",
+    "description": "List namespaces with optional match conditions.",
+    "returns": "ListNamespaceResponse",
+    "parameters": {
+      "prefix": "Optional list of strings representing the prefix to filter namespaces.",
+      "suffix": "Optional list of strings representing the suffix to filter namespaces.",
+      "max_depth": "Optional integer specifying the maximum depth of namespaces to return.",
+      "limit": "Maximum number of namespaces to return (default is 100).",
+      "offset": "Number of namespaces to skip before returning results (default is 0).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph_sdk.schema.ListNamespaceResponse",
+    "note": "This preview reads the installed documentation without invoking list_namespaces.",
+    "example": "from langgraph_sdk.client import SyncStoreClient\nprint(getattr(SyncStoreClient.list_namespaces, \"__doc__\", None) or \"SyncStoreClient.list_namespaces\")",
+    "inspection": true
+  },
+  "client.SyncStoreClient.put_item": {
+    "signature": "SyncStoreClient.put_item(namespace, key, value, index=None, ttl=None, headers=None, params=None)",
+    "description": "Store or update an item.",
+    "returns": "None",
+    "parameters": {
+      "namespace": "A list of strings representing the namespace path.",
+      "key": "The unique identifier for the item within the namespace.",
+      "value": "A dictionary containing the item's data.",
+      "index": "Controls search indexing - None (use defaults), False (disable), or list of field paths to index.",
+      "ttl": "Optional time-to-live in minutes for the item, or None for no expiration.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking put_item.",
+    "example": "from langgraph_sdk.client import SyncStoreClient\nprint(getattr(SyncStoreClient.put_item, \"__doc__\", None) or \"SyncStoreClient.put_item\")",
+    "inspection": true
+  },
+  "client.SyncStoreClient.search_items": {
+    "signature": "SyncStoreClient.search_items(namespace_prefix, filter=None, limit=10, offset=0, query=None, refresh_ttl=None, headers=None, params=None)",
+    "description": "Search for items within a namespace prefix.",
+    "returns": "SearchItemsResponse",
+    "parameters": {
+      "namespace_prefix": "List of strings representing the namespace prefix.",
+      "filter": "Optional dictionary of key-value pairs to filter results.",
+      "limit": "Maximum number of items to return (default is 10).",
+      "offset": "Number of items to skip before returning results (default is 0).",
+      "query": "Optional query for natural language search.",
+      "refresh_ttl": "Whether to refresh the TTL on items returned by this search. If None, uses the store's default behavior.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.SearchItemsResponse",
+    "note": "This preview reads the installed documentation without invoking search_items.",
+    "example": "from langgraph_sdk.client import SyncStoreClient\nprint(getattr(SyncStoreClient.search_items, \"__doc__\", None) or \"SyncStoreClient.search_items\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient": {
+    "signature": "SyncThreadsClient(http)",
+    "description": "Synchronous client for managing threads in LangGraph.",
+    "returns": "SyncThreadsClient",
+    "parameters": {
+      "http": "Http (SyncHttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.SyncThreadsClient",
+    "note": "This preview reads the installed documentation without invoking SyncThreadsClient.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient, \"__doc__\", None) or \"SyncThreadsClient\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.copy": {
+    "signature": "SyncThreadsClient.copy(thread_id, headers=None, params=None)",
+    "description": "Copy a thread.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The ID of the thread to copy.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking copy.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.copy, \"__doc__\", None) or \"SyncThreadsClient.copy\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.count": {
+    "signature": "SyncThreadsClient.count(metadata=None, values=None, status=None, headers=None, params=None)",
+    "description": "Count threads matching filters.",
+    "returns": "int",
+    "parameters": {
+      "metadata": "Thread metadata to filter on.",
+      "values": "State values to filter on.",
+      "status": "Thread status to filter on.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking count.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.count, \"__doc__\", None) or \"SyncThreadsClient.count\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.create": {
+    "signature": "SyncThreadsClient.create(metadata=None, thread_id=None, if_exists=None, supersteps=None, graph_id=None, ttl=None, headers=None, params=None)",
+    "description": "Create a new thread.",
+    "returns": "Thread",
+    "parameters": {
+      "metadata": "Metadata to add to thread.",
+      "thread_id": "ID of thread. If None, ID will be a randomly generated UUID.",
+      "if_exists": "How to handle duplicate creation. Defaults to 'raise' under the hood. Must be either 'raise' (raise error if duplicate), or 'do_nothing' (return existing thread).",
+      "supersteps": "Apply a list of supersteps when creating a thread, each containing a sequence of updates. Each update has values or command and as_node. Used for copying a thread between deployments.",
+      "graph_id": "Optional graph ID to associate with the thread.",
+      "ttl": "Optional time-to-live in minutes for the thread. You can pass an integer (minutes) or a mapping with keys ttl and optional strategy (defaults to \"delete\").",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph_sdk.schema.Thread",
+    "note": "This preview reads the installed documentation without invoking create.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.create, \"__doc__\", None) or \"SyncThreadsClient.create\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.delete": {
+    "signature": "SyncThreadsClient.delete(thread_id, headers=None, params=None)",
+    "description": "Delete a thread.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The ID of the thread to delete.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking delete.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.delete, \"__doc__\", None) or \"SyncThreadsClient.delete\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.get": {
+    "signature": "SyncThreadsClient.get(thread_id, include=None, headers=None, params=None)",
+    "description": "Get a thread by ID.",
+    "returns": "Thread",
+    "parameters": {
+      "thread_id": "The ID of the thread to get.",
+      "include": "Additional fields to include in the response. Supported values: \"ttl\".",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Thread",
+    "note": "This preview reads the installed documentation without invoking get.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.get, \"__doc__\", None) or \"SyncThreadsClient.get\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.get_history": {
+    "signature": "SyncThreadsClient.get_history(thread_id, limit=10, before=None, metadata=None, checkpoint=None, select=None, headers=None, params=None)",
+    "description": "Get the state history of a thread.",
+    "returns": "list[ThreadState]",
+    "parameters": {
+      "thread_id": "The ID of the thread to get the state history for.",
+      "limit": "The maximum number of states to return.",
+      "before": "Return states before this checkpoint.",
+      "metadata": "Filter states by metadata key-value pairs.",
+      "checkpoint": "Return states for this subgraph. If empty defaults to root.",
+      "select": "Fields to include in the response. Use values.<key> to return a single state key (e.g. values.messages), which lets the server skip loading the rest of the state. Defaults to all fields.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "note": "This preview reads the installed documentation without invoking get_history.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.get_history, \"__doc__\", None) or \"SyncThreadsClient.get_history\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.get_state": {
+    "signature": "SyncThreadsClient.get_state(thread_id, checkpoint=None, checkpoint_id=None, subgraphs=False, select=None, headers=None, params=None)",
+    "description": "Get the state of a thread.",
+    "returns": "ThreadState",
+    "parameters": {
+      "thread_id": "The ID of the thread to get the state of.",
+      "checkpoint": "The checkpoint to get the state of.",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "subgraphs": "Include subgraphs states.",
+      "select": "Fields to include in the response. Use values.<key> to return a single state key (e.g. values.messages), which lets the server skip loading the rest of the state. Defaults to all fields.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph.types.StateSnapshot",
+    "note": "This preview reads the installed documentation without invoking get_state.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.get_state, \"__doc__\", None) or \"SyncThreadsClient.get_state\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.join_stream": {
+    "signature": "SyncThreadsClient.join_stream(thread_id, stream_mode='run_modes', last_event_id=None, headers=None, params=None)",
+    "description": "Get a stream of events for a thread.",
+    "returns": "Iterator[StreamPart]",
+    "parameters": {
+      "thread_id": "The ID of the thread to get the stream for.",
+      "stream_mode": "Stream mode (ThreadStreamMode | Sequence[ThreadStreamMode]).",
+      "last_event_id": "The ID of the last event to get.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking join_stream.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.join_stream, \"__doc__\", None) or \"SyncThreadsClient.join_stream\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.prune": {
+    "signature": "SyncThreadsClient.prune(thread_ids, strategy='delete', headers=None, params=None)",
+    "description": "Prune threads by ID.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "thread_ids": "List of thread IDs to prune.",
+      "strategy": "The prune strategy. \"delete\" removes threads entirely. \"keep_latest\" prunes old checkpoints but keeps threads and their latest state. Defaults to \"delete\".",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking prune.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.prune, \"__doc__\", None) or \"SyncThreadsClient.prune\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.search": {
+    "signature": "SyncThreadsClient.search(metadata=None, values=None, ids=None, status=None, limit=10, offset=0, sort_by=None, sort_order=None, select=None, extract=None, headers=None, params=None)",
+    "description": "Search for threads.",
+    "returns": "list[Thread]",
+    "parameters": {
+      "metadata": "Thread metadata to filter on.",
+      "values": "State values to filter on.",
+      "ids": "List of thread IDs to filter by.",
+      "status": "Thread status to filter on. Must be one of 'idle', 'busy', 'interrupted' or 'error'.",
+      "limit": "Limit on number of threads to return.",
+      "offset": "Offset in threads table to start search from.",
+      "sort_by": "Sort by field.",
+      "sort_order": "Sort order.",
+      "select": "List of fields to include in the response.",
+      "extract": "Dictionary mapping aliases to JSONB paths to extract from thread data.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking search.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.search, \"__doc__\", None) or \"SyncThreadsClient.search\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.stream": {
+    "signature": "SyncThreadsClient.stream(thread_id=None, assistant_id, headers=None, run_start_timeout=None, transport='sse')",
+    "description": "Open a v3 thread-centric streaming session.",
+    "returns": "SyncThreadStream",
+    "parameters": {
+      "thread_id": "optional explicit thread identifier. Defaults to a fresh UUIDv4.",
+      "assistant_id": "assistant the run will use. Required.",
+      "headers": "optional headers forwarded on every command and SSE request for this stream session.",
+      "run_start_timeout": "Run start timeout (float | None).",
+      "transport": "event transport to use, \"sse\" (default) or \"websocket\"."
+    },
+    "note": "This preview reads the installed documentation without invoking stream.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.stream, \"__doc__\", None) or \"SyncThreadsClient.stream\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.update": {
+    "signature": "SyncThreadsClient.update(thread_id, metadata, ttl=None, return_minimal=False, headers=None, params=None)",
+    "description": "Update a thread.",
+    "returns": "Thread | None",
+    "parameters": {
+      "thread_id": "ID of thread to update.",
+      "metadata": "Metadata to merge with existing thread metadata.",
+      "ttl": "Optional time-to-live in minutes for the thread. You can pass an integer (minutes) or a mapping with keys ttl and optional strategy (defaults to \"delete\").",
+      "return_minimal": "If True, request a 204 response with no body.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "This preview reads the installed documentation without invoking update.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.update, \"__doc__\", None) or \"SyncThreadsClient.update\")",
+    "inspection": true
+  },
+  "client.SyncThreadsClient.update_state": {
+    "signature": "SyncThreadsClient.update_state(thread_id, values, as_node=None, checkpoint=None, checkpoint_id=None, headers=None, params=None)",
+    "description": "Update the state of a thread.",
+    "returns": "ThreadUpdateStateResponse",
+    "parameters": {
+      "thread_id": "The ID of the thread to update.",
+      "values": "The values to update the state with.",
+      "as_node": "Update the state as if this node had just executed.",
+      "checkpoint": "The checkpoint to update the state of.",
+      "checkpoint_id": "Checkpoint id (str | None).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Params (QueryParamTypes | None)."
+    },
+    "resultType": "langgraph_sdk.schema.ThreadUpdateStateResponse",
+    "note": "This preview reads the installed documentation without invoking update_state.",
+    "example": "from langgraph_sdk.client import SyncThreadsClient\nprint(getattr(SyncThreadsClient.update_state, \"__doc__\", None) or \"SyncThreadsClient.update_state\")",
+    "inspection": true
+  },
+  "client.ThreadsClient": {
+    "signature": "ThreadsClient(http)",
+    "description": "Client for managing threads in LangGraph.",
+    "returns": "ThreadsClient",
+    "parameters": {
+      "http": "Http (HttpClient)."
+    },
+    "resultType": "langgraph_sdk.client.ThreadsClient",
+    "note": "This preview reads the installed documentation without invoking ThreadsClient.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient, \"__doc__\", None) or \"ThreadsClient\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.copy": {
+    "signature": "ThreadsClient.copy(thread_id, headers=None, params=None)",
+    "description": "Copy a thread.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The ID of the thread to copy.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.copy, \"__doc__\", None) or \"ThreadsClient.copy\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.count": {
+    "signature": "ThreadsClient.count(metadata=None, values=None, status=None, headers=None, params=None)",
+    "description": "Count threads matching filters.",
+    "returns": "int",
+    "parameters": {
+      "metadata": "Thread metadata to filter on.",
+      "values": "State values to filter on.",
+      "status": "Thread status to filter on.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.count, \"__doc__\", None) or \"ThreadsClient.count\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.create": {
+    "signature": "ThreadsClient.create(metadata=None, thread_id=None, if_exists=None, supersteps=None, graph_id=None, ttl=None, headers=None, params=None)",
+    "description": "Create a new thread.",
+    "returns": "Thread",
+    "parameters": {
+      "metadata": "Metadata to add to thread.",
+      "thread_id": "ID of thread. If None, ID will be a randomly generated UUID.",
+      "if_exists": "How to handle duplicate creation. Defaults to 'raise' under the hood. Must be either 'raise' (raise error if duplicate), or 'do_nothing' (return existing thread).",
+      "supersteps": "Apply a list of supersteps when creating a thread, each containing a sequence of updates. Each update has values or command and as_node. Used for copying a thread between deployments.",
+      "graph_id": "Optional graph ID to associate with the thread.",
+      "ttl": "Optional time-to-live in minutes for the thread. You can pass an integer (minutes) or a mapping with keys ttl and optional strategy (defaults to \"delete\").",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Thread",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.create, \"__doc__\", None) or \"ThreadsClient.create\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.delete": {
+    "signature": "ThreadsClient.delete(thread_id, headers=None, params=None)",
+    "description": "Delete a thread.",
+    "returns": "None",
+    "parameters": {
+      "thread_id": "The ID of the thread to delete.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.delete, \"__doc__\", None) or \"ThreadsClient.delete\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.get": {
+    "signature": "ThreadsClient.get(thread_id, include=None, headers=None, params=None)",
+    "description": "Get a thread by ID.",
+    "returns": "Thread",
+    "parameters": {
+      "thread_id": "The ID of the thread to get.",
+      "include": "Additional fields to include in the response. Supported values: \"ttl\".",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.Thread",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.get, \"__doc__\", None) or \"ThreadsClient.get\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.get_history": {
+    "signature": "ThreadsClient.get_history(thread_id, limit=10, before=None, metadata=None, checkpoint=None, select=None, headers=None, params=None)",
+    "description": "Get the state history of a thread.",
+    "returns": "list[ThreadState]",
+    "parameters": {
+      "thread_id": "The ID of the thread to get the state history for.",
+      "limit": "The maximum number of states to return.",
+      "before": "Return states before this checkpoint.",
+      "metadata": "Filter states by metadata key-value pairs.",
+      "checkpoint": "Return states for this subgraph. If empty defaults to root.",
+      "select": "Fields to include in the response. Use values.<key> to return a single state key (e.g. values.messages), which lets the server skip loading the rest of the state. Defaults to all fields.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.get_history, \"__doc__\", None) or \"ThreadsClient.get_history\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.get_state": {
+    "signature": "ThreadsClient.get_state(thread_id, checkpoint=None, checkpoint_id=None, subgraphs=False, select=None, headers=None, params=None)",
+    "description": "Get the state of a thread.",
+    "returns": "ThreadState",
+    "parameters": {
+      "thread_id": "The ID of the thread to get the state of.",
+      "checkpoint": "The checkpoint to get the state of.",
+      "checkpoint_id": "(deprecated) The checkpoint ID to get the state of.",
+      "subgraphs": "Include subgraphs states.",
+      "select": "Fields to include in the response. Use values.<key> to return a single state key (e.g. values.messages), which lets the server skip loading the rest of the state. Defaults to all fields.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph.types.StateSnapshot",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.get_state, \"__doc__\", None) or \"ThreadsClient.get_state\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.join_stream": {
+    "signature": "ThreadsClient.join_stream(thread_id, last_event_id=None, stream_mode='run_modes', headers=None, params=None)",
+    "description": "Get a stream of events for a thread.",
+    "returns": "AsyncIterator[StreamPart]",
+    "parameters": {
+      "thread_id": "The ID of the thread to get the stream for.",
+      "last_event_id": "The ID of the last event to get.",
+      "stream_mode": "Stream mode (ThreadStreamMode | Sequence[ThreadStreamMode]).",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.join_stream, \"__doc__\", None) or \"ThreadsClient.join_stream\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.prune": {
+    "signature": "ThreadsClient.prune(thread_ids, strategy='delete', headers=None, params=None)",
+    "description": "Prune threads by ID.",
+    "returns": "dict[str, Any]",
+    "parameters": {
+      "thread_ids": "List of thread IDs to prune.",
+      "strategy": "The prune strategy. \"delete\" removes threads entirely. \"keep_latest\" prunes old checkpoints but keeps threads and their latest state. Defaults to \"delete\".",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.prune, \"__doc__\", None) or \"ThreadsClient.prune\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.search": {
+    "signature": "ThreadsClient.search(metadata=None, values=None, ids=None, status=None, limit=10, offset=0, sort_by=None, sort_order=None, select=None, extract=None, headers=None, params=None)",
+    "description": "Search for threads.",
+    "returns": "list[Thread]",
+    "parameters": {
+      "metadata": "Thread metadata to filter on.",
+      "values": "State values to filter on.",
+      "ids": "List of thread IDs to filter by.",
+      "status": "Thread status to filter on. Must be one of 'idle', 'busy', 'interrupted' or 'error'.",
+      "limit": "Limit on number of threads to return.",
+      "offset": "Offset in threads table to start search from.",
+      "sort_by": "Sort by field.",
+      "sort_order": "Sort order.",
+      "select": "List of fields to include in the response.",
+      "extract": "Dictionary mapping aliases to JSONB paths to extract from thread data.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.search, \"__doc__\", None) or \"ThreadsClient.search\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.stream": {
+    "signature": "ThreadsClient.stream(thread_id=None, assistant_id, headers=None, run_start_timeout=None, transport='sse')",
+    "description": "Open a v3 thread-centric streaming session.",
+    "returns": "AsyncThreadStream",
+    "parameters": {
+      "thread_id": "optional explicit thread identifier. Defaults to a fresh UUIDv4.",
+      "assistant_id": "assistant the run will use. Required.",
+      "headers": "optional headers forwarded on every command and event request for this stream session.",
+      "run_start_timeout": "optional seconds to wait for an in-flight run.start before subscribing operations raise asyncio.TimeoutError. Defaults to None (wait forever).",
+      "transport": "event transport to use — \"sse\" (default) or \"websocket\"."
+    },
+    "note": "This preview reads the installed documentation without invoking stream.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.stream, \"__doc__\", None) or \"ThreadsClient.stream\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.update": {
+    "signature": "ThreadsClient.update(thread_id, metadata, ttl=None, return_minimal=False, headers=None, params=None)",
+    "description": "Update a thread.",
+    "returns": "Thread | None",
+    "parameters": {
+      "thread_id": "ID of thread to update.",
+      "metadata": "Metadata to merge with existing thread metadata.",
+      "ttl": "Optional time-to-live in minutes for the thread. You can pass an integer (minutes) or a mapping with keys ttl and optional strategy (defaults to \"delete\").",
+      "return_minimal": "If True, request a 204 response with no body.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.update, \"__doc__\", None) or \"ThreadsClient.update\")",
+    "inspection": true
+  },
+  "client.ThreadsClient.update_state": {
+    "signature": "ThreadsClient.update_state(thread_id, values, as_node=None, checkpoint=None, checkpoint_id=None, headers=None, params=None)",
+    "description": "Update the state of a thread.",
+    "returns": "ThreadUpdateStateResponse",
+    "parameters": {
+      "thread_id": "The ID of the thread to update.",
+      "values": "The values to update the state with.",
+      "as_node": "Update the state as if this node had just executed.",
+      "checkpoint": "The checkpoint to update the state of.",
+      "checkpoint_id": "(deprecated) The checkpoint ID to update the state of.",
+      "headers": "Optional custom headers to include with the request.",
+      "params": "Optional query parameters to include with the request."
+    },
+    "resultType": "langgraph_sdk.schema.ThreadUpdateStateResponse",
+    "note": "Await this coroutine inside an async function.",
+    "example": "from langgraph_sdk.client import ThreadsClient\nprint(getattr(ThreadsClient.update_state, \"__doc__\", None) or \"ThreadsClient.update_state\")",
+    "inspection": true
+  },
+  "client.configure_loopback_transports": {
+    "signature": "configure_loopback_transports(app)",
+    "description": "Configure loopback transports for langgraph_sdk.client.",
+    "returns": "None",
+    "parameters": {
+      "app": "App (Any)."
+    },
+    "note": "This preview reads the installed documentation without invoking configure_loopback_transports.",
+    "example": "from langgraph_sdk.client import configure_loopback_transports\nprint(getattr(configure_loopback_transports, \"__doc__\", None) or \"configure_loopback_transports\")",
+    "inspection": true
+  },
+  "client.get_client": {
+    "signature": "get_client(url=None, api_key=..., headers=None, timeout=None)",
+    "description": "Create and configure a LangGraphClient.",
+    "returns": "LangGraphClient",
+    "parameters": {
+      "url": "Base URL of the LangGraph API.",
+      "api_key": "API key for authentication.",
+      "headers": "Additional HTTP headers to include in requests. Merged with authentication headers.",
+      "timeout": "HTTP timeout configuration. May be: - httpx.Timeout instance - float (total seconds) - tuple (connect, read, write, pool) in seconds Defaults: connect=5, read=300, write=300, pool=5."
+    },
+    "resultType": "langgraph_sdk.client.LangGraphClient",
+    "note": "This preview reads the installed documentation without invoking get_client.",
+    "example": "from langgraph_sdk.client import get_client\nprint(getattr(get_client, \"__doc__\", None) or \"get_client\")",
+    "inspection": true
+  },
+  "client.get_sync_client": {
+    "signature": "get_sync_client(url=None, api_key=..., headers=None, timeout=None)",
+    "description": "Get a synchronous LangGraphClient instance.",
+    "returns": "SyncLangGraphClient",
+    "parameters": {
+      "url": "The URL of the LangGraph API.",
+      "api_key": "API key for authentication.",
+      "headers": "Optional custom headers",
+      "timeout": "Optional timeout configuration for the HTTP client."
+    },
+    "resultType": "langgraph_sdk.client.SyncLangGraphClient",
+    "note": "This preview reads the installed documentation without invoking get_sync_client.",
+    "example": "from langgraph_sdk.client import get_sync_client\nprint(getattr(get_sync_client, \"__doc__\", None) or \"get_sync_client\")",
+    "inspection": true
+  }
+}

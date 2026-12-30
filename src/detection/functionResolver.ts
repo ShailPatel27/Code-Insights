@@ -10,6 +10,9 @@ export type Match = Span & {
 };
 
 type Scope = Map<string, string | undefined>;
+const builtinCache = new WeakMap<ReadonlyMap<string, SymbolInfo>, Scope>();
+const axes = 'matplotlib.axes.Axes';
+const figure = 'matplotlib.figure.Figure';
 
 function children(node: SyntaxNode) {
   const parts: SyntaxNode[] = [];
@@ -21,7 +24,17 @@ function children(node: SyntaxNode) {
   return parts;
 }
 
-export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, language = 'python'): Match[] {
+// One scope per notebook pass. Parse cells independently so syntax errors and
+// source positions stay local, while imports and assignments carry forward.
+type PythonState = { names?: Scope; factories?: Map<string, string> };
+export function analyzeCells(cells: string[], index: ReadonlyMap<string, SymbolInfo>) {
+  const state: PythonState = {};
+  return cells.map((code) => analyze(code, index, 'python', state));
+}
+
+export function analyze(
+  code: string, index: ReadonlyMap<string, SymbolInfo>, language = 'python', state: PythonState = {},
+): Match[] {
   if (language === 'java') {
     return analyzeJava(code, index);
   }
@@ -30,11 +43,103 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
   }
   const matches: Match[] = [];
   const text = (node: SyntaxNode) => code.slice(node.from, node.to);
-  const names = new Map<string, string | undefined>();
-  for (const [key, meta] of index) {
-    if (meta.library === 'base_python' && !key.includes('.')) {
-      names.set(key, key);
+  let globals = builtinCache.get(index);
+  if (!globals) {
+    globals = new Map();
+    for (const [key, meta] of index) {
+      if (meta.library === 'base_python' && !key.includes('.')) {
+        globals.set(key, key);
+      }
     }
+    builtinCache.set(index, globals);
+  }
+  const names = (state.names ??= new Map(globals));
+  // These labels describe values returned by calls, not additional global functions.
+  const factories = (state.factories ??= new Map<string, string>());
+  const builtins = globals;
+  function hasYield(node: SyntaxNode): boolean {
+    if (['FunctionDefinition', 'ClassDefinition', 'LambdaExpression'].includes(node.name)) {
+      return false;
+    }
+    return node.name === 'yield' || children(node).some(hasYield);
+  }
+  function libraryAlias(key: string) {
+    if (key.startsWith('mediapipe.tasks.python')) {
+      return key.replace(/^mediapipe\.tasks\.python(?=\.|$)/, 'mediapipe.tasks')
+        .replace(/^mediapipe\.tasks\.core\.base_options(?=\.|$)/, 'mediapipe.tasks')
+        .replace(/^mediapipe\.tasks\.vision\.core\.image\./, 'mediapipe.');
+    }
+    if (key.startsWith('asyncio.') && !index.has(key)) {
+      const direct = key.replace(/^asyncio\.(base_events|events|exceptions|futures|graph|locks|protocols|queues|runners|streams|subprocess|taskgroups|tasks|threads|timeouts|transports|unix_events|windows_events)\./, 'asyncio.');
+      if (index.has(direct)) return direct;
+    }
+    if (key.startsWith('seaborn.') && !index.has(key)) {
+      const direct = key.replace(/^seaborn\.(axisgrid|categorical|distributions|matrix|miscplot|palettes|rcmod|regression|relational|widgets)\./, 'seaborn.');
+      if (index.has(direct)) return direct;
+    }
+    if (!key.startsWith('tensorflow.') || index.has(key)) return key;
+    const modern = key.replace(/^tensorflow\.compat\.v[12]\./, 'tensorflow.');
+    const shared = modern.replace(/^tensorflow\.keras\./, 'keras.');
+    return index.has(shared) ? shared : modern;
+  }
+  function member(base: string, name: string) {
+    if (base === '#model:django.db.models.Model' && name === 'objects') return 'django.db.models.Manager';
+    if (base.startsWith('#model:')) base = base.slice(7);
+    if (base.startsWith('#ultra:')) base = base.slice(7);
+    if (base.startsWith('#layer:')) base = base.slice(7);
+    if (base.startsWith('#keras:')) base = base.slice(7);
+    if (base.startsWith('tensorflow.') || base.startsWith('seaborn.') || base.startsWith('asyncio.')) {
+      const original = base + '.' + name;
+      const alias = libraryAlias(original);
+      if (alias !== original && index.has(alias)) return alias;
+    }
+    const info = index.get(base);
+    if ((info?.library === 'cv2' || info?.library === 'ultralytics' || info?.library === 'langchain' || info?.library === 'langchain_core' || info?.library === 'langgraph' || info?.library === 'langgraph_sdk' || info?.library === 'langsmith' || info?.library === 'fastapi' || info?.library === 'streamlit' || info?.library === 'psycopg2' || info?.library === 'django' || info?.library.startsWith('pydantic')) && info.resultType?.startsWith(info.library + '.') &&
+        !index.has(base + '.' + name) && index.has(info.resultType + '.' + name)) {
+      return info.resultType + '.' + name;
+    }
+    if (info?.attribute && info.resultType && !index.has(base + '.' + name)) base = info.resultType;
+    if (base === 're.error') base = 're.PatternError';
+    if (base === 're.RegexFlag' && index.get('re.' + name)?.attribute) return 're.' + name;
+    if (base.startsWith('pandas.')) {
+      if (base === 'pandas.offsets') return 'pandas.tseries.offsets.' + name;
+      if (base === 'pandas.Index.str') return 'pandas.Series.str.' + name;
+    }
+    if (base === 'numpy.ndarray' && ['T', 'mT', 'real', 'imag'].includes(name)) return base;
+    if (base === 'numpy.ndarray' && name === 'dtype') return 'numpy.dtype';
+    if (base === 'numpy.ndarray' && name === 'flat') return 'numpy.flatiter';
+    if (base.startsWith('numpy.') && index.get(base)?.ufunc && index.has('numpy.ufunc.' + name)) {
+      return 'numpy.ufunc.' + name;
+    }
+    if (base === axes && name === 'figure') return figure;
+    if (base === axes && ['xaxis', 'yaxis'].includes(name)) return 'matplotlib.axis.Axis';
+    if (base === 'matplotlib.pyplot' && name === 'style') return 'matplotlib.style';
+    if (index.get(base)?.bases && !index.has(base + '.' + name)) {
+      for (const parent of index.get(base)?.bases ?? []) {
+        if (index.has(parent + '.' + name)) return parent + '.' + name;
+      }
+    }
+    if (base.startsWith('math.') && index.get(base)?.group === 'constants') {
+      return 'float.' + name;
+    }
+    if (base === '#namedtuple-class' || base === '#namedtuple-instance') {
+      return 'collections.namedtuple.' + name;
+    }
+    if (base === 'builtins') {
+      return builtins.get(name);
+    }
+    const meta = index.get(base);
+    if (
+      meta?.library === 'base_python' &&
+      ['exceptions', 'warnings'].includes(meta.group) &&
+      ['add_note', 'with_traceback'].includes(name)
+    ) {
+      return 'BaseException.' + name;
+    }
+    return base + '.' + name;
+  }
+  function isModel(key: string) {
+    return /^pydantic(?:_settings)?\.(?:(?:v1|main|root_model|v1\.main)\.)?(?:BaseModel|RootModel|BaseSettings)$/.test(key);
   }
   function symbol(node: SyntaxNode | null, scope: Scope): string | undefined {
     if (!node) {
@@ -43,6 +148,10 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
     switch (node.name) {
       case 'VariableName':
         return scope.get(text(node));
+      case 'Boolean':
+        return 'bool';
+      case 'ComprehensionExpression':
+        return node.getChild('async') ? 'agen' : 'generator';
       case 'ArrayExpression':
       case 'ArrayComprehensionExpression':
         return 'list';
@@ -57,7 +166,7 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
       case 'Number': {
         const literal = text(node);
         if (/j$/i.test(literal)) {
-          return;
+          return 'complex';
         }
         return /^0[xob]/i.test(literal) || !/[.e]/i.test(literal) ? 'int' : 'float';
       }
@@ -66,25 +175,98 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
           return symbol(node.lastChild, scope);
         }
         return;
+      case 'BinaryExpression': {
+        const left = symbol(node.firstChild, scope);
+        if (left && /^(?:langchain(?:_core)?|langgraph)\./.test(left) && index.has(left + '.invoke') &&
+            node.firstChild?.nextSibling && text(node.firstChild.nextSibling) === '|') {
+          return 'langchain_core.runnables.RunnableSequence';
+        }
+        if (left === 'torch.Tensor' && node.firstChild?.nextSibling &&
+            /^(\+|-|\*|\/|@|\*\*|%|\/\/)$/.test(text(node.firstChild.nextSibling))) {
+          return 'torch.Tensor';
+        }
+        if (left && /^pathlib\.(Pure)?(Windows|Posix)?Path$/.test(left) &&
+            node.firstChild?.nextSibling && text(node.firstChild.nextSibling) === '/') {
+          return left;
+        }
+        if (
+          node.firstChild?.name === 'Number' &&
+          node.lastChild?.name === 'Number' &&
+          node.firstChild.nextSibling &&
+          /^[+-]$/.test(text(node.firstChild.nextSibling)) &&
+          [node.firstChild, node.lastChild].some((part) => /j$/i.test(text(part)))
+        ) {
+          return 'complex';
+        }
+        return;
+      }
       case 'String':
         return /^(?:br?|rb)['"]/i.test(text(node)) ? 'bytes' : 'str';
       case 'FormatString':
         return 'str';
       case 'ParenthesizedExpression':
         return symbol(node.firstChild?.nextSibling ?? null, scope);
+      case 'AwaitExpression': {
+        const pending = symbol(node.lastChild, scope);
+        return pending?.startsWith('#await:') ? pending.slice(7) : undefined;
+      }
       case 'CallExpression': {
         const key = symbol(node.firstChild, scope);
         if (!key) {
           return;
         }
         const args = text(node.lastChild ?? node);
+        if (key === 'asyncio.open_connection' || key === 'asyncio.open_unix_connection') {
+          return '#await:#streams';
+        }
+        if (key.startsWith('#model:')) return key.slice(7);
+        if (key.startsWith('#ultra:')) return '#ultralytics-results';
+        const result = index.get(key)?.resultType;
+        if (result?.startsWith('ultralytics.') &&
+            index.get(result + '.__call__')?.resultType === '#ultralytics-results') {
+          return '#ultra:' + result;
+        }
+        if (key.startsWith('#keras:')) return 'tensorflow.Tensor';
+        if (key.startsWith('keras.') && index.get(key)?.resultType === key &&
+            (key === 'keras.Layer' || index.get(key)?.bases?.includes('keras.Layer'))) {
+          return '#keras:' + key;
+        }
+        if (key.startsWith('#layer:')) {
+          const layer = key.slice(7);
+          return index.get(layer + '.forward')?.resultType;
+        }
+        if (index.get(key)?.returnsSelf && node.firstChild?.name === 'MemberExpression') {
+          return symbol(node.firstChild?.firstChild ?? null, scope);
+        }
+        if (key.startsWith('torch.nn.') && index.get(key)?.bases?.includes('torch.nn.Module')) {
+          return '#layer:' + key;
+        }
+        if (key === 'next' && symbol(node.lastChild?.firstChild?.nextSibling ?? null, scope) === '#matches') {
+          return 're.Match';
+        }
+        if (/^pandas\.(DataFrame|Series)\.rolling$/.test(key) && /\bwin_type\s*=\s*['"]/.test(args)) {
+          return 'pandas.api.typing.Window';
+        }
+        if (/^pandas\.read_(csv|table|fwf)$/.test(key) && /\b(chunksize\s*=\s*[1-9]|iterator\s*=\s*True)/.test(args)) {
+          return 'pandas.io.parsers.TextFileReader';
+        }
         if (
           key.startsWith('pandas.') &&
           /\b(?:inplace\s*=\s*True|chunksize\s*=|iterator\s*=\s*True|sheet_name\s*=\s*None)/.test(args)
         ) {
           return;
         }
-        return index.get(key)?.resultType;
+        if (key === 'collections.namedtuple') {
+          return '#namedtuple-class';
+        }
+        if (
+          key === '#namedtuple-class' ||
+          key === 'collections.namedtuple._make' ||
+          key === 'collections.namedtuple._replace'
+        ) {
+          return '#namedtuple-instance';
+        }
+        return factories.get(key) ?? index.get(key)?.resultType;
       }
       case 'MemberExpression': {
         const base = symbol(node.firstChild, scope);
@@ -92,7 +274,45 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
           return;
         }
         if (node.lastChild?.name === 'PropertyName') {
-          return base + '.' + text(node.lastChild);
+          return member(base, text(node.lastChild));
+        }
+        if (node.lastChild?.name === 'Subscript') {
+          if (isModel(base) || base === 'pydantic.TypeAdapter') return base;
+          if (base === 'tensorflow.Tensor') return base;
+          if (base === '#ultralytics-results') {
+            return node.lastChild.getChild('Slice') ? base : 'ultralytics.engine.results.Results';
+          }
+          if (base === 'torch.Tensor') return base;
+          if (base === 'pathlib.Path.parents') return 'pathlib.Path';
+          if (base === 'pathlib.PurePath.parents') return 'pathlib.PurePath';
+          if (base === 'pandas.DataFrame' && node.lastChild.getChild('ArrayExpression')) return base;
+          if (base === 'pandas.api.typing.DataFrameGroupBy' && node.lastChild.getChild('String')) {
+            return 'pandas.api.typing.SeriesGroupBy';
+          }
+          if (base === '#axes') return axes;
+          if (base === '#lines') return 'matplotlib.lines.Line2D';
+          if (base === '#subplots') {
+            const pos = text(node.lastChild);
+            return pos === '[0]' ? figure : pos === '[1]' ? axes : undefined;
+          }
+        }
+        if (
+          node.lastChild?.getChild('Slice') &&
+          [
+            'bytes',
+            'bytearray',
+            'memoryview',
+            'str',
+            'list',
+            'tuple',
+            'range',
+            'numpy.ndarray',
+            'numpy.ma.MaskedArray',
+            'collections.UserList',
+            'collections.UserString',
+          ].includes(base)
+        ) {
+          return base;
         }
         if (base === 'pandas.DataFrame' && node.lastChild?.getChild('String')) {
           return 'pandas.Series';
@@ -101,6 +321,7 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
       }
     }
   }
+  const importedSymbols = new Map<string, string | undefined>();
   function imports(node: SyntaxNode, scope: Scope) {
     const parts = children(node);
     const i = parts.findIndex((n) => n.name === 'import');
@@ -120,7 +341,37 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
         continue;
       }
       const local = alias ?? name.split('.')[0];
-      scope.set(local, prefix ? prefix + name : alias ? name : local);
+      scope.set(
+        local,
+        prefix === 'builtins.' ? builtins.get(name) : libraryAlias(prefix ? prefix + name : alias ? name : local),
+      );
+      importedSymbols.set(local, scope.get(local));
+    }
+  }
+  function isJsonClass(key: string) {
+    return ['json.JSONEncoder', 'json.JSONDecoder', 'json.JSONDecodeError'].includes(key);
+  }
+  function annotatedType(node: SyntaxNode | null, scope: Scope) {
+    if (node?.name !== 'TypeDef') {
+      return;
+    }
+    const type = node.lastChild;
+    const key = symbol(type?.lastChild?.name === 'Subscript' ? type.firstChild : type, scope);
+    if (key?.startsWith('#model:')) return key.slice(7);
+    if (key && /^typing\.(IO|TextIO|BinaryIO)$/.test(key)) return key;
+    if (key?.startsWith('django.') && index.get(key)?.resultType?.startsWith('django.')) return index.get(key)?.resultType;
+    if (key?.startsWith('psycopg2.') && index.get(key)?.resultType?.startsWith('psycopg2.')) return index.get(key)?.resultType;
+    if (key?.startsWith('streamlit.') && index.get(key)?.resultType?.startsWith('streamlit.')) return index.get(key)?.resultType;
+    if (key?.startsWith('fastapi.') && index.get(key)?.resultType?.startsWith('fastapi.')) return index.get(key)?.resultType;
+    if (key === 'numpy.typing.NDArray') return 'numpy.ndarray';
+    if (
+      key &&
+      (isJsonClass(key) ||
+        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|time|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django)\./.test(key) &&
+          index.get(key)?.resultType === key) ||
+        (index.get(key)?.library === 'collections' && /^collections\.(abc\.)?\w+$/.test(key)))
+    ) {
+      return key;
     }
   }
   function visit(node: SyntaxNode, scope: Scope): void {
@@ -128,17 +379,168 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
       imports(node, scope);
       return;
     }
+    if (
+      node.name === 'VariableName' ||
+      (node.name === 'MemberExpression' && node.lastChild?.name === 'PropertyName')
+    ) {
+      const key = node.name === 'VariableName' ? scope.get(text(node)) : symbol(node, scope);
+      if (
+        key &&
+        (!key.startsWith('typing.') || node.name !== 'VariableName' || importedSymbols.get(text(node)) === key) &&
+        (index.get(key)?.group === 'constants' ||
+          (index.get(key)?.attribute &&
+            (index.get(key)?.resultType !== key || node.name === 'MemberExpression'))) &&
+        !['AssignOp', 'UpdateOp'].includes(node.nextSibling?.name ?? '') &&
+        !['ParamList', 'DeleteStatement', 'FunctionDefinition', 'ClassDefinition'].includes(
+          node.parent?.name ?? '',
+        )
+      ) {
+        const id = node.lastChild ?? node;
+        matches.push({ key, from: id.from, to: id.to });
+      }
+    }
+    // Callbacks, dtypes and inspected APIs can occur as values without a call.
+    if (
+      (node.name === 'VariableName' ||
+        (node.name === 'MemberExpression' && node.lastChild?.name === 'PropertyName')) &&
+      ['ArgList', 'TypeDef'].includes(node.parent?.name ?? '')
+    ) {
+      const key = symbol(node, scope);
+      const meta = key && index.get(key);
+      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
+          meta.group !== 'constants' && !meta.attribute &&
+          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'random', 'time', 'asyncio', 'os'].includes(meta.library) ||
+            importedSymbols.get(text(node)) === key)) {
+        const id = node.lastChild ?? node;
+        matches.push({ key, from: id.from, to: id.to });
+      }
+    }
+    // Classes can appear in annotations, base lists, exception handlers and isinstance checks.
+    if (
+      (node.name === 'VariableName' ||
+        (node.name === 'MemberExpression' && node.lastChild?.name === 'PropertyName')) &&
+      (['ArgList', 'TypeDef', 'TupleExpression'].includes(node.parent?.name ?? '') ||
+        node.nextSibling?.name === 'Subscript' ||
+        node.prevSibling?.name === 'except')
+    ) {
+      const key = symbol(node, scope);
+      if (
+        key &&
+        (isJsonClass(key) ||
+          (index.get(key)?.library === 'typing' && !index.get(key)?.attribute &&
+            (node.name !== 'VariableName' || importedSymbols.get(text(node)) === key)) ||
+          (key.startsWith('psycopg2.') && index.get(key)?.group === 'exceptions' &&
+            (node.prevSibling?.name === 'except' || node.parent?.name === 'TupleExpression')) ||
+          (/^(pathlib|re|statistics)\./.test(key) && index.get(key)?.group === 'exceptions') ||
+          (index.get(key)?.library === 'collections' && index.get(key)?.group === 'interfaces'))
+      ) {
+        const id = node.lastChild ?? node;
+        matches.push({ key, from: id.from, to: id.to });
+      }
+    }
+    if (node.name === 'Decorator') {
+      const ids = node.getChildren('VariableName');
+      const id = ids.at(-1);
+      let key = ids.length ? scope.get(text(ids[0])) : undefined;
+      for (const part of ids.slice(1)) {
+        key = key && member(key, text(part));
+      }
+      if (
+        id &&
+        key &&
+        ((/^fastapi\.(FastAPI|APIRouter)\./.test(key) && index.has(key)) || [
+          'django.contrib.auth.decorators.login_required',
+          'django.views.decorators.csrf.csrf_exempt',
+          'django.views.decorators.http.require_GET',
+          'django.views.decorators.http.require_POST',
+          'django.db.transaction.atomic',
+          'django.dispatch.receiver',
+          'django.contrib.admin.register',
+          'streamlit.cache_data',
+          'streamlit.cache_resource',
+          'streamlit.fragment',
+          'streamlit.dialog',
+          'staticmethod',
+          'classmethod',
+          'property',
+          'pydantic.functional_validators.field_validator',
+          'pydantic.functional_validators.model_validator',
+          'pydantic.functional_serializers.field_serializer',
+          'pydantic.functional_serializers.model_serializer',
+          'pydantic.fields.computed_field',
+          'pydantic.validate_call_decorator.validate_call',
+          'pydantic.field_validator',
+          'pydantic.model_validator',
+          'pydantic.field_serializer',
+          'pydantic.model_serializer',
+          'pydantic.computed_field',
+          'pydantic.validate_call',
+          'pydantic.dataclasses.dataclass',
+          'pydantic.validator',
+          'pydantic.root_validator',
+          'pydantic.v1.validator',
+          'pydantic.v1.root_validator',
+          'typing.dataclass_transform',
+          'typing.disjoint_base',
+          'typing.final',
+          'typing.no_type_check',
+          'typing.overload',
+          'typing.override',
+          'typing.runtime_checkable',
+          'typing.type_check_only',
+          'starlette.authentication.requires',
+          'langsmith.traceable',
+          'langsmith.run_helpers.traceable',
+          'langsmith.test',
+          'langsmith.unit',
+          'langsmith.evaluation.run_evaluator',
+          'langgraph.func.entrypoint',
+          'langgraph.func.task',
+          'property.getter',
+          'property.setter',
+          'property.deleter',
+        ].includes(key))
+      ) {
+        matches.push({ key, from: id.from, to: id.to });
+      }
+    }
     if (['FunctionDefinition', 'ClassDefinition', 'LambdaExpression'].includes(node.name)) {
       const name = node.getChild('VariableName');
       if (name && node.name !== 'LambdaExpression') {
-        scope.set(text(name), undefined);
+        const body = node.getChild('Body');
+        const generator = node.name === 'FunctionDefinition' && body && hasYield(body);
+        const asyncFn = node.getChild('async');
+        const decorator =
+          node.parent?.name === 'DecoratedStatement' ? node.parent.getChild('Decorator') : null;
+        const target = decorator?.getChild('VariableName');
+        let binding: string | undefined;
+        if (node.name === 'ClassDefinition') {
+          const args = node.getChild('ArgList');
+          for (const arg of args ? children(args) : []) {
+            if (arg.prevSibling?.name === 'AssignOp') continue;
+            const base = symbol(arg, scope);
+            if (base === 'typing.TypedDict') binding = base;
+            else if (base?.startsWith('#model:')) binding = base;
+            else if (base && /^django\.(db\.models\.(base\.)?Model|forms\.(forms\.|models\.)?(Model)?Form|views\.(generic\.)?\w+View|views\.View)$/.test(base)) {
+              binding = '#model:' + (index.get(base)?.resultType ?? base);
+            }
+            else if (base && isModel(base)) binding = '#model:' + (index.get(base)?.resultType ?? base);
+            if (binding) break;
+          }
+        } else if (target && scope.get(text(target)) === 'property') {
+          binding = 'property';
+        } else if (!decorator && (generator || asyncFn)) {
+          binding = '#factory' + node.from;
+          factories.set(binding, generator ? (asyncFn ? 'agen' : 'generator') : 'coroutine');
+        }
+        scope.set(text(name), binding);
       }
       const inner = new Map(scope);
       for (const part of children(node)) {
         if (part.name === 'ParamList') {
           for (const param of part.getChildren('VariableName')) {
             if (param.prevSibling?.name !== 'AssignOp') {
-              inner.set(text(param), undefined);
+              inner.set(text(param), annotatedType(param.nextSibling, scope));
             }
           }
         }
@@ -146,25 +548,50 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
       }
       return;
     }
+    if (node.name === 'WithStatement' || node.name === 'TryStatement') {
+      for (const part of children(node)) {
+        if (part.name === 'VariableName' && part.prevSibling?.name === 'as') {
+          const origin = symbol(part.prevSibling.prevSibling, scope);
+          const context = node.name === 'WithStatement';
+          const known = context
+            ? origin === 'file' || origin === 'memoryview' || origin === 'tensorflow.GradientTape' ||
+              (origin?.startsWith('psycopg2.') && index.has(origin + '.close')) ||
+              origin === 'fastapi.testclient.TestClient' ||
+              origin === 'starlette.testclient.TestClient' || origin === 'starlette.testclient.WebSocketTestSession' ||
+              (origin?.startsWith('mediapipe.tasks.') && index.has(origin + '.close')) ||
+              ['os.scandir', 'asyncio.Runner', 'asyncio.TaskGroup', 'asyncio.Timeout', 'asyncio.Server'].includes(origin ?? '')
+            : origin && (origin === 'fastapi.HTTPException' || origin === 'fastapi.WebSocketDisconnect' || origin === 'starlette.exceptions.HTTPException' || origin === 'starlette.websockets.WebSocketDisconnect' || origin === 'pydantic.ValidationError' || origin === 'pydantic_core.ValidationError' || origin === 'pydantic.v1.ValidationError' || ['exceptions', 'warnings'].includes(index.get(origin)?.group ?? ''));
+          scope.set(text(part), known ? origin : undefined);
+        }
+        visit(part, scope);
+      }
+      return;
+    }
     if (node.name === 'ForStatement') {
+      const iterable = node.getChild('in')?.nextSibling;
+      const source = iterable && symbol(iterable, scope);
+      const element = source === '#ultralytics-results' ? 'ultralytics.engine.results.Results' : source === 'os.scandir' ? 'os.DirEntry' : source === '#matches' ? 're.Match' : source === '#paths' ? 'pathlib.Path' : undefined;
       for (const part of children(node)) {
         if (part.name === 'in') {
           break;
         }
         if (part.name === 'VariableName') {
-          scope.set(text(part), undefined);
+          scope.set(text(part), part.nextSibling?.name === 'in' ? element : undefined);
         }
       }
     }
     if (node.name === 'CallExpression') {
       const callee = node.firstChild;
-      const key = symbol(callee, scope);
+      const target = symbol(callee, scope);
+      const key = target?.startsWith('#ultra:') ? target.slice(7) + '.__call__' : target;
       const meta = key && index.get(key);
       const id = callee?.name === 'MemberExpression' ? callee.lastChild : callee;
       if (
         key &&
         meta &&
         meta.language === 'python' &&
+        !meta.attribute &&
+        meta.group !== 'constants' &&
         id &&
         ['VariableName', 'PropertyName'].includes(id.name)
       ) {
@@ -206,6 +633,38 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
       const parts = children(node);
       const end = parts.findLastIndex((p) => p.name === 'AssignOp' || p.name === 'UpdateOp');
       const rhs = parts.at(-1);
+      if (node.name === 'AssignStatement' && end > 0 && rhs && symbol(rhs, scope) === '#streams') {
+        const lhs = parts[0].name === 'TupleExpression' ? children(parts[0]) : parts.slice(0, end);
+        const pair = lhs.filter((part) => part.name === 'VariableName');
+        if (pair.length === 2 && lhs.some((part) => part.name === ',')) {
+          scope.set(text(pair[0]), 'asyncio.StreamReader');
+          scope.set(text(pair[1]), 'asyncio.StreamWriter');
+          return;
+        }
+      }
+      if (node.name === 'AssignStatement' && rhs?.name === 'CallExpression' && end > 0) {
+        const callee = symbol(rhs.firstChild, scope);
+        const lhs = parts[0].name === 'TupleExpression' ? children(parts[0]) : parts.slice(0, end);
+        const targets = lhs.filter((p) =>
+          ['VariableName', 'TupleExpression', 'ArrayExpression'].includes(p.name),
+        );
+        if (callee === 'matplotlib.pyplot.subplots' || callee === 'matplotlib.pyplot.subplot_mosaic') {
+          if (targets.length === 2 && targets[0].name === 'VariableName') {
+            scope.set(text(targets[0]), figure);
+            const target = targets[1];
+            const grid =
+              callee.endsWith('mosaic') ||
+              /(?:^|[,=(])\s*[2-9]\d*\b|squeeze\s*=\s*False/.test(text(rhs.lastChild!));
+            if (target.name === 'VariableName') scope.set(text(target), grid ? '#axes' : axes);
+            else for (const p of target.getChildren('VariableName')) scope.set(text(p), axes);
+            return;
+          }
+        }
+        if (callee && index.get(callee)?.resultType === '#lines' && lhs.some((p) => p.name === ',')) {
+          for (const p of targets) scope.set(text(p), 'matplotlib.lines.Line2D');
+          return;
+        }
+      }
       const targets = (end < 0 ? parts : parts.slice(0, end)).filter((p) => p.name === 'VariableName');
       const type =
         node.name === 'AssignStatement' &&
@@ -215,7 +674,9 @@ export function analyze(code: string, index: ReadonlyMap<string, SymbolInfo>, la
           ? symbol(rhs, scope)
           : undefined;
       for (const target of targets) {
-        scope.set(text(target), type);
+        const valueType = type && index.get(type)?.group === 'constants' && !type.startsWith('torch.')
+          ? 'float' : type;
+        scope.set(text(target), annotatedType(target.nextSibling, scope) ?? valueType);
       }
     }
   }

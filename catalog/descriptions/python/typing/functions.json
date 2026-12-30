@@ -1,0 +1,316 @@
+{
+  "assert_never": {
+    "signature": "assert_never(arg, /)",
+    "description": "Require an unreachable code path and raise AssertionError if reached.",
+    "returns": "Never",
+    "parameters": {
+      "arg": "Input value or annotation to process."
+    },
+    "note": "Python 3.11 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import assert_never\nfrom typing import Literal\ndef label(value: Literal[\"a\", \"b\"]):\n    if value == \"a\": return \"first\"\n    if value == \"b\": return \"second\"\n    assert_never(value)\nprint(label(\"a\"))"
+  },
+  "assert_type": {
+    "signature": "assert_type(val, typ, /)",
+    "description": "Ask a type checker to verify an inferred type. Return the input unchanged.",
+    "returns": "input type",
+    "parameters": {
+      "val": "Runtime value passed through unchanged.",
+      "typ": "Type expected by the checker."
+    },
+    "note": "Python 3.11 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import assert_type\nprint(assert_type(\"Ada\", str))",
+    "playground": {
+      "template": "from typing import assert_type\nprint(assert_type({{value}}, str))",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "cast": {
+    "signature": "cast(typ, val)",
+    "description": "Tell the type checker to treat a value as a specific type. No conversion occurs.",
+    "returns": "requested type",
+    "parameters": {
+      "typ": "Type expected by the checker.",
+      "val": "Runtime value passed through unchanged."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import cast\nprint(cast(str, \"Ada\"))",
+    "playground": {
+      "template": "from typing import cast\nprint(cast(str, {{value}}))",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "clear_overloads": {
+    "signature": "clear_overloads()",
+    "description": "Clear all registered overload declarations in this interpreter.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Python 3.11 or later. This preview leaves the process-wide overload registry intact.",
+    "example": "from typing import clear_overloads\nprint(getattr(clear_overloads, \"__doc__\"))",
+    "inspection": true
+  },
+  "dataclass_transform": {
+    "signature": "dataclass_transform(*, eq_default=True, order_default=False, kw_only_default=False, frozen_default=False, field_specifiers=(), **kwargs)",
+    "description": "Describe dataclass-like behavior supplied by a custom class, decorator or metaclass.",
+    "returns": "decorator",
+    "parameters": {
+      "eq_default": "Default equality generation setting.",
+      "order_default": "Default ordering generation setting.",
+      "kw_only_default": "Default keyword-only field behavior.",
+      "frozen_default": "Default immutability setting.",
+      "field_specifiers": "Recognized field descriptor classes or functions.",
+      "kwargs": "Additional options for static type checkers."
+    },
+    "note": "Python 3.11 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import dataclass_transform\n@dataclass_transform()\ndef model(cls): return cls\nprint(model.__dataclass_transform__)"
+  },
+  "disjoint_base": {
+    "signature": "disjoint_base(cls)",
+    "description": "Mark a base whose subclasses cannot overlap unrelated disjoint hierarchies.",
+    "returns": "decorated class",
+    "parameters": {
+      "cls": "Class or protocol to decorate."
+    },
+    "note": "Python 3.15 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import disjoint_base\n@disjoint_base\nclass Record: pass\nprint(Record.__name__)"
+  },
+  "evaluate_forward_ref": {
+    "signature": "evaluate_forward_ref(forward_ref, *, owner=None, globals=None, locals=None, type_params=None, format=None)",
+    "description": "Resolve a forward reference and nested references in its result.",
+    "returns": "object",
+    "parameters": {
+      "forward_ref": "ForwardRef to resolve.",
+      "owner": "Object whose annotations contain the reference.",
+      "globals": "Global namespace used to resolve names.",
+      "locals": "Local namespace used to resolve names.",
+      "type_params": "Type parameters in scope for this definition.",
+      "format": "Annotation format to request."
+    },
+    "note": "Python 3.14 or later. Resolving annotations can execute code. Only inspect trusted definitions.",
+    "example": "from typing import evaluate_forward_ref\nfrom typing import ForwardRef\nprint(evaluate_forward_ref(ForwardRef(\"int\")))"
+  },
+  "final": {
+    "signature": "final(f)",
+    "description": "Mark a class or method as closed to subclassing or overriding.",
+    "returns": "decorated object",
+    "parameters": {
+      "f": "Class or method to mark final."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import final\n@final\nclass Label:\n    name = \"Ada\"\nprint(Label.name)",
+    "playground": {
+      "template": "from typing import final\n@final\nclass Label:\n    name = {{value}}\nprint(Label.name)",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "get_args": {
+    "signature": "get_args(tp)",
+    "description": "Return the type arguments or metadata carried by an annotation.",
+    "returns": "tuple",
+    "parameters": {
+      "tp": "Type to inspect or use."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import get_args\nprint(get_args(dict[str, int]))"
+  },
+  "get_origin": {
+    "signature": "get_origin(tp)",
+    "description": "Return the unsubscripted origin of a generic type.",
+    "returns": "type | None",
+    "parameters": {
+      "tp": "Type to inspect or use."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import get_origin\nprint(get_origin(dict[str, int]))"
+  },
+  "get_overloads": {
+    "signature": "get_overloads(func)",
+    "description": "List overload declarations registered for a function.",
+    "returns": "list[Callable]",
+    "parameters": {
+      "func": "Function whose signature or overloads are used."
+    },
+    "note": "Python 3.11 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import get_overloads\nfrom typing import overload\n@overload\ndef echo(x: int) -> int: ...\n@overload\ndef echo(x: str) -> str: ...\ndef echo(x): return x\nprint(len(get_overloads(echo)))"
+  },
+  "get_protocol_members": {
+    "signature": "get_protocol_members(tp, /)",
+    "description": "Collect names required by a protocol.",
+    "returns": "frozenset[str]",
+    "parameters": {
+      "tp": "Type to inspect or use."
+    },
+    "note": "Python 3.13 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import get_protocol_members\nfrom typing import Protocol\nclass Named(Protocol):\n    name: str\nprint(sorted(get_protocol_members(Named)))"
+  },
+  "get_type_hints": {
+    "signature": "get_type_hints(obj, globalns=None, localns=None, include_extras=False, *, format=None)",
+    "description": "Resolve annotations on a class, function or module.",
+    "returns": "dict[str, object]",
+    "parameters": {
+      "obj": "Object whose annotations or runtime type to inspect.",
+      "globalns": "Global namespace for resolving annotations.",
+      "localns": "Local namespace for resolving annotations.",
+      "include_extras": "Preserve metadata and typing qualifiers.",
+      "format": "Annotation format to request."
+    },
+    "note": "Resolving annotations can execute code. Only inspect trusted definitions.",
+    "example": "from typing import get_type_hints\ndef greet(name: str) -> str:\n    return name\nprint(get_type_hints(greet))"
+  },
+  "is_protocol": {
+    "signature": "is_protocol(tp, /)",
+    "description": "Check whether a class defines a protocol.",
+    "returns": "bool",
+    "parameters": {
+      "tp": "Type to inspect or use."
+    },
+    "note": "Python 3.13 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import is_protocol\nfrom typing import Protocol\nclass Named(Protocol):\n    name: str\nprint(is_protocol(Named))"
+  },
+  "is_typeddict": {
+    "signature": "is_typeddict(tp)",
+    "description": "Check whether a class is a TypedDict definition.",
+    "returns": "bool",
+    "parameters": {
+      "tp": "Type to inspect or use."
+    },
+    "note": "Python 3.10 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import is_typeddict\nfrom typing import TypedDict\nclass User(TypedDict):\n    name: str\nprint(is_typeddict(User))"
+  },
+  "no_type_check": {
+    "signature": "no_type_check(arg)",
+    "description": "Ask type checkers to skip the decorated definition.",
+    "returns": "decorated object",
+    "parameters": {
+      "arg": "Input value or annotation to process."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import no_type_check\n@no_type_check\ndef echo(value): return value\nprint(echo(\"Ada\"))",
+    "playground": {
+      "template": "from typing import no_type_check\n@no_type_check\ndef echo(value): return value\nprint(echo({{value}}))",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "overload": {
+    "signature": "overload(func)",
+    "description": "Declare one of several static call signatures before the runtime implementation.",
+    "returns": "decorator",
+    "parameters": {
+      "func": "Function whose signature or overloads are used."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import overload\n@overload\ndef echo(x: int) -> int: ...\n@overload\ndef echo(x: str) -> str: ...\ndef echo(x): return x\nprint(echo(\"Ada\"))",
+    "playground": {
+      "template": "from typing import overload\n@overload\ndef echo(x: int) -> int: ...\n@overload\ndef echo(x: str) -> str: ...\ndef echo(x): return x\nprint(echo({{value}}))",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "override": {
+    "signature": "override(method, /)",
+    "description": "Declare that a method replaces one inherited from a base class.",
+    "returns": "decorated method",
+    "parameters": {
+      "method": "Method that must override a base definition."
+    },
+    "note": "Python 3.12 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import override\nclass Base:\n    def label(self): return \"base\"\nclass Child(Base):\n    @override\n    def label(self): return \"Ada\"\nprint(Child().label())",
+    "playground": {
+      "template": "from typing import override\nclass Base:\n    def label(self): return \"base\"\nclass Child(Base):\n    @override\n    def label(self): return {{value}}\nprint(Child().label())",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "reveal_type": {
+    "signature": "reveal_type(obj, /)",
+    "description": "Show the inferred type to a checker and report the runtime type on standard error.",
+    "returns": "input type",
+    "parameters": {
+      "obj": "Object whose annotations or runtime type to inspect."
+    },
+    "note": "Python 3.11 or later. Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import reveal_type\nprint(reveal_type(\"Ada\"))",
+    "playground": {
+      "template": "from typing import reveal_type\nprint(reveal_type({{value}}))",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "runtime_checkable": {
+    "signature": "runtime_checkable(cls)",
+    "description": "Allow runtime protocol checks based on attribute presence. Signatures are not validated.",
+    "returns": "decorated protocol",
+    "parameters": {
+      "cls": "Class or protocol to decorate."
+    },
+    "note": "Type annotations describe expected values. Python does not enforce them at runtime.",
+    "example": "from typing import runtime_checkable\nfrom typing import Protocol\n@runtime_checkable\nclass Named(Protocol):\n    name: str\nclass User:\n    name = \"Ada\"\nprint(isinstance(User(), Named))",
+    "playground": {
+      "template": "from typing import runtime_checkable\nfrom typing import Protocol\n@runtime_checkable\nclass Named(Protocol):\n    name: str\nclass User:\n    name = {{value}}\nprint(isinstance(User(), Named))",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "type_check_only": {
+    "signature": "type_check_only(obj)",
+    "description": "Declare a stub-only class or function absent from the runtime module.",
+    "returns": "stub declaration",
+    "parameters": {
+      "obj": "Class or function declared only in a stub."
+    },
+    "note": "This decorator has no runtime binding. Use it in stub files.",
+    "example": "from typing import TYPE_CHECKING\nif TYPE_CHECKING:\n    from typing import type_check_only\n    @type_check_only\n    class StubOnly: pass\nprint(TYPE_CHECKING)",
+    "inspection": true
+  }
+}

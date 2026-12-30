@@ -1,0 +1,407 @@
+{
+  "patheffects.AbstractPathEffect": {
+    "signature": "patheffects.AbstractPathEffect(offset=...)",
+    "description": "A base class for path effects.",
+    "returns": "AbstractPathEffect",
+    "note": "Subclasses should override the draw_path method to add effect functionality.",
+    "parameters": {
+      "offset": "The (x, y) offset to apply to the path, measured in points."
+    },
+    "resultType": "matplotlib.patheffects.AbstractPathEffect",
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.AbstractPathEffect)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.AbstractPathEffect.draw_path": {
+    "signature": "patheffects.AbstractPathEffect.draw_path(renderer, gc, tpath, affine, rgbFace=None)",
+    "description": "Derived should override this method. The arguments are the same as matplotlib.backend_bases.RendererBase.draw_path except the first argument is a renderer.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "renderer": "Renderer for the target canvas, for example fig.canvas.get_renderer().",
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.AbstractPathEffect.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.Normal": {
+    "signature": "patheffects.Normal(offset=...)",
+    "description": "The \"identity\" PathEffect.",
+    "returns": "Normal",
+    "note": "The Normal PathEffect's sole purpose is to draw the original artist with no special path effect.",
+    "parameters": {
+      "offset": "The (x, y) offset to apply to the path, measured in points."
+    },
+    "resultType": "matplotlib.patheffects.Normal",
+    "bases": [
+      "matplotlib.patheffects.AbstractPathEffect"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.Normal)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.PathEffectRenderer": {
+    "signature": "patheffects.PathEffectRenderer(path_effects, renderer)",
+    "description": "Implements a Renderer which contains another renderer.",
+    "returns": "PathEffectRenderer",
+    "note": "This proxy then intercepts draw calls, calling the appropriate AbstractPathEffect draw method.",
+    "parameters": {
+      "path_effects": "The path effects which this renderer represents.",
+      "renderer": "matplotlib.backend_bases.RendererBase subclass"
+    },
+    "resultType": "matplotlib.patheffects.PathEffectRenderer",
+    "bases": [
+      "matplotlib.backend_bases.RendererBase"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.PathEffectRenderer)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.PathEffectRenderer.close_group": {
+    "signature": "patheffects.PathEffectRenderer.close_group(s)",
+    "description": "Close a grouping element with label s.",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects PathEffectRenderer.close_group without running it. Import matplotlib.patheffects to use this API.",
+    "parameters": {
+      "s": "Text or value supplied to this operation."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.PathEffectRenderer.close_group)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.PathEffectRenderer.copy_with_path_effect": {
+    "signature": "patheffects.PathEffectRenderer.copy_with_path_effect(path_effects)",
+    "description": "Copy with path effect for PathEffectRenderer.",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects PathEffectRenderer.copy_with_path_effect without running it. Import matplotlib.patheffects to use this API.",
+    "parameters": {
+      "path_effects": "Path effects supplied to copy_with_path_effect."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.PathEffectRenderer.copy_with_path_effect)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.PathEffectRenderer.draw_markers": {
+    "signature": "patheffects.PathEffectRenderer.draw_markers(gc, marker_path, marker_trans, path, *args, **kwargs)",
+    "description": "Draw a marker at each of path's vertices (excluding control points).",
+    "returns": "None",
+    "note": "The base (fallback) implementation makes multiple calls to draw_path. Backends may want to override this method in order to draw the marker only once and reuse it multiple times.",
+    "parameters": {
+      "gc": "The graphics context.",
+      "marker_path": "The path for the marker.",
+      "marker_trans": "An affine transform applied to the marker.",
+      "path": "The locations to draw the markers.",
+      "args": "Positional values for the selected call form.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation.",
+      "trans": "An affine transform applied to the path.",
+      "rgbFace": "color, optional"
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.PathEffectRenderer.draw_markers)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.PathEffectRenderer.draw_path": {
+    "signature": "patheffects.PathEffectRenderer.draw_path(gc, tpath, affine, rgbFace=None)",
+    "description": "Draw a path.Path instance using the given affine transform.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.PathEffectRenderer.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.PathEffectRenderer.draw_path_collection": {
+    "signature": "patheffects.PathEffectRenderer.draw_path_collection(gc, master_transform, paths, *args, **kwargs)",
+    "description": "Draw a collection of paths.",
+    "returns": "None",
+    "note": "Each path is first transformed by the corresponding entry in all_transforms (a list of (3, 3) matrices) and then by master_transform.",
+    "parameters": {
+      "gc": "Gc supplied to draw_path_collection.",
+      "master_transform": "Master transform supplied to draw_path_collection.",
+      "paths": "Paths supplied to draw_path_collection.",
+      "args": "Positional values for the selected call form.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.PathEffectRenderer.draw_path_collection)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.PathEffectRenderer.open_group": {
+    "signature": "patheffects.PathEffectRenderer.open_group(s, gid=None)",
+    "description": "Open a grouping element with label s and gid (if set) as id.",
+    "returns": "Implementation-dependent",
+    "note": "The example inspects PathEffectRenderer.open_group without running it. Import matplotlib.patheffects to use this API.",
+    "parameters": {
+      "s": "Text or value supplied to this operation.",
+      "gid": "Gid supplied to open_group."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.PathEffectRenderer.open_group)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.PathPatchEffect": {
+    "signature": "patheffects.PathPatchEffect(offset=..., **kwargs)",
+    "description": "Draws a PathPatch instance whose Path comes from the original PathEffect artist.",
+    "returns": "PathPatchEffect",
+    "note": "The example inspects PathPatchEffect without running it. Import matplotlib.patheffects to use this API.",
+    "parameters": {
+      "offset": "The (x, y) offset to apply to the path, in points.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.patheffects.PathPatchEffect",
+    "bases": [
+      "matplotlib.patheffects.AbstractPathEffect"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.PathPatchEffect)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.PathPatchEffect.draw_path": {
+    "signature": "patheffects.PathPatchEffect.draw_path(renderer, gc, tpath, affine, rgbFace)",
+    "description": "Derived should override this method. The arguments are the same as matplotlib.backend_bases.RendererBase.draw_path except the first argument is a renderer.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "renderer": "Renderer for the target canvas, for example fig.canvas.get_renderer().",
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.PathPatchEffect.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.SimpleLineShadow": {
+    "signature": "patheffects.SimpleLineShadow(offset=..., shadow_color='k', alpha=0.3, rho=0.3, **kwargs)",
+    "description": "A simple shadow via a line.",
+    "returns": "SimpleLineShadow",
+    "note": "The example inspects SimpleLineShadow without running it. Import matplotlib.patheffects to use this API.",
+    "parameters": {
+      "offset": "The (x, y) offset to apply to the path, in points.",
+      "shadow_color": "The shadow color. A value of None takes the original artist's color with a scale factor of rho.",
+      "alpha": "The alpha transparency of the created shadow patch.",
+      "rho": "A scale factor to apply to the rgbFace color if shadow_color is None.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.patheffects.SimpleLineShadow",
+    "bases": [
+      "matplotlib.patheffects.AbstractPathEffect"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.SimpleLineShadow)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.SimpleLineShadow.draw_path": {
+    "signature": "patheffects.SimpleLineShadow.draw_path(renderer, gc, tpath, affine, rgbFace)",
+    "description": "Overrides the standard draw_path to add the shadow offset and necessary color changes for the shadow.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "renderer": "Renderer for the target canvas, for example fig.canvas.get_renderer().",
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.SimpleLineShadow.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.SimplePatchShadow": {
+    "signature": "patheffects.SimplePatchShadow(offset=..., shadow_rgbFace=None, alpha=None, rho=0.3, **kwargs)",
+    "description": "A simple shadow via a filled patch.",
+    "returns": "SimplePatchShadow",
+    "note": "The example inspects SimplePatchShadow without running it. Import matplotlib.patheffects to use this API.",
+    "parameters": {
+      "offset": "The (x, y) offset of the shadow in points.",
+      "shadow_rgbFace": "The shadow color.",
+      "alpha": "The alpha transparency of the created shadow patch.",
+      "rho": "A scale factor to apply to the rgbFace color if shadow_rgbFace is not specified.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.patheffects.SimplePatchShadow",
+    "bases": [
+      "matplotlib.patheffects.AbstractPathEffect"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.SimplePatchShadow)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.SimplePatchShadow.draw_path": {
+    "signature": "patheffects.SimplePatchShadow.draw_path(renderer, gc, tpath, affine, rgbFace)",
+    "description": "Overrides the standard draw_path to add the shadow offset and necessary color changes for the shadow.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "renderer": "Renderer for the target canvas, for example fig.canvas.get_renderer().",
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.SimplePatchShadow.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.Stroke": {
+    "signature": "patheffects.Stroke(offset=..., **kwargs)",
+    "description": "A line based PathEffect which re-draws a stroke.",
+    "returns": "Stroke",
+    "note": "The path will be stroked with its gc updated with the given keyword arguments, i.e., the keyword arguments should be valid gc parameter values.",
+    "parameters": {
+      "offset": "Offset supplied to Stroke.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.patheffects.Stroke",
+    "bases": [
+      "matplotlib.patheffects.AbstractPathEffect"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.Stroke)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.Stroke.draw_path": {
+    "signature": "patheffects.Stroke.draw_path(renderer, gc, tpath, affine, rgbFace)",
+    "description": "Draw the path with updated gc.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "renderer": "Renderer for the target canvas, for example fig.canvas.get_renderer().",
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.Stroke.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.TickedStroke": {
+    "signature": "patheffects.TickedStroke(offset=..., spacing=10.0, angle=45.0, length=np.float64(1.4142135623730951), **kwargs)",
+    "description": "A line-based PathEffect which draws a path with a ticked style.",
+    "returns": "TickedStroke",
+    "note": "This line style is frequently used to represent constraints in optimization.",
+    "parameters": {
+      "offset": "The (x, y) offset to apply to the path, in points.",
+      "spacing": "The spacing between ticks in points.",
+      "angle": "The angle between the path and the tick in degrees.",
+      "length": "The length of the tick relative to spacing. Recommended length = 1.414 (sqrt(2)) when angle=45, length=1.0 when angle=90 and length=2.0 when angle=60.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.patheffects.TickedStroke",
+    "bases": [
+      "matplotlib.patheffects.AbstractPathEffect"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.TickedStroke)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.TickedStroke.draw_path": {
+    "signature": "patheffects.TickedStroke.draw_path(renderer, gc, tpath, affine, rgbFace)",
+    "description": "Draw the path with updated gc.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "renderer": "Renderer for the target canvas, for example fig.canvas.get_renderer().",
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.TickedStroke.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.withSimplePatchShadow": {
+    "signature": "patheffects.withSimplePatchShadow(offset=..., shadow_rgbFace=None, alpha=None, rho=0.3, **kwargs)",
+    "description": "A shortcut PathEffect for applying SimplePatchShadow and then drawing the original Artist.",
+    "returns": "withSimplePatchShadow",
+    "note": "The example inspects withSimplePatchShadow without running it. Import matplotlib.patheffects to use this API.",
+    "parameters": {
+      "offset": "The (x, y) offset of the shadow in points.",
+      "shadow_rgbFace": "The shadow color.",
+      "alpha": "The alpha transparency of the created shadow patch.",
+      "rho": "A scale factor to apply to the rgbFace color if shadow_rgbFace is not specified.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.patheffects.withSimplePatchShadow",
+    "bases": [
+      "matplotlib.patheffects.SimplePatchShadow",
+      "matplotlib.patheffects.AbstractPathEffect"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.withSimplePatchShadow)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.withSimplePatchShadow.draw_path": {
+    "signature": "patheffects.withSimplePatchShadow.draw_path(renderer, gc, tpath, affine, rgbFace)",
+    "description": "Overrides the standard draw_path to add the shadow offset and necessary color changes for the shadow.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "renderer": "Renderer for the target canvas, for example fig.canvas.get_renderer().",
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.withSimplePatchShadow.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.withStroke": {
+    "signature": "patheffects.withStroke(offset=..., **kwargs)",
+    "description": "A shortcut PathEffect for applying Stroke and then drawing the original Artist.",
+    "returns": "withStroke",
+    "note": "The example inspects withStroke without running it. Import matplotlib.patheffects to use this API.",
+    "parameters": {
+      "offset": "Offset supplied to withStroke.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.patheffects.withStroke",
+    "bases": [
+      "matplotlib.patheffects.Stroke",
+      "matplotlib.patheffects.AbstractPathEffect"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.withStroke)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.withStroke.draw_path": {
+    "signature": "patheffects.withStroke.draw_path(renderer, gc, tpath, affine, rgbFace)",
+    "description": "Draw the path with updated gc.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "renderer": "Renderer for the target canvas, for example fig.canvas.get_renderer().",
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.withStroke.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.withTickedStroke": {
+    "signature": "patheffects.withTickedStroke(offset=..., spacing=10.0, angle=45.0, length=np.float64(1.4142135623730951), **kwargs)",
+    "description": "A shortcut PathEffect for applying TickedStroke and then drawing the original Artist.",
+    "returns": "withTickedStroke",
+    "note": "The example inspects withTickedStroke without running it. Import matplotlib.patheffects to use this API.",
+    "parameters": {
+      "offset": "The (x, y) offset to apply to the path, in points.",
+      "spacing": "The spacing between ticks in points.",
+      "angle": "The angle between the path and the tick in degrees.",
+      "length": "The length of the tick relative to spacing. Recommended length = 1.414 (sqrt(2)) when angle=45, length=1.0 when angle=90 and length=2.0 when angle=60.",
+      "kwargs": "Additional keyword options accepted by the underlying artist or implementation."
+    },
+    "resultType": "matplotlib.patheffects.withTickedStroke",
+    "bases": [
+      "matplotlib.patheffects.TickedStroke",
+      "matplotlib.patheffects.AbstractPathEffect"
+    ],
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.withTickedStroke)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  },
+  "patheffects.withTickedStroke.draw_path": {
+    "signature": "patheffects.withTickedStroke.draw_path(renderer, gc, tpath, affine, rgbFace)",
+    "description": "Draw the path with updated gc.",
+    "returns": "None",
+    "note": "A renderer is tied to its canvas. Draw after layout changes to obtain up-to-date positions.",
+    "parameters": {
+      "renderer": "Renderer for the target canvas, for example fig.canvas.get_renderer().",
+      "gc": "Gc supplied to draw_path.",
+      "tpath": "Tpath supplied to draw_path.",
+      "affine": "Affine supplied to draw_path.",
+      "rgbFace": "Rgbface supplied to draw_path."
+    },
+    "example": "import inspect\ntry:\n    import matplotlib.patheffects\n    target = inspect.getdoc(matplotlib.patheffects.withTickedStroke.draw_path)\n    print((target or \"No runtime documentation\")[:1200])\nexcept (ImportError, AttributeError, RuntimeError) as error:\n    print(\"Unavailable in this environment\", error)",
+    "inspection": true
+  }
+}

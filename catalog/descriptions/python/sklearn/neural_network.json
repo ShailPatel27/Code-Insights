@@ -1,0 +1,3607 @@
+{
+  "neural_network.BernoulliRBM": {
+    "signature": "neural_network.BernoulliRBM(n_components=256, *, learning_rate=0.1, batch_size=10, n_iter=10, verbose=0, random_state=None)",
+    "description": "Bernoulli Restricted Boltzmann Machine (RBM).",
+    "returns": "BernoulliRBM instance",
+    "parameters": {
+      "n_components": "Number of binary hidden units.",
+      "learning_rate": "The learning rate for weight updates. It is *highly* recommended to tune this hyper-parameter. Reasonable values are in the 10**[0., -3.] range.",
+      "batch_size": "Number of examples per minibatch.",
+      "n_iter": "Number of iterations/sweeps over the training dataset to perform during training.",
+      "verbose": "The verbosity level. The default, zero, means silent mode. Range of values is [0, inf].",
+      "random_state": "Determines random number generation for:"
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.neural_network.BernoulliRBM",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nprint(model)"
+  },
+  "neural_network.BernoulliRBM.components_": {
+    "signature": "neural_network.BernoulliRBM.components_",
+    "description": "Weight matrix, where n_features is the number of visible units and n_components is the number of hidden units.",
+    "returns": "array-like of shape (n_components, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.components_)",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.components_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.feature_names_in_": {
+    "signature": "neural_network.BernoulliRBM.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.neural_network import BernoulliRBM\nimport inspect\n\ndef read_after_fit(model: BernoulliRBM):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(BernoulliRBM).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "neural_network.BernoulliRBM.fit": {
+    "signature": "neural_network.BernoulliRBM.fit(X, y=None)",
+    "description": "Fit the model to the data X.",
+    "returns": "BernoulliRBM instance",
+    "parameters": {
+      "X": "Training data.",
+      "y": "Target values (None for unsupervised transformations)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.neural_network.BernoulliRBM",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.fit_transform": {
+    "signature": "neural_network.BernoulliRBM.fit_transform(X, y=None, **fit_params)",
+    "description": "Fit to data, then transform it.",
+    "returns": "X_new : ndarray array of shape (n_samples, n_features_new)",
+    "parameters": {
+      "X": "Input samples.",
+      "y": "Target values (None for unsupervised transformations).",
+      "fit_params": "Additional fit parameters. Pass only if the estimator accepts additional params in its fit method."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit_transform(X, y))",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit_transform(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.get_feature_names_out": {
+    "signature": "neural_network.BernoulliRBM.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Only used to validate feature names with the names seen in fit."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.get_metadata_routing": {
+    "signature": "neural_network.BernoulliRBM.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nprint(model.get_metadata_routing())"
+  },
+  "neural_network.BernoulliRBM.get_params": {
+    "signature": "neural_network.BernoulliRBM.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nprint(model.get_params(deep=False))"
+  },
+  "neural_network.BernoulliRBM.gibbs": {
+    "signature": "neural_network.BernoulliRBM.gibbs(v)",
+    "description": "Perform one Gibbs sampling step.",
+    "returns": "v_new : ndarray of shape (n_samples, n_features)",
+    "parameters": {
+      "v": "Values of the visible layer to start from."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.neural_network import BernoulliRBM\nimport inspect\nprint(inspect.getdoc(BernoulliRBM.gibbs) or BernoulliRBM.gibbs)"
+  },
+  "neural_network.BernoulliRBM.h_samples_": {
+    "signature": "neural_network.BernoulliRBM.h_samples_",
+    "description": "Hidden Activation sampled from the model distribution, where batch_size is the number of examples per minibatch and n_components is the number of hidden units.",
+    "returns": "array-like of shape (batch_size, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.h_samples_)",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.h_samples_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.intercept_hidden_": {
+    "signature": "neural_network.BernoulliRBM.intercept_hidden_",
+    "description": "Biases of the hidden units.",
+    "returns": "array-like of shape (n_components,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.intercept_hidden_)",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.intercept_hidden_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.intercept_visible_": {
+    "signature": "neural_network.BernoulliRBM.intercept_visible_",
+    "description": "Biases of the visible units.",
+    "returns": "array-like of shape (n_features,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.intercept_visible_)",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.intercept_visible_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.n_features_in_": {
+    "signature": "neural_network.BernoulliRBM.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.partial_fit": {
+    "signature": "neural_network.BernoulliRBM.partial_fit(X, y=None)",
+    "description": "Fit the model to the partial segment of the data X.",
+    "returns": "BernoulliRBM instance",
+    "parameters": {
+      "X": "Training data.",
+      "y": "Target values (None for unsupervised transformations)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.neural_network.BernoulliRBM",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.partial_fit(X, y))",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nprint(model.partial_fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.score_samples": {
+    "signature": "neural_network.BernoulliRBM.score_samples(X)",
+    "description": "Compute the pseudo-likelihood of X.",
+    "returns": "pseudo_likelihood : ndarray of shape (n_samples,)",
+    "parameters": {
+      "X": "Values of the visible layer. Must be all-boolean (not checked)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score_samples(X))",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score_samples(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.BernoulliRBM.set_output": {
+    "signature": "neural_network.BernoulliRBM.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "BernoulliRBM instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.neural_network.BernoulliRBM",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nprint(model.set_output(transform=\"default\"))"
+  },
+  "neural_network.BernoulliRBM.set_params": {
+    "signature": "neural_network.BernoulliRBM.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "BernoulliRBM instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.neural_network.BernoulliRBM",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nprint(model.set_params())"
+  },
+  "neural_network.BernoulliRBM.transform": {
+    "signature": "neural_network.BernoulliRBM.transform(X)",
+    "description": "Compute the hidden layer activation probabilities, P(h=1|v=X).",
+    "returns": "h : ndarray of shape (n_samples, n_components)",
+    "parameters": {
+      "X": "The data to be transformed."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.neural_network import BernoulliRBM\nmodel = BernoulliRBM(n_components=1, random_state=42)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier": {
+    "signature": "neural_network.MLPClassifier(hidden_layer_sizes=(100,), activation='relu', *, solver='adam', alpha=0.0001, batch_size='auto', learning_rate='constant', learning_rate_init=0.001, power_t=0.5, max_iter=200, shuffle=True, random_state=None, tol=0.0001, verbose=False, warm_start=False, momentum=0.9, nesterovs_momentum=True, early_stopping=False, validation_fraction=0.1, beta_1=0.9, beta_2=0.999, epsilon=1e-08, n_iter_no_change=10, max_fun=15000)",
+    "description": "Multi-layer Perceptron classifier.",
+    "returns": "MLPClassifier instance",
+    "parameters": {
+      "hidden_layer_sizes": "The ith element represents the number of neurons in the ith hidden layer.",
+      "activation": "Activation function for the hidden layer.",
+      "solver": "The solver for weight optimization.",
+      "alpha": "Strength of the L2 regularization term. The L2 regularization term is divided by the sample size when added to the loss.",
+      "batch_size": "Size of minibatches for stochastic optimizers. If the solver is 'lbfgs', the classifier will not use minibatch. When set to \"auto\", batch_size=min(200, n_samples).",
+      "learning_rate": "Learning rate schedule for weight updates.",
+      "learning_rate_init": "The initial learning rate used. It controls the step-size in updating the weights. Only used when solver='sgd' or 'adam'.",
+      "power_t": "The exponent for inverse scaling learning rate. It is used in updating effective learning rate when the learning_rate is set to 'invscaling'. Only used when solver='sgd'.",
+      "max_iter": "Maximum number of iterations.",
+      "shuffle": "Whether to shuffle samples in each iteration. Only used when solver='sgd' or 'adam'.",
+      "random_state": "Determines random number generation for weights and bias initialization, train-test split if early stopping is used, and batch sampling when solver='sgd' or 'adam'.",
+      "tol": "Tolerance for the optimization.",
+      "verbose": "Whether to print progress messages to stdout.",
+      "warm_start": "When set to True, reuse the solution of the previous call to fit as initialization, otherwise, just erase the previous solution. See the Glossary <warm_start>.",
+      "momentum": "Momentum for gradient descent update. Should be between 0 and 1. Only used when solver='sgd'.",
+      "nesterovs_momentum": "Whether to use Nesterov's momentum. Only used when solver='sgd' and momentum > 0.",
+      "early_stopping": "Whether to use early stopping to terminate training when validation score is not improving.",
+      "validation_fraction": "The proportion of training data to set aside as validation set for early stopping. Must be between 0 and 1. Only used if early_stopping is True.",
+      "beta_1": "Exponential decay rate for estimates of first moment vector in adam, should be in [0, 1). Only used when solver='adam'.",
+      "beta_2": "Exponential decay rate for estimates of second moment vector in adam, should be in [0, 1). Only used when solver='adam'.",
+      "epsilon": "Value for numerical stability in adam. Only used when solver='adam'.",
+      "n_iter_no_change": "Maximum number of epochs to not meet tol improvement. Only effective when solver='sgd' or 'adam'.",
+      "max_fun": "Only used when solver='lbfgs'."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.neural_network.MLPClassifier",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nprint(model)"
+  },
+  "neural_network.MLPClassifier.best_loss_": {
+    "signature": "neural_network.MLPClassifier.best_loss_",
+    "description": "The minimum loss reached by the solver throughout fitting. If early_stopping=True, this attribute is set to None. Refer to the best_validation_score_ fitted attribute instead.",
+    "returns": "float or None",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.best_loss_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.best_loss_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.best_validation_score_": {
+    "signature": "neural_network.MLPClassifier.best_validation_score_",
+    "description": "The best validation score (i.e. accuracy score) that triggered the early stopping. Only available if early_stopping=True, otherwise the attribute is set to None.",
+    "returns": "float or None",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.best_validation_score_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.best_validation_score_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.classes_": {
+    "signature": "neural_network.MLPClassifier.classes_",
+    "description": "Class labels for each output.",
+    "returns": "ndarray or list of ndarray of shape (n_classes,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.classes_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.classes_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.coefs_": {
+    "signature": "neural_network.MLPClassifier.coefs_",
+    "description": "The ith element in the list represents the weight matrix corresponding to layer i.",
+    "returns": "list of shape (n_layers - 1,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.coefs_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.coefs_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.feature_names_in_": {
+    "signature": "neural_network.MLPClassifier.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nimport inspect\n\ndef read_after_fit(model: MLPClassifier):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(MLPClassifier).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "neural_network.MLPClassifier.fit": {
+    "signature": "neural_network.MLPClassifier.fit(X, y, sample_weight=None)",
+    "description": "Fit the model to data matrix X and target(s) y.",
+    "returns": "MLPClassifier instance",
+    "parameters": {
+      "X": "The input data.",
+      "y": "The target values (class labels in classification, real numbers in regression).",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.neural_network.MLPClassifier",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.get_metadata_routing": {
+    "signature": "neural_network.MLPClassifier.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nprint(model.get_metadata_routing())"
+  },
+  "neural_network.MLPClassifier.get_params": {
+    "signature": "neural_network.MLPClassifier.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nprint(model.get_params(deep=False))"
+  },
+  "neural_network.MLPClassifier.intercepts_": {
+    "signature": "neural_network.MLPClassifier.intercepts_",
+    "description": "The ith element in the list represents the bias vector corresponding to layer i + 1.",
+    "returns": "list of shape (n_layers - 1,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.intercepts_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.intercepts_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.loss_": {
+    "signature": "neural_network.MLPClassifier.loss_",
+    "description": "The current loss computed with the loss function.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.loss_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.loss_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.loss_curve_": {
+    "signature": "neural_network.MLPClassifier.loss_curve_",
+    "description": "The ith element in the list represents the loss at the ith iteration.",
+    "returns": "list of shape (n_iter_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.loss_curve_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.loss_curve_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.n_features_in_": {
+    "signature": "neural_network.MLPClassifier.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.n_iter_": {
+    "signature": "neural_network.MLPClassifier.n_iter_",
+    "description": "The number of iterations the solver has run.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_iter_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_iter_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.n_layers_": {
+    "signature": "neural_network.MLPClassifier.n_layers_",
+    "description": "Number of layers.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_layers_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_layers_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.n_outputs_": {
+    "signature": "neural_network.MLPClassifier.n_outputs_",
+    "description": "Number of outputs.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_outputs_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_outputs_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.out_activation_": {
+    "signature": "neural_network.MLPClassifier.out_activation_",
+    "description": "Name of the output activation function.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.out_activation_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.out_activation_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.partial_fit": {
+    "signature": "neural_network.MLPClassifier.partial_fit(X, y, sample_weight=None, classes=None)",
+    "description": "Update the model with a single iteration over the given data.",
+    "returns": "MLPClassifier instance",
+    "parameters": {
+      "X": "The input data.",
+      "y": "The target values.",
+      "sample_weight": "Sample weights.",
+      "classes": "Classes across all calls to partial_fit."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.neural_network.MLPClassifier",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.partial_fit(X, y, classes=[0, 1]))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nprint(model.partial_fit(X, y, classes=[0, 1]))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.predict": {
+    "signature": "neural_network.MLPClassifier.predict(X)",
+    "description": "Predict using the multi-layer perceptron classifier.",
+    "returns": "y : ndarray, shape (n_samples,) or (n_samples, n_classes)",
+    "parameters": {
+      "X": "The input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.predict_log_proba": {
+    "signature": "neural_network.MLPClassifier.predict_log_proba(X)",
+    "description": "Return the log of probability estimates.",
+    "returns": "log_y_prob : ndarray of shape (n_samples, n_classes)",
+    "parameters": {
+      "X": "The input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict_log_proba(X))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict_log_proba(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.predict_proba": {
+    "signature": "neural_network.MLPClassifier.predict_proba(X)",
+    "description": "Probability estimates.",
+    "returns": "y_prob : ndarray of shape (n_samples, n_classes)",
+    "parameters": {
+      "X": "The input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict_proba(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.score": {
+    "signature": "neural_network.MLPClassifier.score(X, y, sample_weight=None)",
+    "description": "Return accuracy <accuracy_score> on provided data and labels.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True labels for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.set_fit_request": {
+    "signature": "neural_network.MLPClassifier.set_fit_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the fit method.",
+    "returns": "MLPClassifier instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in fit."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.neural_network.MLPClassifier",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_fit_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "neural_network.MLPClassifier.set_params": {
+    "signature": "neural_network.MLPClassifier.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "MLPClassifier instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.neural_network.MLPClassifier",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nprint(model.set_params())"
+  },
+  "neural_network.MLPClassifier.set_partial_fit_request": {
+    "signature": "neural_network.MLPClassifier.set_partial_fit_request(*, classes='$UNCHANGED$', sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the partial_fit method.",
+    "returns": "MLPClassifier instance",
+    "parameters": {
+      "classes": "Metadata routing for classes parameter in partial_fit.",
+      "sample_weight": "Metadata routing for sample_weight parameter in partial_fit."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.neural_network.MLPClassifier",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_partial_fit_request(classes=True)\n    print(model.get_metadata_routing())"
+  },
+  "neural_network.MLPClassifier.set_score_request": {
+    "signature": "neural_network.MLPClassifier.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "MLPClassifier instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.neural_network.MLPClassifier",
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "neural_network.MLPClassifier.t_": {
+    "signature": "neural_network.MLPClassifier.t_",
+    "description": "The number of training samples seen by the solver during fitting.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.t_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.t_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPClassifier.validation_scores_": {
+    "signature": "neural_network.MLPClassifier.validation_scores_",
+    "description": "The score at each iteration on a held-out validation set. The score reported is the accuracy score. Only available if early_stopping=True, otherwise the attribute is set to None.",
+    "returns": "list of shape (n_iter_,) or None",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.validation_scores_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPClassifier\nmodel = MLPClassifier(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.validation_scores_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor": {
+    "signature": "neural_network.MLPRegressor(loss='squared_error', hidden_layer_sizes=(100,), activation='relu', *, solver='adam', alpha=0.0001, batch_size='auto', learning_rate='constant', learning_rate_init=0.001, power_t=0.5, max_iter=200, shuffle=True, random_state=None, tol=0.0001, verbose=False, warm_start=False, momentum=0.9, nesterovs_momentum=True, early_stopping=False, validation_fraction=0.1, beta_1=0.9, beta_2=0.999, epsilon=1e-08, n_iter_no_change=10, max_fun=15000)",
+    "description": "Multi-layer Perceptron regressor.",
+    "returns": "MLPRegressor instance",
+    "parameters": {
+      "loss": "The loss function to use when training the weights.",
+      "hidden_layer_sizes": "The ith element represents the number of neurons in the ith hidden layer.",
+      "activation": "Activation function for the hidden layer.",
+      "solver": "The solver for weight optimization.",
+      "alpha": "Strength of the L2 regularization term. The L2 regularization term is divided by the sample size when added to the loss.",
+      "batch_size": "Size of minibatches for stochastic optimizers. If the solver is 'lbfgs', the regressor will not use minibatch. When set to \"auto\", batch_size=min(200, n_samples).",
+      "learning_rate": "Learning rate schedule for weight updates.",
+      "learning_rate_init": "The initial learning rate used. It controls the step-size in updating the weights. Only used when solver='sgd' or 'adam'.",
+      "power_t": "The exponent for inverse scaling learning rate. It is used in updating effective learning rate when the learning_rate is set to 'invscaling'. Only used when solver='sgd'.",
+      "max_iter": "Maximum number of iterations.",
+      "shuffle": "Whether to shuffle samples in each iteration. Only used when solver='sgd' or 'adam'.",
+      "random_state": "Determines random number generation for weights and bias initialization, train-test split if early stopping is used, and batch sampling when solver='sgd' or 'adam'.",
+      "tol": "Tolerance for the optimization.",
+      "verbose": "Whether to print progress messages to stdout.",
+      "warm_start": "When set to True, reuse the solution of the previous call to fit as initialization, otherwise, just erase the previous solution. See the Glossary <warm_start>.",
+      "momentum": "Momentum for gradient descent update. Should be between 0 and 1. Only used when solver='sgd'.",
+      "nesterovs_momentum": "Whether to use Nesterov's momentum. Only used when solver='sgd' and momentum > 0.",
+      "early_stopping": "Whether to use early stopping to terminate training when validation score is not improving.",
+      "validation_fraction": "The proportion of training data to set aside as validation set for early stopping. Must be between 0 and 1. Only used if early_stopping is True.",
+      "beta_1": "Exponential decay rate for estimates of first moment vector in adam, should be in [0, 1). Only used when solver='adam'.",
+      "beta_2": "Exponential decay rate for estimates of second moment vector in adam, should be in [0, 1). Only used when solver='adam'.",
+      "epsilon": "Value for numerical stability in adam. Only used when solver='adam'.",
+      "n_iter_no_change": "Maximum number of epochs to not meet tol improvement. Only effective when solver='sgd' or 'adam'.",
+      "max_fun": "Only used when solver='lbfgs'."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.neural_network.MLPRegressor",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nprint(model)"
+  },
+  "neural_network.MLPRegressor.best_loss_": {
+    "signature": "neural_network.MLPRegressor.best_loss_",
+    "description": "The minimum loss reached by the solver throughout fitting.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.best_loss_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.best_loss_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.best_validation_score_": {
+    "signature": "neural_network.MLPRegressor.best_validation_score_",
+    "description": "The best validation score (i.e. R2 score) that triggered the early stopping. Only available if early_stopping=True, otherwise the attribute is set to None. Only accessible when solver='sgd' or 'adam'.",
+    "returns": "float or None",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.best_validation_score_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.best_validation_score_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.coefs_": {
+    "signature": "neural_network.MLPRegressor.coefs_",
+    "description": "The ith element in the list represents the weight matrix corresponding to layer i.",
+    "returns": "list of shape (n_layers - 1,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.coefs_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.coefs_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.feature_names_in_": {
+    "signature": "neural_network.MLPRegressor.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nimport inspect\n\ndef read_after_fit(model: MLPRegressor):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(MLPRegressor).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "neural_network.MLPRegressor.fit": {
+    "signature": "neural_network.MLPRegressor.fit(X, y, sample_weight=None)",
+    "description": "Fit the model to data matrix X and target(s) y.",
+    "returns": "MLPRegressor instance",
+    "parameters": {
+      "X": "The input data.",
+      "y": "The target values (class labels in classification, real numbers in regression).",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.neural_network.MLPRegressor",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.get_metadata_routing": {
+    "signature": "neural_network.MLPRegressor.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nprint(model.get_metadata_routing())"
+  },
+  "neural_network.MLPRegressor.get_params": {
+    "signature": "neural_network.MLPRegressor.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nprint(model.get_params(deep=False))"
+  },
+  "neural_network.MLPRegressor.intercepts_": {
+    "signature": "neural_network.MLPRegressor.intercepts_",
+    "description": "The ith element in the list represents the bias vector corresponding to layer i + 1.",
+    "returns": "list of shape (n_layers - 1,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.intercepts_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.intercepts_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.loss_": {
+    "signature": "neural_network.MLPRegressor.loss_",
+    "description": "The current loss computed with the loss function.",
+    "returns": "float",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.loss_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.loss_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.loss_curve_": {
+    "signature": "neural_network.MLPRegressor.loss_curve_",
+    "description": "Loss value evaluated at the end of each training step. The ith element in the list represents the loss at the ith iteration. Only accessible when solver='sgd' or 'adam'.",
+    "returns": "list of shape (n_iter_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.loss_curve_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.loss_curve_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.n_features_in_": {
+    "signature": "neural_network.MLPRegressor.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.n_iter_": {
+    "signature": "neural_network.MLPRegressor.n_iter_",
+    "description": "The number of iterations the solver has run.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_iter_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_iter_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.n_layers_": {
+    "signature": "neural_network.MLPRegressor.n_layers_",
+    "description": "Number of layers.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_layers_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_layers_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.n_outputs_": {
+    "signature": "neural_network.MLPRegressor.n_outputs_",
+    "description": "Number of outputs.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.n_outputs_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.n_outputs_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.out_activation_": {
+    "signature": "neural_network.MLPRegressor.out_activation_",
+    "description": "Name of the output activation function.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.out_activation_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.out_activation_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.partial_fit": {
+    "signature": "neural_network.MLPRegressor.partial_fit(X, y, sample_weight=None)",
+    "description": "Update the model with a single iteration over the given data.",
+    "returns": "MLPRegressor instance",
+    "parameters": {
+      "X": "The input data.",
+      "y": "The target values.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.neural_network.MLPRegressor",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.partial_fit(X, y))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nprint(model.partial_fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.predict": {
+    "signature": "neural_network.MLPRegressor.predict(X)",
+    "description": "Predict using the multi-layer perceptron model.",
+    "returns": "y : ndarray of shape (n_samples, n_outputs)",
+    "parameters": {
+      "X": "The input data."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.score": {
+    "signature": "neural_network.MLPRegressor.score(X, y, sample_weight=None)",
+    "description": "Return coefficient of determination <r2_score> on test data.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True values for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.set_fit_request": {
+    "signature": "neural_network.MLPRegressor.set_fit_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the fit method.",
+    "returns": "MLPRegressor instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in fit."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.neural_network.MLPRegressor",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_fit_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "neural_network.MLPRegressor.set_params": {
+    "signature": "neural_network.MLPRegressor.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "MLPRegressor instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.neural_network.MLPRegressor",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nprint(model.set_params())"
+  },
+  "neural_network.MLPRegressor.set_partial_fit_request": {
+    "signature": "neural_network.MLPRegressor.set_partial_fit_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the partial_fit method.",
+    "returns": "MLPRegressor instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in partial_fit."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.neural_network.MLPRegressor",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_partial_fit_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "neural_network.MLPRegressor.set_score_request": {
+    "signature": "neural_network.MLPRegressor.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "MLPRegressor instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.neural_network.MLPRegressor",
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "neural_network.MLPRegressor.t_": {
+    "signature": "neural_network.MLPRegressor.t_",
+    "description": "The number of training samples seen by the solver during fitting. Mathematically equals n_iters * X.shape[0], it means time_step and it is used by optimizer's learning rate scheduler.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.t_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.t_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "neural_network.MLPRegressor.validation_scores_": {
+    "signature": "neural_network.MLPRegressor.validation_scores_",
+    "description": "The score at each iteration on a held-out validation set.",
+    "returns": "list of shape (n_iter_,) or None",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.validation_scores_)",
+    "playground": {
+      "template": "from sklearn.neural_network import MLPRegressor\nmodel = MLPRegressor(random_state=42, hidden_layer_sizes=(4,), max_iter=20)\nX = {{samples}}\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.validation_scores_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "ALIKED_create": {
+    "signature": "ALIKED_create(modelPath, params=...)",
+    "description": "Creates ALIKED from a model file path.",
+    "returns": "ALIKED",
+    "parameters": {
+      "modelPath": "Path to the ONNX model file.",
+      "params": "ALIKED parameters."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.ALIKED",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ALIKED_create) or 'ALIKED_create(modelPath, params=...) -> ALIKED')"
+  },
+  "ANNIndex_create": {
+    "signature": "ANNIndex_create(dim, distType=...)",
+    "description": "Creates an instance of annoy index class with given parameters",
+    "returns": "ANNIndex",
+    "parameters": {
+      "dim": "The dimension of the feature vector.",
+      "distType": "Metric to calculate the distance between two feature vectors, can be DIST_EUCLIDEAN, DIST_MANHATTAN, DIST_ANGULAR, DIST_HAMMING, or DIST_DOTPRODUCT."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.ANNIndex",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.ANNIndex_create) or 'ANNIndex_create(dim, distType=...) -> ANNIndex')"
+  },
+  "AffineFeature_create": {
+    "signature": "AffineFeature_create(backend, maxTilt=..., minTilt=..., tiltStep=..., rotateStepBase=...)",
+    "description": "Affine feature create for OpenCV.",
+    "returns": "AffineFeature",
+    "parameters": {
+      "backend": "The detector/extractor you want to use as backend.",
+      "maxTilt": "The highest power index of tilt factor.",
+      "minTilt": "The lowest power index of tilt factor.",
+      "tiltStep": "Tilt sampling step",
+      "rotateStepBase": "Rotation sampling step factor b in Algorithm 1 in the paper."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.AffineFeature",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.AffineFeature_create) or 'AffineFeature_create(backend, maxTilt=..., minTilt=..., tiltStep=..., rotateStepBase=...) -> AffineFeature')"
+  },
+  "absdiff": {
+    "signature": "absdiff(src1, src2, dst=...)",
+    "description": "Calculates the per-element absolute difference between two arrays or between an array and a scalar.",
+    "returns": "ndarray",
+    "parameters": {
+      "src1": "first input array or a scalar.",
+      "src2": "second input array or a scalar.",
+      "dst": "output array that has the same size and type as input arrays."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.absdiff(img, img.T))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.absdiff(img, img.T))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "accumulate": {
+    "signature": "accumulate(src, dst, mask=...)",
+    "description": "Adds an image to the accumulator image.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "Input image of type CV_8UC(n), CV_16UC(n), CV_32FC(n) or CV_64FC(n), where n is a positive integer.",
+      "dst": "%Accumulator image with the same number of channels as input image, and a depth of CV_32F or CV_64F.",
+      "mask": "Optional operation mask."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.accumulate) or 'accumulate(src, dst, mask=...) -> ndarray')"
+  },
+  "accumulateProduct": {
+    "signature": "accumulateProduct(src1, src2, dst, mask=...)",
+    "description": "Adds the per-element product of two input images to the accumulator image.",
+    "returns": "ndarray",
+    "parameters": {
+      "src1": "First input image, 1- or 3-channel, 8-bit or 32-bit floating point.",
+      "src2": "Second input image of the same type and the same size as src1 .",
+      "dst": "%Accumulator image with the same number of channels as input images, 32-bit or 64-bit floating-point.",
+      "mask": "Optional operation mask."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.accumulateProduct) or 'accumulateProduct(src1, src2, dst, mask=...) -> ndarray')"
+  },
+  "accumulateSquare": {
+    "signature": "accumulateSquare(src, dst, mask=...)",
+    "description": "Adds the square of a source image to the accumulator image.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "Input image as 1- or 3-channel, 8-bit or 32-bit floating point.",
+      "dst": "%Accumulator image with the same number of channels as input image, 32-bit or 64-bit floating-point.",
+      "mask": "Optional operation mask."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.accumulateSquare) or 'accumulateSquare(src, dst, mask=...) -> ndarray')"
+  },
+  "accumulateWeighted": {
+    "signature": "accumulateWeighted(src, dst, alpha, mask=...)",
+    "description": "Updates a running average.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "Input image as 1- or 3-channel, 8-bit or 32-bit floating point.",
+      "dst": "%Accumulator image with the same number of channels as input image, 32-bit or 64-bit floating-point.",
+      "alpha": "Weight of the input image.",
+      "mask": "Optional operation mask."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.accumulateWeighted) or 'accumulateWeighted(src, dst, alpha, mask=...) -> ndarray')"
+  },
+  "adaptiveThreshold": {
+    "signature": "adaptiveThreshold(src, maxValue, adaptiveMethod, thresholdType, blockSize, C, dst=...)",
+    "description": "Applies an adaptive threshold to an array.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "Source 8-bit single-channel image.",
+      "maxValue": "Non-zero value assigned to the pixels for which the condition is satisfied",
+      "adaptiveMethod": "Adaptive thresholding algorithm to use, see AdaptiveThresholdTypes.",
+      "thresholdType": "Thresholding type that must be either THRESH_BINARY or THRESH_BINARY_INV, see ThresholdTypes.",
+      "blockSize": "Size of a pixel neighborhood that is used to calculate a threshold value for the pixel: 3, 5, 7, and so on.",
+      "C": "Constant subtracted from the mean or weighted mean (see the details below).",
+      "dst": "Destination image of the same size and the same type as src."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.adaptiveThreshold(img, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, 3, 2))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.adaptiveThreshold(img, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, 3, 2))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "add": {
+    "signature": "add(src1, src2, dst=..., mask=..., dtype=...)",
+    "description": "Calculates the per-element sum of two arrays or an array and a scalar.",
+    "returns": "ndarray",
+    "parameters": {
+      "src1": "first input array or a scalar.",
+      "src2": "second input array or a scalar.",
+      "dst": "output array that has the same size and number of channels as the input array(s); the depth is defined by dtype or src1/src2.",
+      "mask": "optional operation mask - CV_8U, CV_8S or CV_Bool single channel array, that specifies elements of the output array to be changed.",
+      "dtype": "optional depth of the output array (see the discussion below)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.add(img, img.T))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.add(img, img.T))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "addText": {
+    "signature": "addText(img, text, org, nameFont, pointSize=..., color=..., weight=..., style=..., spacing=...)",
+    "description": "Draws a text on the image.",
+    "returns": "None",
+    "parameters": {
+      "img": "8-bit 3-channel image where the text should be drawn.",
+      "text": "Text to write on an image.",
+      "org": "Point(x,y) where the text should start on an image.",
+      "nameFont": "Name of the font.",
+      "pointSize": "Size of the font.",
+      "color": "Color of the font in BGRA where A = 255 is fully transparent.",
+      "weight": "Font weight.",
+      "style": "Font style.",
+      "spacing": "Spacing between characters."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.addText) or 'addText(img, text, org, nameFont, pointSize=..., color=..., weight=..., style=..., spacing=...) -> None')"
+  },
+  "addWeighted": {
+    "signature": "addWeighted(src1, alpha, src2, beta, gamma, dst=..., dtype=...)",
+    "description": "Calculates the weighted sum of two arrays.",
+    "returns": "ndarray",
+    "parameters": {
+      "src1": "first input array.",
+      "alpha": "weight of the first array elements.",
+      "src2": "second input array of the same size and channel number as src1.",
+      "beta": "weight of the second array elements.",
+      "gamma": "scalar added to each sum.",
+      "dst": "output array that has the same size and number of channels as the input arrays.",
+      "dtype": "optional depth of the output array; when both input arrays have the same depth, dtype can be set to -1, which will be equivalent to src1.depth()."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.addWeighted(img, 0.6, img.T, 0.4, 0))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.addWeighted(img, 0.6, img.T, 0.4, 0))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "alphaComposite": {
+    "signature": "alphaComposite(overlay, background, dst=..., op=..., premultiplied=...)",
+    "description": "Composites two images according to their alpha channels, using a Porter-Duff operator.",
+    "returns": "ndarray",
+    "parameters": {
+      "overlay": "8-bit 4-channel image (RGBA or BGRA; channel order does not matter as long as it matches background) acting as the source of the operator; must be the same size as background.",
+      "background": "8-bit 3-channel or 4-channel image acting as the destination of the operator.",
+      "dst": "output image, created with the same size and type as background.",
+      "op": "compositing operator, one of AlphaCompositeOperations.",
+      "premultiplied": "false (the default) if overlay's alpha (and background's, when it has one) is straight/unassociated, as produced by e.g."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.alphaComposite) or 'alphaComposite(overlay, background, dst=..., op=..., premultiplied=...) -> ndarray')"
+  },
+  "applyColorMap": {
+    "signature": "applyColorMap(src, colormap, dst=...)",
+    "description": "Applies a GNU Octave/MATLAB equivalent colormap on a given image.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "The source image, grayscale or colored of type CV_8UC1 or CV_8UC3.",
+      "colormap": "The colormap to apply, see ColormapTypes applyColorMap(src, userColor[, dst]) -> dst",
+      "dst": "The result is the colormapped source image of the same number of channels as userColor.",
+      "userColor": "The colormap to apply of type CV_8UC1 or CV_8UC3 and size 256"
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.applyColorMap(img, cv2.COLORMAP_JET)[0])",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.applyColorMap(img, cv2.COLORMAP_JET)[0])",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "approxEnclosingSphere3D": {
+    "signature": "approxEnclosingSphere3D(inputCloud, center=...)",
+    "description": "Computes an approximate minimum enclosing sphere of a point cloud (Ritter's algorithm).",
+    "returns": "tuple[float, ndarray]",
+    "parameters": {
+      "inputCloud": "Input point cloud, 3-channel float array (CV_32FC3), or an Nx3 / 3xN CV_32F matrix.",
+      "center": "Output sphere center (x,y,z), 3x1 CV_32F."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.approxEnclosingSphere3D) or 'approxEnclosingSphere3D(inputCloud, center=...) -> tuple[float, ndarray]')"
+  },
+  "approxPolyDP": {
+    "signature": "approxPolyDP(curve, epsilon, closed, approxCurve=...)",
+    "description": "Approximates a polygonal curve(s) with the specified precision.",
+    "returns": "ndarray",
+    "parameters": {
+      "curve": "Input vector of a 2D point stored in std::vector or Mat",
+      "epsilon": "Parameter specifying the approximation accuracy.",
+      "closed": "If true, the approximated curve is closed (its first and last vertices are connected).",
+      "approxCurve": "Result of the approximation."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\npoints = np.array([[0, 0], [4, 0], [4, 3], [0, 3]], dtype=np.float32)\nprint(cv2.approxPolyDP(points, 0.1, True))"
+  },
+  "approxPolyN": {
+    "signature": "approxPolyN(curve, nsides, approxCurve=..., epsilon_percentage=..., ensure_convex=...)",
+    "description": "Approximates a polygon with a convex hull with a specified accuracy and number of sides.",
+    "returns": "ndarray",
+    "parameters": {
+      "curve": "Input vector of a 2D points stored in std::vector or Mat, points must be float or integer.",
+      "nsides": "The parameter defines the number of sides of the result polygon.",
+      "approxCurve": "Result of the approximation.",
+      "epsilon_percentage": "defines the percentage of the maximum of additional area.",
+      "ensure_convex": "If it is true, algorithm creates a convex hull of input contour."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.approxPolyN) or 'approxPolyN(curve, nsides, approxCurve=..., epsilon_percentage=..., ensure_convex=...) -> ndarray')"
+  },
+  "arcLength": {
+    "signature": "arcLength(curve, closed)",
+    "description": "Calculates a contour perimeter or a curve length.",
+    "returns": "float",
+    "parameters": {
+      "curve": "Input vector of 2D points, stored in std::vector or Mat.",
+      "closed": "Flag indicating whether the curve is closed or not."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "example": "import cv2\nimport numpy as np\npoints = np.array([[0, 0], [4, 0], [4, 3], [0, 3]], dtype=np.float32)\nprint(cv2.arcLength(points, True))"
+  },
+  "arrowedLine": {
+    "signature": "arrowedLine(img, pt1, pt2, color, thickness=..., line_type=..., shift=..., tipLength=...)",
+    "description": "Draws an arrow segment pointing from the first point to the second one.",
+    "returns": "ndarray",
+    "parameters": {
+      "img": "Image.",
+      "pt1": "The point the arrow starts from.",
+      "pt2": "The point the arrow points to.",
+      "color": "Line color.",
+      "thickness": "Line thickness.",
+      "line_type": "Type of the line.",
+      "shift": "Number of fractional bits in the point coordinates.",
+      "tipLength": "The length of the arrow tip in relation to the arrow length"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.arrowedLine(img, (0, 0), (3, 3), 255))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.arrowedLine(img, (0, 0), (3, 3), 255))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  }
+}

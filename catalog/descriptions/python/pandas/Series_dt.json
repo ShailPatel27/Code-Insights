@@ -1,0 +1,556 @@
+{
+  "Series.dt.as_unit": {
+    "signature": "Series.dt.as_unit(unit, round_ok=True)",
+    "description": "Convert to a dtype with the given unit resolution.",
+    "returns": "Series",
+    "parameters": {
+      "unit": "{'s', 'ms', 'us', 'ns'}",
+      "round_ok": "If False and the conversion requires rounding, raise ValueError."
+    },
+    "note": "The limits of timestamp representation depend on the chosen resolution. Different resolutions can be converted to each other through as_unit.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.as_unit(\"ms\"))"
+  },
+  "Series.dt.asfreq": {
+    "signature": "Series.dt.asfreq(freq=None, how='E')",
+    "description": "Convert the PeriodArray to the specified frequency freq.",
+    "returns": "Series",
+    "parameters": {
+      "freq": "A frequency.",
+      "how": "Whether the elements should be aligned to the end or start of each period, e.g. January 31st vs. January 1st. Case-insensitive."
+    },
+    "note": "Equivalent to applying pandas.Period.asfreq with the given arguments to each pandas.Period in this PeriodArray.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.period_range(\"2025\", periods=3, freq=\"M\")).dt\nprint(x.asfreq(\"D\"))"
+  },
+  "Series.dt.ceil": {
+    "signature": "Series.dt.ceil(freq, ambiguous='raise', nonexistent='raise')",
+    "description": "Perform ceil operation on the data to the specified freq.",
+    "returns": "Series",
+    "parameters": {
+      "freq": "The frequency level to ceil the index to. Must be a fixed frequency like 's' (second) not 'ME' (month end). See frequency aliases <timeseries.offset_aliases> for a list of possible freq values.",
+      "ambiguous": "Only relevant for DatetimeIndex: - 'infer' will attempt to infer fall dst-transition hours based on order.",
+      "nonexistent": "A nonexistent time does not exist in a particular timezone where clocks moved forward due to DST."
+    },
+    "note": "This method rounds each datetime value in the Series/Index up to the specified frequency (i.e., towards positive infinity).",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.ceil(\"h\"))"
+  },
+  "Series.dt.components": {
+    "signature": "Series.dt.components",
+    "description": "Return a Dataframe of the components of the Timedeltas.",
+    "returns": "DataFrame",
+    "parameters": {},
+    "note": "Each row of the DataFrame corresponds to a Timedelta in the original Series and contains the individual components (days, hours, minutes, seconds, milliseconds, microseconds, nanoseconds) of the Timedelta.",
+    "attribute": true,
+    "resultType": "pandas.DataFrame",
+    "example": "import pandas as pd\nx = pd.Series(pd.to_timedelta([1, 2], unit=\"D\")).dt\nprint(x.components)"
+  },
+  "Series.dt.date": {
+    "signature": "Series.dt.date",
+    "description": "Returns numpy array of python datetime.date objects.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Namely, the date part of Timestamps without time and timezone information.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.date)"
+  },
+  "Series.dt.day": {
+    "signature": "Series.dt.day",
+    "description": "The day of the datetime.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the day of the month component of each datetime value in the Series/Index. Values range from 1 to 31, depending on the month.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.day)"
+  },
+  "Series.dt.day_name": {
+    "signature": "Series.dt.day_name(locale=None)",
+    "description": "Return the day names with specified locale.",
+    "returns": "Series",
+    "parameters": {
+      "locale": "Locale determining the language in which to return the day name. Default is English locale ('en_US.utf8'). Use the command locale -a on your terminal on Unix systems to find your locale language code."
+    },
+    "note": "This method returns the full name of the day of the week (e.g., \"Monday\", \"Tuesday\") for each datetime value in the Series/Index. The names can be localized to different languages using the locale parameter.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.day_name())"
+  },
+  "Series.dt.day_of_week": {
+    "signature": "Series.dt.day_of_week",
+    "description": "The day of the week with Monday=0, Sunday=6.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Return the day of the week.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.day_of_week)"
+  },
+  "Series.dt.day_of_year": {
+    "signature": "Series.dt.day_of_year",
+    "description": "The ordinal day of the year.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the day of the year for each datetime value in the Series/Index. Values range from 1 to 365 (or 366 for leap years).",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.day_of_year)"
+  },
+  "Series.dt.dayofweek": {
+    "signature": "Series.dt.dayofweek",
+    "description": "The day of the week with Monday=0, Sunday=6.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Convert text with pd.to_datetime first. The available fields depend on the datetime, period or timedelta dtype.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.dayofweek)"
+  },
+  "Series.dt.dayofyear": {
+    "signature": "Series.dt.dayofyear",
+    "description": "The ordinal day of the year.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Convert text with pd.to_datetime first. The available fields depend on the datetime, period or timedelta dtype.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.dayofyear)"
+  },
+  "Series.dt.days": {
+    "signature": "Series.dt.days",
+    "description": "Number of days for each element.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Convert text with pd.to_datetime first. The available fields depend on the datetime, period or timedelta dtype.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.to_timedelta([1, 2], unit=\"D\")).dt\nprint(x.days)"
+  },
+  "Series.dt.days_in_month": {
+    "signature": "Series.dt.days_in_month",
+    "description": "The number of days in the month.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the total number of days in the month for each datetime value in the Series/Index.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.days_in_month)"
+  },
+  "Series.dt.daysinmonth": {
+    "signature": "Series.dt.daysinmonth",
+    "description": "The number of days in the month.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Convert text with pd.to_datetime first. The available fields depend on the datetime, period or timedelta dtype.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.daysinmonth)"
+  },
+  "Series.dt.end_time": {
+    "signature": "Series.dt.end_time",
+    "description": "Get the Timestamp for the end of the period.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This property returns the exact end time of the period as a Timestamp. The returned timestamp represents the last possible moment within the period (e.g., 23:59:59.999999 for a daily period).",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.period_range(\"2025\", periods=3, freq=\"M\")).dt\nprint(x.end_time)"
+  },
+  "Series.dt.floor": {
+    "signature": "Series.dt.floor(freq, ambiguous='raise', nonexistent='raise')",
+    "description": "Perform floor operation on the data to the specified freq.",
+    "returns": "Series",
+    "parameters": {
+      "freq": "The frequency level to floor the index to. Must be a fixed frequency like 's' (second) not 'ME' (month end). See frequency aliases <timeseries.offset_aliases> for a list of possible freq values.",
+      "ambiguous": "Only relevant for DatetimeIndex: - 'infer' will attempt to infer fall dst-transition hours based on order.",
+      "nonexistent": "A nonexistent time does not exist in a particular timezone where clocks moved forward due to DST."
+    },
+    "note": "This method rounds each datetime value in the Series/Index down to the specified frequency (i.e., towards negative infinity).",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.floor(\"h\"))"
+  },
+  "Series.dt.freq": {
+    "signature": "Series.dt.freq",
+    "description": "Return a string representing a frequency generated by infer_freq.",
+    "returns": "frequency or None",
+    "parameters": {},
+    "note": "Returns None if it can't autodetect the frequency.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.freq)"
+  },
+  "Series.dt.hour": {
+    "signature": "Series.dt.hour",
+    "description": "The hours of the datetime.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the hour component of each datetime value in the Series/Index. Values range from 0 to 23, representing the hour of the day in 24-hour format.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.hour)"
+  },
+  "Series.dt.is_leap_year": {
+    "signature": "Series.dt.is_leap_year",
+    "description": "Boolean indicator if the date belongs to a leap year.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "A leap year is a year, which has 366 days (instead of 365) including 29th of February as an intercalary day.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.is_leap_year)"
+  },
+  "Series.dt.is_month_end": {
+    "signature": "Series.dt.is_month_end",
+    "description": "Indicates whether the date is the last day of the month.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This boolean attribute evaluates to True if the date falls on the last day of a calendar month, and False otherwise.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.is_month_end)"
+  },
+  "Series.dt.is_month_start": {
+    "signature": "Series.dt.is_month_start",
+    "description": "Indicates whether the date is the first day of the month.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This boolean attribute evaluates to True if the date falls on the first day of a calendar month, and False otherwise.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.is_month_start)"
+  },
+  "Series.dt.is_quarter_end": {
+    "signature": "Series.dt.is_quarter_end",
+    "description": "Indicator for whether the date is the last day of a quarter.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This boolean attribute evaluates to True if the date falls on the last day of a calendar quarter (March 31, June 30, September 30, or December 31), and False otherwise.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.is_quarter_end)"
+  },
+  "Series.dt.is_quarter_start": {
+    "signature": "Series.dt.is_quarter_start",
+    "description": "Indicator for whether the date is the first day of a quarter.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This boolean attribute evaluates to True if the date falls on the first day of a calendar quarter (January 1, April 1, July 1, or October 1), and False otherwise.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.is_quarter_start)"
+  },
+  "Series.dt.is_year_end": {
+    "signature": "Series.dt.is_year_end",
+    "description": "Indicate whether the date is the last day of the year.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This boolean attribute evaluates to True if the date is December 31st, and False otherwise.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.is_year_end)"
+  },
+  "Series.dt.is_year_start": {
+    "signature": "Series.dt.is_year_start",
+    "description": "Indicate whether the date is the first day of a year.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This boolean attribute evaluates to True if the date is January 1st, and False otherwise.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.is_year_start)"
+  },
+  "Series.dt.isocalendar": {
+    "signature": "Series.dt.isocalendar()",
+    "description": "Calculate year, week, and day according to the ISO 8601 standard.",
+    "returns": "DataFrame",
+    "parameters": {},
+    "note": "The ISO 8601 standard defines the first week of the year as the week containing the first Thursday. This method returns a DataFrame with columns for the ISO year, ISO week number, and ISO day of week.",
+    "resultType": "pandas.DataFrame",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.isocalendar())"
+  },
+  "Series.dt.microsecond": {
+    "signature": "Series.dt.microsecond",
+    "description": "The microseconds of the datetime.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the microsecond component of each datetime value in the Series/Index. Values range from 0 to 999999 (one microsecond is one millionth of a second).",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.microsecond)"
+  },
+  "Series.dt.microseconds": {
+    "signature": "Series.dt.microseconds",
+    "description": "Number of microseconds (>= 0 and less than 1 second) for each element.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Convert text with pd.to_datetime first. The available fields depend on the datetime, period or timedelta dtype.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.to_timedelta([1, 2], unit=\"D\")).dt\nprint(x.microseconds)"
+  },
+  "Series.dt.minute": {
+    "signature": "Series.dt.minute",
+    "description": "The minutes of the datetime.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the minute component of each datetime value in the Series/Index. Values range from 0 to 59.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.minute)"
+  },
+  "Series.dt.month": {
+    "signature": "Series.dt.month",
+    "description": "The month as January=1, December=12.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the month component of each datetime value in the Series/Index. Months are numbered from 1 (January) through 12 (December).",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.month)"
+  },
+  "Series.dt.month_name": {
+    "signature": "Series.dt.month_name(locale=None)",
+    "description": "Return the month names with specified locale.",
+    "returns": "Series",
+    "parameters": {
+      "locale": "Locale determining the language in which to return the month name. Default is English locale ('en_US.utf8'). Use the command locale -a on your terminal on Unix systems to find your locale language code."
+    },
+    "note": "This method returns the full name of the month (e.g., \"January\", \"February\") for each datetime value in the Series/Index. The names can be localized to different languages using the locale parameter.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.month_name())"
+  },
+  "Series.dt.nanosecond": {
+    "signature": "Series.dt.nanosecond",
+    "description": "The nanoseconds of the datetime.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the nanosecond component of each datetime value in the Series/Index. Values range from 0 to 999 (one nanosecond is one billionth of a second).",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.nanosecond)"
+  },
+  "Series.dt.nanoseconds": {
+    "signature": "Series.dt.nanoseconds",
+    "description": "Number of nanoseconds (>= 0 and less than 1 microsecond) for each element.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Convert text with pd.to_datetime first. The available fields depend on the datetime, period or timedelta dtype.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.to_timedelta([1, 2], unit=\"D\")).dt\nprint(x.nanoseconds)"
+  },
+  "Series.dt.normalize": {
+    "signature": "Series.dt.normalize()",
+    "description": "Convert times to midnight.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "The time component of the date-time is converted to midnight i.e. 00:00:00. This is useful in cases, when the time does not matter. Length is unaltered. The timezones are unaffected.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.normalize())"
+  },
+  "Series.dt.quarter": {
+    "signature": "Series.dt.quarter",
+    "description": "The quarter of the date.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the quarter of the year for each datetime value in the Series/Index.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.quarter)"
+  },
+  "Series.dt.qyear": {
+    "signature": "Series.dt.qyear",
+    "description": "Fiscal year the Period lies in according to its starting-quarter.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "The year and the qyear of the period will be the same if the fiscal and calendar years are the same. When they are not, the fiscal year can be different from the calendar year of the period.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.period_range(\"2025\", periods=3, freq=\"M\")).dt\nprint(x.qyear)"
+  },
+  "Series.dt.round": {
+    "signature": "Series.dt.round(freq, ambiguous='raise', nonexistent='raise')",
+    "description": "Perform round operation on the data to the specified freq.",
+    "returns": "Series",
+    "parameters": {
+      "freq": "The frequency level to round the index to. Must be a fixed frequency like 's' (second) not 'ME' (month end). See frequency aliases <timeseries.offset_aliases> for a list of possible freq values.",
+      "ambiguous": "Only relevant for DatetimeIndex: - 'infer' will attempt to infer fall dst-transition hours based on order.",
+      "nonexistent": "A nonexistent time does not exist in a particular timezone where clocks moved forward due to DST."
+    },
+    "note": "This method rounds each datetime value in the Series/Index to the nearest specified frequency using standard rounding rules (round half to even).",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.round(\"h\"))"
+  },
+  "Series.dt.second": {
+    "signature": "Series.dt.second",
+    "description": "The seconds of the datetime.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the second component of each datetime value in the Series/Index. Values range from 0 to 59.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.second)"
+  },
+  "Series.dt.seconds": {
+    "signature": "Series.dt.seconds",
+    "description": "Number of seconds (>= 0 and less than 1 day) for each element.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Convert text with pd.to_datetime first. The available fields depend on the datetime, period or timedelta dtype.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.to_timedelta([1, 2], unit=\"D\")).dt\nprint(x.seconds)"
+  },
+  "Series.dt.start_time": {
+    "signature": "Series.dt.start_time",
+    "description": "Get the Timestamp for the start of the period.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This property returns the exact start time of the period as a Timestamp. For example, a monthly period starting in January 2020 would return a Timestamp of '2020-01-01 00:00:00'.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.period_range(\"2025\", periods=3, freq=\"M\")).dt\nprint(x.start_time)"
+  },
+  "Series.dt.strftime": {
+    "signature": "Series.dt.strftime(date_format)",
+    "description": "Convert to Index using specified date_format.",
+    "returns": "Series",
+    "parameters": {
+      "date_format": "Date format string (e.g. \"%%Y-%%m-%%d\")."
+    },
+    "note": "Return an Index of formatted strings specified by date_format, which supports the same string format as the python standard library.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.strftime(\"%Y-%m-%d\"))"
+  },
+  "Series.dt.time": {
+    "signature": "Series.dt.time",
+    "description": "Returns numpy array of datetime.time objects.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "The time part of the Timestamps.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.time)"
+  },
+  "Series.dt.timetz": {
+    "signature": "Series.dt.timetz",
+    "description": "Returns numpy array of datetime.time objects with timezones.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "The time part of the Timestamps.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.timetz)"
+  },
+  "Series.dt.to_period": {
+    "signature": "Series.dt.to_period(freq=None)",
+    "description": "Cast to PeriodArray/PeriodIndex at a particular frequency.",
+    "returns": "Series",
+    "parameters": {
+      "freq": "One of pandas' period aliases <timeseries.period_aliases>. Will be inferred by default."
+    },
+    "note": "Converts DatetimeArray/Index to PeriodArray/PeriodIndex.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.to_period(\"M\"))"
+  },
+  "Series.dt.to_pydatetime": {
+    "signature": "Series.dt.to_pydatetime()",
+    "description": "Return the data as a Series of datetime.datetime objects.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Timezone information is retained if present.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.to_pydatetime())"
+  },
+  "Series.dt.to_pytimedelta": {
+    "signature": "Series.dt.to_pytimedelta()",
+    "description": "Return an array of native datetime.timedelta objects.",
+    "returns": "numpy.ndarray",
+    "parameters": {},
+    "note": "Python's standard datetime library uses a different representation timedelta's. This method converts a Series of pandas Timedeltas to datetime.timedelta format with the same length as the original Series.",
+    "example": "import pandas as pd\nx = pd.Series(pd.to_timedelta([1, 2], unit=\"D\")).dt\nprint(x.to_pytimedelta())"
+  },
+  "Series.dt.to_timestamp": {
+    "signature": "Series.dt.to_timestamp(freq=None, how='start')",
+    "description": "Cast to DatetimeArray/Index.",
+    "returns": "Series",
+    "parameters": {
+      "freq": "Target frequency. The default is 'D' for week or longer, 's' otherwise.",
+      "how": "Whether to use the start or end of the time period being converted. Case-insensitive."
+    },
+    "note": "If possible, gives microsecond-unit DatetimeArray/Index. Otherwise gives nanosecond unit. On the Series.dt accessor, this is only available for period-typed Series.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.period_range(\"2025\", periods=3, freq=\"M\")).dt\nprint(x.to_timestamp())"
+  },
+  "Series.dt.total_seconds": {
+    "signature": "Series.dt.total_seconds()",
+    "description": "Return total duration of each element expressed in seconds.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This method is available directly on TimedeltaArray, TimedeltaIndex and on Series containing timedelta values under the .dt namespace.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.to_timedelta([1, 2], unit=\"D\")).dt\nprint(x.total_seconds())"
+  },
+  "Series.dt.tz": {
+    "signature": "Series.dt.tz",
+    "description": "Return the timezone.",
+    "returns": "time zone or None",
+    "parameters": {},
+    "note": "This property returns the timezone information associated with the datetime data. If the data is timezone-naive (i.e. has no timezone information), it returns None.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.tz)"
+  },
+  "Series.dt.tz_convert": {
+    "signature": "Series.dt.tz_convert(tz)",
+    "description": "Convert tz-aware Datetime Array/Index from one time zone to another.",
+    "returns": "Series",
+    "parameters": {
+      "tz": "Time zone for time. Corresponding timestamps would be converted to this time zone of the Datetime Array/Index. A tz of None will convert to UTC and remove the timezone information."
+    },
+    "note": "This method converts datetime values from their current timezone to a different timezone. The underlying UTC time remains the same, only the local time representation changes to reflect the target timezone.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt.tz_localize(\"UTC\").dt\nprint(x.tz_convert(\"Asia/Kolkata\"))"
+  },
+  "Series.dt.tz_localize": {
+    "signature": "Series.dt.tz_localize(tz, ambiguous='raise', nonexistent='raise')",
+    "description": "Localize tz-naive Datetime Array/Index to tz-aware Datetime Array/Index.",
+    "returns": "Series",
+    "parameters": {
+      "tz": "Time zone to attach to the tz-naive timestamps; the wall time is preserved. Passing None detaches the time zone from a tz-aware Array/Index, returning a tz-naive result with the same wall time.",
+      "ambiguous": "When clocks moved backward due to DST, ambiguous times may arise.",
+      "nonexistent": "A nonexistent time does not exist in a particular timezone where clocks moved forward due to DST."
+    },
+    "note": "This method takes a time zone (tz) naive Datetime Array/Index object and makes this time zone aware. It does not move the time to another time zone.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.tz_localize(\"UTC\"))"
+  },
+  "Series.dt.unit": {
+    "signature": "Series.dt.unit",
+    "description": "The precision unit of the datetime data.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Returns the precision unit for the dtype. It means the smallest time frame that can be stored within this dtype.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.unit)"
+  },
+  "Series.dt.weekday": {
+    "signature": "Series.dt.weekday",
+    "description": "The day of the week with Monday=0, Sunday=6.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "Convert text with pd.to_datetime first. The available fields depend on the datetime, period or timedelta dtype.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.weekday)"
+  },
+  "Series.dt.year": {
+    "signature": "Series.dt.year",
+    "description": "The year of the datetime.",
+    "returns": "Series",
+    "parameters": {},
+    "note": "This attribute returns the year component of each datetime value in the Series/Index. The returned values are integers representing the calendar year.",
+    "attribute": true,
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Series(pd.date_range(\"2025-01-01\", periods=4)).dt\nprint(x.year)"
+  }
+}

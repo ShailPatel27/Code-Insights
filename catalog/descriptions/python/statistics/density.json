@@ -1,0 +1,72 @@
+{
+  "kde": {
+    "signature": "kde(data, h, kernel='normal', *, cumulative=False)",
+    "description": "Estimates a continuous density or cumulative distribution from sample data.",
+    "returns": "callable",
+    "note": "Python 3.13+. The density at a point is not the probability of that exact value.",
+    "example": "import sys\nif sys.version_info >= (3, 13):\n    import statistics as st\n    f = st.kde([1, 2, 2, 4], 0.75)\n    print(round(f(2), 3))\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+    "parameters": {
+      "data": "Numeric sample used to estimate the distribution.",
+      "h": "Positive bandwidth. Larger values smooth out more variation.",
+      "kernel": "Kernel shape, for example normal, uniform or triangular.",
+      "cumulative": "Return a cumulative distribution function instead of a density when True."
+    },
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 13):\n    import statistics as st\n    f = st.kde({{data}}, {{h}})\n    print(round(f(2), 3))\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Sample",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "h",
+          "label": "Bandwidth",
+          "type": "number",
+          "default": 0.75
+        }
+      ]
+    }
+  },
+  "kde_random": {
+    "signature": "kde_random(data, h, kernel='normal', *, seed=None)",
+    "description": "Builds a sampler for a kernel density estimate.",
+    "returns": "callable",
+    "note": "Python 3.13+. Call the returned function once per draw.",
+    "example": "import sys\nif sys.version_info >= (3, 13):\n    import statistics as st\n    f = st.kde_random([1, 2, 2, 4], 0.75, seed=42)\n    print([round(f(), 3) for _ in range(3)])\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+    "parameters": {
+      "data": "Numeric sample used to estimate the distribution.",
+      "h": "Positive bandwidth. Larger values smooth out more variation.",
+      "kernel": "Kernel shape, for example normal, uniform or triangular.",
+      "seed": "Optional seed for reproducible draws."
+    },
+    "playground": {
+      "template": "import sys\nif sys.version_info >= (3, 13):\n    import statistics as st\n    f = st.kde_random({{data}}, {{h}}, seed=42)\n    print([round(f(), 3) for _ in range(3)])\nelse:\n    print(\"Requires Python 3.13 or later.\")",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Sample",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "h",
+          "label": "Bandwidth",
+          "type": "number",
+          "default": 0.75
+        }
+      ]
+    }
+  }
+}

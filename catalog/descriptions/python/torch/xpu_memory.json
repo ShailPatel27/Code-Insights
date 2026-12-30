@@ -1,0 +1,234 @@
+{
+  "xpu.memory.MemPool": {
+    "signature": "xpu.memory.MemPool(allocator=None, use_on_oom=False, no_split=False)",
+    "description": "MemPool represents a pool of memory in a caching allocator. Currently, it's just the ID of the pool object maintained in the XPUCachingAllocator.",
+    "parameters": {
+      "allocator": "a torch._C._xpu_XPUAllocator object that can be used to define how memory gets allocated in the pool. If allocator is None (default), memory allocation follows the default/ current configuration of the XPUCachingAllocator.",
+      "use_on_oom": "a bool that indicates if this pool may be used as a last resort when an allocation outside the pool fails with OOM. Defaults to False.",
+      "no_split": "if True, cached segments in this pool are never split to serve smaller allocations. Defaults to False."
+    },
+    "returns": "xpu.memory.MemPool",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "resultType": "torch.xpu.memory.MemPool",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.MemPool) or \"xpu.memory.MemPool(allocator=None, use_on_oom=False, no_split=False)\\nMemPool represents a pool of memory in a caching allocator. Currently, it's just the ID of the pool object maintained in the XPUCachingAllocator.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool\")\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool')",
+    "inspection": true
+  },
+  "xpu.memory.MemPool.id": {
+    "signature": "xpu.memory.MemPool.id",
+    "description": "Returns the ID of this pool as a tuple of two ints.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(torch.xpu.memory.MemPool.id)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool.id')",
+    "inspection": true
+  },
+  "xpu.memory.MemPool.snapshot": {
+    "signature": "xpu.memory.MemPool.snapshot()",
+    "description": "Return a snapshot of the XPU memory allocator pool state across all devices.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.MemPool.snapshot) or 'xpu.memory.MemPool.snapshot()\\nReturn a snapshot of the XPU memory allocator pool state across all devices.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool.snapshot')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool.snapshot')",
+    "inspection": true
+  },
+  "xpu.memory.MemPool.use_count": {
+    "signature": "xpu.memory.MemPool.use_count()",
+    "description": "Returns the reference count of this pool.",
+    "parameters": {},
+    "returns": "int",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.MemPool.use_count) or 'xpu.memory.MemPool.use_count()\\nReturns the reference count of this pool.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool.use_count')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.MemPool.html#torch.xpu.memory.MemPool.use_count')",
+    "inspection": true
+  },
+  "xpu.memory.XPUPluggableAllocator": {
+    "signature": "xpu.memory.XPUPluggableAllocator(path_to_lib_file, alloc_fn_name, free_fn_name)",
+    "description": "XPU memory allocator loaded dynamically from a shared library.",
+    "parameters": {
+      "path_to_lib_file": "Filesystem path to the shared library file containing the allocation and free functions.",
+      "alloc_fn_name": "Name of the allocation function exported from the shared library. The function must have the signature: void* alloc_fn(size_t size, int device, sycl::queue* queue);",
+      "free_fn_name": "Name of the free function exported from the shared library. The function must have the signature: void free_fn(void* ptr, size_t size, int device, sycl::queue* queue);"
+    },
+    "returns": "xpu.memory.XPUPluggableAllocator",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "resultType": "torch.xpu.memory.XPUPluggableAllocator",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.XPUPluggableAllocator) or 'xpu.memory.XPUPluggableAllocator(path_to_lib_file, alloc_fn_name, free_fn_name)\\nXPU memory allocator loaded dynamically from a shared library.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.XPUPluggableAllocator.html#torch.xpu.memory.XPUPluggableAllocator')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.XPUPluggableAllocator.html#torch.xpu.memory.XPUPluggableAllocator')",
+    "inspection": true
+  },
+  "xpu.memory.change_current_allocator": {
+    "signature": "xpu.memory.change_current_allocator(allocator)",
+    "description": "Change the currently used memory allocator to be the one provided.",
+    "parameters": {
+      "allocator": "allocator to be set as the active one."
+    },
+    "returns": "None",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.change_current_allocator) or 'xpu.memory.change_current_allocator(allocator)\\nChange the currently used memory allocator to be the one provided.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.change_current_allocator.html#torch.xpu.memory.change_current_allocator')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.change_current_allocator.html#torch.xpu.memory.change_current_allocator')",
+    "inspection": true
+  },
+  "xpu.memory.empty_cache": {
+    "signature": "xpu.memory.empty_cache()",
+    "description": "Release all unoccupied cached memory currently held by the caching allocator so that those can be used in other XPU application.",
+    "parameters": {},
+    "returns": "None",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.empty_cache) or 'xpu.memory.empty_cache()\\nRelease all unoccupied cached memory currently held by the caching allocator so that those can be used in other XPU application.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.empty_cache.html#torch.xpu.memory.empty_cache')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.empty_cache.html#torch.xpu.memory.empty_cache')",
+    "inspection": true
+  },
+  "xpu.memory.get_per_process_memory_fraction": {
+    "signature": "xpu.memory.get_per_process_memory_fraction(device=None)",
+    "description": "Retrieve the memory fraction currently set for a process on a given XPU device.",
+    "parameters": {
+      "device": "selected device. It uses the current device, given by torch.xpu.current_device, if device is None (default)."
+    },
+    "returns": "float",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.get_per_process_memory_fraction) or 'xpu.memory.get_per_process_memory_fraction(device=None)\\nRetrieve the memory fraction currently set for a process on a given XPU device.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.get_per_process_memory_fraction.html#torch.xpu.memory.get_per_process_memory_fraction')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.get_per_process_memory_fraction.html#torch.xpu.memory.get_per_process_memory_fraction')",
+    "inspection": true
+  },
+  "xpu.memory.list_gpu_processes": {
+    "signature": "xpu.memory.list_gpu_processes(device=None)",
+    "description": "Return a printout of running processes and their GPU memory usage on a given device.",
+    "parameters": {
+      "device": "selected device. Uses the current device, given by torch.xpu.current_device, if None (default)."
+    },
+    "returns": "str",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.list_gpu_processes) or 'xpu.memory.list_gpu_processes(device=None)\\nReturn a printout of running processes and their GPU memory usage on a given device.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.list_gpu_processes.html#torch.xpu.memory.list_gpu_processes')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.list_gpu_processes.html#torch.xpu.memory.list_gpu_processes')",
+    "inspection": true
+  },
+  "xpu.memory.max_memory_allocated": {
+    "signature": "xpu.memory.max_memory_allocated(device=None)",
+    "description": "Return the maximum GPU memory occupied by tensors in bytes for a given device.",
+    "parameters": {
+      "device": "selected device. Returns statistic for the current device, given by torch.xpu.current_device, if device is None (default)."
+    },
+    "returns": "int",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.max_memory_allocated) or 'xpu.memory.max_memory_allocated(device=None)\\nReturn the maximum GPU memory occupied by tensors in bytes for a given device.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.max_memory_allocated.html#torch.xpu.memory.max_memory_allocated')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.max_memory_allocated.html#torch.xpu.memory.max_memory_allocated')",
+    "inspection": true
+  },
+  "xpu.memory.max_memory_reserved": {
+    "signature": "xpu.memory.max_memory_reserved(device=None)",
+    "description": "Return the maximum GPU memory managed by the caching allocator in bytes for a given device.",
+    "parameters": {
+      "device": "selected device. Returns statistic for the current device, given by torch.xpu.current_device, if device is None (default)."
+    },
+    "returns": "int",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.max_memory_reserved) or 'xpu.memory.max_memory_reserved(device=None)\\nReturn the maximum GPU memory managed by the caching allocator in bytes for a given device.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.max_memory_reserved.html#torch.xpu.memory.max_memory_reserved')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.max_memory_reserved.html#torch.xpu.memory.max_memory_reserved')",
+    "inspection": true
+  },
+  "xpu.memory.mem_get_info": {
+    "signature": "xpu.memory.mem_get_info(device=None)",
+    "description": "Return the global free and total GPU memory for a given device.",
+    "parameters": {
+      "device": "selected device. Returns statistic for the current device, given by torch.xpu.current_device, if device is None (default)."
+    },
+    "returns": "tuple[int, int]",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.mem_get_info) or 'xpu.memory.mem_get_info(device=None)\\nReturn the global free and total GPU memory for a given device.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.mem_get_info.html#torch.xpu.memory.mem_get_info')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.mem_get_info.html#torch.xpu.memory.mem_get_info')",
+    "inspection": true
+  },
+  "xpu.memory.memory_allocated": {
+    "signature": "xpu.memory.memory_allocated(device=None)",
+    "description": "Return the current GPU memory occupied by tensors in bytes for a given device.",
+    "parameters": {
+      "device": "selected device. Returns statistic for the current device, given by torch.xpu.current_device, if device is None (default)."
+    },
+    "returns": "int",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.memory_allocated) or 'xpu.memory.memory_allocated(device=None)\\nReturn the current GPU memory occupied by tensors in bytes for a given device.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_allocated.html#torch.xpu.memory.memory_allocated')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_allocated.html#torch.xpu.memory.memory_allocated')",
+    "inspection": true
+  },
+  "xpu.memory.memory_reserved": {
+    "signature": "xpu.memory.memory_reserved(device=None)",
+    "description": "Return the current GPU memory managed by the caching allocator in bytes for a given device.",
+    "parameters": {
+      "device": "selected device. Returns statistic for the current device, given by torch.xpu.current_device, if device is None (default)."
+    },
+    "returns": "int",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.memory_reserved) or 'xpu.memory.memory_reserved(device=None)\\nReturn the current GPU memory managed by the caching allocator in bytes for a given device.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_reserved.html#torch.xpu.memory.memory_reserved')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_reserved.html#torch.xpu.memory.memory_reserved')",
+    "inspection": true
+  },
+  "xpu.memory.memory_snapshot": {
+    "signature": "xpu.memory.memory_snapshot(mempool_id=None)",
+    "description": "Return a snapshot of the XPU memory allocator state across all devices.",
+    "parameters": {
+      "mempool_id": "The memory pool id. If None, the default memory pool is used."
+    },
+    "returns": "list[dict[str, typing.Any]]",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.memory_snapshot) or 'xpu.memory.memory_snapshot(mempool_id=None)\\nReturn a snapshot of the XPU memory allocator state across all devices.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_snapshot.html#torch.xpu.memory.memory_snapshot')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_snapshot.html#torch.xpu.memory.memory_snapshot')",
+    "inspection": true
+  },
+  "xpu.memory.memory_stats": {
+    "signature": "xpu.memory.memory_stats(device=None)",
+    "description": "Return a dictionary of XPU memory allocator statistics for a given device.",
+    "parameters": {
+      "device": "selected device. Returns statistics for the current device, given by torch.xpu.current_device, if device is None (default)."
+    },
+    "returns": "dict[str, typing.Any]",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.memory_stats) or 'xpu.memory.memory_stats(device=None)\\nReturn a dictionary of XPU memory allocator statistics for a given device.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_stats.html#torch.xpu.memory.memory_stats')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_stats.html#torch.xpu.memory.memory_stats')",
+    "inspection": true
+  },
+  "xpu.memory.memory_stats_as_nested_dict": {
+    "signature": "xpu.memory.memory_stats_as_nested_dict(device=None)",
+    "description": "Return the result of torch.xpu.memory_stats as a nested dictionary.",
+    "parameters": {
+      "device": "Device on which to allocate the tensor."
+    },
+    "returns": "dict[str, typing.Any]",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.memory_stats_as_nested_dict) or 'xpu.memory.memory_stats_as_nested_dict(device=None)\\nReturn the result of torch.xpu.memory_stats as a nested dictionary.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_stats_as_nested_dict.html#torch.xpu.memory.memory_stats_as_nested_dict')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.memory_stats_as_nested_dict.html#torch.xpu.memory.memory_stats_as_nested_dict')",
+    "inspection": true
+  },
+  "xpu.memory.reset_accumulated_memory_stats": {
+    "signature": "xpu.memory.reset_accumulated_memory_stats(device=None)",
+    "description": "Reset the \"accumulated\" (historical) stats tracked by the XPU memory allocator.",
+    "parameters": {
+      "device": "selected device. Returns statistic for the current device, given by torch.xpu.current_device, if device is None (default)."
+    },
+    "returns": "None",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.reset_accumulated_memory_stats) or 'xpu.memory.reset_accumulated_memory_stats(device=None)\\nReset the \"accumulated\" (historical) stats tracked by the XPU memory allocator.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.reset_accumulated_memory_stats.html#torch.xpu.memory.reset_accumulated_memory_stats')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.reset_accumulated_memory_stats.html#torch.xpu.memory.reset_accumulated_memory_stats')",
+    "inspection": true
+  },
+  "xpu.memory.reset_peak_memory_stats": {
+    "signature": "xpu.memory.reset_peak_memory_stats(device=None)",
+    "description": "Reset the \"peak\" stats tracked by the XPU memory allocator.",
+    "parameters": {
+      "device": "selected device. Returns statistic for the current device, given by torch.xpu.current_device, if device is None (default)."
+    },
+    "returns": "None",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.reset_peak_memory_stats) or 'xpu.memory.reset_peak_memory_stats(device=None)\\nReset the \"peak\" stats tracked by the XPU memory allocator.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.reset_peak_memory_stats.html#torch.xpu.memory.reset_peak_memory_stats')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.reset_peak_memory_stats.html#torch.xpu.memory.reset_peak_memory_stats')",
+    "inspection": true
+  },
+  "xpu.memory.set_per_process_memory_fraction": {
+    "signature": "xpu.memory.set_per_process_memory_fraction(fraction, device=None)",
+    "description": "Set the memory fraction for a single process on XPU device. This function limits the amount of memory that the caching allocator can allocate on the specified XPU device. The allowed memory is computed as:",
+    "parameters": {
+      "fraction": "Range: 0~1. Allowed memory equals total_memory * fraction. device (torch.device or int or str, optional): selected device. It uses the current device, given by torch.xpu.current_device, if device is None (default).",
+      "device": "Device on which to allocate the tensor."
+    },
+    "returns": "None",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.set_per_process_memory_fraction) or 'xpu.memory.set_per_process_memory_fraction(fraction, device=None)\\nSet the memory fraction for a single process on XPU device. This function limits the amount of memory that the caching allocator can allocate on the specified XPU device. The allowed memory is computed as:\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.set_per_process_memory_fraction.html#torch.xpu.memory.set_per_process_memory_fraction')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.xpu.memory.set_per_process_memory_fraction.html#torch.xpu.memory.set_per_process_memory_fraction')",
+    "inspection": true
+  },
+  "xpu.memory.use_mem_pool": {
+    "signature": "xpu.memory.use_mem_pool(pool, device=None)",
+    "description": "A context manager that routes allocations to a given pool.",
+    "parameters": {
+      "pool": "a MemPool object to be made active so that allocations route to this pool.",
+      "device": "Device on which to allocate the tensor."
+    },
+    "returns": "Depends on input",
+    "note": "Availability depends on the installed PyTorch build, device and driver.",
+    "example": "import inspect\ntry:\n    import torch.xpu.memory\n    print(inspect.getdoc(torch.xpu.memory.use_mem_pool) or 'xpu.memory.use_mem_pool(pool, device=None)\\nA context manager that routes allocations to a given pool.\\nhttps://docs.pytorch.org/docs/2.16/xpu.html#torch.xpu.use_mem_pool')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/xpu.html#torch.xpu.use_mem_pool')",
+    "inspection": true
+  }
+}

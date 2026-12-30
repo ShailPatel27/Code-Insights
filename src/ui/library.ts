@@ -90,7 +90,27 @@ export class Library implements vscode.TreeDataProvider<Node> {
               base_python: 'Python',
               'java.lang': 'Java · java.lang',
               numpy: 'NumPy',
+              torch: 'PyTorch',
+              tensorflow: 'TensorFlow',
+              keras: 'Keras',
               matplotlib: 'Matplotlib',
+              seaborn: 'Seaborn',
+              sklearn: 'scikit-learn',
+              mediapipe: 'MediaPipe',
+              cv2: 'OpenCV',
+              ultralytics: 'Ultralytics',
+              langchain: 'LangChain',
+              langchain_core: 'LangChain Core',
+              langgraph: 'LangGraph',
+              langgraph_sdk: 'LangGraph SDK',
+              langsmith: 'LangSmith',
+              pydantic: 'Pydantic',
+              pydantic_core: 'Pydantic Core',
+              pydantic_settings: 'Pydantic Settings',
+              starlette: 'Starlette',
+              fastapi: 'FastAPI',
+              streamlit: 'Streamlit',
+              django: 'Django',
             } as Record<string, string>
           )[name] ?? name,
         icon: 'library',
@@ -103,7 +123,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
     }
     return nodes;
   }
-  async pick(exclude?: string) {
+  async pick(exclude?: string, title = 'Search Code Insights') {
     const options = [...this.catalog.index]
       .filter(([key]) => key !== exclude)
       .map(([key, meta]) => ({
@@ -111,16 +131,21 @@ export class Library implements vscode.TreeDataProvider<Node> {
         description:
           meta.language +
           ' / ' +
-          meta.group +
+          (meta.library === 'torch' ? 'PyTorch / ' : '') + meta.group +
           '  ' +
           key
+            .replace(/^mediapipe\./, 'mp.')
+            .replace(/^seaborn\.objects\./, 'so.')
+            .replace(/^seaborn\./, 'sns.')
+            .replace(/^tensorflow\./, 'tf.')
+            .replace(/^keras\./, 'tf.keras.')
             .replace(/^numpy\./, 'np.')
             .replace(/^pandas\./, 'pd.')
             .replace(/^matplotlib\.pyplot\./, 'plt.'),
       }));
     return (
       await vscode.window.showQuickPick(options, {
-        title: exclude ? 'Compare ' + exclude + ' with…' : 'Search Code Insights',
+        title,
         matchOnDescription: true,
         placeHolder: 'Try sorted, np.zeros, DataFrame or Math.sqrt',
       })

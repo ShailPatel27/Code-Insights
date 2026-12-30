@@ -1,0 +1,1057 @@
+{
+  "SIFT_create": {
+    "signature": "SIFT_create(nfeatures=..., nOctaveLayers=..., contrastThreshold=..., edgeThreshold=..., sigma=..., enable_precise_upscale=...)",
+    "description": "Create SIFT with specified descriptorType.",
+    "returns": "SIFT",
+    "parameters": {
+      "nfeatures": "The number of best features to retain.",
+      "nOctaveLayers": "The number of layers in each octave.",
+      "contrastThreshold": "The contrast threshold used to filter out weak features in semi-uniform (low-contrast) regions.",
+      "edgeThreshold": "The threshold used to filter out edge-like features.",
+      "sigma": "The sigma of the Gaussian applied to the input image at the octave \\0.",
+      "enable_precise_upscale": "Whether to enable precise upscaling in the scale pyramid, which maps index",
+      "descriptorType": "The type of descriptors."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "resultType": "cv2.SIFT",
+    "example": "import cv2\nprint(type(cv2.SIFT_create()).__name__)"
+  },
+  "SVBackSubst": {
+    "signature": "SVBackSubst(w, u, vt, rhs, dst=...)",
+    "description": "wrap SVD::backSubst",
+    "returns": "ndarray",
+    "parameters": {
+      "w": "W (ndarray).",
+      "u": "U (ndarray).",
+      "vt": "Vt (ndarray).",
+      "rhs": "Rhs (ndarray).",
+      "dst": "Dst (ndarray | None)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.SVBackSubst) or 'SVBackSubst(w, u, vt, rhs, dst=...) -> ndarray')"
+  },
+  "SVDecomp": {
+    "signature": "SVDecomp(src, w=..., u=..., vt=..., flags=...)",
+    "description": "wrap SVD::compute",
+    "returns": "tuple[ndarray, ndarray, ndarray]",
+    "parameters": {
+      "src": "Src (ndarray).",
+      "w": "W (ndarray | None).",
+      "u": "U (ndarray | None).",
+      "vt": "Vt (ndarray | None).",
+      "flags": "Flags (int)."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.SVDecomp(a))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.SVDecomp(a))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "Scharr": {
+    "signature": "Scharr(src, ddepth, dx, dy, dst=..., scale=..., delta=..., borderType=...)",
+    "description": "Calculates the first x- or y- image derivative using Scharr operator.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input image.",
+      "ddepth": "output image depth, see",
+      "dx": "order of the derivative x.",
+      "dy": "order of the derivative y.",
+      "dst": "output image of the same size and the same number of channels as src.",
+      "scale": "optional scale factor for the computed derivative values; by default, no scaling is applied (see getDerivKernels for details).",
+      "delta": "optional delta value that is added to the results prior to storing them in dst.",
+      "borderType": "pixel extrapolation method, see BorderTypes."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.Scharr(img, cv2.CV_32F, 1, 0))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.Scharr(img, cv2.CV_32F, 1, 0))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "SimpleBlobDetector_create": {
+    "signature": "SimpleBlobDetector_create(parameters=...)",
+    "description": "Flag to enable contour collection.",
+    "returns": "SimpleBlobDetector",
+    "parameters": {
+      "parameters": "Parameters (SimpleBlobDetector.Params)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.SimpleBlobDetector",
+    "example": "import cv2\nprint(type(cv2.SimpleBlobDetector_create()).__name__)"
+  },
+  "Sobel": {
+    "signature": "Sobel(src, ddepth, dx, dy, dst=..., ksize=..., scale=..., delta=..., borderType=...)",
+    "description": "Calculates the first, second, third, or mixed image derivatives using an extended Sobel operator.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input image.",
+      "ddepth": "output image depth, see",
+      "dx": "order of the derivative x.",
+      "dy": "order of the derivative y.",
+      "dst": "output image of the same size and the same number of channels as src .",
+      "ksize": "size of the extended Sobel kernel; it must be 1, 3, 5, or 7.",
+      "scale": "optional scale factor for the computed derivative values; by default, no scaling is applied (see getDerivKernels for details).",
+      "delta": "optional delta value that is added to the results prior to storing them in dst.",
+      "borderType": "pixel extrapolation method, see BorderTypes."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.Sobel(img, cv2.CV_32F, 1, 0))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.Sobel(img, cv2.CV_32F, 1, 0))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "SparsePyrLKOpticalFlow_create": {
+    "signature": "SparsePyrLKOpticalFlow_create(winSize=..., maxLevel=..., crit=..., flags=..., minEigThreshold=...)",
+    "description": "Sparse pyr lkoptical flow create for OpenCV.",
+    "returns": "SparsePyrLKOpticalFlow",
+    "parameters": {
+      "winSize": "Win size (Size).",
+      "maxLevel": "Max level (int).",
+      "crit": "Crit (TermCriteria).",
+      "flags": "Flags (int).",
+      "minEigThreshold": "Min eig threshold (float)."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.SparsePyrLKOpticalFlow",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.SparsePyrLKOpticalFlow_create) or 'SparsePyrLKOpticalFlow_create(winSize=..., maxLevel=..., crit=..., flags=..., minEigThreshold=...) -> SparsePyrLKOpticalFlow')"
+  },
+  "StereoBM_create": {
+    "signature": "StereoBM_create(numDisparities=..., blockSize=...)",
+    "description": "Creates StereoBM object",
+    "returns": "StereoBM",
+    "parameters": {
+      "numDisparities": "the disparity search range.",
+      "blockSize": "the linear size of the blocks compared by the algorithm."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.StereoBM",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.StereoBM_create) or 'StereoBM_create(numDisparities=..., blockSize=...) -> StereoBM')"
+  },
+  "StereoSGBM_create": {
+    "signature": "StereoSGBM_create(minDisparity=..., numDisparities=..., blockSize=..., P1=..., P2=..., disp12MaxDiff=..., preFilterCap=..., uniquenessRatio=..., speckleWindowSize=..., speckleRange=..., mode=...)",
+    "description": "Creates StereoSGBM object",
+    "returns": "StereoSGBM",
+    "parameters": {
+      "minDisparity": "Minimum possible disparity value.",
+      "numDisparities": "Maximum disparity minus minimum disparity.",
+      "blockSize": "Matched block size.",
+      "P1": "The first parameter controlling the disparity smoothness.",
+      "P2": "The second parameter controlling the disparity smoothness.",
+      "disp12MaxDiff": "Maximum allowed difference (in integer pixel units) in the left-right disparity check.",
+      "preFilterCap": "Truncation value for the prefiltered image pixels.",
+      "uniquenessRatio": "Margin in percentage by which the best (minimum) computed cost function value should \"win\" the second best value to consider the found match correct.",
+      "speckleWindowSize": "Maximum size of smooth disparity regions to consider their noise speckles and invalidate.",
+      "speckleRange": "Maximum disparity variation within each connected component.",
+      "mode": "Set it to StereoSGBM::MODE_HH to run the full-scale two-pass dynamic programming algorithm."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.StereoSGBM",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.StereoSGBM_create) or 'StereoSGBM_create(minDisparity=..., numDisparities=..., blockSize=..., P1=..., P2=..., disp12MaxDiff=..., preFilterCap=..., uniquenessRatio=..., speckleWindowSize=..., speckleRange=..., mode=...) -> StereoSGBM')"
+  },
+  "Stitcher_create": {
+    "signature": "Stitcher_create(mode=...)",
+    "description": "Creates a Stitcher configured in one of the stitching modes.",
+    "returns": "Stitcher",
+    "parameters": {
+      "mode": "Scenario for stitcher operation."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "resultType": "cv2.Stitcher",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.Stitcher_create) or 'Stitcher_create(mode=...) -> Stitcher')"
+  },
+  "sampsonDistance": {
+    "signature": "sampsonDistance(pt1, pt2, F)",
+    "description": "Calculates the Sampson Distance between two points.",
+    "returns": "float",
+    "parameters": {
+      "pt1": "first homogeneous 2d point",
+      "pt2": "second homogeneous 2d point",
+      "F": "fundamental matrix"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.sampsonDistance) or 'sampsonDistance(pt1, pt2, F) -> float')"
+  },
+  "saveMesh": {
+    "signature": "saveMesh(filename, vertices, indices, normals=..., colors=..., texCoords=...)",
+    "description": "Saves a mesh to a specified file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Name of the file.",
+      "vertices": "vertex coordinates, each value contains 3 floats",
+      "indices": "per-face list of vertices, each value is a vector of ints",
+      "normals": "per-vertex normals, each value contains 3 floats",
+      "colors": "per-vertex colors, each value contains 3 floats",
+      "texCoords": "per-vertex texture coordinates, each value contains 2 or 3 floats"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.saveMesh) or 'saveMesh(filename, vertices, indices, normals=..., colors=..., texCoords=...) -> None')"
+  },
+  "savePointCloud": {
+    "signature": "savePointCloud(filename, vertices, normals=..., rgb=...)",
+    "description": "Saves a point cloud to a specified file.",
+    "returns": "None",
+    "parameters": {
+      "filename": "Name of the file",
+      "vertices": "vertex coordinates, each value contains 3 floats",
+      "normals": "per-vertex normals, each value contains 3 floats",
+      "rgb": "per-vertex colors, each value contains 3 floats"
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.savePointCloud) or 'savePointCloud(filename, vertices, normals=..., rgb=...) -> None')"
+  },
+  "saveWindowParameters": {
+    "signature": "saveWindowParameters(windowName)",
+    "description": "Saves parameters of the specified window.",
+    "returns": "None",
+    "parameters": {
+      "windowName": "Name of the window."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.saveWindowParameters) or 'saveWindowParameters(windowName) -> None')"
+  },
+  "scaleAdd": {
+    "signature": "scaleAdd(src1, alpha, src2, dst=...)",
+    "description": "Calculates the sum of a scaled array and another array.",
+    "returns": "ndarray",
+    "parameters": {
+      "src1": "first input array.",
+      "alpha": "scale factor for the first array.",
+      "src2": "second input array of the same size and type as src1.",
+      "dst": "output array of the same size and type as src1."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.scaleAdd(img, 0.5, img.T))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.scaleAdd(img, 0.5, img.T))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "seamlessClone": {
+    "signature": "seamlessClone(src, dst, mask, p, flags, blend=...)",
+    "description": "Performs seamless cloning to blend a region from a source image into a destination image.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "The source image (8-bit 3-channel), from which a region will be blended into the destination.",
+      "dst": "The destination image (8-bit 3-channel), where the src image will be blended.",
+      "mask": "A binary mask (8-bit, 1, 3, or 4-channel) specifying the region in the source image to blend.",
+      "p": "The point where the center of the src image is placed in the dst image.",
+      "flags": "Flags that control the type of cloning method, can take values of cv::SeamlessCloneFlags.",
+      "blend": "The output image that stores the result of the seamless cloning."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.seamlessClone) or 'seamlessClone(src, dst, mask, p, flags, blend=...) -> ndarray')"
+  },
+  "selectROI": {
+    "signature": "selectROI(windowName, img, showCrosshair=..., fromCenter=..., printNotice=...)",
+    "description": "Allows users to select a ROI on the given image.",
+    "returns": "Rect",
+    "parameters": {
+      "windowName": "name of the window where selection process will be shown.",
+      "img": "image to select a ROI.",
+      "showCrosshair": "if true crosshair of selection rectangle will be shown.",
+      "fromCenter": "if true center of selection will match initial mouse position.",
+      "printNotice": "if true a notice to select ROI or cancel selection will be printed in console."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.selectROI) or 'selectROI(windowName, img, showCrosshair=..., fromCenter=..., printNotice=...) -> Rect')"
+  },
+  "selectROIs": {
+    "signature": "selectROIs(windowName, img, showCrosshair=..., fromCenter=..., printNotice=...)",
+    "description": "Allows users to select multiple ROIs on the given image.",
+    "returns": "Sequence[Rect]",
+    "parameters": {
+      "windowName": "name of the window where selection process will be shown.",
+      "img": "image to select a ROI.",
+      "showCrosshair": "if true crosshair of selection rectangle will be shown.",
+      "fromCenter": "if true center of selection will match initial mouse position.",
+      "printNotice": "if true a notice to select ROI or cancel selection will be printed in console."
+    },
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.selectROIs) or 'selectROIs(windowName, img, showCrosshair=..., fromCenter=..., printNotice=...) -> Sequence[Rect]')"
+  },
+  "sepFilter2D": {
+    "signature": "sepFilter2D(src, ddepth, kernelX, kernelY, dst=..., anchor=..., delta=..., borderType=...)",
+    "description": "Applies a separable linear filter to an image.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "Source image.",
+      "ddepth": "Destination image depth, see",
+      "kernelX": "Coefficients for filtering each row.",
+      "kernelY": "Coefficients for filtering each column.",
+      "dst": "Destination image of the same size and the same number of channels as src .",
+      "anchor": "Anchor position within the kernel.",
+      "delta": "Value added to the filtered results before storing them.",
+      "borderType": "Pixel extrapolation method, see BorderTypes."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.sepFilter2D(img, -1, np.ones(3) / 3, np.ones(3) / 3))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.sepFilter2D(img, -1, np.ones(3) / 3, np.ones(3) / 3))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "setIdentity": {
+    "signature": "setIdentity(mtx, s=...)",
+    "description": "Initializes a scaled identity matrix.",
+    "returns": "ndarray",
+    "parameters": {
+      "mtx": "matrix to initialize (not necessarily square).",
+      "s": "value to assign to diagonal elements."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setIdentity) or 'setIdentity(mtx, s=...) -> ndarray')"
+  },
+  "setMouseCallback": {
+    "signature": "setMouseCallback(window_name, on_mouse, param=...)",
+    "description": "Sets the mouse callback.",
+    "returns": "None",
+    "parameters": {
+      "window_name": "Window name (str).",
+      "on_mouse": "On mouse (Callable[[int, int, int, int, Any | None], None]).",
+      "param": "Param (Any | None)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setMouseCallback) or 'setMouseCallback(window_name, on_mouse, param=...) -> None')"
+  },
+  "setNumThreads": {
+    "signature": "setNumThreads(nthreads)",
+    "description": "OpenCV will try to set the number of threads for subsequent parallel regions.",
+    "returns": "None",
+    "parameters": {
+      "nthreads": "Number of threads used by OpenCV."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setNumThreads) or 'setNumThreads(nthreads) -> None')"
+  },
+  "setRNGSeed": {
+    "signature": "setRNGSeed(seed)",
+    "description": "Sets state of default random number generator.",
+    "returns": "None",
+    "parameters": {
+      "seed": "new state for default random number generator"
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setRNGSeed) or 'setRNGSeed(seed) -> None')"
+  },
+  "setTrackbarMax": {
+    "signature": "setTrackbarMax(trackbarname, winname, maxval)",
+    "description": "Sets the trackbar maximum position.",
+    "returns": "None",
+    "parameters": {
+      "trackbarname": "Name of the trackbar.",
+      "winname": "Name of the window that is the parent of trackbar.",
+      "maxval": "New maximum position."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setTrackbarMax) or 'setTrackbarMax(trackbarname, winname, maxval) -> None')"
+  },
+  "setTrackbarMin": {
+    "signature": "setTrackbarMin(trackbarname, winname, minval)",
+    "description": "Sets the trackbar minimum position.",
+    "returns": "None",
+    "parameters": {
+      "trackbarname": "Name of the trackbar.",
+      "winname": "Name of the window that is the parent of trackbar.",
+      "minval": "New minimum position."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setTrackbarMin) or 'setTrackbarMin(trackbarname, winname, minval) -> None')"
+  },
+  "setTrackbarPos": {
+    "signature": "setTrackbarPos(trackbarname, winname, pos)",
+    "description": "Sets the trackbar position.",
+    "returns": "None",
+    "parameters": {
+      "trackbarname": "Name of the trackbar.",
+      "winname": "Name of the window that is the parent of trackbar.",
+      "pos": "New position."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setTrackbarPos) or 'setTrackbarPos(trackbarname, winname, pos) -> None')"
+  },
+  "setUseExactNumpyDtypes": {
+    "signature": "setUseExactNumpyDtypes(flag)",
+    "description": "Keep output bfloat16 / float8 arrays at their exact dtype (registered by the ml_dtypes package, which must be imported) instead of widening them to float32.",
+    "returns": "None",
+    "parameters": {
+      "flag": "Flag (bool)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setUseExactNumpyDtypes) or 'setUseExactNumpyDtypes(flag) -> None')"
+  },
+  "setUseOptimized": {
+    "signature": "setUseOptimized(onoff)",
+    "description": "Enables or disables the optimized code.",
+    "returns": "None",
+    "parameters": {
+      "onoff": "The boolean flag specifying whether the optimized code should be used (onoff=true) or not (onoff=false)."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setUseOptimized) or 'setUseOptimized(onoff) -> None')"
+  },
+  "setWindowProperty": {
+    "signature": "setWindowProperty(winname, prop_id, prop_value)",
+    "description": "Changes parameters of a window dynamically.",
+    "returns": "None",
+    "parameters": {
+      "winname": "Name of the window.",
+      "prop_id": "Window property to edit.",
+      "prop_value": "New value of the window property."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setWindowProperty) or 'setWindowProperty(winname, prop_id, prop_value) -> None')"
+  },
+  "setWindowTitle": {
+    "signature": "setWindowTitle(winname, title)",
+    "description": "Updates window title",
+    "returns": "None",
+    "parameters": {
+      "winname": "Name of the window.",
+      "title": "New title."
+    },
+    "note": "Changing this setting can affect subsequent calls on the same object.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.setWindowTitle) or 'setWindowTitle(winname, title) -> None')"
+  },
+  "slice": {
+    "signature": "slice(src, starts, ends, steps, dst=...)",
+    "description": "Copies a strided slice of an n-dimensional array.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input array; may be multi-channel and non-continuous",
+      "starts": "first index along each sliced axis",
+      "ends": "end index (exclusive) along each sliced axis",
+      "steps": "step along each sliced axis (non-zero, may be negative); empty means all ones",
+      "dst": "output array of the same type as src"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.slice) or 'slice(src, starts, ends, steps, dst=...) -> ndarray')"
+  },
+  "solve": {
+    "signature": "solve(src1, src2, dst=..., flags=...)",
+    "description": "Solves one or more linear systems or least-squares problems.",
+    "returns": "tuple[bool, ndarray]",
+    "parameters": {
+      "src1": "input matrix on the left-hand side of the system.",
+      "src2": "input matrix on the right-hand side of the system.",
+      "dst": "output solution.",
+      "flags": "solution (matrix inversion) method (DecompTypes)"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "example": "import cv2\nimport numpy as np\na = np.eye(2)\nprint(cv2.solve(np.eye(2), np.array([[2.0], [3.0]])))"
+  },
+  "solveCubic": {
+    "signature": "solveCubic(coeffs, roots=...)",
+    "description": "Finds the real roots of a cubic equation.",
+    "returns": "tuple[int, ndarray]",
+    "parameters": {
+      "coeffs": "equation coefficients, an array of 3 or 4 elements.",
+      "roots": "output array of real roots that has 0, 1, 2 or 3 elements."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.solveCubic) or 'solveCubic(coeffs, roots=...) -> tuple[int, ndarray]')"
+  },
+  "solveLP": {
+    "signature": "solveLP(Func, Constr, constr_eps, z=...)",
+    "description": "Solve given (non-integer) linear programming problem using the Simplex Algorithm (Simplex Method).",
+    "returns": "tuple[int, ndarray]",
+    "parameters": {
+      "Func": "This row-vector corresponds to",
+      "Constr": "m-by-n+1 matrix, whose rightmost column corresponds to",
+      "constr_eps": "allowed numeric disparity for constraints",
+      "z": "The solution will be returned here as a column-vector - it corresponds to"
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.solveLP) or 'solveLP(Func, Constr, constr_eps, z=...) -> tuple[int, ndarray]')"
+  },
+  "solveP3P": {
+    "signature": "solveP3P(objectPoints, imagePoints, cameraMatrix, distCoeffs, flags, rvecs=..., tvecs=...)",
+    "description": "Finds an object pose",
+    "returns": "tuple[int, Sequence[ndarray], Sequence[ndarray]]",
+    "parameters": {
+      "objectPoints": "Array of object points in the object coordinate space, 3x3 1-channel or 1x3/3x1 3-channel.",
+      "imagePoints": "Array of corresponding image points, 3x2 1-channel or 1x3/3x1 2-channel.",
+      "cameraMatrix": "Input camera intrinsic matrix",
+      "distCoeffs": "Input vector of distortion coefficients",
+      "flags": "Method for solving a P3P problem: -",
+      "rvecs": "Output rotation vectors (see",
+      "tvecs": "Output translation vectors."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.solveP3P) or 'solveP3P(objectPoints, imagePoints, cameraMatrix, distCoeffs, flags, rvecs=..., tvecs=...) -> tuple[int, Sequence[ndarray], Sequence[ndarray]]')"
+  },
+  "solvePnP": {
+    "signature": "solvePnP(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvec=..., tvec=..., useExtrinsicGuess=..., flags=...)",
+    "description": "Finds an object pose",
+    "returns": "tuple[bool, ndarray, ndarray]",
+    "parameters": {
+      "objectPoints": "Array of object points in the object coordinate space, Nx3 1-channel or 1xN/Nx1 3-channel, where N is the number of points.",
+      "imagePoints": "Array of corresponding image points, Nx2 1-channel or 1xN/Nx1 2-channel, where N is the number of points.",
+      "cameraMatrix": "Input camera intrinsic matrix",
+      "distCoeffs": "Input vector of distortion coefficients",
+      "rvec": "Output rotation vector (see",
+      "tvec": "Output translation vector.",
+      "useExtrinsicGuess": "Parameter used for SOLVEPNP_ITERATIVE.",
+      "flags": "Method for solving a PnP problem: see"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.solvePnP) or 'solvePnP(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvec=..., tvec=..., useExtrinsicGuess=..., flags=...) -> tuple[bool, ndarray, ndarray]')"
+  },
+  "solvePnPGeneric": {
+    "signature": "solvePnPGeneric(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvecs=..., tvecs=..., useExtrinsicGuess=..., flags=..., rvec=..., tvec=..., reprojectionError=...)",
+    "description": "Finds an object pose",
+    "returns": "tuple[int, Sequence[ndarray], Sequence[ndarray], ndarray]",
+    "parameters": {
+      "objectPoints": "Array of object points in the object coordinate space, Nx3 1-channel or 1xN/Nx1 3-channel, where N is the number of points.",
+      "imagePoints": "Array of corresponding image points, Nx2 1-channel or 1xN/Nx1 2-channel, where N is the number of points.",
+      "cameraMatrix": "Input camera intrinsic matrix",
+      "distCoeffs": "Input vector of distortion coefficients",
+      "rvecs": "Vector of output rotation vectors (see",
+      "tvecs": "Vector of output translation vectors.",
+      "useExtrinsicGuess": "Parameter used for SOLVEPNP_ITERATIVE.",
+      "flags": "Method for solving a PnP problem: see",
+      "rvec": "Rotation vector used to initialize an iterative PnP refinement algorithm, when flag is",
+      "tvec": "Translation vector used to initialize an iterative PnP refinement algorithm, when flag is",
+      "reprojectionError": "Optional vector of reprojection error, that is the RMS error ("
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.solvePnPGeneric) or 'solvePnPGeneric(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvecs=..., tvecs=..., useExtrinsicGuess=..., flags=..., rvec=..., tvec=..., reprojectionError=...) -> tuple[int, Sequence[ndarray], Sequence[ndarray], ndarray]')"
+  },
+  "solvePnPRansac": {
+    "signature": "solvePnPRansac(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvec=..., tvec=..., useExtrinsicGuess=..., iterationsCount=..., reprojectionError=..., confidence=..., inliers=..., flags=...)",
+    "description": "Finds an object pose",
+    "returns": "tuple[bool, ndarray, ndarray, ndarray]",
+    "parameters": {
+      "objectPoints": "Array of object points in the object coordinate space, Nx3 1-channel or 1xN/Nx1 3-channel, where N is the number of points.",
+      "imagePoints": "Array of corresponding image points, Nx2 1-channel or 1xN/Nx1 2-channel, where N is the number of points.",
+      "cameraMatrix": "Input camera intrinsic matrix",
+      "distCoeffs": "Input vector of distortion coefficients",
+      "rvec": "Output rotation vector (see",
+      "tvec": "Output translation vector.",
+      "useExtrinsicGuess": "Parameter used for",
+      "iterationsCount": "Number of iterations.",
+      "reprojectionError": "Inlier threshold value used by the RANSAC procedure.",
+      "confidence": "The probability that the algorithm produces a useful result.",
+      "inliers": "Output vector that contains indices of inliers in objectPoints and imagePoints .",
+      "flags": "Method for solving a PnP problem (see",
+      "params": "Params (UsacParams)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.solvePnPRansac) or 'solvePnPRansac(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvec=..., tvec=..., useExtrinsicGuess=..., iterationsCount=..., reprojectionError=..., confidence=..., inliers=..., flags=...) -> tuple[bool, ndarray, ndarray, ndarray]')"
+  },
+  "solvePnPRefineLM": {
+    "signature": "solvePnPRefineLM(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvec, tvec, criteria=...)",
+    "description": "Refine a pose (the translation and the rotation that transform a 3D point expressed in the object coordinate frame to the camera coordinate frame) from a 3D-2D point correspondences and starting from an initial solution.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "objectPoints": "Array of object points in the object coordinate space, Nx3 1-channel or 1xN/Nx1 3-channel, where N is the number of points.",
+      "imagePoints": "Array of corresponding image points, Nx2 1-channel or 1xN/Nx1 2-channel, where N is the number of points.",
+      "cameraMatrix": "Input camera intrinsic matrix",
+      "distCoeffs": "Input vector of distortion coefficients",
+      "rvec": "Input/Output rotation vector (see",
+      "tvec": "Input/Output translation vector.",
+      "criteria": "Criteria when to stop the Levenberg-Marquard iterative algorithm."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.solvePnPRefineLM) or 'solvePnPRefineLM(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvec, tvec, criteria=...) -> tuple[ndarray, ndarray]')"
+  },
+  "solvePnPRefineVVS": {
+    "signature": "solvePnPRefineVVS(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvec, tvec, criteria=..., VVSlambda=...)",
+    "description": "Refine a pose (the translation and the rotation that transform a 3D point expressed in the object coordinate frame to the camera coordinate frame) from a 3D-2D point correspondences and starting from an initial solution.",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "objectPoints": "Array of object points in the object coordinate space, Nx3 1-channel or 1xN/Nx1 3-channel, where N is the number of points.",
+      "imagePoints": "Array of corresponding image points, Nx2 1-channel or 1xN/Nx1 2-channel, where N is the number of points.",
+      "cameraMatrix": "Input camera intrinsic matrix",
+      "distCoeffs": "Input vector of distortion coefficients",
+      "rvec": "Input/Output rotation vector (see",
+      "tvec": "Input/Output translation vector.",
+      "criteria": "Criteria when to stop the Levenberg-Marquard iterative algorithm.",
+      "VVSlambda": "Gain for the virtual visual servoing control law, equivalent to the"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.solvePnPRefineVVS) or 'solvePnPRefineVVS(objectPoints, imagePoints, cameraMatrix, distCoeffs, rvec, tvec, criteria=..., VVSlambda=...) -> tuple[ndarray, ndarray]')"
+  },
+  "solvePoly": {
+    "signature": "solvePoly(coeffs, roots=..., maxIters=...)",
+    "description": "Finds the real or complex roots of a polynomial equation.",
+    "returns": "tuple[float, ndarray]",
+    "parameters": {
+      "coeffs": "array of polynomial coefficients.",
+      "roots": "output (complex) array of roots.",
+      "maxIters": "maximum number of iterations the algorithm does."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.solvePoly) or 'solvePoly(coeffs, roots=..., maxIters=...) -> tuple[float, ndarray]')"
+  },
+  "sort": {
+    "signature": "sort(src, flags, dst=...)",
+    "description": "Sorts each row or each column of a matrix.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input single-channel array.",
+      "flags": "operation flags, a combination of SortFlags",
+      "dst": "output array of the same size and type as src."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.sort(img, cv2.SORT_EVERY_ROW | cv2.SORT_DESCENDING))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.sort(img, cv2.SORT_EVERY_ROW | cv2.SORT_DESCENDING))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "sortIdx": {
+    "signature": "sortIdx(src, flags, dst=...)",
+    "description": "Sorts each row or each column of a matrix.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input single-channel array.",
+      "flags": "operation flags that could be a combination of cv::SortFlags",
+      "dst": "output integer array of the same size as src."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.sortIdx(img, cv2.SORT_EVERY_ROW | cv2.SORT_DESCENDING))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.sortIdx(img, cv2.SORT_EVERY_ROW | cv2.SORT_DESCENDING))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "spatialGradient": {
+    "signature": "spatialGradient(src, dx=..., dy=..., ksize=..., borderType=...)",
+    "description": "Calculates the first order image derivative in both x and y using a Sobel operator",
+    "returns": "tuple[ndarray, ndarray]",
+    "parameters": {
+      "src": "input image.",
+      "dx": "output image with first-order derivative in x.",
+      "dy": "output image with first-order derivative in y.",
+      "ksize": "size of Sobel kernel.",
+      "borderType": "pixel extrapolation method, see BorderTypes."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.spatialGradient) or 'spatialGradient(src, dx=..., dy=..., ksize=..., borderType=...) -> tuple[ndarray, ndarray]')"
+  },
+  "split": {
+    "signature": "split(m, mv=...)",
+    "description": "Splits an n-dimensional array into several arrays along the given axis.",
+    "returns": "Sequence[ndarray]",
+    "parameters": {
+      "m": "input multi-channel array.",
+      "mv": "output vector of arrays; the arrays themselves are reallocated, if needed.",
+      "src": "input array; may be multi-channel and non-continuous",
+      "axis": "axis to split along; -src.dims <= axis < src.dims",
+      "sizes": "size of each output array along",
+      "dst": "output arrays, one per element of"
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nbgr = np.stack([img, img, 255 - img], axis=-1)\nprint(cv2.split(bgr))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nbgr = np.stack([img, img, 255 - img], axis=-1)\nprint(cv2.split(bgr))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "sqrBoxFilter": {
+    "signature": "sqrBoxFilter(src, ddepth, ksize, dst=..., anchor=..., normalize=..., borderType=...)",
+    "description": "Calculates the normalized sum of squares of the pixel values overlapping the filter.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input image",
+      "ddepth": "the output image depth (-1 to use src.depth())",
+      "ksize": "kernel size",
+      "dst": "output image of the same size and type as src",
+      "anchor": "kernel anchor point.",
+      "normalize": "flag, specifying whether the kernel is to be normalized by it's area or not.",
+      "borderType": "border mode used to extrapolate pixels outside of the image, see BorderTypes."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.sqrBoxFilter(img, cv2.CV_32F, (3, 3)))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.sqrBoxFilter(img, cv2.CV_32F, (3, 3)))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "sqrt": {
+    "signature": "sqrt(src, dst=...)",
+    "description": "Calculates a square root of array elements.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input floating-point array.",
+      "dst": "output array of the same size and type as src."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.sqrt(a))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\na = img.astype(np.float32) + 1\nprint(cv2.sqrt(a))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "squeeze": {
+    "signature": "squeeze(src, dst=..., axes=...)",
+    "description": "Removes axes of size 1 from an n-dimensional array.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input array",
+      "dst": "output array",
+      "axes": "axes to remove, each of size 1; negative values count from the end."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.squeeze) or 'squeeze(src, dst=..., axes=...) -> ndarray')"
+  },
+  "stackBlur": {
+    "signature": "stackBlur(src, ksize, dst=...)",
+    "description": "Blurs an image using the stackBlur.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "input image.",
+      "ksize": "stack-blurring kernel size.",
+      "dst": "output image of the same size and type as src."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.stackBlur) or 'stackBlur(src, ksize, dst=...) -> ndarray')"
+  },
+  "startWindowThread": {
+    "signature": "startWindowThread()",
+    "description": "Start window thread for OpenCV.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The available overloads depend on your OpenCV build.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.startWindowThread) or 'startWindowThread() -> int')"
+  },
+  "stereoCalibrate": {
+    "signature": "stereoCalibrate(objectPoints, imagePoints1, imagePoints2, cameraMatrix1, distCoeffs1, cameraMatrix2, distCoeffs2, imageSize, R=..., T=..., E=..., F=..., flags=..., criteria=...)",
+    "description": "Stereo calibrate for OpenCV.",
+    "returns": "tuple[float, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray]",
+    "parameters": {
+      "objectPoints": "Object points (Sequence[ndarray]).",
+      "imagePoints1": "Image points1 (Sequence[ndarray]).",
+      "imagePoints2": "Image points2 (Sequence[ndarray]).",
+      "cameraMatrix1": "Camera matrix1 (ndarray).",
+      "distCoeffs1": "Dist coeffs1 (ndarray).",
+      "cameraMatrix2": "Camera matrix2 (ndarray).",
+      "distCoeffs2": "Dist coeffs2 (ndarray).",
+      "imageSize": "Image size (Size).",
+      "R": "R (ndarray | None).",
+      "T": "T (ndarray | None).",
+      "E": "E (ndarray | None).",
+      "F": "F (ndarray | None).",
+      "flags": "Flags (int).",
+      "criteria": "Criteria (TermCriteria).",
+      "perViewErrors": "Per view errors (ndarray | None)."
+    },
+    "note": "This binding has multiple overloads. The signature shows one form and the parameters include alternatives.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.stereoCalibrate) or 'stereoCalibrate(objectPoints, imagePoints1, imagePoints2, cameraMatrix1, distCoeffs1, cameraMatrix2, distCoeffs2, imageSize, R=..., T=..., E=..., F=..., flags=..., criteria=...) -> tuple[float, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray]')"
+  },
+  "stereoCalibrateExtended": {
+    "signature": "stereoCalibrateExtended(objectPoints, imagePoints1, imagePoints2, cameraMatrix1, distCoeffs1, cameraMatrix2, distCoeffs2, imageSize, R, T, E=..., F=..., rvecs=..., tvecs=..., perViewErrors=..., flags=..., criteria=...)",
+    "description": "Calibrates a stereo camera set up.",
+    "returns": "tuple[float, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, Sequence[ndarray], Sequence[ndarray], ndarray]",
+    "parameters": {
+      "objectPoints": "Vector of vectors of the calibration pattern points.",
+      "imagePoints1": "Vector of vectors of the projections of the calibration pattern points, observed by the first camera.",
+      "imagePoints2": "Vector of vectors of the projections of the calibration pattern points, observed by the second camera.",
+      "cameraMatrix1": "Input/output camera intrinsic matrix for the first camera, the same as in",
+      "distCoeffs1": "Input/output vector of distortion coefficients, the same as in",
+      "cameraMatrix2": "Input/output second camera intrinsic matrix for the second camera.",
+      "distCoeffs2": "Input/output lens distortion coefficients for the second camera.",
+      "imageSize": "Size of the image used only to initialize the camera intrinsic matrices.",
+      "R": "Output rotation matrix.",
+      "T": "Output translation vector, see description above.",
+      "E": "Output essential matrix.",
+      "F": "Output fundamental matrix.",
+      "rvecs": "Output vector of rotation vectors (",
+      "tvecs": "Output vector of translation vectors estimated for each pattern view, see parameter description of previous output parameter ( rvecs ).",
+      "perViewErrors": "Output vector of the RMS re-projection error estimated for each pattern view.",
+      "flags": "Different flags that may be zero or a combination of the following values: -",
+      "criteria": "Termination criteria for the iterative optimization algorithm."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.stereoCalibrateExtended) or 'stereoCalibrateExtended(objectPoints, imagePoints1, imagePoints2, cameraMatrix1, distCoeffs1, cameraMatrix2, distCoeffs2, imageSize, R, T, E=..., F=..., rvecs=..., tvecs=..., perViewErrors=..., flags=..., criteria=...) -> tuple[float, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, ndarray, Sequence[ndarray], Sequence[ndarray], ndarray]')"
+  },
+  "stereoRectify": {
+    "signature": "stereoRectify(cameraMatrix1, distCoeffs1, cameraMatrix2, distCoeffs2, imageSize, R, T, R1=..., R2=..., P1=..., P2=..., Q=..., flags=..., alpha=..., newImageSize=...)",
+    "description": "Computes rectification transforms for each head of a calibrated stereo camera.",
+    "returns": "tuple[ndarray, ndarray, ndarray, ndarray, ndarray, Rect, Rect]",
+    "parameters": {
+      "cameraMatrix1": "First camera intrinsic matrix.",
+      "distCoeffs1": "First camera distortion parameters.",
+      "cameraMatrix2": "Second camera intrinsic matrix.",
+      "distCoeffs2": "Second camera distortion parameters.",
+      "imageSize": "Size of the image used for stereo calibration.",
+      "R": "Rotation matrix from the coordinate system of the first camera to the second camera, see",
+      "T": "Translation vector from the coordinate system of the first camera to the second camera, see",
+      "R1": "Output 3x3 rectification transform (rotation matrix) for the first camera.",
+      "R2": "Output 3x3 rectification transform (rotation matrix) for the second camera.",
+      "P1": "Output 3x4 projection matrix in the new (rectified) coordinate systems for the first camera, i.e.",
+      "P2": "Output 3x4 projection matrix in the new (rectified) coordinate systems for the second camera, i.e.",
+      "Q": "Output",
+      "flags": "Operation flags that may be zero or",
+      "alpha": "Free scaling parameter.",
+      "newImageSize": "New image resolution after rectification."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.stereoRectify) or 'stereoRectify(cameraMatrix1, distCoeffs1, cameraMatrix2, distCoeffs2, imageSize, R, T, R1=..., R2=..., P1=..., P2=..., Q=..., flags=..., alpha=..., newImageSize=...) -> tuple[ndarray, ndarray, ndarray, ndarray, ndarray, Rect, Rect]')"
+  },
+  "stereoRectifyUncalibrated": {
+    "signature": "stereoRectifyUncalibrated(points1, points2, F, imgSize, H1=..., H2=..., threshold=...)",
+    "description": "Computes a rectification transform for an uncalibrated stereo camera.",
+    "returns": "tuple[bool, ndarray, ndarray]",
+    "parameters": {
+      "points1": "Array of feature points in the first image.",
+      "points2": "The corresponding points in the second image.",
+      "F": "Input fundamental matrix.",
+      "imgSize": "Size of the image.",
+      "H1": "Output rectification homography matrix for the first image.",
+      "H2": "Output rectification homography matrix for the second image.",
+      "threshold": "Optional threshold used to filter out the outliers."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.stereoRectifyUncalibrated) or 'stereoRectifyUncalibrated(points1, points2, F, imgSize, H1=..., H2=..., threshold=...) -> tuple[bool, ndarray, ndarray]')"
+  },
+  "stylization": {
+    "signature": "stylization(src, dst=..., sigma_s=..., sigma_r=...)",
+    "description": "Stylization aims to produce digital imagery with a wide variety of effects not focused on photorealism.",
+    "returns": "ndarray",
+    "parameters": {
+      "src": "Input 8-bit 3-channel image.",
+      "dst": "Output image with the same size and type as src.",
+      "sigma_s": "%Range between 0 to 200.",
+      "sigma_r": "%Range between 0 to 1."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "import cv2\nimport inspect\nprint(inspect.getdoc(cv2.stylization) or 'stylization(src, dst=..., sigma_s=..., sigma_r=...) -> ndarray')"
+  },
+  "subtract": {
+    "signature": "subtract(src1, src2, dst=..., mask=..., dtype=...)",
+    "description": "Calculates the per-element difference between two arrays or array and a scalar.",
+    "returns": "ndarray",
+    "parameters": {
+      "src1": "first input array or a scalar.",
+      "src2": "second input array or a scalar.",
+      "dst": "output array of the same size and the same number of channels as the input array.",
+      "mask": "optional operation mask; this is CV_8U, CV8S or CV_Bool single channel array that specifies elements of the output array to be changed.",
+      "dtype": "optional depth of the output array"
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "resultType": "numpy.ndarray",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.subtract(img, img.T))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.subtract(img, img.T))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  },
+  "sumElems": {
+    "signature": "sumElems(src)",
+    "description": "Calculates the sum of array elements.",
+    "returns": "tuple[float, float, float, float]",
+    "parameters": {
+      "src": "input array that must have from 1 to 4 channels."
+    },
+    "note": "Check the input depth and channel count. Pixel coordinates use (x, y) while NumPy indexes rows first.",
+    "example": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nprint(cv2.sumElems(img))",
+    "playground": {
+      "template": "import cv2\nimport numpy as np\nimg = np.array([[0, 20, 50, 90], [30, 60, 90, 120], [60, 100, 140, 180], [100, 150, 200, 255]], dtype=np.uint8)\nimg = np.clip(img.astype(np.int16) + {{offset}}, 0, 255).astype(np.uint8)\nprint(cv2.sumElems(img))",
+      "inputs": [
+        {
+          "name": "offset",
+          "type": "select",
+          "label": "Brightness adjustment",
+          "options": [
+            0,
+            -30,
+            30
+          ],
+          "default": 0
+        }
+      ]
+    }
+  }
+}

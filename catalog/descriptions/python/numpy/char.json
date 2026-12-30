@@ -1,0 +1,1488 @@
+{
+  "char.add": {
+    "signature": "char.add(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "Add arguments element-wise.",
+    "parameters": {
+      "x1": "The arrays to be added. If x1.shape != x2.shape, they must be broadcastable to a common shape (which becomes the shape of the output).",
+      "x2": "The arrays to be added. If x1.shape != x2.shape, they must be broadcastable to a common shape (which becomes the shape of the output).",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray or scalar",
+    "note": "Equivalent to x1 + x2 in terms of array broadcasting.",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.add([\"cat\", \"hat\"], \"cat\"))",
+    "output": "['catcat' 'hatcat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.add({{words}}, \"cat\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.array": {
+    "signature": "char.array(obj, itemsize=None, copy=True, unicode=None, order=None)",
+    "description": "Create a ~numpy.char.chararray.",
+    "parameters": {
+      "obj": "array_like of str or bytes",
+      "itemsize": "itemsize is the number of characters per scalar in the resulting array.",
+      "copy": "If true (default), then the object is copied.",
+      "unicode": "When true, the resulting ~numpy.char.chararray can contain Unicode characters, when false only 8-bit characters.",
+      "order": "Specify the order of the array."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.char.chararray",
+    "example": "import numpy as np\nprint(np.char.array([\"cat\", \"hat\"]))",
+    "output": "['cat' 'hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.array({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.asarray": {
+    "signature": "char.asarray(obj, itemsize=None, unicode=None, order=None)",
+    "description": "Convert the input to a ~numpy.char.chararray, copying the data only if necessary.",
+    "parameters": {
+      "obj": "array_like of str or bytes",
+      "itemsize": "itemsize is the number of characters per scalar in the resulting array.",
+      "unicode": "When true, the resulting ~numpy.char.chararray can contain Unicode characters, when false only 8-bit characters.",
+      "order": "Specify the order of the array."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.asarray([\"cat\", \"hat\"]))",
+    "output": "['cat' 'hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.asarray({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.capitalize": {
+    "signature": "char.capitalize(a)",
+    "description": "Return a copy of a with only the first character of each element capitalized.",
+    "parameters": {
+      "a": "Input array of strings to capitalize."
+    },
+    "returns": "ndarray",
+    "note": "Calls str.capitalize element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.capitalize([\"cat\", \"hat\"]))",
+    "output": "['Cat' 'Hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.capitalize({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.center": {
+    "signature": "char.center(a, width, fillchar=' ')",
+    "description": "Return a copy of a with its elements centered in a string of length width.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "width": "The length of the resulting strings, unless width < str_len(a).",
+      "fillchar": "Optional padding character to use (default is space)."
+    },
+    "returns": "ndarray",
+    "note": "While it is possible for a and fillchar to have different dtypes, passing a non-ASCII character in fillchar when a is of dtype \"S\" is not allowed, and a ValueError is raised.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.center([\"cat\", \"hat\"], 7))",
+    "output": "['  cat  ' '  hat  ']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.center({{words}}, 7))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.chararray": {
+    "signature": "char.chararray(shape, itemsize=1, unicode=False, buffer=None, offset=0, strides=None, order='C')",
+    "description": "Provides a convenient view on arrays of str_ or bytes_ values.",
+    "parameters": {
+      "shape": "Shape of the array.",
+      "itemsize": "Length of each array element, in number of characters. Default is 1.",
+      "unicode": "Are the array elements of type str_ (True) or bytes_ (False). Default is False.",
+      "buffer": "Memory address of the start of the array data. Default is None, in which case a new array is created.",
+      "offset": "Fixed stride displacement from the beginning of an axis? Default is 0. Needs to be >=0.",
+      "strides": "Strides for the array (see ~numpy.ndarray.strides for full description). Default is None.",
+      "order": "The order in which the array data is stored in memory: 'C' -> \"row major\" order (the default), 'F' -> \"column major\" (Fortran) order."
+    },
+    "returns": "char.chararray",
+    "note": "chararrays should be created using numpy.char.array or numpy.char.asarray, rather than this constructor directly.",
+    "resultType": "numpy.char.chararray",
+    "bases": [
+      "numpy.ndarray"
+    ],
+    "example": "import inspect\nimport numpy as np\nimport numpy.char\nprint(inspect.getdoc(np.char.chararray) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "char.compare_chararrays": {
+    "signature": "char.compare_chararrays(a1, a2, cmp, rstrip)",
+    "description": "Performs element-wise comparison of two string arrays using the comparison operator specified by cmp.",
+    "parameters": {
+      "a1": "Arrays to be compared.",
+      "a2": "Arrays to be compared.",
+      "cmp": "Type of comparison.",
+      "rstrip": "If True, the spaces at the end of strings are removed before the comparison."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.compare_chararrays([\"a\"], [\"b\"], \"<\", False))",
+    "output": "[ True]"
+  },
+  "char.count": {
+    "signature": "char.count(a, sub, start=0, end=None)",
+    "description": "Returns an array with the number of non-overlapping occurrences of substring sub in the range [start, end).",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "sub": "The substring to search for.",
+      "start": "The range to look in, interpreted as in slice notation.",
+      "end": "The range to look in, interpreted as in slice notation."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.count([\"cat\", \"hat\"], \"a\"))",
+    "output": "[1 1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.count({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.decode": {
+    "signature": "char.decode(a, encoding=None, errors=None)",
+    "description": "Calls bytes.decode element-wise.",
+    "parameters": {
+      "a": "array_like, with bytes_ dtype",
+      "encoding": "The name of an encoding",
+      "errors": "Specifies how to handle decoding errors"
+    },
+    "returns": "ndarray",
+    "note": "The set of available codecs comes from the Python standard library, and may be extended at runtime. For more information, see the codecs module.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.decode([b\"cat\", b\"hat\"]))",
+    "output": "['cat' 'hat']"
+  },
+  "char.encode": {
+    "signature": "char.encode(a, encoding=None, errors=None)",
+    "description": "Calls str.encode element-wise.",
+    "parameters": {
+      "a": "array_like, with StringDType or str_ dtype",
+      "encoding": "The name of an encoding",
+      "errors": "Specifies how to handle encoding errors"
+    },
+    "returns": "ndarray",
+    "note": "The set of available codecs comes from the Python standard library, and may be extended at runtime. For more information, see the codecs module.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.encode([\"cat\", \"hat\"]))",
+    "output": "[b'cat' b'hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.encode({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.endswith": {
+    "signature": "char.endswith(a, suffix, start=0, end=None)",
+    "description": "Returns a boolean array which is True where the string element in a ends with suffix, otherwise False.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "suffix": "array-like, with StringDType, bytes_, or str_ dtype",
+      "start": "With start, test beginning at that position. With end, stop comparing at that position.",
+      "end": "With start, test beginning at that position. With end, stop comparing at that position."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.endswith([\"cat\", \"hat\"], \"a\"))",
+    "output": "[False False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.endswith({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.equal": {
+    "signature": "char.equal(x1, x2)",
+    "description": "Return (x1 == x2) element-wise.",
+    "parameters": {
+      "x1": "Input arrays of the same shape.",
+      "x2": "Input arrays of the same shape."
+    },
+    "returns": "ndarray",
+    "note": "Unlike numpy.equal, this comparison is performed by first stripping whitespace characters from the end of the string. This behavior is provided for backward-compatibility with numarray.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.equal([\"cat\", \"hat\"], \"cat\"))",
+    "output": "[ True False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.equal({{words}}, \"cat\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.expandtabs": {
+    "signature": "char.expandtabs(a, tabsize=8)",
+    "description": "Return a copy of each string element where all tab characters are replaced by one or more spaces.",
+    "parameters": {
+      "a": "Input array",
+      "tabsize": "Replace tabs with tabsize number of spaces. If not given defaults to 8 spaces."
+    },
+    "returns": "ndarray",
+    "note": "Calls str.expandtabs element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.expandtabs([\"cat\", \"hat\"], 4))",
+    "output": "['cat' 'hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.expandtabs({{words}}, 4))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.find": {
+    "signature": "char.find(a, sub, start=0, end=None)",
+    "description": "For each element, return the lowest index in the string where substring sub is found, such that sub is contained in the range [start, end).",
+    "parameters": {
+      "a": "array_like, with StringDType, bytes_ or str_ dtype",
+      "sub": "The substring to search for.",
+      "start": "The range to look in, interpreted as in slice notation.",
+      "end": "The range to look in, interpreted as in slice notation."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.find([\"cat\", \"hat\"], \"a\"))",
+    "output": "[1 1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.find({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.greater": {
+    "signature": "char.greater(x1, x2)",
+    "description": "Return (x1 > x2) element-wise.",
+    "parameters": {
+      "x1": "Input arrays of the same shape.",
+      "x2": "Input arrays of the same shape."
+    },
+    "returns": "ndarray",
+    "note": "Unlike numpy.greater, this comparison is performed by first stripping whitespace characters from the end of the string. This behavior is provided for backward-compatibility with numarray.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.greater([\"cat\", \"hat\"], \"cat\"))",
+    "output": "[False  True]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.greater({{words}}, \"cat\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.greater_equal": {
+    "signature": "char.greater_equal(x1, x2)",
+    "description": "Return (x1 >= x2) element-wise.",
+    "parameters": {
+      "x1": "Input arrays of the same shape.",
+      "x2": "Input arrays of the same shape."
+    },
+    "returns": "ndarray",
+    "note": "Unlike numpy.greater_equal, this comparison is performed by first stripping whitespace characters from the end of the string. This behavior is provided for backward-compatibility with numarray.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.greater_equal([\"cat\", \"hat\"], \"cat\"))",
+    "output": "[ True  True]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.greater_equal({{words}}, \"cat\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.index": {
+    "signature": "char.index(a, sub, start=0, end=None)",
+    "description": "Like find, but raises ValueError when the substring is not found.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "sub": "array-like, with StringDType, bytes_, or str_ dtype",
+      "start": "array_like, with any integer dtype, optional",
+      "end": "array_like, with any integer dtype, optional"
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.index([\"cat\", \"hat\"], \"a\"))",
+    "output": "[1 1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.index({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.isalnum": {
+    "signature": "char.isalnum(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "Returns true for each element if all characters in the string are alphanumeric and there is at least one character, false otherwise.",
+    "parameters": {
+      "x": "array_like, with StringDType, bytes_ or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.isalnum([\"cat\", \"hat\"]))",
+    "output": "[ True  True]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.isalnum({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.isalpha": {
+    "signature": "char.isalpha(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "Returns true for each element if all characters in the data interpreted as a string are alphabetic and there is at least one character, false otherwise.",
+    "parameters": {
+      "x": "array_like, with StringDType, bytes_, or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "For byte strings (i.e.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.isalpha([\"cat\", \"hat\"]))",
+    "output": "[ True  True]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.isalpha({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.isdecimal": {
+    "signature": "char.isdecimal(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "For each element, return True if there are only decimal characters in the element.",
+    "parameters": {
+      "x": "array_like, with StringDType or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "Decimal characters include digit characters, and all characters that can be used to form decimal-radix numbers, e.g. U+0660, ARABIC-INDIC DIGIT ZERO.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.isdecimal([\"cat\", \"hat\"]))",
+    "output": "[False False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.isdecimal({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.isdigit": {
+    "signature": "char.isdigit(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "Returns true for each element if all characters in the string are digits and there is at least one character, false otherwise.",
+    "parameters": {
+      "x": "array_like, with StringDType, bytes_, or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.isdigit([\"cat\", \"hat\"]))",
+    "output": "[False False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.isdigit({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.islower": {
+    "signature": "char.islower(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "Returns true for each element if all cased characters in the string are lowercase and there is at least one cased character, false otherwise.",
+    "parameters": {
+      "x": "array_like, with StringDType, bytes_ or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.islower([\"cat\", \"hat\"]))",
+    "output": "[ True  True]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.islower({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.isnumeric": {
+    "signature": "char.isnumeric(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "For each element, return True if there are only numeric characters in the element.",
+    "parameters": {
+      "x": "array_like, with StringDType or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "Numeric characters include digit characters, and all characters that have the Unicode numeric value property, e.g. U+2155, VULGAR FRACTION ONE FIFTH.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.isnumeric([\"cat\", \"hat\"]))",
+    "output": "[False False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.isnumeric({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.isspace": {
+    "signature": "char.isspace(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "Returns true for each element if there are only whitespace characters in the string and there is at least one character, false otherwise.",
+    "parameters": {
+      "x": "array_like, with StringDType, bytes_, or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.isspace([\"cat\", \"hat\"]))",
+    "output": "[False False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.isspace({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.istitle": {
+    "signature": "char.istitle(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "Returns true for each element if the element is a titlecased string and there is at least one character, false otherwise.",
+    "parameters": {
+      "x": "array_like, with StringDType, bytes_ or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.istitle([\"cat\", \"hat\"]))",
+    "output": "[False False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.istitle({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.isupper": {
+    "signature": "char.isupper(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "Return true for each element if all cased characters in the string are uppercase and there is at least one character, false otherwise.",
+    "parameters": {
+      "x": "array_like, with StringDType, bytes_ or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.isupper([\"cat\", \"hat\"]))",
+    "output": "[False False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.isupper({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.join": {
+    "signature": "char.join(sep, seq)",
+    "description": "Return a string which is the concatenation of the strings in the sequence seq.",
+    "parameters": {
+      "sep": "array-like, with StringDType, bytes_, or str_ dtype",
+      "seq": "array-like, with StringDType, bytes_, or str_ dtype"
+    },
+    "returns": "ndarray",
+    "note": "Calls str.join element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.join([\"cat\", \"hat\"], \"abc\"))",
+    "output": "['acatbcatc' 'ahatbhatc']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.join({{words}}, \"abc\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.less": {
+    "signature": "char.less(x1, x2)",
+    "description": "Return (x1 < x2) element-wise.",
+    "parameters": {
+      "x1": "Input arrays of the same shape.",
+      "x2": "Input arrays of the same shape."
+    },
+    "returns": "ndarray",
+    "note": "Unlike numpy.greater, this comparison is performed by first stripping whitespace characters from the end of the string. This behavior is provided for backward-compatibility with numarray.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.less([\"cat\", \"hat\"], \"cat\"))",
+    "output": "[False False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.less({{words}}, \"cat\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.less_equal": {
+    "signature": "char.less_equal(x1, x2)",
+    "description": "Return (x1 <= x2) element-wise.",
+    "parameters": {
+      "x1": "Input arrays of the same shape.",
+      "x2": "Input arrays of the same shape."
+    },
+    "returns": "ndarray",
+    "note": "Unlike numpy.less_equal, this comparison is performed by first stripping whitespace characters from the end of the string. This behavior is provided for backward-compatibility with numarray.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.less_equal([\"cat\", \"hat\"], \"cat\"))",
+    "output": "[ True False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.less_equal({{words}}, \"cat\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.ljust": {
+    "signature": "char.ljust(a, width, fillchar=' ')",
+    "description": "Return an array with the elements of a left-justified in a string of length width.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "width": "The length of the resulting strings, unless width < str_len(a).",
+      "fillchar": "Optional character to use for padding (default is space)."
+    },
+    "returns": "ndarray",
+    "note": "While it is possible for a and fillchar to have different dtypes, passing a non-ASCII character in fillchar when a is of dtype \"S\" is not allowed, and a ValueError is raised.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.ljust([\"cat\", \"hat\"], 7))",
+    "output": "['cat    ' 'hat    ']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.ljust({{words}}, 7))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.lower": {
+    "signature": "char.lower(a)",
+    "description": "Return an array with the elements converted to lowercase.",
+    "parameters": {
+      "a": "Input array."
+    },
+    "returns": "ndarray",
+    "note": "Call str.lower element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.lower([\"cat\", \"hat\"]))",
+    "output": "['cat' 'hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.lower({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.lstrip": {
+    "signature": "char.lstrip(a, chars=None)",
+    "description": "For each element in a, return a copy with the leading characters removed.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "chars": "The chars argument is a string specifying the set of characters to be removed."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.lstrip([\"cat\", \"hat\"]))",
+    "output": "['cat' 'hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.lstrip({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.mod": {
+    "signature": "char.mod(a, values)",
+    "description": "Return (a % i), that is printf-style string formatting (interpolation), element-wise for a pair of array_likes of str or bytes.",
+    "parameters": {
+      "a": "array_like, with bytes_ or str_ dtype",
+      "values": "These values will be element-wise interpolated into the string."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.mod([\"%d\", \"%d\"], [1, 2]))",
+    "output": "['1' '2']"
+  },
+  "char.multiply": {
+    "signature": "char.multiply(a, i)",
+    "description": "Return (a * i), that is string multiple concatenation, element-wise.",
+    "parameters": {
+      "a": "array_like, with str_ or bytes_ dtype",
+      "i": "array_like, with any integer dtype"
+    },
+    "returns": "ndarray",
+    "note": "Values in i of less than 0 are treated as 0 (which yields an empty string).",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.multiply([\"cat\", \"hat\"], 2))",
+    "output": "['catcat' 'hathat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.multiply({{words}}, 2))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.not_equal": {
+    "signature": "char.not_equal(x1, x2)",
+    "description": "Return (x1 != x2) element-wise.",
+    "parameters": {
+      "x1": "Input arrays of the same shape.",
+      "x2": "Input arrays of the same shape."
+    },
+    "returns": "ndarray",
+    "note": "Unlike numpy.not_equal, this comparison is performed by first stripping whitespace characters from the end of the string. This behavior is provided for backward-compatibility with numarray.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.not_equal([\"cat\", \"hat\"], \"cat\"))",
+    "output": "[False  True]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.not_equal({{words}}, \"cat\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.partition": {
+    "signature": "char.partition(a, sep)",
+    "description": "Partition each element in a around sep.",
+    "parameters": {
+      "a": "Input array",
+      "sep": "Separator to split each string element in a."
+    },
+    "returns": "None",
+    "note": "Calls str.partition element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.partition([\"cat\", \"hat\"], \"a\"))",
+    "output": "[['c' 'a' 't']\n ['h' 'a' 't']]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.partition({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.replace": {
+    "signature": "char.replace(a, old, new, count=-1)",
+    "description": "For each element in a, return a copy of the string with occurrences of substring old replaced by new.",
+    "parameters": {
+      "a": "array_like, with bytes_ or str_ dtype",
+      "old": "array_like, with bytes_ or str_ dtype",
+      "new": "array_like, with bytes_ or str_ dtype",
+      "count": "If the optional argument count is given, only the first count occurrences are replaced."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.replace([\"cat\", \"hat\"], \"a\", \"o\"))",
+    "output": "['cot' 'hot']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.replace({{words}}, \"a\", \"o\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.rfind": {
+    "signature": "char.rfind(a, sub, start=0, end=None)",
+    "description": "For each element, return the highest index in the string where substring sub is found, such that sub is contained in the range [start, end).",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "sub": "The substring to search for.",
+      "start": "The range to look in, interpreted as in slice notation.",
+      "end": "The range to look in, interpreted as in slice notation."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.rfind([\"cat\", \"hat\"], \"a\"))",
+    "output": "[1 1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.rfind({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.rindex": {
+    "signature": "char.rindex(a, sub, start=0, end=None)",
+    "description": "Like rfind, but raises ValueError when the substring sub is not found.",
+    "parameters": {
+      "a": "array-like, with bytes_ or str_ dtype",
+      "sub": "array-like, with bytes_ or str_ dtype",
+      "start": "array-like, with any integer dtype, optional",
+      "end": "array-like, with any integer dtype, optional"
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.rindex([\"cat\", \"hat\"], \"a\"))",
+    "output": "[1 1]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.rindex({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.rjust": {
+    "signature": "char.rjust(a, width, fillchar=' ')",
+    "description": "Return an array with the elements of a right-justified in a string of length width.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "width": "The length of the resulting strings, unless width < str_len(a).",
+      "fillchar": "Optional padding character to use (default is space)."
+    },
+    "returns": "ndarray",
+    "note": "While it is possible for a and fillchar to have different dtypes, passing a non-ASCII character in fillchar when a is of dtype \"S\" is not allowed, and a ValueError is raised.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.rjust([\"cat\", \"hat\"], 7))",
+    "output": "['    cat' '    hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.rjust({{words}}, 7))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.rpartition": {
+    "signature": "char.rpartition(a, sep)",
+    "description": "Partition (split) each element around the right-most separator.",
+    "parameters": {
+      "a": "Input array",
+      "sep": "Right-most separator to split each element in array."
+    },
+    "returns": "ndarray",
+    "note": "Calls str.rpartition element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.rpartition([\"cat\", \"hat\"], \"a\"))",
+    "output": "[['c' 'a' 't']\n ['h' 'a' 't']]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.rpartition({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.rsplit": {
+    "signature": "char.rsplit(a, sep=None, maxsplit=None)",
+    "description": "For each element in a, return a list of the words in the string, using sep as the delimiter string.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "sep": "If sep is not specified or None, any whitespace string is a separator.",
+      "maxsplit": "If maxsplit is given, at most maxsplit splits are done, the rightmost ones."
+    },
+    "returns": "ndarray",
+    "note": "Calls str.rsplit element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.rsplit([\"cat\", \"hat\"], \"a\"))",
+    "output": "[list(['c', 't']) list(['h', 't'])]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.rsplit({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.rstrip": {
+    "signature": "char.rstrip(a, chars=None)",
+    "description": "For each element in a, return a copy with the trailing characters removed.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "chars": "The chars argument is a string specifying the set of characters to be removed."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.rstrip([\"cat\", \"hat\"]))",
+    "output": "['cat' 'hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.rstrip({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.split": {
+    "signature": "char.split(a, sep=None, maxsplit=None)",
+    "description": "For each element in a, return a list of the words in the string, using sep as the delimiter string.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "sep": "If sep is not specified or None, any whitespace string is a separator.",
+      "maxsplit": "If maxsplit is given, at most maxsplit splits are done."
+    },
+    "returns": "ndarray",
+    "note": "Calls str.split element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.split([\"cat\", \"hat\"], \"a\"))",
+    "output": "[list(['c', 't']) list(['h', 't'])]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.split({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.splitlines": {
+    "signature": "char.splitlines(a, keepends=None)",
+    "description": "For each element in a, return a list of the lines in the element, breaking at line boundaries.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "keepends": "Line breaks are not included in the resulting list unless keepends is given and true."
+    },
+    "returns": "ndarray",
+    "note": "Calls str.splitlines element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.splitlines([\"cat\", \"hat\"]))",
+    "output": "[list(['cat']) list(['hat'])]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.splitlines({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.startswith": {
+    "signature": "char.startswith(a, prefix, start=0, end=None)",
+    "description": "Returns a boolean array which is True where the string element in a starts with prefix, otherwise False.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "prefix": "array-like, with StringDType, bytes_, or str_ dtype",
+      "start": "With start, test beginning at that position. With end, stop comparing at that position.",
+      "end": "With start, test beginning at that position. With end, stop comparing at that position."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.startswith([\"cat\", \"hat\"], \"a\"))",
+    "output": "[False False]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.startswith({{words}}, \"a\"))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.str_len": {
+    "signature": "char.str_len(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True, signature=None)",
+    "description": "Returns the length of each element. For byte strings, this is the number of bytes, while, for Unicode strings, it is the number of Unicode code points.",
+    "parameters": {
+      "x": "array_like, with StringDType, bytes_, or str_ dtype",
+      "out": "A location into which the result is stored.",
+      "where": "Compute only at True positions. Supply initialized out values to keep the remaining positions defined.",
+      "casting": "Rule for converting input and output types, such as safe or same_kind.",
+      "order": "Memory layout of the output. K follows input layout when possible.",
+      "dtype": "Element type for the result.",
+      "subok": "Allow subclasses to pass through the operation.",
+      "signature": "Override the data types used by the ufunc loop."
+    },
+    "returns": "ndarray",
+    "note": "If you pass out, its shape and dtype must be compatible with the result.",
+    "resultType": "numpy.ndarray",
+    "ufunc": true,
+    "example": "import numpy as np\nprint(np.char.str_len([\"cat\", \"hat\"]))",
+    "output": "[3 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.str_len({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.strip": {
+    "signature": "char.strip(a, chars=None)",
+    "description": "For each element in a, return a copy with the leading and trailing characters removed.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "chars": "The chars argument is a string specifying the set of characters to be removed."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.strip([\"cat\", \"hat\"]))",
+    "output": "['cat' 'hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.strip({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.swapcase": {
+    "signature": "char.swapcase(a)",
+    "description": "Return element-wise a copy of the string with uppercase characters converted to lowercase and vice versa.",
+    "parameters": {
+      "a": "Input array."
+    },
+    "returns": "ndarray",
+    "note": "Calls str.swapcase element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.swapcase([\"cat\", \"hat\"]))",
+    "output": "['CAT' 'HAT']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.swapcase({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.title": {
+    "signature": "char.title(a)",
+    "description": "Return element-wise title cased version of str or bytes.",
+    "parameters": {
+      "a": "Input array."
+    },
+    "returns": "ndarray",
+    "note": "Title case words start with uppercase characters, all remaining cased characters are lowercase.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.title([\"cat\", \"hat\"]))",
+    "output": "['Cat' 'Hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.title({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.translate": {
+    "signature": "char.translate(a, table, deletechars=None)",
+    "description": "For each element in a, return a copy of the string where all characters occurring in the optional argument deletechars are removed, and the remaining characters have been mapped through the given translation table.",
+    "parameters": {
+      "a": "array-like, with bytes_ or str_ dtype",
+      "table": "str of length 256",
+      "deletechars": "str"
+    },
+    "returns": "ndarray",
+    "note": "Calls str.translate element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.translate([\"cat\", \"hat\"], str.maketrans(\"a\", \"o\")))",
+    "output": "['cot' 'hot']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.translate({{words}}, str.maketrans(\"a\", \"o\")))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.upper": {
+    "signature": "char.upper(a)",
+    "description": "Return an array with the elements converted to uppercase.",
+    "parameters": {
+      "a": "Input array."
+    },
+    "returns": "ndarray",
+    "note": "Calls str.upper element-wise.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.upper([\"cat\", \"hat\"]))",
+    "output": "['CAT' 'HAT']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.upper({{words}}))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  },
+  "char.zfill": {
+    "signature": "char.zfill(a, width)",
+    "description": "Return the numeric string left-filled with zeros. A leading sign prefix (+/-) is handled by inserting the padding after the sign character rather than before.",
+    "parameters": {
+      "a": "array-like, with StringDType, bytes_, or str_ dtype",
+      "width": "Width of string to left-fill elements in a."
+    },
+    "returns": "ndarray",
+    "note": "For new code, check numpy.strings for the corresponding operation.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.char.zfill([\"cat\", \"hat\"], 7))",
+    "output": "['0000cat' '0000hat']",
+    "playground": {
+      "template": "import numpy as np\nprint(np.char.zfill({{words}}, 7))",
+      "inputs": [
+        {
+          "name": "words",
+          "label": "Text values",
+          "type": "array",
+          "default": [
+            "cat",
+            "hat"
+          ]
+        }
+      ]
+    }
+  }
+}

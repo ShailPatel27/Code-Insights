@@ -1,0 +1,68 @@
+{
+  "seed": {
+    "signature": "seed(a=None, version=2)",
+    "description": "Initialize the generator from a seed.",
+    "returns": "None",
+    "parameters": {
+      "a": "An integer, float, string, bytes or bytearray. None uses system entropy when available.",
+      "version": "Version 2 uses all bits of a string or byte seed. Version 1 reproduces older sequences."
+    },
+    "note": "Reusing a seed repeats a sequence when the algorithm and call order stay the same.",
+    "example": "import random\nrandom.seed(42)\nprint(random.random())",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nprint(random.random())",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        }
+      ]
+    },
+    "output": "0.6394267984578837"
+  },
+  "getstate": {
+    "signature": "getstate()",
+    "description": "Capture the generator state so a sequence can be replayed.",
+    "returns": "tuple",
+    "parameters": {},
+    "note": "Keep the tuple intact and pass it to setstate to resume at this position.",
+    "example": "import random\nrandom.seed(42)\nsnapshot = random.getstate()\nfirst = random.random()\nrandom.setstate(snapshot)\nprint(first == random.random())",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nsnapshot = random.getstate()\nfirst = random.random()\nrandom.setstate(snapshot)\nprint(first == random.random())",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        }
+      ]
+    },
+    "resultType": "tuple",
+    "output": "True"
+  },
+  "setstate": {
+    "signature": "setstate(state)",
+    "description": "Restore the position captured by getstate.",
+    "returns": "None",
+    "parameters": {
+      "state": "The complete tuple returned by getstate on a compatible generator."
+    },
+    "note": "Restoring a snapshot discards any progress since it was captured.",
+    "example": "import random\nrandom.seed(42)\nsnapshot = random.getstate()\nfirst = random.random()\nrandom.setstate(snapshot)\nprint(first == random.random())",
+    "playground": {
+      "template": "import random\nrandom.seed({{seed}})\nsnapshot = random.getstate()\nfirst = random.random()\nrandom.setstate(snapshot)\nprint(first == random.random())",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "default": 42,
+          "type": "integer"
+        }
+      ]
+    },
+    "output": "True"
+  }
+}

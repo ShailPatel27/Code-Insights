@@ -1,0 +1,47 @@
+{
+  "concurrency.iterate_in_threadpool": {
+    "signature": "iterate_in_threadpool(iterator)",
+    "description": "Iterate in threadpool for starlette.concurrency.",
+    "returns": "AsyncIterator[T]",
+    "parameters": {
+      "iterator": "Iterator (Iterable[T])."
+    },
+    "note": "Iterate with async for to consume the stream.",
+    "example": "from starlette.concurrency import iterate_in_threadpool\nprint(getattr(iterate_in_threadpool, \"__doc__\", None) or \"iterate_in_threadpool\")",
+    "inspection": true
+  },
+  "concurrency.run_in_threadpool": {
+    "signature": "run_in_threadpool(func, *args, **kwargs)",
+    "description": "Run in threadpool for starlette.concurrency.",
+    "returns": "T",
+    "parameters": {
+      "func": "Func (Callable[P, T]).",
+      "args": "Args (P.args).",
+      "kwargs": "Kwargs (P.kwargs)."
+    },
+    "note": "This example uses in-memory data and does not contact a server.",
+    "example": "from starlette.concurrency import run_in_threadpool\nimport asyncio\nprint(asyncio.run(run_in_threadpool(str.upper, \"Ada\")))",
+    "playground": {
+      "template": "from starlette.concurrency import run_in_threadpool\nimport asyncio\nprint(asyncio.run(run_in_threadpool(str.upper, {{text}})))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "concurrency.run_until_first_complete": {
+    "signature": "run_until_first_complete(*args)",
+    "description": "Run until first complete for starlette.concurrency.",
+    "returns": "None",
+    "parameters": {
+      "args": "Args (tuple[Callable, dict])."
+    },
+    "note": "Await this coroutine inside an async function.",
+    "example": "from starlette.concurrency import run_until_first_complete\nprint(getattr(run_until_first_complete, \"__doc__\", None) or \"run_until_first_complete\")",
+    "inspection": true
+  }
+}

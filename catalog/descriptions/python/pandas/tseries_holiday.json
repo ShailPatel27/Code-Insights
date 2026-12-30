@@ -1,0 +1,179 @@
+{
+  "tseries.holiday.AbstractHolidayCalendar": {
+    "signature": "tseries.holiday.AbstractHolidayCalendar(name='', rules=None)",
+    "description": "Abstract interface to create holidays following certain rules.",
+    "returns": "tseries.holiday.AbstractHolidayCalendar",
+    "parameters": {
+      "name": "Name of the holiday calendar, defaults to class name.",
+      "rules": "A set of rules used to create the holidays."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "resultType": "pandas.tseries.holiday.AbstractHolidayCalendar",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.AbstractHolidayCalendar())"
+  },
+  "tseries.holiday.Holiday": {
+    "signature": "tseries.holiday.Holiday(name, year=None, month=None, day=None, offset=None, observance=None, start_date=None, end_date=None, days_of_week=None, exclude_dates=None)",
+    "description": "Class that defines a holiday with start/end dates and rules for observance.",
+    "returns": "tseries.holiday.Holiday",
+    "parameters": {
+      "name": "Name of the holiday, defaults to class name.",
+      "year": "Year of the holiday.",
+      "month": "Month of the holiday.",
+      "day": "Day of the holiday.",
+      "offset": "Computes offset from date. See pandas.tseries.offsets for the available offset classes.",
+      "observance": "Computes when holiday is given a pandas Timestamp.",
+      "start_date": "First date the holiday is observed.",
+      "end_date": "Last date the holiday is observed.",
+      "days_of_week": "Provide a tuple of days e.g (0,1,2,3,) for Monday through Thursday Monday=0,..,Sunday=6 Only instances of the holiday included in days_of_week will be computed.",
+      "exclude_dates": "Specific dates to exclude e.g. skipping a specific year's holiday."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "resultType": "pandas.tseries.holiday.Holiday",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.Holiday(\"New Year\", month=1, day=1))"
+  },
+  "tseries.holiday.HolidayCalendarFactory": {
+    "signature": "tseries.holiday.HolidayCalendarFactory(name, base, other, base_class=...)",
+    "description": "Create a holiday calendar class from two sets of rules.",
+    "returns": "type",
+    "parameters": {
+      "name": "Name of the calendar class to create.",
+      "base": "Instance/subclass or array of Holiday objects whose rules take precedence.",
+      "other": "Instance/subclass or array of Holiday objects to merge into base.",
+      "base_class": "The class the new calendar class inherits from."
+    },
+    "note": "The rules of base and other are merged by holiday name, with base winning any clash, and the result becomes the rules of a new calendar class.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.tseries.holiday\nprint(inspect.getdoc(pd.tseries.holiday.HolidayCalendarFactory) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "tseries.holiday.USFederalHolidayCalendar": {
+    "signature": "tseries.holiday.USFederalHolidayCalendar(name='', rules=None)",
+    "description": "US Federal Government holiday calendar.",
+    "returns": "tseries.holiday.USFederalHolidayCalendar",
+    "parameters": {
+      "name": "Name of the holiday calendar, defaults to class name.",
+      "rules": "A set of rules used to create the holidays."
+    },
+    "note": "Holidays that land on a weekend are observed on the nearest weekday. Pass an instance as the calendar argument of pandas.tseries.offsets.CustomBusinessDay to skip these dates in business day arithmetic.",
+    "resultType": "pandas.tseries.holiday.USFederalHolidayCalendar",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.USFederalHolidayCalendar())"
+  },
+  "tseries.holiday.after_nearest_workday": {
+    "signature": "tseries.holiday.after_nearest_workday(dt)",
+    "description": "Move to the workday after the nearest workday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date the holiday falls on."
+    },
+    "note": "Needed for Boxing Day, or for several holidays in a row.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.after_nearest_workday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.holiday.before_nearest_workday": {
+    "signature": "tseries.holiday.before_nearest_workday(dt)",
+    "description": "Move to the workday before the nearest workday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date the holiday falls on."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.before_nearest_workday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.holiday.get_calendar": {
+    "signature": "tseries.holiday.get_calendar(name)",
+    "description": "Return an instance of a calendar based on its name.",
+    "returns": "AbstractHolidayCalendar",
+    "parameters": {
+      "name": "Calendar name to return an instance of. This is the class name, unless the class sets a name attribute."
+    },
+    "note": "The calendar class does not have to be kept around, since every calendar class is registered by name as soon as it is defined.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.get_calendar(\"USFederalHolidayCalendar\"))"
+  },
+  "tseries.holiday.nearest_workday": {
+    "signature": "tseries.holiday.nearest_workday(dt)",
+    "description": "Move Saturday to Friday and Sunday to Monday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date the holiday falls on."
+    },
+    "note": "Most US federal holidays follow this rule.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.nearest_workday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.holiday.next_monday": {
+    "signature": "tseries.holiday.next_monday(dt)",
+    "description": "Move Saturday and Sunday to the following Monday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date the holiday falls on."
+    },
+    "note": "A holiday on a weekday keeps its date.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.next_monday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.holiday.next_monday_or_tuesday": {
+    "signature": "tseries.holiday.next_monday_or_tuesday(dt)",
+    "description": "Move Saturday to Monday, and Sunday or Monday to Tuesday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date the holiday falls on."
+    },
+    "note": "Use this for the second of two adjacent holidays, where the Monday is already taken by the holiday of the day before.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.next_monday_or_tuesday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.holiday.next_workday": {
+    "signature": "tseries.holiday.next_workday(dt)",
+    "description": "Move to the next weekday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date to move forward from."
+    },
+    "note": "The date is always advanced by at least one day, even when dt already falls on a weekday. To leave weekdays unchanged and move only weekend dates forward, use next_monday or weekend_to_monday.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.next_workday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.holiday.previous_friday": {
+    "signature": "tseries.holiday.previous_friday(dt)",
+    "description": "Move Saturday and Sunday back to the previous Friday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date the holiday falls on."
+    },
+    "note": "A holiday on a weekday keeps its date.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.previous_friday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.holiday.previous_workday": {
+    "signature": "tseries.holiday.previous_workday(dt)",
+    "description": "Move to the previous weekday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date to move back from."
+    },
+    "note": "The date is always moved back by at least one day, even when dt already falls on a weekday. To leave weekdays unchanged and move only weekend dates back, use previous_friday.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.previous_workday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.holiday.register": {
+    "signature": "tseries.holiday.register()",
+    "description": "Add a holiday calendar class to the registry of named calendars.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Calendar classes register themselves as soon as they are defined, so this is rarely called directly.",
+    "example": "import inspect\nimport pandas as pd\nimport pandas.tseries.holiday\nprint(inspect.getdoc(pd.tseries.holiday.register) or \"No local docstring.\")",
+    "inspection": true
+  },
+  "tseries.holiday.sunday_to_monday": {
+    "signature": "tseries.holiday.sunday_to_monday(dt)",
+    "description": "Move Sunday to the following Monday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date the holiday falls on."
+    },
+    "note": "A holiday on a Saturday stays where it is.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.sunday_to_monday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  },
+  "tseries.holiday.weekend_to_monday": {
+    "signature": "tseries.holiday.weekend_to_monday(dt)",
+    "description": "Move Saturday and Sunday to the following Monday.",
+    "returns": "datetime",
+    "parameters": {
+      "dt": "The date the holiday falls on."
+    },
+    "note": "Same as next_monday. Needed for holidays such as the Christmas observation in Europe.",
+    "example": "import pandas as pd\nimport pandas.tseries.holiday\nprint(pd.tseries.holiday.weekend_to_monday(pd.Timestamp(\"2025-01-02 14:35\")))"
+  }
+}

@@ -1,0 +1,1634 @@
+{
+  "feature_extraction.DictVectorizer": {
+    "signature": "feature_extraction.DictVectorizer(*, dtype=numpy.float64, separator='=', sparse=True, sort=True)",
+    "description": "Transforms lists of feature-value mappings to vectors.",
+    "returns": "DictVectorizer instance",
+    "parameters": {
+      "dtype": "The type of feature values. Passed to Numpy array/scipy.sparse matrix constructors as the dtype argument.",
+      "separator": "Separator string used when constructing new features for one-hot coding.",
+      "sparse": "Whether transform should produce scipy.sparse matrices.",
+      "sort": "Whether feature_names_ and vocabulary_ should be sorted when fitting."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.DictVectorizer",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nprint(model)"
+  },
+  "feature_extraction.DictVectorizer.feature_names_": {
+    "signature": "feature_extraction.DictVectorizer.feature_names_",
+    "description": "A list of length n_features containing the feature names (e.g., \"f=ham\" and \"f=spam\").",
+    "returns": "list",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.feature_names_)",
+    "playground": {
+      "template": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.feature_names_)",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.DictVectorizer.fit": {
+    "signature": "feature_extraction.DictVectorizer.fit(X, y=None)",
+    "description": "Learn a list of feature name -> indices mappings.",
+    "returns": "DictVectorizer instance",
+    "parameters": {
+      "X": "Dict(s) or Mapping(s) from feature names (arbitrary Python objects) to feature values (strings or convertible to dtype).",
+      "y": "Ignored parameter."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.DictVectorizer",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.DictVectorizer.fit_transform": {
+    "signature": "feature_extraction.DictVectorizer.fit_transform(X, y=None)",
+    "description": "Learn a list of feature name -> indices mappings and transform X.",
+    "returns": "Xa : {array, sparse matrix}",
+    "parameters": {
+      "X": "Dict(s) or Mapping(s) from feature names (arbitrary Python objects) to feature values (strings or convertible to dtype).",
+      "y": "Ignored parameter."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit_transform(X, y))",
+    "playground": {
+      "template": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nprint(model.fit_transform(X, y))",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.DictVectorizer.get_feature_names_out": {
+    "signature": "feature_extraction.DictVectorizer.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Not used, present here for API consistency by convention."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.DictVectorizer.get_metadata_routing": {
+    "signature": "feature_extraction.DictVectorizer.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nprint(model.get_metadata_routing())"
+  },
+  "feature_extraction.DictVectorizer.get_params": {
+    "signature": "feature_extraction.DictVectorizer.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nprint(model.get_params(deep=False))"
+  },
+  "feature_extraction.DictVectorizer.inverse_transform": {
+    "signature": "feature_extraction.DictVectorizer.inverse_transform(X, dict_type=dict)",
+    "description": "Transform array or sparse matrix X back to feature mappings.",
+    "returns": "X_original : list of dict_type objects of shape (n_samples,)",
+    "parameters": {
+      "X": "Sample matrix.",
+      "dict_type": "Constructor for feature mappings. Must conform to the collections.Mapping API."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.inverse_transform(model.transform(X)))",
+    "playground": {
+      "template": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.inverse_transform(model.transform(X)))",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.DictVectorizer.restrict": {
+    "signature": "feature_extraction.DictVectorizer.restrict(support, indices=False)",
+    "description": "Restrict the features to those in support using feature selection.",
+    "returns": "DictVectorizer instance",
+    "parameters": {
+      "support": "Boolean mask or list of indices (as returned by the get_support member of feature selectors).",
+      "indices": "Whether support is a list of indices."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.DictVectorizer",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction import DictVectorizer\nimport inspect\nprint(inspect.getdoc(DictVectorizer.restrict) or DictVectorizer.restrict)"
+  },
+  "feature_extraction.DictVectorizer.set_output": {
+    "signature": "feature_extraction.DictVectorizer.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "DictVectorizer instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.feature_extraction.DictVectorizer",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nprint(model.set_output(transform=\"default\"))"
+  },
+  "feature_extraction.DictVectorizer.set_params": {
+    "signature": "feature_extraction.DictVectorizer.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "DictVectorizer instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.feature_extraction.DictVectorizer",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nprint(model.set_params())"
+  },
+  "feature_extraction.DictVectorizer.transform": {
+    "signature": "feature_extraction.DictVectorizer.transform(X)",
+    "description": "Transform feature->value dicts to array or sparse matrix.",
+    "returns": "Xa : {array, sparse matrix}",
+    "parameters": {
+      "X": "Dict(s) or Mapping(s) from feature names (arbitrary Python objects) to feature values (strings or convertible to dtype)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.DictVectorizer.vocabulary_": {
+    "signature": "feature_extraction.DictVectorizer.vocabulary_",
+    "description": "A dictionary mapping feature names to feature indices.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.vocabulary_)",
+    "playground": {
+      "template": "from sklearn.feature_extraction import DictVectorizer\nmodel = DictVectorizer()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.vocabulary_)",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.FeatureHasher": {
+    "signature": "feature_extraction.FeatureHasher(n_features=1048576, *, input_type='dict', dtype=numpy.float64, alternate_sign=True)",
+    "description": "Implements feature hashing, aka the hashing trick.",
+    "returns": "FeatureHasher instance",
+    "parameters": {
+      "n_features": "The number of features (columns) in the output matrices. Small numbers of features are likely to cause hash collisions, but large numbers will cause larger coefficient dimensions in linear learners.",
+      "input_type": "Choose a string from {'dict', 'pair', 'string'}.",
+      "dtype": "The type of feature values. Passed to scipy.sparse matrix constructors as the dtype argument. Do not set this to bool, np.boolean or any unsigned integer type.",
+      "alternate_sign": "When True, an alternating sign is added to the features as to approximately conserve the inner product in the hashed space even for small n_features. This approach is similar to sparse random projection."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.FeatureHasher",
+    "example": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nprint(model)"
+  },
+  "feature_extraction.FeatureHasher.fit": {
+    "signature": "feature_extraction.FeatureHasher.fit(X=None, y=None)",
+    "description": "Only validates estimator's parameters.",
+    "returns": "FeatureHasher instance",
+    "parameters": {
+      "X": "Not used, present here for API consistency by convention.",
+      "y": "Not used, present here for API consistency by convention."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.FeatureHasher",
+    "example": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.FeatureHasher.fit_transform": {
+    "signature": "feature_extraction.FeatureHasher.fit_transform(X, y=None, **fit_params)",
+    "description": "Fit to data, then transform it.",
+    "returns": "X_new : ndarray array of shape (n_samples, n_features_new)",
+    "parameters": {
+      "X": "Input samples.",
+      "y": "Target values (None for unsupervised transformations).",
+      "fit_params": "Additional fit parameters. Pass only if the estimator accepts additional params in its fit method."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit_transform(X, y))",
+    "playground": {
+      "template": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nprint(model.fit_transform(X, y))",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.FeatureHasher.get_metadata_routing": {
+    "signature": "feature_extraction.FeatureHasher.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nprint(model.get_metadata_routing())"
+  },
+  "feature_extraction.FeatureHasher.get_params": {
+    "signature": "feature_extraction.FeatureHasher.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nprint(model.get_params(deep=False))"
+  },
+  "feature_extraction.FeatureHasher.set_output": {
+    "signature": "feature_extraction.FeatureHasher.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "FeatureHasher instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.feature_extraction.FeatureHasher",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction import FeatureHasher\nimport inspect\nprint(inspect.getdoc(FeatureHasher.set_output) or FeatureHasher.set_output)"
+  },
+  "feature_extraction.FeatureHasher.set_params": {
+    "signature": "feature_extraction.FeatureHasher.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "FeatureHasher instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.feature_extraction.FeatureHasher",
+    "example": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nprint(model.set_params())"
+  },
+  "feature_extraction.FeatureHasher.transform": {
+    "signature": "feature_extraction.FeatureHasher.transform(raw_X)",
+    "description": "Transform a sequence of instances to a scipy.sparse matrix.",
+    "returns": "X : sparse matrix of shape (n_samples, n_features)",
+    "parameters": {
+      "raw_X": "Samples."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nmodel.fit(X, y)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.feature_extraction import FeatureHasher\nmodel = FeatureHasher()\nX = [{\"a\": 1}, {\"b\": 2}]\ny = {{labels}}\nmodel.fit(X, y)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.grid_to_graph": {
+    "signature": "feature_extraction.grid_to_graph(n_x, n_y, n_z=1, *, mask=None, return_as=scipy.sparse._coo.coo_array, dtype=int)",
+    "description": "Graph of the pixel-to-pixel connections.",
+    "returns": "graph : np.ndarray or a sparse matrix class",
+    "parameters": {
+      "n_x": "Dimension in x axis.",
+      "n_y": "Dimension in y axis.",
+      "n_z": "Dimension in z axis.",
+      "mask": "An optional mask of the image, to consider only part of the pixels.",
+      "return_as": "The class to use to build the returned adjacency matrix.",
+      "dtype": "The data of the returned sparse matrix. By default it is int."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction import grid_to_graph\nimport inspect\nprint(inspect.getdoc(grid_to_graph) or grid_to_graph)"
+  },
+  "feature_extraction.image.PatchExtractor": {
+    "signature": "feature_extraction.image.PatchExtractor(*, patch_size=None, max_patches=None, random_state=None)",
+    "description": "Extracts patches from a collection of images.",
+    "returns": "PatchExtractor instance",
+    "parameters": {
+      "patch_size": "The dimensions of one patch. If set to None, the patch size will be automatically set to (img_height // 10, img_width // 10), where img_height and img_width are the dimensions of the input images.",
+      "max_patches": "The maximum number of patches per image to extract. If max_patches is a float in (0, 1), it is taken to mean a proportion of the total number of patches. If set to None, extract all possible patches.",
+      "random_state": "Determines the random number generator used for random sampling when max_patches is not None. Use an int to make the randomness deterministic. See Glossary <random_state>."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.image.PatchExtractor",
+    "example": "from sklearn.feature_extraction.image import PatchExtractor\nmodel = PatchExtractor(random_state=42)\nprint(model)"
+  },
+  "feature_extraction.image.PatchExtractor.fit": {
+    "signature": "feature_extraction.image.PatchExtractor.fit(X, y=None)",
+    "description": "Only validate the parameters of the estimator.",
+    "returns": "PatchExtractor instance",
+    "parameters": {
+      "X": "Array of images from which to extract patches. For color images, the last dimension specifies the channel: a RGB image would have n_channels=3.",
+      "y": "Not used, present for API consistency by convention."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.image.PatchExtractor",
+    "example": "from sklearn.feature_extraction.image import PatchExtractor\nmodel = PatchExtractor(random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.feature_extraction.image import PatchExtractor\nmodel = PatchExtractor(random_state=42)\nX = {{samples}}\ny = {{labels}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Targets",
+          "type": "array",
+          "default": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.image.PatchExtractor.fit_transform": {
+    "signature": "feature_extraction.image.PatchExtractor.fit_transform(X, y=None, **fit_params)",
+    "description": "Fit to data, then transform it.",
+    "returns": "X_new : ndarray array of shape (n_samples, n_features_new)",
+    "parameters": {
+      "X": "Input samples.",
+      "y": "Target values (None for unsupervised transformations).",
+      "fit_params": "Additional fit parameters. Pass only if the estimator accepts additional params in its fit method."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.image import PatchExtractor\nimport inspect\nprint(inspect.getdoc(PatchExtractor.fit_transform) or PatchExtractor.fit_transform)"
+  },
+  "feature_extraction.image.PatchExtractor.get_metadata_routing": {
+    "signature": "feature_extraction.image.PatchExtractor.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.feature_extraction.image import PatchExtractor\nmodel = PatchExtractor(random_state=42)\nprint(model.get_metadata_routing())"
+  },
+  "feature_extraction.image.PatchExtractor.get_params": {
+    "signature": "feature_extraction.image.PatchExtractor.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.feature_extraction.image import PatchExtractor\nmodel = PatchExtractor(random_state=42)\nprint(model.get_params(deep=False))"
+  },
+  "feature_extraction.image.PatchExtractor.set_output": {
+    "signature": "feature_extraction.image.PatchExtractor.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "PatchExtractor instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.feature_extraction.image.PatchExtractor",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.image import PatchExtractor\nimport inspect\nprint(inspect.getdoc(PatchExtractor.set_output) or PatchExtractor.set_output)"
+  },
+  "feature_extraction.image.PatchExtractor.set_params": {
+    "signature": "feature_extraction.image.PatchExtractor.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "PatchExtractor instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.feature_extraction.image.PatchExtractor",
+    "example": "from sklearn.feature_extraction.image import PatchExtractor\nmodel = PatchExtractor(random_state=42)\nprint(model.set_params())"
+  },
+  "feature_extraction.image.PatchExtractor.transform": {
+    "signature": "feature_extraction.image.PatchExtractor.transform(X)",
+    "description": "Transform the image samples in X into a matrix of patch data.",
+    "returns": "patches : array of shape (n_patches, patch_height, patch_width) or (n_patches, patch_height, patch_width, n_channels)",
+    "parameters": {
+      "X": "Array of images from which to extract patches. For color images, the last dimension specifies the channel: a RGB image would have n_channels=3."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.image import PatchExtractor\nimport inspect\nprint(inspect.getdoc(PatchExtractor.transform) or PatchExtractor.transform)"
+  },
+  "feature_extraction.image.extract_patches_2d": {
+    "signature": "feature_extraction.image.extract_patches_2d(image, patch_size, *, max_patches=None, random_state=None)",
+    "description": "Reshape a 2D image into a collection of patches.",
+    "returns": "patches : array of shape (n_patches, patch_height, patch_width) or (n_patches, patch_height, patch_width, n_channels)",
+    "parameters": {
+      "image": "The original image data. For color images, the last dimension specifies the channel: a RGB image would have n_channels=3.",
+      "patch_size": "The dimensions of one patch.",
+      "max_patches": "The maximum number of patches to extract.",
+      "random_state": "Determines the random number generator used for random sampling when max_patches is not None. Use an int to make the randomness deterministic. See Glossary <random_state>."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.image import extract_patches_2d\nimport inspect\nprint(inspect.getdoc(extract_patches_2d) or extract_patches_2d)"
+  },
+  "feature_extraction.image.grid_to_graph": {
+    "signature": "feature_extraction.image.grid_to_graph(n_x, n_y, n_z=1, *, mask=None, return_as=scipy.sparse._coo.coo_array, dtype=int)",
+    "description": "Graph of the pixel-to-pixel connections.",
+    "returns": "graph : np.ndarray or a sparse matrix class",
+    "parameters": {
+      "n_x": "Dimension in x axis.",
+      "n_y": "Dimension in y axis.",
+      "n_z": "Dimension in z axis.",
+      "mask": "An optional mask of the image, to consider only part of the pixels.",
+      "return_as": "The class to use to build the returned adjacency matrix.",
+      "dtype": "The data of the returned sparse matrix. By default it is int."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.image import grid_to_graph\nimport inspect\nprint(inspect.getdoc(grid_to_graph) or grid_to_graph)"
+  },
+  "feature_extraction.image.img_to_graph": {
+    "signature": "feature_extraction.image.img_to_graph(img, *, mask=None, return_as=scipy.sparse._coo.coo_array, dtype=None)",
+    "description": "Graph of the pixel-to-pixel gradient connections.",
+    "returns": "graph : ndarray or a sparse matrix class",
+    "parameters": {
+      "img": "2D or 3D image.",
+      "mask": "An optional mask of the image, to consider only part of the pixels.",
+      "return_as": "The class to use to build the returned adjacency matrix.",
+      "dtype": "The data of the returned sparse matrix. By default it is the dtype of img."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.image import img_to_graph\nimport inspect\nprint(inspect.getdoc(img_to_graph) or img_to_graph)"
+  },
+  "feature_extraction.image.reconstruct_from_patches_2d": {
+    "signature": "feature_extraction.image.reconstruct_from_patches_2d(patches, image_size)",
+    "description": "Reconstruct the image from all of its patches.",
+    "returns": "image : ndarray of shape image_size",
+    "parameters": {
+      "patches": "The complete set of patches. If the patches contain colour information, channels are indexed along the last dimension: RGB patches would have n_channels=3.",
+      "image_size": "The size of the image that will be reconstructed."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.image import reconstruct_from_patches_2d\nimport inspect\nprint(inspect.getdoc(reconstruct_from_patches_2d) or reconstruct_from_patches_2d)"
+  },
+  "feature_extraction.img_to_graph": {
+    "signature": "feature_extraction.img_to_graph(img, *, mask=None, return_as=scipy.sparse._coo.coo_array, dtype=None)",
+    "description": "Graph of the pixel-to-pixel gradient connections.",
+    "returns": "graph : ndarray or a sparse matrix class",
+    "parameters": {
+      "img": "2D or 3D image.",
+      "mask": "An optional mask of the image, to consider only part of the pixels.",
+      "return_as": "The class to use to build the returned adjacency matrix.",
+      "dtype": "The data of the returned sparse matrix. By default it is the dtype of img."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction import img_to_graph\nimport inspect\nprint(inspect.getdoc(img_to_graph) or img_to_graph)"
+  },
+  "feature_extraction.text.CountVectorizer": {
+    "signature": "feature_extraction.text.CountVectorizer(*, input='content', encoding='utf-8', decode_error='strict', strip_accents=None, lowercase=True, preprocessor=None, tokenizer=None, stop_words=None, token_pattern='(?u)\\\\b\\\\w\\\\w+\\\\b', ngram_range=(1, 1), analyzer='word', max_df=1.0, min_df=1, max_features=None, vocabulary=None, binary=False, dtype=numpy.int64)",
+    "description": "Convert a collection of text documents to a matrix of token counts.",
+    "returns": "CountVectorizer instance",
+    "parameters": {
+      "input": "- If 'filename', the sequence passed as an argument to fit is expected to be a list of filenames that need reading to fetch the raw content to analyze.",
+      "encoding": "If bytes or files are given to analyze, this encoding is used to decode.",
+      "decode_error": "Instruction on what to do if a byte sequence is given to analyze that contains characters not of the given encoding.",
+      "strip_accents": "Remove accents and perform other character normalization during the preprocessing step.",
+      "lowercase": "Convert all characters to lowercase before tokenizing.",
+      "preprocessor": "Override the preprocessing (strip_accents and lowercase) stage while preserving the tokenizing and n-grams generation steps. Only applies if analyzer is not callable.",
+      "tokenizer": "Override the string tokenization step while preserving the preprocessing and n-grams generation steps. Only applies if analyzer == 'word'.",
+      "stop_words": "If 'english', a built-in stop word list for English is used. There are several known issues with 'english' and you should consider an alternative (see stop_words).",
+      "token_pattern": "Regular expression denoting what constitutes a \"token\", only used if analyzer == 'word'.",
+      "ngram_range": "The lower and upper boundary of the range of n-values for different word n-grams or char n-grams to be extracted.",
+      "analyzer": "Whether the feature should be made of word n-gram or character n-grams. Option 'char_wb' creates character n-grams only from text inside word boundaries; n-grams at the edges of words are padded with space.",
+      "max_df": "When building the vocabulary ignore terms that have a document frequency strictly higher than the given threshold (corpus-specific stop words).",
+      "min_df": "When building the vocabulary ignore terms that have a document frequency strictly lower than the given threshold.",
+      "max_features": "If not None, build a vocabulary that only consider the top max_features ordered by term frequency across the corpus. Otherwise, all features are used.",
+      "vocabulary": "Either a Mapping (e.g., a dict) where keys are terms and values are indices in the feature matrix, or an iterable over terms.",
+      "binary": "If True, all non zero counts are set to 1. This is useful for discrete probabilistic models that model binary events rather than integer counts.",
+      "dtype": "Type of the matrix returned by fit_transform() or transform()."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.text.CountVectorizer",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nprint(model)"
+  },
+  "feature_extraction.text.CountVectorizer.build_analyzer": {
+    "signature": "feature_extraction.text.CountVectorizer.build_analyzer()",
+    "description": "Return a callable to process input data.",
+    "returns": "analyzer: callable",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nimport inspect\nprint(inspect.getdoc(CountVectorizer.build_analyzer) or CountVectorizer.build_analyzer)"
+  },
+  "feature_extraction.text.CountVectorizer.build_preprocessor": {
+    "signature": "feature_extraction.text.CountVectorizer.build_preprocessor()",
+    "description": "Return a function to preprocess the text before tokenization.",
+    "returns": "preprocessor: callable",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nimport inspect\nprint(inspect.getdoc(CountVectorizer.build_preprocessor) or CountVectorizer.build_preprocessor)"
+  },
+  "feature_extraction.text.CountVectorizer.build_tokenizer": {
+    "signature": "feature_extraction.text.CountVectorizer.build_tokenizer()",
+    "description": "Return a function that splits a string into a sequence of tokens.",
+    "returns": "tokenizer: callable",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nimport inspect\nprint(inspect.getdoc(CountVectorizer.build_tokenizer) or CountVectorizer.build_tokenizer)"
+  },
+  "feature_extraction.text.CountVectorizer.decode": {
+    "signature": "feature_extraction.text.CountVectorizer.decode(doc)",
+    "description": "Decode the input into a string of unicode symbols.",
+    "returns": "doc: str",
+    "parameters": {
+      "doc": "The string to decode."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nimport inspect\nprint(inspect.getdoc(CountVectorizer.decode) or CountVectorizer.decode)"
+  },
+  "feature_extraction.text.CountVectorizer.fit": {
+    "signature": "feature_extraction.text.CountVectorizer.fit(raw_documents, y=None)",
+    "description": "Learn a vocabulary dictionary of all tokens in the raw documents.",
+    "returns": "CountVectorizer instance",
+    "parameters": {
+      "raw_documents": "An iterable which generates either str, unicode or file objects.",
+      "y": "This parameter is ignored."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.text.CountVectorizer",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nprint(model.fit(X))"
+  },
+  "feature_extraction.text.CountVectorizer.fit_transform": {
+    "signature": "feature_extraction.text.CountVectorizer.fit_transform(raw_documents, y=None)",
+    "description": "Learn the vocabulary dictionary and return document-term matrix.",
+    "returns": "X : array of shape (n_samples, n_features)",
+    "parameters": {
+      "raw_documents": "An iterable which generates either str, unicode or file objects.",
+      "y": "This parameter is ignored."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nprint(model.fit_transform(X))"
+  },
+  "feature_extraction.text.CountVectorizer.fixed_vocabulary_": {
+    "signature": "feature_extraction.text.CountVectorizer.fixed_vocabulary_",
+    "description": "True if a fixed vocabulary of term to indices mapping is provided by the user.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.fixed_vocabulary_)"
+  },
+  "feature_extraction.text.CountVectorizer.get_feature_names_out": {
+    "signature": "feature_extraction.text.CountVectorizer.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Not used, present here for API consistency by convention."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.get_feature_names_out())"
+  },
+  "feature_extraction.text.CountVectorizer.get_metadata_routing": {
+    "signature": "feature_extraction.text.CountVectorizer.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nprint(model.get_metadata_routing())"
+  },
+  "feature_extraction.text.CountVectorizer.get_params": {
+    "signature": "feature_extraction.text.CountVectorizer.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nprint(model.get_params(deep=False))"
+  },
+  "feature_extraction.text.CountVectorizer.get_stop_words": {
+    "signature": "feature_extraction.text.CountVectorizer.get_stop_words()",
+    "description": "Build or fetch the effective stop words list.",
+    "returns": "stop_words: list or None",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.get_stop_words())"
+  },
+  "feature_extraction.text.CountVectorizer.inverse_transform": {
+    "signature": "feature_extraction.text.CountVectorizer.inverse_transform(X)",
+    "description": "Return terms per document with nonzero entries in X.",
+    "returns": "X_original : list of arrays of shape (n_samples,)",
+    "parameters": {
+      "X": "Document-term matrix."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.inverse_transform(model.transform(X)))"
+  },
+  "feature_extraction.text.CountVectorizer.set_params": {
+    "signature": "feature_extraction.text.CountVectorizer.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "CountVectorizer instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.feature_extraction.text.CountVectorizer",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nprint(model.set_params())"
+  },
+  "feature_extraction.text.CountVectorizer.transform": {
+    "signature": "feature_extraction.text.CountVectorizer.transform(raw_documents)",
+    "description": "Transform documents to document-term matrix.",
+    "returns": "X : sparse matrix of shape (n_samples, n_features)",
+    "parameters": {
+      "raw_documents": "An iterable which generates either str, unicode or file objects."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.transform(X))"
+  },
+  "feature_extraction.text.CountVectorizer.vocabulary_": {
+    "signature": "feature_extraction.text.CountVectorizer.vocabulary_",
+    "description": "A mapping of terms to feature indices.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.feature_extraction.text import CountVectorizer\nmodel = CountVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.vocabulary_)"
+  },
+  "feature_extraction.text.HashingVectorizer": {
+    "signature": "feature_extraction.text.HashingVectorizer(*, input='content', encoding='utf-8', decode_error='strict', strip_accents=None, lowercase=True, preprocessor=None, tokenizer=None, stop_words=None, token_pattern='(?u)\\\\b\\\\w\\\\w+\\\\b', ngram_range=(1, 1), analyzer='word', n_features=1048576, binary=False, norm='l2', alternate_sign=True, dtype=numpy.float64)",
+    "description": "Convert a collection of text documents to a matrix of token occurrences.",
+    "returns": "HashingVectorizer instance",
+    "parameters": {
+      "input": "- If 'filename', the sequence passed as an argument to fit is expected to be a list of filenames that need reading to fetch the raw content to analyze.",
+      "encoding": "If bytes or files are given to analyze, this encoding is used to decode.",
+      "decode_error": "Instruction on what to do if a byte sequence is given to analyze that contains characters not of the given encoding.",
+      "strip_accents": "Remove accents and perform other character normalization during the preprocessing step.",
+      "lowercase": "Convert all characters to lowercase before tokenizing.",
+      "preprocessor": "Override the preprocessing (string transformation) stage while preserving the tokenizing and n-grams generation steps. Only applies if analyzer is not callable.",
+      "tokenizer": "Override the string tokenization step while preserving the preprocessing and n-grams generation steps. Only applies if analyzer == 'word'.",
+      "stop_words": "If 'english', a built-in stop word list for English is used. There are several known issues with 'english' and you should consider an alternative (see stop_words).",
+      "token_pattern": "Regular expression denoting what constitutes a \"token\", only used if analyzer == 'word'.",
+      "ngram_range": "The lower and upper boundary of the range of n-values for different n-grams to be extracted.",
+      "analyzer": "Whether the feature should be made of word or character n-grams. Option 'char_wb' creates character n-grams only from text inside word boundaries; n-grams at the edges of words are padded with space.",
+      "n_features": "The number of features (columns) in the output matrices. Small numbers of features are likely to cause hash collisions, but large numbers will cause larger coefficient dimensions in linear learners.",
+      "binary": "If True, all non zero counts are set to 1. This is useful for discrete probabilistic models that model binary events rather than integer counts.",
+      "norm": "Norm used to normalize term vectors. None for no normalization.",
+      "alternate_sign": "When True, an alternating sign is added to the features as to approximately conserve the inner product in the hashed space even for small n_features. This approach is similar to sparse random projection.",
+      "dtype": "Type of the matrix returned by fit_transform() or transform()."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.text.HashingVectorizer",
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nmodel = HashingVectorizer()\nprint(model)"
+  },
+  "feature_extraction.text.HashingVectorizer.build_analyzer": {
+    "signature": "feature_extraction.text.HashingVectorizer.build_analyzer()",
+    "description": "Return a callable to process input data.",
+    "returns": "analyzer: callable",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nimport inspect\nprint(inspect.getdoc(HashingVectorizer.build_analyzer) or HashingVectorizer.build_analyzer)"
+  },
+  "feature_extraction.text.HashingVectorizer.build_preprocessor": {
+    "signature": "feature_extraction.text.HashingVectorizer.build_preprocessor()",
+    "description": "Return a function to preprocess the text before tokenization.",
+    "returns": "preprocessor: callable",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nimport inspect\nprint(inspect.getdoc(HashingVectorizer.build_preprocessor) or HashingVectorizer.build_preprocessor)"
+  },
+  "feature_extraction.text.HashingVectorizer.build_tokenizer": {
+    "signature": "feature_extraction.text.HashingVectorizer.build_tokenizer()",
+    "description": "Return a function that splits a string into a sequence of tokens.",
+    "returns": "tokenizer: callable",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nimport inspect\nprint(inspect.getdoc(HashingVectorizer.build_tokenizer) or HashingVectorizer.build_tokenizer)"
+  },
+  "feature_extraction.text.HashingVectorizer.decode": {
+    "signature": "feature_extraction.text.HashingVectorizer.decode(doc)",
+    "description": "Decode the input into a string of unicode symbols.",
+    "returns": "doc: str",
+    "parameters": {
+      "doc": "The string to decode."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nimport inspect\nprint(inspect.getdoc(HashingVectorizer.decode) or HashingVectorizer.decode)"
+  },
+  "feature_extraction.text.HashingVectorizer.fit": {
+    "signature": "feature_extraction.text.HashingVectorizer.fit(X, y=None)",
+    "description": "Only validates estimator's parameters.",
+    "returns": "HashingVectorizer instance",
+    "parameters": {
+      "X": "Training data.",
+      "y": "Not used, present for API consistency by convention."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.text.HashingVectorizer",
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nmodel = HashingVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nprint(model.fit(X))"
+  },
+  "feature_extraction.text.HashingVectorizer.fit_transform": {
+    "signature": "feature_extraction.text.HashingVectorizer.fit_transform(X, y=None)",
+    "description": "Transform a sequence of documents to a document-term matrix.",
+    "returns": "X : sparse matrix of shape (n_samples, n_features)",
+    "parameters": {
+      "X": "Samples. Each sample must be a text document (either bytes or unicode strings, file name or file object depending on the constructor argument) which will be tokenized and hashed.",
+      "y": "Ignored. This parameter exists only for compatibility with sklearn.pipeline.Pipeline."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nmodel = HashingVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nprint(model.fit_transform(X))"
+  },
+  "feature_extraction.text.HashingVectorizer.get_metadata_routing": {
+    "signature": "feature_extraction.text.HashingVectorizer.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nmodel = HashingVectorizer()\nprint(model.get_metadata_routing())"
+  },
+  "feature_extraction.text.HashingVectorizer.get_params": {
+    "signature": "feature_extraction.text.HashingVectorizer.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nmodel = HashingVectorizer()\nprint(model.get_params(deep=False))"
+  },
+  "feature_extraction.text.HashingVectorizer.get_stop_words": {
+    "signature": "feature_extraction.text.HashingVectorizer.get_stop_words()",
+    "description": "Build or fetch the effective stop words list.",
+    "returns": "stop_words: list or None",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nmodel = HashingVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.get_stop_words())"
+  },
+  "feature_extraction.text.HashingVectorizer.partial_fit": {
+    "signature": "feature_extraction.text.HashingVectorizer.partial_fit(X, y=None)",
+    "description": "Only validates estimator's parameters.",
+    "returns": "HashingVectorizer instance",
+    "parameters": {
+      "X": "Training data.",
+      "y": "Not used, present for API consistency by convention."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.text.HashingVectorizer",
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nmodel = HashingVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nprint(model.partial_fit(X))"
+  },
+  "feature_extraction.text.HashingVectorizer.set_output": {
+    "signature": "feature_extraction.text.HashingVectorizer.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "HashingVectorizer instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.feature_extraction.text.HashingVectorizer",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nimport inspect\nprint(inspect.getdoc(HashingVectorizer.set_output) or HashingVectorizer.set_output)"
+  },
+  "feature_extraction.text.HashingVectorizer.set_params": {
+    "signature": "feature_extraction.text.HashingVectorizer.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "HashingVectorizer instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.feature_extraction.text.HashingVectorizer",
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nmodel = HashingVectorizer()\nprint(model.set_params())"
+  },
+  "feature_extraction.text.HashingVectorizer.transform": {
+    "signature": "feature_extraction.text.HashingVectorizer.transform(X)",
+    "description": "Transform a sequence of documents to a document-term matrix.",
+    "returns": "X : sparse matrix of shape (n_samples, n_features)",
+    "parameters": {
+      "X": "Samples. Each sample must be a text document (either bytes or unicode strings, file name or file object depending on the constructor argument) which will be tokenized and hashed."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import HashingVectorizer\nmodel = HashingVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.transform(X))"
+  },
+  "feature_extraction.text.TfidfTransformer": {
+    "signature": "feature_extraction.text.TfidfTransformer(*, norm='l2', use_idf=True, smooth_idf=True, sublinear_tf=False)",
+    "description": "Transform a count matrix to a normalized tf or tf-idf representation.",
+    "returns": "TfidfTransformer instance",
+    "parameters": {
+      "norm": "Each output row will have unit norm, either:",
+      "use_idf": "Enable inverse-document-frequency reweighting. If False, idf(t) = 1.",
+      "smooth_idf": "Smooth idf weights by adding one to document frequencies, as if an extra document was seen containing every term in the collection exactly once. Prevents zero divisions.",
+      "sublinear_tf": "Apply sublinear tf scaling, i.e. replace tf with 1 + log(tf)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.text.TfidfTransformer",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nprint(model)"
+  },
+  "feature_extraction.text.TfidfTransformer.feature_names_in_": {
+    "signature": "feature_extraction.text.TfidfTransformer.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nimport inspect\n\ndef read_after_fit(model: TfidfTransformer):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(TfidfTransformer).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "feature_extraction.text.TfidfTransformer.fit": {
+    "signature": "feature_extraction.text.TfidfTransformer.fit(X, y=None)",
+    "description": "Learn the idf vector (global term weights).",
+    "returns": "TfidfTransformer instance",
+    "parameters": {
+      "X": "A matrix of term/token counts.",
+      "y": "This parameter is not needed to compute tf-idf."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.text.TfidfTransformer",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit(X))",
+    "playground": {
+      "template": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = {{samples}}\nprint(model.fit(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.text.TfidfTransformer.fit_transform": {
+    "signature": "feature_extraction.text.TfidfTransformer.fit_transform(X, y=None, **fit_params)",
+    "description": "Fit to data, then transform it.",
+    "returns": "X_new : ndarray array of shape (n_samples, n_features_new)",
+    "parameters": {
+      "X": "Input samples.",
+      "y": "Target values (None for unsupervised transformations).",
+      "fit_params": "Additional fit parameters. Pass only if the estimator accepts additional params in its fit method."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit_transform(X))",
+    "playground": {
+      "template": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = {{samples}}\nprint(model.fit_transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.text.TfidfTransformer.get_feature_names_out": {
+    "signature": "feature_extraction.text.TfidfTransformer.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Input features."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = {{samples}}\nmodel.fit(X)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.text.TfidfTransformer.get_metadata_routing": {
+    "signature": "feature_extraction.text.TfidfTransformer.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nprint(model.get_metadata_routing())"
+  },
+  "feature_extraction.text.TfidfTransformer.get_params": {
+    "signature": "feature_extraction.text.TfidfTransformer.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nprint(model.get_params(deep=False))"
+  },
+  "feature_extraction.text.TfidfTransformer.idf_": {
+    "signature": "feature_extraction.text.TfidfTransformer.idf_",
+    "description": "The inverse document frequency (IDF) vector; only defined if use_idf is True.",
+    "returns": "array of shape (n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.idf_)",
+    "playground": {
+      "template": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = {{samples}}\nmodel.fit(X)\nprint(model.idf_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.text.TfidfTransformer.n_features_in_": {
+    "signature": "feature_extraction.text.TfidfTransformer.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = {{samples}}\nmodel.fit(X)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.text.TfidfTransformer.set_output": {
+    "signature": "feature_extraction.text.TfidfTransformer.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "TfidfTransformer instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.feature_extraction.text.TfidfTransformer",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nimport inspect\nprint(inspect.getdoc(TfidfTransformer.set_output) or TfidfTransformer.set_output)"
+  },
+  "feature_extraction.text.TfidfTransformer.set_params": {
+    "signature": "feature_extraction.text.TfidfTransformer.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "TfidfTransformer instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.feature_extraction.text.TfidfTransformer",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nprint(model.set_params())"
+  },
+  "feature_extraction.text.TfidfTransformer.set_transform_request": {
+    "signature": "feature_extraction.text.TfidfTransformer.set_transform_request(*, copy='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the transform method.",
+    "returns": "TfidfTransformer instance",
+    "parameters": {
+      "copy": "Metadata routing for copy parameter in transform."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.feature_extraction.text.TfidfTransformer",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_transform_request(copy=True)\n    print(model.get_metadata_routing())"
+  },
+  "feature_extraction.text.TfidfTransformer.transform": {
+    "signature": "feature_extraction.text.TfidfTransformer.transform(X, copy=True)",
+    "description": "Transform a count matrix to a tf or tf-idf representation.",
+    "returns": "vectors : sparse matrix of shape (n_samples, n_features)",
+    "parameters": {
+      "X": "A matrix of term/token counts.",
+      "copy": "Whether to copy X and operate on the copy or perform in-place operations. copy=False will only be effective with CSR sparse matrix."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.feature_extraction.text import TfidfTransformer\nmodel = TfidfTransformer()\nX = {{samples}}\nmodel.fit(X)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "feature_extraction.text.TfidfVectorizer": {
+    "signature": "feature_extraction.text.TfidfVectorizer(*, input='content', encoding='utf-8', decode_error='strict', strip_accents=None, lowercase=True, preprocessor=None, tokenizer=None, analyzer='word', stop_words=None, token_pattern='(?u)\\\\b\\\\w\\\\w+\\\\b', ngram_range=(1, 1), max_df=1.0, min_df=1, max_features=None, vocabulary=None, binary=False, dtype=numpy.float64, norm='l2', use_idf=True, smooth_idf=True, sublinear_tf=False)",
+    "description": "Convert a collection of raw documents to a matrix of TF-IDF features.",
+    "returns": "TfidfVectorizer instance",
+    "parameters": {
+      "input": "- If 'filename', the sequence passed as an argument to fit is expected to be a list of filenames that need reading to fetch the raw content to analyze.",
+      "encoding": "If bytes or files are given to analyze, this encoding is used to decode.",
+      "decode_error": "Instruction on what to do if a byte sequence is given to analyze that contains characters not of the given encoding.",
+      "strip_accents": "Remove accents and perform other character normalization during the preprocessing step.",
+      "lowercase": "Convert all characters to lowercase before tokenizing.",
+      "preprocessor": "Override the preprocessing (string transformation) stage while preserving the tokenizing and n-grams generation steps. Only applies if analyzer is not callable.",
+      "tokenizer": "Override the string tokenization step while preserving the preprocessing and n-grams generation steps. Only applies if analyzer == 'word'.",
+      "analyzer": "Whether the feature should be made of word or character n-grams. Option 'char_wb' creates character n-grams only from text inside word boundaries; n-grams at the edges of words are padded with space.",
+      "stop_words": "If a string, it is passed to _check_stop_list and the appropriate stop list is returned.",
+      "token_pattern": "Regular expression denoting what constitutes a \"token\", only used if analyzer == 'word'.",
+      "ngram_range": "The lower and upper boundary of the range of n-values for different n-grams to be extracted.",
+      "max_df": "When building the vocabulary ignore terms that have a document frequency strictly higher than the given threshold (corpus-specific stop words).",
+      "min_df": "When building the vocabulary ignore terms that have a document frequency strictly lower than the given threshold.",
+      "max_features": "If not None, build a vocabulary that only consider the top max_features ordered by term frequency across the corpus. Otherwise, all features are used.",
+      "vocabulary": "Either a Mapping (e.g., a dict) where keys are terms and values are indices in the feature matrix, or an iterable over terms. If not given, a vocabulary is determined from the input documents.",
+      "binary": "If True, all non-zero term counts are set to 1.",
+      "dtype": "Type of the matrix returned by fit_transform() or transform().",
+      "norm": "Each output row will have unit norm, either:",
+      "use_idf": "Enable inverse-document-frequency reweighting. If False, idf(t) = 1.",
+      "smooth_idf": "Smooth idf weights by adding one to document frequencies, as if an extra document was seen containing every term in the collection exactly once. Prevents zero divisions.",
+      "sublinear_tf": "Apply sublinear tf scaling, i.e. replace tf with 1 + log(tf)."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.text.TfidfVectorizer",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nprint(model)"
+  },
+  "feature_extraction.text.TfidfVectorizer.build_analyzer": {
+    "signature": "feature_extraction.text.TfidfVectorizer.build_analyzer()",
+    "description": "Return a callable to process input data.",
+    "returns": "analyzer: callable",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nimport inspect\nprint(inspect.getdoc(TfidfVectorizer.build_analyzer) or TfidfVectorizer.build_analyzer)"
+  },
+  "feature_extraction.text.TfidfVectorizer.build_preprocessor": {
+    "signature": "feature_extraction.text.TfidfVectorizer.build_preprocessor()",
+    "description": "Return a function to preprocess the text before tokenization.",
+    "returns": "preprocessor: callable",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nimport inspect\nprint(inspect.getdoc(TfidfVectorizer.build_preprocessor) or TfidfVectorizer.build_preprocessor)"
+  },
+  "feature_extraction.text.TfidfVectorizer.build_tokenizer": {
+    "signature": "feature_extraction.text.TfidfVectorizer.build_tokenizer()",
+    "description": "Return a function that splits a string into a sequence of tokens.",
+    "returns": "tokenizer: callable",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nimport inspect\nprint(inspect.getdoc(TfidfVectorizer.build_tokenizer) or TfidfVectorizer.build_tokenizer)"
+  },
+  "feature_extraction.text.TfidfVectorizer.decode": {
+    "signature": "feature_extraction.text.TfidfVectorizer.decode(doc)",
+    "description": "Decode the input into a string of unicode symbols.",
+    "returns": "doc: str",
+    "parameters": {
+      "doc": "The string to decode."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nimport inspect\nprint(inspect.getdoc(TfidfVectorizer.decode) or TfidfVectorizer.decode)"
+  },
+  "feature_extraction.text.TfidfVectorizer.fit": {
+    "signature": "feature_extraction.text.TfidfVectorizer.fit(raw_documents, y=None)",
+    "description": "Learn vocabulary and idf from training set.",
+    "returns": "TfidfVectorizer instance",
+    "parameters": {
+      "raw_documents": "An iterable which generates either str, unicode or file objects.",
+      "y": "This parameter is not needed to compute tfidf."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.feature_extraction.text.TfidfVectorizer",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nprint(model.fit(X))"
+  },
+  "feature_extraction.text.TfidfVectorizer.fit_transform": {
+    "signature": "feature_extraction.text.TfidfVectorizer.fit_transform(raw_documents, y=None)",
+    "description": "Learn vocabulary and idf, return document-term matrix.",
+    "returns": "X : sparse matrix of (n_samples, n_features)",
+    "parameters": {
+      "raw_documents": "An iterable which generates either str, unicode or file objects.",
+      "y": "This parameter is ignored."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nprint(model.fit_transform(X))"
+  },
+  "feature_extraction.text.TfidfVectorizer.fixed_vocabulary_": {
+    "signature": "feature_extraction.text.TfidfVectorizer.fixed_vocabulary_",
+    "description": "True if a fixed vocabulary of term to indices mapping is provided by the user.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.fixed_vocabulary_)"
+  },
+  "feature_extraction.text.TfidfVectorizer.get_feature_names_out": {
+    "signature": "feature_extraction.text.TfidfVectorizer.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Not used, present here for API consistency by convention."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.get_feature_names_out())"
+  },
+  "feature_extraction.text.TfidfVectorizer.get_metadata_routing": {
+    "signature": "feature_extraction.text.TfidfVectorizer.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nprint(model.get_metadata_routing())"
+  },
+  "feature_extraction.text.TfidfVectorizer.get_params": {
+    "signature": "feature_extraction.text.TfidfVectorizer.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nprint(model.get_params(deep=False))"
+  },
+  "feature_extraction.text.TfidfVectorizer.get_stop_words": {
+    "signature": "feature_extraction.text.TfidfVectorizer.get_stop_words()",
+    "description": "Build or fetch the effective stop words list.",
+    "returns": "stop_words: list or None",
+    "parameters": {},
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.get_stop_words())"
+  },
+  "feature_extraction.text.TfidfVectorizer.idf_": {
+    "signature": "feature_extraction.text.TfidfVectorizer.idf_",
+    "description": "The inverse document frequency (IDF) vector; only defined if use_idf is True.",
+    "returns": "array of shape (n_features,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.idf_)"
+  },
+  "feature_extraction.text.TfidfVectorizer.inverse_transform": {
+    "signature": "feature_extraction.text.TfidfVectorizer.inverse_transform(X)",
+    "description": "Return terms per document with nonzero entries in X.",
+    "returns": "X_original : list of arrays of shape (n_samples,)",
+    "parameters": {
+      "X": "Document-term matrix."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.inverse_transform(model.transform(X)))"
+  },
+  "feature_extraction.text.TfidfVectorizer.set_params": {
+    "signature": "feature_extraction.text.TfidfVectorizer.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "TfidfVectorizer instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.feature_extraction.text.TfidfVectorizer",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nprint(model.set_params())"
+  },
+  "feature_extraction.text.TfidfVectorizer.transform": {
+    "signature": "feature_extraction.text.TfidfVectorizer.transform(raw_documents)",
+    "description": "Transform documents to document-term matrix.",
+    "returns": "X : sparse matrix of (n_samples, n_features)",
+    "parameters": {
+      "raw_documents": "An iterable which generates either str, unicode or file objects."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.transform(X))"
+  },
+  "feature_extraction.text.TfidfVectorizer.vocabulary_": {
+    "signature": "feature_extraction.text.TfidfVectorizer.vocabulary_",
+    "description": "A mapping of terms to feature indices.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nmodel = TfidfVectorizer()\nX = [\"blue sky\", \"red sky\", \"blue sea\"]\nmodel.fit(X)\nprint(model.vocabulary_)"
+  },
+  "feature_extraction.text.strip_accents_ascii": {
+    "signature": "feature_extraction.text.strip_accents_ascii(s)",
+    "description": "Transform accentuated unicode symbols into ascii or nothing.",
+    "returns": "s : str",
+    "parameters": {
+      "s": "The string to strip."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import strip_accents_ascii\nimport inspect\nprint(inspect.getdoc(strip_accents_ascii) or strip_accents_ascii)"
+  },
+  "feature_extraction.text.strip_accents_unicode": {
+    "signature": "feature_extraction.text.strip_accents_unicode(s)",
+    "description": "Transform accentuated unicode symbols into their simple counterpart.",
+    "returns": "s : str",
+    "parameters": {
+      "s": "The string to strip."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import strip_accents_unicode\nimport inspect\nprint(inspect.getdoc(strip_accents_unicode) or strip_accents_unicode)"
+  },
+  "feature_extraction.text.strip_tags": {
+    "signature": "feature_extraction.text.strip_tags(s)",
+    "description": "Basic regexp based HTML / XML tag stripper function.",
+    "returns": "s : str",
+    "parameters": {
+      "s": "The string to strip."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "inspection": true,
+    "example": "from sklearn.feature_extraction.text import strip_tags\nimport inspect\nprint(inspect.getdoc(strip_tags) or strip_tags)"
+  }
+}

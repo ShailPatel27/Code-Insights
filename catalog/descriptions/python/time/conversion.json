@@ -1,0 +1,217 @@
+{
+  "gmtime": {
+    "signature": "gmtime(secs=None, /)",
+    "description": "Break a timestamp into UTC calendar fields.",
+    "returns": "struct_time",
+    "parameters": {
+      "secs": "Seconds since the epoch. Omit or pass None for the current time."
+    },
+    "note": "Fractional seconds are discarded. UTC has no daylight saving adjustment.",
+    "example": "import time\nprint(time.gmtime(1704067200))",
+    "resultType": "time.struct_time",
+    "playground": {
+      "template": "import time\nprint(time.gmtime({{epoch}}))",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "localtime": {
+    "signature": "localtime(secs=None, /)",
+    "description": "Break a timestamp into calendar fields in the local time zone.",
+    "returns": "struct_time",
+    "parameters": {
+      "secs": "Seconds since the epoch. Omit or pass None for the current time."
+    },
+    "note": "The same timestamp may produce different dates on different computers.",
+    "example": "import time\nprint(time.localtime(1704067200))",
+    "resultType": "time.struct_time",
+    "playground": {
+      "template": "import time\nprint(time.localtime({{epoch}}))",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "ctime": {
+    "signature": "ctime(secs=None, /)",
+    "description": "Format a timestamp as a local date and time string.",
+    "returns": "str",
+    "parameters": {
+      "secs": "Seconds since the epoch. Omit or pass None for the current time."
+    },
+    "note": "The format is fixed and omits the time zone. Use strftime for a custom format.",
+    "example": "import time\nprint(time.ctime(1704067200))",
+    "resultType": "str",
+    "playground": {
+      "template": "import time\nprint(time.ctime({{epoch}}))",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "mktime": {
+    "signature": "mktime(t, /)",
+    "description": "Convert a local calendar time to seconds since the epoch.",
+    "returns": "float",
+    "parameters": {
+      "t": "Local struct_time or nine-item tuple. Set tm_isdst to -1 to let the system infer daylight saving time."
+    },
+    "note": "Local times can repeat or disappear during daylight saving transitions. Use calendar.timegm for UTC.",
+    "example": "import time\nlocal = time.localtime(1704067200)\nprint(time.mktime(local))",
+    "resultType": "float",
+    "playground": {
+      "template": "import time\nlocal = time.localtime({{epoch}})\nprint(time.mktime(local))",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "asctime": {
+    "signature": "asctime(t=..., /)",
+    "description": "Format a calendar tuple as a fixed-width date and time string.",
+    "returns": "str",
+    "parameters": {
+      "t": "A struct_time or nine-item time tuple. Omitting it uses the current local time."
+    },
+    "note": "The result has no trailing newline or time zone indicator.",
+    "example": "import time\nprint(time.asctime(time.gmtime(1704067200)))",
+    "resultType": "str",
+    "playground": {
+      "template": "import time\nprint(time.asctime(time.gmtime({{epoch}})))",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "strftime": {
+    "signature": "strftime(format, t=..., /)",
+    "description": "Format calendar fields using percent directives.",
+    "returns": "str",
+    "parameters": {
+      "format": "Output pattern. %Y gives the year, %m the month and %M the minute.",
+      "t": "A struct_time or nine-item tuple. Omit to use the current local time."
+    },
+    "note": "Supported directives depend on the platform. Names of months and weekdays depend on the locale.",
+    "example": "import time\nprint(time.strftime(\"%Y-%m-%d %H:%M:%S\", time.gmtime(1704067200)))",
+    "resultType": "str",
+    "playground": {
+      "template": "import time\nprint(time.strftime({{fmt}}, time.gmtime({{epoch}})))",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        },
+        {
+          "name": "fmt",
+          "type": "select",
+          "label": "Output format",
+          "default": "%Y-%m-%d %H:%M:%S",
+          "options": [
+            "%Y-%m-%d %H:%M:%S",
+            "%d %b %Y",
+            "%H:%M",
+            "%j"
+          ]
+        }
+      ]
+    }
+  },
+  "strptime": {
+    "signature": "strptime(string, format='%a %b %d %H:%M:%S %Y', /)",
+    "description": "Parse text into calendar fields according to a format.",
+    "returns": "struct_time",
+    "parameters": {
+      "string": "Date and time text to parse.",
+      "format": "Pattern matching the entire input, including punctuation and spaces."
+    },
+    "note": "Unmatched input raises ValueError. Include a year when parsing leap days.",
+    "example": "import time\nprint(time.strptime(\"2024-02-29\", \"%Y-%m-%d\"))",
+    "resultType": "time.struct_time",
+    "playground": {
+      "template": "import time\nprint(time.strptime({{date}}, \"%Y-%m-%d\"))",
+      "inputs": [
+        {
+          "name": "date",
+          "type": "select",
+          "label": "Date",
+          "default": "2024-02-29",
+          "options": [
+            "2024-02-29",
+            "2025-01-01",
+            "2000-12-31"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { analyze, at, type Match, type Span } from '../detection/functionResolver';
+import { analyze, analyzeCells, at, type Match, type Span } from '../detection/functionResolver';
 import type { Catalog } from '../data/insightsLoader';
 
 // Older VS Code Markdown renderers strip the entire style when it contains
@@ -15,10 +15,30 @@ export function registerEditor(context: vscode.ExtensionContext, catalog: Catalo
   const cache = new WeakMap<vscode.TextDocument, { version: number; matches: Match[] }>();
   const warnings = vscode.languages.createDiagnosticCollection('code-insights');
   const timers = new Map<string, NodeJS.Timeout>();
+  const owners = new WeakMap<vscode.TextDocument, vscode.NotebookDocument>();
+  function pythonCells(book: vscode.NotebookDocument) {
+    return book.getCells()
+      .filter((cell) => cell.kind === vscode.NotebookCellKind.Code && cell.document.languageId === 'python')
+      .map((cell) => cell.document);
+  }
+  function refreshNotebook(book: vscode.NotebookDocument) {
+    for (const doc of pythonCells(book)) {
+      owners.set(doc, book);
+      cache.delete(doc);
+      refresh(doc);
+    }
+  }
   function inspect(doc: vscode.TextDocument) {
     const cached = cache.get(doc);
     if (cached?.version === doc.version) {
       return cached.matches;
+    }
+    const book = owners.get(doc);
+    if (book && !book.isClosed && doc.languageId === 'python') {
+      const cells = pythonCells(book);
+      const matches = analyzeCells(cells.map((cell) => cell.getText()), catalog.index);
+      cells.forEach((cell, i) => cache.set(cell, { version: cell.version, matches: matches[i] }));
+      return cache.get(doc)?.matches ?? [];
     }
     const matches = analyze(doc.getText(), catalog.index, doc.languageId);
     cache.set(doc, { version: doc.version, matches });
@@ -65,7 +85,20 @@ export function registerEditor(context: vscode.ExtensionContext, catalog: Catalo
       },
     },
     vscode.workspace.onDidOpenTextDocument(refresh),
-    vscode.workspace.onDidChangeTextDocument((e) => refresh(e.document)),
+    vscode.workspace.onDidOpenNotebookDocument(refreshNotebook),
+    vscode.workspace.onDidChangeNotebookDocument((e) => {
+      if (e.contentChanges.length || e.cellChanges.some((cell) => cell.document)) {
+        refreshNotebook(e.notebook);
+      }
+    }),
+    vscode.workspace.onDidChangeTextDocument(({ document }) => {
+      const book = owners.get(document);
+      if (book && !book.isClosed) {
+        refreshNotebook(book);
+      } else {
+        refresh(document);
+      }
+    }),
     vscode.workspace.onDidCloseTextDocument(refresh),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration('code-insights.warnings')) {
@@ -88,7 +121,7 @@ export function registerEditor(context: vscode.ExtensionContext, catalog: Catalo
         md.isTrusted = { enabledCommands: ['code-insights.open', 'code-insights.compare'] };
         md.appendMarkdown(
           '**Code Insights**  ·  ' +
-            (entry.language === 'java' ? 'java.lang' : entry.library).replace('base_python', 'Python') +
+            (entry.language === 'java' ? 'java.lang' : entry.library).replace('base_python', 'Python').replace(/^torch$/, 'PyTorch').replace(/^keras$/, 'Keras').replace(/^tensorflow$/, 'TensorFlow').replace(/^seaborn$/, 'Seaborn').replace(/^sklearn$/, 'scikit-learn').replace(/^mediapipe$/, 'MediaPipe').replace(/^cv2$/, 'OpenCV').replace(/^ultralytics$/, 'Ultralytics').replace(/^langchain$/, 'LangChain').replace(/^langchain_core$/, 'LangChain Core').replace(/^langgraph$/, 'LangGraph').replace(/^langgraph_sdk$/, 'LangGraph SDK').replace(/^langsmith$/, 'LangSmith').replace(/^pydantic$/, 'Pydantic').replace(/^pydantic_core$/, 'Pydantic Core').replace(/^pydantic_settings$/, 'Pydantic Settings').replace(/^starlette$/, 'Starlette').replace(/^fastapi$/, 'FastAPI').replace(/^streamlit$/, 'Streamlit').replace(/^django$/, 'Django') +
             '\n',
         );
         md.appendCodeblock(entry.signature + ' -> ' + entry.returns, entry.language);
@@ -157,6 +190,7 @@ export function registerEditor(context: vscode.ExtensionContext, catalog: Catalo
       { providedCodeActionKinds: [vscode.CodeActionKind.QuickFix] },
     ),
   );
+  vscode.workspace.notebookDocuments.forEach(refreshNotebook);
   vscode.workspace.textDocuments.forEach(refresh);
   return () => {
     const editor = vscode.window.activeTextEditor;

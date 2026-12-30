@@ -1,0 +1,824 @@
+{
+  "ArithmeticError": {
+    "signature": "ArithmeticError(*args)",
+    "description": "Groups calculation failures such as overflow and division by zero.",
+    "returns": "ArithmeticError instance",
+    "note": "Catch the narrower subclass when recovery depends on the operation.",
+    "example": "try:\n    raise ArithmeticError(\"cannot normalize a zero vector\")\nexcept ArithmeticError as error:\n    print(error)",
+    "output": "cannot normalize a zero vector",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "ArithmeticError"
+  },
+  "AssertionError": {
+    "signature": "AssertionError(*args)",
+    "description": "Signals that an assert condition failed.",
+    "returns": "AssertionError instance",
+    "note": "Optimized execution can omit assertions. Use explicit checks for input validation.",
+    "example": "try:\n    raise AssertionError(\"expected a nonempty batch\")\nexcept AssertionError as error:\n    print(error)",
+    "output": "expected a nonempty batch",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "AssertionError"
+  },
+  "AttributeError": {
+    "signature": "AttributeError(*args, name=None, obj=None)",
+    "description": "Reports a failed attribute lookup or assignment.",
+    "returns": "AttributeError instance",
+    "note": "A property getter can also raise this exception.",
+    "example": "try:\n    raise AttributeError(\"record has no field named total\")\nexcept AttributeError as error:\n    print(error)",
+    "output": "record has no field named total",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure.",
+      "name": "The missing identifier.",
+      "obj": "Object involved in the attribute access."
+    },
+    "resultType": "AttributeError"
+  },
+  "BaseException": {
+    "signature": "BaseException(*args)",
+    "description": "Provides the root of Python’s exception hierarchy.",
+    "returns": "BaseException instance",
+    "note": "Catching it also intercepts requests to exit and keyboard interrupts.",
+    "example": "try:\n    raise BaseException(\"worker interrupted\")\nexcept BaseException as error:\n    print(error)",
+    "output": "worker interrupted",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "BaseException"
+  },
+  "BaseExceptionGroup": {
+    "signature": "BaseExceptionGroup(message, exceptions)",
+    "description": "Collects exceptions that may include interpreter control signals.",
+    "returns": "BaseExceptionGroup instance",
+    "note": "Python 3.11+. If all children inherit Exception, construction may produce ExceptionGroup.",
+    "example": "import sys\nif sys.version_info >= (3, 11):\n    group = BaseExceptionGroup(\"validation\", [ValueError(\"age\"), TypeError(\"name\")])\n    print(len(group.exceptions))\nelse:\n    print(\"Requires Python 3.11+\")",
+    "output": "2",
+    "parameters": {
+      "message": "Text describing the group.",
+      "exceptions": "Nonempty sequence of exception instances. May include control-flow exceptions."
+    },
+    "resultType": "BaseExceptionGroup"
+  },
+  "BlockingIOError": {
+    "signature": "BlockingIOError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports that a nonblocking operation cannot complete yet.",
+    "returns": "BlockingIOError instance",
+    "note": "Wait until the resource is ready before retrying.",
+    "example": "try:\n    raise BlockingIOError(\"socket would block\")\nexcept BlockingIOError as error:\n    print(error)",
+    "output": "socket would block",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "BlockingIOError"
+  },
+  "BrokenPipeError": {
+    "signature": "BrokenPipeError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports a write after the reader closed its end of a pipe or socket.",
+    "returns": "BrokenPipeError instance",
+    "note": "A buffered write can fail later during flush.",
+    "example": "try:\n    raise BrokenPipeError(\"reader closed the pipe\")\nexcept BrokenPipeError as error:\n    print(error)",
+    "output": "reader closed the pipe",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "BrokenPipeError"
+  },
+  "BufferError": {
+    "signature": "BufferError(*args)",
+    "description": "Indicates an operation incompatible with an active buffer.",
+    "returns": "BufferError instance",
+    "note": "Release memory views before resizing a bytearray.",
+    "example": "try:\n    raise BufferError(\"cannot resize while a view is active\")\nexcept BufferError as error:\n    print(error)",
+    "output": "cannot resize while a view is active",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "BufferError"
+  },
+  "ChildProcessError": {
+    "signature": "ChildProcessError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports a failed child process operation.",
+    "returns": "ChildProcessError instance",
+    "note": "The child may already have been collected.",
+    "example": "try:\n    raise ChildProcessError(\"no child process to wait for\")\nexcept ChildProcessError as error:\n    print(error)",
+    "output": "no child process to wait for",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "ChildProcessError"
+  },
+  "ConnectionAbortedError": {
+    "signature": "ConnectionAbortedError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports an aborted network connection.",
+    "returns": "ConnectionAbortedError instance",
+    "note": "A reconnect may require rebuilding application state.",
+    "example": "try:\n    raise ConnectionAbortedError(\"upload aborted locally\")\nexcept ConnectionAbortedError as error:\n    print(error)",
+    "output": "upload aborted locally",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "ConnectionAbortedError"
+  },
+  "ConnectionError": {
+    "signature": "ConnectionError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Groups connection failures such as refusals and resets.",
+    "returns": "ConnectionError instance",
+    "note": "Handle timeouts separately when the API raises TimeoutError.",
+    "example": "try:\n    raise ConnectionError(\"database unavailable\")\nexcept ConnectionError as error:\n    print(error)",
+    "output": "database unavailable",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "ConnectionError"
+  },
+  "ConnectionRefusedError": {
+    "signature": "ConnectionRefusedError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Indicates that the target actively refused a connection.",
+    "returns": "ConnectionRefusedError instance",
+    "note": "Check whether the expected service is listening on the target port.",
+    "example": "try:\n    raise ConnectionRefusedError(\"no service on port 8000\")\nexcept ConnectionRefusedError as error:\n    print(error)",
+    "output": "no service on port 8000",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "ConnectionRefusedError"
+  },
+  "ConnectionResetError": {
+    "signature": "ConnectionResetError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports a connection reset by the remote peer.",
+    "returns": "ConnectionResetError instance",
+    "note": "A partial transfer may already have occurred.",
+    "example": "try:\n    raise ConnectionResetError(\"peer reset the connection\")\nexcept ConnectionResetError as error:\n    print(error)",
+    "output": "peer reset the connection",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "ConnectionResetError"
+  },
+  "EOFError": {
+    "signature": "EOFError(*args)",
+    "description": "Indicates that input ended before a requested value was read.",
+    "returns": "EOFError instance",
+    "note": "File read methods usually signal end of file with empty data.",
+    "example": "try:\n    raise EOFError(\"missing end marker\")\nexcept EOFError as error:\n    print(error)",
+    "output": "missing end marker",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "EOFError"
+  },
+  "EnvironmentError": {
+    "signature": "EnvironmentError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Preserves an older name for OSError.",
+    "returns": "EnvironmentError instance",
+    "note": "Prefer OSError in modern code.",
+    "example": "print(isinstance(EnvironmentError(5, \"Operation failed\"), OSError))",
+    "output": "True",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "EnvironmentError"
+  },
+  "Exception": {
+    "signature": "Exception(*args)",
+    "description": "Provides the standard base class for application exceptions.",
+    "returns": "Exception instance",
+    "note": "Catch a specific subclass when possible to avoid hiding bugs.",
+    "example": "try:\n    raise Exception(\"import failed\")\nexcept Exception as error:\n    print(error)",
+    "output": "import failed",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "Exception"
+  },
+  "ExceptionGroup": {
+    "signature": "ExceptionGroup(message, exceptions)",
+    "description": "Bundles related ordinary exceptions so callers can handle subsets.",
+    "returns": "ExceptionGroup instance",
+    "note": "Python 3.11+. Use except* to select matching leaves while preserving nested structure.",
+    "example": "import sys\nif sys.version_info >= (3, 11):\n    group = ExceptionGroup(\"validation\", [ValueError(\"age\"), TypeError(\"name\")])\n    print(len(group.exceptions))\nelse:\n    print(\"Requires Python 3.11+\")",
+    "output": "2",
+    "parameters": {
+      "message": "Text describing the group.",
+      "exceptions": "Nonempty sequence of exception instances. Each must inherit Exception."
+    },
+    "resultType": "ExceptionGroup"
+  },
+  "FileExistsError": {
+    "signature": "FileExistsError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports a creation request that encountered an existing path.",
+    "returns": "FileExistsError instance",
+    "note": "Use exclusive creation to detect collisions without a prior existence check.",
+    "example": "try:\n    raise FileExistsError(\"report.csv already exists\")\nexcept FileExistsError as error:\n    print(error)",
+    "output": "report.csv already exists",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "FileExistsError"
+  },
+  "FileNotFoundError": {
+    "signature": "FileNotFoundError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports a missing file or path component.",
+    "returns": "FileNotFoundError instance",
+    "note": "Relative paths are interpreted from the current working directory.",
+    "example": "try:\n    raise FileNotFoundError(\"missing config.toml\")\nexcept FileNotFoundError as error:\n    print(error)",
+    "output": "missing config.toml",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "FileNotFoundError"
+  },
+  "FloatingPointError": {
+    "signature": "FloatingPointError(*args)",
+    "description": "Represents a failed floating-point operation.",
+    "returns": "FloatingPointError instance",
+    "note": "Ordinary Python float operations rarely raise this class directly.",
+    "example": "try:\n    raise FloatingPointError(\"unstable calculation\")\nexcept FloatingPointError as error:\n    print(error)",
+    "output": "unstable calculation",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "FloatingPointError"
+  },
+  "GeneratorExit": {
+    "signature": "GeneratorExit(*args)",
+    "description": "Asks a generator or coroutine to shut down.",
+    "returns": "GeneratorExit instance",
+    "note": "Use finally for cleanup and avoid yielding during close.",
+    "example": "try:\n    raise GeneratorExit(\"stream closed\")\nexcept GeneratorExit as error:\n    print(error)",
+    "output": "stream closed",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "GeneratorExit"
+  },
+  "IOError": {
+    "signature": "IOError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Keeps the historical I/O exception name available.",
+    "returns": "IOError instance",
+    "note": "It aliases OSError on Python 3.",
+    "example": "print(isinstance(IOError(5, \"Operation failed\"), OSError))",
+    "output": "True",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "IOError"
+  },
+  "ImportCycleError": {
+    "signature": "ImportCycleError(*args, name=None, path=None)",
+    "description": "Identifies a circular import that prevents initialization.",
+    "returns": "ImportCycleError instance",
+    "note": "Python 3.15+. Move shared definitions into a separate module or defer the dependency.",
+    "example": "import sys\nif sys.version_info >= (3, 15):\n    issue = ImportCycleError(\"identifies a circular import that prevents initialization\")\n    print(issue.args)\nelse:\n    print(\"Requires Python 3.15+\")",
+    "output": "('identifies a circular import that prevents initialization',)",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure.",
+      "name": "Module that could not be imported.",
+      "path": "Relevant source path if known."
+    },
+    "resultType": "ImportCycleError"
+  },
+  "ImportError": {
+    "signature": "ImportError(*args, name=None, path=None)",
+    "description": "Indicates that loading a module or importing a name failed.",
+    "returns": "ImportError instance",
+    "note": "The failing name may be a dependency of the requested module.",
+    "example": "try:\n    raise ImportError(\"cannot import parse from config\")\nexcept ImportError as error:\n    print(error)",
+    "output": "cannot import parse from config",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure.",
+      "name": "Module that could not be imported.",
+      "path": "Relevant source path if known."
+    },
+    "resultType": "ImportError"
+  },
+  "IndentationError": {
+    "signature": "IndentationError(message[, details])",
+    "description": "Reports invalid indentation while parsing source.",
+    "returns": "IndentationError instance",
+    "note": "Check the surrounding block and the previous line.",
+    "example": "try:\n    raise IndentationError(\"expected an indented block\")\nexcept IndentationError as error:\n    print(error)",
+    "output": "expected an indented block",
+    "parameters": {
+      "message": "Description of the syntax problem.",
+      "details": "Tuple containing filename, line number, offset, source text and optionally the ending line and offset."
+    },
+    "resultType": "IndentationError"
+  },
+  "IndexError": {
+    "signature": "IndexError(*args)",
+    "description": "Reports a sequence position outside the available range.",
+    "returns": "IndexError instance",
+    "note": "Slices usually clip their endpoints instead of raising this exception.",
+    "example": "try:\n    raise IndexError(\"row 8 is out of range\")\nexcept IndexError as error:\n    print(error)",
+    "output": "row 8 is out of range",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "IndexError"
+  },
+  "InterruptedError": {
+    "signature": "InterruptedError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Represents an interrupted operating system call.",
+    "returns": "InterruptedError instance",
+    "note": "Python retries many interrupted operations automatically.",
+    "example": "try:\n    raise InterruptedError(\"read interrupted by signal\")\nexcept InterruptedError as error:\n    print(error)",
+    "output": "read interrupted by signal",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "InterruptedError"
+  },
+  "IsADirectoryError": {
+    "signature": "IsADirectoryError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Indicates that an operation expected a file but found a directory.",
+    "returns": "IsADirectoryError instance",
+    "note": "Choose a child file path or a directory operation.",
+    "example": "try:\n    raise IsADirectoryError(\"expected a file, got logs/\")\nexcept IsADirectoryError as error:\n    print(error)",
+    "output": "expected a file, got logs/",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "IsADirectoryError"
+  },
+  "KeyError": {
+    "signature": "KeyError(*args)",
+    "description": "Reports an absent mapping key.",
+    "returns": "KeyError instance",
+    "note": "Use get when missing keys have a meaningful fallback.",
+    "example": "try:\n    raise KeyError(\"user_id\")\nexcept KeyError as error:\n    print(error)",
+    "output": "'user_id'",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "KeyError"
+  },
+  "KeyboardInterrupt": {
+    "signature": "KeyboardInterrupt(*args)",
+    "description": "Signals an interruption from the user, usually Ctrl+C.",
+    "returns": "KeyboardInterrupt instance",
+    "note": "It inherits BaseException directly, so except Exception does not intercept it.",
+    "example": "try:\n    raise KeyboardInterrupt(\"cancelled by user\")\nexcept KeyboardInterrupt as error:\n    print(error)",
+    "output": "cancelled by user",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "KeyboardInterrupt"
+  },
+  "LookupError": {
+    "signature": "LookupError(*args)",
+    "description": "Groups failures to locate sequence elements or mapping keys.",
+    "returns": "LookupError instance",
+    "note": "Its subclasses include both IndexError and KeyError.",
+    "example": "try:\n    raise LookupError(\"unknown region code\")\nexcept LookupError as error:\n    print(error)",
+    "output": "unknown region code",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "LookupError"
+  },
+  "MemoryError": {
+    "signature": "MemoryError(*args)",
+    "description": "Indicates that an allocation could not be satisfied.",
+    "returns": "MemoryError instance",
+    "note": "Constructing a large diagnostic object may itself require too much memory.",
+    "example": "try:\n    raise MemoryError(\"image too large to decode\")\nexcept MemoryError as error:\n    print(error)",
+    "output": "image too large to decode",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "MemoryError"
+  },
+  "ModuleNotFoundError": {
+    "signature": "ModuleNotFoundError(*args, name=None, path=None)",
+    "description": "Reports that an imported module could not be located.",
+    "returns": "ModuleNotFoundError instance",
+    "note": "Check the missing name and the interpreter’s active environment.",
+    "example": "try:\n    raise ModuleNotFoundError(\"missing plugin charts\")\nexcept ModuleNotFoundError as error:\n    print(error)",
+    "output": "missing plugin charts",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure.",
+      "name": "Module that could not be imported.",
+      "path": "Relevant source path if known."
+    },
+    "resultType": "ModuleNotFoundError"
+  },
+  "NameError": {
+    "signature": "NameError(*args, name=None)",
+    "description": "Indicates that a name did not resolve in the available scopes.",
+    "returns": "NameError instance",
+    "note": "Check spelling and whether assignment has run.",
+    "example": "try:\n    raise NameError(\"unknown name total\")\nexcept NameError as error:\n    print(error)",
+    "output": "unknown name total",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure.",
+      "name": "The missing identifier."
+    },
+    "resultType": "NameError"
+  },
+  "NotADirectoryError": {
+    "signature": "NotADirectoryError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports a non-directory encountered where a directory was needed.",
+    "returns": "NotADirectoryError instance",
+    "note": "An intermediate path component may be a regular file.",
+    "example": "try:\n    raise NotADirectoryError(\"report.csv is a file\")\nexcept NotADirectoryError as error:\n    print(error)",
+    "output": "report.csv is a file",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "NotADirectoryError"
+  },
+  "NotImplementedError": {
+    "signature": "NotImplementedError(*args)",
+    "description": "Signals that an expected operation lacks an implementation.",
+    "returns": "NotImplementedError instance",
+    "note": "Binary operators use the NotImplemented singleton to request fallback.",
+    "example": "try:\n    raise NotImplementedError(\"subclasses must implement save()\")\nexcept NotImplementedError as error:\n    print(error)",
+    "output": "subclasses must implement save()",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "NotImplementedError"
+  },
+  "OSError": {
+    "signature": "OSError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Represents a failure reported by the operating system.",
+    "returns": "OSError instance",
+    "note": "The numeric errno can select a more specific subclass automatically.",
+    "example": "import errno\nerror = OSError(errno.ENOENT, \"File missing\", \"data.csv\")\nprint(type(error).__name__, error.filename)",
+    "output": "FileNotFoundError data.csv",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "OSError"
+  },
+  "OverflowError": {
+    "signature": "OverflowError(*args)",
+    "description": "Indicates a result too large for the target representation.",
+    "returns": "OverflowError instance",
+    "note": "Python integers can grow, but conversion to a fixed-width format can still fail.",
+    "example": "try:\n    raise OverflowError(\"count exceeds storage capacity\")\nexcept OverflowError as error:\n    print(error)",
+    "output": "count exceeds storage capacity",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "OverflowError"
+  },
+  "PermissionError": {
+    "signature": "PermissionError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports insufficient rights for a requested operation.",
+    "returns": "PermissionError instance",
+    "note": "Check the effective user and access permissions on the containing directory.",
+    "example": "try:\n    raise PermissionError(\"read-only directory\")\nexcept PermissionError as error:\n    print(error)",
+    "output": "read-only directory",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "PermissionError"
+  },
+  "ProcessLookupError": {
+    "signature": "ProcessLookupError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Reports a process identifier that no longer exists.",
+    "returns": "ProcessLookupError instance",
+    "note": "Processes can terminate between a check and a later operation.",
+    "example": "try:\n    raise ProcessLookupError(\"worker already exited\")\nexcept ProcessLookupError as error:\n    print(error)",
+    "output": "worker already exited",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "ProcessLookupError"
+  },
+  "PythonFinalizationError": {
+    "signature": "PythonFinalizationError(*args)",
+    "description": "Reports an operation blocked because the interpreter is shutting down.",
+    "returns": "PythonFinalizationError instance",
+    "note": "Python 3.13+. Stop background workers before interpreter finalization.",
+    "example": "import sys\nif sys.version_info >= (3, 13):\n    issue = PythonFinalizationError(\"reports an operation blocked because the interpreter is shutting down\")\n    print(issue.args)\nelse:\n    print(\"Requires Python 3.13+\")",
+    "output": "('reports an operation blocked because the interpreter is shutting down',)",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "PythonFinalizationError"
+  },
+  "RecursionError": {
+    "signature": "RecursionError(*args)",
+    "description": "Signals that nested calls exceeded the permitted recursion depth.",
+    "returns": "RecursionError instance",
+    "note": "Look for a missing base case before increasing the recursion limit.",
+    "example": "try:\n    raise RecursionError(\"tree nesting is too deep\")\nexcept RecursionError as error:\n    print(error)",
+    "output": "tree nesting is too deep",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "RecursionError"
+  },
+  "ReferenceError": {
+    "signature": "ReferenceError(*args)",
+    "description": "Reports access through a weak proxy whose target has disappeared.",
+    "returns": "ReferenceError instance",
+    "note": "Keep a strong reference for as long as the target must survive.",
+    "example": "try:\n    raise ReferenceError(\"cached object has expired\")\nexcept ReferenceError as error:\n    print(error)",
+    "output": "cached object has expired",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "ReferenceError"
+  },
+  "RuntimeError": {
+    "signature": "RuntimeError(*args)",
+    "description": "Describes a failure that lacks a more precise built-in category.",
+    "returns": "RuntimeError instance",
+    "note": "Use a specific exception type when one accurately describes the cause.",
+    "example": "try:\n    raise RuntimeError(\"session is closed\")\nexcept RuntimeError as error:\n    print(error)",
+    "output": "session is closed",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "RuntimeError"
+  },
+  "StopAsyncIteration": {
+    "signature": "StopAsyncIteration(*args)",
+    "description": "Signals the end of an asynchronous iterator.",
+    "returns": "StopAsyncIteration instance",
+    "note": "An async generator should finish with return.",
+    "example": "try:\n    raise StopAsyncIteration(\"no more pages\")\nexcept StopAsyncIteration as error:\n    print(error)",
+    "output": "no more pages",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "StopAsyncIteration"
+  },
+  "StopIteration": {
+    "signature": "StopIteration([value])",
+    "description": "Signals the end of a regular iterator.",
+    "returns": "StopIteration instance",
+    "note": "A generator return value is carried in the value attribute.",
+    "example": "end = StopIteration(42)\nprint(end.value)",
+    "output": "42",
+    "parameters": {
+      "value": "Value returned by the completed generator, defaulting to None."
+    },
+    "resultType": "StopIteration"
+  },
+  "SyntaxError": {
+    "signature": "SyntaxError(message[, details])",
+    "description": "Describes invalid source syntax and its location.",
+    "returns": "SyntaxError instance",
+    "note": "The reported location may follow the token that caused the problem.",
+    "example": "try:\n    raise SyntaxError(\"missing closing bracket\")\nexcept SyntaxError as error:\n    print(error)",
+    "output": "missing closing bracket",
+    "parameters": {
+      "message": "Description of the syntax problem.",
+      "details": "Tuple containing filename, line number, offset, source text and optionally the ending line and offset."
+    },
+    "resultType": "SyntaxError"
+  },
+  "SystemError": {
+    "signature": "SystemError(*args)",
+    "description": "Indicates an unexpected internal interpreter failure.",
+    "returns": "SystemError instance",
+    "note": "Check native extensions and capture a minimal reproducible example.",
+    "example": "try:\n    raise SystemError(\"invalid result from native callback\")\nexcept SystemError as error:\n    print(error)",
+    "output": "invalid result from native callback",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "SystemError"
+  },
+  "SystemExit": {
+    "signature": "SystemExit([code])",
+    "description": "Carries a request to terminate the interpreter.",
+    "returns": "SystemExit instance",
+    "note": "Constructing it does not stop execution. Raising it normally runs finally blocks.",
+    "example": "exit_request = SystemExit(2)\nprint(exit_request.code)",
+    "output": "2",
+    "parameters": {
+      "code": "Exit status or message. None indicates success."
+    },
+    "resultType": "SystemExit"
+  },
+  "TabError": {
+    "signature": "TabError(message[, details])",
+    "description": "Reports inconsistent use of tabs and spaces in indentation.",
+    "returns": "TabError instance",
+    "note": "Convert indentation consistently across the entire block.",
+    "example": "try:\n    raise TabError(\"mixed tabs and spaces\")\nexcept TabError as error:\n    print(error)",
+    "output": "mixed tabs and spaces",
+    "parameters": {
+      "message": "Description of the syntax problem.",
+      "details": "Tuple containing filename, line number, offset, source text and optionally the ending line and offset."
+    },
+    "resultType": "TabError"
+  },
+  "TimeoutError": {
+    "signature": "TimeoutError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Indicates that an operation exceeded an allowed waiting period.",
+    "returns": "TimeoutError instance",
+    "note": "A timeout does not guarantee that the remote work stopped.",
+    "example": "try:\n    raise TimeoutError(\"request exceeded 5 seconds\")\nexcept TimeoutError as error:\n    print(error)",
+    "output": "request exceeded 5 seconds",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "TimeoutError"
+  },
+  "TypeError": {
+    "signature": "TypeError(*args)",
+    "description": "Reports an object type or call pattern that an operation cannot accept.",
+    "returns": "TypeError instance",
+    "note": "Use ValueError when the type is suitable but its value is invalid.",
+    "example": "try:\n    raise TypeError(\"name must be a string\")\nexcept TypeError as error:\n    print(error)",
+    "output": "name must be a string",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "TypeError"
+  },
+  "UnboundLocalError": {
+    "signature": "UnboundLocalError(*args, name=None)",
+    "description": "Reports a local variable read before it was assigned.",
+    "returns": "UnboundLocalError instance",
+    "note": "Assignment elsewhere in a function can make a name local throughout the body.",
+    "example": "try:\n    raise UnboundLocalError(\"local variable total has no value\")\nexcept UnboundLocalError as error:\n    print(error)",
+    "output": "local variable total has no value",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure.",
+      "name": "The missing identifier."
+    },
+    "resultType": "UnboundLocalError"
+  },
+  "UnicodeDecodeError": {
+    "signature": "UnicodeDecodeError(encoding, object, start, end, reason)",
+    "description": "Reports bytes that cannot be decoded using the selected encoding.",
+    "returns": "UnicodeDecodeError instance",
+    "note": "Inspect the failing byte range before switching codecs.",
+    "example": "issue = UnicodeDecodeError(\"ascii\", b\"\\xff\", 0, 1, \"invalid byte\")\nprint(issue.args)",
+    "output": "('ascii', b'\\xff', 0, 1, 'invalid byte')",
+    "parameters": {
+      "encoding": "Codec involved in the conversion.",
+      "object": "Original text or, when decoding, the original bytes.",
+      "start": "Index of the first affected unit.",
+      "end": "Index immediately after the affected range.",
+      "reason": "Explanation for the failed conversion."
+    },
+    "resultType": "UnicodeDecodeError"
+  },
+  "UnicodeEncodeError": {
+    "signature": "UnicodeEncodeError(encoding, object, start, end, reason)",
+    "description": "Reports text that cannot be represented by the chosen encoding.",
+    "returns": "UnicodeEncodeError instance",
+    "note": "The failing positions index characters in the original text.",
+    "example": "issue = UnicodeEncodeError(\"ascii\", \"é\", 0, 1, \"unmapped character\")\nprint(issue.args)",
+    "output": "('ascii', 'é', 0, 1, 'unmapped character')",
+    "parameters": {
+      "encoding": "Codec involved in the conversion.",
+      "object": "Original text or, when decoding, the original bytes.",
+      "start": "Index of the first affected unit.",
+      "end": "Index immediately after the affected range.",
+      "reason": "Explanation for the failed conversion."
+    },
+    "resultType": "UnicodeEncodeError"
+  },
+  "UnicodeError": {
+    "signature": "UnicodeError(*args)",
+    "description": "Groups Unicode encoding, decoding and translation failures.",
+    "returns": "UnicodeError instance",
+    "note": "Catch a specific subclass when recovery depends on the direction of conversion.",
+    "example": "try:\n    raise UnicodeError(\"text could not be converted\")\nexcept UnicodeError as error:\n    print(error)",
+    "output": "text could not be converted",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "UnicodeError"
+  },
+  "UnicodeTranslateError": {
+    "signature": "UnicodeTranslateError(object, start, end, reason)",
+    "description": "Identifies characters that a translation operation could not handle.",
+    "returns": "UnicodeTranslateError instance",
+    "note": "The end of the error span is exclusive.",
+    "example": "issue = UnicodeTranslateError(\"é\", 0, 1, \"unmapped character\")\nprint(issue.args)",
+    "output": "('é', 0, 1, 'unmapped character')",
+    "parameters": {
+      "object": "Original text or, when decoding, the original bytes.",
+      "start": "Index of the first affected unit.",
+      "end": "Index immediately after the affected range.",
+      "reason": "Explanation for the failed conversion."
+    },
+    "resultType": "UnicodeTranslateError"
+  },
+  "ValueError": {
+    "signature": "ValueError(*args)",
+    "description": "Indicates an unacceptable value of an otherwise suitable type.",
+    "returns": "ValueError instance",
+    "note": "A conversion such as int on nonnumeric text can raise it.",
+    "example": "try:\n    raise ValueError(\"age must be nonnegative\")\nexcept ValueError as error:\n    print(error)",
+    "output": "age must be nonnegative",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "ValueError"
+  },
+  "WindowsError": {
+    "signature": "WindowsError(errno, strerror[, filename[, winerror[, filename2]]])",
+    "description": "Exposes the Windows-specific historical alias of OSError.",
+    "returns": "WindowsError instance",
+    "note": "This alias is only available on Windows. Prefer OSError for portable code.",
+    "example": "import sys\nif sys.platform == \"win32\":\n    issue = WindowsError(5, \"Operation failed\")\n    print(isinstance(issue, OSError))\nelse:\n    print(\"Windows only\")",
+    "output": "True",
+    "parameters": {
+      "errno": "System error number. A single message can also be passed instead of this pair.",
+      "strerror": "Readable reason for the failure.",
+      "filename": "Affected path, if applicable.",
+      "winerror": "Native error number on Windows.",
+      "filename2": "Second path involved in a move or rename."
+    },
+    "resultType": "WindowsError"
+  },
+  "ZeroDivisionError": {
+    "signature": "ZeroDivisionError(*args)",
+    "description": "Reports a zero divisor in division or remainder operations.",
+    "returns": "ZeroDivisionError instance",
+    "note": "Check the divisor before using /, // or % when zero is expected.",
+    "example": "try:\n    raise ZeroDivisionError(\"cannot compute an average of zero items\")\nexcept ZeroDivisionError as error:\n    print(error)",
+    "output": "cannot compute an average of zero items",
+    "parameters": {
+      "args": "Details stored in args, usually a message describing the failure."
+    },
+    "resultType": "ZeroDivisionError"
+  }
+}

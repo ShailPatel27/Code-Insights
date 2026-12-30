@@ -1,0 +1,50 @@
+{
+  "lib.stride_tricks.as_strided": {
+    "signature": "lib.stride_tricks.as_strided(x, shape=None, strides=None, subok=False, writeable=True, *, check_bounds=None)",
+    "description": "Create a view into the array with the given shape and strides.",
+    "parameters": {
+      "x": "Array to create a new view of.",
+      "shape": "The shape of the new array. Defaults to x.shape.",
+      "strides": "The strides of the new array. Defaults to x.strides.",
+      "subok": "If True, subclasses are preserved.",
+      "writeable": "If set to False, the returned array will always be readonly. Otherwise it will be writable if the original array was. It is advisable to set this to False if possible (see Notes).",
+      "check_bounds": "If True, check that the new shape and strides cannot access memory outside of the base array. Defaults to None, which performs no check."
+    },
+    "returns": "ndarray",
+    "note": "Keep every view element within the original buffer. Invalid strides can crash Python. Prefer sliding_window_view for rolling windows.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport numpy.lib.stride_tricks\nx = np.arange(4)\nprint(np.lib.stride_tricks.as_strided(x, shape=(2, 3), strides=x.strides * 2, writeable=False))",
+    "output": "[[0 1 2]\n [1 2 3]]"
+  },
+  "lib.stride_tricks.sliding_window_view": {
+    "signature": "lib.stride_tricks.sliding_window_view(x, window_shape, axis=None, *, subok=False, writeable=False)",
+    "description": "Create a sliding window view into the array with the given window shape.",
+    "parameters": {
+      "x": "Array to create the sliding window view from.",
+      "window_shape": "Size of window over each axis that takes part in the sliding window. If axis is not present, must have same length as the number of input array dimensions. Single integers i are treated as if they were the tuple (i,).",
+      "axis": "Axis or axes along which the sliding window is applied.",
+      "subok": "If True, sub-classes will be passed-through, otherwise the returned array will be forced to be a base-class array (default).",
+      "writeable": "When true, allow writing to the returned view."
+    },
+    "returns": "ndarray",
+    "note": "Also known as rolling or moving window, the window slides across all dimensions of the array and extracts subsets of the array at all window positions.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport numpy.lib.stride_tricks\nprint(np.lib.stride_tricks.sliding_window_view([1, 2, 3], 2))",
+    "output": "[[1 2]\n [2 3]]",
+    "playground": {
+      "template": "import numpy as np\nimport numpy.lib.stride_tricks\nprint(np.lib.stride_tricks.sliding_window_view({{values}}, 2))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  }
+}

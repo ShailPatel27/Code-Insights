@@ -1,0 +1,161 @@
+{
+  "run_trees.ApiKeyAuth": {
+    "signature": "ApiKeyAuth(api_key)",
+    "description": "API key authentication for write replicas.",
+    "returns": "ApiKeyAuth",
+    "parameters": {
+      "api_key": "Api key (str)."
+    },
+    "resultType": "langsmith.run_trees.ApiKeyAuth",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.run_trees import ApiKeyAuth\nprint(getattr(ApiKeyAuth, \"__doc__\", None) or \"ApiKeyAuth\")",
+    "inspection": true
+  },
+  "run_trees.AuthHeaders": {
+    "signature": "AuthHeaders(api_key=..., service_key=..., tenant_id=..., authorization=..., cookie=...)",
+    "description": "Custom authentication headers for write replicas.",
+    "returns": "AuthHeaders",
+    "parameters": {
+      "api_key": "Api key (str).",
+      "service_key": "Service key (str).",
+      "tenant_id": "Tenant id (str).",
+      "authorization": "Authorization (str).",
+      "cookie": "Cookie (str)."
+    },
+    "resultType": "langsmith.run_trees.AuthHeaders",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.run_trees import AuthHeaders\nprint(getattr(AuthHeaders, \"__doc__\", None) or \"AuthHeaders\")",
+    "inspection": true
+  },
+  "run_trees.RunTree": {
+    "signature": "RunTree(id=..., name, start_time=..., run_type='chain', end_time=None, extra=..., error=None, serialized=None, events=..., inputs=..., outputs=None, reference_example_id=None, parent_run_id=None, tags=..., attachments=..., parent_run=None, parent_dotted_order=None, child_runs=..., project_name=..., project_id=None, address=None, status=None, ls_client=None, dotted_order='', trace_id='', dangerously_allow_filesystem=False, replicas=None)",
+    "description": "Run Schema with back-references for posting runs.",
+    "returns": "RunTree",
+    "parameters": {
+      "id": "Id (uuid.UUID).",
+      "name": "Name used to identify this object.",
+      "start_time": "Start time (datetime.datetime).",
+      "run_type": "Run type (str).",
+      "end_time": "End time (Optional[datetime.datetime]).",
+      "extra": "Extra (dict).",
+      "error": "Error (Optional[str]).",
+      "serialized": "Serialized (Optional[dict]).",
+      "events": "Events (list[dict]).",
+      "inputs": "Input values to process.",
+      "outputs": "Outputs (Optional[dict]).",
+      "reference_example_id": "Reference example id (Optional[uuid.UUID]).",
+      "parent_run_id": "Parent run id (Optional[uuid.UUID]).",
+      "tags": "Labels attached to this run.",
+      "attachments": "Attachments (Union[dict[str, Union[tuple[str, bytes], Attachment, tuple[str, pathlib.Path]]], dict[str, AttachmentInfo]]).",
+      "parent_run": "Parent run (Optional[RunTree]).",
+      "parent_dotted_order": "Parent dotted order (Optional[str]).",
+      "child_runs": "Child runs (list[RunTree]).",
+      "project_name": "Project name (Optional[str]).",
+      "project_id": "Project id (Optional[uuid.UUID]).",
+      "address": "The address to ingest this run into, instead of a project. Put in the payload only when the run is sent.",
+      "status": "Status (Optional[Literal['cancelled', 'interrupted']]).",
+      "ls_client": "Ls client (Optional[Any]).",
+      "dotted_order": "The order of the run in the tree.",
+      "trace_id": "The trace id of the run.",
+      "dangerously_allow_filesystem": "Whether to allow filesystem access for attachments.",
+      "replicas": "Projects to replicate this run to with optional updates."
+    },
+    "resultType": "langsmith.RunTree",
+    "note": "This example works with local values and does not upload data.",
+    "example": "from langsmith.run_trees import RunTree\nrun = RunTree(name=\"demo\", run_type=\"chain\", inputs={\"text\": \"Hello LangSmith\"})\nprint(run.name, run.inputs)",
+    "playground": {
+      "template": "from langsmith.run_trees import RunTree\nrun = RunTree(name=\"demo\", run_type=\"chain\", inputs={\"text\": {{text}}})\nprint(run.name, run.inputs)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Hello LangSmith"
+        }
+      ]
+    }
+  },
+  "run_trees.ServiceAuth": {
+    "signature": "ServiceAuth(service_key=..., tenant_id=...)",
+    "description": "Service-to-service JWT authentication for write replicas.",
+    "returns": "ServiceAuth",
+    "parameters": {
+      "service_key": "Service key (str).",
+      "tenant_id": "Tenant id (NotRequired[str])."
+    },
+    "resultType": "langsmith.run_trees.ServiceAuth",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.run_trees import ServiceAuth\nprint(getattr(ServiceAuth, \"__doc__\", None) or \"ServiceAuth\")",
+    "inspection": true
+  },
+  "run_trees.WriteReplica": {
+    "signature": "WriteReplica(api_url=..., api_key=..., auth=..., project_name=..., address=..., primary=..., updates=..., client=...)",
+    "description": "Configuration for a write replica endpoint.",
+    "returns": "WriteReplica",
+    "parameters": {
+      "api_url": "Api url (Optional[str]).",
+      "api_key": "Api key (NotRequired[str]).",
+      "auth": "Auth (AuthHeaders).",
+      "project_name": "Project name (Optional[str]).",
+      "address": "Address (Optional[AgentAddress]).",
+      "primary": "Primary (bool).",
+      "updates": "Updates (Optional[dict]).",
+      "client": "Client (Optional[Client])."
+    },
+    "resultType": "langsmith.run_trees.WriteReplica",
+    "note": "Use dictionary keys to access these fields.",
+    "example": "from langsmith.run_trees import WriteReplica\nprint(getattr(WriteReplica, \"__doc__\", None) or \"WriteReplica\")",
+    "inspection": true
+  },
+  "run_trees.configure": {
+    "signature": "configure(client=..., enabled=..., project_name=..., tags=..., metadata=..., address=...)",
+    "description": "Configure global LangSmith tracing context.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "client": "A LangSmith Client instance to use for all tracing operations.",
+      "enabled": "Whether tracing is enabled.",
+      "project_name": "The LangSmith project name where traces will be sent.",
+      "tags": "A list of tags to be applied to all traced runs.",
+      "metadata": "A dictionary of metadata to attach to all traced runs.",
+      "address": "An AgentAddress, such as ls.agent_address(id, environment), to send traces to instead of a project. Mutually exclusive with project_name."
+    },
+    "note": "This preview reads the installed documentation without invoking configure.",
+    "example": "from langsmith.run_trees import configure\nprint(getattr(configure, \"__doc__\", None) or \"configure\")",
+    "inspection": true
+  },
+  "run_trees.get_cached_client": {
+    "signature": "get_cached_client(**init_kwargs)",
+    "description": "Get cached client for langsmith.run_trees.",
+    "returns": "Client",
+    "parameters": {
+      "init_kwargs": "Init kwargs (Any)."
+    },
+    "resultType": "langsmith.Client",
+    "note": "This preview reads the installed documentation without invoking get_cached_client.",
+    "example": "from langsmith.run_trees import get_cached_client\nprint(getattr(get_cached_client, \"__doc__\", None) or \"get_cached_client\")",
+    "inspection": true
+  },
+  "run_trees.run_status_from_exception": {
+    "signature": "run_status_from_exception(exc)",
+    "description": "Return the explicit status an exception asks to be traced with.",
+    "returns": "Optional[RunEndStatus]",
+    "parameters": {
+      "exc": "Exc (Optional[BaseException])."
+    },
+    "note": "This preview reads the installed documentation without invoking run_status_from_exception.",
+    "example": "from langsmith.run_trees import run_status_from_exception\nprint(getattr(run_status_from_exception, \"__doc__\", None) or \"run_status_from_exception\")",
+    "inspection": true
+  },
+  "run_trees.validate_extracted_usage_metadata": {
+    "signature": "validate_extracted_usage_metadata(data)",
+    "description": "Validate that the dict only contains allowed keys.",
+    "returns": "ls_schemas.ExtractedUsageMetadata",
+    "parameters": {
+      "data": "Data (ls_schemas.ExtractedUsageMetadata)."
+    },
+    "resultType": "langsmith.schemas.ExtractedUsageMetadata",
+    "note": "This preview reads the installed documentation without invoking validate_extracted_usage_metadata.",
+    "example": "from langsmith.run_trees import validate_extracted_usage_metadata\nprint(getattr(validate_extracted_usage_metadata, \"__doc__\", None) or \"validate_extracted_usage_metadata\")",
+    "inspection": true
+  }
+}

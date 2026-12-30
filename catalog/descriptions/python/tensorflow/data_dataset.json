@@ -1,0 +1,1171 @@
+{
+  "data.Dataset.apply": {
+    "signature": "data.Dataset.apply(transformation_func)",
+    "description": "Applies a transformation function to this dataset.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "transformation_func": "A function that takes one Dataset argument and returns a Dataset."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.apply) or 'data.Dataset.apply(transformation_func)\\nApplies a transformation function to this dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.as_numpy_iterator": {
+    "signature": "data.Dataset.as_numpy_iterator()",
+    "description": "Returns an iterator which converts all elements of the dataset to numpy.",
+    "returns": "iterator of NumPy values",
+    "parameters": {},
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.as_numpy_iterator()))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.as_numpy_iterator()))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.batch": {
+    "signature": "data.Dataset.batch(batch_size, drop_remainder=False, num_parallel_calls=None, deterministic=None, name=None)",
+    "description": "Combines consecutive elements of this dataset into batches.",
+    "returns": "Dataset",
+    "parameters": {
+      "batch_size": "A tf.int64 scalar tf.Tensor, representing the number of consecutive elements of this dataset to combine in a single batch.",
+      "drop_remainder": "(Optional.) A tf.bool scalar tf.Tensor, representing whether the last batch should be dropped in the case it has fewer than batch_size elements; the default behavior is not to drop the smaller batch.",
+      "num_parallel_calls": "(Optional.) A tf.int64 scalar tf.Tensor, representing the number of batches to compute asynchronously in parallel.",
+      "deterministic": "(Optional.) When num_parallel_calls is specified, if this boolean is specified (True or False), it controls the order in which the transformation produces elements.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.batch(2)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.batch(2)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.bucket_by_sequence_length": {
+    "signature": "data.Dataset.bucket_by_sequence_length(element_length_func, bucket_boundaries, bucket_batch_sizes, padded_shapes=None, padding_values=None, pad_to_bucket_boundary=False, no_padding=False, drop_remainder=False, name=None)",
+    "description": "A transformation that buckets elements in a Dataset by length.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "element_length_func": "function from element in Dataset to tf.int32, determines the length of the element, which will determine the bucket it goes into.",
+      "bucket_boundaries": "list<int>, upper length boundaries of the buckets.",
+      "bucket_batch_sizes": "list<int>, batch size per bucket. Length should be len(bucket_boundaries) + 1.",
+      "padded_shapes": "Nested structure of tf.TensorShape to pass to tf.data.Dataset.padded_batch.",
+      "padding_values": "Values to pad with, passed to tf.data.Dataset.padded_batch. Defaults to padding with 0.",
+      "pad_to_bucket_boundary": "bool, if False, will pad dimensions with unknown size to maximum length in batch.",
+      "no_padding": "bool, indicates whether to pad the batch features (features need to be either of type tf.sparse.SparseTensor or of same shape).",
+      "drop_remainder": "(Optional.) A tf.bool scalar tf.Tensor, representing whether the last batch should be dropped in the case it has fewer than batch_size elements; the default behavior is not to drop the smaller batch.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.bucket_by_sequence_length) or 'data.Dataset.bucket_by_sequence_length(element_length_func, bucket_boundaries, bucket_batch_sizes, padded_shapes=None, padding_values=None, pad_to_bucket_boundary=False, no_padding=False, drop_remainder=False, name=None)\\nA transformation that buckets elements in a Dataset by length.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.cache": {
+    "signature": "data.Dataset.cache(filename='', name=None)",
+    "description": "Caches the elements in this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "filename": "A tf.string scalar tf.Tensor, representing the name of a directory on the filesystem to use for caching elements in this Dataset.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.cache()))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.cache()))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.cardinality": {
+    "signature": "data.Dataset.cardinality()",
+    "description": "Returns the cardinality of the dataset, if known.",
+    "returns": "Tensor",
+    "parameters": {},
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(ds.cardinality())",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(ds.cardinality())",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.choose_from_datasets": {
+    "signature": "data.Dataset.choose_from_datasets(datasets, choice_dataset, stop_on_empty_dataset=True)",
+    "description": "Creates a dataset that deterministically chooses elements from datasets.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "datasets": "A non-empty list of tf.data.Dataset objects with compatible structure.",
+      "choice_dataset": "A tf.data.Dataset of scalar tf.int64 tensors between 0 and len(datasets) - 1.",
+      "stop_on_empty_dataset": "If True, selection stops if it encounters an empty dataset."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.choose_from_datasets) or 'data.Dataset.choose_from_datasets(datasets, choice_dataset, stop_on_empty_dataset=True)\\nCreates a dataset that deterministically chooses elements from datasets.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.concatenate": {
+    "signature": "data.Dataset.concatenate(dataset, name=None)",
+    "description": "Creates a Dataset by concatenating the given dataset with this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "dataset": "Dataset to be concatenated.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.concatenate(ds)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.concatenate(ds)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.counter": {
+    "signature": "data.Dataset.counter(start=0, step=1, dtype=tf.int64, name=None)",
+    "description": "Creates a Dataset that counts from start in steps of size step.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "start": "(Optional.) The starting value for the counter. Defaults to 0.",
+      "step": "(Optional.) The step size for the counter. Defaults to 1.",
+      "dtype": "(Optional.) The data type for counter elements. Defaults to tf.int64.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.counter) or 'data.Dataset.counter(start=0, step=1, dtype=tf.int64, name=None)\\nCreates a Dataset that counts from start in steps of size step.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.element_spec": {
+    "signature": "data.Dataset.element_spec",
+    "description": "The type specification of an element of this dataset.",
+    "returns": "A (nested) structure of tf.TypeSpec objects matching the structure of an",
+    "parameters": {},
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "attribute": true,
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(ds.element_spec)",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(ds.element_spec)",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.enumerate": {
+    "signature": "data.Dataset.enumerate(start=0, name=None)",
+    "description": "Enumerates the elements of this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "start": "A tf.int64 scalar tf.Tensor, representing the start value for enumeration.",
+      "name": "Optional. A name for the tf.data operations used by enumerate."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.enumerate()))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.enumerate()))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.filter": {
+    "signature": "data.Dataset.filter(predicate, name=None)",
+    "description": "Filters this dataset according to predicate.",
+    "returns": "Dataset",
+    "parameters": {
+      "predicate": "A function mapping a dataset element to a boolean.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.filter(lambda x: x % 2 == 0)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.filter(lambda x: x % 2 == 0)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.fingerprint": {
+    "signature": "data.Dataset.fingerprint()",
+    "description": "Computes the fingerprint of this Dataset.",
+    "returns": "Tensor",
+    "parameters": {},
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(ds.fingerprint())",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(ds.fingerprint())",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.flat_map": {
+    "signature": "data.Dataset.flat_map(map_func, name=None)",
+    "description": "Maps map_func across this dataset and flattens the result.",
+    "returns": "Dataset",
+    "parameters": {
+      "map_func": "A function mapping a dataset element to a dataset.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.flat_map(lambda x: tf.data.Dataset.from_tensors(x))))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.flat_map(lambda x: tf.data.Dataset.from_tensors(x))))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.from_generator": {
+    "signature": "data.Dataset.from_generator(generator, output_types=None, output_shapes=None, args=None, output_signature=None, name=None)",
+    "description": "Creates a Dataset whose elements are generated by generator. (deprecated arguments)",
+    "returns": "Dataset",
+    "parameters": {
+      "generator": "A callable object that returns an object that supports the iter() protocol.",
+      "output_types": "(Optional.) A (nested) structure of tf.DType objects corresponding to each component of an element yielded by generator.",
+      "output_shapes": "(Optional.) A (nested) structure of tf.TensorShape objects corresponding to each component of an element yielded by generator.",
+      "args": "(Optional.) A tuple of tf.Tensor objects that will be evaluated and passed to generator as NumPy-array arguments.",
+      "output_signature": "(Optional.) A (nested) structure of tf.TypeSpec objects corresponding to each component of an element yielded by generator.",
+      "name": "(Optional.) A name for the tf.data operations used by from_generator."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.from_generator) or 'data.Dataset.from_generator(generator, output_types=None, output_shapes=None, args=None, output_signature=None, name=None)\\nCreates a Dataset whose elements are generated by generator. (deprecated arguments)')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.from_tensor_slices": {
+    "signature": "data.Dataset.from_tensor_slices(tensors, name=None)",
+    "description": "Creates a Dataset whose elements are slices of the given tensors.",
+    "returns": "Dataset",
+    "parameters": {
+      "tensors": "A dataset element, whose components have the same first dimension. Supported values are documented here.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(tf.data.Dataset.from_tensor_slices([1, 2, 3])))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(tf.data.Dataset.from_tensor_slices([1, 2, 3])))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.from_tensors": {
+    "signature": "data.Dataset.from_tensors(tensors, name=None)",
+    "description": "Creates a Dataset with a single element, comprising the given tensors.",
+    "returns": "Dataset",
+    "parameters": {
+      "tensors": "A dataset \"element\". Supported values are documented here.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(tf.data.Dataset.from_tensors([1, 2, 3])))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(tf.data.Dataset.from_tensors([1, 2, 3])))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.get_single_element": {
+    "signature": "data.Dataset.get_single_element(name=None)",
+    "description": "Returns the single element of the dataset.",
+    "returns": "A nested structure of tf.Tensor objects, corresponding to the single",
+    "parameters": {
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nds = ds.take(1)\nprint(ds.get_single_element())",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nds = ds.take(1)\nprint(ds.get_single_element())",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.group_by_window": {
+    "signature": "data.Dataset.group_by_window(key_func, reduce_func, window_size=None, window_size_func=None, name=None)",
+    "description": "Groups windows of elements by key and reduces them.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "key_func": "A function mapping a nested structure of tensors (having shapes and types defined by self.output_shapes and self.output_types) to a scalar tf.int64 tensor.",
+      "reduce_func": "A function mapping a key and a dataset of up to window_size consecutive elements matching that key to another dataset.",
+      "window_size": "A tf.int64 scalar tf.Tensor, representing the number of consecutive elements matching the same key to combine in a single batch, which will be passed to reduce_func.",
+      "window_size_func": "A function mapping a key to a tf.int64 scalar tf.Tensor, representing the number of consecutive elements matching the same key to combine in a single batch, which will be passed to reduce_func.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.group_by_window) or 'data.Dataset.group_by_window(key_func, reduce_func, window_size=None, window_size_func=None, name=None)\\nGroups windows of elements by key and reduces them.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.ignore_errors": {
+    "signature": "data.Dataset.ignore_errors(log_warning=False, name=None)",
+    "description": "Drops elements that cause errors.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "log_warning": "(Optional.) A bool indicating whether or not ignored errors should be logged to stderr. Defaults to False.",
+      "name": "(Optional.) A string indicating a name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.ignore_errors()))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.ignore_errors()))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.interleave": {
+    "signature": "data.Dataset.interleave(map_func, cycle_length=None, block_length=None, num_parallel_calls=None, deterministic=None, name=None)",
+    "description": "Maps map_func across this dataset, and interleaves the results.",
+    "returns": "Dataset",
+    "parameters": {
+      "map_func": "A function that takes a dataset element and returns a tf.data.Dataset.",
+      "cycle_length": "(Optional.) The number of input elements that will be processed concurrently.",
+      "block_length": "(Optional.) The number of consecutive elements to produce from each input element before cycling to another input element. If not set, defaults to 1.",
+      "num_parallel_calls": "(Optional.) If specified, the implementation creates a threadpool, which is used to fetch inputs from cycle elements asynchronously and in parallel.",
+      "deterministic": "(Optional.) When num_parallel_calls is specified, if this boolean is specified (True or False), it controls the order in which the transformation produces elements.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.interleave) or 'data.Dataset.interleave(map_func, cycle_length=None, block_length=None, num_parallel_calls=None, deterministic=None, name=None)\\nMaps map_func across this dataset, and interleaves the results.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.list_files": {
+    "signature": "data.Dataset.list_files(file_pattern, shuffle=None, seed=None, name=None)",
+    "description": "A dataset of all files matching one or more glob patterns.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "file_pattern": "A string, a list of strings, or a tf.Tensor of string type (scalar or vector), representing the filename glob (i.e. shell wildcard) pattern(s) that will be matched.",
+      "shuffle": "(Optional.) If True, the file names will be shuffled randomly. Defaults to True.",
+      "seed": "(Optional.) A tf.int64 scalar tf.Tensor, representing the random seed that will be used to create the distribution. See tf.random.set_seed for behavior.",
+      "name": "Optional. A name for the tf.data operations used by list_files."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.list_files) or 'data.Dataset.list_files(file_pattern, shuffle=None, seed=None, name=None)\\nA dataset of all files matching one or more glob patterns.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.load": {
+    "signature": "data.Dataset.load(path, element_spec=None, compression=None, reader_func=None, wait=False)",
+    "description": "Loads a previously saved dataset.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "path": "Required. A path pointing to a previously saved dataset.",
+      "element_spec": "Optional.",
+      "compression": "Optional. The algorithm to use to decompress the data when reading it. Supported options are GZIP and NONE. Defaults to NONE.",
+      "reader_func": "Optional. A function to control how to read data from shards. If present, the function will be traced and executed as graph computation.",
+      "wait": "If True, for snapshots written with distributed_save, it reads the snapshot while it is being written."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.load) or 'data.Dataset.load(path, element_spec=None, compression=None, reader_func=None, wait=False)\\nLoads a previously saved dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.map": {
+    "signature": "data.Dataset.map(map_func, num_parallel_calls=None, deterministic=None, synchronous=None, use_unbounded_threadpool=False, name=None)",
+    "description": "Maps map_func across the elements of this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "map_func": "A function mapping a dataset element to another dataset element.",
+      "num_parallel_calls": "(Optional.) A tf.int64 scalar tf.Tensor, representing the number elements to process asynchronously in parallel.",
+      "deterministic": "(Optional.) When num_parallel_calls is specified, if this boolean is specified (True or False), it controls the order in which the transformation produces elements.",
+      "synchronous": "(Optional.) Whether to force the map transformation to run synchronously.",
+      "use_unbounded_threadpool": "(Optional.) By default, map functions run in a limited threadpool based on the number of cores on the machine.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.map(lambda x: x * 2)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.map(lambda x: x * 2)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.options": {
+    "signature": "data.Dataset.options()",
+    "description": "Returns the options for this dataset and its inputs.",
+    "returns": "A tf.data.Options object representing the dataset options.",
+    "parameters": {},
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(ds.options())",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(ds.options())",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.padded_batch": {
+    "signature": "data.Dataset.padded_batch(batch_size, padded_shapes=None, padding_values=None, drop_remainder=False, name=None)",
+    "description": "Combines consecutive elements of this dataset into padded batches.",
+    "returns": "Dataset",
+    "parameters": {
+      "batch_size": "A tf.int64 scalar tf.Tensor, representing the number of consecutive elements of this dataset to combine in a single batch.",
+      "padded_shapes": "(Optional.) A (nested) structure of tf.TensorShape or tf.int64 vector tensor-like objects representing the shape to which the respective component of each input element should be padded prior to batching.",
+      "padding_values": "(Optional.) A (nested) structure of scalar-shaped tf.Tensor, representing the padding values to use for the respective components.",
+      "drop_remainder": "(Optional.) A tf.bool scalar tf.Tensor, representing whether the last batch should be dropped in the case it has fewer than batch_size elements; the default behavior is not to drop the smaller batch.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.padded_batch(2)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.padded_batch(2)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.prefetch": {
+    "signature": "data.Dataset.prefetch(buffer_size, name=None)",
+    "description": "Creates a Dataset that prefetches elements from this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "buffer_size": "A tf.int64 scalar tf.Tensor, representing the maximum number of elements that will be buffered when prefetching.",
+      "name": "Optional. A name for the tf.data transformation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.prefetch(1)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.prefetch(1)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.ragged_batch": {
+    "signature": "data.Dataset.ragged_batch(batch_size, drop_remainder=False, row_splits_dtype=tf.int64, name=None)",
+    "description": "Combines consecutive elements of this dataset into tf.RaggedTensors.",
+    "returns": "Dataset",
+    "parameters": {
+      "batch_size": "A tf.int64 scalar tf.Tensor, representing the number of consecutive elements of this dataset to combine in a single batch.",
+      "drop_remainder": "(Optional.) A tf.bool scalar tf.Tensor, representing whether the last batch should be dropped in the case it has fewer than batch_size elements; the default behavior is not to drop the smaller batch.",
+      "row_splits_dtype": "The dtype that should be used for the row_splits of any new ragged tensors. Existing tf.RaggedTensor elements do not have their row_splits dtype changed.",
+      "name": "(Optional.) A string indicating a name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.ragged_batch(2)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.ragged_batch(2)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.random": {
+    "signature": "data.Dataset.random(seed=None, rerandomize_each_iteration=None, name=None)",
+    "description": "Creates a Dataset of pseudorandom values.",
+    "returns": "Dataset",
+    "parameters": {
+      "seed": "(Optional) If specified, the dataset produces a deterministic sequence of values.",
+      "rerandomize_each_iteration": "(Optional) If set to False, the dataset",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.random) or 'data.Dataset.random(seed=None, rerandomize_each_iteration=None, name=None)\\nCreates a Dataset of pseudorandom values.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.range": {
+    "signature": "data.Dataset.range(start, stop, step=1, *, output_type=tf.int64, name=None)",
+    "description": "Creates a Dataset of a step-separated range of values.",
+    "returns": "Dataset",
+    "parameters": {
+      "start": "First integer, defaulting to zero.",
+      "stop": "Exclusive upper bound.",
+      "step": "Increment between values.",
+      "output_type": "Integer type for the generated elements.",
+      "name": "Optional name for this object or operation."
+    },
+    "note": "A single positional argument is the exclusive stop. The default start is zero.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(tf.data.Dataset.range(4)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(tf.data.Dataset.range({{stop}})))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.rebatch": {
+    "signature": "data.Dataset.rebatch(batch_size, drop_remainder=False, name=None)",
+    "description": "Creates a Dataset that rebatches the elements from this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "batch_size": "A tf.int64 scalar or vector, representing the size of batches to produce. If this argument is a vector, these values are cycled through in round robin fashion.",
+      "drop_remainder": "(Optional.) A tf.bool scalar tf.Tensor, representing whether the last batch should be dropped in the case it has fewer than batch_size[cycle_index] elements; the default behavior is not to drop the smaller batch.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.rebatch) or 'data.Dataset.rebatch(batch_size, drop_remainder=False, name=None)\\nCreates a Dataset that rebatches the elements from this dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.reduce": {
+    "signature": "data.Dataset.reduce(initial_state, reduce_func, name=None)",
+    "description": "Reduces the input dataset to a single element.",
+    "returns": "A dataset element corresponding to the final state of the transformation.",
+    "parameters": {
+      "initial_state": "An element representing the initial state of the transformation.",
+      "reduce_func": "A function that maps (old_state, input_element) to new_state. It must take two arguments and return a new element The structure of new_state must match the structure of initial_state.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(ds.reduce(tf.constant(0, tf.int64), lambda total, x: total + x))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(ds.reduce(tf.constant(0, tf.int64), lambda total, x: total + x))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.rejection_resample": {
+    "signature": "data.Dataset.rejection_resample(class_func, target_dist, initial_dist=None, seed=None, name=None)",
+    "description": "Resamples elements to reach a target distribution.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "class_func": "A function mapping an element of the input dataset to a scalar tf.int32 tensor. Values should be in [0, num_classes).",
+      "target_dist": "A floating point type tensor, shaped [num_classes].",
+      "initial_dist": "(Optional.) A floating point type tensor, shaped [num_classes]. If not provided, the true class distribution is estimated live in a streaming fashion.",
+      "seed": "(Optional.) Python integer seed for the resampler.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.rejection_resample) or 'data.Dataset.rejection_resample(class_func, target_dist, initial_dist=None, seed=None, name=None)\\nResamples elements to reach a target distribution.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.repeat": {
+    "signature": "data.Dataset.repeat(count=None, name=None)",
+    "description": "Repeats this dataset so each original value is seen count times.",
+    "returns": "Dataset",
+    "parameters": {
+      "count": "(Optional.) A tf.int64 scalar tf.Tensor, representing the number of times the dataset should be repeated.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.repeat(2)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.repeat(2)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.sample_from_datasets": {
+    "signature": "data.Dataset.sample_from_datasets(datasets, weights=None, seed=None, stop_on_empty_dataset=False, rerandomize_each_iteration=None)",
+    "description": "Samples elements at random from the datasets in datasets.",
+    "returns": "Dataset",
+    "parameters": {
+      "datasets": "A non-empty list of tf.data.Dataset objects with compatible structure.",
+      "weights": "(Optional.) A list or Tensor of len(datasets) floating-point values where weights[i] represents the probability to sample from datasets[i], or a tf.data.Dataset object where each element is such a list.",
+      "seed": "(Optional.) A tf.int64 scalar tf.Tensor, representing the random seed that will be used to create the distribution. See tf.random.set_seed for behavior.",
+      "stop_on_empty_dataset": "If True, sampling stops if it encounters an empty dataset.",
+      "rerandomize_each_iteration": "An optional bool. The boolean argument"
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.sample_from_datasets) or 'data.Dataset.sample_from_datasets(datasets, weights=None, seed=None, stop_on_empty_dataset=False, rerandomize_each_iteration=None)\\nSamples elements at random from the datasets in datasets.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.save": {
+    "signature": "data.Dataset.save(path, compression=None, shard_func=None, checkpoint_args=None)",
+    "description": "Saves the content of the given dataset.",
+    "returns": "None",
+    "parameters": {
+      "path": "Required. A directory to use for saving the dataset.",
+      "compression": "Optional. The algorithm to use to compress data when writing it. Supported options are GZIP and NONE. Defaults to NONE.",
+      "shard_func": "Optional.",
+      "checkpoint_args": "Optional args for checkpointing which will be passed into the tf.train.CheckpointManager."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.save) or 'data.Dataset.save(path, compression=None, shard_func=None, checkpoint_args=None)\\nSaves the content of the given dataset.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.scan": {
+    "signature": "data.Dataset.scan(initial_state, scan_func, name=None)",
+    "description": "A transformation that scans a function across an input dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "initial_state": "A nested structure of tensors, representing the initial state of the accumulator.",
+      "scan_func": "A function that maps (old_state, input_element) to (new_state, output_element).",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.scan(tf.constant(0, tf.int64), lambda a, b: (a + b, a + b))))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.scan(tf.constant(0, tf.int64), lambda a, b: (a + b, a + b))))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.shard": {
+    "signature": "data.Dataset.shard(num_shards, index, name=None)",
+    "description": "Creates a Dataset that includes only 1/num_shards of this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "num_shards": "A tf.int64 scalar tf.Tensor, representing the number of shards operating in parallel.",
+      "index": "A tf.int64 scalar tf.Tensor, representing the worker index.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.shard(2, 0)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.shard(2, 0)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.shuffle": {
+    "signature": "data.Dataset.shuffle(buffer_size, seed=None, reshuffle_each_iteration=True, name=None)",
+    "description": "Randomly shuffles the elements of this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "buffer_size": "An int or tf.int64 scalar tf.Tensor, representing the number of elements from this dataset from which the new dataset will sample.",
+      "seed": "(Optional.) An int or tf.int64 scalar tf.Tensor, representing the random seed that will be used to create the distribution. See tf.random.set_seed for behavior.",
+      "reshuffle_each_iteration": "(Optional.) A boolean, which if true indicates that the dataset should be pseudorandomly reshuffled each time it is iterated over. (Defaults to True.)",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.shuffle(4, seed=7)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.shuffle(4, seed={{seed}})))",
+      "inputs": [
+        {
+          "name": "seed",
+          "label": "Seed",
+          "type": "integer",
+          "default": 7
+        },
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.skip": {
+    "signature": "data.Dataset.skip(count, name=None)",
+    "description": "Creates a Dataset that skips count elements from this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "count": "A tf.int64 scalar tf.Tensor, representing the number of elements of this dataset that should be skipped to form the new dataset.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.skip(2)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.skip(2)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.snapshot": {
+    "signature": "data.Dataset.snapshot(path, compression='AUTO', reader_func=None, shard_func=None, name=None)",
+    "description": "API to persist the output of the input dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "path": "Required. A directory to use for storing / loading the snapshot to / from.",
+      "compression": "Optional.",
+      "reader_func": "Optional. A function to control how to read data from snapshot shards.",
+      "shard_func": "Optional. A function to control how to shard data when writing a snapshot.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.snapshot) or \"data.Dataset.snapshot(path, compression='AUTO', reader_func=None, shard_func=None, name=None)\\nAPI to persist the output of the input dataset.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.sparse_batch": {
+    "signature": "data.Dataset.sparse_batch(batch_size, row_shape, name=None)",
+    "description": "Combines consecutive elements into tf.sparse.SparseTensors.",
+    "returns": "DatasetV2",
+    "parameters": {
+      "batch_size": "A tf.int64 scalar tf.Tensor, representing the number of consecutive elements of this dataset to combine in a single batch.",
+      "row_shape": "A tf.TensorShape or tf.int64 vector tensor-like object representing the equivalent dense shape of a row in the resulting tf.sparse.SparseTensor.",
+      "name": "(Optional.) A string indicating a name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.sparse_batch) or 'data.Dataset.sparse_batch(batch_size, row_shape, name=None)\\nCombines consecutive elements into tf.sparse.SparseTensors.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.take": {
+    "signature": "data.Dataset.take(count, name=None)",
+    "description": "Creates a Dataset with at most count elements from this dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "count": "A tf.int64 scalar tf.Tensor, representing the number of elements of this dataset that should be taken to form the new dataset.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.take(2)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.take(2)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.take_while": {
+    "signature": "data.Dataset.take_while(predicate, name=None)",
+    "description": "A transformation that stops dataset iteration based on a predicate.",
+    "returns": "Dataset",
+    "parameters": {
+      "predicate": "A function that maps a nested structure of tensors (having shapes and types defined by self.output_shapes and self.output_types) to a scalar tf.bool tensor.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.take_while(lambda x: x < 2)))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.take_while(lambda x: x < 2)))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.unbatch": {
+    "signature": "data.Dataset.unbatch(name=None)",
+    "description": "Splits elements of a dataset into multiple elements.",
+    "returns": "Dataset",
+    "parameters": {
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nds = ds.batch(2)\nprint(list(ds.unbatch()))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nds = ds.batch(2)\nprint(list(ds.unbatch()))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.unique": {
+    "signature": "data.Dataset.unique(name=None)",
+    "description": "A transformation that discards duplicate elements of a Dataset.",
+    "returns": "Dataset",
+    "parameters": {
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(ds.unique()))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(ds.unique()))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  },
+  "data.Dataset.window": {
+    "signature": "data.Dataset.window(size, shift=None, stride=1, drop_remainder=False, name=None)",
+    "description": "Returns a dataset of \"windows\".",
+    "returns": "Dataset",
+    "parameters": {
+      "size": "A tf.int64 scalar tf.Tensor, representing the number of elements of the input dataset to combine into a window. Must be positive.",
+      "shift": "(Optional.) A tf.int64 scalar tf.Tensor, representing the number of input elements by which the window moves in each iteration. Defaults to size. Must be positive.",
+      "stride": "(Optional.) A tf.int64 scalar tf.Tensor, representing the stride of the input elements in the sliding window. Must be positive. The default value of 1 means \"retain every input element\".",
+      "drop_remainder": "(Optional.) A tf.bool scalar tf.Tensor, representing whether the last windows should be dropped if their size is smaller than size.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.window) or 'data.Dataset.window(size, shift=None, stride=1, drop_remainder=False, name=None)\\nReturns a dataset of \"windows\".')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.with_options": {
+    "signature": "data.Dataset.with_options(options, name=None)",
+    "description": "Returns a new tf.data.Dataset with the given options set.",
+    "returns": "Dataset",
+    "parameters": {
+      "options": "A tf.data.Options that identifies the options the use.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.data.Dataset.with_options) or 'data.Dataset.with_options(options, name=None)\\nReturns a new tf.data.Dataset with the given options set.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "data.Dataset.zip": {
+    "signature": "data.Dataset.zip(*args, datasets=None, name=None)",
+    "description": "Creates a Dataset by zipping together the given datasets.",
+    "returns": "Dataset",
+    "parameters": {
+      "args": "Datasets or nested structures of datasets to zip together. This can't be set if datasets is set.",
+      "datasets": "A (nested) structure of datasets. This can't be set if *args is set. Note that this exists only for backwards compatibility and it is preferred to use *args.",
+      "name": "(Optional.) A name for the tf.data operation."
+    },
+    "note": "Dataset transformations return new pipelines. Iterate over a bounded sample to inspect values.",
+    "resultType": "tensorflow.data.Dataset",
+    "example": "import tensorflow as tf\nds = tf.data.Dataset.range(4)\nprint(list(tf.data.Dataset.zip((ds, ds))))",
+    "playground": {
+      "template": "import tensorflow as tf\nds = tf.data.Dataset.range({{stop}})\nprint(list(tf.data.Dataset.zip((ds, ds))))",
+      "inputs": [
+        {
+          "name": "stop",
+          "label": "Dataset length",
+          "type": "select",
+          "options": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "distributed.device_mesh.DeviceMesh": {
+    "signature": "distributed.device_mesh.DeviceMesh(device_type, mesh=None, *, mesh_dim_names=None, backend_override=None, preserve_rank_order=False, _init_backend=True, _rank=None, _layout=None, _rank_map=None, _root_mesh=None)",
+    "description": "DeviceMesh represents a mesh of devices, where layout of devices could be represented as a n-d dimension array, and each value of the n-d dimensional array is the global id of the default process group ranks.",
+    "parameters": {
+      "device_type": "The device type of the mesh. Currently supports: \"cpu\", \"cuda/cuda-like\".",
+      "mesh": "A multi-dimensional array or an integer tensor describing the layout of devices, where the IDs are global IDs of the default process group.",
+      "mesh_dim_names": "Mesh dim names argument for DeviceMesh.",
+      "backend_override": "Backend override argument for DeviceMesh.",
+      "preserve_rank_order": "If True, subgroup rank order is preserved instead of being sorted in ascending order, and a mesh dim spanning the full world whose ranks are a permutation of [0..N) gets a dedicated process group honoring that…",
+      "_init_backend": "init backend argument for DeviceMesh.",
+      "_rank": "(experimental/internal) The global rank of the current process. If not provided, it will be inferred from the default process group.",
+      "_layout": "layout argument for DeviceMesh.",
+      "_rank_map": "rank map argument for DeviceMesh.",
+      "_root_mesh": "root mesh argument for DeviceMesh."
+    },
+    "returns": "distributed.device_mesh.DeviceMesh",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "resultType": "torch.distributed.device_mesh.DeviceMesh",
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(inspect.getdoc(torch.distributed.device_mesh.DeviceMesh) or 'distributed.device_mesh.DeviceMesh(device_type, mesh=None, *, mesh_dim_names=None, backend_override=None, preserve_rank_order=False, _init_backend=True, _rank=None, _layout=None, _rank_map=None, _root_mesh=None)\\nDeviceMesh represents a mesh of devices, where layout of devices could be represented as a n-d dimension array, and each value of the n-d dimensional array is the global id of the default process group ranks.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.abort": {
+    "signature": "distributed.device_mesh.DeviceMesh.abort()",
+    "description": "Abort all process groups associated with this DeviceMesh.",
+    "parameters": {},
+    "returns": "None",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(inspect.getdoc(torch.distributed.device_mesh.DeviceMesh.abort) or 'distributed.device_mesh.DeviceMesh.abort()\\nAbort all process groups associated with this DeviceMesh.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.abort')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.abort')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.device_type": {
+    "signature": "distributed.device_mesh.DeviceMesh.device_type",
+    "description": "Returns the device type of the mesh.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(torch.distributed.device_mesh.DeviceMesh.device_type)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.device_type')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.from_group": {
+    "signature": "distributed.device_mesh.DeviceMesh.from_group(group, device_type, mesh=None, *, mesh_dim_names=None)",
+    "description": "Constructs a DeviceMesh with device_type from an existing ProcessGroup or a list of existing ProcessGroup.",
+    "parameters": {
+      "group": "the existing ProcessGroup or a list of existing ProcessGroups.",
+      "device_type": "The device type of the mesh. Currently supports: \"cpu\", \"cuda/cuda-like\". Passing in a device type with a GPU index, such as \"cuda:0\", is not allowed.",
+      "mesh": "A multi-dimensional array or an integer tensor describing the layout of devices, where the IDs are global IDs of the default process group. Default is None.",
+      "mesh_dim_names": "A tuple of mesh dimension names to assign to each dimension of the multi-dimensional array describing the layout of devices."
+    },
+    "returns": "DeviceMesh",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(inspect.getdoc(torch.distributed.device_mesh.DeviceMesh.from_group) or 'distributed.device_mesh.DeviceMesh.from_group(group, device_type, mesh=None, *, mesh_dim_names=None)\\nConstructs a DeviceMesh with device_type from an existing ProcessGroup or a list of existing ProcessGroup.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.from_group')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.from_group')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.get_all_groups": {
+    "signature": "distributed.device_mesh.DeviceMesh.get_all_groups()",
+    "description": "Returns a list of ProcessGroups for all mesh dimensions.",
+    "parameters": {},
+    "returns": "list[distributed.distributed_c10d.ProcessGroup]",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(inspect.getdoc(torch.distributed.device_mesh.DeviceMesh.get_all_groups) or 'distributed.device_mesh.DeviceMesh.get_all_groups()\\nReturns a list of ProcessGroups for all mesh dimensions.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_all_groups')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_all_groups')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.get_coordinate": {
+    "signature": "distributed.device_mesh.DeviceMesh.get_coordinate()",
+    "description": "Return the relative indices of this rank relative to all dimensions of the mesh. If this rank is not part of the mesh, return None.",
+    "parameters": {},
+    "returns": "tuple[int, ...] | None",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(inspect.getdoc(torch.distributed.device_mesh.DeviceMesh.get_coordinate) or 'distributed.device_mesh.DeviceMesh.get_coordinate()\\nReturn the relative indices of this rank relative to all dimensions of the mesh. If this rank is not part of the mesh, return None.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_coordinate')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_coordinate')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.get_group": {
+    "signature": "distributed.device_mesh.DeviceMesh.get_group(mesh_dim=None)",
+    "description": "Returns the single ProcessGroup specified by mesh_dim, or, if mesh_dim is not specified and the DeviceMesh is 1-dimensional, returns the only ProcessGroup in the mesh.",
+    "parameters": {
+      "mesh_dim": "it can be the name of the mesh dimension or the index"
+    },
+    "returns": "distributed.distributed_c10d.ProcessGroup",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(inspect.getdoc(torch.distributed.device_mesh.DeviceMesh.get_group) or 'distributed.device_mesh.DeviceMesh.get_group(mesh_dim=None)\\nReturns the single ProcessGroup specified by mesh_dim, or, if mesh_dim is not specified and the DeviceMesh is 1-dimensional, returns the only ProcessGroup in the mesh.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_group')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_group')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.get_local_rank": {
+    "signature": "distributed.device_mesh.DeviceMesh.get_local_rank(mesh_dim=None)",
+    "description": "Returns the local rank of the given mesh_dim of the DeviceMesh.",
+    "parameters": {
+      "mesh_dim": "it can be the name of the mesh dimension or the index"
+    },
+    "returns": "int",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(inspect.getdoc(torch.distributed.device_mesh.DeviceMesh.get_local_rank) or 'distributed.device_mesh.DeviceMesh.get_local_rank(mesh_dim=None)\\nReturns the local rank of the given mesh_dim of the DeviceMesh.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_local_rank')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_local_rank')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.get_rank": {
+    "signature": "distributed.device_mesh.DeviceMesh.get_rank()",
+    "description": "Returns the current global rank.",
+    "parameters": {},
+    "returns": "int",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(inspect.getdoc(torch.distributed.device_mesh.DeviceMesh.get_rank) or 'distributed.device_mesh.DeviceMesh.get_rank()\\nReturns the current global rank.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_rank')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.get_rank')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.mesh": {
+    "signature": "distributed.device_mesh.DeviceMesh.mesh",
+    "description": "Returns the tensor representing the layout of devices.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(torch.distributed.device_mesh.DeviceMesh.mesh)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.mesh')",
+    "inspection": true
+  },
+  "distributed.device_mesh.DeviceMesh.mesh_dim_names": {
+    "signature": "distributed.device_mesh.DeviceMesh.mesh_dim_names",
+    "description": "Returns the names of mesh dimensions.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "attribute": true,
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(torch.distributed.device_mesh.DeviceMesh.mesh_dim_names)\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.DeviceMesh.mesh_dim_names')",
+    "inspection": true
+  },
+  "distributed.device_mesh.init_device_mesh": {
+    "signature": "distributed.device_mesh.init_device_mesh(device_type, mesh_shape, *, mesh_dim_names=None, backend_override=None)",
+    "description": "Initializes a DeviceMesh based on device_type, mesh_shape, and mesh_dim_names parameters.",
+    "parameters": {
+      "device_type": "The device type of the mesh. Currently supports: \"cpu\", \"cuda/cuda-like\", \"xpu\". Passing in a device type with a GPU index, such as \"cuda:0\", is not allowed.",
+      "mesh_shape": "A tuple defining the dimensions of the multi-dimensional array describing the layout of devices.",
+      "mesh_dim_names": "A tuple of mesh dimension names to assign to each dimension of the multi-dimensional array describing the layout of devices. Its length must match the length of mesh_shape. Each string in mesh_dim_names must be unique.",
+      "backend_override": "Overrides for some or all of the ProcessGroups that will be created for each mesh dimension."
+    },
+    "returns": "distributed.device_mesh.DeviceMesh",
+    "note": "Check backend availability and process group requirements before running distributed code.",
+    "example": "import inspect\ntry:\n    import torch.distributed.device_mesh\n    print(inspect.getdoc(torch.distributed.device_mesh.init_device_mesh) or 'distributed.device_mesh.init_device_mesh(device_type, mesh_shape, *, mesh_dim_names=None, backend_override=None)\\nInitializes a DeviceMesh based on device_type, mesh_shape, and mesh_dim_names parameters.\\nhttps://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.init_device_mesh')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/distributed.html#torch.distributed.device_mesh.init_device_mesh')",
+    "inspection": true
+  }
+}

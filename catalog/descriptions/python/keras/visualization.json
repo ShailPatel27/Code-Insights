@@ -1,0 +1,113 @@
+{
+  "visualization.draw_bounding_boxes": {
+    "signature": "visualization.draw_bounding_boxes(images, bounding_boxes, bounding_box_format, class_mapping=None, color=(128, 128, 128), line_thickness=2, text_thickness=1, font_scale=1.0, data_format=None)",
+    "description": "Draws bounding boxes on images.",
+    "returns": "A NumPy array of the annotated images with the bounding boxes drawn.",
+    "parameters": {
+      "images": "A batch of images as a 4D tensor or NumPy array. Shape should be (batch_size, height, width, channels).",
+      "bounding_boxes": "A dictionary containing bounding box data.",
+      "bounding_box_format": "A string specifying the format of the bounding boxes.",
+      "class_mapping": "A dictionary mapping class IDs (integers) to class labels (strings). Used to display class labels next to the bounding boxes. Defaults to None (no labels displayed).",
+      "color": "A tuple or list representing the RGB color of the bounding boxes. For example, (255, 0, 0) for red. Defaults to (128, 128, 128).",
+      "line_thickness": "An integer specifying the thickness of the bounding box lines. Defaults to 2.",
+      "text_thickness": "An integer specifying the thickness of the text labels. Defaults to 1.",
+      "font_scale": "A float specifying the scale of the font used for text labels. Defaults to 1.0.",
+      "data_format": "A string, either \"channels_last\" or \"channels_first\", specifying the order of dimensions in the input images."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.visualization.draw_bounding_boxes) or 'visualization.draw_bounding_boxes(images, bounding_boxes, bounding_box_format, class_mapping=None, color=(128, 128, 128), line_thickness=2, text_thickness=1, font_scale=1.0, data_format=None)\\nDraws bounding boxes on images.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "visualization.draw_segmentation_masks": {
+    "signature": "visualization.draw_segmentation_masks(images, segmentation_masks, num_classes=None, color_mapping=None, alpha=0.8, blend=True, ignore_index=-1, data_format=None)",
+    "description": "Draws segmentation masks on images.",
+    "returns": "A NumPy array of the images with the segmentation masks overlaid.",
+    "parameters": {
+      "images": "A batch of images as a 4D tensor or NumPy array. Shape should be (batch_size, height, width, channels).",
+      "segmentation_masks": "A batch of segmentation masks as a 3D or 4D tensor or NumPy array.",
+      "num_classes": "The number of segmentation classes. If None, it is inferred as the maximum non-ignored value in segmentation_masks plus 1.",
+      "color_mapping": "A dictionary mapping class indices to RGB colors. If None, a default color palette is generated. The keys should be integers from 0 up to num_classes - 1.",
+      "alpha": "The opacity of the segmentation masks. Must be in the range [0, 1].",
+      "blend": "Whether to blend the masks with the input image using the alpha value. If False, the masks are drawn directly on the images without blending. Defaults to True.",
+      "ignore_index": "The class index to ignore. Mask pixels with this value will not be drawn. Defaults to -1.",
+      "data_format": "Image data format, either \"channels_last\" or \"channels_first\"."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.visualization.draw_segmentation_masks) or 'visualization.draw_segmentation_masks(images, segmentation_masks, num_classes=None, color_mapping=None, alpha=0.8, blend=True, ignore_index=-1, data_format=None)\\nDraws segmentation masks on images.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "visualization.plot_bounding_box_gallery": {
+    "signature": "visualization.plot_bounding_box_gallery(images, bounding_box_format, y_true=None, y_pred=None, value_range=(0, 255), true_color=(0, 188, 212), pred_color=(255, 235, 59), line_thickness=2, font_scale=1.0, text_thickness=None, class_mapping=None, ground_truth_mapping=None, prediction_mapping=None, legend=False, legend_handles=None, rows=None, cols=None, data_format=None, **kwargs)",
+    "description": "Plots a gallery of images with bounding boxes.",
+    "returns": "The output of keras.visualization.plot_image_gallery.",
+    "parameters": {
+      "images": "A 4D tensor or NumPy array of images. Shape should be (batch_size, height, width, channels).",
+      "bounding_box_format": "The format of the bounding boxes. See keras.utils.bounding_boxes.convert_format for supported formats (e.g., \"xyxy\", \"yxyx\", \"xywh\", \"center_xywh\", \"center_yxhw\", and the \"rel_*\" variants).",
+      "y_true": "A dictionary containing the ground truth bounding boxes and labels.",
+      "y_pred": "A dictionary containing the predicted bounding boxes and labels. Should have the same structure as y_true. Defaults to None.",
+      "value_range": "A tuple specifying the value range of the images (e.g., (0, 255) or (0, 1)). Defaults to (0, 255).",
+      "true_color": "A tuple of three integers representing the RGB color for the ground truth bounding boxes. Defaults to (0, 188, 212).",
+      "pred_color": "A tuple of three integers representing the RGB color for the predicted bounding boxes. Defaults to (255, 235, 59).",
+      "line_thickness": "The thickness of the bounding box lines. Defaults to 2.",
+      "font_scale": "The scale of the font used for labels. Defaults to 1.0.",
+      "text_thickness": "The thickness of the bounding box text. Defaults to line_thickness.",
+      "class_mapping": "A dictionary mapping class IDs to class names. Used for both ground truth and predicted boxes if ground_truth_mapping and prediction_mapping are not provided. Defaults to None.",
+      "ground_truth_mapping": "A dictionary mapping class IDs to class names specifically for ground truth boxes. Overrides class_mapping for ground truth. Defaults to None.",
+      "prediction_mapping": "A dictionary mapping class IDs to class names specifically for predicted boxes. Overrides class_mapping for predictions. Defaults to None.",
+      "legend": "A boolean indicating whether to show a legend. Defaults to False.",
+      "legend_handles": "A list of matplotlib Patch objects to use for the legend. If this is provided, the legend argument will be ignored. Defaults to None.",
+      "rows": "The number of rows in the image gallery. Required if the images are not batched. Defaults to None.",
+      "cols": "The number of columns in the image gallery. Required if the images are not batched. Defaults to None.",
+      "data_format": "The image data format \"channels_last\" or \"channels_first\". Defaults to the Keras backend data format.",
+      "kwargs": "Additional keyword arguments to be passed to keras.visualization.plot_image_gallery."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.visualization.plot_bounding_box_gallery) or 'visualization.plot_bounding_box_gallery(images, bounding_box_format, y_true=None, y_pred=None, value_range=(0, 255), true_color=(0, 188, 212), pred_color=(255, 235, 59), line_thickness=2, font_scale=1.0, text_thickness=None, class_mapping=None, ground_truth_mapping=None, prediction_mapping=None, legend=False, legend_handles=None, rows=None, cols=None, data_format=None, **kwargs)\\nPlots a gallery of images with bounding boxes.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "visualization.plot_image_gallery": {
+    "signature": "visualization.plot_image_gallery(images, y_true=None, y_pred=None, label_map=None, rows=None, cols=None, value_range=(0, 255), scale=2, path=None, show=None, transparent=True, dpi=60, legend_handles=None, data_format=None)",
+    "description": "Displays a gallery of images with optional labels and predictions.",
+    "returns": "Depends on input",
+    "parameters": {
+      "images": "A 4D tensor or NumPy array of images. Shape should be (batch_size, height, width, channels).",
+      "y_true": "A 1D tensor or NumPy array of true labels (class indices). Defaults to None.",
+      "y_pred": "A 1D tensor or NumPy array of predicted labels (class indices). Defaults to None.",
+      "label_map": "A dictionary mapping class indices to class names. Required if y_true or y_pred are provided. Defaults to None.",
+      "rows": "The number of rows in the gallery. If None, it's calculated based on the number of images and cols. Defaults to None.",
+      "cols": "The number of columns in the gallery. If None, it's calculated based on the number of images and rows. Defaults to None.",
+      "value_range": "A tuple specifying the value range of the images (e.g., (0, 255) or (0, 1)). Defaults to (0, 255).",
+      "scale": "A float controlling the size of the displayed images. The images are scaled by this factor. Defaults to 2.",
+      "path": "The path to save the generated gallery image. If None, the image is displayed using plt.show(). Defaults to None.",
+      "show": "Whether to display the image using plt.show().",
+      "transparent": "A boolean, whether to save the figure with a transparent background. Defaults to True.",
+      "dpi": "The DPI (dots per inch) for saving the figure. Defaults to 60.",
+      "legend_handles": "A list of matplotlib Patch objects to use as legend handles. Defaults to None.",
+      "data_format": "The image data format \"channels_last\" or \"channels_first\". Defaults to the Keras backend data format."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.visualization.plot_image_gallery) or 'visualization.plot_image_gallery(images, y_true=None, y_pred=None, label_map=None, rows=None, cols=None, value_range=(0, 255), scale=2, path=None, show=None, transparent=True, dpi=60, legend_handles=None, data_format=None)\\nDisplays a gallery of images with optional labels and predictions.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "visualization.plot_segmentation_mask_gallery": {
+    "signature": "visualization.plot_segmentation_mask_gallery(images, num_classes, value_range=(0, 255), y_true=None, y_pred=None, color_mapping=None, blend=True, alpha=0.8, ignore_index=-1, data_format=None, **kwargs)",
+    "description": "Plots a gallery of images with corresponding segmentation masks.",
+    "returns": "The output of keras.visualization.plot_image_gallery.",
+    "parameters": {
+      "images": "A 4D tensor or NumPy array of images. Shape should be (batch_size, height, width, channels).",
+      "num_classes": "The number of segmentation classes. Class indices should be in the range [0, num_classes - 1].",
+      "value_range": "A tuple specifying the value range of the images (e.g., (0, 255) or (0, 1)). Defaults to (0, 255).",
+      "y_true": "A 3D/4D tensor or NumPy array representing the ground truth segmentation masks. Shape should be (batch_size, height, width) or (batch_size, height, width, 1). Defaults to None.",
+      "y_pred": "A 3D/4D tensor or NumPy array representing the predicted segmentation masks. Shape should be the same as y_true. Defaults to None.",
+      "color_mapping": "A dictionary mapping class indices to RGB colors. If None, a default color palette is used. Class indices should be in the range [0, num_classes - 1]. Defaults to None.",
+      "blend": "Whether to blend the masks with the input image using the alpha value. If False, the masks are drawn directly on the images without blending. Defaults to True.",
+      "alpha": "The opacity of the segmentation masks (a float between 0 and 1). Defaults to 0.8.",
+      "ignore_index": "The class index to ignore when drawing masks. Defaults to -1.",
+      "data_format": "The image data format \"channels_last\" or \"channels_first\". Defaults to the Keras backend data format.",
+      "kwargs": "Additional keyword arguments to be passed to keras.visualization.plot_image_gallery."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.visualization.plot_segmentation_mask_gallery) or 'visualization.plot_segmentation_mask_gallery(images, num_classes, value_range=(0, 255), y_true=None, y_pred=None, color_mapping=None, blend=True, alpha=0.8, ignore_index=-1, data_format=None, **kwargs)\\nPlots a gallery of images with corresponding segmentation masks.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

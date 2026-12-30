@@ -1,0 +1,1108 @@
+{
+  "objects.Plot": {
+    "signature": "objects.Plot(*args, data=None, x=None, y=None, color=None, alpha=None, fill=None, marker=None, pointsize=None, stroke=None, linewidth=None, linestyle=None, fillcolor=None, fillalpha=None, edgewidth=None, edgestyle=None, edgecolor=None, edgealpha=None, text=None, halign=None, valign=None, offset=None, fontsize=None, xmin=None, xmax=None, ymin=None, ymax=None, group=None)",
+    "description": "An interface for declaratively specifying statistical graphics.",
+    "returns": "objects.Plot",
+    "parameters": {
+      "args": "Positional arguments for the operation.",
+      "data": "Table or collection of values to visualize.",
+      "x": "Horizontal values or a column name.",
+      "y": "Vertical values or a column name.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "fill": "Whether to fill the interior of each mark.",
+      "marker": "Symbol used to draw each point.",
+      "pointsize": "Diameter of each point in points.",
+      "stroke": "Line width of the marker strokes.",
+      "linewidth": "Line width in points.",
+      "linestyle": "Line pattern such as solid or dashed.",
+      "fillcolor": "Color inside the mark.",
+      "fillalpha": "Opacity of the fill.",
+      "edgewidth": "Width of the outline in points.",
+      "edgestyle": "Line pattern for the outline.",
+      "edgecolor": "Color of the outline.",
+      "edgealpha": "Opacity of the outline.",
+      "text": "Text to display at each coordinate.",
+      "halign": "Horizontal alignment of text.",
+      "valign": "Vertical alignment of text.",
+      "offset": "Distance from the anchor position.",
+      "fontsize": "Text size in points.",
+      "xmin": "Lower horizontal bound.",
+      "xmax": "Upper horizontal bound.",
+      "ymin": "Lower vertical bound.",
+      "ymax": "Upper vertical bound.",
+      "group": "Variable that separates observations into groups."
+    },
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Plot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Mark": {
+    "signature": "objects.Mark(artist_kws=<factory>)",
+    "description": "Base class for objects that visually represent data.",
+    "returns": "objects.Mark",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport inspect\nprint(inspect.getdoc(so.Mark) or inspect.signature(so.Mark))",
+    "resultType": "seaborn.objects.Mark",
+    "inspection": true
+  },
+  "objects.Area": {
+    "signature": "objects.Area(artist_kws=<factory>, color=<'C0'>, alpha=<0.2>, fill=<True>, edgecolor=<depend:color>, edgealpha=<1>, edgewidth=<rc:patch.linewidth>, edgestyle=<'-'>, baseline=<0>)",
+    "description": "A fill mark drawn from a baseline to data values.",
+    "returns": "objects.Area",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "fill": "Whether to fill the interior of each mark.",
+      "edgecolor": "Color of the outline.",
+      "edgealpha": "Opacity of the outline.",
+      "edgewidth": "Width of the outline in points.",
+      "edgestyle": "Line pattern for the outline.",
+      "baseline": "Reference position from which the mark extends."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Area())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Area",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Area())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Band": {
+    "signature": "objects.Band(artist_kws=<factory>, color=<'C0'>, alpha=<0.2>, fill=<True>, edgecolor=<depend:color>, edgealpha=<1>, edgewidth=<0>, edgestyle=<'-'>)",
+    "description": "A fill mark representing an interval between values.",
+    "returns": "objects.Band",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "fill": "Whether to fill the interior of each mark.",
+      "edgecolor": "Color of the outline.",
+      "edgealpha": "Opacity of the outline.",
+      "edgewidth": "Width of the outline in points.",
+      "edgestyle": "Line pattern for the outline."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Band(), so.Est(errorbar=\"sd\"))\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Band",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Band(), so.Est(errorbar=\"sd\"))\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Bar": {
+    "signature": "objects.Bar(artist_kws=<factory>, color=<'C0'>, alpha=<0.7>, fill=<True>, edgecolor=<depend:color>, edgealpha=<1>, edgewidth=<rc:patch.linewidth>, edgestyle=<'-'>, width=<0.8>, baseline=<0>)",
+    "description": "A bar mark drawn between baseline and data values.",
+    "returns": "objects.Bar",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "fill": "Whether to fill the interior of each mark.",
+      "edgecolor": "Color of the outline.",
+      "edgealpha": "Opacity of the outline.",
+      "edgewidth": "Width of the outline in points.",
+      "edgestyle": "Line pattern for the outline.",
+      "width": "Width allotted to each element on the orient axis. When native_scale=True, it is relative to the minimum distance between two values in the native scale.",
+      "baseline": "Reference position from which the mark extends."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Bar())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Bar",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Bar())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Bars": {
+    "signature": "objects.Bars(artist_kws=<factory>, color=<'C0'>, alpha=<0.7>, fill=<True>, edgecolor=<rc:patch.edgecolor>, edgealpha=<1>, edgewidth=<auto>, edgestyle=<'-'>, width=<1>, baseline=<0>)",
+    "description": "A faster bar mark with defaults more suitable for histograms.",
+    "returns": "objects.Bars",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "fill": "Whether to fill the interior of each mark.",
+      "edgecolor": "Color of the outline.",
+      "edgealpha": "Opacity of the outline.",
+      "edgewidth": "Width of the outline in points.",
+      "edgestyle": "Line pattern for the outline.",
+      "width": "Width allotted to each element on the orient axis. When native_scale=True, it is relative to the minimum distance between two values in the native scale.",
+      "baseline": "Reference position from which the mark extends."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Bars())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Bars",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Bars())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Dot": {
+    "signature": "objects.Dot(artist_kws=<factory>, marker=<'o'>, pointsize=<6>, stroke=<0.75>, color=<'C0'>, alpha=<1>, fill=<True>, edgecolor=<depend:color>, edgealpha=<depend:alpha>, edgewidth=<0.5>, edgestyle=<'-'>)",
+    "description": "A mark suitable for dot plots or less-dense scatterplots.",
+    "returns": "objects.Dot",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "marker": "Symbol used to draw each point.",
+      "pointsize": "Diameter of each point in points.",
+      "stroke": "Line width of the marker strokes.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "fill": "Whether to fill the interior of each mark.",
+      "edgecolor": "Color of the outline.",
+      "edgealpha": "Opacity of the outline.",
+      "edgewidth": "Width of the outline in points.",
+      "edgestyle": "Line pattern for the outline."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Dot",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Dots": {
+    "signature": "objects.Dots(artist_kws=<factory>, marker=<rc:scatter.marker>, pointsize=<4>, stroke=<0.75>, color=<'C0'>, alpha=<1>, fill=<True>, fillcolor=<depend:color>, fillalpha=<0.2>)",
+    "description": "A dot mark defined by strokes to better handle overplotting.",
+    "returns": "objects.Dots",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "marker": "Symbol used to draw each point.",
+      "pointsize": "Diameter of each point in points.",
+      "stroke": "Line width of the marker strokes.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "fill": "Whether to fill the interior of each mark.",
+      "fillcolor": "Color inside the mark.",
+      "fillalpha": "Opacity of the fill."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dots())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Dots",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dots())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Dash": {
+    "signature": "objects.Dash(artist_kws=<factory>, color=<'C0'>, alpha=<1>, linewidth=<rc:lines.linewidth>, linestyle=<rc:lines.linestyle>, width=<0.8>)",
+    "description": "A line mark drawn as an oriented segment for each datapoint.",
+    "returns": "objects.Dash",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "linewidth": "Line width in points.",
+      "linestyle": "Line pattern such as solid or dashed.",
+      "width": "Width allotted to each element on the orient axis. When native_scale=True, it is relative to the minimum distance between two values in the native scale."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dash())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Dash",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dash())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Line": {
+    "signature": "objects.Line(artist_kws=<factory>, color=<'C0'>, alpha=<1>, linewidth=<rc:lines.linewidth>, linestyle=<rc:lines.linestyle>, marker=<rc:lines.marker>, pointsize=<rc:lines.markersize>, fillcolor=<depend:color>, edgecolor=<depend:color>, edgewidth=<rc:lines.markeredgewidth>)",
+    "description": "A mark connecting data points with sorting along the orientation axis.",
+    "returns": "objects.Line",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "linewidth": "Line width in points.",
+      "linestyle": "Line pattern such as solid or dashed.",
+      "marker": "Symbol used to draw each point.",
+      "pointsize": "Diameter of each point in points.",
+      "fillcolor": "Color inside the mark.",
+      "edgecolor": "Color of the outline.",
+      "edgewidth": "Width of the outline in points."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Line())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Line",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Line())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Lines": {
+    "signature": "objects.Lines(artist_kws=<factory>, color=<'C0'>, alpha=<1>, linewidth=<rc:lines.linewidth>, linestyle=<rc:lines.linestyle>)",
+    "description": "A faster but less-flexible mark for drawing many lines.",
+    "returns": "objects.Lines",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "linewidth": "Line width in points.",
+      "linestyle": "Line pattern such as solid or dashed."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Lines())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Lines",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Lines())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Path": {
+    "signature": "objects.Path(artist_kws=<factory>, color=<'C0'>, alpha=<1>, linewidth=<rc:lines.linewidth>, linestyle=<rc:lines.linestyle>, marker=<rc:lines.marker>, pointsize=<rc:lines.markersize>, fillcolor=<depend:color>, edgecolor=<depend:color>, edgewidth=<rc:lines.markeredgewidth>)",
+    "description": "A mark connecting data points in the order they appear.",
+    "returns": "objects.Path",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "linewidth": "Line width in points.",
+      "linestyle": "Line pattern such as solid or dashed.",
+      "marker": "Symbol used to draw each point.",
+      "pointsize": "Diameter of each point in points.",
+      "fillcolor": "Color inside the mark.",
+      "edgecolor": "Color of the outline.",
+      "edgewidth": "Width of the outline in points."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Path())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Path",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Path())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Paths": {
+    "signature": "objects.Paths(artist_kws=<factory>, color=<'C0'>, alpha=<1>, linewidth=<rc:lines.linewidth>, linestyle=<rc:lines.linestyle>)",
+    "description": "A faster but less-flexible mark for drawing many paths.",
+    "returns": "objects.Paths",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "linewidth": "Line width in points.",
+      "linestyle": "Line pattern such as solid or dashed."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Paths())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Paths",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Paths())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Range": {
+    "signature": "objects.Range(artist_kws=<factory>, color=<'C0'>, alpha=<1>, linewidth=<rc:lines.linewidth>, linestyle=<rc:lines.linestyle>)",
+    "description": "An oriented line mark drawn between min/max values.",
+    "returns": "objects.Range",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "linewidth": "Line width in points.",
+      "linestyle": "Line pattern such as solid or dashed."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Range(), so.Est(errorbar=\"sd\"))\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Range",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Range(), so.Est(errorbar=\"sd\"))\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Text": {
+    "signature": "objects.Text(artist_kws=<factory>, text=<''>, color=<'k'>, alpha=<1>, fontsize=<rc:font.size>, halign=<'center'>, valign=<'center_baseline'>, offset=<4>)",
+    "description": "A textual mark to annotate or represent data values.",
+    "returns": "objects.Text",
+    "parameters": {
+      "artist_kws": "Additional options for the underlying Matplotlib artist.",
+      "text": "Text to display at each coordinate.",
+      "color": "Color or variable mapped to color.",
+      "alpha": "Opacity from 0 (transparent) to 1 (opaque).",
+      "fontsize": "Text size in points.",
+      "halign": "Horizontal alignment of text.",
+      "valign": "Vertical alignment of text.",
+      "offset": "Distance from the anchor position."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Text(text=\"A\"))\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Text",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Text(text=\"A\"))\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Stat": {
+    "signature": "objects.Stat()",
+    "description": "Base class for objects that apply statistical transformations.",
+    "returns": "objects.Stat",
+    "parameters": {},
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport inspect\nprint(inspect.getdoc(so.Stat) or inspect.signature(so.Stat))",
+    "resultType": "seaborn.objects.Stat",
+    "inspection": true
+  },
+  "objects.Agg": {
+    "signature": "objects.Agg(func='mean')",
+    "description": "Aggregate data along the value axis using given method.",
+    "returns": "objects.Agg",
+    "parameters": {
+      "func": "Name of a pandas.Series method or a vector -> scalar function."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Bar(), so.Agg())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Agg",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Bar(), so.Agg())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Est": {
+    "signature": "objects.Est(func='mean', errorbar=('ci', 95), n_boot=1000, seed=None)",
+    "description": "Calculate a point estimate and error bar interval.",
+    "returns": "objects.Est",
+    "parameters": {
+      "func": "Name of a numpy.ndarray method or a vector -> scalar function.",
+      "errorbar": "Name of errorbar method (one of \"ci\", \"pi\", \"se\" or \"sd\"), or a tuple with a method name ane a level parameter, or a function that maps from a vector to a (min, max) interval.",
+      "n_boot": "Number of bootstrap samples to draw for \"ci\" errorbars.",
+      "seed": "Seed for the PRNG used to draw bootstrap samples."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Est(errorbar=None))\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Est",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Est(errorbar=None))\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Count": {
+    "signature": "objects.Count()",
+    "description": "Count distinct observations within groups.",
+    "returns": "objects.Count",
+    "parameters": {},
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\").add(so.Bar(), so.Count())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Count",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\").add(so.Bar(), so.Count())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Hist": {
+    "signature": "objects.Hist(stat='count', bins='auto', binwidth=None, binrange=None, common_norm=True, common_bins=True, cumulative=False, discrete=False)",
+    "description": "Bin observations, count them, and optionally normalize or cumulate.",
+    "returns": "objects.Hist",
+    "parameters": {
+      "stat": "Aggregate statistic to compute in each bin:",
+      "bins": "Generic parameter that can be the name of a reference rule, the number of bins, or the bin breaks. Passed to numpy.histogram_bin_edges.",
+      "binwidth": "Width of each bin; overrides bins but can be used with binrange.",
+      "binrange": "Lowest and highest value for bin edges; can be used with either bins (when a number) or binwidth. Defaults to data extremes.",
+      "common_norm": "When not False, the normalization is applied across groups. Use True to normalize across all groups, or pass variable name(s) that define normalization groups.",
+      "common_bins": "When not False, the same bins are used for all groups. Use True to share bins across all groups, or pass variable name(s) to share within.",
+      "cumulative": "If True, cumulate the bin values.",
+      "discrete": "If True, set binwidth and binrange so that bins have unit width and are centered on integer values"
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\").add(so.Bars(), so.Hist())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Hist",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\").add(so.Bars(), so.Hist())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.KDE": {
+    "signature": "objects.KDE(bw_adjust=1, bw_method='scott', common_norm=True, common_grid=True, gridsize=200, cut=3, cumulative=False)",
+    "description": "Compute a univariate kernel density estimate.",
+    "returns": "objects.KDE",
+    "parameters": {
+      "bw_adjust": "Factor that multiplicatively scales the value chosen using bw_method. Increasing will make the curve smoother. See Notes.",
+      "bw_method": "Method for determining the smoothing bandwidth to use. Passed directly to scipy.stats.gaussian_kde; see there for options.",
+      "common_norm": "If True, normalize so that the areas of all curves sums to 1. If False, normalize each curve independently. If a list, defines variable(s) to group by and normalize within.",
+      "common_grid": "If True, all curves will share the same evaluation grid. If False, each evaluation grid is independent. If a list, defines variable(s) to group by and share a grid within.",
+      "gridsize": "Number of points in the evaluation grid. If None, the density is evaluated at the original datapoints.",
+      "cut": "Factor, multiplied by the kernel bandwidth, that determines how far the evaluation grid extends past the extreme datapoints. When set to 0, the curve is truncated at the data limits.",
+      "cumulative": "If True, estimate a cumulative distribution function. Requires scipy."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\").add(so.Line(), so.KDE())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.KDE",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\").add(so.Line(), so.KDE())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Perc": {
+    "signature": "objects.Perc(k=5, method='linear')",
+    "description": "Replace observations with percentile values.",
+    "returns": "objects.Perc",
+    "parameters": {
+      "k": "If a list of numbers, this gives the percentiles (in [0, 100]) to compute.",
+      "method": "Method for interpolating percentiles between observed datapoints. See numpy.percentile for valid options and more information."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Line(), so.Perc())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Perc",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Line(), so.Perc())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.PolyFit": {
+    "signature": "objects.PolyFit(order=2, gridsize=100)",
+    "description": "Fit a polynomial of the given order and resample data onto predicted curve.",
+    "returns": "objects.PolyFit",
+    "parameters": {
+      "order": "If order is greater than 1, use numpy.polyfit to estimate a polynomial regression.",
+      "gridsize": "Number of points in the discrete grid used to evaluate the KDE."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Line(), so.PolyFit(order=1))\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.PolyFit",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Line(), so.PolyFit(order=1))\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Dodge": {
+    "signature": "objects.Dodge(empty='keep', gap=0, by=None)",
+    "description": "Displacement and narrowing of overlapping marks along orientation axis.",
+    "returns": "objects.Dodge",
+    "parameters": {
+      "empty": "{'keep', 'drop', 'fill'}",
+      "gap": "Size of gap between dodged marks.",
+      "by": "Variables to apply the movement to, otherwise use all."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Dodge())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Dodge",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Dodge())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Jitter": {
+    "signature": "objects.Jitter(width=<default>, x=0, y=0, seed=None)",
+    "description": "Random displacement along one or both axes to reduce overplotting.",
+    "returns": "objects.Jitter",
+    "parameters": {
+      "width": "Magnitude of jitter, relative to mark width, along the orientation axis.",
+      "x": "Magnitude of jitter, in data units, along the x axis.",
+      "y": "Magnitude of jitter, in data units, along the y axis.",
+      "seed": "Seed or random number generator for reproducible bootstrapping."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Jitter())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Jitter",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Jitter())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Norm": {
+    "signature": "objects.Norm(func='max', where=None, by=None, percent=False)",
+    "description": "Divisive scaling on the value axis after aggregating within groups.",
+    "returns": "objects.Norm",
+    "parameters": {
+      "func": "Function called on each group to define the comparison value.",
+      "where": "Query string defining the subset used to define the comparison values.",
+      "by": "Variables used to define aggregation groups.",
+      "percent": "If True, multiply the result by 100."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Norm())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Norm",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Norm())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Shift": {
+    "signature": "objects.Shift(x=0, y=0)",
+    "description": "Displacement of all marks with the same magnitude / direction.",
+    "returns": "objects.Shift",
+    "parameters": {
+      "x": "Magnitude of shift, in data units, along each axis.",
+      "y": "Magnitude of shift, in data units, along each axis."
+    },
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Shift())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Shift",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Shift())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Stack": {
+    "signature": "objects.Stack()",
+    "description": "Displacement of overlapping bar or area marks along the value axis.",
+    "returns": "objects.Stack",
+    "parameters": {},
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Stack())\nprint(p.plot(pyplot=True))",
+    "resultType": "seaborn.objects.Stack",
+    "playground": {
+      "template": "import seaborn.objects as so\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\np = so.Plot(df, \"x\", \"y\").add(so.Dot(), so.Stack())\nprint(p.plot(pyplot=True))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "objects.Move": {
+    "signature": "objects.Move()",
+    "description": "Base class for objects that apply simple positional transforms.",
+    "returns": "objects.Move",
+    "parameters": {},
+    "note": "Pass this component to Plot.add when building a layer.",
+    "example": "import seaborn.objects as so\nimport inspect\nprint(inspect.getdoc(so.Move) or inspect.signature(so.Move))",
+    "resultType": "seaborn.objects.Move",
+    "inspection": true
+  },
+  "objects.Boolean": {
+    "signature": "objects.Boolean(values=None)",
+    "description": "A scale with a discrete domain of True and False values.",
+    "returns": "objects.Boolean",
+    "parameters": {
+      "values": "Output values for the visual scale."
+    },
+    "note": "Pass a scale instance to Plot.scale to configure a visual mapping.",
+    "example": "import seaborn.objects as so\nprint(so.Boolean())",
+    "resultType": "seaborn.objects.Boolean"
+  },
+  "objects.Boolean.label": {
+    "signature": "objects.Boolean.label(formatter=None)",
+    "description": "Configure how tick values appear as labels.",
+    "returns": "objects.Boolean",
+    "parameters": {
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels."
+    },
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nscale = so.Boolean()\nprint(scale.label())",
+    "resultType": "seaborn.objects.Boolean"
+  },
+  "objects.Boolean.tick": {
+    "signature": "objects.Boolean.tick(locator=None)",
+    "description": "Configure tick positions for the scale.",
+    "returns": "objects.Boolean",
+    "parameters": {
+      "locator": "Pre-configured matplotlib locator; other parameters will not be used."
+    },
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nscale = so.Boolean()\nprint(scale.tick())",
+    "resultType": "seaborn.objects.Boolean"
+  },
+  "objects.Continuous": {
+    "signature": "objects.Continuous(values=None, norm=None, trans=None)",
+    "description": "A numeric scale supporting norms and functional transforms.",
+    "returns": "objects.Continuous",
+    "parameters": {
+      "values": "Output values for the visual scale.",
+      "norm": "Range or normalization used to map data to visual values.",
+      "trans": "Transformation applied to the scale."
+    },
+    "note": "Pass a scale instance to Plot.scale to configure a visual mapping.",
+    "example": "import seaborn.objects as so\nprint(so.Continuous())",
+    "resultType": "seaborn.objects.Continuous"
+  },
+  "objects.Continuous.label": {
+    "signature": "objects.Continuous.label(formatter=None, *, like=None, base=<default>, unit=None)",
+    "description": "Configure the appearance of tick labels for the scale's axis or legend.",
+    "returns": "objects.Continuous",
+    "parameters": {
+      "formatter": "Pre-configured formatter to use; other parameters will be ignored.",
+      "like": "Either a format pattern (e.g., \".2f\"), a format string with fields named x and/or pos (e.g., \"${x:.2f}\"), or a callable with a signature like f(x: float, pos: int) -> str.",
+      "base": "Use log formatter (with scientific notation) having this value as the base. Set to None to override the default formatter with a log transform.",
+      "unit": "Use SI prefixes with these units (e.g., with unit=\"g\", a tick value of 5000 will appear as 5 kg). When a tuple, the first element gives the separator between the number and unit."
+    },
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nscale = so.Continuous()\nprint(scale.label())",
+    "resultType": "seaborn.objects.Continuous"
+  },
+  "objects.Continuous.tick": {
+    "signature": "objects.Continuous.tick(locator=None, *, at=None, upto=None, count=None, every=None, between=None, minor=None)",
+    "description": "Configure the selection of ticks for the scale's axis or legend.",
+    "returns": "objects.Continuous",
+    "parameters": {
+      "locator": "Pre-configured matplotlib locator; other parameters will not be used.",
+      "at": "Place ticks at these specific locations (in data units).",
+      "upto": "Choose \"nice\" locations for ticks, but do not exceed this number.",
+      "count": "Choose exactly this number of ticks, bounded by between or axis limits.",
+      "every": "Choose locations at this interval of separation (in data units).",
+      "between": "Bound upper / lower ticks when using every or count.",
+      "minor": "Number of unlabeled ticks to draw between labeled \"major\" ticks."
+    },
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nscale = so.Continuous()\nprint(scale.tick())",
+    "resultType": "seaborn.objects.Continuous"
+  },
+  "objects.Nominal": {
+    "signature": "objects.Nominal(values=None, order=None)",
+    "description": "A categorical scale without relative importance / magnitude.",
+    "returns": "objects.Nominal",
+    "parameters": {
+      "values": "Output values for the visual scale.",
+      "order": "If order is greater than 1, use numpy.polyfit to estimate a polynomial regression."
+    },
+    "note": "Pass a scale instance to Plot.scale to configure a visual mapping.",
+    "example": "import seaborn.objects as so\nprint(so.Nominal())",
+    "resultType": "seaborn.objects.Nominal"
+  },
+  "objects.Nominal.label": {
+    "signature": "objects.Nominal.label(formatter=None)",
+    "description": "Configure the selection of labels for the scale's axis or legend.",
+    "returns": "objects.Nominal",
+    "parameters": {
+      "formatter": "Pre-configured matplotlib formatter; other parameters will not be used."
+    },
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nscale = so.Nominal()\nprint(scale.label())",
+    "resultType": "seaborn.objects.Nominal"
+  },
+  "objects.Nominal.tick": {
+    "signature": "objects.Nominal.tick(locator=None)",
+    "description": "Configure the selection of ticks for the scale's axis or legend.",
+    "returns": "objects.Nominal",
+    "parameters": {
+      "locator": "Pre-configured matplotlib locator; other parameters will not be used."
+    },
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nscale = so.Nominal()\nprint(scale.tick())",
+    "resultType": "seaborn.objects.Nominal"
+  },
+  "objects.Temporal": {
+    "signature": "objects.Temporal(values=None, norm=None)",
+    "description": "A scale for date/time data.",
+    "returns": "objects.Temporal",
+    "parameters": {
+      "values": "Output values for the visual scale.",
+      "norm": "Range or normalization used to map data to visual values."
+    },
+    "note": "Pass a scale instance to Plot.scale to configure a visual mapping.",
+    "example": "import seaborn.objects as so\nprint(so.Temporal())",
+    "resultType": "seaborn.objects.Temporal"
+  },
+  "objects.Temporal.label": {
+    "signature": "objects.Temporal.label(formatter=None, *, concise=False)",
+    "description": "Configure the appearance of tick labels for the scale's axis or legend.",
+    "returns": "objects.Temporal",
+    "parameters": {
+      "formatter": "Pre-configured formatter to use; other parameters will be ignored.",
+      "concise": "If True, use matplotlib.dates.ConciseDateFormatter to make the tick labels as compact as possible."
+    },
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nscale = so.Temporal()\nprint(scale.label())",
+    "resultType": "seaborn.objects.Temporal"
+  },
+  "objects.Temporal.tick": {
+    "signature": "objects.Temporal.tick(locator=None, *, upto=None)",
+    "description": "Configure the selection of ticks for the scale's axis or legend.",
+    "returns": "objects.Temporal",
+    "parameters": {
+      "locator": "Pre-configured matplotlib locator; other parameters will not be used.",
+      "upto": "Choose \"nice\" locations for ticks, but do not exceed this number."
+    },
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nscale = so.Temporal()\nprint(scale.tick())",
+    "resultType": "seaborn.objects.Temporal"
+  },
+  "objects.Scale": {
+    "signature": "objects.Scale()",
+    "description": "Base class for objects that map data values to visual properties.",
+    "returns": "objects.Scale",
+    "parameters": {},
+    "note": "Pass a scale instance to Plot.scale to configure a visual mapping.",
+    "example": "import seaborn.objects as so\nimport inspect\nprint(inspect.getdoc(so.Scale) or inspect.signature(so.Scale))",
+    "resultType": "seaborn.objects.Scale",
+    "inspection": true
+  },
+  "objects.Scale.label": {
+    "signature": "objects.Scale.label()",
+    "description": "Configure how tick values appear as labels.",
+    "returns": "objects.Scale",
+    "parameters": {},
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nimport inspect\nprint(inspect.getdoc(so.Scale.label) or inspect.signature(so.Scale.label))",
+    "resultType": "seaborn.objects.Scale",
+    "inspection": true
+  },
+  "objects.Scale.tick": {
+    "signature": "objects.Scale.tick()",
+    "description": "Configure tick positions for the scale.",
+    "returns": "objects.Scale",
+    "parameters": {},
+    "note": "Pass marks, statistics and position adjustments to Plot.add in that order.",
+    "example": "import seaborn.objects as so\nimport inspect\nprint(inspect.getdoc(so.Scale.tick) or inspect.signature(so.Scale.tick))",
+    "resultType": "seaborn.objects.Scale",
+    "inspection": true
+  }
+}

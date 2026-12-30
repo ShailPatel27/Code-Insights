@@ -1,0 +1,314 @@
+{
+  "abc.Awaitable": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes objects implementing __await__.",
+    "note": "A generator-based coroutine can be awaitable without passing this test.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Awaitable as the interface to check."
+    },
+    "example": "from collections import abc\nasync def work():\n    return 1\njob = work()\nprint(isinstance(job, abc.Awaitable))\njob.close()",
+    "output": "True"
+  },
+  "abc.Coroutine": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Describes awaitable computations supporting send, throw and close.",
+    "note": "Await each native coroutine only once.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Coroutine as the interface to check."
+    },
+    "example": "from collections import abc\nasync def work():\n    return 1\njob = work()\nprint(isinstance(job, abc.Coroutine))\njob.close()",
+    "output": "True"
+  },
+  "abc.AsyncIterable": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes objects that supply an asynchronous iterator.",
+    "note": "Use async for inside an asynchronous function.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.AsyncIterable as the interface to check."
+    },
+    "example": "from collections import abc\nasync def rows():\n    yield 1\nprint(isinstance(rows(), abc.AsyncIterable))",
+    "output": "True"
+  },
+  "abc.AsyncIterator": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes asynchronous iterators with __aiter__ and __anext__.",
+    "note": "Exhaustion raises StopAsyncIteration.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.AsyncIterator as the interface to check."
+    },
+    "example": "from collections import abc\nasync def rows():\n    yield 1\nprint(isinstance(rows(), abc.AsyncIterator))",
+    "output": "True"
+  },
+  "abc.AsyncGenerator": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Identifies asynchronous generators that support sending, throwing and closing.",
+    "note": "Await aclose() to finish cleanup after an early exit.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.AsyncGenerator as the interface to check."
+    },
+    "example": "from collections import abc\nasync def rows():\n    yield 1\nprint(isinstance(rows(), abc.AsyncGenerator))",
+    "output": "True"
+  },
+  "abc.Hashable": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes types with a hash implementation.",
+    "note": "A tuple containing a list can pass this check but still fail when hashed.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Hashable as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance((\"x\", 2), abc.Hashable))",
+    "output": "True"
+  },
+  "abc.Iterable": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes types implementing the iteration protocol.",
+    "note": "An object supporting only integer indexing may still work with iter().",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Iterable as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance([1, 2], abc.Iterable))",
+    "output": "True"
+  },
+  "abc.Iterator": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes iterators supporting next() and returning themselves from iter().",
+    "note": "An exhausted iterator stays exhausted.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Iterator as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance(iter([1]), abc.Iterator))",
+    "output": "True"
+  },
+  "abc.Generator": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Describes iterators supporting send, throw and close.",
+    "note": "An ordinary list iterator does not provide these controls.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Generator as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance((x for x in range(2)), abc.Generator))",
+    "output": "True"
+  },
+  "abc.Reversible": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Identifies iterable types providing reverse iteration through __reversed__.",
+    "note": "reversed() also supports a fallback using length and indexing.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Reversible as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance([1, 2], abc.Reversible))",
+    "output": "True"
+  },
+  "abc.Sized": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes objects exposing a length through __len__.",
+    "note": "A generator generally has no known length.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Sized as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance(range(5), abc.Sized))",
+    "output": "True"
+  },
+  "abc.Container": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes types providing __contains__ for membership checks.",
+    "note": "Membership can also fall back to iteration.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Container as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance({\"red\", \"blue\"}, abc.Container))",
+    "output": "True"
+  },
+  "abc.Callable": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes objects implementing the call protocol.",
+    "note": "The check says nothing about accepted arguments.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Callable as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance(len, abc.Callable))",
+    "output": "True"
+  },
+  "abc.Collection": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Combines membership, iteration and length in one interface.",
+    "note": "A collection need not support indexing.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Collection as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance([1, 2], abc.Collection))",
+    "output": "True"
+  },
+  "abc.Set": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Defines membership, iteration and length plus set comparisons and algebra.",
+    "note": "Implement __contains__, __iter__ and __len__ for a concrete subclass.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Set as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance(frozenset([2]), abc.Set))",
+    "output": "True"
+  },
+  "abc.MutableSet": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Adds insertion and removal to the set interface.",
+    "note": "Implement add and discard along with the Set requirements.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.MutableSet as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance({1, 2}, abc.MutableSet))",
+    "output": "True"
+  },
+  "abc.Mapping": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Defines read access by key plus iteration over keys and length.",
+    "note": "Implement __getitem__, __iter__ and __len__ to inherit lookup and view helpers.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Mapping as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance({\"a\": 1}, abc.Mapping))",
+    "output": "True"
+  },
+  "abc.MutableMapping": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Adds key assignment and deletion to Mapping.",
+    "note": "Implement __setitem__ and __delitem__ in addition to the read operations.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.MutableMapping as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance({}, abc.MutableMapping))",
+    "output": "True"
+  },
+  "abc.Sequence": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Defines an ordered collection with positional access, counting and search.",
+    "note": "Repeated indexing in mixin methods can be costly for linked structures.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Sequence as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance((1, 2), abc.Sequence))",
+    "output": "True"
+  },
+  "abc.MutableSequence": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Adds replacement, deletion and insertion to Sequence.",
+    "note": "Implement __setitem__, __delitem__ and insert as well as indexing and length.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.MutableSequence as the interface to check."
+    },
+    "example": "from collections import abc\nprint(isinstance([1, 2], abc.MutableSequence))",
+    "output": "True"
+  },
+  "abc.Buffer": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes objects that expose memory through the buffer protocol.",
+    "note": "Available from Python 3.12. A buffer can be read-only.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to test against this abstract base class.",
+      "classinfo": "Use collections.abc.Buffer as the interface to check."
+    },
+    "example": "from collections import abc\nif hasattr(abc, \"Buffer\"):\n    print(isinstance(b\"abc\", abc.Buffer))\nelse:\n    print(\"Requires Python 3.12+\")",
+    "output": "True"
+  },
+  "abc.MappingView": {
+    "signature": "abc.MappingView(mapping)",
+    "description": "Exposes a live view of the size of a mapping.",
+    "returns": "MappingView",
+    "note": "Updates to the original mapping are reflected in the view.",
+    "parameters": {
+      "mapping": "Source mapping retained by the view."
+    },
+    "resultType": "collections.abc.MappingView",
+    "example": "from collections import abc\nd = {\"a\": 1}\nview = abc.MappingView(d)\nd[\"b\"] = 2\nprint(len(view))",
+    "output": "2"
+  },
+  "abc.KeysView": {
+    "signature": "abc.KeysView(mapping)",
+    "description": "Exposes a live view of the keys of a mapping.",
+    "returns": "KeysView",
+    "note": "Updates to the original mapping are reflected in the view.",
+    "parameters": {
+      "mapping": "Source mapping retained by the view."
+    },
+    "resultType": "collections.abc.KeysView",
+    "example": "from collections import abc\nd = {\"a\": 1}\nview = abc.KeysView(d)\nd[\"b\"] = 2\nprint(list(view))",
+    "output": "['a', 'b']"
+  },
+  "abc.ValuesView": {
+    "signature": "abc.ValuesView(mapping)",
+    "description": "Exposes a live view of the values of a mapping.",
+    "returns": "ValuesView",
+    "note": "Updates to the original mapping are reflected in the view.",
+    "parameters": {
+      "mapping": "Source mapping retained by the view."
+    },
+    "resultType": "collections.abc.ValuesView",
+    "example": "from collections import abc\nd = {\"a\": 1}\nview = abc.ValuesView(d)\nd[\"b\"] = 2\nprint(list(view))",
+    "output": "[1, 2]"
+  },
+  "abc.ItemsView": {
+    "signature": "abc.ItemsView(mapping)",
+    "description": "Exposes a live view of the key and value pairs of a mapping.",
+    "returns": "ItemsView",
+    "note": "Updates to the original mapping are reflected in the view.",
+    "parameters": {
+      "mapping": "Source mapping retained by the view."
+    },
+    "resultType": "collections.abc.ItemsView",
+    "example": "from collections import abc\nd = {\"a\": 1}\nview = abc.ItemsView(d)\nd[\"b\"] = 2\nprint(list(view))",
+    "output": "[('a', 1), ('b', 2)]"
+  },
+  "abc.ByteString": {
+    "signature": "isinstance(obj, classinfo)",
+    "description": "Recognizes legacy byte sequences such as bytes and bytearray.",
+    "note": "Legacy interface absent in Python 3.15. Check bytes and bytearray explicitly, or use Buffer for the broader buffer protocol in Python 3.12+.",
+    "returns": "bool for the instance check",
+    "parameters": {
+      "obj": "Object to check.",
+      "classinfo": "Use collections.abc.ByteString where available."
+    },
+    "example": "from collections import abc\nif hasattr(abc, \"ByteString\"):\n    print(isinstance(b\"abc\", abc.ByteString))\nelse:\n    print(\"ByteString unavailable\")",
+    "output": "True (where available)"
+  }
+}

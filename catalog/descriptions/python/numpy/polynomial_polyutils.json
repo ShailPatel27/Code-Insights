@@ -1,0 +1,151 @@
+{
+  "polynomial.polyutils.as_series": {
+    "signature": "polynomial.polyutils.as_series(alist, trim=True)",
+    "description": "Return argument as a list of 1-d arrays.",
+    "parameters": {
+      "alist": "A 1- or 2-d array_like",
+      "trim": "When True, trailing zeros are removed from the inputs. When False, the inputs are passed through intact."
+    },
+    "returns": "list of 1-D arrays",
+    "note": "NumPy polynomial series use coefficients in increasing order of degree.",
+    "example": "import numpy as np\nprint(np.polynomial.polyutils.as_series([1, 2, 3]))",
+    "output": "[array([1.]), array([2.]), array([3.])]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.polyutils.as_series({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.polyutils.getdomain": {
+    "signature": "polynomial.polyutils.getdomain(x)",
+    "description": "Return a domain suitable for given abscissae.",
+    "parameters": {
+      "x": "1-d array of abscissae whose domain will be determined."
+    },
+    "returns": "ndarray",
+    "note": "Find a domain suitable for a polynomial or Chebyshev series defined at the values supplied.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.polyutils.getdomain([1, 2, 3]))",
+    "output": "[1. 3.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.polyutils.getdomain({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.polyutils.mapdomain": {
+    "signature": "polynomial.polyutils.mapdomain(x, old, new)",
+    "description": "Apply linear map to input points.",
+    "parameters": {
+      "x": "Points to be mapped. If x is a subtype of ndarray the subtype will be preserved.",
+      "old": "The two domains that determine the map. Each must (successfully) convert to 1-d arrays containing precisely two values.",
+      "new": "The two domains that determine the map. Each must (successfully) convert to 1-d arrays containing precisely two values."
+    },
+    "returns": "ndarray",
+    "note": "The linear map offset + scale*x that maps the domain old to the domain new is applied to the points x.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.polyutils.mapdomain([1, 2, 3], [0, 3], [-1, 1]))",
+    "output": "[-0.33333333  0.33333333  1.        ]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.polyutils.mapdomain({{values}}, [0, 3], [-1, 1]))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.polyutils.mapparms": {
+    "signature": "polynomial.polyutils.mapparms(old, new)",
+    "description": "Linear map parameters between domains.",
+    "parameters": {
+      "old": "Domains. Each domain must (successfully) convert to a 1-d array containing precisely two values.",
+      "new": "Domains. Each domain must (successfully) convert to a 1-d array containing precisely two values."
+    },
+    "returns": "scalars",
+    "note": "Return the parameters of the linear map offset + scale*x that maps old to new such that old[i] -> new[i], i = 0, 1.",
+    "example": "import numpy as np\nprint(np.polynomial.polyutils.mapparms([0, 3], [-1, 1]))",
+    "output": "(-1.0, 0.6666666666666666)"
+  },
+  "polynomial.polyutils.trimcoef": {
+    "signature": "polynomial.polyutils.trimcoef(c, tol=0)",
+    "description": "Remove \"small\" \"trailing\" coefficients from a polynomial.",
+    "parameters": {
+      "c": "1-d array of coefficients, ordered from lowest order to highest.",
+      "tol": "Trailing (i.e., highest order) elements with absolute value less than or equal to tol (default value is zero) are removed."
+    },
+    "returns": "ndarray",
+    "note": "NumPy polynomial series use coefficients in increasing order of degree.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nprint(np.polynomial.polyutils.trimcoef([1, 2, 3]))",
+    "output": "[1. 2. 3.]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.polyutils.trimcoef({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "polynomial.polyutils.trimseq": {
+    "signature": "polynomial.polyutils.trimseq(seq)",
+    "description": "Remove small Poly series coefficients.",
+    "parameters": {
+      "seq": "Sequence of Poly series coefficients."
+    },
+    "returns": "sequence",
+    "note": "Do not lose the type info if the sequence contains unknown objects.",
+    "example": "import numpy as np\nprint(np.polynomial.polyutils.trimseq([1, 2, 3]))",
+    "output": "[1, 2, 3]",
+    "playground": {
+      "template": "import numpy as np\nprint(np.polynomial.polyutils.trimseq({{values}}))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  }
+}

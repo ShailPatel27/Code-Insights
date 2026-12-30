@@ -1,0 +1,415 @@
+{
+  "sparse.SparseTensor": {
+    "signature": "sparse.SparseTensor(indices, values, dense_shape)",
+    "description": "Represents a sparse tensor.",
+    "returns": "sparse.SparseTensor",
+    "parameters": {
+      "indices": "Indices argument for SparseTensor.",
+      "values": "Values argument for SparseTensor.",
+      "dense_shape": "Dense shape argument for SparseTensor."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.sparse.SparseTensor",
+    "bases": [
+      "tensorflow.SparseTensor"
+    ],
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.SparseTensor) or 'sparse.SparseTensor(indices, values, dense_shape)\\nRepresents a sparse tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.add": {
+    "signature": "sparse.add(a, b, threshold=0)",
+    "description": "Adds two tensors, at least one of each is a SparseTensor.",
+    "returns": "None",
+    "parameters": {
+      "a": "The first operand; SparseTensor or Tensor.",
+      "b": "The second operand; SparseTensor or Tensor. At least one operand must be sparse.",
+      "threshold": "A 0-D Tensor."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.add(x, x))"
+  },
+  "sparse.bincount": {
+    "signature": "sparse.bincount(values, weights=None, axis=0, minlength=None, maxlength=None, binary_output=False, name=None)",
+    "description": "Count the number of times an integer value appears in a tensor.",
+    "returns": "A SparseTensor with output.shape = values.shape[:axis] + [N], where N is",
+    "parameters": {
+      "values": "A Tensor, RaggedTensor, or SparseTensor whose values should be counted. These tensors must have a rank of 2 if axis=-1.",
+      "weights": "If non-None, must be the same shape as arr.",
+      "axis": "The axis to slice over. Axes at and below axis will be flattened before bin counting. Currently, only 0, and -1 are supported. If None, all axes will be flattened (identical to passing 0).",
+      "minlength": "If given, ensures the output has length at least minlength, padding with zeros at the end if necessary.",
+      "maxlength": "If given, skips values in values that are equal or greater than maxlength, ensuring that the output has length at most maxlength.",
+      "binary_output": "If True, this op will output 1 instead of the number of times a token appears (equivalent to one_hot + reduce_any instead of one_hot + reduce_add). Defaults to False.",
+      "name": "A name for this op."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.bincount) or 'sparse.bincount(values, weights=None, axis=0, minlength=None, maxlength=None, binary_output=False, name=None)\\nCount the number of times an integer value appears in a tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.concat": {
+    "signature": "sparse.concat(axis, sp_inputs, expand_nonconcat_dims=False, name=None)",
+    "description": "Concatenates a list of SparseTensor along the specified dimension. (deprecated arguments)",
+    "returns": "A SparseTensor with the concatenated output.",
+    "parameters": {
+      "axis": "Dimension to concatenate along. Must be in range [-rank, rank), where rank is the number of dimensions in each input SparseTensor.",
+      "sp_inputs": "List of SparseTensor to concatenate.",
+      "expand_nonconcat_dims": "alias for expand_nonconcat_dim",
+      "name": "A name prefix for the returned tensors (optional)."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.concat(0, [x, x]))"
+  },
+  "sparse.cross": {
+    "signature": "sparse.cross(inputs, name=None, separator=None)",
+    "description": "Generates sparse cross from a list of sparse and dense tensors.",
+    "returns": "A SparseTensor of type string.",
+    "parameters": {
+      "inputs": "An iterable of Tensor or SparseTensor.",
+      "name": "Optional name for the op.",
+      "separator": "A string added between each string being joined. Defaults to '_X_'."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.cross) or 'sparse.cross(inputs, name=None, separator=None)\\nGenerates sparse cross from a list of sparse and dense tensors.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.cross_hashed": {
+    "signature": "sparse.cross_hashed(inputs, num_buckets=0, hash_key=None, name=None)",
+    "description": "Generates hashed sparse cross from a list of sparse and dense tensors.",
+    "returns": "A SparseTensor of type int64.",
+    "parameters": {
+      "inputs": "An iterable of Tensor or SparseTensor.",
+      "num_buckets": "An int that is >= 0. output = hashed_value%num_buckets if num_buckets > 0 else hashed_value.",
+      "hash_key": "Integer hash_key that will be used by the FingerprintCat64 function. If not given, will use a default key.",
+      "name": "Optional name for the op."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.cross_hashed) or 'sparse.cross_hashed(inputs, num_buckets=0, hash_key=None, name=None)\\nGenerates hashed sparse cross from a list of sparse and dense tensors.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.expand_dims": {
+    "signature": "sparse.expand_dims(sp_input, axis=None, name=None)",
+    "description": "Returns a tensor with an length 1 axis inserted at index axis.",
+    "returns": "A SparseTensor with the same data as sp_input, but its shape has an",
+    "parameters": {
+      "sp_input": "A SparseTensor.",
+      "axis": "0-D (scalar). Specifies the dimension index at which to expand the shape of input. Must be in the range [-rank(sp_input) - 1, rank(sp_input)]. Defaults to -1.",
+      "name": "The name of the output SparseTensor."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.expand_dims(x, 0))"
+  },
+  "sparse.eye": {
+    "signature": "sparse.eye(num_rows, num_columns=None, dtype=tf.float32, name=None)",
+    "description": "Creates a two-dimensional sparse tensor with ones along the diagonal.",
+    "returns": "A SparseTensor of shape [num_rows, num_columns] with ones along the",
+    "parameters": {
+      "num_rows": "Non-negative integer or int32 scalar tensor giving the number of rows in the resulting matrix.",
+      "num_columns": "Optional non-negative integer or int32 scalar tensor giving the number of columns in the resulting matrix. Defaults to num_rows.",
+      "dtype": "The type of element in the resulting Tensor.",
+      "name": "A name for this Op. Defaults to \"eye\"."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.eye(3))"
+  },
+  "sparse.fill_empty_rows": {
+    "signature": "sparse.fill_empty_rows(sp_input, default_value, name=None)",
+    "description": "Fills empty rows in the input 2-D SparseTensor with a default value.",
+    "returns": "sp_ordered_output: A SparseTensor with shape [N, M], and with all empty",
+    "parameters": {
+      "sp_input": "A SparseTensor with shape [N, M].",
+      "default_value": "The value to fill for empty rows, with the same type as sp_input.",
+      "name": "A name prefix for the returned tensors (optional)"
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.fill_empty_rows) or 'sparse.fill_empty_rows(sp_input, default_value, name=None)\\nFills empty rows in the input 2-D SparseTensor with a default value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.from_dense": {
+    "signature": "sparse.from_dense(tensor, name=None)",
+    "description": "Converts a dense tensor into a sparse tensor.",
+    "returns": "The SparseTensor.",
+    "parameters": {
+      "tensor": "A dense Tensor to be converted to a SparseTensor.",
+      "name": "Optional name for the op."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.from_dense([[1., 0.], [0., 2.]]))"
+  },
+  "sparse.map_values": {
+    "signature": "sparse.map_values(op, *args, **kwargs)",
+    "description": "Applies op to the .values tensor of one or more SparseTensors.",
+    "returns": "A SparseTensor whose indices and dense_shape matches the indices",
+    "parameters": {
+      "op": "The operation that should be applied to the SparseTensor values. op is typically an element-wise operation (such as math_ops.add), but any operation that preserves the shape can be used.",
+      "args": "Arguments for op.",
+      "kwargs": "Keyword arguments for op."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.map_values(tf.square, x))"
+  },
+  "sparse.mask": {
+    "signature": "sparse.mask(a, mask_indices, name=None)",
+    "description": "Masks elements of IndexedSlices.",
+    "returns": "The masked IndexedSlices instance.",
+    "parameters": {
+      "a": "An IndexedSlices instance.",
+      "mask_indices": "Indices of elements to mask.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.mask) or 'sparse.mask(a, mask_indices, name=None)\\nMasks elements of IndexedSlices.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.maximum": {
+    "signature": "sparse.maximum(sp_a, sp_b, name=None)",
+    "description": "Returns the element-wise max of two SparseTensors.",
+    "returns": "output: the output SparseTensor.",
+    "parameters": {
+      "sp_a": "a SparseTensor operand whose dtype is real, and indices lexicographically ordered.",
+      "sp_b": "the other SparseTensor operand with the same requirements (and the same shape).",
+      "name": "optional name of the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.maximum(x, x))"
+  },
+  "sparse.minimum": {
+    "signature": "sparse.minimum(sp_a, sp_b, name=None)",
+    "description": "Returns the element-wise min of two SparseTensors.",
+    "returns": "output: the output SparseTensor.",
+    "parameters": {
+      "sp_a": "a SparseTensor operand whose dtype is real, and indices lexicographically ordered.",
+      "sp_b": "the other SparseTensor operand with the same requirements (and the same shape).",
+      "name": "optional name of the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.minimum(x, x))"
+  },
+  "sparse.reduce_max": {
+    "signature": "sparse.reduce_max(sp_input, axis=None, keepdims=None, output_is_sparse=False, name=None)",
+    "description": "Computes tf.sparse.maximum of elements across dimensions of a SparseTensor.",
+    "returns": "The reduced Tensor or the reduced SparseTensor if output_is_sparse is",
+    "parameters": {
+      "sp_input": "The SparseTensor to reduce. Should have numeric type.",
+      "axis": "The dimensions to reduce; list or scalar. If None (the default), reduces all dimensions.",
+      "keepdims": "If true, retain reduced dimensions with length 1.",
+      "output_is_sparse": "If true, returns a SparseTensor instead of a dense Tensor (the default).",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.reduce_max(x))"
+  },
+  "sparse.reduce_sum": {
+    "signature": "sparse.reduce_sum(sp_input, axis=None, keepdims=None, output_is_sparse=False, name=None)",
+    "description": "Computes tf.sparse.add of elements across dimensions of a SparseTensor.",
+    "returns": "The reduced Tensor or the reduced SparseTensor if output_is_sparse is",
+    "parameters": {
+      "sp_input": "The SparseTensor to reduce. Should have numeric type.",
+      "axis": "The dimensions to reduce; list or scalar. If None (the default), reduces all dimensions.",
+      "keepdims": "If true, retain reduced dimensions with length 1.",
+      "output_is_sparse": "If true, returns a SparseTensor instead of a dense Tensor (the default).",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.reduce_sum(x))"
+  },
+  "sparse.reorder": {
+    "signature": "sparse.reorder(sp_input, name=None)",
+    "description": "Reorders a SparseTensor into the canonical, row-major ordering.",
+    "returns": "A SparseTensor with the same shape and non-empty values, but in",
+    "parameters": {
+      "sp_input": "The input SparseTensor.",
+      "name": "A name prefix for the returned tensors (optional)"
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.reorder(x))"
+  },
+  "sparse.reset_shape": {
+    "signature": "sparse.reset_shape(sp_input, new_shape=None)",
+    "description": "Resets the shape of a SparseTensor with indices and values unchanged.",
+    "returns": "A SparseTensor indices and values unchanged from sp_input. Its shape is",
+    "parameters": {
+      "sp_input": "The input SparseTensor.",
+      "new_shape": "None or a vector representing the new shape for the returned SparseTensor."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.reset_shape(x))"
+  },
+  "sparse.reshape": {
+    "signature": "sparse.reshape(sp_input, shape, name=None)",
+    "description": "Reshapes a SparseTensor to represent values in a new dense shape.",
+    "returns": "A SparseTensor with the same non-empty values but with indices calculated",
+    "parameters": {
+      "sp_input": "The input SparseTensor.",
+      "shape": "A 1-D (vector) int64 Tensor specifying the new dense shape of the represented SparseTensor.",
+      "name": "A name prefix for the returned tensors (optional)"
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.reshape(x, [4]))"
+  },
+  "sparse.retain": {
+    "signature": "sparse.retain(sp_input, to_retain)",
+    "description": "Retains specified non-empty values within a SparseTensor.",
+    "returns": "A SparseTensor with the same shape as the input and M non-empty",
+    "parameters": {
+      "sp_input": "The input SparseTensor with N non-empty elements.",
+      "to_retain": "A bool vector of length N with M true values."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.retain(x, [True, False]))"
+  },
+  "sparse.sampled_addmm": {
+    "signature": "sparse.sampled_addmm(indices, values, dense_shape, mat1, mat2, beta=1.0, alpha=1.0, output_type=tf.float32)",
+    "description": "Performs the sampled matrix multiplication of two dense matrices.",
+    "returns": "A tuple representing the SparseTensor components of the result of the",
+    "parameters": {
+      "indices": "tf.Tensor containing coordinates for the rows and columns to be multiplied. Must have rank > 1.",
+      "values": "tf.Tensor containing the values to be scaled and added to the sampled dot product.",
+      "dense_shape": "tf.Tensor defining the dense shape of the output.",
+      "mat1": "tf.Tensor to be multiplied. Must have rank > 1.",
+      "mat2": "tf.Tensor to be multiplied. Must have rank > 1.",
+      "beta": "Number to be multiplied with values. Defaults to 1.0.",
+      "alpha": "Number to be multiplied with the sampled dot product of mat1 and mat2. Defaults to 1.0.",
+      "output_type": "The output datatype if needed. Defaults to float32."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.sampled_addmm) or 'sparse.sampled_addmm(indices, values, dense_shape, mat1, mat2, beta=1.0, alpha=1.0, output_type=tf.float32)\\nPerforms the sampled matrix multiplication of two dense matrices.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.segment_mean": {
+    "signature": "sparse.segment_mean(data, indices, segment_ids, num_segments=None, name=None, sparse_gradient=False)",
+    "description": "Computes the mean along sparse segments of a tensor.",
+    "returns": "A tensor of the shape as data, except for dimension 0 which",
+    "parameters": {
+      "data": "A Tensor with data that will be assembled in the output.",
+      "indices": "A 1-D Tensor with indices into data. Has same rank as segment_ids.",
+      "segment_ids": "A 1-D Tensor with indices into the output Tensor. Values should be sorted and can be repeated.",
+      "num_segments": "An optional int32 scalar. Indicates the size of the output Tensor.",
+      "name": "A name for the operation (optional).",
+      "sparse_gradient": "An optional bool."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.segment_mean) or 'sparse.segment_mean(data, indices, segment_ids, num_segments=None, name=None, sparse_gradient=False)\\nComputes the mean along sparse segments of a tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.segment_sqrt_n": {
+    "signature": "sparse.segment_sqrt_n(data, indices, segment_ids, num_segments=None, name=None, sparse_gradient=False)",
+    "description": "Computes the sum along sparse segments of a tensor divided by the sqrt(N).",
+    "returns": "A tensor of the shape as data, except for dimension 0 which",
+    "parameters": {
+      "data": "A Tensor with data that will be assembled in the output.",
+      "indices": "A 1-D Tensor with indices into data. Has same rank as segment_ids.",
+      "segment_ids": "A 1-D Tensor with indices into the output Tensor. Values should be sorted and can be repeated.",
+      "num_segments": "An optional int32 scalar. Indicates the size of the output Tensor.",
+      "name": "A name for the operation (optional).",
+      "sparse_gradient": "An optional bool."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.segment_sqrt_n) or 'sparse.segment_sqrt_n(data, indices, segment_ids, num_segments=None, name=None, sparse_gradient=False)\\nComputes the sum along sparse segments of a tensor divided by the sqrt(N).')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.segment_sum": {
+    "signature": "sparse.segment_sum(data, indices, segment_ids, num_segments=None, name=None, sparse_gradient=False)",
+    "description": "Computes the sum along sparse segments of a tensor.",
+    "returns": "A tensor of the shape as data, except for dimension 0 which",
+    "parameters": {
+      "data": "A Tensor with data that will be assembled in the output.",
+      "indices": "A 1-D Tensor with indices into data. Has same rank as segment_ids.",
+      "segment_ids": "A 1-D Tensor with indices into the output Tensor. Values should be sorted and can be repeated.",
+      "num_segments": "An optional int32 scalar. Indicates the size of the output Tensor.",
+      "name": "A name for the operation (optional).",
+      "sparse_gradient": "An optional bool."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.segment_sum) or 'sparse.segment_sum(data, indices, segment_ids, num_segments=None, name=None, sparse_gradient=False)\\nComputes the sum along sparse segments of a tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.slice": {
+    "signature": "sparse.slice(sp_input, start, size, name=None)",
+    "description": "Slice a SparseTensor based on the start and size.",
+    "returns": "A SparseTensor objects resulting from splicing.",
+    "parameters": {
+      "sp_input": "The SparseTensor to split.",
+      "start": "1-D. tensor represents the start of the slice.",
+      "size": "1-D. tensor represents the size of the slice.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.slice(x, [0, 0], [1, 2]))"
+  },
+  "sparse.softmax": {
+    "signature": "sparse.softmax(sp_input, name=None)",
+    "description": "Applies softmax to a batched N-D SparseTensor.",
+    "returns": "output: N-D SparseTensor representing the results.",
+    "parameters": {
+      "sp_input": "N-D SparseTensor, where N >= 2.",
+      "name": "optional name of the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.softmax) or 'sparse.softmax(sp_input, name=None)\\nApplies softmax to a batched N-D SparseTensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.sparse_dense_matmul": {
+    "signature": "sparse.sparse_dense_matmul(sp_a, b, adjoint_a=False, adjoint_b=False, name=None)",
+    "description": "Multiply SparseTensor (or dense Matrix) (of rank 2) \"A\" by dense matrix",
+    "returns": "A dense matrix (pseudo-code in dense np.matrix notation):",
+    "parameters": {
+      "sp_a": "SparseTensor (or dense Matrix) A, of rank 2.",
+      "b": "dense Matrix (or SparseTensor) B, with the same dtype as sp_a.",
+      "adjoint_a": "Use the adjoint of A in the matrix multiply. If A is complex, this is transpose(conj(A)). Otherwise it's transpose(A).",
+      "adjoint_b": "Use the adjoint of B in the matrix multiply. If B is complex, this is transpose(conj(B)). Otherwise it's transpose(B).",
+      "name": "A name prefix for the returned tensors (optional)"
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.sparse_dense_matmul(x, tf.ones((2, 1))))"
+  },
+  "sparse.split": {
+    "signature": "sparse.split(sp_input=None, num_split=None, axis=None, name=None)",
+    "description": "Split a SparseTensor into num_split tensors along axis.",
+    "returns": "num_split SparseTensor objects resulting from splitting value.",
+    "parameters": {
+      "sp_input": "The SparseTensor to split.",
+      "num_split": "A Python integer. The number of ways to split.",
+      "axis": "A 0-D int32 Tensor. The dimension along which to split. Must be in range [-rank, rank), where rank is the number of dimensions in the input SparseTensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.split(sp_input=x, num_split=2, axis=0))"
+  },
+  "sparse.to_dense": {
+    "signature": "sparse.to_dense(sp_input, default_value=None, validate_indices=True, name=None)",
+    "description": "Converts a SparseTensor into a dense tensor.",
+    "returns": "A dense tensor with shape sp_input.dense_shape and values specified by",
+    "parameters": {
+      "sp_input": "The input SparseTensor.",
+      "default_value": "Scalar value to set for indices not specified in sp_input. Defaults to zero.",
+      "validate_indices": "A boolean value. If True, indices are checked to make sure they are sorted in lexicographic order and that there are no repeats.",
+      "name": "A name prefix for the returned tensors (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.to_dense(x))"
+  },
+  "sparse.to_indicator": {
+    "signature": "sparse.to_indicator(sp_input, vocab_size, name=None)",
+    "description": "Converts a SparseTensor of ids into a dense bool indicator tensor.",
+    "returns": "A dense bool indicator tensor representing the indices with specified value.",
+    "parameters": {
+      "sp_input": "A SparseTensor with values property of type int32 or int64.",
+      "vocab_size": "A scalar int64 Tensor (or Python int) containing the new size of the last dimension, all(0 <= sp_input.values < vocab_size).",
+      "name": "A name prefix for the returned tensors (optional)"
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.sparse.to_indicator) or 'sparse.to_indicator(sp_input, vocab_size, name=None)\\nConverts a SparseTensor of ids into a dense bool indicator tensor.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "sparse.transpose": {
+    "signature": "sparse.transpose(sp_input, perm=None, name=None)",
+    "description": "Transposes a SparseTensor.",
+    "returns": "A transposed SparseTensor.",
+    "parameters": {
+      "sp_input": "The input SparseTensor.",
+      "perm": "A permutation vector of the dimensions of sp_input.",
+      "name": "A name prefix for the returned tensors (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.sparse.from_dense([[1., 0.], [0., 2.]])\nprint(tf.sparse.transpose(x))"
+  }
+}

@@ -1,0 +1,1304 @@
+{
+  "Queue": {
+    "signature": "Queue(maxsize=0)",
+    "description": "A queue, useful for coordinating producer and consumer coroutines.",
+    "returns": "Queue",
+    "parameters": {
+      "maxsize": "Maximum queued items. Zero or a negative number allows unlimited capacity."
+    },
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "asyncio.Queue",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "Queue.empty": {
+    "signature": "Queue.empty()",
+    "description": "Return True if the queue is empty, False otherwise.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.empty())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    await q.put(42)\n    print(q.empty())\n\nasyncio.run(main())"
+  },
+  "Queue.full": {
+    "signature": "Queue.full()",
+    "description": "Return True if there are maxsize items in the queue.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.full())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    await q.put(42)\n    print(q.full())\n\nasyncio.run(main())"
+  },
+  "Queue.get": {
+    "signature": "Queue.get()",
+    "description": "Remove and return an item from the queue.",
+    "returns": "Coroutine → Queued item",
+    "parameters": {},
+    "note": "Await this call to run it. Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "Queue.get_nowait": {
+    "signature": "Queue.get_nowait()",
+    "description": "Remove and return an item from the queue.",
+    "returns": "Queued item",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.get_nowait())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    await q.put(42)\n    print(q.get_nowait())\n\nasyncio.run(main())"
+  },
+  "Queue.join": {
+    "signature": "Queue.join()",
+    "description": "Block until all items in the queue have been gotten and processed.",
+    "returns": "Coroutine → None",
+    "parameters": {},
+    "note": "Await this call to run it. Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())"
+  },
+  "Queue.maxsize": {
+    "signature": "Queue.maxsize",
+    "description": "Number of items allowed in the queue.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    print(q.maxsize)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    print(q.maxsize)\n\nasyncio.run(main())"
+  },
+  "Queue.put": {
+    "signature": "Queue.put(item)",
+    "description": "Put an item into the queue.",
+    "returns": "Coroutine → None",
+    "parameters": {
+      "item": "Item to enqueue."
+    },
+    "note": "Await this call to run it. Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "Queue.put_nowait": {
+    "signature": "Queue.put_nowait(item)",
+    "description": "Put an item into the queue without blocking.",
+    "returns": "None",
+    "parameters": {
+      "item": "Item to enqueue."
+    },
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    q.put_nowait({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    q.put_nowait(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "Queue.qsize": {
+    "signature": "Queue.qsize()",
+    "description": "Number of items in the queue.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "int",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.qsize())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    await q.put(42)\n    print(q.qsize())\n\nasyncio.run(main())"
+  },
+  "Queue.shutdown": {
+    "signature": "Queue.shutdown(immediate=False)",
+    "description": "Shut-down the queue, making queue gets and puts raise QueueShutDown.",
+    "returns": "None",
+    "parameters": {
+      "immediate": "If true, discard queued items and unblock waiting tasks immediately."
+    },
+    "note": "Added in Python 3.13. Immediate shutdown can unblock join before work finishes.",
+    "playground": {
+      "template": "import asyncio\nif hasattr(asyncio.Queue, \"shutdown\"):\n    async def main():\n        q = asyncio.Queue(maxsize={{size}})\n        q.shutdown()\n        print(q.empty())\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nif hasattr(asyncio.Queue, \"shutdown\"):\n    async def main():\n        q = asyncio.Queue(maxsize=2)\n        q.shutdown()\n        print(q.empty())\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")"
+  },
+  "Queue.task_done": {
+    "signature": "Queue.task_done()",
+    "description": "Indicate that a formerly enqueued task is complete.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.Queue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())"
+  },
+  "PriorityQueue": {
+    "signature": "PriorityQueue(maxsize=0)",
+    "description": "A subclass of Queue; retrieves entries in priority order (lowest first).",
+    "returns": "PriorityQueue",
+    "parameters": {
+      "maxsize": "Maximum queued items. Zero or a negative number allows unlimited capacity."
+    },
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "asyncio.PriorityQueue",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.empty": {
+    "signature": "PriorityQueue.empty()",
+    "description": "Return True if the queue is empty, False otherwise.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.empty())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    await q.put(42)\n    print(q.empty())\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.full": {
+    "signature": "PriorityQueue.full()",
+    "description": "Return True if there are maxsize items in the queue.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.full())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    await q.put(42)\n    print(q.full())\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.get": {
+    "signature": "PriorityQueue.get()",
+    "description": "Remove and return an item from the queue.",
+    "returns": "Coroutine → Queued item",
+    "parameters": {},
+    "note": "Await this call to run it. Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.get_nowait": {
+    "signature": "PriorityQueue.get_nowait()",
+    "description": "Remove and return an item from the queue.",
+    "returns": "Queued item",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.get_nowait())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    await q.put(42)\n    print(q.get_nowait())\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.join": {
+    "signature": "PriorityQueue.join()",
+    "description": "Block until all items in the queue have been gotten and processed.",
+    "returns": "Coroutine → None",
+    "parameters": {},
+    "note": "Await this call to run it. Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.maxsize": {
+    "signature": "PriorityQueue.maxsize",
+    "description": "Number of items allowed in the queue.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    print(q.maxsize)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    print(q.maxsize)\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.put": {
+    "signature": "PriorityQueue.put(item)",
+    "description": "Put an item into the queue.",
+    "returns": "Coroutine → None",
+    "parameters": {
+      "item": "Item to enqueue."
+    },
+    "note": "Await this call to run it. Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.put_nowait": {
+    "signature": "PriorityQueue.put_nowait(item)",
+    "description": "Put an item into the queue without blocking.",
+    "returns": "None",
+    "parameters": {
+      "item": "Item to enqueue."
+    },
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    q.put_nowait({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    q.put_nowait(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.qsize": {
+    "signature": "PriorityQueue.qsize()",
+    "description": "Number of items in the queue.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "int",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.qsize())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    await q.put(42)\n    print(q.qsize())\n\nasyncio.run(main())"
+  },
+  "PriorityQueue.shutdown": {
+    "signature": "PriorityQueue.shutdown(immediate=False)",
+    "description": "Shut-down the queue, making queue gets and puts raise QueueShutDown.",
+    "returns": "None",
+    "parameters": {
+      "immediate": "If true, discard queued items and unblock waiting tasks immediately."
+    },
+    "note": "Added in Python 3.13. Immediate shutdown can unblock join before work finishes.",
+    "playground": {
+      "template": "import asyncio\nif hasattr(asyncio.PriorityQueue, \"shutdown\"):\n    async def main():\n        q = asyncio.PriorityQueue(maxsize={{size}})\n        q.shutdown()\n        print(q.empty())\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nif hasattr(asyncio.PriorityQueue, \"shutdown\"):\n    async def main():\n        q = asyncio.PriorityQueue(maxsize=2)\n        q.shutdown()\n        print(q.empty())\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")"
+  },
+  "PriorityQueue.task_done": {
+    "signature": "PriorityQueue.task_done()",
+    "description": "Indicate that a formerly enqueued task is complete.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.PriorityQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())"
+  },
+  "LifoQueue": {
+    "signature": "LifoQueue(maxsize=0)",
+    "description": "A subclass of Queue that retrieves most recently added entries first.",
+    "returns": "LifoQueue",
+    "parameters": {
+      "maxsize": "Maximum queued items. Zero or a negative number allows unlimited capacity."
+    },
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "asyncio.LifoQueue",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "LifoQueue.empty": {
+    "signature": "LifoQueue.empty()",
+    "description": "Return True if the queue is empty, False otherwise.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.empty())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    await q.put(42)\n    print(q.empty())\n\nasyncio.run(main())"
+  },
+  "LifoQueue.full": {
+    "signature": "LifoQueue.full()",
+    "description": "Return True if there are maxsize items in the queue.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.full())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    await q.put(42)\n    print(q.full())\n\nasyncio.run(main())"
+  },
+  "LifoQueue.get": {
+    "signature": "LifoQueue.get()",
+    "description": "Remove and return an item from the queue.",
+    "returns": "Coroutine → Queued item",
+    "parameters": {},
+    "note": "Await this call to run it. Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "LifoQueue.get_nowait": {
+    "signature": "LifoQueue.get_nowait()",
+    "description": "Remove and return an item from the queue.",
+    "returns": "Queued item",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.get_nowait())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    await q.put(42)\n    print(q.get_nowait())\n\nasyncio.run(main())"
+  },
+  "LifoQueue.join": {
+    "signature": "LifoQueue.join()",
+    "description": "Block until all items in the queue have been gotten and processed.",
+    "returns": "Coroutine → None",
+    "parameters": {},
+    "note": "Await this call to run it. Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())"
+  },
+  "LifoQueue.maxsize": {
+    "signature": "LifoQueue.maxsize",
+    "description": "Number of items allowed in the queue.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    print(q.maxsize)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    print(q.maxsize)\n\nasyncio.run(main())"
+  },
+  "LifoQueue.put": {
+    "signature": "LifoQueue.put(item)",
+    "description": "Put an item into the queue.",
+    "returns": "Coroutine → None",
+    "parameters": {
+      "item": "Item to enqueue."
+    },
+    "note": "Await this call to run it. Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "LifoQueue.put_nowait": {
+    "signature": "LifoQueue.put_nowait(item)",
+    "description": "Put an item into the queue without blocking.",
+    "returns": "None",
+    "parameters": {
+      "item": "Item to enqueue."
+    },
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    q.put_nowait({{value}})\n    print(await q.get())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    q.put_nowait(42)\n    print(await q.get())\n\nasyncio.run(main())"
+  },
+  "LifoQueue.qsize": {
+    "signature": "LifoQueue.qsize()",
+    "description": "Number of items in the queue.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "resultType": "int",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(q.qsize())\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    await q.put(42)\n    print(q.qsize())\n\nasyncio.run(main())"
+  },
+  "LifoQueue.shutdown": {
+    "signature": "LifoQueue.shutdown(immediate=False)",
+    "description": "Shut-down the queue, making queue gets and puts raise QueueShutDown.",
+    "returns": "None",
+    "parameters": {
+      "immediate": "If true, discard queued items and unblock waiting tasks immediately."
+    },
+    "note": "Added in Python 3.13. Immediate shutdown can unblock join before work finishes.",
+    "playground": {
+      "template": "import asyncio\nif hasattr(asyncio.LifoQueue, \"shutdown\"):\n    async def main():\n        q = asyncio.LifoQueue(maxsize={{size}})\n        q.shutdown()\n        print(q.empty())\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nif hasattr(asyncio.LifoQueue, \"shutdown\"):\n    async def main():\n        q = asyncio.LifoQueue(maxsize=2)\n        q.shutdown()\n        print(q.empty())\n\n    asyncio.run(main())\nelse:\n    print(\"API unavailable on this Python version\")"
+  },
+  "LifoQueue.task_done": {
+    "signature": "LifoQueue.task_done()",
+    "description": "Indicate that a formerly enqueued task is complete.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Each successful get needs a matching task_done when a producer waits on join.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize={{size}})\n    await q.put({{value}})\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Result",
+          "default": 42,
+          "options": [
+            1,
+            7,
+            42,
+            100
+          ]
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    q = asyncio.LifoQueue(maxsize=2)\n    await q.put(42)\n    print(await q.get())\n    q.task_done()\n    await q.join()\n\nasyncio.run(main())"
+  }
+}

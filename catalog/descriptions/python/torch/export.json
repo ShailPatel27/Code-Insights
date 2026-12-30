@@ -1,0 +1,95 @@
+{
+  "export.ExportedProgram": {
+    "signature": "export.ExportedProgram(root, graph, graph_signature, state_dict, range_constraints, module_call_graph, example_inputs=None, constants=None, *, verifiers=None)",
+    "description": "Package of a program from export. It contains an torch.fx.Graph that represents Tensor computation, a state_dict containing tensor values of all lifted parameters and buffers, and various metadata.",
+    "parameters": {
+      "root": "Root argument for ExportedProgram.",
+      "graph": "Graph argument for ExportedProgram.",
+      "graph_signature": "Graph signature argument for ExportedProgram.",
+      "state_dict": "State dict argument for ExportedProgram.",
+      "range_constraints": "Range constraints argument for ExportedProgram.",
+      "module_call_graph": "Module call graph argument for ExportedProgram.",
+      "example_inputs": "Example inputs argument for ExportedProgram.",
+      "constants": "Constants argument for ExportedProgram.",
+      "verifiers": "Verifiers argument for ExportedProgram."
+    },
+    "returns": "export.ExportedProgram",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "resultType": "torch.export.ExportedProgram",
+    "example": "import inspect\ntry:\n    import torch.export\n    print(inspect.getdoc(torch.export.ExportedProgram) or 'export.ExportedProgram(root, graph, graph_signature, state_dict, range_constraints, module_call_graph, example_inputs=None, constants=None, *, verifiers=None)\\nPackage of a program from export. It contains an torch.fx.Graph that represents Tensor computation, a state_dict containing tensor values of all lifted parameters and buffers, and various metadata.\\nhttps://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.ExportedProgram')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.ExportedProgram')",
+    "inspection": true
+  },
+  "export.draft_export": {
+    "signature": "export.draft_export(mod, args, kwargs=None, *, dynamic_shapes=None, preserve_module_call_signature=(), strict=False, prefer_deferred_runtime_asserts_over_guards=False)",
+    "description": "A version of torch.export.export which is designed to consistently produce an ExportedProgram, even if there are potential soundness issues, and to generate a report listing the issues found.",
+    "parameters": {
+      "mod": "Mod argument for draft_export.",
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword options.",
+      "dynamic_shapes": "Dynamic shapes argument for draft_export.",
+      "preserve_module_call_signature": "Preserve module call signature argument for draft_export.",
+      "strict": "Strict argument for draft_export.",
+      "prefer_deferred_runtime_asserts_over_guards": "Prefer deferred runtime asserts over guards argument for draft_export."
+    },
+    "returns": "export.exported_program.ExportedProgram",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.export\n    print(inspect.getdoc(torch.export.draft_export) or 'export.draft_export(mod, args, kwargs=None, *, dynamic_shapes=None, preserve_module_call_signature=(), strict=False, prefer_deferred_runtime_asserts_over_guards=False)\\nA version of torch.export.export which is designed to consistently produce an ExportedProgram, even if there are potential soundness issues, and to generate a report listing the issues found.\\nhttps://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.draft_export')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.draft_export')",
+    "inspection": true
+  },
+  "export.export": {
+    "signature": "export.export(mod, args, kwargs=None, *, dynamic_shapes=None, strict=False, preserve_module_call_signature=(), prefer_deferred_runtime_asserts_over_guards=False)",
+    "description": "export takes any nn.Module along with example inputs, and produces a traced graph representing only the Tensor computation of the function in an Ahead-of-Time (AOT) fashion, which can subsequently be executed with…",
+    "parameters": {
+      "mod": "We will trace the forward method of this module.",
+      "args": "Example positional inputs.",
+      "kwargs": "Optional example keyword inputs.",
+      "dynamic_shapes": "An optional argument where the type should either be: 1) a dict from argument names of f to their dynamic shape specifications.",
+      "strict": "When disabled (default), the export function will trace the program through Python runtime, which by itself will not validate some of the implicit assumptions baked into the graph.",
+      "preserve_module_call_signature": "A list of submodule paths for which the original calling conventions are preserved as metadata. The metadata will be used when calling torch.export.unflatten to preserve the original calling conventions of modules.",
+      "prefer_deferred_runtime_asserts_over_guards": "Prefer deferred runtime asserts over guards argument for export."
+    },
+    "returns": "export.exported_program.ExportedProgram",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.export\n    print(inspect.getdoc(torch.export.export) or 'export.export(mod, args, kwargs=None, *, dynamic_shapes=None, strict=False, preserve_module_call_signature=(), prefer_deferred_runtime_asserts_over_guards=False)\\nexport takes any nn.Module along with example inputs, and produces a traced graph representing only the Tensor computation of the function in an Ahead-of-Time (AOT) fashion, which can subsequently be executed with…\\nhttps://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.export')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.export')",
+    "inspection": true
+  },
+  "export.load": {
+    "signature": "export.load(f, *, extra_files=None, expected_opset_version=None)",
+    "description": "Loads an object saved with torch.save from a file.",
+    "parameters": {
+      "f": "A file-like object (has to implement write and flush) or a string containing a file name.",
+      "extra_files": "The extra filenames given in this map would be loaded and their content would be stored in the provided map.",
+      "expected_opset_version": "A map of opset names to expected opset versions"
+    },
+    "returns": "export.exported_program.ExportedProgram",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.export\n    print(inspect.getdoc(torch.export.load) or 'export.load(f, *, extra_files=None, expected_opset_version=None)\\nLoads an object saved with torch.save from a file.\\nhttps://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.load')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.load')",
+    "inspection": true
+  },
+  "export.register_dataclass": {
+    "signature": "export.register_dataclass(*, serialized_type_name=None)",
+    "description": "Registers a dataclass as a valid input/output type for torch.export.export.",
+    "parameters": {
+      "serialized_type_name": "Serialized type name argument for register_dataclass."
+    },
+    "returns": "None",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.export\n    print(inspect.getdoc(torch.export.register_dataclass) or 'export.register_dataclass(*, serialized_type_name=None)\\nRegisters a dataclass as a valid input/output type for torch.export.export.\\nhttps://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.register_dataclass')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.register_dataclass')",
+    "inspection": true
+  },
+  "export.save": {
+    "signature": "export.save(ep, f, *, extra_files=None, opset_version=None, pickle_protocol=2)",
+    "description": "Saves an object to a disk file.",
+    "parameters": {
+      "ep": "The exported program to save.",
+      "f": "F argument for save.",
+      "extra_files": "Extra files argument for save.",
+      "opset_version": "Opset version argument for save.",
+      "pickle_protocol": "Pickle protocol argument for save."
+    },
+    "returns": "None",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.export\n    print(inspect.getdoc(torch.export.save) or 'export.save(ep, f, *, extra_files=None, opset_version=None, pickle_protocol=2)\\nSaves an object to a disk file.\\nhttps://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.save')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/user_guide/torch_compiler/export/api_reference.html#torch.export.save')",
+    "inspection": true
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "signal.dct": {
+    "signature": "signal.dct(input, type=2, n=None, axis=-1, norm=None, name=None)",
+    "description": "Computes the 1D [Discrete Cosine Transform (DCT)][dct] of input.",
+    "returns": "A [..., samples] float32/float64 Tensor containing the DCT of",
+    "parameters": {
+      "input": "A [..., samples] float32/float64 Tensor containing the signals to take the DCT of.",
+      "type": "The DCT type to perform. Must be 1, 2, 3 or 4.",
+      "n": "The length of the transform.",
+      "axis": "For future expansion. The axis to compute the DCT along. Must be -1.",
+      "norm": "The normalization to apply. None for no normalization or 'ortho' for orthonormal normalization.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.dct(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.dct(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.fft": {
+    "signature": "signal.fft(input, name=None)",
+    "description": "Fast Fourier transform.",
+    "returns": "Annotated[Any, ~TV_FFT_Tcomplex]",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: complex64, complex128. A complex tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.fft(tf.cast(x, tf.complex64)))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.fft(tf.cast(x, tf.complex64)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.fft2d": {
+    "signature": "signal.fft2d(input, name=None)",
+    "description": "2D fast Fourier transform.",
+    "returns": "Annotated[Any, ~TV_FFT2D_Tcomplex]",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: complex64, complex128. A complex tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.fft2d(tf.cast(x, tf.complex64)))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.fft2d(tf.cast(x, tf.complex64)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.fft3d": {
+    "signature": "signal.fft3d(input, name=None)",
+    "description": "3D fast Fourier transform.",
+    "returns": "Annotated[Any, ~TV_FFT3D_Tcomplex]",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: complex64, complex128. A complex tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.fft3d) or 'signal.fft3d(input, name=None)\\n3D fast Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.fftnd": {
+    "signature": "signal.fftnd(input_tensor, fft_length=None, axes=None, norm=None, name=None)",
+    "description": "ND fast Fourier transform.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for fftnd.",
+      "fft_length": "A Tensor of type int32. An int32 tensor. The FFT length for each dimension.",
+      "axes": "A Tensor of type int32. An int32 tensor with a same shape as fft_length. Axes to perform the transform.",
+      "norm": "Norm argument for fftnd.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.fftnd) or 'signal.fftnd(input_tensor, fft_length=None, axes=None, norm=None, name=None)\\nND fast Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.fftshift": {
+    "signature": "signal.fftshift(x, axes=None, name=None)",
+    "description": "Shift the zero-frequency component to the center of the spectrum.",
+    "returns": "A Tensor, The shifted tensor.",
+    "parameters": {
+      "x": "Tensor, input tensor.",
+      "axes": "int or shape tuple, optional Axes over which to shift. Default is None, which shifts all axes.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.fftshift(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.fftshift(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.frame": {
+    "signature": "signal.frame(signal, frame_length, frame_step, pad_end=False, pad_value=0, axis=-1, name=None)",
+    "description": "Expands signal's axis dimension into frames of frame_length.",
+    "returns": "A Tensor of frames with shape [..., num_frames, frame_length, ...].",
+    "parameters": {
+      "signal": "A [..., samples, ...] Tensor. The rank and dimensions may be unknown. Rank must be at least 1.",
+      "frame_length": "The frame length in samples. An integer or scalar Tensor.",
+      "frame_step": "The frame hop size in samples. An integer or scalar Tensor.",
+      "pad_end": "Whether to pad the end of signal with pad_value.",
+      "pad_value": "An optional scalar Tensor to use where the input signal does not exist when pad_end is True.",
+      "axis": "A scalar integer Tensor indicating the axis to frame. Defaults to the last axis. Supports negative values for indexing from the end.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.frame) or \"signal.frame(signal, frame_length, frame_step, pad_end=False, pad_value=0, axis=-1, name=None)\\nExpands signal's axis dimension into frames of frame_length.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.hamming_window": {
+    "signature": "signal.hamming_window(window_length, periodic=True, dtype=tf.float32, name=None)",
+    "description": "Generate a [Hamming][hamming] window.",
+    "returns": "A Tensor of shape [window_length] of type dtype.",
+    "parameters": {
+      "window_length": "A scalar Tensor indicating the window length to generate.",
+      "periodic": "A bool Tensor indicating whether to generate a periodic or symmetric window.",
+      "dtype": "The data type to produce. Must be a floating point type.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nprint(tf.signal.hamming_window(8))"
+  },
+  "signal.hann_window": {
+    "signature": "signal.hann_window(window_length, periodic=True, dtype=tf.float32, name=None)",
+    "description": "Generate a [Hann window][hann].",
+    "returns": "A Tensor of shape [window_length] of type dtype.",
+    "parameters": {
+      "window_length": "A scalar Tensor indicating the window length to generate.",
+      "periodic": "A bool Tensor indicating whether to generate a periodic or symmetric window.",
+      "dtype": "The data type to produce. Must be a floating point type.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nprint(tf.signal.hann_window(8))"
+  },
+  "signal.idct": {
+    "signature": "signal.idct(input, type=2, n=None, axis=-1, norm=None, name=None)",
+    "description": "Computes the 1D [Inverse Discrete Cosine Transform (DCT)][idct] of input.",
+    "returns": "A [..., samples] float32/float64 Tensor containing the IDCT of",
+    "parameters": {
+      "input": "A [..., samples] float32/float64 Tensor containing the signals to take the IDCT of.",
+      "type": "The IDCT type to perform. Must be 1, 2, 3 or 4.",
+      "n": "The length of the transform.",
+      "axis": "For future expansion. The axis to compute the DCT along. Must be -1.",
+      "norm": "The normalization to apply. None for no normalization or 'ortho' for orthonormal normalization.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.idct(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.idct(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.ifft": {
+    "signature": "signal.ifft(input, name=None)",
+    "description": "Inverse fast Fourier transform.",
+    "returns": "Annotated[Any, ~TV_IFFT_Tcomplex]",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: complex64, complex128. A complex tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.ifft(tf.cast(x, tf.complex64)))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.ifft(tf.cast(x, tf.complex64)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.ifft2d": {
+    "signature": "signal.ifft2d(input, name=None)",
+    "description": "Inverse 2D fast Fourier transform.",
+    "returns": "Annotated[Any, ~TV_IFFT2D_Tcomplex]",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: complex64, complex128. A complex tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.ifft2d(tf.cast(x, tf.complex64)))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.ifft2d(tf.cast(x, tf.complex64)))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.ifft3d": {
+    "signature": "signal.ifft3d(input, name=None)",
+    "description": "Inverse 3D fast Fourier transform.",
+    "returns": "Annotated[Any, ~TV_IFFT3D_Tcomplex]",
+    "parameters": {
+      "input": "A Tensor. Must be one of the following types: complex64, complex128. A complex tensor.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.ifft3d) or 'signal.ifft3d(input, name=None)\\nInverse 3D fast Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.ifftnd": {
+    "signature": "signal.ifftnd(input_tensor, fft_length=None, axes=None, norm=None, name=None)",
+    "description": "ND inverse fast Fourier transform.",
+    "returns": "A Tensor. Has the same type as input.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for ifftnd.",
+      "fft_length": "A Tensor of type int32. An int32 tensor. The FFT length for each dimension.",
+      "axes": "A Tensor of type int32. An int32 tensor with a same shape as fft_length. Axes to perform the transform.",
+      "norm": "Norm argument for ifftnd.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.ifftnd) or 'signal.ifftnd(input_tensor, fft_length=None, axes=None, norm=None, name=None)\\nND inverse fast Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.ifftshift": {
+    "signature": "signal.ifftshift(x, axes=None, name=None)",
+    "description": "The inverse of fftshift.",
+    "returns": "A Tensor, The shifted tensor.",
+    "parameters": {
+      "x": "Tensor, input tensor.",
+      "axes": "int or shape tuple Axes over which to calculate. Defaults to None, which shifts all axes.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.ifftshift(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.ifftshift(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.inverse_mdct": {
+    "signature": "signal.inverse_mdct(mdcts, window_fn=..., norm=None, name=None)",
+    "description": "Computes the inverse modified DCT of mdcts.",
+    "returns": "A [..., samples] Tensor of float32/float64 signals representing",
+    "parameters": {
+      "mdcts": "A float32/float64 [..., frames, frame_length // 2] Tensor of MDCT bins representing a batch of frame_length // 2-point MDCTs.",
+      "window_fn": "A callable that takes a frame_length and a dtype keyword argument and returns a [frame_length] Tensor of samples in the provided datatype.",
+      "norm": "If \"ortho\", orthonormal inverse DCT4 is performed, if it is None, a regular dct4 followed by scaling of 1/frame_length is performed.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.inverse_mdct) or 'signal.inverse_mdct(mdcts, window_fn=..., norm=None, name=None)\\nComputes the inverse modified DCT of mdcts.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.inverse_stft": {
+    "signature": "signal.inverse_stft(stfts, frame_length, frame_step, fft_length=None, window_fn=..., name=None)",
+    "description": "Computes the inverse [Short-time Fourier Transform][stft] of stfts.",
+    "returns": "A [..., samples] Tensor of float32/float64 signals representing",
+    "parameters": {
+      "stfts": "A complex64/complex128 [..., frames, fft_unique_bins] Tensor of STFT bins representing a batch of fft_length-point STFTs where fft_unique_bins is fft_length // 2 + 1",
+      "frame_length": "An integer scalar Tensor. The window length in samples.",
+      "frame_step": "An integer scalar Tensor. The number of samples to step.",
+      "fft_length": "An integer scalar Tensor. The size of the FFT that produced stfts. If not provided, uses the smallest power of 2 enclosing frame_length.",
+      "window_fn": "A callable that takes a window length and a dtype keyword argument and returns a [window_length] Tensor of samples in the provided datatype. If set to None, no windowing is used.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.inverse_stft) or 'signal.inverse_stft(stfts, frame_length, frame_step, fft_length=None, window_fn=..., name=None)\\nComputes the inverse [Short-time Fourier Transform][stft] of stfts.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.inverse_stft_window_fn": {
+    "signature": "signal.inverse_stft_window_fn(frame_step, forward_window_fn=..., name=None)",
+    "description": "Generates a window function that can be used in inverse_stft.",
+    "returns": "A callable that takes a window length and a dtype keyword argument and",
+    "parameters": {
+      "frame_step": "An integer scalar Tensor. The number of samples to step.",
+      "forward_window_fn": "window_fn used in the forward transform, stft.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.inverse_stft_window_fn) or 'signal.inverse_stft_window_fn(frame_step, forward_window_fn=..., name=None)\\nGenerates a window function that can be used in inverse_stft.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.irfft": {
+    "signature": "signal.irfft(input_tensor, fft_length=None, name=None)",
+    "description": "Inverse real-valued fast Fourier transform.",
+    "returns": "A Tensor of type Treal.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for irfft.",
+      "fft_length": "A Tensor of type int32. An int32 tensor of shape [1]. The FFT length.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.irfft) or 'signal.irfft(input_tensor, fft_length=None, name=None)\\nInverse real-valued fast Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.irfft2d": {
+    "signature": "signal.irfft2d(input_tensor, fft_length=None, name=None)",
+    "description": "Inverse 2D real-valued fast Fourier transform.",
+    "returns": "A Tensor of type Treal.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for irfft2d.",
+      "fft_length": "A Tensor of type int32. An int32 tensor of shape [2]. The FFT length for each dimension.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.irfft2d) or 'signal.irfft2d(input_tensor, fft_length=None, name=None)\\nInverse 2D real-valued fast Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.irfft3d": {
+    "signature": "signal.irfft3d(input_tensor, fft_length=None, name=None)",
+    "description": "Inverse 3D real-valued fast Fourier transform.",
+    "returns": "A Tensor of type Treal.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for irfft3d.",
+      "fft_length": "A Tensor of type int32. An int32 tensor of shape [3]. The FFT length for each dimension.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.irfft3d) or 'signal.irfft3d(input_tensor, fft_length=None, name=None)\\nInverse 3D real-valued fast Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.irfftnd": {
+    "signature": "signal.irfftnd(input_tensor, fft_length=None, axes=None, norm=None, name=None)",
+    "description": "ND inverse real fast Fourier transform.",
+    "returns": "A Tensor of type Treal.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for irfftnd.",
+      "fft_length": "A Tensor of type int32. An int32 tensor. The FFT length for each dimension.",
+      "axes": "A Tensor of type int32. An int32 tensor with a same shape as fft_length. Axes to perform the transform.",
+      "norm": "Norm argument for irfftnd.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.irfftnd) or 'signal.irfftnd(input_tensor, fft_length=None, axes=None, norm=None, name=None)\\nND inverse real fast Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.kaiser_bessel_derived_window": {
+    "signature": "signal.kaiser_bessel_derived_window(window_length, beta=12.0, dtype=tf.float32, name=None)",
+    "description": "Generate a [Kaiser Bessel derived window][kbd].",
+    "returns": "A Tensor of shape [window_length] of type dtype.",
+    "parameters": {
+      "window_length": "A scalar Tensor indicating the window length to generate.",
+      "beta": "Beta parameter for Kaiser window.",
+      "dtype": "The data type to produce. Must be a floating point type.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nprint(tf.signal.kaiser_bessel_derived_window(8))"
+  },
+  "signal.kaiser_window": {
+    "signature": "signal.kaiser_window(window_length, beta=12.0, dtype=tf.float32, name=None)",
+    "description": "Generate a [Kaiser window][kaiser].",
+    "returns": "A Tensor of shape [window_length] of type dtype.",
+    "parameters": {
+      "window_length": "A scalar Tensor indicating the window length to generate.",
+      "beta": "Beta parameter for Kaiser window, see reference below.",
+      "dtype": "The data type to produce. Must be a floating point type.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nprint(tf.signal.kaiser_window(8))"
+  },
+  "signal.linear_to_mel_weight_matrix": {
+    "signature": "signal.linear_to_mel_weight_matrix(num_mel_bins=20, num_spectrogram_bins=129, sample_rate=8000, lower_edge_hertz=125.0, upper_edge_hertz=3800.0, dtype=tf.float32, name=None)",
+    "description": "Returns a matrix to warp linear scale spectrograms to the [mel scale][mel].",
+    "returns": "A Tensor of shape [num_spectrogram_bins, num_mel_bins].",
+    "parameters": {
+      "num_mel_bins": "Python int. How many bands in the resulting mel spectrum.",
+      "num_spectrogram_bins": "An integer Tensor. How many bins there are in the source spectrogram data, which is understood to be fft_size // 2 + 1, i.e. the spectrogram only contains the nonredundant FFT bins.",
+      "sample_rate": "An integer or float Tensor.",
+      "lower_edge_hertz": "Python float. Lower bound on the frequencies to be included in the mel spectrum. This corresponds to the lower edge of the lowest triangular band.",
+      "upper_edge_hertz": "Python float. The desired top edge of the highest frequency band.",
+      "dtype": "The DType of the result matrix. Must be a floating point type.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.linear_to_mel_weight_matrix) or 'signal.linear_to_mel_weight_matrix(num_mel_bins=20, num_spectrogram_bins=129, sample_rate=8000, lower_edge_hertz=125.0, upper_edge_hertz=3800.0, dtype=tf.float32, name=None)\\nReturns a matrix to warp linear scale spectrograms to the [mel scale][mel].')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.mdct": {
+    "signature": "signal.mdct(signals, frame_length, window_fn=..., pad_end=False, norm=None, name=None)",
+    "description": "Computes the [Modified Discrete Cosine Transform][mdct] of signals.",
+    "returns": "A [..., frames, frame_length // 2] Tensor of float32/float64",
+    "parameters": {
+      "signals": "A [..., samples] float32/float64 Tensor of real-valued signals.",
+      "frame_length": "An integer scalar Tensor. The window length in samples which must be divisible by 4.",
+      "window_fn": "A callable that takes a frame_length and a dtype keyword argument and returns a [frame_length] Tensor of samples in the provided datatype.",
+      "pad_end": "Whether to pad the end of signals with zeros when the provided frame length and step produces a frame that lies partially past its end.",
+      "norm": "If it is None, unnormalized dct4 is used, if it is \"ortho\" orthonormal dct4 is used.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.mdct) or 'signal.mdct(signals, frame_length, window_fn=..., pad_end=False, norm=None, name=None)\\nComputes the [Modified Discrete Cosine Transform][mdct] of signals.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.mfccs_from_log_mel_spectrograms": {
+    "signature": "signal.mfccs_from_log_mel_spectrograms(log_mel_spectrograms, name=None)",
+    "description": "Computes [MFCCs][mfcc] of log_mel_spectrograms.",
+    "returns": "A [..., num_mel_bins] float32/float64 Tensor of the MFCCs of",
+    "parameters": {
+      "log_mel_spectrograms": "A [..., num_mel_bins] float32/float64 Tensor of log-magnitude mel-scale spectrograms.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.mfccs_from_log_mel_spectrograms) or 'signal.mfccs_from_log_mel_spectrograms(log_mel_spectrograms, name=None)\\nComputes [MFCCs][mfcc] of log_mel_spectrograms.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.overlap_and_add": {
+    "signature": "signal.overlap_and_add(signal, frame_step, name=None)",
+    "description": "Reconstructs a signal from a framed representation.",
+    "returns": "A Tensor with shape [..., output_size] containing the overlap-added",
+    "parameters": {
+      "signal": "A [..., frames, frame_length] Tensor. All dimensions may be unknown, and rank must be at least 2.",
+      "frame_step": "An integer or scalar Tensor denoting overlap offsets. Must be less than or equal to frame_length.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.overlap_and_add) or 'signal.overlap_and_add(signal, frame_step, name=None)\\nReconstructs a signal from a framed representation.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.rfft": {
+    "signature": "signal.rfft(input_tensor, fft_length=None, name=None)",
+    "description": "Real-valued fast Fourier transform.",
+    "returns": "A Tensor of type Tcomplex.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for rfft.",
+      "fft_length": "A Tensor of type int32. An int32 tensor of shape [1]. The FFT length.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.rfft(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.rfft(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.rfft2d": {
+    "signature": "signal.rfft2d(input_tensor, fft_length=None, name=None)",
+    "description": "2D real-valued fast Fourier transform.",
+    "returns": "A Tensor of type Tcomplex.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for rfft2d.",
+      "fft_length": "A Tensor of type int32. An int32 tensor of shape [2]. The FFT length for each dimension.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nx = tf.constant([[4.0, 1.0], [1.0, 3.0]])\nprint(tf.signal.rfft2d(x))",
+    "playground": {
+      "template": "import tensorflow as tf\nx = tf.constant({{data}}, dtype=tf.float32)\nprint(tf.signal.rfft2d(x))",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "Input values",
+          "type": "array",
+          "default": [
+            [
+              4.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "signal.rfft3d": {
+    "signature": "signal.rfft3d(input_tensor, fft_length=None, name=None)",
+    "description": "3D real-valued fast Fourier transform.",
+    "returns": "A Tensor of type Tcomplex.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for rfft3d.",
+      "fft_length": "A Tensor of type int32. An int32 tensor of shape [3]. The FFT length for each dimension.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.rfft3d) or 'signal.rfft3d(input_tensor, fft_length=None, name=None)\\n3D real-valued fast Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.rfftnd": {
+    "signature": "signal.rfftnd(input_tensor, fft_length=None, axes=None, norm=None, name=None)",
+    "description": "ND fast real Fourier transform.",
+    "returns": "A Tensor of type Tcomplex.",
+    "parameters": {
+      "input_tensor": "Input tensor argument for rfftnd.",
+      "fft_length": "A Tensor of type int32. An int32 tensor. The FFT length for each dimension.",
+      "axes": "A Tensor of type int32. An int32 tensor with a same shape as fft_length. Axes to perform the transform.",
+      "norm": "Norm argument for rfftnd.",
+      "name": "A name for the operation (optional)."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.rfftnd) or 'signal.rfftnd(input_tensor, fft_length=None, axes=None, norm=None, name=None)\\nND fast real Fourier transform.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.stft": {
+    "signature": "signal.stft(signals, frame_length, frame_step, fft_length=None, window_fn=..., pad_end=False, name=None)",
+    "description": "Computes the [Short-time Fourier Transform][stft] of signals.",
+    "returns": "A [..., frames, fft_unique_bins] Tensor of complex64/complex128",
+    "parameters": {
+      "signals": "A [..., samples] float32/float64 Tensor of real-valued signals.",
+      "frame_length": "An integer scalar Tensor. The window length in samples.",
+      "frame_step": "An integer scalar Tensor. The number of samples to step.",
+      "fft_length": "An integer scalar Tensor. The size of the FFT to apply. If not provided, uses the smallest power of 2 enclosing frame_length.",
+      "window_fn": "A callable that takes a window length and a dtype keyword argument and returns a [window_length] Tensor of samples in the provided datatype. If set to None, no windowing is used.",
+      "pad_end": "Whether to pad the end of signals with zeros when the provided frame length and step produces a frame that lies partially past its end.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.signal.stft) or 'signal.stft(signals, frame_length, frame_step, fft_length=None, window_fn=..., pad_end=False, name=None)\\nComputes the [Short-time Fourier Transform][stft] of signals.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "signal.vorbis_window": {
+    "signature": "signal.vorbis_window(window_length, dtype=tf.float32, name=None)",
+    "description": "Generate a [Vorbis power complementary window][vorbis].",
+    "returns": "A Tensor of shape [window_length] of type dtype.",
+    "parameters": {
+      "window_length": "A scalar Tensor indicating the window length to generate.",
+      "dtype": "The data type to produce. Must be a floating point type.",
+      "name": "An optional name for the operation."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "resultType": "tensorflow.Tensor",
+    "example": "import tensorflow as tf\nprint(tf.signal.vorbis_window(8))"
+  }
+}

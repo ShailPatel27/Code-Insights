@@ -1,0 +1,3641 @@
+{
+  "cross_decomposition.CCA": {
+    "signature": "cross_decomposition.CCA(n_components=2, *, scale=True, max_iter=500, tol=1e-06, copy=True)",
+    "description": "Canonical Correlation Analysis, also known as \"Mode B\" PLS.",
+    "returns": "CCA instance",
+    "parameters": {
+      "n_components": "Number of components to keep. Should be in [1, min(n_samples, n_features, n_targets)].",
+      "scale": "Whether to scale X and y.",
+      "max_iter": "The maximum number of iterations of the power method.",
+      "tol": "The tolerance used as convergence criteria in the power method: the algorithm stops whenever the squared norm of u_i - u_{i-1} is less than tol, where u corresponds to the left singular vector.",
+      "copy": "Whether to copy X and y in fit before applying centering, and potentially scaling. If False, these operations will be done inplace, modifying both arrays."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.CCA",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nprint(model)"
+  },
+  "cross_decomposition.CCA.coef_": {
+    "signature": "cross_decomposition.CCA.coef_",
+    "description": "The coefficients of the linear model such that y is approximated as y = X @ coef_.T + intercept_.",
+    "returns": "ndarray of shape (n_targets, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.coef_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.coef_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.feature_names_in_": {
+    "signature": "cross_decomposition.CCA.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.cross_decomposition import CCA\nimport inspect\n\ndef read_after_fit(model: CCA):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(CCA).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "cross_decomposition.CCA.fit": {
+    "signature": "cross_decomposition.CCA.fit(X, y)",
+    "description": "Fit model to data.",
+    "returns": "CCA instance",
+    "parameters": {
+      "X": "Training vectors, where n_samples is the number of samples and n_features is the number of predictors.",
+      "y": "Target vectors, where n_samples is the number of samples and n_targets is the number of response variables."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.CCA",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.fit_transform": {
+    "signature": "cross_decomposition.CCA.fit_transform(X, y=None)",
+    "description": "Learn and apply the dimension reduction on the train data.",
+    "returns": "CCA instance",
+    "parameters": {
+      "X": "Training vectors, where n_samples is the number of samples and n_features is the number of predictors.",
+      "y": "Target vectors, where n_samples is the number of samples and n_targets is the number of response variables."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.CCA",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit_transform(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nprint(model.fit_transform(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.get_feature_names_out": {
+    "signature": "cross_decomposition.CCA.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Only used to validate feature names with the names seen in fit."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.get_metadata_routing": {
+    "signature": "cross_decomposition.CCA.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nprint(model.get_metadata_routing())"
+  },
+  "cross_decomposition.CCA.get_params": {
+    "signature": "cross_decomposition.CCA.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nprint(model.get_params(deep=False))"
+  },
+  "cross_decomposition.CCA.intercept_": {
+    "signature": "cross_decomposition.CCA.intercept_",
+    "description": "The intercepts of the linear model such that y is approximated as y = X @ coef_.T + intercept_.",
+    "returns": "ndarray of shape (n_targets,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.intercept_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.intercept_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.inverse_transform": {
+    "signature": "cross_decomposition.CCA.inverse_transform(X, y=None)",
+    "description": "Transform data back to its original space.",
+    "returns": "X_original : ndarray of shape (n_samples, n_features) y_original : ndarray of shape (n_samples, n_targets)",
+    "parameters": {
+      "X": "New data, where n_samples is the number of samples and n_components is the number of pls components.",
+      "y": "New target, where n_samples is the number of samples and n_components is the number of pls components."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.inverse_transform(model.transform(X)))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.inverse_transform(model.transform(X)))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.n_features_in_": {
+    "signature": "cross_decomposition.CCA.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.n_iter_": {
+    "signature": "cross_decomposition.CCA.n_iter_",
+    "description": "Number of iterations of the power method, for each component.",
+    "returns": "list of shape (n_components,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.n_iter_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.n_iter_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.predict": {
+    "signature": "cross_decomposition.CCA.predict(X, copy=True)",
+    "description": "Predict targets of given samples.",
+    "returns": "y_pred : ndarray of shape (n_samples,) or (n_samples, n_targets)",
+    "parameters": {
+      "X": "Samples.",
+      "copy": "Whether to copy X or perform in-place normalization."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.score": {
+    "signature": "cross_decomposition.CCA.score(X, y, sample_weight=None)",
+    "description": "Return coefficient of determination <r2_score> on test data.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True values for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.set_output": {
+    "signature": "cross_decomposition.CCA.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "CCA instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.cross_decomposition.CCA",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nprint(model.set_output(transform=\"default\"))"
+  },
+  "cross_decomposition.CCA.set_params": {
+    "signature": "cross_decomposition.CCA.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "CCA instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.cross_decomposition.CCA",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nprint(model.set_params())"
+  },
+  "cross_decomposition.CCA.set_predict_request": {
+    "signature": "cross_decomposition.CCA.set_predict_request(*, copy='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the predict method.",
+    "returns": "CCA instance",
+    "parameters": {
+      "copy": "Metadata routing for copy parameter in predict."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.cross_decomposition.CCA",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_predict_request(copy=True)\n    print(model.get_metadata_routing())"
+  },
+  "cross_decomposition.CCA.set_score_request": {
+    "signature": "cross_decomposition.CCA.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "CCA instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.cross_decomposition.CCA",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "cross_decomposition.CCA.set_transform_request": {
+    "signature": "cross_decomposition.CCA.set_transform_request(*, copy='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the transform method.",
+    "returns": "CCA instance",
+    "parameters": {
+      "copy": "Metadata routing for copy parameter in transform."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.cross_decomposition.CCA",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_transform_request(copy=True)\n    print(model.get_metadata_routing())"
+  },
+  "cross_decomposition.CCA.transform": {
+    "signature": "cross_decomposition.CCA.transform(X, y=None, copy=True)",
+    "description": "Apply the dimension reduction.",
+    "returns": "x_scores, y_scores : array-like or tuple of array-like",
+    "parameters": {
+      "X": "Samples to transform.",
+      "y": "Target vectors.",
+      "copy": "Whether to copy X and y, or perform in-place normalization."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.x_loadings_": {
+    "signature": "cross_decomposition.CCA.x_loadings_",
+    "description": "The loadings of X.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_loadings_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_loadings_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.x_rotations_": {
+    "signature": "cross_decomposition.CCA.x_rotations_",
+    "description": "The projection matrix used to transform X.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_rotations_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_rotations_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.x_weights_": {
+    "signature": "cross_decomposition.CCA.x_weights_",
+    "description": "The left singular vectors of the cross-covariance matrices of each iteration.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_weights_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_weights_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.y_loadings_": {
+    "signature": "cross_decomposition.CCA.y_loadings_",
+    "description": "The loadings of y.",
+    "returns": "ndarray of shape (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_loadings_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_loadings_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.y_rotations_": {
+    "signature": "cross_decomposition.CCA.y_rotations_",
+    "description": "The projection matrix used to transform y.",
+    "returns": "ndarray of shape (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_rotations_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_rotations_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.CCA.y_weights_": {
+    "signature": "cross_decomposition.CCA.y_weights_",
+    "description": "The right singular vectors of the cross-covariance matrices of each iteration.",
+    "returns": "ndarray of shape (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_weights_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import CCA\nmodel = CCA(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_weights_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical": {
+    "signature": "cross_decomposition.PLSCanonical(n_components=2, *, scale=True, algorithm='nipals', max_iter=500, tol=1e-06, copy=True)",
+    "description": "Partial Least Squares transformer and regressor.",
+    "returns": "PLSCanonical instance",
+    "parameters": {
+      "n_components": "Number of components to keep. Should be in [1, min(n_samples, n_features, n_targets)].",
+      "scale": "Whether to scale X and y.",
+      "algorithm": "The algorithm used to estimate the first singular vectors of the cross-covariance matrix. 'nipals' uses the power method while 'svd' will compute the whole SVD.",
+      "max_iter": "The maximum number of iterations of the power method when algorithm='nipals'. Ignored otherwise.",
+      "tol": "The tolerance used as convergence criteria in the power method: the algorithm stops whenever the squared norm of u_i - u_{i-1} is less than tol, where u corresponds to the left singular vector.",
+      "copy": "Whether to copy X and y in fit before applying centering, and potentially scaling. If False, these operations will be done inplace, modifying both arrays."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.PLSCanonical",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nprint(model)"
+  },
+  "cross_decomposition.PLSCanonical.coef_": {
+    "signature": "cross_decomposition.PLSCanonical.coef_",
+    "description": "The coefficients of the linear model such that y is approximated as y = X @ coef_.T + intercept_.",
+    "returns": "ndarray of shape (n_targets, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.coef_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.coef_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.feature_names_in_": {
+    "signature": "cross_decomposition.PLSCanonical.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nimport inspect\n\ndef read_after_fit(model: PLSCanonical):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(PLSCanonical).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "cross_decomposition.PLSCanonical.fit": {
+    "signature": "cross_decomposition.PLSCanonical.fit(X, y)",
+    "description": "Fit model to data.",
+    "returns": "PLSCanonical instance",
+    "parameters": {
+      "X": "Training vectors, where n_samples is the number of samples and n_features is the number of predictors.",
+      "y": "Target vectors, where n_samples is the number of samples and n_targets is the number of response variables."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.PLSCanonical",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.fit_transform": {
+    "signature": "cross_decomposition.PLSCanonical.fit_transform(X, y=None)",
+    "description": "Learn and apply the dimension reduction on the train data.",
+    "returns": "PLSCanonical instance",
+    "parameters": {
+      "X": "Training vectors, where n_samples is the number of samples and n_features is the number of predictors.",
+      "y": "Target vectors, where n_samples is the number of samples and n_targets is the number of response variables."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.PLSCanonical",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit_transform(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nprint(model.fit_transform(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.get_feature_names_out": {
+    "signature": "cross_decomposition.PLSCanonical.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Only used to validate feature names with the names seen in fit."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.get_metadata_routing": {
+    "signature": "cross_decomposition.PLSCanonical.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nprint(model.get_metadata_routing())"
+  },
+  "cross_decomposition.PLSCanonical.get_params": {
+    "signature": "cross_decomposition.PLSCanonical.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nprint(model.get_params(deep=False))"
+  },
+  "cross_decomposition.PLSCanonical.intercept_": {
+    "signature": "cross_decomposition.PLSCanonical.intercept_",
+    "description": "The intercepts of the linear model such that y is approximated as y = X @ coef_.T + intercept_.",
+    "returns": "ndarray of shape (n_targets,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.intercept_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.intercept_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.inverse_transform": {
+    "signature": "cross_decomposition.PLSCanonical.inverse_transform(X, y=None)",
+    "description": "Transform data back to its original space.",
+    "returns": "X_original : ndarray of shape (n_samples, n_features) y_original : ndarray of shape (n_samples, n_targets)",
+    "parameters": {
+      "X": "New data, where n_samples is the number of samples and n_components is the number of pls components.",
+      "y": "New target, where n_samples is the number of samples and n_components is the number of pls components."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.inverse_transform(model.transform(X)))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.inverse_transform(model.transform(X)))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.n_features_in_": {
+    "signature": "cross_decomposition.PLSCanonical.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.n_iter_": {
+    "signature": "cross_decomposition.PLSCanonical.n_iter_",
+    "description": "Number of iterations of the power method, for each component. Empty if algorithm='svd'.",
+    "returns": "list of shape (n_components,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.n_iter_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.n_iter_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.predict": {
+    "signature": "cross_decomposition.PLSCanonical.predict(X, copy=True)",
+    "description": "Predict targets of given samples.",
+    "returns": "y_pred : ndarray of shape (n_samples,) or (n_samples, n_targets)",
+    "parameters": {
+      "X": "Samples.",
+      "copy": "Whether to copy X or perform in-place normalization."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.score": {
+    "signature": "cross_decomposition.PLSCanonical.score(X, y, sample_weight=None)",
+    "description": "Return coefficient of determination <r2_score> on test data.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True values for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.set_output": {
+    "signature": "cross_decomposition.PLSCanonical.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "PLSCanonical instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.cross_decomposition.PLSCanonical",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nprint(model.set_output(transform=\"default\"))"
+  },
+  "cross_decomposition.PLSCanonical.set_params": {
+    "signature": "cross_decomposition.PLSCanonical.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "PLSCanonical instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.cross_decomposition.PLSCanonical",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nprint(model.set_params())"
+  },
+  "cross_decomposition.PLSCanonical.set_predict_request": {
+    "signature": "cross_decomposition.PLSCanonical.set_predict_request(*, copy='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the predict method.",
+    "returns": "PLSCanonical instance",
+    "parameters": {
+      "copy": "Metadata routing for copy parameter in predict."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.cross_decomposition.PLSCanonical",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_predict_request(copy=True)\n    print(model.get_metadata_routing())"
+  },
+  "cross_decomposition.PLSCanonical.set_score_request": {
+    "signature": "cross_decomposition.PLSCanonical.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "PLSCanonical instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.cross_decomposition.PLSCanonical",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "cross_decomposition.PLSCanonical.set_transform_request": {
+    "signature": "cross_decomposition.PLSCanonical.set_transform_request(*, copy='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the transform method.",
+    "returns": "PLSCanonical instance",
+    "parameters": {
+      "copy": "Metadata routing for copy parameter in transform."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.cross_decomposition.PLSCanonical",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_transform_request(copy=True)\n    print(model.get_metadata_routing())"
+  },
+  "cross_decomposition.PLSCanonical.transform": {
+    "signature": "cross_decomposition.PLSCanonical.transform(X, y=None, copy=True)",
+    "description": "Apply the dimension reduction.",
+    "returns": "x_scores, y_scores : array-like or tuple of array-like",
+    "parameters": {
+      "X": "Samples to transform.",
+      "y": "Target vectors.",
+      "copy": "Whether to copy X and y, or perform in-place normalization."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.x_loadings_": {
+    "signature": "cross_decomposition.PLSCanonical.x_loadings_",
+    "description": "The loadings of X.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_loadings_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_loadings_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.x_rotations_": {
+    "signature": "cross_decomposition.PLSCanonical.x_rotations_",
+    "description": "The projection matrix used to transform X.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_rotations_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_rotations_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.x_weights_": {
+    "signature": "cross_decomposition.PLSCanonical.x_weights_",
+    "description": "The left singular vectors of the cross-covariance matrices of each iteration.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_weights_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_weights_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.y_loadings_": {
+    "signature": "cross_decomposition.PLSCanonical.y_loadings_",
+    "description": "The loadings of y.",
+    "returns": "ndarray of shape (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_loadings_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_loadings_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.y_rotations_": {
+    "signature": "cross_decomposition.PLSCanonical.y_rotations_",
+    "description": "The projection matrix used to transform y.",
+    "returns": "ndarray of shape (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_rotations_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_rotations_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSCanonical.y_weights_": {
+    "signature": "cross_decomposition.PLSCanonical.y_weights_",
+    "description": "The right singular vectors of the cross-covariance matrices of each iteration.",
+    "returns": "ndarray of shape (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_weights_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSCanonical\nmodel = PLSCanonical(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_weights_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression": {
+    "signature": "cross_decomposition.PLSRegression(n_components=2, *, scale=True, max_iter=500, tol=1e-06, copy=True)",
+    "description": "PLS regression.",
+    "returns": "PLSRegression instance",
+    "parameters": {
+      "n_components": "Number of components to keep. Should be in [1, n_features].",
+      "scale": "Whether to scale X and y.",
+      "max_iter": "The maximum number of iterations of the power method when algorithm='nipals'. Ignored otherwise.",
+      "tol": "The tolerance used as convergence criteria in the power method: the algorithm stops whenever the squared norm of u_i - u_{i-1} is less than tol, where u corresponds to the left singular vector.",
+      "copy": "Whether to copy X and y in fit before applying centering, and potentially scaling. If False, these operations will be done inplace, modifying both arrays."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.PLSRegression",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nprint(model)"
+  },
+  "cross_decomposition.PLSRegression.coef_": {
+    "signature": "cross_decomposition.PLSRegression.coef_",
+    "description": "The coefficients of the linear model such that y is approximated as y = X @ coef_.T + intercept_.",
+    "returns": "ndarray of shape (n_target, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.coef_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.coef_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.feature_names_in_": {
+    "signature": "cross_decomposition.PLSRegression.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.cross_decomposition import PLSRegression\nimport inspect\n\ndef read_after_fit(model: PLSRegression):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(PLSRegression).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "cross_decomposition.PLSRegression.fit": {
+    "signature": "cross_decomposition.PLSRegression.fit(X, y)",
+    "description": "Fit model to data.",
+    "returns": "PLSRegression instance",
+    "parameters": {
+      "X": "Training vectors, where n_samples is the number of samples and n_features is the number of predictors.",
+      "y": "Target vectors, where n_samples is the number of samples and n_targets is the number of response variables."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.PLSRegression",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.fit_transform": {
+    "signature": "cross_decomposition.PLSRegression.fit_transform(X, y=None)",
+    "description": "Learn and apply the dimension reduction on the train data.",
+    "returns": "PLSRegression instance",
+    "parameters": {
+      "X": "Training vectors, where n_samples is the number of samples and n_features is the number of predictors.",
+      "y": "Target vectors, where n_samples is the number of samples and n_targets is the number of response variables."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.PLSRegression",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit_transform(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nprint(model.fit_transform(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.get_feature_names_out": {
+    "signature": "cross_decomposition.PLSRegression.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Only used to validate feature names with the names seen in fit."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.get_metadata_routing": {
+    "signature": "cross_decomposition.PLSRegression.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nprint(model.get_metadata_routing())"
+  },
+  "cross_decomposition.PLSRegression.get_params": {
+    "signature": "cross_decomposition.PLSRegression.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nprint(model.get_params(deep=False))"
+  },
+  "cross_decomposition.PLSRegression.intercept_": {
+    "signature": "cross_decomposition.PLSRegression.intercept_",
+    "description": "The intercepts of the linear model such that y is approximated as y = X @ coef_.T + intercept_.",
+    "returns": "ndarray of shape (n_targets,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.intercept_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.intercept_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.inverse_transform": {
+    "signature": "cross_decomposition.PLSRegression.inverse_transform(X, y=None)",
+    "description": "Transform data back to its original space.",
+    "returns": "X_original : ndarray of shape (n_samples, n_features) y_original : ndarray of shape (n_samples, n_targets)",
+    "parameters": {
+      "X": "New data, where n_samples is the number of samples and n_components is the number of pls components.",
+      "y": "New target, where n_samples is the number of samples and n_components is the number of pls components."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.inverse_transform(model.transform(X)))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.inverse_transform(model.transform(X)))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.n_features_in_": {
+    "signature": "cross_decomposition.PLSRegression.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.n_iter_": {
+    "signature": "cross_decomposition.PLSRegression.n_iter_",
+    "description": "Number of iterations of the power method, for each component.",
+    "returns": "list of shape (n_components,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.n_iter_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.n_iter_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.predict": {
+    "signature": "cross_decomposition.PLSRegression.predict(X, copy=True)",
+    "description": "Predict targets of given samples.",
+    "returns": "y_pred : ndarray of shape (n_samples,) or (n_samples, n_targets)",
+    "parameters": {
+      "X": "Samples.",
+      "copy": "Whether to copy X or perform in-place normalization."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.predict(X))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.predict(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.score": {
+    "signature": "cross_decomposition.PLSRegression.score(X, y, sample_weight=None)",
+    "description": "Return coefficient of determination <r2_score> on test data.",
+    "returns": "score : float",
+    "parameters": {
+      "X": "Test samples.",
+      "y": "True values for X.",
+      "sample_weight": "Sample weights."
+    },
+    "note": "Keep the feature order used during fitting. Use separate test data to evaluate performance.",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.score(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.score(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.set_output": {
+    "signature": "cross_decomposition.PLSRegression.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "PLSRegression instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.cross_decomposition.PLSRegression",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nprint(model.set_output(transform=\"default\"))"
+  },
+  "cross_decomposition.PLSRegression.set_params": {
+    "signature": "cross_decomposition.PLSRegression.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "PLSRegression instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.cross_decomposition.PLSRegression",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nprint(model.set_params())"
+  },
+  "cross_decomposition.PLSRegression.set_predict_request": {
+    "signature": "cross_decomposition.PLSRegression.set_predict_request(*, copy='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the predict method.",
+    "returns": "PLSRegression instance",
+    "parameters": {
+      "copy": "Metadata routing for copy parameter in predict."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.cross_decomposition.PLSRegression",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_predict_request(copy=True)\n    print(model.get_metadata_routing())"
+  },
+  "cross_decomposition.PLSRegression.set_score_request": {
+    "signature": "cross_decomposition.PLSRegression.set_score_request(*, sample_weight='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the score method.",
+    "returns": "PLSRegression instance",
+    "parameters": {
+      "sample_weight": "Metadata routing for sample_weight parameter in score."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.cross_decomposition.PLSRegression",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_score_request(sample_weight=True)\n    print(model.get_metadata_routing())"
+  },
+  "cross_decomposition.PLSRegression.set_transform_request": {
+    "signature": "cross_decomposition.PLSRegression.set_transform_request(*, copy='$UNCHANGED$')",
+    "description": "Configure whether metadata should be requested to be passed to the transform method.",
+    "returns": "PLSRegression instance",
+    "parameters": {
+      "copy": "Metadata routing for copy parameter in transform."
+    },
+    "note": "Enable metadata routing with sklearn.config_context(enable_metadata_routing=True) when using this request.",
+    "resultType": "sklearn.cross_decomposition.PLSRegression",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nfrom sklearn import config_context\nwith config_context(enable_metadata_routing=True):\n    model.set_transform_request(copy=True)\n    print(model.get_metadata_routing())"
+  },
+  "cross_decomposition.PLSRegression.transform": {
+    "signature": "cross_decomposition.PLSRegression.transform(X, y=None, copy=True)",
+    "description": "Apply the dimension reduction.",
+    "returns": "x_scores, y_scores : array-like or tuple of array-like",
+    "parameters": {
+      "X": "Samples to transform.",
+      "y": "Target vectors.",
+      "copy": "Whether to copy X and y, or perform in-place normalization."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.x_loadings_": {
+    "signature": "cross_decomposition.PLSRegression.x_loadings_",
+    "description": "The loadings of X.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_loadings_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_loadings_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.x_rotations_": {
+    "signature": "cross_decomposition.PLSRegression.x_rotations_",
+    "description": "The projection matrix used to transform X.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_rotations_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_rotations_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.x_scores_": {
+    "signature": "cross_decomposition.PLSRegression.x_scores_",
+    "description": "The transformed training samples.",
+    "returns": "ndarray of shape (n_samples, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_scores_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_scores_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.x_weights_": {
+    "signature": "cross_decomposition.PLSRegression.x_weights_",
+    "description": "The left singular vectors of the cross-covariance matrices of each iteration.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_weights_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_weights_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.y_loadings_": {
+    "signature": "cross_decomposition.PLSRegression.y_loadings_",
+    "description": "The loadings of y.",
+    "returns": "ndarray of shape (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_loadings_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_loadings_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.y_rotations_": {
+    "signature": "cross_decomposition.PLSRegression.y_rotations_",
+    "description": "The projection matrix used to transform y.",
+    "returns": "ndarray of shape (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_rotations_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_rotations_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.y_scores_": {
+    "signature": "cross_decomposition.PLSRegression.y_scores_",
+    "description": "The transformed training targets.",
+    "returns": "ndarray of shape (n_samples, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_scores_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_scores_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSRegression.y_weights_": {
+    "signature": "cross_decomposition.PLSRegression.y_weights_",
+    "description": "The right singular vectors of the cross-covariance matrices of each iteration.",
+    "returns": "ndarray of shape (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_weights_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSRegression\nmodel = PLSRegression(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_weights_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSSVD": {
+    "signature": "cross_decomposition.PLSSVD(n_components=2, *, scale=True, copy=True)",
+    "description": "Partial Least Square SVD.",
+    "returns": "PLSSVD instance",
+    "parameters": {
+      "n_components": "The number of components to keep. Should be in [1, min(n_samples, n_features, n_targets)].",
+      "scale": "Whether to scale X and y.",
+      "copy": "Whether to copy X and y in fit before applying centering, and potentially scaling. If False, these operations will be done inplace, modifying both arrays."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.PLSSVD",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nprint(model)"
+  },
+  "cross_decomposition.PLSSVD.feature_names_in_": {
+    "signature": "cross_decomposition.PLSSVD.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.cross_decomposition import PLSSVD\nimport inspect\n\ndef read_after_fit(model: PLSSVD):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(PLSSVD).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "cross_decomposition.PLSSVD.fit": {
+    "signature": "cross_decomposition.PLSSVD.fit(X, y)",
+    "description": "Fit model to data.",
+    "returns": "PLSSVD instance",
+    "parameters": {
+      "X": "Training samples.",
+      "y": "Targets."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.cross_decomposition.PLSSVD",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = {{samples}}\ny = {{samples}}\nprint(model.fit(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSSVD.fit_transform": {
+    "signature": "cross_decomposition.PLSSVD.fit_transform(X, y=None)",
+    "description": "Learn and apply the dimensionality reduction.",
+    "returns": "out : array-like or tuple of array-like",
+    "parameters": {
+      "X": "Training samples.",
+      "y": "Targets."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit_transform(X, y))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = {{samples}}\ny = {{samples}}\nprint(model.fit_transform(X, y))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSSVD.get_feature_names_out": {
+    "signature": "cross_decomposition.PLSSVD.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Only used to validate feature names with the names seen in fit."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSSVD.get_metadata_routing": {
+    "signature": "cross_decomposition.PLSSVD.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nprint(model.get_metadata_routing())"
+  },
+  "cross_decomposition.PLSSVD.get_params": {
+    "signature": "cross_decomposition.PLSSVD.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nprint(model.get_params(deep=False))"
+  },
+  "cross_decomposition.PLSSVD.n_features_in_": {
+    "signature": "cross_decomposition.PLSSVD.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSSVD.set_output": {
+    "signature": "cross_decomposition.PLSSVD.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "PLSSVD instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.cross_decomposition.PLSSVD",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nprint(model.set_output(transform=\"default\"))"
+  },
+  "cross_decomposition.PLSSVD.set_params": {
+    "signature": "cross_decomposition.PLSSVD.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "PLSSVD instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.cross_decomposition.PLSSVD",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nprint(model.set_params())"
+  },
+  "cross_decomposition.PLSSVD.transform": {
+    "signature": "cross_decomposition.PLSSVD.transform(X, y=None)",
+    "description": "Apply the dimensionality reduction.",
+    "returns": "x_scores : array-like or tuple of array-like",
+    "parameters": {
+      "X": "Samples to be transformed.",
+      "y": "Targets."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSSVD.x_weights_": {
+    "signature": "cross_decomposition.PLSSVD.x_weights_",
+    "description": "The left singular vectors of the SVD of the cross-covariance matrix. Used to project X in transform.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.x_weights_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.x_weights_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cross_decomposition.PLSSVD.y_weights_": {
+    "signature": "cross_decomposition.PLSSVD.y_weights_",
+    "description": "The right singular vectors of the SVD of the cross-covariance matrix. Used to project X in transform.",
+    "returns": "ndarray of (n_targets, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\ny = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X, y)\nprint(model.y_weights_)",
+    "playground": {
+      "template": "from sklearn.cross_decomposition import PLSSVD\nmodel = PLSSVD(n_components=1)\nX = {{samples}}\ny = {{samples}}\nmodel.fit(X, y)\nprint(model.y_weights_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

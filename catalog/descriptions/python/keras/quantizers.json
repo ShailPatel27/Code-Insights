@@ -1,0 +1,734 @@
+{
+  "quantizers.AWQConfig": {
+    "signature": "quantizers.AWQConfig(dataset, tokenizer, *, weight_bits=4, num_samples=128, calibration_batch_size=8, sequence_length=512, group_size=128, num_grid_points=20, apply_clip=True, quantization_layer_structure=None)",
+    "description": "Configuration class for AWQ (Activation-aware Weight Quantization).",
+    "returns": "quantizers.AWQConfig",
+    "parameters": {
+      "dataset": "The calibration dataset.",
+      "tokenizer": "A tokenizer instance (or a similar callable) that is used to process the dataset.",
+      "weight_bits": "The number of bits for weight quantization. AWQ presently only supports 4-bit quantization. Defaults to 4.",
+      "num_samples": "The number of calibration data samples to use from the dataset. Defaults to 128.",
+      "calibration_batch_size": "The number of calibration samples to run through each block per forward pass during calibration.",
+      "sequence_length": "The sequence length to use for each calibration sample. Defaults to 512.",
+      "group_size": "The size of weight groups to quantize together. A group_size of -1 indicates per-channel quantization. Defaults to 128.",
+      "num_grid_points": "The number of grid search points for finding optimal per-channel scales. Higher values may find better scales but take longer. Defaults to 20.",
+      "apply_clip": "Whether to run the AutoAWQ-style weight clipping search after the scale search.",
+      "quantization_layer_structure": "A dictionary defining the model's quantization structure."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "resultType": "keras.quantizers.AWQConfig",
+    "bases": [
+      "keras.quantizers.QuantizationConfig"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.AWQConfig) or 'quantizers.AWQConfig(dataset, tokenizer, *, weight_bits=4, num_samples=128, calibration_batch_size=8, sequence_length=512, group_size=128, num_grid_points=20, apply_clip=True, quantization_layer_structure=None)\\nConfiguration class for AWQ (Activation-aware Weight Quantization).')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.AbsMaxQuantizer": {
+    "signature": "quantizers.AbsMaxQuantizer(axis=None, value_range=(-127, 127), epsilon=1e-07, output_dtype='int8')",
+    "description": "Provides AbsMaxQuantizer for quantizers.",
+    "returns": "quantizers.AbsMaxQuantizer",
+    "parameters": {
+      "axis": "Dimension to operate on. Negative values count from the last axis.",
+      "value_range": "Value range argument for AbsMaxQuantizer.",
+      "epsilon": "Epsilon argument for AbsMaxQuantizer.",
+      "output_dtype": "Output dtype argument for AbsMaxQuantizer."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "resultType": "keras.quantizers.AbsMaxQuantizer",
+    "bases": [
+      "keras.Quantizer"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.AbsMaxQuantizer) or \"quantizers.AbsMaxQuantizer(axis=None, value_range=(-127, 127), epsilon=1e-07, output_dtype='int8')\\nProvides AbsMaxQuantizer for quantizers.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Float8QuantizationConfig": {
+    "signature": "quantizers.Float8QuantizationConfig()",
+    "description": "FP8 quantization config.",
+    "returns": "quantizers.Float8QuantizationConfig",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "resultType": "keras.quantizers.Float8QuantizationConfig",
+    "bases": [
+      "keras.quantizers.QuantizationConfig"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.Float8QuantizationConfig) or 'quantizers.Float8QuantizationConfig()\\nFP8 quantization config.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.GPTQConfig": {
+    "signature": "quantizers.GPTQConfig(dataset, tokenizer, *, weight_bits=4, num_samples=128, calibration_batch_size=8, per_channel=True, sequence_length=512, hessian_damping=0.01, group_size=128, symmetric=False, activation_order=False, quantization_layer_structure=None)",
+    "description": "Configuration class for the GPTQ (Accurate Post-Training Quantization) algorithm.",
+    "returns": "quantizers.GPTQConfig",
+    "parameters": {
+      "dataset": "The calibration dataset.",
+      "tokenizer": "A keras_nlp.Tokenizer instance (or a similar callable) that is used to process the dataset if it contains strings.",
+      "weight_bits": "(int, optional) The number of bits to quantize weights to. Defaults to 4.",
+      "num_samples": "(int, optional) The number of calibration data samples to use from the dataset. Defaults to 128.",
+      "calibration_batch_size": "(int, optional) The number of calibration samples to run through each block per forward pass during calibration.",
+      "per_channel": "Per channel argument for GPTQConfig.",
+      "sequence_length": "(int, optional) The sequence length to use for each calibration sample. Defaults to 512.",
+      "hessian_damping": "(float, optional) The % of Hessian damping to use for stabilization during inverse calculation. Defaults to 0.01.",
+      "group_size": "(int, optional) The size of weight groups to quantize together. A group_size of -1 indicates per-channel quantization. Defaults to 128.",
+      "symmetric": "(bool, optional) If True, uses symmetric quantization. If False, uses asymmetric quantization. Defaults to False.",
+      "activation_order": "(bool, optional) If True, reorders weight columns based on activation magnitude, which can improve quantization accuracy. Defaults to False.",
+      "quantization_layer_structure": "(dict, optional) A dictionary defining the model's quantization structure."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "resultType": "keras.quantizers.GPTQConfig",
+    "bases": [
+      "keras.quantizers.QuantizationConfig"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.GPTQConfig) or 'quantizers.GPTQConfig(dataset, tokenizer, *, weight_bits=4, num_samples=128, calibration_batch_size=8, per_channel=True, sequence_length=512, hessian_damping=0.01, group_size=128, symmetric=False, activation_order=False, quantization_layer_structure=None)\\nConfiguration class for the GPTQ (Accurate Post-Training Quantization) algorithm.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Int4QuantizationConfig": {
+    "signature": "quantizers.Int4QuantizationConfig(weight_quantizer=None, activation_quantizer='default', block_size=128)",
+    "description": "Int4 quantization config.",
+    "returns": "quantizers.Int4QuantizationConfig",
+    "parameters": {
+      "weight_quantizer": "Quantizer for weights.",
+      "activation_quantizer": "Quantizer for activations. If \"default\", uses weight-only quantization (activations are left unquantized).",
+      "block_size": "Size of groups along the input dimension for sub-channel quantization."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "resultType": "keras.quantizers.Int4QuantizationConfig",
+    "bases": [
+      "keras.quantizers.QuantizationConfig"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.Int4QuantizationConfig) or \"quantizers.Int4QuantizationConfig(weight_quantizer=None, activation_quantizer='default', block_size=128)\\nInt4 quantization config.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Int8QuantizationConfig": {
+    "signature": "quantizers.Int8QuantizationConfig(weight_quantizer=None, activation_quantizer='default')",
+    "description": "Int8 quantization config.",
+    "returns": "quantizers.Int8QuantizationConfig",
+    "parameters": {
+      "weight_quantizer": "Quantizer for weights.",
+      "activation_quantizer": "Quantizer for activations. If \"default\", uses AbsMaxQuantizer with axis=-1."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "resultType": "keras.quantizers.Int8QuantizationConfig",
+    "bases": [
+      "keras.quantizers.QuantizationConfig"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.Int8QuantizationConfig) or \"quantizers.Int8QuantizationConfig(weight_quantizer=None, activation_quantizer='default')\\nInt8 quantization config.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationConfig": {
+    "signature": "quantizers.QuantizationConfig(weight_quantizer=None, activation_quantizer=None)",
+    "description": "Base class for quantization configs.",
+    "returns": "quantizers.QuantizationConfig",
+    "parameters": {
+      "weight_quantizer": "Quantizer for weights.",
+      "activation_quantizer": "Quantizer for activations."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "resultType": "keras.quantizers.QuantizationConfig",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationConfig) or 'quantizers.QuantizationConfig(weight_quantizer=None, activation_quantizer=None)\\nBase class for quantization configs.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport": {
+    "signature": "quantizers.QuantizationReport(mode=None)",
+    "description": "Structured summary of a single model.quantize() call.",
+    "returns": "quantizers.QuantizationReport",
+    "parameters": {
+      "mode": "The resolved quantization mode for the call (e.g. \"int8\"). Defaults to None."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "resultType": "keras.quantizers.QuantizationReport",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationReport) or 'quantizers.QuantizationReport(mode=None)\\nStructured summary of a single model.quantize() call.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Quantizer": {
+    "signature": "quantizers.Quantizer(output_dtype='int8')",
+    "description": "Provides Quantizer for quantizers.",
+    "returns": "quantizers.Quantizer",
+    "parameters": {
+      "output_dtype": "Output dtype argument for Quantizer."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "resultType": "keras.quantizers.Quantizer",
+    "bases": [
+      "keras.Quantizer"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.Quantizer) or \"quantizers.Quantizer(output_dtype='int8')\\nProvides Quantizer for quantizers.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.TernaryQuantizationConfig": {
+    "signature": "quantizers.TernaryQuantizationConfig()",
+    "description": "Ternary quantization config.",
+    "returns": "quantizers.TernaryQuantizationConfig",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "resultType": "keras.quantizers.TernaryQuantizationConfig",
+    "bases": [
+      "keras.quantizers.QuantizationConfig"
+    ],
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.TernaryQuantizationConfig) or 'quantizers.TernaryQuantizationConfig()\\nTernary quantization config.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.abs_max_quantize": {
+    "signature": "quantizers.abs_max_quantize(inputs, axis, value_range=(-127, 127), dtype='int8', epsilon=1e-07, to_numpy=False)",
+    "description": "Quantizes the input tensor using the absolute maximum quantization scheme.",
+    "returns": "A tuple of the quantized tensor and the scale.",
+    "parameters": {
+      "inputs": "Input tensor to quantize.",
+      "axis": "Axis along which to compute the quantization range.",
+      "value_range": "Tuple of the minimum and maximum values of the quantization range.",
+      "dtype": "Data type of the quantized output.",
+      "epsilon": "Small value to avoid division by zero.",
+      "to_numpy": "Whether to perform the quantization in numpy."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.abs_max_quantize) or \"quantizers.abs_max_quantize(inputs, axis, value_range=(-127, 127), dtype='int8', epsilon=1e-07, to_numpy=False)\\nQuantizes the input tensor using the absolute maximum quantization scheme.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.abs_max_quantize_grouped_with_zero_point": {
+    "signature": "quantizers.abs_max_quantize_grouped_with_zero_point(inputs, block_size, value_range=(-8, 7), dtype='int8', epsilon=1e-07, to_numpy=False)",
+    "description": "Quantizes a 2D tensor using grouped asymmetric quantization with zero point.",
+    "returns": "A tuple (quantized_tensor, scale, zero_point) where:",
+    "parameters": {
+      "inputs": "Input tensor to quantize. Shape: (input_dim, output_dim).",
+      "block_size": "Number of elements per group along axis 0.",
+      "value_range": "Tuple of (min, max) quantization range.",
+      "dtype": "Data type of quantized output.",
+      "epsilon": "Small value to avoid division by zero.",
+      "to_numpy": "Whether to compute in NumPy, which keeps the weight off the accelerator during quantization, rather than in backend ops."
+    },
+    "note": "Specify dtype when precision or automatic conversion matters.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.abs_max_quantize_grouped_with_zero_point) or \"quantizers.abs_max_quantize_grouped_with_zero_point(inputs, block_size, value_range=(-8, 7), dtype='int8', epsilon=1e-07, to_numpy=False)\\nQuantizes a 2D tensor using grouped asymmetric quantization with zero point.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.compute_float8_amax_history": {
+    "signature": "quantizers.compute_float8_amax_history(x, amax_history)",
+    "description": "Provides compute float8 amax history for quantizers.",
+    "returns": "Depends on input",
+    "parameters": {
+      "x": "Input values or features.",
+      "amax_history": "Amax history argument for compute_float8_amax_history."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.compute_float8_amax_history) or 'quantizers.compute_float8_amax_history(x, amax_history)\\nProvides compute float8 amax history for quantizers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.compute_float8_scale": {
+    "signature": "quantizers.compute_float8_scale(amax, scale, dtype_max, margin=0)",
+    "description": "Provides compute float8 scale for quantizers.",
+    "returns": "Depends on input",
+    "parameters": {
+      "amax": "Amax argument for compute_float8_scale.",
+      "scale": "Scale argument for compute_float8_scale.",
+      "dtype_max": "Dtype max argument for compute_float8_scale.",
+      "margin": "Margin argument for compute_float8_scale."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.compute_float8_scale) or 'quantizers.compute_float8_scale(amax, scale, dtype_max, margin=0)\\nProvides compute float8 scale for quantizers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.deserialize": {
+    "signature": "quantizers.deserialize(config, custom_objects=None)",
+    "description": "Return a Keras quantizer object via its config.",
+    "returns": "Depends on input",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config().",
+      "custom_objects": "Custom objects argument for deserialize."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.deserialize) or 'quantizers.deserialize(config, custom_objects=None)\\nReturn a Keras quantizer object via its config.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.fake_quant_with_min_max_vars": {
+    "signature": "quantizers.fake_quant_with_min_max_vars(inputs, min_vals, max_vals, num_bits=8, narrow_range=False, axis=None)",
+    "description": "Perform per-tensor or per-channel fake quantization.",
+    "returns": "Tensor: A Keras tensor with fake quantization applied.",
+    "parameters": {
+      "inputs": "Input Keras tensor of float dtype.",
+      "min_vals": "A global minimum scalar or a per-channel minimum tensor.",
+      "max_vals": "A global maximum scalar or a per-channel maximum tensor.",
+      "num_bits": "Quantization bit width (e.g., 8 for int8). Defaults to 8.",
+      "narrow_range": "Whether to use narrow quantization range. Defaults to False.",
+      "axis": "Axis along which to perform per-channel quantization. If None, per-tensor quantization is performed. Defaults to None."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.fake_quant_with_min_max_vars) or 'quantizers.fake_quant_with_min_max_vars(inputs, min_vals, max_vals, num_bits=8, narrow_range=False, axis=None)\\nPerform per-tensor or per-channel fake quantization.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.get": {
+    "signature": "quantizers.get(identifier, **kwargs)",
+    "description": "Retrieve a Keras quantizer object via an identifier.",
+    "returns": "Depends on input",
+    "parameters": {
+      "identifier": "Identifier argument for get.",
+      "kwargs": "Additional keyword options."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.get) or 'quantizers.get(identifier, **kwargs)\\nRetrieve a Keras quantizer object via an identifier.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.pack_int2": {
+    "signature": "quantizers.pack_int2(arr, axis=0, dtype='int8')",
+    "description": "Pack an int2 tensor into an int8 tensor with 4 values per byte.",
+    "returns": "tuple: A tuple (packed, packed_shape, orig_len) where packed is",
+    "parameters": {
+      "arr": "An int8 or uint8 tensor containing int2 values in the range [-2, 1] (signed) or [0, 3] (unsigned).",
+      "axis": "The axis along which to pack the tensor. Defaults to 0.",
+      "dtype": "The data type of the input and packed tensor. Can be \"int8\" or \"uint8\". Defaults to \"int8\"."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.pack_int2) or \"quantizers.pack_int2(arr, axis=0, dtype='int8')\\nPack an int2 tensor into an int8 tensor with 4 values per byte.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.pack_int4": {
+    "signature": "quantizers.pack_int4(arr, axis=0, dtype='int8')",
+    "description": "Pack an int4 tensor into an int8 tensor with packed nibbles.",
+    "returns": "tuple: A tuple (packed, packed_shape, orig_rows) where packed is",
+    "parameters": {
+      "arr": "An int8 or uint8 tensor containing int4 values in the range [-8, 7].",
+      "axis": "The axis along which to pack the tensor. Defaults to 0.",
+      "dtype": "The data type of the input and packed tensor. Can be \"int8\" or \"uint8\". Defaults to \"int8\"."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.pack_int4) or \"quantizers.pack_int4(arr, axis=0, dtype='int8')\\nPack an int4 tensor into an int8 tensor with packed nibbles.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.pack_ternary": {
+    "signature": "quantizers.pack_ternary(arr, axis=0)",
+    "description": "Pack a ternary tensor into a uint8 tensor at ~1.6 bits per value.",
+    "returns": "tuple: A tuple (packed, packed_shape, orig_len) where packed is the",
+    "parameters": {
+      "arr": "A tensor whose values are in {-1, 0, +1} (any numeric dtype; values are rounded to the nearest integer and clipped to [-1, 1] before packing).",
+      "axis": "The axis along which to pack the tensor. Defaults to 0."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.pack_ternary) or 'quantizers.pack_ternary(arr, axis=0)\\nPack a ternary tensor into a uint8 tensor at ~1.6 bits per value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.quantize_and_dequantize": {
+    "signature": "quantizers.quantize_and_dequantize(inputs, scale, quantized_dtype, compute_dtype)",
+    "description": "Provides quantize and dequantize for quantizers.",
+    "returns": "Depends on input",
+    "parameters": {
+      "inputs": "Input tensor or nested structure of tensors.",
+      "scale": "Scale argument for quantize_and_dequantize.",
+      "quantized_dtype": "Quantized dtype argument for quantize_and_dequantize.",
+      "compute_dtype": "Compute dtype argument for quantize_and_dequantize."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.quantize_and_dequantize) or 'quantizers.quantize_and_dequantize(inputs, scale, quantized_dtype, compute_dtype)\\nProvides quantize and dequantize for quantizers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.serialize": {
+    "signature": "quantizers.serialize(initializer)",
+    "description": "Provides serialize for quantizers.",
+    "returns": "Depends on input",
+    "parameters": {
+      "initializer": "Initializer argument for serialize."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.serialize) or 'quantizers.serialize(initializer)\\nProvides serialize for quantizers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.unpack_int2": {
+    "signature": "quantizers.unpack_int2(packed, orig_len, axis=0, dtype='int8')",
+    "description": "Unpack a packed int2 tensor back to an int8 tensor.",
+    "returns": "unpacked: A tensor with the same shape as the original (unpacked)",
+    "parameters": {
+      "packed": "An int8 or uint8 tensor with four int2 values per element along the specified axis.",
+      "orig_len": "The original (unpadded) length of the packed axis. Used to trim the padding inserted during packing.",
+      "axis": "The axis along which the tensor was packed. Defaults to 0.",
+      "dtype": "The data type of the input and unpacked tensor. Can be \"int8\" or \"uint8\". Defaults to \"int8\"."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.unpack_int2) or \"quantizers.unpack_int2(packed, orig_len, axis=0, dtype='int8')\\nUnpack a packed int2 tensor back to an int8 tensor.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.unpack_int4": {
+    "signature": "quantizers.unpack_int4(packed, orig_len, axis=0, dtype='int8')",
+    "description": "Unpack a packed int4 back to an int8 tensor in the range [-8, 7].",
+    "returns": "unpacked: An int8 tensor with the same shape as the original",
+    "parameters": {
+      "packed": "An int8 tensor containing packed int4 values along the specified axis. Each int8 value encodes two int4 values.",
+      "orig_len": "The original (unpadded) length of the axis that was packed. This is used to remove any padding that may have been added during packing to ensure an even number of rows.",
+      "axis": "The axis along which the tensor was packed. Defaults to 0.",
+      "dtype": "The data type of the input and unpacked tensor. Can be \"int8\" or \"uint8\". Defaults to \"int8\"."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.unpack_int4) or \"quantizers.unpack_int4(packed, orig_len, axis=0, dtype='int8')\\nUnpack a packed int4 back to an int8 tensor in the range [-8, 7].\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.unpack_ternary": {
+    "signature": "quantizers.unpack_ternary(packed, orig_len, axis=0)",
+    "description": "Unpack a base-3 packed uint8 tensor back to ternary {-1, 0, +1}.",
+    "returns": "An int8 tensor with values in {-1, 0, +1} and the original",
+    "parameters": {
+      "packed": "A uint8 tensor produced by pack_ternary, with five trits encoded in each byte along axis.",
+      "orig_len": "The original (unpadded) length of the packed axis, used to strip padding.",
+      "axis": "The axis along which the tensor was packed. Defaults to 0."
+    },
+    "note": "Negative axis values count from the final dimension.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.unpack_ternary) or 'quantizers.unpack_ternary(packed, orig_len, axis=0)\\nUnpack a base-3 packed uint8 tensor back to ternary {-1, 0, +1}.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.AWQConfig.dtype_policy_string": {
+    "signature": "quantizers.AWQConfig.dtype_policy_string()",
+    "description": "Returns the dtype policy string for this configuration.",
+    "returns": "A string representing the dtype policy, e.g. \"awq/4/128\".",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.AWQConfig.dtype_policy_string) or 'quantizers.AWQConfig.dtype_policy_string()\\nReturns the dtype policy string for this configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.AWQConfig.from_config": {
+    "signature": "quantizers.AWQConfig.from_config(config)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "AWQConfig",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config()."
+    },
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "resultType": "keras.quantizers.AWQConfig",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.AWQConfig.from_config) or 'quantizers.AWQConfig.from_config(config)\\nRecreates the object from a serialized configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.AWQConfig.get_config": {
+    "signature": "quantizers.AWQConfig.get_config()",
+    "description": "Returns the configuration needed to recreate this object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.AWQConfig.get_config) or 'quantizers.AWQConfig.get_config()\\nReturns the configuration needed to recreate this object.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.AWQConfig.mode": {
+    "signature": "quantizers.AWQConfig.mode",
+    "description": "The mode value exposed by AWQConfig.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.AWQConfig.mode)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.AbsMaxQuantizer.get_config": {
+    "signature": "quantizers.AbsMaxQuantizer.get_config()",
+    "description": "Returns the config of the quantizer.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.AbsMaxQuantizer.get_config) or 'quantizers.AbsMaxQuantizer.get_config()\\nReturns the config of the quantizer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Float8QuantizationConfig.from_config": {
+    "signature": "quantizers.Float8QuantizationConfig.from_config(config)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "Float8QuantizationConfig",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config()."
+    },
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "resultType": "keras.quantizers.Float8QuantizationConfig",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.Float8QuantizationConfig.from_config) or 'quantizers.Float8QuantizationConfig.from_config(config)\\nRecreates the object from a serialized configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Float8QuantizationConfig.get_config": {
+    "signature": "quantizers.Float8QuantizationConfig.get_config()",
+    "description": "Returns the configuration needed to recreate this object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.Float8QuantizationConfig.get_config) or 'quantizers.Float8QuantizationConfig.get_config()\\nReturns the configuration needed to recreate this object.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Float8QuantizationConfig.mode": {
+    "signature": "quantizers.Float8QuantizationConfig.mode",
+    "description": "The mode value exposed by Float8QuantizationConfig.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.Float8QuantizationConfig.mode)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.GPTQConfig.dtype_policy_string": {
+    "signature": "quantizers.GPTQConfig.dtype_policy_string()",
+    "description": "Returns the dtype policy string for this configuration.",
+    "returns": "A string representing the dtype policy, e.g. \"gptq/4/128\".",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.GPTQConfig.dtype_policy_string) or 'quantizers.GPTQConfig.dtype_policy_string()\\nReturns the dtype policy string for this configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.GPTQConfig.from_config": {
+    "signature": "quantizers.GPTQConfig.from_config(config)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "GPTQConfig",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config()."
+    },
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "resultType": "keras.quantizers.GPTQConfig",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.GPTQConfig.from_config) or 'quantizers.GPTQConfig.from_config(config)\\nRecreates the object from a serialized configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.GPTQConfig.get_config": {
+    "signature": "quantizers.GPTQConfig.get_config()",
+    "description": "Returns the configuration needed to recreate this object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.GPTQConfig.get_config) or 'quantizers.GPTQConfig.get_config()\\nReturns the configuration needed to recreate this object.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.GPTQConfig.mode": {
+    "signature": "quantizers.GPTQConfig.mode",
+    "description": "The mode value exposed by GPTQConfig.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.GPTQConfig.mode)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Int4QuantizationConfig.from_config": {
+    "signature": "quantizers.Int4QuantizationConfig.from_config(config)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "Int4QuantizationConfig",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config()."
+    },
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "resultType": "keras.quantizers.Int4QuantizationConfig",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.Int4QuantizationConfig.from_config) or 'quantizers.Int4QuantizationConfig.from_config(config)\\nRecreates the object from a serialized configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Int4QuantizationConfig.get_config": {
+    "signature": "quantizers.Int4QuantizationConfig.get_config()",
+    "description": "Returns the configuration needed to recreate this object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.Int4QuantizationConfig.get_config) or 'quantizers.Int4QuantizationConfig.get_config()\\nReturns the configuration needed to recreate this object.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Int4QuantizationConfig.mode": {
+    "signature": "quantizers.Int4QuantizationConfig.mode",
+    "description": "The mode value exposed by Int4QuantizationConfig.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.Int4QuantizationConfig.mode)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.Int8QuantizationConfig.mode": {
+    "signature": "quantizers.Int8QuantizationConfig.mode",
+    "description": "The mode value exposed by Int8QuantizationConfig.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.Int8QuantizationConfig.mode)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationConfig.activation_quantizer_or_default": {
+    "signature": "quantizers.QuantizationConfig.activation_quantizer_or_default(config, default)",
+    "description": "Provides activation quantizer or default for QuantizationConfig.",
+    "returns": "Depends on input",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config().",
+      "default": "Default argument for activation_quantizer_or_default."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationConfig.activation_quantizer_or_default) or 'quantizers.QuantizationConfig.activation_quantizer_or_default(config, default)\\nProvides activation quantizer or default for QuantizationConfig.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationConfig.from_config": {
+    "signature": "quantizers.QuantizationConfig.from_config(config)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "QuantizationConfig",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config()."
+    },
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "resultType": "keras.quantizers.QuantizationConfig",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationConfig.from_config) or 'quantizers.QuantizationConfig.from_config(config)\\nRecreates the object from a serialized configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationConfig.get_config": {
+    "signature": "quantizers.QuantizationConfig.get_config()",
+    "description": "Returns the configuration needed to recreate this object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationConfig.get_config) or 'quantizers.QuantizationConfig.get_config()\\nReturns the configuration needed to recreate this object.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationConfig.mode": {
+    "signature": "quantizers.QuantizationConfig.mode",
+    "description": "The mode value exposed by QuantizationConfig.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.QuantizationConfig.mode)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationConfig.weight_quantizer_or_default": {
+    "signature": "quantizers.QuantizationConfig.weight_quantizer_or_default(config, default)",
+    "description": "Provides weight quantizer or default for QuantizationConfig.",
+    "returns": "Depends on input",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config().",
+      "default": "Default argument for weight_quantizer_or_default."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationConfig.weight_quantizer_or_default) or 'quantizers.QuantizationConfig.weight_quantizer_or_default(config, default)\\nProvides weight quantizer or default for QuantizationConfig.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.SKIP_ALREADY_QUANTIZED": {
+    "signature": "quantizers.QuantizationReport.SKIP_ALREADY_QUANTIZED",
+    "description": "The SKIP ALREADY QUANTIZED value exposed by QuantizationReport.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.QuantizationReport.SKIP_ALREADY_QUANTIZED)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.SKIP_FILTERED": {
+    "signature": "quantizers.QuantizationReport.SKIP_FILTERED",
+    "description": "The SKIP FILTERED value exposed by QuantizationReport.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.QuantizationReport.SKIP_FILTERED)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.SKIP_NO_SUPPORT": {
+    "signature": "quantizers.QuantizationReport.SKIP_NO_SUPPORT",
+    "description": "The SKIP NO SUPPORT value exposed by QuantizationReport.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.QuantizationReport.SKIP_NO_SUPPORT)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.SKIP_OUTSIDE_STRUCTURE": {
+    "signature": "quantizers.QuantizationReport.SKIP_OUTSIDE_STRUCTURE",
+    "description": "The SKIP OUTSIDE STRUCTURE value exposed by QuantizationReport.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.QuantizationReport.SKIP_OUTSIDE_STRUCTURE)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.add_quantized": {
+    "signature": "quantizers.QuantizationReport.add_quantized(path, mode, scheme)",
+    "description": "Provides add quantized for QuantizationReport.",
+    "returns": "Depends on input",
+    "parameters": {
+      "path": "Path argument for add_quantized.",
+      "mode": "Mode argument for add_quantized.",
+      "scheme": "Scheme argument for add_quantized."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationReport.add_quantized) or 'quantizers.QuantizationReport.add_quantized(path, mode, scheme)\\nProvides add quantized for QuantizationReport.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.add_skipped": {
+    "signature": "quantizers.QuantizationReport.add_skipped(path, reason)",
+    "description": "Provides add skipped for QuantizationReport.",
+    "returns": "Depends on input",
+    "parameters": {
+      "path": "Path argument for add_skipped.",
+      "reason": "Reason argument for add_skipped."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationReport.add_skipped) or 'quantizers.QuantizationReport.add_skipped(path, reason)\\nProvides add skipped for QuantizationReport.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.num_quantized": {
+    "signature": "quantizers.QuantizationReport.num_quantized",
+    "description": "The num quantized value exposed by QuantizationReport.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.QuantizationReport.num_quantized)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.num_skipped": {
+    "signature": "quantizers.QuantizationReport.num_skipped",
+    "description": "The num skipped value exposed by QuantizationReport.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.QuantizationReport.num_skipped)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.render": {
+    "signature": "quantizers.QuantizationReport.render()",
+    "description": "Return the full report as a multi-line string.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationReport.render) or 'quantizers.QuantizationReport.render()\\nReturn the full report as a multi-line string.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.skipped_by_reason": {
+    "signature": "quantizers.QuantizationReport.skipped_by_reason(reason)",
+    "description": "Return the list of layer paths that were skipped for reason.",
+    "returns": "Depends on input",
+    "parameters": {
+      "reason": "Reason argument for skipped_by_reason."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationReport.skipped_by_reason) or 'quantizers.QuantizationReport.skipped_by_reason(reason)\\nReturn the list of layer paths that were skipped for reason.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.QuantizationReport.summary_warning": {
+    "signature": "quantizers.QuantizationReport.summary_warning(max_examples=5)",
+    "description": "Return a single warning message, or None if nothing to warn about.",
+    "returns": "Depends on input",
+    "parameters": {
+      "max_examples": "Max examples argument for summary_warning."
+    },
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.QuantizationReport.summary_warning) or 'quantizers.QuantizationReport.summary_warning(max_examples=5)\\nReturn a single warning message, or None if nothing to warn about.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.TernaryQuantizationConfig.from_config": {
+    "signature": "quantizers.TernaryQuantizationConfig.from_config(config)",
+    "description": "Recreates the object from a serialized configuration.",
+    "returns": "TernaryQuantizationConfig",
+    "parameters": {
+      "config": "Configuration dictionary returned by get_config()."
+    },
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "resultType": "keras.quantizers.TernaryQuantizationConfig",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.TernaryQuantizationConfig.from_config) or 'quantizers.TernaryQuantizationConfig.from_config(config)\\nRecreates the object from a serialized configuration.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.TernaryQuantizationConfig.get_config": {
+    "signature": "quantizers.TernaryQuantizationConfig.get_config()",
+    "description": "Returns the configuration needed to recreate this object.",
+    "returns": "dict",
+    "parameters": {},
+    "note": "Configuration describes construction. Save learned weights separately when needed.",
+    "example": "import keras\nimport inspect\ntry:\n    print(inspect.getdoc(keras.quantizers.TernaryQuantizationConfig.get_config) or 'quantizers.TernaryQuantizationConfig.get_config()\\nReturns the configuration needed to recreate this object.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "quantizers.TernaryQuantizationConfig.mode": {
+    "signature": "quantizers.TernaryQuantizationConfig.mode",
+    "description": "The mode value exposed by TernaryQuantizationConfig.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed Keras version if this API is unavailable.",
+    "attribute": true,
+    "example": "import keras\nimport inspect\ntry:\n    print(keras.quantizers.TernaryQuantizationConfig.mode)\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

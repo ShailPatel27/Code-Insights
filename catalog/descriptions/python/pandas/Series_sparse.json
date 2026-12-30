@@ -1,0 +1,142 @@
+{
+  "Series.sparse.density": {
+    "signature": "Series.sparse.density",
+    "description": "The percent of non- fill_value points, as decimal.",
+    "returns": "float",
+    "parameters": {},
+    "note": "This is calculated as the number of non-fill-value points divided by the total length of the array.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).astype(\"Sparse[int]\").sparse\nprint(x.density)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).astype(\"Sparse[int]\").sparse\nprint(x.density)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "Series.sparse.fill_value": {
+    "signature": "Series.sparse.fill_value",
+    "description": "Elements in data that are fill_value are not stored.",
+    "returns": "scalar",
+    "parameters": {},
+    "note": "For memory savings, this should be the most common value in the array.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).astype(\"Sparse[int]\").sparse\nprint(x.fill_value)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).astype(\"Sparse[int]\").sparse\nprint(x.fill_value)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "Series.sparse.from_coo": {
+    "signature": "Series.sparse.from_coo(A, dense_index=False)",
+    "description": "Create a Series with sparse values from a scipy.sparse.coo_matrix.",
+    "returns": "Series",
+    "parameters": {
+      "A": "The sparse matrix in coordinate format from which the sparse Series will be created.",
+      "dense_index": "If False (default), the index consists of only the coords of the non-null entries of the original coo_matrix. If True, the index consists of the full sorted (row, col) coordinates of the coo_matrix."
+    },
+    "note": "Check pd.__version__ when working across pandas releases.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nfrom scipy.sparse import coo_matrix\nprint(pd.Series.sparse.from_coo(coo_matrix([[1, 0], [0, 2]])))"
+  },
+  "Series.sparse.npoints": {
+    "signature": "Series.sparse.npoints",
+    "description": "The number of non- fill_value points.",
+    "returns": "int",
+    "parameters": {},
+    "note": "This property returns the number of elements in the sparse series that are not equal to the fill_value.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).astype(\"Sparse[int]\").sparse\nprint(x.npoints)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).astype(\"Sparse[int]\").sparse\nprint(x.npoints)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "Series.sparse.sp_values": {
+    "signature": "Series.sparse.sp_values",
+    "description": "An ndarray containing the non- fill_value values.",
+    "returns": "ndarray",
+    "parameters": {},
+    "note": "This property returns the actual data values stored in the sparse representation, excluding the values that are equal to the fill_value.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).astype(\"Sparse[int]\").sparse\nprint(x.sp_values)",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).astype(\"Sparse[int]\").sparse\nprint(x.sp_values)",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "Series.sparse.to_coo": {
+    "signature": "Series.sparse.to_coo(row_levels=(0,), column_levels=(1,), sort_labels=False)",
+    "description": "Create a scipy.sparse.coo_matrix from a Series with MultiIndex.",
+    "returns": "scipy.sparse.coo_matrix",
+    "parameters": {
+      "row_levels": "MultiIndex levels to use for row coordinates, specified by name or index.",
+      "column_levels": "MultiIndex levels to use for column coordinates, specified by name or index.",
+      "sort_labels": "Sort the row and column labels before forming the sparse matrix. When row_levels and/or column_levels refer to a single level, set to True for a faster execution."
+    },
+    "note": "Use row_levels and column_levels to determine the row and column coordinates respectively.",
+    "example": "import pandas as pd\nx = pd.Series([2, 4, 3, 7]).set_axis(pd.MultiIndex.from_product([[\"a\", \"b\"], [1, 2]])).astype(\"Sparse[int]\")\nprint(x.sparse.to_coo())",
+    "playground": {
+      "template": "import pandas as pd\nx = pd.Series({{values}}).set_axis(pd.MultiIndex.from_product([[\"a\", \"b\"], [1, 2]])).astype(\"Sparse[int]\")\nprint(x.sparse.to_coo())",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "default": [
+            2,
+            4,
+            3,
+            7
+          ],
+          "type": "array"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "ao.nn.quantizable.LSTM": {
+    "signature": "ao.nn.quantizable.LSTM(input_size, hidden_size, num_layers=1, bias=True, batch_first=False, dropout=0.0, bidirectional=False, device=None, dtype=None, *, split_gates=False)",
+    "description": "A quantizable long short-term memory (LSTM).",
+    "parameters": {
+      "input_size": "Input size argument for LSTM.",
+      "hidden_size": "Hidden size argument for LSTM.",
+      "num_layers": "Num layers argument for LSTM.",
+      "bias": "Optional additive bias.",
+      "batch_first": "Batch first argument for LSTM.",
+      "dropout": "Dropout argument for LSTM.",
+      "bidirectional": "Bidirectional argument for LSTM.",
+      "device": "Device on which to allocate the tensor.",
+      "dtype": "Element type of the tensor.",
+      "split_gates": "Split gates argument for LSTM."
+    },
+    "returns": "ao.nn.quantizable.LSTM",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.ao.nn.quantizable.LSTM",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable\n    print(inspect.getdoc(torch.ao.nn.quantizable.LSTM) or 'ao.nn.quantizable.LSTM(input_size, hidden_size, num_layers=1, bias=True, batch_first=False, dropout=0.0, bidirectional=False, device=None, dtype=None, *, split_gates=False)\\nA quantizable long short-term memory (LSTM).\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.LSTM.html#torch.ao.nn.quantizable.LSTM')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.LSTM.html#torch.ao.nn.quantizable.LSTM')",
+    "inspection": true
+  },
+  "ao.nn.quantizable.MultiheadAttention": {
+    "signature": "ao.nn.quantizable.MultiheadAttention(embed_dim, num_heads, dropout=0.0, bias=True, add_bias_kv=False, add_zero_attn=False, kdim=None, vdim=None, batch_first=False, device=None, dtype=None)",
+    "description": "Allows the model to jointly attend to information from different representation subspaces.",
+    "parameters": {
+      "embed_dim": "Total dimension of the model.",
+      "num_heads": "Num heads argument for MultiheadAttention.",
+      "dropout": "Dropout argument for MultiheadAttention.",
+      "bias": "Optional additive bias.",
+      "add_bias_kv": "Add bias kv argument for MultiheadAttention.",
+      "add_zero_attn": "Add zero attn argument for MultiheadAttention.",
+      "kdim": "Kdim argument for MultiheadAttention.",
+      "vdim": "Vdim argument for MultiheadAttention.",
+      "batch_first": "Batch first argument for MultiheadAttention.",
+      "device": "Device on which to allocate the tensor.",
+      "dtype": "Element type of the tensor."
+    },
+    "returns": "ao.nn.quantizable.MultiheadAttention",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.modules.activation.MultiheadAttention",
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.ao.nn.quantizable.MultiheadAttention",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable\n    print(inspect.getdoc(torch.ao.nn.quantizable.MultiheadAttention) or 'ao.nn.quantizable.MultiheadAttention(embed_dim, num_heads, dropout=0.0, bias=True, add_bias_kv=False, add_zero_attn=False, kdim=None, vdim=None, batch_first=False, device=None, dtype=None)\\nAllows the model to jointly attend to information from different representation subspaces.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.MultiheadAttention.html#torch.ao.nn.quantizable.MultiheadAttention')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.MultiheadAttention.html#torch.ao.nn.quantizable.MultiheadAttention')",
+    "inspection": true
+  },
+  "ao.nn.quantizable.MultiheadAttention.dequantize": {
+    "signature": "ao.nn.quantizable.MultiheadAttention.dequantize()",
+    "description": "Utility to convert the quantized MHA back to float.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable\n    print(inspect.getdoc(torch.ao.nn.quantizable.MultiheadAttention.dequantize) or 'ao.nn.quantizable.MultiheadAttention.dequantize()\\nUtility to convert the quantized MHA back to float.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.MultiheadAttention.html#torch.ao.nn.quantizable.MultiheadAttention.dequantize')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.MultiheadAttention.html#torch.ao.nn.quantizable.MultiheadAttention.dequantize')",
+    "inspection": true
+  },
+  "ao.nn.quantizable.MultiheadAttention.forward": {
+    "signature": "ao.nn.quantizable.MultiheadAttention.forward(query, key, value, key_padding_mask=None, need_weights=True, attn_mask=None, average_attn_weights=True, is_causal=False)",
+    "description": "Allows the model to jointly attend to information from different representation subspaces.",
+    "parameters": {
+      "query": "Query argument for forward.",
+      "key": "Key argument for forward.",
+      "value": "Value to apply.",
+      "key_padding_mask": "if provided, specified padding elements in the key will be ignored by the attention. When given a binary mask and a value is True, the corresponding value on the attention layer will be ignored.",
+      "need_weights": "output attn_output_weights.",
+      "attn_mask": "2D or 3D mask that prevents attention to certain positions. A 2D mask will be broadcasted for all the batches while a 3D mask allows to specify a different mask for the entries of each batch.",
+      "average_attn_weights": "Average attn weights argument for forward.",
+      "is_causal": "Is causal argument for forward."
+    },
+    "returns": "tuple[Tensor, Tensor | None]",
+    "note": "Call the module directly in application code so registered hooks also run.",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable\n    print(inspect.getdoc(torch.ao.nn.quantizable.MultiheadAttention.forward) or 'ao.nn.quantizable.MultiheadAttention.forward(query, key, value, key_padding_mask=None, need_weights=True, attn_mask=None, average_attn_weights=True, is_causal=False)\\nAllows the model to jointly attend to information from different representation subspaces.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.MultiheadAttention.html#torch.ao.nn.quantizable.MultiheadAttention.forward')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.MultiheadAttention.html#torch.ao.nn.quantizable.MultiheadAttention.forward')",
+    "inspection": true
+  },
+  "ao.nn.quantizable.modules.activation.MultiheadAttention": {
+    "signature": "ao.nn.quantizable.modules.activation.MultiheadAttention(embed_dim, num_heads, dropout=0.0, bias=True, add_bias_kv=False, add_zero_attn=False, kdim=None, vdim=None, batch_first=False, device=None, dtype=None)",
+    "description": "Allows the model to jointly attend to information from different representation subspaces.",
+    "parameters": {
+      "embed_dim": "Total dimension of the model.",
+      "num_heads": "Num heads argument for MultiheadAttention.",
+      "dropout": "Dropout argument for MultiheadAttention.",
+      "bias": "Optional additive bias.",
+      "add_bias_kv": "Add bias kv argument for MultiheadAttention.",
+      "add_zero_attn": "Add zero attn argument for MultiheadAttention.",
+      "kdim": "Kdim argument for MultiheadAttention.",
+      "vdim": "Vdim argument for MultiheadAttention.",
+      "batch_first": "Batch first argument for MultiheadAttention.",
+      "device": "Device on which to allocate the tensor.",
+      "dtype": "Element type of the tensor."
+    },
+    "returns": "ao.nn.quantizable.modules.activation.MultiheadAttention",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.modules.activation.MultiheadAttention",
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.ao.nn.quantizable.modules.activation.MultiheadAttention",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable.modules.activation\n    print(inspect.getdoc(torch.ao.nn.quantizable.modules.activation.MultiheadAttention) or 'ao.nn.quantizable.modules.activation.MultiheadAttention(embed_dim, num_heads, dropout=0.0, bias=True, add_bias_kv=False, add_zero_attn=False, kdim=None, vdim=None, batch_first=False, device=None, dtype=None)\\nAllows the model to jointly attend to information from different representation subspaces.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.activation.MultiheadAttention.html#torch.ao.nn.quantizable.modules.activation.MultiheadAttention')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.activation.MultiheadAttention.html#torch.ao.nn.quantizable.modules.activation.MultiheadAttention')",
+    "inspection": true
+  },
+  "ao.nn.quantizable.modules.activation.MultiheadAttention.dequantize": {
+    "signature": "ao.nn.quantizable.modules.activation.MultiheadAttention.dequantize()",
+    "description": "Utility to convert the quantized MHA back to float.",
+    "parameters": {},
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable.modules.activation\n    print(inspect.getdoc(torch.ao.nn.quantizable.modules.activation.MultiheadAttention.dequantize) or 'ao.nn.quantizable.modules.activation.MultiheadAttention.dequantize()\\nUtility to convert the quantized MHA back to float.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.activation.MultiheadAttention.html#torch.ao.nn.quantizable.modules.activation.MultiheadAttention.dequantize')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.activation.MultiheadAttention.html#torch.ao.nn.quantizable.modules.activation.MultiheadAttention.dequantize')",
+    "inspection": true
+  },
+  "ao.nn.quantizable.modules.activation.MultiheadAttention.forward": {
+    "signature": "ao.nn.quantizable.modules.activation.MultiheadAttention.forward(query, key, value, key_padding_mask=None, need_weights=True, attn_mask=None, average_attn_weights=True, is_causal=False)",
+    "description": "Allows the model to jointly attend to information from different representation subspaces.",
+    "parameters": {
+      "query": "Query argument for forward.",
+      "key": "Key argument for forward.",
+      "value": "Value to apply.",
+      "key_padding_mask": "if provided, specified padding elements in the key will be ignored by the attention. When given a binary mask and a value is True, the corresponding value on the attention layer will be ignored.",
+      "need_weights": "output attn_output_weights.",
+      "attn_mask": "2D or 3D mask that prevents attention to certain positions. A 2D mask will be broadcasted for all the batches while a 3D mask allows to specify a different mask for the entries of each batch.",
+      "average_attn_weights": "Average attn weights argument for forward.",
+      "is_causal": "Is causal argument for forward."
+    },
+    "returns": "tuple[Tensor, Tensor | None]",
+    "note": "Call the module directly in application code so registered hooks also run.",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable.modules.activation\n    print(inspect.getdoc(torch.ao.nn.quantizable.modules.activation.MultiheadAttention.forward) or 'ao.nn.quantizable.modules.activation.MultiheadAttention.forward(query, key, value, key_padding_mask=None, need_weights=True, attn_mask=None, average_attn_weights=True, is_causal=False)\\nAllows the model to jointly attend to information from different representation subspaces.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.activation.MultiheadAttention.html#torch.ao.nn.quantizable.modules.activation.MultiheadAttention.forward')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.activation.MultiheadAttention.html#torch.ao.nn.quantizable.modules.activation.MultiheadAttention.forward')",
+    "inspection": true
+  },
+  "ao.nn.quantizable.modules.rnn.LSTM": {
+    "signature": "ao.nn.quantizable.modules.rnn.LSTM(input_size, hidden_size, num_layers=1, bias=True, batch_first=False, dropout=0.0, bidirectional=False, device=None, dtype=None, *, split_gates=False)",
+    "description": "A quantizable long short-term memory (LSTM).",
+    "parameters": {
+      "input_size": "Input size argument for LSTM.",
+      "hidden_size": "Hidden size argument for LSTM.",
+      "num_layers": "Num layers argument for LSTM.",
+      "bias": "Optional additive bias.",
+      "batch_first": "Batch first argument for LSTM.",
+      "dropout": "Dropout argument for LSTM.",
+      "bidirectional": "Bidirectional argument for LSTM.",
+      "device": "Device on which to allocate the tensor.",
+      "dtype": "Element type of the tensor.",
+      "split_gates": "Split gates argument for LSTM."
+    },
+    "returns": "ao.nn.quantizable.modules.rnn.LSTM",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.ao.nn.quantizable.modules.rnn.LSTM",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable.modules.rnn\n    print(inspect.getdoc(torch.ao.nn.quantizable.modules.rnn.LSTM) or 'ao.nn.quantizable.modules.rnn.LSTM(input_size, hidden_size, num_layers=1, bias=True, batch_first=False, dropout=0.0, bidirectional=False, device=None, dtype=None, *, split_gates=False)\\nA quantizable long short-term memory (LSTM).\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.rnn.LSTM.html#torch.ao.nn.quantizable.modules.rnn.LSTM')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.rnn.LSTM.html#torch.ao.nn.quantizable.modules.rnn.LSTM')",
+    "inspection": true
+  },
+  "ao.nn.quantizable.modules.rnn.LSTMCell": {
+    "signature": "ao.nn.quantizable.modules.rnn.LSTMCell(input_dim, hidden_dim, bias=True, device=None, dtype=None, *, split_gates=False)",
+    "description": "A quantizable long short-term memory (LSTM) cell.",
+    "parameters": {
+      "input_dim": "Input dim argument for LSTMCell.",
+      "hidden_dim": "Hidden dim argument for LSTMCell.",
+      "bias": "Optional additive bias.",
+      "device": "Device on which to allocate the tensor.",
+      "dtype": "Element type of the tensor.",
+      "split_gates": "Split gates argument for LSTMCell."
+    },
+    "returns": "ao.nn.quantizable.modules.rnn.LSTMCell",
+    "note": "Call the layer on an input tensor. Use eval() to switch training-dependent layers to evaluation behavior.",
+    "bases": [
+      "torch.nn.Module"
+    ],
+    "resultType": "torch.ao.nn.quantizable.modules.rnn.LSTMCell",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable.modules.rnn\n    print(inspect.getdoc(torch.ao.nn.quantizable.modules.rnn.LSTMCell) or 'ao.nn.quantizable.modules.rnn.LSTMCell(input_dim, hidden_dim, bias=True, device=None, dtype=None, *, split_gates=False)\\nA quantizable long short-term memory (LSTM) cell.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.rnn.LSTMCell.html#torch.ao.nn.quantizable.modules.rnn.LSTMCell')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.rnn.LSTMCell.html#torch.ao.nn.quantizable.modules.rnn.LSTMCell')",
+    "inspection": true
+  },
+  "ao.nn.quantizable.modules.rnn.LSTMCell.from_params": {
+    "signature": "ao.nn.quantizable.modules.rnn.LSTMCell.from_params(wi, wh, bi=None, bh=None, split_gates=False)",
+    "description": "Uses the weights and biases to create a new LSTM cell.",
+    "parameters": {
+      "wi": "Wi argument for from_params.",
+      "wh": "Wh argument for from_params.",
+      "bi": "Bi argument for from_params.",
+      "bh": "Bh argument for from_params.",
+      "split_gates": "Split gates argument for from_params."
+    },
+    "returns": "Depends on input",
+    "note": "Check torch.__version__ if this API is missing from the installed build.",
+    "example": "import inspect\ntry:\n    import torch.ao.nn.quantizable.modules.rnn\n    print(inspect.getdoc(torch.ao.nn.quantizable.modules.rnn.LSTMCell.from_params) or 'ao.nn.quantizable.modules.rnn.LSTMCell.from_params(wi, wh, bi=None, bh=None, split_gates=False)\\nUses the weights and biases to create a new LSTM cell.\\nhttps://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.rnn.LSTMCell.html#torch.ao.nn.quantizable.modules.rnn.LSTMCell.from_params')\nexcept (ImportError, AttributeError, RuntimeError, OSError, AssertionError) as error:\n    print(\"Unavailable in this build:\", error)\n    print('https://docs.pytorch.org/docs/2.16/generated/torch.ao.nn.quantizable.modules.rnn.LSTMCell.html#torch.ao.nn.quantizable.modules.rnn.LSTMCell.from_params')",
+    "inspection": true
+  }
+}

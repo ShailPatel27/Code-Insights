@@ -1,0 +1,1095 @@
+{
+  "random_projection.GaussianRandomProjection": {
+    "signature": "random_projection.GaussianRandomProjection(n_components='auto', *, eps=0.1, compute_inverse_components=False, random_state=None)",
+    "description": "Reduce dimensionality through Gaussian random projection.",
+    "returns": "GaussianRandomProjection instance",
+    "parameters": {
+      "n_components": "Dimensionality of the target projection space.",
+      "eps": "Parameter to control the quality of the embedding according to the Johnson-Lindenstrauss lemma when n_components is set to 'auto'. The value should be strictly positive.",
+      "compute_inverse_components": "Learn the inverse transform by computing the pseudo-inverse of the components during fit. Note that computing the pseudo-inverse does not scale well to large matrices.",
+      "random_state": "Controls the pseudo random number generator used to generate the projection matrix at fit time. Pass an int for reproducible output across multiple function calls. See Glossary <random_state>."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.random_projection.GaussianRandomProjection",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nprint(model)"
+  },
+  "random_projection.GaussianRandomProjection.components_": {
+    "signature": "random_projection.GaussianRandomProjection.components_",
+    "description": "Random matrix used for the projection.",
+    "returns": "ndarray of shape (n_components, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.components_)",
+    "playground": {
+      "template": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.components_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.GaussianRandomProjection.feature_names_in_": {
+    "signature": "random_projection.GaussianRandomProjection.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nimport inspect\n\ndef read_after_fit(model: GaussianRandomProjection):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(GaussianRandomProjection).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "random_projection.GaussianRandomProjection.fit": {
+    "signature": "random_projection.GaussianRandomProjection.fit(X, y=None)",
+    "description": "Generate a sparse random projection matrix.",
+    "returns": "GaussianRandomProjection instance",
+    "parameters": {
+      "X": "Training set: only the shape is used to find optimal random matrix dimensions based on the theory referenced in the afore mentioned papers.",
+      "y": "Not used, present here for API consistency by convention."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.random_projection.GaussianRandomProjection",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit(X))",
+    "playground": {
+      "template": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nprint(model.fit(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.GaussianRandomProjection.fit_transform": {
+    "signature": "random_projection.GaussianRandomProjection.fit_transform(X, y=None, **fit_params)",
+    "description": "Fit to data, then transform it.",
+    "returns": "X_new : ndarray array of shape (n_samples, n_features_new)",
+    "parameters": {
+      "X": "Input samples.",
+      "y": "Target values (None for unsupervised transformations).",
+      "fit_params": "Additional fit parameters. Pass only if the estimator accepts additional params in its fit method."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit_transform(X))",
+    "playground": {
+      "template": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nprint(model.fit_transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.GaussianRandomProjection.get_feature_names_out": {
+    "signature": "random_projection.GaussianRandomProjection.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Only used to validate feature names with the names seen in fit."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.GaussianRandomProjection.get_metadata_routing": {
+    "signature": "random_projection.GaussianRandomProjection.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nprint(model.get_metadata_routing())"
+  },
+  "random_projection.GaussianRandomProjection.get_params": {
+    "signature": "random_projection.GaussianRandomProjection.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nprint(model.get_params(deep=False))"
+  },
+  "random_projection.GaussianRandomProjection.inverse_components_": {
+    "signature": "random_projection.GaussianRandomProjection.inverse_components_",
+    "description": "Pseudo-inverse of the components, only computed if compute_inverse_components is True.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nimport inspect\n\ndef read_after_fit(model: GaussianRandomProjection):\n    return model.inverse_components_\n\nprint(inspect.getdoc(GaussianRandomProjection).split(\"inverse_components_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "random_projection.GaussianRandomProjection.inverse_transform": {
+    "signature": "random_projection.GaussianRandomProjection.inverse_transform(X)",
+    "description": "Project data back to its original space.",
+    "returns": "X_original : ndarray of shape (n_samples, n_features)",
+    "parameters": {
+      "X": "Data to be transformed back."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.inverse_transform(model.transform(X)))",
+    "playground": {
+      "template": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.inverse_transform(model.transform(X)))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.GaussianRandomProjection.n_components_": {
+    "signature": "random_projection.GaussianRandomProjection.n_components_",
+    "description": "Concrete number of components computed when n_components=\"auto\".",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.n_components_)",
+    "playground": {
+      "template": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.n_components_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.GaussianRandomProjection.n_features_in_": {
+    "signature": "random_projection.GaussianRandomProjection.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.GaussianRandomProjection.set_output": {
+    "signature": "random_projection.GaussianRandomProjection.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "GaussianRandomProjection instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.random_projection.GaussianRandomProjection",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nprint(model.set_output(transform=\"default\"))"
+  },
+  "random_projection.GaussianRandomProjection.set_params": {
+    "signature": "random_projection.GaussianRandomProjection.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "GaussianRandomProjection instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.random_projection.GaussianRandomProjection",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nprint(model.set_params())"
+  },
+  "random_projection.GaussianRandomProjection.transform": {
+    "signature": "random_projection.GaussianRandomProjection.transform(X)",
+    "description": "Project the data by using matrix product with the random matrix.",
+    "returns": "X_new : ndarray of shape (n_samples, n_components)",
+    "parameters": {
+      "X": "The input data to project into a smaller dimensional space."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.random_projection import GaussianRandomProjection\nmodel = GaussianRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.SparseRandomProjection": {
+    "signature": "random_projection.SparseRandomProjection(n_components='auto', *, density='auto', eps=0.1, dense_output=False, compute_inverse_components=False, random_state=None)",
+    "description": "Reduce dimensionality through sparse random projection.",
+    "returns": "SparseRandomProjection instance",
+    "parameters": {
+      "n_components": "Dimensionality of the target projection space.",
+      "density": "Ratio in the range (0, 1] of non-zero component in the random projection matrix.",
+      "eps": "Parameter to control the quality of the embedding according to the Johnson-Lindenstrauss lemma when n_components is set to 'auto'. This value should be strictly positive.",
+      "dense_output": "If True, ensure that the output of the random projection is a dense numpy array even if the input and random projection matrix are both sparse.",
+      "compute_inverse_components": "Learn the inverse transform by computing the pseudo-inverse of the components during fit.",
+      "random_state": "Controls the pseudo random number generator used to generate the projection matrix at fit time. Pass an int for reproducible output across multiple function calls. See Glossary <random_state>."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.random_projection.SparseRandomProjection",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nprint(model)"
+  },
+  "random_projection.SparseRandomProjection.components_": {
+    "signature": "random_projection.SparseRandomProjection.components_",
+    "description": "Random matrix used for the projection. Sparse matrix will be of CSR format.",
+    "returns": "sparse matrix of shape (n_components, n_features)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.components_)",
+    "playground": {
+      "template": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.components_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.SparseRandomProjection.density_": {
+    "signature": "random_projection.SparseRandomProjection.density_",
+    "description": "Concrete density computed from when density = \"auto\".",
+    "returns": "float in range 0.0 - 1.0",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.density_)",
+    "playground": {
+      "template": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.density_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.SparseRandomProjection.feature_names_in_": {
+    "signature": "random_projection.SparseRandomProjection.feature_names_in_",
+    "description": "Names of features seen during fit. Defined only when X has feature names that are all strings.",
+    "returns": "ndarray of shape (n_features_in_,)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.random_projection import SparseRandomProjection\nimport inspect\n\ndef read_after_fit(model: SparseRandomProjection):\n    return model.feature_names_in_\n\nprint(inspect.getdoc(SparseRandomProjection).split(\"feature_names_in_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "random_projection.SparseRandomProjection.fit": {
+    "signature": "random_projection.SparseRandomProjection.fit(X, y=None)",
+    "description": "Generate a sparse random projection matrix.",
+    "returns": "SparseRandomProjection instance",
+    "parameters": {
+      "X": "Training set: only the shape is used to find optimal random matrix dimensions based on the theory referenced in the afore mentioned papers.",
+      "y": "Not used, present here for API consistency by convention."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "sklearn.random_projection.SparseRandomProjection",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit(X))",
+    "playground": {
+      "template": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nprint(model.fit(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.SparseRandomProjection.fit_transform": {
+    "signature": "random_projection.SparseRandomProjection.fit_transform(X, y=None, **fit_params)",
+    "description": "Fit to data, then transform it.",
+    "returns": "X_new : ndarray array of shape (n_samples, n_features_new)",
+    "parameters": {
+      "X": "Input samples.",
+      "y": "Target values (None for unsupervised transformations).",
+      "fit_params": "Additional fit parameters. Pass only if the estimator accepts additional params in its fit method."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nprint(model.fit_transform(X))",
+    "playground": {
+      "template": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nprint(model.fit_transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.SparseRandomProjection.get_feature_names_out": {
+    "signature": "random_projection.SparseRandomProjection.get_feature_names_out(input_features=None)",
+    "description": "Get output feature names for transformation.",
+    "returns": "feature_names_out : ndarray of str objects",
+    "parameters": {
+      "input_features": "Only used to validate feature names with the names seen in fit."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.get_feature_names_out())",
+    "playground": {
+      "template": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.get_feature_names_out())",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.SparseRandomProjection.get_metadata_routing": {
+    "signature": "random_projection.SparseRandomProjection.get_metadata_routing()",
+    "description": "Get metadata routing of this object.",
+    "returns": "routing : MetadataRequest",
+    "parameters": {},
+    "note": "Inspect which optional inputs the estimator accepts or routes to its components.",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nprint(model.get_metadata_routing())"
+  },
+  "random_projection.SparseRandomProjection.get_params": {
+    "signature": "random_projection.SparseRandomProjection.get_params(deep=True)",
+    "description": "Get parameters for this estimator.",
+    "returns": "params : dict",
+    "parameters": {
+      "deep": "If True, will return the parameters for this estimator and contained subobjects that are estimators."
+    },
+    "note": "With deep=True the result also includes parameters of nested estimators.",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nprint(model.get_params(deep=False))"
+  },
+  "random_projection.SparseRandomProjection.inverse_components_": {
+    "signature": "random_projection.SparseRandomProjection.inverse_components_",
+    "description": "Pseudo-inverse of the components, only computed if compute_inverse_components is True.",
+    "returns": "ndarray of shape (n_features, n_components)",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "resultType": "numpy.ndarray",
+    "inspection": true,
+    "example": "from sklearn.random_projection import SparseRandomProjection\nimport inspect\n\ndef read_after_fit(model: SparseRandomProjection):\n    return model.inverse_components_\n\nprint(inspect.getdoc(SparseRandomProjection).split(\"inverse_components_ :\", 1)[-1].split(\"\\n\\n\")[0])"
+  },
+  "random_projection.SparseRandomProjection.inverse_transform": {
+    "signature": "random_projection.SparseRandomProjection.inverse_transform(X)",
+    "description": "Project data back to its original space.",
+    "returns": "X_original : ndarray of shape (n_samples, n_features)",
+    "parameters": {
+      "X": "Data to be transformed back."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "resultType": "numpy.ndarray",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.inverse_transform(model.transform(X)))",
+    "playground": {
+      "template": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.inverse_transform(model.transform(X)))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.SparseRandomProjection.n_components_": {
+    "signature": "random_projection.SparseRandomProjection.n_components_",
+    "description": "Concrete number of components computed when n_components=\"auto\".",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.n_components_)",
+    "playground": {
+      "template": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.n_components_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.SparseRandomProjection.n_features_in_": {
+    "signature": "random_projection.SparseRandomProjection.n_features_in_",
+    "description": "Number of features seen during fit.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Read this attribute after fitting. Availability can depend on the estimator settings and input data.",
+    "attribute": true,
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.n_features_in_)",
+    "playground": {
+      "template": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.n_features_in_)",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.SparseRandomProjection.set_output": {
+    "signature": "random_projection.SparseRandomProjection.set_output(*, transform=None)",
+    "description": "Set output container.",
+    "returns": "SparseRandomProjection instance",
+    "parameters": {
+      "transform": "Configure output of transform and fit_transform."
+    },
+    "note": "The output setting affects transform and fit_transform. DataFrame formats require the corresponding library.",
+    "resultType": "sklearn.random_projection.SparseRandomProjection",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nprint(model.set_output(transform=\"default\"))"
+  },
+  "random_projection.SparseRandomProjection.set_params": {
+    "signature": "random_projection.SparseRandomProjection.set_params(**params)",
+    "description": "Set the parameters of this estimator.",
+    "returns": "SparseRandomProjection instance",
+    "parameters": {
+      "params": "Estimator parameters."
+    },
+    "note": "Use component__parameter for nested settings. Refit the estimator after changing its parameters.",
+    "resultType": "sklearn.random_projection.SparseRandomProjection",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nprint(model.set_params())"
+  },
+  "random_projection.SparseRandomProjection.transform": {
+    "signature": "random_projection.SparseRandomProjection.transform(X)",
+    "description": "Project the data by using matrix product with the random matrix.",
+    "returns": "X_new : {ndarray, sparse matrix} of shape (n_samples, n_components)",
+    "parameters": {
+      "X": "The input data to project into a smaller dimensional space."
+    },
+    "note": "Fit on training data only. Use the fitted estimator on held-out samples.",
+    "example": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = [[1, 2], [2, 1], [1, 1], [2, 3], [6, 5], [5, 6], [6, 7], [7, 5]]\nmodel.fit(X)\nprint(model.transform(X))",
+    "playground": {
+      "template": "from sklearn.random_projection import SparseRandomProjection\nmodel = SparseRandomProjection(n_components=1, random_state=42)\nX = {{samples}}\nmodel.fit(X)\nprint(model.transform(X))",
+      "inputs": [
+        {
+          "name": "samples",
+          "label": "Input samples",
+          "type": "array",
+          "default": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "random_projection.johnson_lindenstrauss_min_dim": {
+    "signature": "random_projection.johnson_lindenstrauss_min_dim(n_samples, *, eps=0.1)",
+    "description": "Find a 'safe' number of components to randomly project to.",
+    "returns": "n_components : int or ndarray of int",
+    "parameters": {
+      "n_samples": "Number of samples that should be an integer greater than 0. If an array is given, it will compute a safe number of components array-wise.",
+      "eps": "Maximum distortion rate in the range (0, 1) as defined by the Johnson-Lindenstrauss lemma. If an array is given, it will compute a safe number of components array-wise."
+    },
+    "note": "Check the input types and defaults against your installed scikit-learn version.",
+    "inspection": true,
+    "example": "from sklearn.random_projection import johnson_lindenstrauss_min_dim\nimport inspect\nprint(inspect.getdoc(johnson_lindenstrauss_min_dim) or johnson_lindenstrauss_min_dim)"
+  }
+}

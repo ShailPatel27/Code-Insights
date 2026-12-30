@@ -1,0 +1,13 @@
+{
+  "utils.asyncio.async_unsafe": {
+    "signature": "async_unsafe(message)",
+    "description": "Decorator to mark functions as async-unsafe. Someone trying to access the function while in an async context will get an error message.",
+    "returns": "Depends on the implementation",
+    "parameters": {
+      "message": "Message to display."
+    },
+    "note": "This preview reads the installed documentation without invoking async_unsafe.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.utils.asyncio import async_unsafe\nprint(getattr(async_unsafe, \"__doc__\", None) or \"async_unsafe\")",
+    "inspection": true
+  }
+}

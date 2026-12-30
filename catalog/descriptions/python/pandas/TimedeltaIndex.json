@@ -1,0 +1,168 @@
+{
+  "TimedeltaIndex.as_unit": {
+    "signature": "TimedeltaIndex.as_unit(unit)",
+    "description": "Convert to a dtype with the given unit resolution.",
+    "returns": "TimedeltaIndex",
+    "parameters": {
+      "unit": "{'s', 'ms', 'us', 'ns'}"
+    },
+    "note": "This method is for converting the dtype of a DatetimeIndex or TimedeltaIndex to a new dtype with the given unit resolution/precision.",
+    "resultType": "pandas.TimedeltaIndex",
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.as_unit(\"ms\"))"
+  },
+  "TimedeltaIndex.asi8": {
+    "signature": "TimedeltaIndex.asi8",
+    "description": "Return Integer representation of the values.",
+    "returns": "numpy.ndarray",
+    "parameters": {},
+    "note": "For DatetimeIndex and TimedeltaIndex, the values are the number of time units (determined by the index resolution) since the epoch. For PeriodIndex, the values are ordinals.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.asi8)"
+  },
+  "TimedeltaIndex.ceil": {
+    "signature": "TimedeltaIndex.ceil(freq, ambiguous='raise', nonexistent='raise')",
+    "description": "Perform ceil operation on the data to the specified freq.",
+    "returns": "TimedeltaIndex",
+    "parameters": {
+      "freq": "The frequency level to ceil the index to. Must be a fixed frequency like 's' (second) not 'ME' (month end). See frequency aliases <timeseries.offset_aliases> for a list of possible freq values.",
+      "ambiguous": "Accepted for compatibility with DatetimeIndex.ceil; has no effect since TimedeltaIndex values are never tz-aware.",
+      "nonexistent": "Accepted for compatibility with DatetimeIndex.ceil; has no effect since TimedeltaIndex values are never tz-aware."
+    },
+    "note": "This method rounds each timedelta value in the Series/Index up to the specified frequency (i.e., towards positive infinity).",
+    "resultType": "pandas.TimedeltaIndex",
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.ceil(\"h\"))"
+  },
+  "TimedeltaIndex.components": {
+    "signature": "TimedeltaIndex.components",
+    "description": "Return a DataFrame of the individual resolution components of the Timedeltas.",
+    "returns": "DataFrame",
+    "parameters": {},
+    "note": "The components (days, hours, minutes seconds, milliseconds, microseconds, nanoseconds) are returned as columns in a DataFrame.",
+    "attribute": true,
+    "resultType": "pandas.DataFrame",
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.components)"
+  },
+  "TimedeltaIndex.days": {
+    "signature": "TimedeltaIndex.days",
+    "description": "Number of days for each element.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "This attribute returns the number of whole days in each timedelta value. It represents the days component of the duration, not the total duration expressed in days.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.days)"
+  },
+  "TimedeltaIndex.floor": {
+    "signature": "TimedeltaIndex.floor(freq, ambiguous='raise', nonexistent='raise')",
+    "description": "Perform floor operation on the data to the specified freq.",
+    "returns": "TimedeltaIndex",
+    "parameters": {
+      "freq": "The frequency level to floor the index to. Must be a fixed frequency like 's' (second) not 'ME' (month end). See frequency aliases <timeseries.offset_aliases> for a list of possible freq values.",
+      "ambiguous": "Accepted for compatibility with DatetimeIndex.floor; has no effect since TimedeltaIndex values are never tz-aware.",
+      "nonexistent": "Accepted for compatibility with DatetimeIndex.floor; has no effect since TimedeltaIndex values are never tz-aware."
+    },
+    "note": "This method rounds each timedelta value in the Series/Index down to the specified frequency (i.e., towards negative infinity).",
+    "resultType": "pandas.TimedeltaIndex",
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.floor(\"h\"))"
+  },
+  "TimedeltaIndex.inferred_freq": {
+    "signature": "TimedeltaIndex.inferred_freq",
+    "description": "Return the inferred frequency of the index.",
+    "returns": "str or None",
+    "parameters": {},
+    "note": "Attempts to determine the frequency of the index by analyzing the differences between consecutive values using infer_freq.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.inferred_freq)"
+  },
+  "TimedeltaIndex.mean": {
+    "signature": "TimedeltaIndex.mean(*, skipna=True, axis=0)",
+    "description": "Return the mean value of the Array.",
+    "returns": "scalar",
+    "parameters": {
+      "skipna": "Whether to ignore any NaT elements.",
+      "axis": "Axis for the function to be applied on."
+    },
+    "note": "This method computes the arithmetic mean of the datetime or timedelta values in the index, optionally skipping NaT values.",
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.mean())"
+  },
+  "TimedeltaIndex.microseconds": {
+    "signature": "TimedeltaIndex.microseconds",
+    "description": "Number of microseconds (>= 0 and less than 1 second) for each element.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "This attribute returns the microseconds component of each timedelta value, which is the number of microseconds remaining after subtracting whole seconds. Values range from 0 to 999999.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.microseconds)"
+  },
+  "TimedeltaIndex.nanoseconds": {
+    "signature": "TimedeltaIndex.nanoseconds",
+    "description": "Number of nanoseconds (>= 0 and less than 1 microsecond) for each element.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "This attribute returns the nanoseconds component of each timedelta value, which is the number of nanoseconds remaining after subtracting whole microseconds. Values range from 0 to 999.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.nanoseconds)"
+  },
+  "TimedeltaIndex.round": {
+    "signature": "TimedeltaIndex.round(freq, ambiguous='raise', nonexistent='raise')",
+    "description": "Perform round operation on the data to the specified freq.",
+    "returns": "TimedeltaIndex",
+    "parameters": {
+      "freq": "The frequency level to round the index to. Must be a fixed frequency like 's' (second) not 'ME' (month end). See frequency aliases <timeseries.offset_aliases> for a list of possible freq values.",
+      "ambiguous": "Accepted for compatibility with DatetimeIndex.round; has no effect since TimedeltaIndex values are never tz-aware.",
+      "nonexistent": "Accepted for compatibility with DatetimeIndex.round; has no effect since TimedeltaIndex values are never tz-aware."
+    },
+    "note": "This method rounds each timedelta value in the Series/Index to the nearest specified frequency using standard rounding rules (round half to even).",
+    "resultType": "pandas.TimedeltaIndex",
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.round(\"h\"))"
+  },
+  "TimedeltaIndex.seconds": {
+    "signature": "TimedeltaIndex.seconds",
+    "description": "Number of seconds (>= 0 and less than 1 day) for each element.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "This attribute returns the seconds component of each timedelta value, which is the number of seconds remaining after subtracting whole days. Values range from 0 to 86399.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.seconds)"
+  },
+  "TimedeltaIndex.to_frame": {
+    "signature": "TimedeltaIndex.to_frame(index=True, name=...)",
+    "description": "Create a DataFrame with a column containing the Index.",
+    "returns": "DataFrame",
+    "parameters": {
+      "index": "Set the index of the returned DataFrame as the original Index.",
+      "name": "The passed name should substitute for the index name (if it has one)."
+    },
+    "note": "This method wraps the Index values into a single-column DataFrame, optionally preserving the original Index as the new DataFrame's index.",
+    "resultType": "pandas.DataFrame",
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.to_frame())"
+  },
+  "TimedeltaIndex.to_pytimedelta": {
+    "signature": "TimedeltaIndex.to_pytimedelta()",
+    "description": "Return an ndarray of datetime.timedelta objects.",
+    "returns": "numpy.ndarray",
+    "parameters": {},
+    "note": "Each element of the TimedeltaIndex is converted to the corresponding native Python datetime.timedelta object.",
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.to_pytimedelta())"
+  },
+  "TimedeltaIndex.to_series": {
+    "signature": "TimedeltaIndex.to_series(index=None, name=None)",
+    "description": "Create a Series with both index and values equal to the index keys.",
+    "returns": "Series",
+    "parameters": {
+      "index": "Index of resulting Series. If None, defaults to original index.",
+      "name": "Name of resulting Series. If None, defaults to name of original index."
+    },
+    "note": "Useful with map for returning an indexer based on an index.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.to_series())"
+  },
+  "TimedeltaIndex.unit": {
+    "signature": "TimedeltaIndex.unit",
+    "description": "The precision unit of the datetime data.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Returns the precision unit for the dtype of the index. This is the smallest time frame that can be stored within this dtype.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.timedelta_range(\"1h\", periods=4, freq=\"h\")\nprint(x.unit)"
+  }
+}

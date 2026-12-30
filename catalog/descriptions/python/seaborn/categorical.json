@@ -1,0 +1,673 @@
+{
+  "catplot": {
+    "signature": "catplot(data=None, *, x=None, y=None, hue=None, row=None, col=None, kind='strip', estimator='mean', errorbar=('ci', 95), n_boot=1000, seed=None, units=None, weights=None, order=None, hue_order=None, row_order=None, col_order=None, col_wrap=None, height=5, aspect=1, log_scale=None, native_scale=False, formatter=None, orient=None, color=None, palette=None, hue_norm=None, legend='auto', legend_out=True, sharex=True, sharey=True, margin_titles=False, facet_kws=None, ci=<deprecated>, **kwargs)",
+    "description": "Figure-level interface for drawing categorical plots onto a FacetGrid.",
+    "returns": "FacetGrid",
+    "parameters": {
+      "data": "Dataset for plotting. If x and y are absent, this is interpreted as wide-form. Otherwise it is expected to be long-form.",
+      "x": "Inputs for plotting long-form data. See examples for interpretation.",
+      "y": "Inputs for plotting long-form data. See examples for interpretation.",
+      "hue": "Inputs for plotting long-form data. See examples for interpretation.",
+      "row": "Categorical variables that will determine the faceting of the grid.",
+      "col": "Categorical variables that will determine the faceting of the grid.",
+      "kind": "The kind of plot to draw, corresponds to the name of a categorical axes-level plotting function. Options are: \"strip\", \"swarm\", \"box\", \"violin\", \"boxen\", \"point\", \"bar\", or \"count\".",
+      "estimator": "Statistical function to estimate within each categorical bin.",
+      "errorbar": "Name of errorbar method (either \"ci\", \"pi\", \"se\", or \"sd\"), or a tuple with a method name and a level parameter, or a function that maps from a vector to a (min, max) interval, or None to hide errorbar.",
+      "n_boot": "Number of bootstrap samples used to compute confidence intervals.",
+      "seed": "Seed or random number generator for reproducible bootstrapping.",
+      "units": "Identifier of sampling units; used by the errorbar function to perform a multilevel bootstrap and account for repeated measures",
+      "weights": "Data values or column used to compute weighted statistics. Note that the use of weights may limit other statistical options.",
+      "order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "hue_order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "row_order": "Order to organize the rows and/or columns of the grid in; otherwise the orders are inferred from the data objects.",
+      "col_order": "Order to organize the rows and/or columns of the grid in; otherwise the orders are inferred from the data objects.",
+      "col_wrap": "\"Wrap\" the column variable at this width, so that the column facets span multiple rows. Incompatible with a row facet.",
+      "height": "Height (in inches) of each facet. See also: aspect.",
+      "aspect": "Aspect ratio of each facet, so that aspect * height gives the width of each facet in inches.",
+      "log_scale": "Set axis scale(s) to log.",
+      "native_scale": "When True, numeric or datetime values on the categorical axis will maintain their original scaling rather than being converted to fixed indices.",
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels.",
+      "orient": "Orientation of the plot (vertical or horizontal).",
+      "color": "Single color for the elements in the plot.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "hue_norm": "Normalization in data units for colormap applied to the hue variable when it is numeric. Not relevant if hue is categorical.",
+      "legend": "How to draw the legend.",
+      "legend_out": "If True, the figure size will be extended, and the legend will be drawn outside the plot on the center right.",
+      "sharex": "Use common horizontal limits across subplots.",
+      "sharey": "Use common vertical limits across subplots.",
+      "margin_titles": "If True, the titles for the row variable are drawn to the right of the last column. This option is experimental and may not work in all cases.",
+      "facet_kws": "Dictionary of other keyword arguments to pass to FacetGrid.",
+      "ci": "Size of the confidence interval to draw when aggregating.",
+      "kwargs": "Other keyword arguments are passed through to the underlying plotting function."
+    },
+    "note": "This function creates a figure. Use an axes-level function to draw inside an existing subplot.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.catplot(data=df, x=\"group\", y=\"y\"))",
+    "resultType": "seaborn.FacetGrid",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.catplot(data=df, x=\"group\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "stripplot": {
+    "signature": "stripplot(data=None, *, x=None, y=None, hue=None, order=None, hue_order=None, jitter=True, dodge=False, orient=None, color=None, palette=None, size=5, edgecolor=<default>, linewidth=0, hue_norm=None, log_scale=None, native_scale=False, formatter=None, legend='auto', ax=None, **kwargs)",
+    "description": "Draw a categorical scatterplot using jitter to reduce overplotting.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "data": "Dataset for plotting. If x and y are absent, this is interpreted as wide-form. Otherwise it is expected to be long-form.",
+      "x": "Inputs for plotting long-form data. See examples for interpretation.",
+      "y": "Inputs for plotting long-form data. See examples for interpretation.",
+      "hue": "Inputs for plotting long-form data. See examples for interpretation.",
+      "order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "hue_order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "jitter": "Amount of jitter (only along the categorical axis) to apply.",
+      "dodge": "When a hue variable is assigned, setting this to True will separate the strips for different hue levels along the categorical axis and narrow the amount of space allotedto each strip.",
+      "orient": "Orientation of the plot (vertical or horizontal).",
+      "color": "Single color for the elements in the plot.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "size": "Radius of the markers, in points.",
+      "edgecolor": "Color of the lines around each point.",
+      "linewidth": "Width of the lines that frame the plot elements.",
+      "hue_norm": "Normalization in data units for colormap applied to the hue variable when it is numeric. Not relevant if hue is categorical.",
+      "log_scale": "Set axis scale(s) to log.",
+      "native_scale": "When True, numeric or datetime values on the categorical axis will maintain their original scaling rather than being converted to fixed indices.",
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels.",
+      "legend": "How to draw the legend.",
+      "ax": "Returns the Axes object with the plot drawn onto it.",
+      "kwargs": "Other keyword arguments are passed through to matplotlib.axes.Axes.scatter."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.stripplot(data=df, x=\"group\", y=\"y\"))",
+    "resultType": "matplotlib.axes.Axes",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.stripplot(data=df, x=\"group\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "swarmplot": {
+    "signature": "swarmplot(data=None, *, x=None, y=None, hue=None, order=None, hue_order=None, dodge=False, orient=None, color=None, palette=None, size=5, edgecolor=None, linewidth=0, hue_norm=None, log_scale=None, native_scale=False, formatter=None, legend='auto', warn_thresh=0.05, ax=None, **kwargs)",
+    "description": "Draw a categorical scatterplot with points adjusted to be non-overlapping.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "data": "Dataset for plotting. If x and y are absent, this is interpreted as wide-form. Otherwise it is expected to be long-form.",
+      "x": "Inputs for plotting long-form data. See examples for interpretation.",
+      "y": "Inputs for plotting long-form data. See examples for interpretation.",
+      "hue": "Inputs for plotting long-form data. See examples for interpretation.",
+      "order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "hue_order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "dodge": "When a hue variable is assigned, setting this to True will separate the swarms for different hue levels along the categorical axis and narrow the amount of space allotedto each strip.",
+      "orient": "Orientation of the plot (vertical or horizontal).",
+      "color": "Single color for the elements in the plot.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "size": "Radius of the markers, in points.",
+      "edgecolor": "Color of the lines around each point. If you pass \"gray\", the brightness is determined by the color palette used for the body of the points.",
+      "linewidth": "Width of the lines that frame the plot elements.",
+      "hue_norm": "Either a pair of values that set the normalization range in data units or an object that will map from data units into a [0, 1] interval. Usage implies numeric mapping.",
+      "log_scale": "Set axis scale(s) to log.",
+      "native_scale": "When True, numeric or datetime values on the categorical axis will maintain their original scaling rather than being converted to fixed indices.",
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels.",
+      "legend": "How to draw the legend.",
+      "warn_thresh": "Fraction of points that may be clipped before a warning appears.",
+      "ax": "Returns the Axes object with the plot drawn onto it.",
+      "kwargs": "Other keyword arguments are passed through to matplotlib.axes.Axes.scatter."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.swarmplot(data=df, x=\"group\", y=\"y\"))",
+    "resultType": "matplotlib.axes.Axes",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.swarmplot(data=df, x=\"group\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "boxplot": {
+    "signature": "boxplot(data=None, *, x=None, y=None, hue=None, order=None, hue_order=None, orient=None, color=None, palette=None, saturation=0.75, fill=True, dodge='auto', width=0.8, gap=0, whis=1.5, linecolor='auto', linewidth=None, fliersize=None, hue_norm=None, native_scale=False, log_scale=None, formatter=None, legend='auto', ax=None, **kwargs)",
+    "description": "Draw a box plot to show distributions with respect to categories.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "data": "Dataset for plotting. If x and y are absent, this is interpreted as wide-form. Otherwise it is expected to be long-form.",
+      "x": "Inputs for plotting long-form data. See examples for interpretation.",
+      "y": "Inputs for plotting long-form data. See examples for interpretation.",
+      "hue": "Inputs for plotting long-form data. See examples for interpretation.",
+      "order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "hue_order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "orient": "Orientation of the plot (vertical or horizontal).",
+      "color": "Single color for the elements in the plot.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "saturation": "Proportion of the original saturation to draw fill colors in.",
+      "fill": "If True, use a solid patch. Otherwise, draw as line art.",
+      "dodge": "When hue mapping is used, whether elements should be narrowed and shifted along the orient axis to eliminate overlap.",
+      "width": "Width allotted to each element on the orient axis. When native_scale=True, it is relative to the minimum distance between two values in the native scale.",
+      "gap": "Shrink on the orient axis by this factor to add a gap between dodged elements.",
+      "whis": "Paramater that controls whisker length.",
+      "linecolor": "Color to use for line elements, when fill is True.",
+      "linewidth": "Width of the lines that frame the plot elements.",
+      "fliersize": "Size of the markers used to indicate outlier observations.",
+      "hue_norm": "Normalization in data units for colormap applied to the hue variable when it is numeric. Not relevant if hue is categorical.",
+      "native_scale": "When True, numeric or datetime values on the categorical axis will maintain their original scaling rather than being converted to fixed indices.",
+      "log_scale": "Set axis scale(s) to log.",
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels.",
+      "legend": "How to draw the legend.",
+      "ax": "Returns the Axes object with the plot drawn onto it.",
+      "kwargs": "Other keyword arguments are passed through to matplotlib.axes.Axes.boxplot."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.boxplot(data=df, x=\"group\", y=\"y\"))",
+    "resultType": "matplotlib.axes.Axes",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.boxplot(data=df, x=\"group\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "violinplot": {
+    "signature": "violinplot(data=None, *, x=None, y=None, hue=None, order=None, hue_order=None, orient=None, color=None, palette=None, saturation=0.75, fill=True, inner='box', split=False, width=0.8, dodge='auto', gap=0, linewidth=None, linecolor='auto', cut=2, gridsize=100, bw_method='scott', bw_adjust=1, density_norm='area', common_norm=False, hue_norm=None, formatter=None, log_scale=None, native_scale=False, legend='auto', scale=<deprecated>, scale_hue=<deprecated>, bw=<deprecated>, inner_kws=None, ax=None, **kwargs)",
+    "description": "Draw a patch representing a KDE and add observations or box plot statistics.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "data": "Dataset for plotting. If x and y are absent, this is interpreted as wide-form. Otherwise it is expected to be long-form.",
+      "x": "Inputs for plotting long-form data. See examples for interpretation.",
+      "y": "Inputs for plotting long-form data. See examples for interpretation.",
+      "hue": "Inputs for plotting long-form data. See examples for interpretation.",
+      "order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "hue_order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "orient": "Orientation of the plot (vertical or horizontal).",
+      "color": "Single color for the elements in the plot.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "saturation": "Proportion of the original saturation to draw fill colors in.",
+      "fill": "If True, use a solid patch. Otherwise, draw as line art.",
+      "inner": "Representation of the data in the violin interior. One of the following:",
+      "split": "Show an un-mirrored distribution, alternating sides when using hue.",
+      "width": "Width allotted to each element on the orient axis. When native_scale=True, it is relative to the minimum distance between two values in the native scale.",
+      "dodge": "When hue mapping is used, whether elements should be narrowed and shifted along the orient axis to eliminate overlap.",
+      "gap": "Shrink on the orient axis by this factor to add a gap between dodged elements.",
+      "linewidth": "Width of the lines that frame the plot elements.",
+      "linecolor": "Color to use for line elements, when fill is True.",
+      "cut": "Distance, in units of bandwidth, to extend the density past extreme datapoints. Set to 0 to limit the violin within the data range.",
+      "gridsize": "Number of points in the discrete grid used to evaluate the KDE.",
+      "bw_method": "Either the name of a reference rule or the scale factor to use when computing the kernel bandwidth.",
+      "bw_adjust": "Factor that scales the bandwidth to use more or less smoothing.",
+      "density_norm": "Method that normalizes each density to determine the violin's width.",
+      "common_norm": "When True, normalize the density across all violins.",
+      "hue_norm": "Normalization in data units for colormap applied to the hue variable when it is numeric. Not relevant if hue is categorical.",
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels.",
+      "log_scale": "Set axis scale(s) to log.",
+      "native_scale": "When True, numeric or datetime values on the categorical axis will maintain their original scaling rather than being converted to fixed indices.",
+      "legend": "How to draw the legend.",
+      "scale": ".. deprecated:: v0.13.0 See density_norm.",
+      "scale_hue": ".. deprecated:: v0.13.0 See common_norm.",
+      "bw": ".. deprecated:: v0.13.0 See bw_method and bw_adjust.",
+      "inner_kws": "Keyword arguments for the \"inner\" plot, passed to one of:",
+      "ax": "Returns the Axes object with the plot drawn onto it.",
+      "kwargs": "Keyword arguments for the violin patches, passsed through to matplotlib.axes.Axes.fill_between."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.violinplot(data=df, x=\"group\", y=\"y\"))",
+    "resultType": "matplotlib.axes.Axes",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.violinplot(data=df, x=\"group\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "boxenplot": {
+    "signature": "boxenplot(data=None, *, x=None, y=None, hue=None, order=None, hue_order=None, orient=None, color=None, palette=None, saturation=0.75, fill=True, dodge='auto', width=0.8, gap=0, linewidth=None, linecolor=None, width_method='exponential', k_depth='tukey', outlier_prop=0.007, trust_alpha=0.05, showfliers=True, hue_norm=None, log_scale=None, native_scale=False, formatter=None, legend='auto', scale=<deprecated>, box_kws=None, flier_kws=None, line_kws=None, ax=None, **kwargs)",
+    "description": "Draw an enhanced box plot for larger datasets.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "data": "Dataset for plotting. If x and y are absent, this is interpreted as wide-form. Otherwise it is expected to be long-form.",
+      "x": "Inputs for plotting long-form data. See examples for interpretation.",
+      "y": "Inputs for plotting long-form data. See examples for interpretation.",
+      "hue": "Inputs for plotting long-form data. See examples for interpretation.",
+      "order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "hue_order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "orient": "Orientation of the plot (vertical or horizontal).",
+      "color": "Single color for the elements in the plot.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "saturation": "Proportion of the original saturation to draw fill colors in.",
+      "fill": "If True, use a solid patch. Otherwise, draw as line art.",
+      "dodge": "When hue mapping is used, whether elements should be narrowed and shifted along the orient axis to eliminate overlap.",
+      "width": "Width allotted to each element on the orient axis. When native_scale=True, it is relative to the minimum distance between two values in the native scale.",
+      "gap": "Shrink on the orient axis by this factor to add a gap between dodged elements.",
+      "linewidth": "Width of the lines that frame the plot elements.",
+      "linecolor": "Color to use for line elements, when fill is True.",
+      "width_method": "Method to use for the width of the letter value boxes:",
+      "k_depth": "The number of levels to compute and draw in each tail:",
+      "outlier_prop": "Proportion of data expected to be outliers; used when k_depth=\"proportion\".",
+      "trust_alpha": "Confidence threshold for most extreme level; used when k_depth=\"trustworthy\".",
+      "showfliers": "If False, suppress the plotting of outliers.",
+      "hue_norm": "Normalization in data units for colormap applied to the hue variable when it is numeric. Not relevant if hue is categorical.",
+      "log_scale": "Set axis scale(s) to log.",
+      "native_scale": "When True, numeric or datetime values on the categorical axis will maintain their original scaling rather than being converted to fixed indices.",
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels.",
+      "legend": "How to draw the legend.",
+      "scale": ".. deprecated:: v0.13.0 See density_norm.",
+      "box_kws": "Keyword arguments for the box artists; passed to matplotlib.patches.Rectangle.",
+      "flier_kws": "Keyword arguments for the scatter denoting the outlier observations; passed to matplotlib.axes.Axes.scatter.",
+      "line_kws": "Keyword arguments for the line denoting the median; passed to matplotlib.axes.Axes.plot.",
+      "ax": "Returns the Axes object with the plot drawn onto it.",
+      "kwargs": "Other keyword arguments are passed to matplotlib.patches.Rectangle, superceded by those in box_kws."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.boxenplot(data=df, x=\"group\", y=\"y\"))",
+    "resultType": "matplotlib.axes.Axes",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.boxenplot(data=df, x=\"group\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "pointplot": {
+    "signature": "pointplot(data=None, *, x=None, y=None, hue=None, order=None, hue_order=None, estimator='mean', errorbar=('ci', 95), n_boot=1000, seed=None, units=None, weights=None, color=None, palette=None, hue_norm=None, markers=<default>, linestyles=<default>, dodge=False, log_scale=None, native_scale=False, orient=None, capsize=0, formatter=None, legend='auto', err_kws=None, ci=<deprecated>, errwidth=<deprecated>, join=<deprecated>, scale=<deprecated>, ax=None, **kwargs)",
+    "description": "Show point estimates and errors using lines with markers.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "data": "Dataset for plotting. If x and y are absent, this is interpreted as wide-form. Otherwise it is expected to be long-form.",
+      "x": "Inputs for plotting long-form data. See examples for interpretation.",
+      "y": "Inputs for plotting long-form data. See examples for interpretation.",
+      "hue": "Inputs for plotting long-form data. See examples for interpretation.",
+      "order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "hue_order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "estimator": "Statistical function to estimate within each categorical bin.",
+      "errorbar": "Name of errorbar method (either \"ci\", \"pi\", \"se\", or \"sd\"), or a tuple with a method name and a level parameter, or a function that maps from a vector to a (min, max) interval, or None to hide errorbar.",
+      "n_boot": "Number of bootstrap samples used to compute confidence intervals.",
+      "seed": "Seed or random number generator for reproducible bootstrapping.",
+      "units": "Identifier of sampling units; used by the errorbar function to perform a multilevel bootstrap and account for repeated measures",
+      "weights": "Data values or column used to compute weighted statistics. Note that the use of weights may limit other statistical options.",
+      "color": "Single color for the elements in the plot.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "hue_norm": "Either a pair of values that set the normalization range in data units or an object that will map from data units into a [0, 1] interval. Usage implies numeric mapping.",
+      "markers": "Markers to use for each of the hue levels.",
+      "linestyles": "Line styles to use for each of the hue levels.",
+      "dodge": "Amount to separate the points for each level of the hue variable along the categorical axis. Setting to True will apply a small default.",
+      "log_scale": "Set axis scale(s) to log.",
+      "native_scale": "When True, numeric or datetime values on the categorical axis will maintain their original scaling rather than being converted to fixed indices.",
+      "orient": "Orientation of the plot (vertical or horizontal).",
+      "capsize": "Width of the \"caps\" on error bars, relative to bar spacing.",
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels.",
+      "legend": "How to draw the legend.",
+      "err_kws": "Parameters of matplotlib.lines.Line2D, for the error bar artists.",
+      "ci": "Level of the confidence interval to show, in [0, 100].",
+      "errwidth": "Thickness of error bar lines (and caps), in points.",
+      "join": "If True, connect point estimates with a line.",
+      "scale": "Scale factor for the plot elements.",
+      "ax": "Returns the Axes object with the plot drawn onto it.",
+      "kwargs": "Other parameters are passed through to matplotlib.lines.Line2D."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.pointplot(data=df, x=\"group\", y=\"y\"))",
+    "resultType": "matplotlib.axes.Axes",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.pointplot(data=df, x=\"group\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "barplot": {
+    "signature": "barplot(data=None, *, x=None, y=None, hue=None, order=None, hue_order=None, estimator='mean', errorbar=('ci', 95), n_boot=1000, seed=None, units=None, weights=None, orient=None, color=None, palette=None, saturation=0.75, fill=True, hue_norm=None, width=0.8, dodge='auto', gap=0, log_scale=None, native_scale=False, formatter=None, legend='auto', capsize=0, err_kws=None, ci=<deprecated>, errcolor=<deprecated>, errwidth=<deprecated>, ax=None, **kwargs)",
+    "description": "Show point estimates and errors as rectangular bars.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "data": "Dataset for plotting. If x and y are absent, this is interpreted as wide-form. Otherwise it is expected to be long-form.",
+      "x": "Inputs for plotting long-form data. See examples for interpretation.",
+      "y": "Inputs for plotting long-form data. See examples for interpretation.",
+      "hue": "Inputs for plotting long-form data. See examples for interpretation.",
+      "order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "hue_order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "estimator": "Statistical function to estimate within each categorical bin.",
+      "errorbar": "Name of errorbar method (either \"ci\", \"pi\", \"se\", or \"sd\"), or a tuple with a method name and a level parameter, or a function that maps from a vector to a (min, max) interval, or None to hide errorbar.",
+      "n_boot": "Number of bootstrap samples used to compute confidence intervals.",
+      "seed": "Seed or random number generator for reproducible bootstrapping.",
+      "units": "Identifier of sampling units; used by the errorbar function to perform a multilevel bootstrap and account for repeated measures",
+      "weights": "Data values or column used to compute weighted statistics. Note that the use of weights may limit other statistical options.",
+      "orient": "Orientation of the plot (vertical or horizontal).",
+      "color": "Single color for the elements in the plot.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "saturation": "Proportion of the original saturation to draw fill colors in.",
+      "fill": "If True, use a solid patch. Otherwise, draw as line art.",
+      "hue_norm": "Normalization in data units for colormap applied to the hue variable when it is numeric. Not relevant if hue is categorical.",
+      "width": "Width allotted to each element on the orient axis. When native_scale=True, it is relative to the minimum distance between two values in the native scale.",
+      "dodge": "When hue mapping is used, whether elements should be narrowed and shifted along the orient axis to eliminate overlap.",
+      "gap": "Shrink on the orient axis by this factor to add a gap between dodged elements.",
+      "log_scale": "Set axis scale(s) to log.",
+      "native_scale": "When True, numeric or datetime values on the categorical axis will maintain their original scaling rather than being converted to fixed indices.",
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels.",
+      "legend": "How to draw the legend.",
+      "capsize": "Width of the \"caps\" on error bars, relative to bar spacing.",
+      "err_kws": "Parameters of matplotlib.lines.Line2D, for the error bar artists.",
+      "ci": "Level of the confidence interval to show, in [0, 100].",
+      "errcolor": "Color used for the error bar lines.",
+      "errwidth": "Thickness of error bar lines (and caps), in points.",
+      "ax": "Returns the Axes object with the plot drawn onto it.",
+      "kwargs": "Other parameters are passed through to matplotlib.patches.Rectangle."
+    },
+    "note": "The default bar height is a mean. Use countplot for frequencies.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.barplot(data=df, x=\"group\", y=\"y\"))",
+    "resultType": "matplotlib.axes.Axes",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.barplot(data=df, x=\"group\", y=\"y\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "countplot": {
+    "signature": "countplot(data=None, *, x=None, y=None, hue=None, order=None, hue_order=None, orient=None, color=None, palette=None, saturation=0.75, fill=True, hue_norm=None, stat='count', width=0.8, dodge='auto', gap=0, log_scale=None, native_scale=False, formatter=None, legend='auto', ax=None, **kwargs)",
+    "description": "Show the counts of observations in each categorical bin using bars.",
+    "returns": "matplotlib.axes.Axes",
+    "parameters": {
+      "data": "Dataset for plotting. If x and y are absent, this is interpreted as wide-form. Otherwise it is expected to be long-form.",
+      "x": "Inputs for plotting long-form data. See examples for interpretation.",
+      "y": "Inputs for plotting long-form data. See examples for interpretation.",
+      "hue": "Inputs for plotting long-form data. See examples for interpretation.",
+      "order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "hue_order": "Order to plot the categorical levels in; otherwise the levels are inferred from the data objects.",
+      "orient": "Orientation of the plot (vertical or horizontal).",
+      "color": "Single color for the elements in the plot.",
+      "palette": "Colors to use for the different levels of the hue variable. Should be something that can be interpreted by color_palette, or a dictionary mapping hue levels to matplotlib colors.",
+      "saturation": "Proportion of the original saturation to draw fill colors in.",
+      "fill": "Whether to fill the interior of each mark.",
+      "hue_norm": "Normalization in data units for colormap applied to the hue variable when it is numeric. Not relevant if hue is categorical.",
+      "stat": "Statistic to compute; when not 'count', bar heights will be normalized so that they sum to 100 (for 'percent') or 1 (otherwise) across the plot.",
+      "width": "Width allotted to each element on the orient axis. When native_scale=True, it is relative to the minimum distance between two values in the native scale.",
+      "dodge": "When hue mapping is used, whether elements should be narrowed and shifted along the orient axis to eliminate overlap.",
+      "gap": "Shrink on the orient axis by this factor to add a gap between dodged elements.",
+      "log_scale": "Set axis scale(s) to log.",
+      "native_scale": "When True, numeric or datetime values on the categorical axis will maintain their original scaling rather than being converted to fixed indices.",
+      "formatter": "Function for converting categorical data into strings. Affects both grouping and tick labels.",
+      "legend": "How to draw the legend.",
+      "ax": "Returns the Axes object with the plot drawn onto it.",
+      "kwargs": "Other parameters are passed through to matplotlib.patches.Rectangle."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": [2, 5, 3, 6, 4, 8], \"group\": [\"A\", \"B\"] * 3})\nprint(sns.countplot(data=df, x=\"group\"))",
+    "resultType": "matplotlib.axes.Axes",
+    "playground": {
+      "template": "import seaborn as sns\nimport pandas as pd\ndf = pd.DataFrame({\"x\": [1, 2, 3, 4, 5, 6], \"y\": {{scores}}, \"group\": [\"A\", \"B\"] * 3})\nprint(sns.countplot(data=df, x=\"group\"))",
+      "inputs": [
+        {
+          "name": "scores",
+          "label": "Scores (six values)",
+          "type": "array",
+          "default": [
+            2,
+            5,
+            3,
+            6,
+            4,
+            8
+          ]
+        }
+      ]
+    }
+  },
+  "categorical.Beeswarm": {
+    "signature": "categorical.Beeswarm(orient='x', width=0.8, warn_thresh=0.05)",
+    "description": "Modifies a scatterplot artist to show a beeswarm plot.",
+    "returns": "categorical.Beeswarm",
+    "parameters": {
+      "orient": "Dimension along which the data are sorted / aggregated. Equivalently, the \"independent variable\" of the resulting function.",
+      "width": "Width allotted to each element on the orient axis. When native_scale=True, it is relative to the minimum distance between two values in the native scale.",
+      "warn_thresh": "Fraction of points that may be clipped before a warning appears."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nprint(sns.categorical.Beeswarm())",
+    "resultType": "seaborn.categorical.Beeswarm"
+  },
+  "categorical.Beeswarm.add_gutters": {
+    "signature": "categorical.Beeswarm.add_gutters(points, center, trans_fwd, trans_inv)",
+    "description": "Stop points from extending beyond their territory.",
+    "returns": "None",
+    "parameters": {
+      "points": "Point coordinates to constrain within the category.",
+      "center": "Whether the center of the palette is light or dark",
+      "trans_fwd": "Forward mapping into plot coordinates.",
+      "trans_inv": "Inverse mapping into data coordinates."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.Beeswarm.add_gutters) or inspect.signature(sns.categorical.Beeswarm.add_gutters))",
+    "inspection": true
+  },
+  "categorical.Beeswarm.beeswarm": {
+    "signature": "categorical.Beeswarm.beeswarm(orig_xyr)",
+    "description": "Adjust x position of points to avoid overlaps.",
+    "returns": "Array of adjusted coordinates",
+    "parameters": {
+      "orig_xyr": "Original positions and radii, one row per point."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.Beeswarm.beeswarm) or inspect.signature(sns.categorical.Beeswarm.beeswarm))",
+    "inspection": true
+  },
+  "categorical.Beeswarm.could_overlap": {
+    "signature": "categorical.Beeswarm.could_overlap(xyr_i, swarm)",
+    "description": "Return a list of all swarm points that could overlap with target.",
+    "returns": "Array of nearby points",
+    "parameters": {
+      "xyr_i": "Position and radius of the point being placed.",
+      "swarm": "Points that have already been positioned."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.Beeswarm.could_overlap) or inspect.signature(sns.categorical.Beeswarm.could_overlap))",
+    "inspection": true
+  },
+  "categorical.Beeswarm.first_non_overlapping_candidate": {
+    "signature": "categorical.Beeswarm.first_non_overlapping_candidate(candidates, neighbors)",
+    "description": "Find the first candidate that does not overlap with the swarm.",
+    "returns": "First available position",
+    "parameters": {
+      "candidates": "Possible positions to check for collisions.",
+      "neighbors": "Nearby points that could overlap the candidate."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.Beeswarm.first_non_overlapping_candidate) or inspect.signature(sns.categorical.Beeswarm.first_non_overlapping_candidate))",
+    "inspection": true
+  },
+  "categorical.Beeswarm.position_candidates": {
+    "signature": "categorical.Beeswarm.position_candidates(xyr_i, neighbors)",
+    "description": "Return a list of coordinates that might be valid by adjusting x.",
+    "returns": "Array of possible positions",
+    "parameters": {
+      "xyr_i": "Position and radius of the point being placed.",
+      "neighbors": "Nearby points that could overlap the candidate."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.Beeswarm.position_candidates) or inspect.signature(sns.categorical.Beeswarm.position_candidates))",
+    "inspection": true
+  },
+  "categorical.BoxPlotArtists": {
+    "signature": "categorical.BoxPlotArtists(box, median, whiskers, caps, fliers, mean)",
+    "description": "BoxPlotArtists(box, median, whiskers, caps, fliers, mean)",
+    "returns": "categorical.BoxPlotArtists",
+    "parameters": {
+      "box": "Artist for the box spanning the quartiles.",
+      "median": "Line indicating the median.",
+      "whiskers": "Line artists extending from the box.",
+      "caps": "Artists marking the whisker endpoints.",
+      "fliers": "Markers for points beyond the whiskers.",
+      "mean": "Artist indicating the mean."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.BoxPlotArtists) or inspect.signature(sns.categorical.BoxPlotArtists))",
+    "resultType": "seaborn.categorical.BoxPlotArtists",
+    "inspection": true
+  },
+  "categorical.BoxPlotArtists.count": {
+    "signature": "categorical.BoxPlotArtists.count(value, /)",
+    "description": "Return number of occurrences of value.",
+    "returns": "int",
+    "parameters": {
+      "value": "Value to look for or assign."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.BoxPlotArtists.count) or inspect.signature(sns.categorical.BoxPlotArtists.count))",
+    "inspection": true
+  },
+  "categorical.BoxPlotArtists.index": {
+    "signature": "categorical.BoxPlotArtists.index(value, start=0, stop=9223372036854775807, /)",
+    "description": "Return first index of value.",
+    "returns": "int",
+    "parameters": {
+      "value": "Value to look for or assign.",
+      "start": "The hue value at the start of the helix.",
+      "stop": "Exclusive end index for the search."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.BoxPlotArtists.index) or inspect.signature(sns.categorical.BoxPlotArtists.index))",
+    "inspection": true
+  },
+  "categorical.BoxPlotContainer": {
+    "signature": "categorical.BoxPlotContainer(artist_dict)",
+    "description": "Group the artists that make up a box plot into one container.",
+    "returns": "categorical.BoxPlotContainer",
+    "parameters": {
+      "artist_dict": "Mapping of component names to the artists returned by Axes.boxplot."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.BoxPlotContainer) or inspect.signature(sns.categorical.BoxPlotContainer))",
+    "resultType": "seaborn.categorical.BoxPlotContainer",
+    "inspection": true
+  },
+  "categorical.BoxPlotContainer.get_children": {
+    "signature": "categorical.BoxPlotContainer.get_children()",
+    "description": "List the component artists in the box plot.",
+    "returns": "List of artists",
+    "parameters": {},
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.BoxPlotContainer.get_children) or inspect.signature(sns.categorical.BoxPlotContainer.get_children))",
+    "inspection": true
+  },
+  "categorical.BoxPlotContainer.get_label": {
+    "signature": "categorical.BoxPlotContainer.get_label()",
+    "description": "Read the label associated with the box plot.",
+    "returns": "str",
+    "parameters": {},
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.BoxPlotContainer.get_label) or inspect.signature(sns.categorical.BoxPlotContainer.get_label))",
+    "inspection": true
+  },
+  "categorical.BoxPlotContainer.remove": {
+    "signature": "categorical.BoxPlotContainer.remove()",
+    "description": "Remove the box plot artists from the axes.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.BoxPlotContainer.remove) or inspect.signature(sns.categorical.BoxPlotContainer.remove))",
+    "inspection": true
+  },
+  "categorical.BoxPlotContainer.set_label": {
+    "signature": "categorical.BoxPlotContainer.set_label(value)",
+    "description": "Assign a label to the box plot container.",
+    "returns": "None",
+    "parameters": {
+      "value": "Value to look for or assign."
+    },
+    "note": "Specify order explicitly when the category sequence matters.",
+    "example": "import seaborn as sns\nimport inspect\nprint(inspect.getdoc(sns.categorical.BoxPlotContainer.set_label) or inspect.signature(sns.categorical.BoxPlotContainer.set_label))",
+    "inspection": true
+  }
+}

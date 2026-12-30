@@ -1,0 +1,124 @@
+{
+  "JSONDecoder": {
+    "signature": "JSONDecoder(*, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, strict=True, object_pairs_hook=None, array_hook=None)",
+    "description": "Configures a reusable parser for JSON text.",
+    "returns": "JSONDecoder",
+    "note": "By default, duplicate keys keep only their final value. Use object_pairs_hook to inspect every pair.",
+    "example": "import json\nreader = json.JSONDecoder(object_pairs_hook=list)\nprint(reader.decode('{\"x\": 1, \"x\": 2}'))",
+    "parameters": {
+      "object_hook": "Transform each decoded object after its members have been read.",
+      "parse_float": "Convert the text of each fractional or exponential number, for example with decimal.Decimal.",
+      "parse_int": "Convert the text of each integer. The default uses int.",
+      "parse_constant": "Handle the nonstandard tokens NaN, Infinity and -Infinity. Raise ValueError here to reject them.",
+      "object_pairs_hook": "Receive an ordered list of pairs for each object, preserving duplicate keys. Takes priority over object_hook.",
+      "array_hook": "Transform each decoded list, including nested arrays. Available in Python 3.15 and later.",
+      "strict": "False allows literal control characters inside strings. This option does not govern nonfinite numbers."
+    },
+    "resultType": "json.JSONDecoder",
+    "playground": {
+      "template": "import json\nfrom io import StringIO\nimport sys\ntext = {{text}}\noptions = {}\nif {{tuples}}:\n    if sys.version_info >= (3, 15):\n        options[\"array_hook\"] = tuple\n    else:\n        print(\"array_hook requires Python 3.15+. Keeping lists.\")\ntry:\n    value = json.JSONDecoder(**options).decode(text)\n    print(value)\nexcept json.JSONDecodeError as error:\n    print(error)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "JSON text",
+          "type": "string",
+          "default": "{\"scores\": [3, 5], \"ready\": true}"
+        },
+        {
+          "name": "tuples",
+          "label": "Convert arrays to tuples (3.15+)",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "output": "[('x', 1), ('x', 2)]"
+  },
+  "JSONDecoder.decode": {
+    "signature": "JSONDecoder.decode(s)",
+    "description": "Parses one complete JSON document from a string.",
+    "returns": "Python value",
+    "note": "Leading and trailing whitespace are allowed. Use raw_decode() for a document followed by more data.",
+    "example": "import json\nreader = json.JSONDecoder()\nprint(reader.decode('[true, null, 3]'))",
+    "parameters": {
+      "s": "Text containing one JSON value. Use json.loads for bytes."
+    },
+    "playground": {
+      "template": "import json\nfrom io import StringIO\nimport sys\ntext = {{text}}\noptions = {}\nif {{tuples}}:\n    if sys.version_info >= (3, 15):\n        options[\"array_hook\"] = tuple\n    else:\n        print(\"array_hook requires Python 3.15+. Keeping lists.\")\ntry:\n    value = json.JSONDecoder(**options).decode(text)\n    print(value)\nexcept json.JSONDecodeError as error:\n    print(error)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "JSON text",
+          "type": "string",
+          "default": "{\"scores\": [3, 5], \"ready\": true}"
+        },
+        {
+          "name": "tuples",
+          "label": "Convert arrays to tuples (3.15+)",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "output": "[True, None, 3]"
+  },
+  "JSONDecoder.raw_decode": {
+    "signature": "JSONDecoder.raw_decode(s, idx=0)",
+    "description": "Reads one JSON value at a given character position and reports where it ends.",
+    "returns": "tuple of (value, end index)",
+    "note": "Start at the first character of the value. The returned index points just past the value, before trailing whitespace.",
+    "example": "import json\nreader = json.JSONDecoder()\ntext = '  [1, 2] next'\nvalue, end = reader.raw_decode(text, idx=2)\nprint(value, end, text[end:].strip())",
+    "parameters": {
+      "s": "JSON text that may have more content after the first value.",
+      "idx": "Zero-based character offset where parsing begins. Leading whitespace is not skipped."
+    },
+    "resultType": "tuple",
+    "playground": {
+      "template": "import json\ntext = {{text}}\nstart = len(text) - len(text.lstrip())\ntry:\n    value, end = json.JSONDecoder().raw_decode(text, start)\n    print(\"Value\", value)\n    print(\"Remaining text\", repr(text[end:]))\nexcept json.JSONDecodeError as error:\n    print(error)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "JSON and trailing text",
+          "type": "string",
+          "default": "  [1, 2] next"
+        }
+      ]
+    },
+    "output": "[1, 2] 8 next"
+  },
+  "detect_encoding": {
+    "signature": "detect_encoding(b)",
+    "description": "Infers a text encoding from the leading bytes of a JSON document.",
+    "returns": "str",
+    "note": "This CPython helper is outside json.__all__. It checks byte order marks and zero bytes, then falls back to UTF-8 without validating the document.",
+    "example": "import json\npayload = '[1, 2]'.encode(\"utf-16\")\nprint(json.detect_encoding(payload))",
+    "parameters": {
+      "b": "Bytes or bytearray containing the start of a document."
+    },
+    "resultType": "str",
+    "playground": {
+      "template": "import json\npayload = json.dumps({{text}}).encode({{encoding}})\nprint(json.detect_encoding(payload))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Hello"
+        },
+        {
+          "name": "encoding",
+          "label": "Encoding",
+          "type": "select",
+          "default": "utf-16",
+          "options": [
+            "utf-8",
+            "utf-8-sig",
+            "utf-16",
+            "utf-32"
+          ]
+        }
+      ]
+    },
+    "output": "utf-16"
+  }
+}

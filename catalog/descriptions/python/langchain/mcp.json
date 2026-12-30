@@ -1,0 +1,190 @@
+{
+  "mcp.MCPAdapter": {
+    "signature": "MCPAdapter(target)",
+    "description": "Adapt an MCP target into LangChain tools.",
+    "returns": "MCPAdapter",
+    "parameters": {
+      "target": "MCP target accepted by fastmcp.Client, including an existing FastMCP client. A str must be an http/https URL."
+    },
+    "resultType": "langchain.mcp.MCPAdapter",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp import MCPAdapter\nprint(getattr(MCPAdapter, \"__doc__\", None) or \"MCPAdapter\")",
+    "inspection": true
+  },
+  "mcp.MCPAdapter.client": {
+    "signature": "MCPAdapter.client",
+    "description": "Return the underlying FastMCP client or group for advanced MCP operations.",
+    "returns": "FastMCPClient[Any] | ClientGroup",
+    "parameters": {},
+    "attribute": true,
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp import MCPAdapter\nprint(getattr(MCPAdapter.client, \"__doc__\", None) or \"MCPAdapter.client\")",
+    "inspection": true
+  },
+  "mcp.MCPAdapter.list_tools": {
+    "signature": "MCPAdapter.list_tools(cache_mode='use')",
+    "description": "Discover and adapt MCP tools for use with LangChain.",
+    "returns": "list[BaseTool]",
+    "parameters": {
+      "cache_mode": "How discovery interacts with the client-side response cache (SEP-2549)."
+    },
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp import MCPAdapter\nprint(getattr(MCPAdapter.list_tools, \"__doc__\", None) or \"MCPAdapter.list_tools\")",
+    "inspection": true
+  },
+  "mcp.MCPToolArtifact": {
+    "signature": "MCPToolArtifact(structured_content)",
+    "description": "Artifact attached to the ToolMessage produced by an MCP tool call.",
+    "returns": "MCPToolArtifact",
+    "parameters": {
+      "structured_content": "The structuredContent of the MCP tool result."
+    },
+    "resultType": "langchain.mcp.MCPToolArtifact",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp import MCPToolArtifact\nprint(getattr(MCPToolArtifact, \"__doc__\", None) or \"MCPToolArtifact\")",
+    "inspection": true
+  },
+  "mcp.adapter.MCPAdapter": {
+    "signature": "MCPAdapter(target)",
+    "description": "Adapt an MCP target into LangChain tools.",
+    "returns": "MCPAdapter",
+    "parameters": {
+      "target": "MCP target accepted by fastmcp.Client, including an existing FastMCP client. A str must be an http/https URL."
+    },
+    "resultType": "langchain.mcp.MCPAdapter",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.adapter import MCPAdapter\nprint(getattr(MCPAdapter, \"__doc__\", None) or \"MCPAdapter\")",
+    "inspection": true
+  },
+  "mcp.as_langchain_tool": {
+    "signature": "as_langchain_tool(tool, client)",
+    "description": "Convert one MCP tool into a LangChain tool.",
+    "returns": "BaseTool",
+    "parameters": {
+      "tool": "An MCP tool, as returned by fastmcp.Client.list_tools.",
+      "client": "The FastMCP client to call the tool through."
+    },
+    "resultType": "langchain.tools.BaseTool",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp import as_langchain_tool\nprint(getattr(as_langchain_tool, \"__doc__\", None) or \"as_langchain_tool\")",
+    "inspection": true
+  },
+  "mcp.elicitation.MCPElicitationAccept": {
+    "signature": "MCPElicitationAccept(action, content=...)",
+    "description": "An answer to an MCPElicitationRequest.",
+    "returns": "MCPElicitationAccept",
+    "parameters": {
+      "action": "Always 'accept'.",
+      "content": "The answer itself, matching the request's requested_schema. Expected for a 'form' request; a 'url' request carries none."
+    },
+    "resultType": "langchain.mcp.elicitation.MCPElicitationAccept",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.elicitation import MCPElicitationAccept\nprint(getattr(MCPElicitationAccept, \"__doc__\", None) or \"MCPElicitationAccept\")",
+    "inspection": true
+  },
+  "mcp.elicitation.MCPElicitationCancel": {
+    "signature": "MCPElicitationCancel(action)",
+    "description": "A refusal that abandons the tool call rather than just the question.",
+    "returns": "MCPElicitationCancel",
+    "parameters": {
+      "action": "Always 'cancel'."
+    },
+    "resultType": "langchain.mcp.elicitation.MCPElicitationCancel",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.elicitation import MCPElicitationCancel\nprint(getattr(MCPElicitationCancel, \"__doc__\", None) or \"MCPElicitationCancel\")",
+    "inspection": true
+  },
+  "mcp.elicitation.MCPElicitationDecline": {
+    "signature": "MCPElicitationDecline(action)",
+    "description": "A refusal to answer an MCPElicitationRequest, leaving the call to go on.",
+    "returns": "MCPElicitationDecline",
+    "parameters": {
+      "action": "Always 'decline'."
+    },
+    "resultType": "langchain.mcp.elicitation.MCPElicitationDecline",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.elicitation import MCPElicitationDecline\nprint(getattr(MCPElicitationDecline, \"__doc__\", None) or \"MCPElicitationDecline\")",
+    "inspection": true
+  },
+  "mcp.elicitation.MCPElicitationFormRequest": {
+    "signature": "MCPElicitationFormRequest(key, message, mode, requested_schema)",
+    "description": "A request for data matching a schema.",
+    "returns": "MCPElicitationFormRequest",
+    "parameters": {
+      "key": "The server's identifier for this request. An answer must be returned under the same key.",
+      "message": "The server's prompt, intended for a human to read.",
+      "mode": "Always 'form'.",
+      "requested_schema": "JSON schema the answer's content must satisfy."
+    },
+    "resultType": "langchain.mcp.elicitation.MCPElicitationFormRequest",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.elicitation import MCPElicitationFormRequest\nprint(getattr(MCPElicitationFormRequest, \"__doc__\", None) or \"MCPElicitationFormRequest\")",
+    "inspection": true
+  },
+  "mcp.elicitation.MCPElicitationInterrupt": {
+    "signature": "MCPElicitationInterrupt(type, tool_name, requests)",
+    "description": "Interrupt payload raised while an MCP tool call waits on input.",
+    "returns": "MCPElicitationInterrupt",
+    "parameters": {
+      "type": "Always 'mcp_elicitation'.",
+      "tool_name": "The MCP tool whose call is waiting.",
+      "requests": "Every question this round, in the order they should be asked."
+    },
+    "resultType": "langchain.mcp.elicitation.MCPElicitationInterrupt",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.elicitation import MCPElicitationInterrupt\nprint(getattr(MCPElicitationInterrupt, \"__doc__\", None) or \"MCPElicitationInterrupt\")",
+    "inspection": true
+  },
+  "mcp.elicitation.MCPElicitationResume": {
+    "signature": "MCPElicitationResume(responses)",
+    "description": "Value used to resume a run interrupted by an MCP elicitation.",
+    "returns": "MCPElicitationResume",
+    "parameters": {
+      "responses": "One answer per request, keyed by the request's key."
+    },
+    "resultType": "langchain.mcp.elicitation.MCPElicitationResume",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.elicitation import MCPElicitationResume\nprint(getattr(MCPElicitationResume, \"__doc__\", None) or \"MCPElicitationResume\")",
+    "inspection": true
+  },
+  "mcp.elicitation.MCPElicitationUrlRequest": {
+    "signature": "MCPElicitationUrlRequest(key, message, mode, url)",
+    "description": "A request for the human to visit an address.",
+    "returns": "MCPElicitationUrlRequest",
+    "parameters": {
+      "key": "The server's identifier for this request. An answer must be returned under the same key.",
+      "message": "The server's prompt, intended for a human to read.",
+      "mode": "Always 'url'.",
+      "url": "The address the human should visit."
+    },
+    "resultType": "langchain.mcp.elicitation.MCPElicitationUrlRequest",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.elicitation import MCPElicitationUrlRequest\nprint(getattr(MCPElicitationUrlRequest, \"__doc__\", None) or \"MCPElicitationUrlRequest\")",
+    "inspection": true
+  },
+  "mcp.tools.MCPToolArtifact": {
+    "signature": "MCPToolArtifact(structured_content)",
+    "description": "Artifact attached to the ToolMessage produced by an MCP tool call.",
+    "returns": "MCPToolArtifact",
+    "parameters": {
+      "structured_content": "The structuredContent of the MCP tool result."
+    },
+    "resultType": "langchain.mcp.MCPToolArtifact",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.tools import MCPToolArtifact\nprint(getattr(MCPToolArtifact, \"__doc__\", None) or \"MCPToolArtifact\")",
+    "inspection": true
+  },
+  "mcp.tools.as_langchain_tool": {
+    "signature": "as_langchain_tool(tool, client)",
+    "description": "Convert one MCP tool into a LangChain tool.",
+    "returns": "BaseTool",
+    "parameters": {
+      "tool": "An MCP tool, as returned by fastmcp.Client.list_tools.",
+      "client": "The FastMCP client to call the tool through."
+    },
+    "resultType": "langchain.tools.BaseTool",
+    "note": "Requires the optional langchain[mcp] extra. This adapter API is in beta.",
+    "example": "from langchain.mcp.tools import as_langchain_tool\nprint(getattr(as_langchain_tool, \"__doc__\", None) or \"as_langchain_tool\")",
+    "inspection": true
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "aliases.AliasChoices": {
+    "signature": "AliasChoices(first_choice, *choices)",
+    "description": "A data class used by validation_alias as a convenience to create aliases.",
+    "returns": "AliasChoices",
+    "parameters": {
+      "first_choice": "First choice (str | AliasPath).",
+      "choices": "A list containing a string or AliasPath."
+    },
+    "resultType": "pydantic.AliasChoices",
+    "note": "Validation runs locally on the sample input.",
+    "example": "from pydantic.aliases import AliasChoices\nprint(AliasChoices(\"Ada\", \"nickname\"))",
+    "playground": {
+      "template": "from pydantic.aliases import AliasChoices\nprint(AliasChoices({{text}}, \"nickname\"))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  },
+  "aliases.AliasGenerator": {
+    "signature": "AliasGenerator(alias=None, validation_alias=None, serialization_alias=None)",
+    "description": "A data class used by alias_generator as a convenience to create various aliases.",
+    "returns": "AliasGenerator",
+    "parameters": {
+      "alias": "A callable that takes a field name and returns an alias for it.",
+      "validation_alias": "A callable that takes a field name and returns a validation alias for it.",
+      "serialization_alias": "A callable that takes a field name and returns a serialization alias for it."
+    },
+    "resultType": "pydantic.AliasGenerator",
+    "note": "This preview reads the installed documentation without invoking AliasGenerator.",
+    "example": "from pydantic.aliases import AliasGenerator\nprint(getattr(AliasGenerator, \"__doc__\", None) or \"AliasGenerator\")",
+    "inspection": true
+  },
+  "aliases.AliasPath": {
+    "signature": "AliasPath(first_arg, *args)",
+    "description": "A data class used by validation_alias as a convenience to create aliases.",
+    "returns": "AliasPath",
+    "parameters": {
+      "first_arg": "First arg (str).",
+      "args": "Additional positional arguments."
+    },
+    "resultType": "pydantic.AliasPath",
+    "note": "Validation runs locally on the sample input.",
+    "example": "from pydantic.aliases import AliasPath\nprint(AliasPath(\"Ada\", 0))",
+    "playground": {
+      "template": "from pydantic.aliases import AliasPath\nprint(AliasPath({{text}}, 0))",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Value",
+          "type": "string",
+          "default": "Ada"
+        }
+      ]
+    }
+  }
+}

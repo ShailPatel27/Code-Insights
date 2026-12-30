@@ -1,0 +1,11 @@
+{
+  "core.wsgi.get_wsgi_application": {
+    "signature": "get_wsgi_application()",
+    "description": "The public interface to Django's WSGI support. Return a WSGI callable.",
+    "returns": "Depends on the implementation",
+    "parameters": {},
+    "note": "This preview reads the installed documentation without invoking get_wsgi_application.",
+    "example": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(USE_I18N=False, SECRET_KEY=\"example-only\", DATABASES={\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \":memory:\"}})\n    django.setup()\n\nfrom django.core.wsgi import get_wsgi_application\nprint(getattr(get_wsgi_application, \"__doc__\", None) or \"get_wsgi_application\")",
+    "inspection": true
+  }
+}

@@ -1,0 +1,715 @@
+{
+  "cache_data.clear": {
+    "signature": "cache_data.clear()",
+    "description": "Clear all in-memory and on-disk data caches.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.cache_data.clear, \"__doc__\")\n\nprint('Clear all in-memory and on-disk data caches.')",
+    "inspection": true
+  },
+  "cache_resource.clear": {
+    "signature": "cache_resource.clear()",
+    "description": "Clear all cache_resource caches.",
+    "returns": "None",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.cache_resource.clear, \"__doc__\")\n\nprint('Clear all cache_resource caches.')",
+    "inspection": true
+  },
+  "context.cookies": {
+    "signature": "context.cookies",
+    "description": "A read-only, dict-like object containing cookies sent in the initial request.",
+    "returns": "StreamlitCookies",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.context.cookies, \"__doc__\")\n\nprint('A read-only, dict-like object containing cookies sent in the initial request.')",
+    "inspection": true,
+    "attribute": true
+  },
+  "context.headers": {
+    "signature": "context.headers",
+    "description": "A read-only, dict-like object containing headers sent in the initial request.",
+    "returns": "StreamlitHeaders",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.context.headers, \"__doc__\")\n\nprint('A read-only, dict-like object containing headers sent in the initial request.')",
+    "inspection": true,
+    "attribute": true
+  },
+  "context.ip_address": {
+    "signature": "context.ip_address",
+    "description": "The read-only IP address of the user's connection.",
+    "returns": "str | None",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.context.ip_address, \"__doc__\")\n\nprint(\"The read-only IP address of the user's connection.\")",
+    "inspection": true,
+    "attribute": true
+  },
+  "context.is_embedded": {
+    "signature": "context.is_embedded",
+    "description": "Whether the app is embedded.",
+    "returns": "bool | None",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.context.is_embedded, \"__doc__\")\n\nprint('Whether the app is embedded.')",
+    "inspection": true,
+    "attribute": true
+  },
+  "context.locale": {
+    "signature": "context.locale",
+    "description": "The read-only locale of the user's browser.",
+    "returns": "str | None",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.context.locale, \"__doc__\")\n\nprint(\"The read-only locale of the user's browser.\")",
+    "inspection": true,
+    "attribute": true
+  },
+  "context.theme": {
+    "signature": "context.theme",
+    "description": "A read-only, dictionary-like object containing theme information.",
+    "returns": "StreamlitTheme",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.context.theme, \"__doc__\")\n\nprint('A read-only, dictionary-like object containing theme information.')",
+    "inspection": true,
+    "attribute": true
+  },
+  "context.timezone": {
+    "signature": "context.timezone",
+    "description": "The read-only timezone of the user's browser.",
+    "returns": "str | None",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.context.timezone, \"__doc__\")\n\nprint(\"The read-only timezone of the user's browser.\")",
+    "inspection": true,
+    "attribute": true
+  },
+  "context.timezone_offset": {
+    "signature": "context.timezone_offset",
+    "description": "The read-only timezone offset of the user's browser.",
+    "returns": "int | None",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.context.timezone_offset, \"__doc__\")\n\nprint(\"The read-only timezone offset of the user's browser.\")",
+    "inspection": true,
+    "attribute": true
+  },
+  "context.url": {
+    "signature": "context.url",
+    "description": "The read-only URL of the app in the user's browser.",
+    "returns": "str | None",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.context.url, \"__doc__\")\n\nprint(\"The read-only URL of the app in the user's browser.\")",
+    "inspection": true,
+    "attribute": true
+  },
+  "query_params.clear": {
+    "signature": "query_params.clear()",
+    "description": "Remove every entry from this mapping.",
+    "returns": "None",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.clear()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.clear()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.from_dict": {
+    "signature": "query_params.from_dict(params)",
+    "description": "Replace the unbound query parameters with a mapping or an iterable of pairs.",
+    "returns": "None",
+    "parameters": {
+      "params": "Query parameters that replace the current unbound values."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.from_dict({\"city\": value})\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.from_dict({\"city\": value})\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.get": {
+    "signature": "query_params.get(key, default=None)",
+    "description": "Read a value by key, falling back to the supplied default when absent.",
+    "returns": "Value or default",
+    "parameters": {
+      "key": "Lookup key.",
+      "default": "Value used when the key is absent."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.get(\"city\")\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.get(\"city\")\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.get_all": {
+    "signature": "query_params.get_all(key)",
+    "description": "Get a list of all query parameter values associated to a given key.",
+    "returns": "list[str]",
+    "parameters": {
+      "key": "The label of the query parameter in the URL."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.get_all(\"city\")\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.get_all(\"city\")\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.items": {
+    "signature": "query_params.items()",
+    "description": "Iterate over key and value pairs.",
+    "returns": "Items view",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.items()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.items()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.keys": {
+    "signature": "query_params.keys()",
+    "description": "Iterate over available keys.",
+    "returns": "Keys view",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.keys()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.keys()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.missing_attr_error_message": {
+    "signature": "query_params.missing_attr_error_message(key)",
+    "description": "Returns a formatted error message for missing attributes.",
+    "returns": "str",
+    "parameters": {
+      "key": "Key (str) for missing_attr_error_message."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.query_params.missing_attr_error_message, \"__doc__\")\n\nprint('Returns a formatted error message for missing attributes.')",
+    "inspection": true
+  },
+  "query_params.missing_key_error_message": {
+    "signature": "query_params.missing_key_error_message(key)",
+    "description": "Returns a formatted error message for missing keys.",
+    "returns": "str",
+    "parameters": {
+      "key": "Key (str) for missing_key_error_message."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.query_params.missing_key_error_message, \"__doc__\")\n\nprint('Returns a formatted error message for missing keys.')",
+    "inspection": true
+  },
+  "query_params.pop": {
+    "signature": "query_params.pop(key, default=...)",
+    "description": "Remove a key and return its value or the supplied default.",
+    "returns": "Value or default",
+    "parameters": {
+      "key": "Lookup key.",
+      "default": "Value used when the key is absent."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.pop(\"city\")\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.pop(\"city\")\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.popitem": {
+    "signature": "query_params.popitem()",
+    "description": "Remove and return one key and its value.",
+    "returns": "tuple",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.popitem()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.popitem()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.setdefault": {
+    "signature": "query_params.setdefault(key, default=None)",
+    "description": "Read a key, inserting the default when the key is missing.",
+    "returns": "Existing or inserted value",
+    "parameters": {
+      "key": "Lookup key.",
+      "default": "Value used when the key is absent."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.setdefault(\"city\", \"New\")\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.setdefault(\"city\", \"New\")\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.to_dict": {
+    "signature": "query_params.to_dict()",
+    "description": "Get all query parameters as a dictionary.",
+    "returns": "dict[str, str]",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.to_dict()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.to_dict()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.update": {
+    "signature": "query_params.update(params=(), **kwds)",
+    "description": "Merge keys and values into this mapping, replacing existing values.",
+    "returns": "None",
+    "parameters": {
+      "params": "Query parameters to merge into the current values.",
+      "kwds": "Kwds (str | Iterable[str]) for update."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.update({\"country\": \"DE\"})\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.update({\"country\": \"DE\"})\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "query_params.values": {
+    "signature": "query_params.values()",
+    "description": "Iterate over stored values.",
+    "returns": "Values view",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.values()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.query_params[\"city\"] = value\n    result = st.query_params.values()\n    st.text(str(result if result is not None else st.query_params.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "secrets.get": {
+    "signature": "secrets.get(key, default=None)",
+    "description": "Read a value by key, falling back to the supplied default when absent.",
+    "returns": "Value or default",
+    "parameters": {
+      "key": "Lookup key.",
+      "default": "Value used when the key is absent."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.secrets.get, \"__doc__\")\n\nprint('Read a value by key, falling back to the supplied default when absent.')",
+    "inspection": true
+  },
+  "secrets.has_key": {
+    "signature": "secrets.has_key(k)",
+    "description": "True if the given key is in the dict.",
+    "returns": "bool",
+    "parameters": {
+      "k": "K (str) for has_key."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.secrets.has_key, \"__doc__\")\n\nprint('True if the given key is in the dict.')",
+    "inspection": true
+  },
+  "secrets.items": {
+    "signature": "secrets.items()",
+    "description": "Iterate over key and value pairs.",
+    "returns": "Items view",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.secrets.items, \"__doc__\")\n\nprint('Iterate over key and value pairs.')",
+    "inspection": true
+  },
+  "secrets.keys": {
+    "signature": "secrets.keys()",
+    "description": "Iterate over available keys.",
+    "returns": "Keys view",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.secrets.keys, \"__doc__\")\n\nprint('Iterate over available keys.')",
+    "inspection": true
+  },
+  "secrets.load_if_toml_exists": {
+    "signature": "secrets.load_if_toml_exists()",
+    "description": "Load secrets.toml files from disk if they exist.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.secrets.load_if_toml_exists, \"__doc__\")\n\nprint('Load secrets.toml files from disk if they exist.')",
+    "inspection": true
+  },
+  "secrets.merge_programmatic_secrets": {
+    "signature": "secrets.merge_programmatic_secrets(programmatic_secrets)",
+    "description": "Merge programmatic secrets into the secrets store.",
+    "returns": "None",
+    "parameters": {
+      "programmatic_secrets": "Programmatic secrets (Mapping[str, SecretsValue]) for merge_programmatic_secrets."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.secrets.merge_programmatic_secrets, \"__doc__\")\n\nprint('Merge programmatic secrets into the secrets store.')",
+    "inspection": true
+  },
+  "secrets.to_dict": {
+    "signature": "secrets.to_dict()",
+    "description": "Converts the secrets store into a nested dictionary, where nested AttrDict objects are also converted into dictionaries.",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.secrets.to_dict, \"__doc__\")\n\nprint('Converts the secrets store into a nested dictionary, where nested AttrDict objects are also converted into dictionaries.')",
+    "inspection": true
+  },
+  "secrets.values": {
+    "signature": "secrets.values()",
+    "description": "Iterate over stored values.",
+    "returns": "Values view",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.secrets.values, \"__doc__\")\n\nprint('Iterate over stored values.')",
+    "inspection": true
+  },
+  "session_state.clear": {
+    "signature": "session_state.clear()",
+    "description": "Remove every entry from this mapping.",
+    "returns": "None",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.clear()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.clear()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "session_state.get": {
+    "signature": "session_state.get(key, default=None)",
+    "description": "Read a value by key, falling back to the supplied default when absent.",
+    "returns": "Value or default",
+    "parameters": {
+      "key": "Lookup key.",
+      "default": "Value used when the key is absent."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.get(\"city\")\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.get(\"city\")\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "session_state.items": {
+    "signature": "session_state.items()",
+    "description": "Iterate over key and value pairs.",
+    "returns": "Items view",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.items()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.items()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "session_state.keys": {
+    "signature": "session_state.keys()",
+    "description": "Iterate over available keys.",
+    "returns": "Keys view",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.keys()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.keys()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "session_state.pop": {
+    "signature": "session_state.pop(key, default=...)",
+    "description": "Remove a key and return its value or the supplied default.",
+    "returns": "Value or default",
+    "parameters": {
+      "key": "Lookup key.",
+      "default": "Value used when the key is absent."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.pop(\"city\")\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.pop(\"city\")\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "session_state.popitem": {
+    "signature": "session_state.popitem()",
+    "description": "Remove and return one key and its value.",
+    "returns": "tuple",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.popitem()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.popitem()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "session_state.setdefault": {
+    "signature": "session_state.setdefault(key, default=None)",
+    "description": "Read a key, inserting the default when the key is missing.",
+    "returns": "Existing or inserted value",
+    "parameters": {
+      "key": "Lookup key.",
+      "default": "Value used when the key is absent."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.setdefault(\"city\", \"New\")\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.setdefault(\"city\", \"New\")\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "session_state.to_dict": {
+    "signature": "session_state.to_dict()",
+    "description": "Return a dict containing all session_state and keyed widget values.",
+    "returns": "dict[str, Any]",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.to_dict()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.to_dict()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "session_state.update": {
+    "signature": "session_state.update(other=(), **kwds)",
+    "description": "Merge keys and values into this mapping, replacing existing values.",
+    "returns": "None",
+    "parameters": {
+      "other": "Other (argument) for update.",
+      "kwds": "Kwds (argument) for update."
+    },
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.update({\"country\": \"DE\"})\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.update({\"country\": \"DE\"})\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "session_state.values": {
+    "signature": "session_state.values()",
+    "description": "Iterate over stored values.",
+    "returns": "Values view",
+    "parameters": {},
+    "note": "AppTest simulates a script run in memory. Check the output after each rerun.",
+    "example": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.values()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=(\"Berlin\",)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+    "playground": {
+      "template": "from streamlit.testing.v1 import AppTest\n\ndef page(value):\n    import streamlit as st\n    st.session_state[\"city\"] = value\n    result = st.session_state.values()\n    st.text(str(result if result is not None else st.session_state.to_dict()))\n\nat = AppTest.from_function(page, args=({{text}},)).run(timeout=30)\nassert not at.exception\nprint(at.text[0].value)",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "string",
+          "default": "Berlin"
+        }
+      ]
+    }
+  },
+  "user.get": {
+    "signature": "user.get(key, default=None)",
+    "description": "Read a value by key, falling back to the supplied default when absent.",
+    "returns": "Value or default",
+    "parameters": {
+      "key": "Lookup key.",
+      "default": "Value used when the key is absent."
+    },
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.user.get, \"__doc__\")\n\nprint('Read a value by key, falling back to the supplied default when absent.')",
+    "inspection": true
+  },
+  "user.items": {
+    "signature": "user.items()",
+    "description": "Iterate over key and value pairs.",
+    "returns": "Items view",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.user.items, \"__doc__\")\n\nprint('Iterate over key and value pairs.')",
+    "inspection": true
+  },
+  "user.keys": {
+    "signature": "user.keys()",
+    "description": "Iterate over available keys.",
+    "returns": "Keys view",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.user.keys, \"__doc__\")\n\nprint('Iterate over available keys.')",
+    "inspection": true
+  },
+  "user.to_dict": {
+    "signature": "user.to_dict()",
+    "description": "Get user info as a dictionary.",
+    "returns": "UserInfoType",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.user.to_dict, \"__doc__\")\n\nprint('Get user info as a dictionary.')",
+    "inspection": true
+  },
+  "user.tokens": {
+    "signature": "user.tokens",
+    "description": "Access exposed tokens via a dict-like object.",
+    "returns": "TokensProxy",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.user.tokens, \"__doc__\")\n\nprint('Access exposed tokens via a dict-like object.')",
+    "inspection": true,
+    "attribute": true
+  },
+  "user.values": {
+    "signature": "user.values()",
+    "description": "Iterate over stored values.",
+    "returns": "Values view",
+    "parameters": {},
+    "note": "Inspect the API without running an app or accessing session data.",
+    "example": "import streamlit as st\ndef member():\n    return getattr(st.user.values, \"__doc__\")\n\nprint('Iterate over stored values.')",
+    "inspection": true
+  }
+}

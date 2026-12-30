@@ -1,0 +1,549 @@
+{
+  "Lock": {
+    "signature": "Lock()",
+    "description": "Primitive lock objects.",
+    "returns": "Lock",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "asyncio.Lock",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Lock()\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Lock.acquire": {
+    "signature": "Lock.acquire()",
+    "description": "Acquire a lock.",
+    "returns": "Coroutine → bool",
+    "parameters": {},
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "#await:bool",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Lock()\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Lock.locked": {
+    "signature": "Lock.locked()",
+    "description": "Return True if lock is acquired.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "bool",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Lock()\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Lock.release": {
+    "signature": "Lock.release()",
+    "description": "Release a lock.",
+    "returns": "None",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Lock()\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Event": {
+    "signature": "Event()",
+    "description": "Asynchronous equivalent to threading.Event.",
+    "returns": "Event",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "asyncio.Event",
+    "example": "import asyncio\nasync def main():\n    event = asyncio.Event()\n    event.set()\n    print(await event.wait())\n\nasyncio.run(main())"
+  },
+  "Event.clear": {
+    "signature": "Event.clear()",
+    "description": "Reset the internal flag to false.",
+    "returns": "None",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "example": "import asyncio\nasync def main():\n    event = asyncio.Event()\n    event.set()\n    event.clear()\n    print(event.is_set())\n\nasyncio.run(main())"
+  },
+  "Event.is_set": {
+    "signature": "Event.is_set()",
+    "description": "Return True if and only if the internal flag is true.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "bool",
+    "example": "import asyncio\nasync def main():\n    event = asyncio.Event()\n    event.set()\n    print(event.is_set())\n\nasyncio.run(main())"
+  },
+  "Event.set": {
+    "signature": "Event.set()",
+    "description": "Set the internal flag to true.",
+    "returns": "None",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "example": "import asyncio\nasync def main():\n    event = asyncio.Event()\n    event.set()\n    print(await event.wait())\n\nasyncio.run(main())"
+  },
+  "Event.wait": {
+    "signature": "Event.wait()",
+    "description": "Block until the internal flag is true.",
+    "returns": "Coroutine → bool",
+    "parameters": {},
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "#await:bool",
+    "example": "import asyncio\nasync def main():\n    event = asyncio.Event()\n    event.set()\n    print(await event.wait())\n\nasyncio.run(main())"
+  },
+  "Condition": {
+    "signature": "Condition(lock=None)",
+    "description": "Asynchronous equivalent to threading.Condition.",
+    "returns": "Condition",
+    "parameters": {
+      "lock": "Shared lock protecting the condition."
+    },
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "asyncio.Condition",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Condition()\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Condition.notify": {
+    "signature": "Condition.notify(n=1)",
+    "description": "By default, wake up one task waiting on this condition, if any.",
+    "returns": "None",
+    "parameters": {
+      "n": "Maximum number of waiting tasks to wake."
+    },
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Condition()\n    async def signal():\n        async with lock:\n            lock.notify_all()\n\n    async with lock:\n        print(lock.notify())\n\nasyncio.run(main())"
+  },
+  "Condition.notify_all": {
+    "signature": "Condition.notify_all()",
+    "description": "Wake up all tasks waiting on this condition.",
+    "returns": "None",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Condition()\n    async def signal():\n        async with lock:\n            lock.notify_all()\n\n    async with lock:\n        print(lock.notify_all())\n\nasyncio.run(main())"
+  },
+  "Condition.wait": {
+    "signature": "Condition.wait()",
+    "description": "Wait until notified.",
+    "returns": "Coroutine → bool",
+    "parameters": {},
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "#await:bool",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Condition()\n    async def signal():\n        async with lock:\n            lock.notify_all()\n\n    async with lock:\n        asyncio.create_task(signal())\n        print(await lock.wait())\n\nasyncio.run(main())"
+  },
+  "Condition.wait_for": {
+    "signature": "Condition.wait_for(predicate)",
+    "description": "Wait until a predicate becomes true.",
+    "returns": "Coroutine → Predicate result",
+    "parameters": {
+      "predicate": "Callable checked with the lock held after each wakeup."
+    },
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Condition()\n    async def signal():\n        async with lock:\n            lock.notify_all()\n\n    async with lock:\n        print(await lock.wait_for(lambda: True))\n\nasyncio.run(main())"
+  },
+  "Semaphore": {
+    "signature": "Semaphore(value=1)",
+    "description": "A Semaphore implementation.",
+    "returns": "Semaphore",
+    "parameters": {
+      "value": "Initial number of available permits."
+    },
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "asyncio.Semaphore",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    lock = asyncio.Semaphore({{size}})\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Semaphore(2)\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Semaphore.acquire": {
+    "signature": "Semaphore.acquire()",
+    "description": "Acquire a semaphore.",
+    "returns": "Coroutine → bool",
+    "parameters": {},
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "#await:bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    lock = asyncio.Semaphore({{size}})\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Semaphore(2)\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Semaphore.locked": {
+    "signature": "Semaphore.locked()",
+    "description": "Returns True if semaphore cannot be acquired immediately.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    lock = asyncio.Semaphore({{size}})\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Semaphore(2)\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Semaphore.release": {
+    "signature": "Semaphore.release()",
+    "description": "Release a semaphore, incrementing the internal counter by one.",
+    "returns": "None",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    lock = asyncio.Semaphore({{size}})\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Semaphore(2)\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "BoundedSemaphore": {
+    "signature": "BoundedSemaphore(value=1)",
+    "description": "A bounded semaphore implementation.",
+    "returns": "BoundedSemaphore",
+    "parameters": {
+      "value": "Initial number of available permits."
+    },
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "asyncio.BoundedSemaphore",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    lock = asyncio.BoundedSemaphore({{size}})\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.BoundedSemaphore(2)\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "BoundedSemaphore.acquire": {
+    "signature": "BoundedSemaphore.acquire()",
+    "description": "Acquire a semaphore.",
+    "returns": "Coroutine → bool",
+    "parameters": {},
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "#await:bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    lock = asyncio.BoundedSemaphore({{size}})\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.BoundedSemaphore(2)\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "BoundedSemaphore.locked": {
+    "signature": "BoundedSemaphore.locked()",
+    "description": "Returns True if semaphore cannot be acquired immediately.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "bool",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    lock = asyncio.BoundedSemaphore({{size}})\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.BoundedSemaphore(2)\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "BoundedSemaphore.release": {
+    "signature": "BoundedSemaphore.release()",
+    "description": "Release a semaphore, incrementing the internal counter by one.",
+    "returns": "None",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    lock = asyncio.BoundedSemaphore({{size}})\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.BoundedSemaphore(2)\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Barrier": {
+    "signature": "Barrier(parties)",
+    "description": "Asyncio equivalent to threading.Barrier",
+    "returns": "Barrier",
+    "parameters": {
+      "parties": "Number of waiting tasks required to release the barrier."
+    },
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "asyncio.Barrier",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier({{size}})\n    print(await asyncio.gather(*(barrier.wait() for _ in range({{size}}))))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier(2)\n    print(await asyncio.gather(*(barrier.wait() for _ in range(2))))\n\nasyncio.run(main())"
+  },
+  "Barrier.abort": {
+    "signature": "Barrier.abort()",
+    "description": "Place the barrier into a 'broken' state.",
+    "returns": "Coroutine → None",
+    "parameters": {},
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier({{size}})\n    await barrier.abort()\n    print(barrier.broken)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier(2)\n    await barrier.abort()\n    print(barrier.broken)\n\nasyncio.run(main())"
+  },
+  "Barrier.broken": {
+    "signature": "Barrier.broken",
+    "description": "Return True if the barrier is in a broken state.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "bool",
+    "attribute": true,
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier({{size}})\n    print(barrier.broken)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier(2)\n    print(barrier.broken)\n\nasyncio.run(main())"
+  },
+  "Barrier.n_waiting": {
+    "signature": "Barrier.n_waiting",
+    "description": "Return the number of tasks currently waiting at the barrier.",
+    "returns": "int",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier({{size}})\n    print(barrier.n_waiting)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier(2)\n    print(barrier.n_waiting)\n\nasyncio.run(main())"
+  },
+  "Barrier.parties": {
+    "signature": "Barrier.parties",
+    "description": "Return the number of tasks required to trip the barrier.",
+    "returns": "int",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier({{size}})\n    print(barrier.parties)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier(2)\n    print(barrier.parties)\n\nasyncio.run(main())"
+  },
+  "Barrier.reset": {
+    "signature": "Barrier.reset()",
+    "description": "Reset the barrier to the initial state.",
+    "returns": "Coroutine → None",
+    "parameters": {},
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier({{size}})\n    await barrier.reset()\n    print(barrier.broken)\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier(2)\n    await barrier.reset()\n    print(barrier.broken)\n\nasyncio.run(main())"
+  },
+  "Barrier.wait": {
+    "signature": "Barrier.wait()",
+    "description": "Wait for the barrier.",
+    "returns": "Coroutine → int",
+    "parameters": {},
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "#await:int",
+    "playground": {
+      "template": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier({{size}})\n    print(await asyncio.gather(*(barrier.wait() for _ in range({{size}}))))\n\nasyncio.run(main())",
+      "inputs": [
+        {
+          "name": "size",
+          "type": "select",
+          "label": "Capacity",
+          "default": 2,
+          "options": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    "example": "import asyncio\nasync def main():\n    barrier = asyncio.Barrier(2)\n    print(await asyncio.gather(*(barrier.wait() for _ in range(2))))\n\nasyncio.run(main())"
+  },
+  "Condition.acquire": {
+    "signature": "Condition.acquire()",
+    "description": "Acquire a lock.",
+    "returns": "Coroutine → bool",
+    "parameters": {},
+    "note": "Await this call to run it. These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "#await:bool",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Condition()\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Condition.locked": {
+    "signature": "Condition.locked()",
+    "description": "Return True if lock is acquired.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "resultType": "bool",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Condition()\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  },
+  "Condition.release": {
+    "signature": "Condition.release()",
+    "description": "Release a lock.",
+    "returns": "None",
+    "parameters": {},
+    "note": "These primitives coordinate tasks on one event loop. They are not thread-safe.",
+    "example": "import asyncio\nasync def main():\n    lock = asyncio.Condition()\n    await lock.acquire()\n    print(lock.locked())\n    lock.release()\n\nasyncio.run(main())"
+  }
+}

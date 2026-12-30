@@ -1,0 +1,159 @@
+{
+  "Path.chmod": {
+    "signature": "Path.chmod(mode, *, follow_symlinks=True)",
+    "description": "Changes the path’s permissions.",
+    "returns": "None",
+    "note": "Supported operations vary by platform and filesystem. Windows may require permission to create links.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        p.chmod(0o600)\n        print(p.exists())\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+    "parameters": {
+      "mode": "Permission bits, for example 0o600 for owner read and write.",
+      "follow_symlinks": "Follow a symbolic link to its target when True."
+    },
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        p.chmod(0o600)\n        print(p.exists())\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.lchmod": {
+    "signature": "Path.lchmod(mode)",
+    "description": "Changes permissions on a link itself.",
+    "returns": "None",
+    "note": "Supported operations vary by platform and filesystem. Windows may require permission to create links.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        link.symlink_to(p)\n        link.lchmod(0o700)\n        print(link.is_symlink())\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+    "parameters": {
+      "mode": "Permission bits applied without following the link."
+    },
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        link.symlink_to(p)\n        link.lchmod(0o700)\n        print(link.is_symlink())\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.readlink": {
+    "signature": "Path.readlink()",
+    "description": "Returns the target stored in a symbolic link.",
+    "returns": "Path",
+    "note": "Supported operations vary by platform and filesystem. Windows may require permission to create links.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        link.symlink_to(p)\n        print(link.readlink().name)\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+    "parameters": {},
+    "resultType": "pathlib.Path",
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        link.symlink_to(p)\n        print(link.readlink().name)\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.symlink_to": {
+    "signature": "Path.symlink_to(target, target_is_directory=False)",
+    "description": "Creates a symbolic link at this path.",
+    "returns": "None",
+    "note": "Supported operations vary by platform and filesystem. Windows may require permission to create links.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        link.symlink_to(p)\n        print(link.is_symlink())\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+    "parameters": {
+      "target": "Destination referenced by the new link.",
+      "target_is_directory": "Indicate a directory target on Windows."
+    },
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        link.symlink_to(p)\n        print(link.is_symlink())\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.hardlink_to": {
+    "signature": "Path.hardlink_to(target)",
+    "description": "Creates another name for the same file.",
+    "returns": "None",
+    "note": "Supported operations vary by platform and filesystem. Windows may require permission to create links.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        link.hardlink_to(p)\n        print(link.samefile(p))\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+    "parameters": {
+      "target": "Existing file on the same filesystem."
+    },
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        link.hardlink_to(p)\n        print(link.samefile(p))\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  },
+  "Path.link_to": {
+    "signature": "Path.link_to(target)",
+    "description": "Creates another name for this file at the target path.",
+    "returns": "None",
+    "note": "Removed in Python 3.12. Use target.hardlink_to(source) with reversed operands.",
+    "example": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath(\"demo.txt\")\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        if hasattr(p, \"link_to\"):\n            p.link_to(link)\n            print(link.samefile(p))\n        else:\n            print(\"Removed in Python 3.12.\")\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+    "parameters": {
+      "target": "New link name on the same filesystem."
+    },
+    "playground": {
+      "template": "import pathlib\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    root = pathlib.Path(folder)\n    p = root.joinpath({{name}})\n    p.write_text(\"Hello\", encoding=\"utf-8\")\n    link = root.joinpath(\"link\")\n    try:\n        if hasattr(p, \"link_to\"):\n            p.link_to(link)\n            print(link.samefile(p))\n        else:\n            print(\"Removed in Python 3.12.\")\n    except (NotImplementedError, OSError) as err:\n        print(type(err).__name__)",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Sample filename",
+          "type": "select",
+          "default": "demo.txt",
+          "options": [
+            "demo.txt",
+            "sample.csv",
+            "notes.md"
+          ]
+        }
+      ]
+    }
+  }
+}

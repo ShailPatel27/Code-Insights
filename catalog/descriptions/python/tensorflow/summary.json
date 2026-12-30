@@ -1,0 +1,301 @@
+{
+  "summary.SummaryWriter": {
+    "signature": "summary.SummaryWriter()",
+    "description": "Interface representing a stateful summary writer object.",
+    "returns": "summary.SummaryWriter",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "resultType": "tensorflow.summary.SummaryWriter",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.SummaryWriter) or 'summary.SummaryWriter()\\nInterface representing a stateful summary writer object.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.audio": {
+    "signature": "summary.audio(name, data, sample_rate, step=None, max_outputs=3, encoding=None, description=None)",
+    "description": "Write an audio summary.",
+    "returns": "True on success, or false if no summary was emitted because no default",
+    "parameters": {
+      "name": "A name for this summary. The summary tag used for TensorBoard will be this name prefixed by any active name scopes.",
+      "data": "A Tensor representing audio data with shape [k, t, c], where k is the number of audio clips, t is the number of frames, and c is the number of channels.",
+      "sample_rate": "An int or rank-0 int32 Tensor that represents the sample rate, in Hz. Must be positive.",
+      "step": "Explicit int64-castable monotonic step value for this summary. If omitted, this defaults to tf.summary.experimental.get_step(), which must not be None.",
+      "max_outputs": "Optional int or rank-0 integer Tensor.",
+      "encoding": "Optional constant str for the desired encoding. Only \"wav\" is currently supported, but this is not guaranteed to remain the default, so if you want \"wav\" in particular, set this explicitly.",
+      "description": "Optional long-form description for this summary, as a constant str. Markdown is supported. Defaults to empty."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.audio) or 'summary.audio(name, data, sample_rate, step=None, max_outputs=3, encoding=None, description=None)\\nWrite an audio summary.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.create_file_writer": {
+    "signature": "summary.create_file_writer(logdir, max_queue=None, flush_millis=None, filename_suffix=None, name=None, experimental_trackable=False, experimental_mesh=None)",
+    "description": "Creates a summary file writer for the given log directory.",
+    "returns": "A SummaryWriter object.",
+    "parameters": {
+      "logdir": "a string specifying the directory in which to write an event file.",
+      "max_queue": "the largest number of summaries to keep in a queue; will flush once the queue gets bigger than this. Defaults to 10.",
+      "flush_millis": "the largest interval between flushes. Defaults to 120,000.",
+      "filename_suffix": "optional suffix for the event file name. Defaults to .v2.",
+      "name": "a name for the op that creates the writer.",
+      "experimental_trackable": "a boolean that controls whether the returned writer will be a TrackableResource, which makes it compatible with SavedModel when used as a tf.Module property.",
+      "experimental_mesh": "a tf.experimental.dtensor.Mesh instance. When running with DTensor, the mesh (experimental_mesh.host_mesh()) will be used for bringing all the DTensor logging from accelerator to CPU mesh."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.create_file_writer) or 'summary.create_file_writer(logdir, max_queue=None, flush_millis=None, filename_suffix=None, name=None, experimental_trackable=False, experimental_mesh=None)\\nCreates a summary file writer for the given log directory.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.create_noop_writer": {
+    "signature": "summary.create_noop_writer()",
+    "description": "Returns a summary writer that does nothing.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.create_noop_writer) or 'summary.create_noop_writer()\\nReturns a summary writer that does nothing.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.experimental.get_step": {
+    "signature": "summary.experimental.get_step()",
+    "description": "Returns the default summary step for the current thread.",
+    "returns": "The step set by tf.summary.experimental.set_step() if one has been set,",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.experimental.get_step) or 'summary.experimental.get_step()\\nReturns the default summary step for the current thread.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.experimental.set_step": {
+    "signature": "summary.experimental.set_step(step)",
+    "description": "Sets the default summary step for the current thread.",
+    "returns": "Depends on input",
+    "parameters": {
+      "step": "An int64-castable default step value, or None to unset."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.experimental.set_step) or 'summary.experimental.set_step(step)\\nSets the default summary step for the current thread.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.experimental.summary_scope": {
+    "signature": "summary.experimental.summary_scope(name, default_name='summary', values=None)",
+    "description": "Experimental context manager for use when defining a custom summary op.",
+    "returns": "Depends on input",
+    "parameters": {
+      "name": "string name for the summary.",
+      "default_name": "Optional; if provided, used as default name of the summary.",
+      "values": "Optional; passed as values parameter to name_scope."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.experimental.summary_scope) or \"summary.experimental.summary_scope(name, default_name='summary', values=None)\\nExperimental context manager for use when defining a custom summary op.\")\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.experimental.write_raw_pb": {
+    "signature": "summary.experimental.write_raw_pb(tensor, step=None, name=None)",
+    "description": "Writes a summary using raw tf.compat.v1.Summary protocol buffers.",
+    "returns": "True on success, or false if no summary was written because no default",
+    "parameters": {
+      "tensor": "the string Tensor holding one or more serialized Summary protobufs",
+      "step": "Explicit int64-castable monotonic step value for this summary. If omitted, this defaults to tf.summary.experimental.get_step(), which must not be None.",
+      "name": "Optional string name for this op."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.experimental.write_raw_pb) or 'summary.experimental.write_raw_pb(tensor, step=None, name=None)\\nWrites a summary using raw tf.compat.v1.Summary protocol buffers.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.flush": {
+    "signature": "summary.flush(writer=None, name=None)",
+    "description": "Forces summary writer to send any buffered data to storage.",
+    "returns": "The created tf.Operation.",
+    "parameters": {
+      "writer": "The tf.summary.SummaryWriter to flush. If None, the current default writer will be used instead; if there is no current writer, this returns tf.no_op.",
+      "name": "Ignored legacy argument for a name for the operation."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.flush) or 'summary.flush(writer=None, name=None)\\nForces summary writer to send any buffered data to storage.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.graph": {
+    "signature": "summary.graph(graph_data)",
+    "description": "Writes a TensorFlow graph summary.",
+    "returns": "True on success, or False if no summary was written because no default",
+    "parameters": {
+      "graph_data": "The TensorFlow graph to write, as a tf.Graph or a tf.compat.v1.GraphDef."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.graph) or 'summary.graph(graph_data)\\nWrites a TensorFlow graph summary.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.histogram": {
+    "signature": "summary.histogram(name, data, step=None, buckets=None, description=None)",
+    "description": "Write a histogram summary.",
+    "returns": "True on success, or false if no summary was emitted because no default",
+    "parameters": {
+      "name": "A name for this summary. The summary tag used for TensorBoard will be this name prefixed by any active name scopes.",
+      "data": "A Tensor of any shape. The histogram is computed over its elements, which must be castable to float64.",
+      "step": "Explicit int64-castable monotonic step value for this summary. If omitted, this defaults to tf.summary.experimental.get_step(), which must not be None.",
+      "buckets": "Optional positive int.",
+      "description": "Optional long-form description for this summary, as a constant str. Markdown is supported. Defaults to empty."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.histogram) or 'summary.histogram(name, data, step=None, buckets=None, description=None)\\nWrite a histogram summary.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.image": {
+    "signature": "summary.image(name, data, step=None, max_outputs=3, description=None)",
+    "description": "Write an image summary.",
+    "returns": "True on success, or false if no summary was emitted because no default",
+    "parameters": {
+      "name": "A name for this summary. The summary tag used for TensorBoard will be this name prefixed by any active name scopes.",
+      "data": "A Tensor representing pixel data with shape [k, h, w, c], where k is the number of images, h and w are the height and width of the images, and c is the number of channels, which should be 1, 2, 3, or 4 (grayscale, grayscale with…",
+      "step": "Explicit int64-castable monotonic step value for this summary. If omitted, this defaults to tf.summary.experimental.get_step(), which must not be None.",
+      "max_outputs": "Optional int or rank-0 integer Tensor.",
+      "description": "Optional long-form description for this summary, as a constant str. Markdown is supported. Defaults to empty."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.image) or 'summary.image(name, data, step=None, max_outputs=3, description=None)\\nWrite an image summary.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.record_if": {
+    "signature": "summary.record_if(condition)",
+    "description": "Sets summary recording on or off per the provided boolean value.",
+    "returns": "Depends on input",
+    "parameters": {
+      "condition": "can be True, False, a bool Tensor, or a callable providing such."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.record_if) or 'summary.record_if(condition)\\nSets summary recording on or off per the provided boolean value.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.scalar": {
+    "signature": "summary.scalar(name, data, step=None, description=None)",
+    "description": "Write a scalar summary.",
+    "returns": "True on success, or false if no summary was written because no default",
+    "parameters": {
+      "name": "A name for this summary. The summary tag used for TensorBoard will be this name prefixed by any active name scopes.",
+      "data": "A real numeric scalar value, convertible to a float32 Tensor.",
+      "step": "Explicit int64-castable monotonic step value for this summary. If omitted, this defaults to tf.summary.experimental.get_step(), which must not be None.",
+      "description": "Optional long-form description for this summary, as a constant str. Markdown is supported. Defaults to empty."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.scalar) or 'summary.scalar(name, data, step=None, description=None)\\nWrite a scalar summary.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.should_record_summaries": {
+    "signature": "summary.should_record_summaries()",
+    "description": "Returns boolean Tensor which is True if summaries will be recorded.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.should_record_summaries) or 'summary.should_record_summaries()\\nReturns boolean Tensor which is True if summaries will be recorded.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.text": {
+    "signature": "summary.text(name, data, step=None, description=None)",
+    "description": "Write a text summary.",
+    "returns": "True on success, or false if no summary was emitted because no default",
+    "parameters": {
+      "name": "A name for this summary. The summary tag used for TensorBoard will be this name prefixed by any active name scopes.",
+      "data": "A UTF-8 string Tensor value.",
+      "step": "Explicit int64-castable monotonic step value for this summary. If omitted, this defaults to tf.summary.experimental.get_step(), which must not be None.",
+      "description": "Optional long-form description for this summary, as a constant str. Markdown is supported. Defaults to empty."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.text) or 'summary.text(name, data, step=None, description=None)\\nWrite a text summary.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.trace_export": {
+    "signature": "summary.trace_export(name, step=None, profiler_outdir=None)",
+    "description": "Stops and exports the active trace as a Summary and/or profile file.",
+    "returns": "Depends on input",
+    "parameters": {
+      "name": "A name for the summary to be written.",
+      "step": "Explicit int64-castable monotonic step value for this summary. If omitted, this defaults to tf.summary.experimental.get_step(), which must not be None.",
+      "profiler_outdir": "This arg is a no-op. Please set this in trace_on()."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.trace_export) or 'summary.trace_export(name, step=None, profiler_outdir=None)\\nStops and exports the active trace as a Summary and/or profile file.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.trace_off": {
+    "signature": "summary.trace_off()",
+    "description": "Stops the current trace and discards any collected information.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.trace_off) or 'summary.trace_off()\\nStops the current trace and discards any collected information.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.trace_on": {
+    "signature": "summary.trace_on(graph=True, profiler=False, profiler_outdir=None)",
+    "description": "Starts a trace to record computation graphs and profiling information.",
+    "returns": "Depends on input",
+    "parameters": {
+      "graph": "If True, enables collection of executed graphs. It includes ones from tf.function invocation and ones from the legacy graph mode. The default is True.",
+      "profiler": "If True, enables the advanced profiler. Enabling profiler implicitly enables the graph collection. The profiler may incur a high memory overhead. The default is False.",
+      "profiler_outdir": "Output directory for profiler. It is required when profiler is enabled when trace was started. Otherwise, it is ignored."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.trace_on) or 'summary.trace_on(graph=True, profiler=False, profiler_outdir=None)\\nStarts a trace to record computation graphs and profiling information.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.write": {
+    "signature": "summary.write(tag, tensor, step=None, metadata=None, name=None)",
+    "description": "Writes a generic summary to the default SummaryWriter if one exists.",
+    "returns": "True on success, or false if no summary was written because no default",
+    "parameters": {
+      "tag": "string tag used to identify the summary (e.g. in TensorBoard), usually generated with tf.summary.summary_scope",
+      "tensor": "the Tensor holding the summary data to write or a callable that returns this Tensor.",
+      "step": "Explicit int64-castable monotonic step value for this summary. If omitted, this defaults to tf.summary.experimental.get_step(), which must not be None.",
+      "metadata": "Optional SummaryMetadata, as a proto or serialized bytes",
+      "name": "Optional string name for this op."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.write) or 'summary.write(tag, tensor, step=None, metadata=None, name=None)\\nWrites a generic summary to the default SummaryWriter if one exists.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.SummaryWriter.as_default": {
+    "signature": "summary.SummaryWriter.as_default(step=None)",
+    "description": "Returns a context manager that enables summary writing.",
+    "returns": "The context manager.",
+    "parameters": {
+      "step": "An int64-castable default step value, or None."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.SummaryWriter.as_default) or 'summary.SummaryWriter.as_default(step=None)\\nReturns a context manager that enables summary writing.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.SummaryWriter.close": {
+    "signature": "summary.SummaryWriter.close()",
+    "description": "Flushes and closes the summary writer.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.SummaryWriter.close) or 'summary.SummaryWriter.close()\\nFlushes and closes the summary writer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.SummaryWriter.flush": {
+    "signature": "summary.SummaryWriter.flush()",
+    "description": "Flushes any buffered data.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.SummaryWriter.flush) or 'summary.SummaryWriter.flush()\\nFlushes any buffered data.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.SummaryWriter.init": {
+    "signature": "summary.SummaryWriter.init()",
+    "description": "Initializes the summary writer.",
+    "returns": "Depends on input",
+    "parameters": {},
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.SummaryWriter.init) or 'summary.SummaryWriter.init()\\nInitializes the summary writer.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  },
+  "summary.SummaryWriter.set_as_default": {
+    "signature": "summary.SummaryWriter.set_as_default(step=None)",
+    "description": "Enables this summary writer for the current thread.",
+    "returns": "Depends on input",
+    "parameters": {
+      "step": "An int64-castable default step value, or None. When not None, the current step is modified to the given value. When None, the current step is not modified."
+    },
+    "note": "Check the installed TensorFlow version if this API is unavailable.",
+    "example": "import tensorflow as tf\nimport inspect\ntry:\n    print(inspect.getdoc(tf.summary.SummaryWriter.set_as_default) or 'summary.SummaryWriter.set_as_default(step=None)\\nEnables this summary writer for the current thread.')\nexcept (AttributeError, ImportError, RuntimeError) as error:\n    print(\"Unavailable in this build:\", error)",
+    "inspection": true
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "struct_time": {
+    "signature": "struct_time(sequence, dict=...)",
+    "description": "Group a broken-down date and time into a tuple with named fields.",
+    "returns": "struct_time",
+    "parameters": {
+      "sequence": "Nine integers in year, month, day, hour, minute, second, weekday, year-day and DST order.",
+      "dict": "Optional CPython mapping for extra fields such as tm_zone and tm_gmtoff."
+    },
+    "note": "The tuple has nine positional fields. tm_zone and tm_gmtoff are additional named attributes.",
+    "example": "import time\nprint(time.struct_time((2024, 1, 1, 0, 0, 0, time.strptime(str(2024), \"%Y\").tm_wday, 1, -1)))",
+    "resultType": "time.struct_time",
+    "playground": {
+      "template": "import time\nprint(time.struct_time(({{year}}, 1, 1, 0, 0, 0, time.strptime(str({{year}}), \"%Y\").tm_wday, 1, -1)))",
+      "inputs": [
+        {
+          "name": "year",
+          "type": "select",
+          "label": "Year",
+          "default": 2024,
+          "options": [
+            2000,
+            2020,
+            2024,
+            2028
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_year": {
+    "signature": "struct_time.tm_year",
+    "description": "Calendar year including the century.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The value of 2024 is stored as 2024.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.tm_year)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.tm_year)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_mon": {
+    "signature": "struct_time.tm_mon",
+    "description": "Month number from 1 to 12.",
+    "returns": "int",
+    "parameters": {},
+    "note": "January is 1 and December is 12.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.tm_mon)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.tm_mon)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_mday": {
+    "signature": "struct_time.tm_mday",
+    "description": "Day number within the month, starting at 1.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Month lengths vary from 28 to 31 days.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.tm_mday)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.tm_mday)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_hour": {
+    "signature": "struct_time.tm_hour",
+    "description": "Hour on the 24-hour clock, from 0 to 23.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Midnight has hour 0.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.tm_hour)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.tm_hour)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_min": {
+    "signature": "struct_time.tm_min",
+    "description": "Minute within the hour, from 0 to 59.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The strftime directive for minutes is %M.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.tm_min)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.tm_min)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_sec": {
+    "signature": "struct_time.tm_sec",
+    "description": "Second within the minute.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Usually 0 to 59. Values 60 and 61 are accepted for historical leap-second support.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.tm_sec)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.tm_sec)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_wday": {
+    "signature": "struct_time.tm_wday",
+    "description": "Weekday number from 0 for Monday to 6 for Sunday.",
+    "returns": "int",
+    "parameters": {},
+    "note": "The %w formatting directive uses Sunday as zero instead.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.tm_wday)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.tm_wday)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_yday": {
+    "signature": "struct_time.tm_yday",
+    "description": "Day number within the year, starting at 1.",
+    "returns": "int",
+    "parameters": {},
+    "note": "December 31 is day 366 in a leap year.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.tm_yday)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.tm_yday)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_isdst": {
+    "signature": "struct_time.tm_isdst",
+    "description": "Daylight saving flag for the represented local time.",
+    "returns": "int",
+    "parameters": {},
+    "note": "1 means active, 0 means inactive and -1 means unknown.",
+    "example": "import time\nstamp = time.localtime(1704067200)\nprint(stamp.tm_isdst)",
+    "resultType": "int",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.localtime({{epoch}})\nprint(stamp.tm_isdst)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_zone": {
+    "signature": "struct_time.tm_zone",
+    "description": "Time zone label associated with these calendar fields.",
+    "returns": "str or None",
+    "parameters": {},
+    "note": "Abbreviations can be ambiguous. The value can be None.",
+    "example": "import time\nstamp = time.localtime(1704067200)\nprint(stamp.tm_zone)",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.localtime({{epoch}})\nprint(stamp.tm_zone)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.tm_gmtoff": {
+    "signature": "struct_time.tm_gmtoff",
+    "description": "Local offset from UTC in seconds, positive east of UTC.",
+    "returns": "int or None",
+    "parameters": {},
+    "note": "The sign convention is opposite to time.timezone. Some tuples have no offset.",
+    "example": "import time\nstamp = time.localtime(1704067200)\nprint(stamp.tm_gmtoff)",
+    "attribute": true,
+    "playground": {
+      "template": "import time\nstamp = time.localtime({{epoch}})\nprint(stamp.tm_gmtoff)",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.n_fields": {
+    "signature": "struct_time.n_fields",
+    "description": "Total number of fields, including named-only fields.",
+    "returns": "int",
+    "parameters": {},
+    "note": "This is CPython struct sequence metadata. Prefer named fields when accessing dates.",
+    "example": "import time\nprint(time.struct_time.n_fields)",
+    "resultType": "int",
+    "attribute": true
+  },
+  "struct_time.n_sequence_fields": {
+    "signature": "struct_time.n_sequence_fields",
+    "description": "Number of fields exposed by iteration and indexing.",
+    "returns": "int",
+    "parameters": {},
+    "note": "This is CPython struct sequence metadata. Prefer named fields when accessing dates.",
+    "example": "import time\nprint(time.struct_time.n_sequence_fields)",
+    "resultType": "int",
+    "attribute": true
+  },
+  "struct_time.n_unnamed_fields": {
+    "signature": "struct_time.n_unnamed_fields",
+    "description": "Number of positional fields without attribute names.",
+    "returns": "int",
+    "parameters": {},
+    "note": "This is CPython struct sequence metadata. Prefer named fields when accessing dates.",
+    "example": "import time\nprint(time.struct_time.n_unnamed_fields)",
+    "resultType": "int",
+    "attribute": true
+  },
+  "struct_time.count": {
+    "signature": "struct_time.count(value, /)",
+    "description": "Count occurrences of a value in the nine positional fields.",
+    "returns": "int",
+    "parameters": {
+      "value": "Value compared for equality with each field."
+    },
+    "note": "Named-only time zone fields are excluded.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.count(0))",
+    "resultType": "int",
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.count({{value}}))",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        },
+        {
+          "name": "value",
+          "type": "select",
+          "label": "Value",
+          "default": 0,
+          "options": [
+            0,
+            1,
+            2024
+          ]
+        }
+      ]
+    }
+  },
+  "struct_time.index": {
+    "signature": "struct_time.index(value, start=0, stop=..., /)",
+    "description": "Find the first positional field equal to a value.",
+    "returns": "int",
+    "parameters": {
+      "value": "Field value to locate.",
+      "start": "Inclusive starting position.",
+      "stop": "Exclusive end position, defaulting to the tuple length."
+    },
+    "note": "Raises ValueError if no matching field is in the selected range.",
+    "example": "import time\nstamp = time.gmtime(1704067200)\nprint(stamp.index(stamp.tm_year))",
+    "resultType": "int",
+    "playground": {
+      "template": "import time\nstamp = time.gmtime({{epoch}})\nprint(stamp.index(stamp.tm_year))",
+      "inputs": [
+        {
+          "name": "epoch",
+          "type": "select",
+          "label": "Unix timestamp",
+          "default": 1704067200,
+          "options": [
+            0,
+            86400,
+            1704067200,
+            1709164800,
+            1735689600
+          ]
+        }
+      ]
+    }
+  }
+}

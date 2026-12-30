@@ -1,0 +1,117 @@
+{
+  "matlib.empty": {
+    "signature": "matlib.empty(shape, dtype=None, order='C')",
+    "description": "Return a new matrix of given shape and type, without initializing entries.",
+    "parameters": {
+      "shape": "Shape of the empty matrix.",
+      "dtype": "Desired output data-type.",
+      "order": "Whether to store multi-dimensional data in row-major (C-style) or column-major (Fortran-style) order in memory."
+    },
+    "returns": "ndarray",
+    "note": "A True mask entry marks a missing value. Inspect the mask separately from the underlying data.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport numpy.matlib\nprint(np.matlib.empty((2, 3)).shape)",
+    "output": "(2, 3)"
+  },
+  "matlib.eye": {
+    "signature": "matlib.eye(n, M=None, k=0, dtype=..., order='C')",
+    "description": "Return a matrix with ones on the diagonal and zeros elsewhere.",
+    "parameters": {
+      "n": "Number of rows in the output.",
+      "M": "Number of columns in the output, defaults to n.",
+      "k": "Index of the diagonal: 0 refers to the main diagonal, a positive value refers to an upper diagonal, and a negative value to a lower diagonal.",
+      "dtype": "Data-type of the returned matrix.",
+      "order": "Whether the output should be stored in row-major (C-style) or column-major (Fortran-style) order in memory."
+    },
+    "returns": "matrix",
+    "note": "A True mask entry marks a missing value. Inspect the mask separately from the underlying data.",
+    "example": "import numpy as np\nimport numpy.matlib\nprint(np.matlib.eye(3))",
+    "output": "[[1. 0. 0.]\n [0. 1. 0.]\n [0. 0. 1.]]"
+  },
+  "matlib.identity": {
+    "signature": "matlib.identity(n, dtype=None)",
+    "description": "Returns the square identity matrix of given size.",
+    "parameters": {
+      "n": "Size of the returned identity matrix.",
+      "dtype": "Data-type of the output. Defaults to float."
+    },
+    "returns": "matrix",
+    "note": "A True mask entry marks a missing value. Inspect the mask separately from the underlying data.",
+    "example": "import numpy as np\nimport numpy.matlib\nprint(np.matlib.identity(3))",
+    "output": "[[1. 0. 0.]\n [0. 1. 0.]\n [0. 0. 1.]]"
+  },
+  "matlib.ones": {
+    "signature": "matlib.ones(shape, dtype=None, order='C')",
+    "description": "Matrix of ones.",
+    "parameters": {
+      "shape": "Shape of the matrix",
+      "dtype": "The desired data-type for the matrix, default is np.float64.",
+      "order": "Whether to store matrix in C- or Fortran-contiguous order, default is 'C'."
+    },
+    "returns": "matrix",
+    "note": "Return a matrix of given shape and type, filled with ones.",
+    "example": "import numpy as np\nimport numpy.matlib\nprint(np.matlib.ones((2, 3)))",
+    "output": "[[1. 1. 1.]\n [1. 1. 1.]]"
+  },
+  "matlib.rand": {
+    "signature": "matlib.rand(...)",
+    "description": "Return a matrix of random values with given shape.",
+    "parameters": {},
+    "returns": "ndarray",
+    "note": "Create a matrix of the given shape and propagate it with random samples from a uniform distribution over [0, 1).",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport numpy.matlib\nprint(np.matlib.rand(2, 3).shape)",
+    "output": "(2, 3)"
+  },
+  "matlib.randn": {
+    "signature": "matlib.randn(...)",
+    "description": "Return a random matrix with data from the \"standard normal\" distribution.",
+    "parameters": {},
+    "returns": "matrix of floats",
+    "note": "A True mask entry marks a missing value. Inspect the mask separately from the underlying data.",
+    "example": "import numpy as np\nimport numpy.matlib\nprint(np.matlib.randn(2, 3).shape)",
+    "output": "(2, 3)"
+  },
+  "matlib.repmat": {
+    "signature": "matlib.repmat(a, m, n)",
+    "description": "Repeat a 0-D to 2-D array or matrix MxN times.",
+    "parameters": {
+      "a": "The array or matrix to be repeated.",
+      "m": "The number of times a is repeated along the first and second axes.",
+      "n": "The number of times a is repeated along the first and second axes."
+    },
+    "returns": "ndarray",
+    "note": "A True mask entry marks a missing value. Inspect the mask separately from the underlying data.",
+    "resultType": "numpy.ndarray",
+    "example": "import numpy as np\nimport numpy.matlib\nprint(np.matlib.repmat([1, 2, 3], 2, 1))",
+    "output": "[[1 2 3]\n [1 2 3]]",
+    "playground": {
+      "template": "import numpy as np\nimport numpy.matlib\nprint(np.matlib.repmat({{values}}, 2, 1))",
+      "inputs": [
+        {
+          "name": "values",
+          "label": "Values",
+          "type": "array",
+          "default": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "matlib.zeros": {
+    "signature": "matlib.zeros(shape, dtype=None, order='C')",
+    "description": "Return a matrix of given shape and type, filled with zeros.",
+    "parameters": {
+      "shape": "Shape of the matrix",
+      "dtype": "The desired data-type for the matrix, default is float.",
+      "order": "Whether to store the result in C- or Fortran-contiguous order, default is 'C'."
+    },
+    "returns": "matrix",
+    "note": "If shape has length one i.e. (N,), or is a scalar N, out becomes a single row matrix of shape (1,N).",
+    "example": "import numpy as np\nimport numpy.matlib\nprint(np.matlib.zeros((2, 3)))",
+    "output": "[[0. 0. 0.]\n [0. 0. 0.]]"
+  }
+}

@@ -1,0 +1,1065 @@
+{
+  "Index.T": {
+    "signature": "Index.T",
+    "description": "Return the transpose, which is by definition self.",
+    "returns": "Index",
+    "parameters": {},
+    "note": "For 1D objects (Series, Index) transposition has no effect; the object is returned unchanged. Provided for API compatibility with DataFrame and NumPy.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.T)",
+    "output": "Index([1, 2, 3, 4], dtype='int64')",
+    "resultType": "pandas.Index"
+  },
+  "Index.all": {
+    "signature": "Index.all(*args, **kwargs)",
+    "description": "Return whether all elements are Truthy.",
+    "returns": "bool or array-like (if axis is specified)",
+    "parameters": {
+      "args": "Required for compatibility with numpy.",
+      "kwargs": "Required for compatibility with numpy."
+    },
+    "note": "This is equivalent to calling bool(self.all()). An empty Index will return True.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.all())",
+    "output": "True"
+  },
+  "Index.any": {
+    "signature": "Index.any(*args, **kwargs)",
+    "description": "Return whether any element is Truthy.",
+    "returns": "bool or array-like (if axis is specified)",
+    "parameters": {
+      "args": "Required for compatibility with numpy.",
+      "kwargs": "Required for compatibility with numpy."
+    },
+    "note": "This is equivalent to calling bool(self.any()). An empty Index will return False.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.any())",
+    "output": "True"
+  },
+  "Index.append": {
+    "signature": "Index.append(other)",
+    "description": "Append a collection of Index options together.",
+    "returns": "Index",
+    "parameters": {
+      "other": "Single Index or a collection of indices, which can be either a list or a tuple."
+    },
+    "note": "This method concatenates one or more Index objects to the current index, returning a new Index containing all elements in order.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.append(x))",
+    "output": "Index([1, 2, 3, 4, 1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.argmax": {
+    "signature": "Index.argmax(axis=None, skipna=True, *args, **kwargs)",
+    "description": "Return int position of the largest value in the Index.",
+    "returns": "int",
+    "parameters": {
+      "axis": "Unused. Parameter needed for compatibility with DataFrame.",
+      "skipna": "Exclude NA/null values. If the entire Series is NA, or if skipna=False and there is an NA value, this method will raise a ValueError.",
+      "args": "Additional arguments and keywords for compatibility with NumPy.",
+      "kwargs": "Additional arguments and keywords for compatibility with NumPy."
+    },
+    "note": "If the maximum is achieved in multiple locations, the first row position is returned.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.argmax())",
+    "output": "3"
+  },
+  "Index.argmin": {
+    "signature": "Index.argmin(axis=None, skipna=True, *args, **kwargs)",
+    "description": "Return int position of the smallest value in the Index.",
+    "returns": "int",
+    "parameters": {
+      "axis": "Unused. Parameter needed for compatibility with DataFrame.",
+      "skipna": "Exclude NA/null values. If the entire Series is NA, or if skipna=False and there is an NA value, this method will raise a ValueError.",
+      "args": "Additional arguments and keywords for compatibility with NumPy.",
+      "kwargs": "Additional arguments and keywords for compatibility with NumPy."
+    },
+    "note": "If the minimum is achieved in multiple locations, the first row position is returned.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.argmin())",
+    "output": "0"
+  },
+  "Index.argsort": {
+    "signature": "Index.argsort(*args, **kwargs)",
+    "description": "Return the integer indices that would sort the index.",
+    "returns": "np.ndarray[np.intp]",
+    "parameters": {
+      "args": "Passed to numpy.ndarray.argsort.",
+      "kwargs": "Passed to numpy.ndarray.argsort."
+    },
+    "note": "This method returns an array of indices that indicate the order in which elements of the index should be arranged to produce a sorted index. It delegates to the underlying array's argsort method.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.argsort())",
+    "output": "[0 1 2 3]"
+  },
+  "Index.array": {
+    "signature": "Index.array",
+    "description": "The ExtensionArray of the data backing this Index.",
+    "returns": "ExtensionArray",
+    "parameters": {},
+    "note": "This property provides direct access to the underlying array data of an Index without requiring conversion to a NumPy array.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.array)"
+  },
+  "Index.asof": {
+    "signature": "Index.asof(label)",
+    "description": "Return the label from the index, or, if not present, the previous one.",
+    "returns": "object",
+    "parameters": {
+      "label": "The label up to which the method returns the latest index label."
+    },
+    "note": "Assuming that the index is sorted, return the passed index label if it is in the index, or return the previous index label if the passed one is not in the index.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.asof(2))",
+    "output": "2"
+  },
+  "Index.asof_locs": {
+    "signature": "Index.asof_locs(where, mask)",
+    "description": "Return the locations (indices) of labels in the index.",
+    "returns": "np.ndarray[np.intp]",
+    "parameters": {
+      "where": "An Index consisting of an array of timestamps.",
+      "mask": "Array of booleans denoting where values in the original data are not NA."
+    },
+    "note": "As in the pandas.Index.asof, if the label (a particular entry in where) is not in the index, the latest index label up to the passed label is chosen and its index returned.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.asof_locs(pd.Index([2]), x > 0))",
+    "output": "[1]"
+  },
+  "Index.astype": {
+    "signature": "Index.astype(dtype, copy=True)",
+    "description": "Create an Index with values cast to dtypes.",
+    "returns": "Index",
+    "parameters": {
+      "dtype": "Dtype for the result Index.",
+      "copy": "By default, astype always returns a newly allocated object."
+    },
+    "note": "The class of a new Index is determined by dtype. When conversion is impossible, a TypeError exception is raised.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.astype(\"float64\"))",
+    "output": "Index([1.0, 2.0, 3.0, 4.0], dtype='float64')"
+  },
+  "Index.copy": {
+    "signature": "Index.copy(name=None, deep=False)",
+    "description": "Make a copy of this object.",
+    "returns": "Index",
+    "parameters": {
+      "name": "Set name for new object.",
+      "deep": "If True attempts to make a deep copy of the Index. Else makes a shallow copy."
+    },
+    "note": "Name is set on the new object.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.copy())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.delete": {
+    "signature": "Index.delete(loc)",
+    "description": "Make new Index with passed location(-s) deleted.",
+    "returns": "Index",
+    "parameters": {
+      "loc": "Location of item(-s) which will be deleted. Use a list of locations to delete more than one value at the same time."
+    },
+    "note": "Returns a new Index with the entries at the given positional location(s) removed. The original Index is not modified.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.delete(1))",
+    "output": "Index([1, 3, 4], dtype='int64')"
+  },
+  "Index.diff": {
+    "signature": "Index.diff(periods=1)",
+    "description": "Computes the difference between consecutive values in the Index object.",
+    "returns": "Index",
+    "parameters": {
+      "periods": "The number of positions between the current and previous value to compute the difference with. Default is 1."
+    },
+    "note": "If periods is greater than 1, computes the difference between values that are periods number of positions apart.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.diff())",
+    "output": "Index([nan, 1.0, 1.0, 1.0], dtype='float64')"
+  },
+  "Index.difference": {
+    "signature": "Index.difference(other, sort=None)",
+    "description": "Return a new Index with elements of index not in other.",
+    "returns": "Index",
+    "parameters": {
+      "other": "Index object or an array-like object containing elements to be compared with the elements of the original Index.",
+      "sort": "Whether to sort the resulting index."
+    },
+    "note": "This is the set difference of two Index objects.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.difference([1, 2]))",
+    "output": "Index([3, 4], dtype='int64')"
+  },
+  "Index.drop": {
+    "signature": "Index.drop(labels, errors='raise')",
+    "description": "Make new Index with passed list of labels deleted.",
+    "returns": "Index",
+    "parameters": {
+      "labels": "Array-like object or a scalar value, representing the labels to be removed from the Index.",
+      "errors": "If 'ignore', suppress error and existing labels are dropped."
+    },
+    "note": "Unlike Index.delete, which accepts positional indices, this method removes entries by their label values. The original Index is not modified.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.drop([1]))",
+    "output": "Index([2, 3, 4], dtype='int64')"
+  },
+  "Index.drop_duplicates": {
+    "signature": "Index.drop_duplicates(*, keep='first')",
+    "description": "Return Index with duplicate values removed.",
+    "returns": "Index",
+    "parameters": {
+      "keep": "- 'first' : Drop duplicates except for the first occurrence. - 'last' : Drop duplicates except for the last occurrence. - False : Drop all duplicates."
+    },
+    "note": "The keep parameter controls which duplicate values are removed. The original Index is not modified.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.drop_duplicates())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.droplevel": {
+    "signature": "Index.droplevel(level=0)",
+    "description": "Return index with requested level(s) removed.",
+    "returns": "Index or MultiIndex",
+    "parameters": {
+      "level": "If a string is given, must be the name of a level If list-like, elements must be names or indexes of levels."
+    },
+    "note": "If resulting index has only 1 level left, the result will be of Index type, not MultiIndex. The original index is not modified inplace.",
+    "example": "import pandas as pd\nprint(pd.Index.droplevel(pd.MultiIndex.from_product([[\"a\", \"b\"], [1, 2]]), 0))",
+    "output": "Index([1, 2, 1, 2], dtype='int64')"
+  },
+  "Index.dropna": {
+    "signature": "Index.dropna(how='any')",
+    "description": "Return Index without NA/NaN values.",
+    "returns": "Index",
+    "parameters": {
+      "how": "If the Index is a MultiIndex, drop the value when any or all levels are NaN."
+    },
+    "note": "Removes missing values from the Index, returning a shorter Index containing only non-NA entries.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.dropna())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.dtype": {
+    "signature": "Index.dtype",
+    "description": "Return the dtype object of the underlying data.",
+    "returns": "dtype",
+    "parameters": {},
+    "note": "The dtype describes the type of elements stored in the Index, such as int64, float64, object, or an extension dtype.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.dtype)",
+    "output": "int64"
+  },
+  "Index.duplicated": {
+    "signature": "Index.duplicated(keep='first')",
+    "description": "Indicate duplicate index values.",
+    "returns": "np.ndarray[bool]",
+    "parameters": {
+      "keep": "The value or values in a set of duplicates to mark as missing."
+    },
+    "note": "Duplicated values are indicated as True values in the resulting array. Either all duplicates, all except the first, or all except the last occurrence of duplicates can be indicated.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.duplicated())",
+    "output": "[False False False False]"
+  },
+  "Index.empty": {
+    "signature": "Index.empty",
+    "description": "Indicator whether Index is empty.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "An Index is considered empty if it has no elements.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.empty)",
+    "output": "False"
+  },
+  "Index.equals": {
+    "signature": "Index.equals(other)",
+    "description": "Determine if two Index object are equal.",
+    "returns": "bool",
+    "parameters": {
+      "other": "The other object to compare against."
+    },
+    "note": "Pandas aligns labeled objects by index. Check labels before combining results.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.equals(x))",
+    "output": "True"
+  },
+  "Index.factorize": {
+    "signature": "Index.factorize(sort=False, use_na_sentinel=True)",
+    "description": "Encode the object as an enumerated type or categorical variable.",
+    "returns": "ndarray",
+    "parameters": {
+      "sort": "Sort uniques and shuffle codes to maintain the relationship.",
+      "use_na_sentinel": "If True, the sentinel -1 will be used for NaN values. If False, NaN values will be encoded as non-negative integers and will not drop the NaN from the uniques of the values."
+    },
+    "note": "This method is useful for obtaining a numeric representation of an array when all that matters is identifying distinct values.",
+    "resultType": "numpy.ndarray",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.factorize())",
+    "output": "(array([0, 1, 2, 3]), Index([1, 2, 3, 4], dtype='int64'))"
+  },
+  "Index.fillna": {
+    "signature": "Index.fillna(value)",
+    "description": "Fill NA/NaN values with the specified value.",
+    "returns": "Index",
+    "parameters": {
+      "value": "Scalar value to use to fill holes (e.g. 0). This value cannot be a list-likes."
+    },
+    "note": "Returns a new Index with all NA/NaN entries replaced by the given scalar value.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.fillna(0))",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.get_indexer": {
+    "signature": "Index.get_indexer(target, method=None, limit=None, tolerance=None)",
+    "description": "Compute indexer and mask for new index given the current index.",
+    "returns": "np.ndarray[np.intp]",
+    "parameters": {
+      "target": "An iterable containing the values to be used for computing indexer.",
+      "method": "* default: exact matches only.",
+      "limit": "Maximum number of consecutive labels in target to match for inexact matches.",
+      "tolerance": "Maximum distance between original and new labels for inexact matches."
+    },
+    "note": "The indexer should be then used as an input to ndarray.take to align the current data to the new index.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.get_indexer([2]))",
+    "output": "[1]"
+  },
+  "Index.get_indexer_for": {
+    "signature": "Index.get_indexer_for(target)",
+    "description": "Guaranteed return of an indexer even when non-unique.",
+    "returns": "np.ndarray[np.intp]",
+    "parameters": {
+      "target": "An iterable containing the values to be used for computing indexer."
+    },
+    "note": "This dispatches to get_indexer or get_indexer_non_unique as appropriate.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.get_indexer_for([1]))",
+    "output": "[0]"
+  },
+  "Index.get_indexer_non_unique": {
+    "signature": "Index.get_indexer_non_unique(target)",
+    "description": "Compute indexer and mask for new index given the current index.",
+    "returns": "np.ndarray[np.intp]",
+    "parameters": {
+      "target": "An iterable containing the values to be used for computing indexer."
+    },
+    "note": "The indexer should be then used as an input to ndarray.take to align the current data to the new index.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.get_indexer_non_unique([2]))",
+    "output": "(array([1]), array([], dtype=int64))"
+  },
+  "Index.get_level_values": {
+    "signature": "Index.get_level_values(level)",
+    "description": "Return an Index of values for requested level.",
+    "returns": "Index",
+    "parameters": {
+      "level": "It is either the integer position or the name of the level."
+    },
+    "note": "This is primarily useful to get an individual level of values from a MultiIndex, but is provided on Index as well for compatibility.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.get_level_values(0))",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.get_loc": {
+    "signature": "Index.get_loc(key)",
+    "description": "Get integer location, slice or boolean mask for requested label.",
+    "returns": "int if unique index, slice if monotonic index, else mask",
+    "parameters": {
+      "key": "The key to check its location if it is present in the index."
+    },
+    "note": "The return type depends on the characteristics of the index: an integer for a unique index, a slice for a monotonic index with duplicate entries, or a boolean mask for a non-monotonic index with duplicates.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.get_loc(2))",
+    "output": "1"
+  },
+  "Index.get_slice_bound": {
+    "signature": "Index.get_slice_bound(label, side)",
+    "description": "Calculate slice bound that corresponds to given label.",
+    "returns": "int",
+    "parameters": {
+      "label": "The label for which to calculate the slice bound.",
+      "side": "if 'left' return leftmost position of given label. if 'right' return one-past-the-rightmost position of given label."
+    },
+    "note": "Returns leftmost (one-past-the-rightmost if side=='right') position of given label.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.get_slice_bound(2, \"left\"))",
+    "output": "1"
+  },
+  "Index.groupby": {
+    "signature": "Index.groupby(values)",
+    "description": "Group the index labels by a given array of values.",
+    "returns": "dict",
+    "parameters": {
+      "values": "Values used to determine the groups."
+    },
+    "note": "Pandas aligns labeled objects by index. Check labels before combining results.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.groupby([\"a\", \"b\", \"a\", \"b\"]))",
+    "output": "{'a': [1, 3], 'b': [2, 4]}"
+  },
+  "Index.has_duplicates": {
+    "signature": "Index.has_duplicates",
+    "description": "Check if the Index has duplicate values.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "This is the inverse of Index.is_unique. It returns True if any value appears more than once in the index, False otherwise.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.has_duplicates)",
+    "output": "False"
+  },
+  "Index.hasnans": {
+    "signature": "Index.hasnans",
+    "description": "Return True if there are any NaNs.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "Enables various performance speedups.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.hasnans)",
+    "output": "False"
+  },
+  "Index.identical": {
+    "signature": "Index.identical(other)",
+    "description": "Similar to equals, but checks that object attributes and types are also equal.",
+    "returns": "bool",
+    "parameters": {
+      "other": "The Index object you want to compare with the current Index object."
+    },
+    "note": "While Index.equals only checks that the elements are the same, this method additionally verifies that the Index objects have matching types and attributes (e.g., name).",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.identical(x))",
+    "output": "True"
+  },
+  "Index.infer_objects": {
+    "signature": "Index.infer_objects(copy=True)",
+    "description": "If we have an object dtype, try to infer a non-object dtype.",
+    "returns": "Index",
+    "parameters": {
+      "copy": "Whether to make a copy in cases where no inference occurs."
+    },
+    "note": "For an Index with object dtype, this attempts to determine a more specific dtype (e.g., int64 or float64) from the values.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.infer_objects())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.inferred_type": {
+    "signature": "Index.inferred_type",
+    "description": "Return a string of the type inferred from the values.",
+    "returns": "str",
+    "parameters": {},
+    "note": "This inspects the actual values in the Index to determine their type, which may differ from the stored Index.dtype. For example, an object-dtype Index containing only integers returns 'integer'.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.inferred_type)",
+    "output": "integer"
+  },
+  "Index.insert": {
+    "signature": "Index.insert(loc, item)",
+    "description": "Make new Index inserting new item at location.",
+    "returns": "Index",
+    "parameters": {
+      "loc": "The integer location where the new item will be inserted.",
+      "item": "The new item to be inserted into the Index."
+    },
+    "note": "Follows Python numpy.insert semantics for negative values.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.insert(1, 8))",
+    "output": "Index([1, 8, 2, 3, 4], dtype='int64')"
+  },
+  "Index.intersection": {
+    "signature": "Index.intersection(other, sort=False)",
+    "description": "Form the intersection of two Index objects.",
+    "returns": "Index",
+    "parameters": {
+      "other": "An Index or an array-like object containing elements to form the intersection with the original Index.",
+      "sort": "Whether to sort the resulting index."
+    },
+    "note": "This returns a new Index with elements common to the index and other.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.intersection([2, 3]))",
+    "output": "Index([2, 3], dtype='int64')"
+  },
+  "Index.is_": {
+    "signature": "Index.is_(other)",
+    "description": "More flexible, faster check like is but that works through views.",
+    "returns": "bool",
+    "parameters": {
+      "other": "Other Index to compare against."
+    },
+    "note": "Note: this is *not* the same as Index.identical(), which checks that metadata is also the same.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.is_(x))",
+    "output": "True"
+  },
+  "Index.is_monotonic_decreasing": {
+    "signature": "Index.is_monotonic_decreasing",
+    "description": "Return a boolean if the values are equal or decreasing.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "A monotonically decreasing index has values that are equal to or less than the preceding value. This is useful for checking if an index is sorted in non-increasing order.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.is_monotonic_decreasing)",
+    "output": "False"
+  },
+  "Index.is_monotonic_increasing": {
+    "signature": "Index.is_monotonic_increasing",
+    "description": "Return a boolean if the values are equal or increasing.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "A monotonically increasing index has values that are equal to or greater than the preceding value. This is useful for checking if an index is sorted in non-decreasing order.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.is_monotonic_increasing)",
+    "output": "True"
+  },
+  "Index.is_unique": {
+    "signature": "Index.is_unique",
+    "description": "Return if the index has unique values.",
+    "returns": "bool",
+    "parameters": {},
+    "note": "The uniqueness check is based on exact equality of values. An index with no repeated values returns True, otherwise False.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.is_unique)",
+    "output": "True"
+  },
+  "Index.isin": {
+    "signature": "Index.isin(values, level=None)",
+    "description": "Return a boolean array where the index values are in values.",
+    "returns": "np.ndarray[bool]",
+    "parameters": {
+      "values": "Sought values.",
+      "level": "Name or position of the index level to use (if the index is a MultiIndex)."
+    },
+    "note": "Compute boolean array of whether each index value is found in the passed set of values. The length of the returned boolean array matches the length of the index.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.isin([1, 2]))",
+    "output": "[ True  True False False]"
+  },
+  "Index.isna": {
+    "signature": "Index.isna()",
+    "description": "Detect missing values.",
+    "returns": "numpy.ndarray[bool]",
+    "parameters": {},
+    "note": "Return a boolean same-sized object indicating if the values are NA.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.isna())",
+    "output": "[False False False False]"
+  },
+  "Index.isnull": {
+    "signature": "Index.isnull()",
+    "description": "Detect missing values.",
+    "returns": "numpy.ndarray[bool]",
+    "parameters": {},
+    "note": "Return a boolean same-sized object indicating if the values are NA.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.isnull())",
+    "output": "[False False False False]"
+  },
+  "Index.item": {
+    "signature": "Index.item()",
+    "description": "Return the first element of the underlying data as a Python scalar.",
+    "returns": "scalar",
+    "parameters": {},
+    "note": "This method extracts the single element from a length-1 Series or Index and returns it as a native Python scalar type (e.g., int, float, str).",
+    "example": "import pandas as pd\nx = pd.Index([1])\nprint(x.item())",
+    "output": "1"
+  },
+  "Index.join": {
+    "signature": "Index.join(other, *, how='left', level=None, return_indexers=False, sort=False)",
+    "description": "Compute join_index and indexers to conform data structures to the new index.",
+    "returns": "join_index, (left_indexer, right_indexer)",
+    "parameters": {
+      "other": "The other index on which join is performed.",
+      "how": "{'left', 'right', 'inner', 'outer'}",
+      "level": "It is either the integer position or the name of the level.",
+      "return_indexers": "Whether to return the indexers or not for both the index objects.",
+      "sort": "Sort the join keys lexicographically in the result Index. If False, the order of the join keys depends on the join type (how keyword)."
+    },
+    "note": "This method computes the result of a join between two Index objects using the specified join type, and optionally returns integer indexers that map each original index to the new joined index.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.join(pd.Index([1, 2])))",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.map": {
+    "signature": "Index.map(mapper, na_action=None)",
+    "description": "Map values using an input mapping or function.",
+    "returns": "Union[Index, MultiIndex]",
+    "parameters": {
+      "mapper": "Mapping correspondence.",
+      "na_action": "If 'ignore', propagate NA values, without passing them to the mapping correspondence."
+    },
+    "note": "Applies a function, dict, or Series to each element of the Index, returning a new Index (or MultiIndex if tuples are returned).",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.map(lambda z: z * 2))",
+    "output": "Index([2, 4, 6, 8], dtype='int64')"
+  },
+  "Index.max": {
+    "signature": "Index.max(axis=None, skipna=True, *args, **kwargs)",
+    "description": "Return the maximum value of the Index.",
+    "returns": "scalar",
+    "parameters": {
+      "axis": "For compatibility with NumPy. Only 0 or None are allowed.",
+      "skipna": "Exclude NA/null values when showing the result.",
+      "args": "Additional arguments and keywords for compatibility with NumPy.",
+      "kwargs": "Additional arguments and keywords for compatibility with NumPy."
+    },
+    "note": "The maximum is computed by comparing all values in the Index. NA/null values are excluded by default.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.max())",
+    "output": "4"
+  },
+  "Index.memory_usage": {
+    "signature": "Index.memory_usage(deep=False)",
+    "description": "Memory usage of the values.",
+    "returns": "bytes used",
+    "parameters": {
+      "deep": "Introspect the data deeply, interrogate object dtypes for system-level memory consumption."
+    },
+    "note": "Returns the number of bytes consumed by the Index. When deep=True, the memory consumption of underlying objects referencing this Index (e.g., the characters of object-dtype values) is included.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.memory_usage())"
+  },
+  "Index.min": {
+    "signature": "Index.min(axis=None, skipna=True, *args, **kwargs)",
+    "description": "Return the minimum value of the Index.",
+    "returns": "scalar",
+    "parameters": {
+      "axis": "Dummy argument for consistency with Series.",
+      "skipna": "Exclude NA/null values when showing the result.",
+      "args": "Additional arguments and keywords for compatibility with NumPy.",
+      "kwargs": "Additional arguments and keywords for compatibility with NumPy."
+    },
+    "note": "The minimum is computed by comparing all values in the Index. NA/null values are excluded by default.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.min())",
+    "output": "1"
+  },
+  "Index.name": {
+    "signature": "Index.name",
+    "description": "Return Index or MultiIndex name.",
+    "returns": "label or None",
+    "parameters": {},
+    "note": "The name (or label) of an Index provides metadata that can be used to identify the axis in DataFrames and Series.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.name)"
+  },
+  "Index.names": {
+    "signature": "Index.names",
+    "description": "Get names on index.",
+    "returns": "FrozenList",
+    "parameters": {},
+    "note": "This method returns a FrozenList containing the names of the object. It's primarily intended for internal use.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.names)"
+  },
+  "Index.nbytes": {
+    "signature": "Index.nbytes",
+    "description": "Return the number of bytes in the underlying data.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Includes only the memory used by the array values; overhead such as the index is not included. Useful for estimating memory usage.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.nbytes)",
+    "output": "32"
+  },
+  "Index.ndim": {
+    "signature": "Index.ndim",
+    "description": "Number of dimensions of the underlying data, by definition 1.",
+    "returns": "int",
+    "parameters": {},
+    "note": "Series and Index are one-dimensional; this property always returns 1 for compatibility with array-like interfaces.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.ndim)",
+    "output": "1"
+  },
+  "Index.notna": {
+    "signature": "Index.notna()",
+    "description": "Detect existing (non-missing) values.",
+    "returns": "numpy.ndarray[bool]",
+    "parameters": {},
+    "note": "Return a boolean same-sized object indicating if the values are not NA.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.notna())",
+    "output": "[ True  True  True  True]"
+  },
+  "Index.notnull": {
+    "signature": "Index.notnull()",
+    "description": "Detect existing (non-missing) values.",
+    "returns": "numpy.ndarray[bool]",
+    "parameters": {},
+    "note": "Return a boolean same-sized object indicating if the values are not NA.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.notnull())",
+    "output": "[ True  True  True  True]"
+  },
+  "Index.nunique": {
+    "signature": "Index.nunique(dropna=True)",
+    "description": "Return number of unique elements in the object.",
+    "returns": "int",
+    "parameters": {
+      "dropna": "Don't include NaN in the count."
+    },
+    "note": "Excludes NA values by default.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.nunique())",
+    "output": "4"
+  },
+  "Index.putmask": {
+    "signature": "Index.putmask(mask, value)",
+    "description": "Return a new Index of the values set with the mask.",
+    "returns": "Index",
+    "parameters": {
+      "mask": "Array of booleans denoting where values should be replaced.",
+      "value": "Scalar value to use to fill holes (e.g. 0). This value cannot be a list-likes."
+    },
+    "note": "Replaces elements of the Index where the corresponding mask entry is True, returning a new Index rather than modifying in place.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.putmask(x > 2, 0))",
+    "output": "Index([1, 2, 0, 0], dtype='int64')"
+  },
+  "Index.ravel": {
+    "signature": "Index.ravel(order='C')",
+    "description": "Return a view on self.",
+    "returns": "Index",
+    "parameters": {
+      "order": "Specify the memory layout of the view. This parameter is not implemented currently."
+    },
+    "note": "Since Index objects are one-dimensional, this simply returns a view of the original Index unchanged.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.ravel())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.reindex": {
+    "signature": "Index.reindex(target, method=None, level=None, limit=None, tolerance=None)",
+    "description": "Create index with target's values.",
+    "returns": "pd.Index",
+    "parameters": {
+      "target": "An iterable containing the values to be used for creating the new index.",
+      "method": "* default: exact matches only.",
+      "level": "Level of multiindex.",
+      "limit": "Maximum number of consecutive labels in target to match for inexact matches.",
+      "tolerance": "Maximum distance between original and new labels for inexact matches."
+    },
+    "note": "Optionally provides an indexer that maps the new labels back to the original positions, and supports filling methods for non-exact matches.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.reindex([2, 1]))",
+    "output": "(Index([2, 1], dtype='int64'), array([1, 0]))"
+  },
+  "Index.rename": {
+    "signature": "Index.rename(name, *, inplace=False)",
+    "description": "Alter Index or MultiIndex name.",
+    "returns": "Index or None",
+    "parameters": {
+      "name": "Name(s) to set.",
+      "inplace": "Modifies the object directly, instead of creating a new Index or MultiIndex."
+    },
+    "note": "Able to set new names without level. Defaults to returning new index. Length of names must match number of levels in MultiIndex.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.rename(\"row\"))",
+    "output": "Index([1, 2, 3, 4], dtype='int64', name='row')"
+  },
+  "Index.repeat": {
+    "signature": "Index.repeat(repeats, axis=None)",
+    "description": "Repeat elements of an Index.",
+    "returns": "Index",
+    "parameters": {
+      "repeats": "The number of repetitions for each element. This should be a non-negative integer. Repeating 0 times will return an empty Index.",
+      "axis": "Must be None. Has no effect but is accepted for compatibility with numpy."
+    },
+    "note": "Returns a new Index where each element of the current Index is repeated consecutively a given number of times.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.repeat(2))",
+    "output": "Index([1, 1, 2, 2, 3, 3, 4, 4], dtype='int64')"
+  },
+  "Index.replace": {
+    "signature": "Index.replace(to_replace=None, value=..., regex=False)",
+    "description": "Replace values in the Index.",
+    "returns": "Index",
+    "parameters": {
+      "to_replace": "The value(s) to be replaced. If a dict is provided, value must be omitted.",
+      "value": "The value to replace occurrences of to_replace with.",
+      "regex": "Whether to interpret to_replace and/or value as regular expressions."
+    },
+    "note": "Replace values given in to_replace with value. Values of the Index that are not in to_replace are left unchanged.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.replace(2, 7))",
+    "output": "Index([1, 7, 3, 4], dtype='int64')"
+  },
+  "Index.round": {
+    "signature": "Index.round(decimals=0)",
+    "description": "Round each value in the Index to the given number of decimals.",
+    "returns": "Index",
+    "parameters": {
+      "decimals": "Number of decimal places to round to. If decimals is negative, it specifies the number of positions to the left of the decimal point."
+    },
+    "note": "Pandas aligns labeled objects by index. Check labels before combining results.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.round())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.searchsorted": {
+    "signature": "Index.searchsorted(value, side='left', sorter=None)",
+    "description": "Find indices where elements should be inserted to maintain order.",
+    "returns": "int or array of int",
+    "parameters": {
+      "value": "Values to insert into self.",
+      "side": "If 'left', the index of the first suitable location found is given. If 'right', return the last such index. If there is no suitable index, return either 0 or N (where N is the length of self).",
+      "sorter": "Optional array of integer indices that sort self into ascending order. They are typically the result of np.argsort."
+    },
+    "note": "Find the indices into a sorted Index self such that, if the corresponding elements in value were inserted before the indices, the order of self would be preserved.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.searchsorted(3))",
+    "output": "2"
+  },
+  "Index.set_names": {
+    "signature": "Index.set_names(names, *, level=None, inplace=False)",
+    "description": "Set Index or MultiIndex name.",
+    "returns": "Index or None",
+    "parameters": {
+      "names": "Name(s) to set.",
+      "level": "If the index is a MultiIndex and names is not dict-like, level(s) to set (None for all levels). Otherwise level must be None.",
+      "inplace": "Modifies the object directly, instead of creating a new Index or MultiIndex."
+    },
+    "note": "Able to set new names partially and by level.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.set_names(\"row\"))",
+    "output": "Index([1, 2, 3, 4], dtype='int64', name='row')"
+  },
+  "Index.shape": {
+    "signature": "Index.shape",
+    "description": "Return a tuple of the shape of the underlying data.",
+    "returns": "tuple of integers",
+    "parameters": {},
+    "note": "A Series has shape (rows,). A DataFrame has shape (rows, columns).",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.shape)",
+    "output": "(4,)"
+  },
+  "Index.shift": {
+    "signature": "Index.shift(periods=1, freq=None)",
+    "description": "Shift index by desired number of time frequency increments.",
+    "returns": "pandas.Index",
+    "parameters": {
+      "periods": "Number of periods (or increments) to shift by, can be positive or negative.",
+      "freq": "Frequency increment to shift by. If None, the index is shifted by its own freq attribute. Offset aliases are valid strings, e.g., 'D', 'W', 'M' etc."
+    },
+    "note": "This method is for shifting the values of datetime-like indexes by a specified time increment a given number of times.",
+    "example": "import pandas as pd\nx = pd.Index(pd.date_range(\"2025\", periods=3))\nprint(x.shift())",
+    "output": "DatetimeIndex(['2025-01-02', '2025-01-03', '2025-01-04'],\n              dtype='datetime64[us]', freq='D')"
+  },
+  "Index.size": {
+    "signature": "Index.size",
+    "description": "Return the number of elements in the underlying data.",
+    "returns": "int",
+    "parameters": {},
+    "note": "For a Series or Index this is the length (number of rows). Equivalent to len(obj) and np.prod(obj.shape).",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.size)",
+    "output": "4"
+  },
+  "Index.slice_indexer": {
+    "signature": "Index.slice_indexer(start=None, end=None, step=None)",
+    "description": "Compute the slice indexer for input labels and step.",
+    "returns": "slice",
+    "parameters": {
+      "start": "If None, defaults to the beginning.",
+      "end": "If None, defaults to the end.",
+      "step": "If None, defaults to 1."
+    },
+    "note": "Index needs to be ordered and unique.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.slice_indexer(1, 3))"
+  },
+  "Index.slice_locs": {
+    "signature": "Index.slice_locs(start=None, end=None, step=None)",
+    "description": "Compute slice locations for input labels.",
+    "returns": "tuple[int, int]",
+    "parameters": {
+      "start": "If None, defaults to the beginning.",
+      "end": "If None, defaults to the end.",
+      "step": "If None, defaults to 1."
+    },
+    "note": "This method determines the integer start and end positions for a label-based slice, which is useful for translating label-based slicing into positional slicing on the underlying data.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.slice_locs(1, 3))",
+    "output": "(0, 3)"
+  },
+  "Index.sort_values": {
+    "signature": "Index.sort_values(*, return_indexer=False, ascending=True, na_position='last', key=None)",
+    "description": "Return a sorted copy of the index.",
+    "returns": "pandas.Index",
+    "parameters": {
+      "return_indexer": "Should the indices that would sort the index be returned.",
+      "ascending": "Should the index values be sorted in an ascending order.",
+      "na_position": "Argument 'first' puts NaNs at the beginning, 'last' puts NaNs at the end.",
+      "key": "If not None, apply the key function to the index values before sorting."
+    },
+    "note": "Return a sorted copy of the index, and optionally return the indices that sorted the index itself.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.sort_values())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.sortlevel": {
+    "signature": "Index.sortlevel(level=None, ascending=True, sort_remaining=None, na_position='first')",
+    "description": "For internal compatibility with the Index API.",
+    "returns": "Index",
+    "parameters": {
+      "ascending": "False to sort in descending order",
+      "na_position": "Argument 'first' puts NaNs at the beginning, 'last' puts NaNs at the end.",
+      "level": "level",
+      "sort_remaining": "Sort remaining argument for sortlevel."
+    },
+    "note": "Pandas aligns labeled objects by index. Check labels before combining results.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.sortlevel())",
+    "output": "(Index([1, 2, 3, 4], dtype='int64'), array([0, 1, 2, 3]))"
+  },
+  "Index.str": {
+    "signature": "Index.str",
+    "description": "Vectorized string functions for Series and Index.",
+    "returns": "str accessor",
+    "parameters": {},
+    "note": "Access methods like .str.lower() through this attribute. Missing values normally remain missing.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([\"apple\"])\nprint(x.str)"
+  },
+  "Index.symmetric_difference": {
+    "signature": "Index.symmetric_difference(other, result_name=None, sort=None)",
+    "description": "Compute the symmetric difference of two Index objects.",
+    "returns": "Index",
+    "parameters": {
+      "other": "Index or an array-like object with elements to compute the symmetric difference with the original Index.",
+      "result_name": "A string representing the name of the resulting Index, if desired.",
+      "sort": "Whether to sort the resulting index."
+    },
+    "note": "The result contains elements that are in either of the two Index objects but not in their intersection. This is the set-theoretic symmetric difference, analogous to the ^ operator on Python sets.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.symmetric_difference([1, 2]))",
+    "output": "Index([3, 4], dtype='int64')"
+  },
+  "Index.take": {
+    "signature": "Index.take(indices, axis=0, allow_fill=..., fill_value=..., **kwargs)",
+    "description": "Return a new Index of the values selected by the indices.",
+    "returns": "Index",
+    "parameters": {
+      "indices": "Indices to be taken.",
+      "axis": "The axis over which to select values, always 0 or 'index'.",
+      "allow_fill": "How to handle negative values in indices.",
+      "fill_value": "If fill semantics apply (see allow_fill), indices specified by -1 are filled with fill_value.",
+      "kwargs": "Required for compatibility with numpy."
+    },
+    "note": "For internal compatibility with numpy arrays.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.take([0, 2]))",
+    "output": "Index([1, 3], dtype='int64')"
+  },
+  "Index.to_flat_index": {
+    "signature": "Index.to_flat_index()",
+    "description": "Identity method.",
+    "returns": "pd.Index",
+    "parameters": {},
+    "note": "This is implemented for compatibility with subclass implementations when chaining.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.to_flat_index())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.to_frame": {
+    "signature": "Index.to_frame(index=True, name=...)",
+    "description": "Create a DataFrame with a column containing the Index.",
+    "returns": "DataFrame",
+    "parameters": {
+      "index": "Set the index of the returned DataFrame as the original Index.",
+      "name": "The passed name should substitute for the index name (if it has one)."
+    },
+    "note": "This method wraps the Index values into a single-column DataFrame, optionally preserving the original Index as the new DataFrame's index.",
+    "resultType": "pandas.DataFrame",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.to_frame())",
+    "output": "0\n1  1\n2  2\n3  3\n4  4"
+  },
+  "Index.to_list": {
+    "signature": "Index.to_list()",
+    "description": "Return a list of the values.",
+    "returns": "list",
+    "parameters": {},
+    "note": "Pandas aligns labeled objects by index. Check labels before combining results.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.to_list())",
+    "output": "[1, 2, 3, 4]"
+  },
+  "Index.to_numpy": {
+    "signature": "Index.to_numpy(dtype=None, copy=False, na_value=..., **kwargs)",
+    "description": "A NumPy ndarray representing the values in this Series or Index.",
+    "returns": "numpy.ndarray",
+    "parameters": {
+      "dtype": "The dtype to pass to numpy.asarray.",
+      "copy": "Whether to ensure that the returned value is not a view on another array.",
+      "na_value": "The value to use for missing values. The default value depends on dtype and the type of the array.",
+      "kwargs": "Additional keywords passed through to the to_numpy method of the underlying array (for extension arrays)."
+    },
+    "note": "This method converts the underlying data to a NumPy array, optionally specifying the desired dtype and handling of missing values. For extension types, this may require copying data and coercing to a NumPy type.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.to_numpy())",
+    "output": "[1 2 3 4]"
+  },
+  "Index.to_series": {
+    "signature": "Index.to_series(index=None, name=None)",
+    "description": "Create a Series with both index and values equal to the index keys.",
+    "returns": "Series",
+    "parameters": {
+      "index": "Index of resulting Series. If None, defaults to original index.",
+      "name": "Name of resulting Series. If None, defaults to name of original index."
+    },
+    "note": "Useful with map for returning an indexer based on an index.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.to_series())",
+    "output": "1    1\n2    2\n3    3\n4    4\ndtype: int64"
+  },
+  "Index.tolist": {
+    "signature": "Index.tolist()",
+    "description": "Return a list of the values.",
+    "returns": "list",
+    "parameters": {},
+    "note": "Pandas aligns labeled objects by index. Check labels before combining results.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.tolist())",
+    "output": "[1, 2, 3, 4]"
+  },
+  "Index.transpose": {
+    "signature": "Index.transpose(*args, **kwargs)",
+    "description": "Return the transpose, which is by definition self.",
+    "returns": "%(klass)s",
+    "parameters": {
+      "args": "Additional positional arguments.",
+      "kwargs": "Additional keyword arguments."
+    },
+    "note": "Pandas aligns labeled objects by index. Check labels before combining results.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.transpose())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.union": {
+    "signature": "Index.union(other, sort=None)",
+    "description": "Form the union of two Index objects.",
+    "returns": "Index",
+    "parameters": {
+      "other": "Index or an array-like object containing elements to form the union with the original Index.",
+      "sort": "Whether to sort the resulting Index."
+    },
+    "note": "If the Index objects are incompatible, both Index objects will be cast to dtype('object') first.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.union([4, 5]))",
+    "output": "Index([1, 2, 3, 4, 5], dtype='int64')"
+  },
+  "Index.unique": {
+    "signature": "Index.unique(level=None)",
+    "description": "Return unique values in the index.",
+    "returns": "Index",
+    "parameters": {
+      "level": "Only return values from specified level (for MultiIndex). If int, gets the level by integer position, else by level name."
+    },
+    "note": "Unique values are returned in order of appearance, this does NOT sort.",
+    "resultType": "pandas.Index",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.unique())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.value_counts": {
+    "signature": "Index.value_counts(normalize=False, sort=True, ascending=False, bins=None, dropna=True)",
+    "description": "Return a Series containing counts of unique values.",
+    "returns": "Series",
+    "parameters": {
+      "normalize": "If True then the object returned will contain the relative frequencies of the unique values.",
+      "sort": "Stable sort by frequencies when True. Preserve the order of the data when False.",
+      "ascending": "Sort in ascending order.",
+      "bins": "Rather than count values, group them into half-open bins, a convenience for pd.cut, only works with numeric data.",
+      "dropna": "Don't include counts of NaN."
+    },
+    "note": "The resulting object will be in descending order so that the first element is the most frequently-occurring element. Excludes NA values by default.",
+    "resultType": "pandas.Series",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.value_counts())",
+    "output": "1    1\n2    1\n3    1\n4    1\nName: count, dtype: int64"
+  },
+  "Index.values": {
+    "signature": "Index.values",
+    "description": "Return an array representing the data in the Index.",
+    "returns": "ndarray or array-like",
+    "parameters": {},
+    "note": "Pandas aligns labeled objects by index. Check labels before combining results.",
+    "attribute": true,
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.values)",
+    "output": "[1 2 3 4]"
+  },
+  "Index.view": {
+    "signature": "Index.view()",
+    "description": "Return a view of the Index with the specified dtype or a new Index instance.",
+    "returns": "Index or ndarray",
+    "parameters": {},
+    "note": "Pandas aligns labeled objects by index. Check labels before combining results.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.view())",
+    "output": "Index([1, 2, 3, 4], dtype='int64')"
+  },
+  "Index.where": {
+    "signature": "Index.where(cond, other=None)",
+    "description": "Replace values where the condition is False.",
+    "returns": "pandas.Index",
+    "parameters": {
+      "cond": "Condition to select the values on.",
+      "other": "Replacement if the condition is False."
+    },
+    "note": "The replacement is taken from other.",
+    "example": "import pandas as pd\nx = pd.Index([1, 2, 3, 4])\nprint(x.where(x > 2, 0))",
+    "output": "Index([0, 0, 3, 4], dtype='int64')"
+  }
+}
