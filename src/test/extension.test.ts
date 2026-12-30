@@ -141,6 +141,44 @@ suite('Java detection', () => {
   });
 });
 suite('Python detection', () => {
+  test('tracks HTTP sessions, awaited responses, streams and dotenv aliases', () => {
+    // A small fixture also exercises the resolver before these packs are published.
+    const index = new Map(catalog.index);
+    for (const [key, resultType] of Object.entries({
+      'requests.Session': 'requests.Session',
+      'requests.Session.get': 'requests.Response',
+      'requests.Response.json': undefined,
+      'httpx.AsyncClient': 'httpx.AsyncClient',
+      'httpx.AsyncClient.get': 'httpx.Response',
+      'httpx.Response.text': undefined,
+      'httpx.stream': undefined,
+      'httpx.Response.iter_bytes': undefined,
+      'dotenv.dotenv_values': undefined,
+    })) {
+      const [library, ...parts] = key.split('.');
+      if (!index.has(key)) index.set(key, {
+        library, language: 'python', group: 'core', name: parts.join('.'),
+        resultType, attribute: key === 'httpx.Response.text',
+      });
+    }
+    const found = analyze([
+      'import requests as rq',
+      'import httpx',
+      'from dotenv import dotenv_values as env',
+      'settings = env()',
+      'with rq.Session() as session:',
+      '    data = session.get(url).json()',
+      'async def fetch():',
+      '    async with httpx.AsyncClient() as client:',
+      '        response = await client.get(url)',
+      '        return response.text',
+      'with httpx.stream("GET", url) as stream:',
+      '    chunks = stream.iter_bytes()',
+    ].join('\n'), index).map(m => m.key);
+    for (const key of ['dotenv.dotenv_values', 'requests.Response.json', 'httpx.Response.text', 'httpx.Response.iter_bytes']) {
+      assert.ok(found.includes(key), key);
+    }
+  });
   test('resolves Django model managers, forms, request fields and URL routes', () => {
     const found = keys([
       'from django.db import models',

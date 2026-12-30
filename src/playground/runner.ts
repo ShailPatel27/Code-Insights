@@ -6,7 +6,7 @@ import { StringDecoder } from 'node:string_decoder';
 
 export const maxCode = 65536;
 const outputLimit = 256 * 1024;
-const packages = ['numpy', 'pandas', 'matplotlib', 'seaborn', 'scikit-learn', 'mediapipe', 'opencv-contrib-python', 'ultralytics', 'langchain', 'langchain-core', 'langgraph', 'langgraph-sdk', 'langsmith', 'pydantic', 'pydantic-core', 'pydantic-settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2-binary', 'django', 'torch', 'keras', 'tensorflow', 'openpyxl', 'pyarrow', 'lxml', 'html5lib'];
+const packages = ['numpy', 'pandas', 'matplotlib', 'seaborn', 'scikit-learn', 'mediapipe', 'opencv-contrib-python', 'ultralytics', 'langchain', 'langchain-core', 'langgraph', 'langgraph-sdk', 'langsmith', 'pydantic', 'pydantic-core', 'pydantic-settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2-binary', 'django', 'requests', 'httpx', 'python-dotenv', 'torch', 'keras', 'tensorflow', 'openpyxl', 'pyarrow', 'lxml', 'html5lib'];
 function distributionName(name: string) {
   if (name === 'sklearn') return 'scikit-learn';
   if (name === 'pydantic_core') return 'pydantic-core';
@@ -14,6 +14,7 @@ function distributionName(name: string) {
   if (name === 'langgraph_sdk') return 'langgraph-sdk';
   if (name === 'langchain_core') return 'langchain-core';
   if (name === 'psycopg2') return 'psycopg2-binary';
+  if (name === 'dotenv') return 'python-dotenv';
   if (name === 'cv2') return 'opencv-contrib-python';
   return name;
 }

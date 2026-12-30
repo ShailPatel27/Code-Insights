@@ -166,7 +166,7 @@ export function registerEditor(
               .replace(/^starlette$/, 'Starlette')
               .replace(/^fastapi$/, 'FastAPI')
               .replace(/^streamlit$/, 'Streamlit')
-              .replace(/^django$/, 'Django') +
+              .replace(/^django$/, 'Django').replace(/^requests$/, 'Requests').replace(/^httpx$/, 'HTTPX').replace(/^dotenv$/, 'python-dotenv') +
             '\n',
         );
         md.appendCodeblock(entry.signature + ' -> ' + entry.returns, entry.language);

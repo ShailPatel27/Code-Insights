@@ -15,6 +15,10 @@ function notices() {
   for (const name of Object.keys(require('./package.json').devDependencies)) {
     if (/^@(codemirror|lezer)\//.test(name) || ['dompurify', 'marked'].includes(name)) collect(name);
   }
+  for (const name of ['requests', 'httpx', 'python-dotenv']) {
+    licenses.set(name, name + '\nAdapted API signatures and docstring summaries.\n' +
+      fs.readFileSync(path.join(__dirname, 'resources', name + '-LICENSE.txt'), 'utf8'));
+  }
   licenses.set('django', 'Django 6.1.4\nAdapted API signatures and docstring summaries.\n' +
     fs.readFileSync(path.join(__dirname, 'resources/Django-LICENSE.txt'), 'utf8'));
   licenses.set('streamlit', 'Streamlit 1.69.0\nCopyright (c) Streamlit Inc. (2018-2022) Snowflake Inc. (2022-2026)\nAdapted API signatures and docstring summaries.\n' +

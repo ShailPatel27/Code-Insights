@@ -94,7 +94,7 @@ export function analyze(
       if (alias !== original && index.has(alias)) return alias;
     }
     const info = index.get(base);
-    if ((info?.library === 'cv2' || info?.library === 'ultralytics' || info?.library === 'langchain' || info?.library === 'langchain_core' || info?.library === 'langgraph' || info?.library === 'langgraph_sdk' || info?.library === 'langsmith' || info?.library === 'fastapi' || info?.library === 'streamlit' || info?.library === 'psycopg2' || info?.library === 'django' || info?.library.startsWith('pydantic')) && info.resultType?.startsWith(info.library + '.') &&
+    if ((info?.library === 'cv2' || info?.library === 'ultralytics' || info?.library === 'langchain' || info?.library === 'langchain_core' || info?.library === 'langgraph' || info?.library === 'langgraph_sdk' || info?.library === 'langsmith' || info?.library === 'fastapi' || info?.library === 'streamlit' || info?.library === 'psycopg2' || info?.library === 'django' || info?.library === 'requests' || info?.library === 'httpx' || info?.library === 'dotenv' || info?.library.startsWith('pydantic')) && info.resultType?.startsWith(info.library + '.') &&
         !index.has(base + '.' + name) && index.has(info.resultType + '.' + name)) {
       return info.resultType + '.' + name;
     }
@@ -222,6 +222,8 @@ export function analyze(
         if (key.startsWith('#model:')) return key.slice(7);
         if (key.startsWith('#ultra:')) return '#ultralytics-results';
         const result = index.get(key)?.resultType;
+        if (result === 'httpx.Response' && key.startsWith('httpx.AsyncClient.')) return '#await:' + result;
+        if (/^httpx\.(?:(?:Async)?Client\.)?stream$/.test(key) && index.has(key)) return '#httpx-stream';
         if (result?.startsWith('ultralytics.') &&
             index.get(result + '.__call__')?.resultType === '#ultralytics-results') {
           return '#ultra:' + result;
@@ -359,7 +361,7 @@ export function analyze(
     const key = symbol(type?.lastChild?.name === 'Subscript' ? type.firstChild : type, scope);
     if (key?.startsWith('#model:')) return key.slice(7);
     if (key && /^typing\.(IO|TextIO|BinaryIO)$/.test(key)) return key;
-    if (key?.startsWith('django.') && index.get(key)?.resultType?.startsWith('django.')) return index.get(key)?.resultType;
+    if (key && /^(django|requests|httpx|dotenv)\./.test(key) && index.get(key)?.resultType?.startsWith(key.split('.')[0] + '.')) return index.get(key)?.resultType;
     if (key?.startsWith('psycopg2.') && index.get(key)?.resultType?.startsWith('psycopg2.')) return index.get(key)?.resultType;
     if (key?.startsWith('streamlit.') && index.get(key)?.resultType?.startsWith('streamlit.')) return index.get(key)?.resultType;
     if (key?.startsWith('fastapi.') && index.get(key)?.resultType?.startsWith('fastapi.')) return index.get(key)?.resultType;
@@ -367,7 +369,7 @@ export function analyze(
     if (
       key &&
       (isJsonClass(key) ||
-        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|time|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django)\./.test(key) &&
+        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|time|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv)\./.test(key) &&
           index.get(key)?.resultType === key) ||
         (index.get(key)?.library === 'collections' && /^collections\.(abc\.)?\w+$/.test(key)))
     ) {
@@ -407,7 +409,7 @@ export function analyze(
     ) {
       const key = symbol(node, scope);
       const meta = key && index.get(key);
-      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
+      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
           meta.group !== 'constants' && !meta.attribute &&
           (node.name !== 'VariableName' || !['keras', 'tensorflow', 'random', 'time', 'asyncio', 'os'].includes(meta.library) ||
             importedSymbols.get(text(node)) === key)) {
@@ -551,11 +553,13 @@ export function analyze(
     if (node.name === 'WithStatement' || node.name === 'TryStatement') {
       for (const part of children(node)) {
         if (part.name === 'VariableName' && part.prevSibling?.name === 'as') {
-          const origin = symbol(part.prevSibling.prevSibling, scope);
           const context = node.name === 'WithStatement';
+          const source = symbol(part.prevSibling.prevSibling, scope);
+          const origin = context && source === '#httpx-stream' ? 'httpx.Response' : source;
           const known = context
             ? origin === 'file' || origin === 'memoryview' || origin === 'tensorflow.GradientTape' ||
               (origin?.startsWith('psycopg2.') && index.has(origin + '.close')) ||
+              ['requests.Session', 'requests.sessions.Session', 'requests.Response', 'httpx.Client', 'httpx.AsyncClient', 'httpx.Response'].includes(origin ?? '') ||
               origin === 'fastapi.testclient.TestClient' ||
               origin === 'starlette.testclient.TestClient' || origin === 'starlette.testclient.WebSocketTestSession' ||
               (origin?.startsWith('mediapipe.tasks.') && index.has(origin + '.close')) ||

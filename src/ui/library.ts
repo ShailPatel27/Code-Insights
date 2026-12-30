@@ -151,6 +151,9 @@ export class Library implements vscode.TreeDataProvider<Node> {
               fastapi: 'FastAPI',
               streamlit: 'Streamlit',
               django: 'Django',
+              requests: 'Requests',
+              httpx: 'HTTPX',
+              dotenv: 'python-dotenv',
             } as Record<string, string>
           )[name] ?? name,
         icon: 'library',
