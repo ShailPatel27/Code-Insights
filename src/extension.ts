@@ -3,13 +3,22 @@ import { join } from 'node:path';
 import { AiClient } from './ai/aiClient';
 import { Catalog, canonical } from './data/insightsLoader';
 import { registerEditor } from './ui/hoverProvider';
+import { Packs } from './data/packs';
+import { PackManager } from './ui/packManager';
 import { Library } from './ui/library';
 import { Panel } from './ui/panel';
 
 export function activate(context: vscode.ExtensionContext) {
-  const catalog = new Catalog(join(context.extensionPath, 'dist', 'catalog'));
-  const current = registerEditor(context, catalog);
-  const library = new Library(context, catalog);
+  const core = join(context.extensionPath, 'dist', 'core');
+  const catalog = new Catalog(core);
+  const changed = new vscode.EventEmitter<void>();
+  context.subscriptions.push(changed);
+  const packs = new Packs(catalog, core, join(context.globalStorageUri.fsPath, 'packs-v1'), () =>
+    changed.fire(),
+  );
+  const manager = new PackManager(context, packs);
+  const current = registerEditor(context, catalog, manager, changed.event);
+  const library = new Library(context, catalog, manager, changed.event);
   const ai = new AiClient(context);
   const panel = new Panel(context, library, ai);
   context.subscriptions.push(panel);
@@ -51,8 +60,8 @@ export function activate(context: vscode.ExtensionContext) {
     );
   };
   const open = async (key?: string, mode?: string) => {
-    key ??= current() ?? (await library.pick());
-    if (key) {
+    key ??= (await current()) ?? (await library.pick());
+    if (key && (await manager.ensure(key))) {
       return panel.open(key, mode);
     }
   };
@@ -71,6 +80,7 @@ export function activate(context: vscode.ExtensionContext) {
     }
   });
   register('ask', (key) => open(key, 'ai'));
+  register('manageLibraries', () => manager.manage());
   register('search', async () => {
     const key = await library.pick();
     if (key) {
@@ -79,7 +89,7 @@ export function activate(context: vscode.ExtensionContext) {
   });
   register('compare', (key) => open(key, 'compare'));
   register('favorite', async (key) => {
-    key ??= current() ?? (await library.pick());
+    key ??= (await current()) ?? (await library.pick());
     if (key) {
       await library.toggle(key);
       await panel.refresh();
@@ -100,9 +110,26 @@ export function activate(context: vscode.ExtensionContext) {
       }
     });
   }
-  register('check', () => {
+  register('check', async () => {
+    // Keep the extension host responsive when all optional packs are installed.
+    let deadline = Date.now() + 30;
+    async function yieldHost() {
+      await new Promise<void>((resolve) => setImmediate(resolve));
+      deadline = Date.now() + 30;
+    }
+    for (const { id } of packs.list) {
+      if (packs.installed(id) && !packs.load(id)) {
+        throw Error('Reinstall ' + id + ' in Manage Libraries.');
+      }
+      if (Date.now() >= deadline) {
+        await yieldHost();
+      }
+    }
     for (const key of catalog.index.keys()) {
       catalog.get(key);
+      if (Date.now() >= deadline) {
+        await yieldHost();
+      }
     }
     const report =
       'Code Insights ' +
@@ -111,7 +138,7 @@ export function activate(context: vscode.ExtensionContext) {
       catalog.index.size +
       ' references loaded · AI provider: ' +
       ai.label +
-      ' · No network calls made.';
+      ' · Checked locally.';
     void vscode.window.showInformationMessage(report);
     return report;
   });

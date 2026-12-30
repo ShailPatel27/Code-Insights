@@ -1,21 +1,33 @@
 import * as vscode from 'vscode';
+import type { PackManager } from './packManager';
 import type { Catalog } from '../data/insightsLoader';
 
-type Node = { label: string; key?: string; children?: Node[]; icon?: string };
+type Node = {
+  pack?: string;
+  count?: number;
+  manage?: boolean;
+  label: string;
+  key?: string;
+  children?: Node[];
+  icon?: string;
+};
 export class Library implements vscode.TreeDataProvider<Node> {
   private readonly changes = new vscode.EventEmitter<void>();
   readonly onDidChangeTreeData = this.changes.event;
   constructor(
     private ctx: vscode.ExtensionContext,
     readonly catalog: Catalog,
+    readonly manager: PackManager,
+    changed: vscode.Event<void>,
   ) {
     ctx.subscriptions.push(
       this.changes,
+      changed(() => this.changes.fire()),
       vscode.window.registerTreeDataProvider('code-insights.library', this),
     );
   }
   private list(name: string) {
-    return this.ctx.globalState.get<string[]>(name, []).filter((key) => this.catalog.index.has(key));
+    return this.ctx.globalState.get<string[]>(name, []);
   }
   favorite(key: string) {
     return this.list('favorites').includes(key);
@@ -41,8 +53,16 @@ export class Library implements vscode.TreeDataProvider<Node> {
   getTreeItem(node: Node) {
     const item = new vscode.TreeItem(
       node.label,
-      node.children ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.None,
+      node.children || node.pack
+        ? vscode.TreeItemCollapsibleState.Collapsed
+        : vscode.TreeItemCollapsibleState.None,
     );
+    if (node.manage) {
+      item.command = { command: 'code-insights.manageLibraries', title: 'Manage Libraries' };
+    }
+    if (node.pack) {
+      item.description = String(node.count);
+    }
     if (node.children) {
       item.description = String(node.children.reduce((n, x) => n + (x.children?.length ?? 1), 0));
     }
@@ -57,10 +77,32 @@ export class Library implements vscode.TreeDataProvider<Node> {
     return item;
   }
   getChildren(parent?: Node): Node[] {
+    if (parent?.pack) {
+      const { packs } = this.manager;
+      if (packs.find(parent.pack) && !packs.load(parent.pack)) {
+        return [{ label: 'Repair in Manage Libraries', manage: true }];
+      }
+      const groups = new Map<string, Node[]>();
+      for (const [key, meta] of this.catalog.index) {
+        const id = meta.language === 'python' ? meta.library : meta.language + '.' + meta.library;
+        if (id !== parent.pack) {
+          continue;
+        }
+        if (!groups.has(meta.group)) {
+          groups.set(meta.group, []);
+        }
+        groups.get(meta.group)!.push({ label: meta.name, key });
+      }
+      return [...groups].map(([group, children]) => ({
+        label: group.replaceAll('_', ' '),
+        icon: 'folder',
+        children,
+      }));
+    }
     if (parent) {
       return parent.children ?? [];
     }
-    const nodes: Node[] = [];
+    const nodes: Node[] = [{ label: 'Manage Libraries', icon: 'cloud-download', manage: true }];
     for (const [key, label, icon] of [
       ['favorites', 'Favorites', 'star-full'],
       ['recent', 'Recently opened', 'history'],
@@ -70,19 +112,17 @@ export class Library implements vscode.TreeDataProvider<Node> {
         nodes.push({ label, icon, children: keys.map((k) => ({ key: k, label: k })) });
       }
     }
-    const libraries = new Map<string, Map<string, Node[]>>();
-    for (const [key, meta] of this.catalog.index) {
-      const library = meta.language === 'python' ? meta.library : meta.language + '.' + meta.library;
-      if (!libraries.has(library)) {
-        libraries.set(library, new Map());
-      }
-      const groups = libraries.get(library)!;
-      if (!groups.has(meta.group)) {
-        groups.set(meta.group, []);
-      }
-      groups.get(meta.group)!.push({ label: meta.name, key });
+    const libraries = new Map<string, number>();
+    for (const meta of this.catalog.index.values()) {
+      const id = meta.language === 'python' ? meta.library : meta.language + '.' + meta.library;
+      libraries.set(id, (libraries.get(id) || 0) + 1);
     }
-    for (const [name, groups] of libraries) {
+    for (const { id, count } of this.manager.packs.list) {
+      if (!libraries.has(id) && this.manager.packs.installed(id)) {
+        libraries.set(id, count);
+      }
+    }
+    for (const [name, count] of libraries) {
       nodes.push({
         label:
           (
@@ -114,16 +154,16 @@ export class Library implements vscode.TreeDataProvider<Node> {
             } as Record<string, string>
           )[name] ?? name,
         icon: 'library',
-        children: [...groups].map(([group, children]) => ({
-          label: group.replaceAll('_', ' '),
-          icon: 'folder',
-          children,
-        })),
+        pack: name,
+        count,
       });
     }
     return nodes;
   }
-  async pick(exclude?: string, title = 'Search Code Insights') {
+  async pick(exclude?: string, title = 'Search Code Insights'): Promise<string | undefined> {
+    for (const { id } of this.manager.packs.list) {
+      this.manager.packs.load(id);
+    }
     const options = [...this.catalog.index]
       .filter(([key]) => key !== exclude)
       .map(([key, meta]) => ({
@@ -131,7 +171,8 @@ export class Library implements vscode.TreeDataProvider<Node> {
         description:
           meta.language +
           ' / ' +
-          (meta.library === 'torch' ? 'PyTorch / ' : '') + meta.group +
+          (meta.library === 'torch' ? 'PyTorch / ' : '') +
+          meta.group +
           '  ' +
           key
             .replace(/^mediapipe\./, 'mp.')
@@ -143,12 +184,19 @@ export class Library implements vscode.TreeDataProvider<Node> {
             .replace(/^pandas\./, 'pd.')
             .replace(/^matplotlib\.pyplot\./, 'plt.'),
       }));
-    return (
+    const manage = '$(cloud-download) Manage Libraries';
+    options.unshift({ label: manage, description: 'Download more documentation packs' });
+    const selected = (
       await vscode.window.showQuickPick(options, {
         title,
         matchOnDescription: true,
         placeHolder: 'Try sorted, np.zeros, DataFrame or Math.sqrt',
       })
     )?.label;
+    if (selected === manage) {
+      await this.manager.manage();
+      return this.pick(exclude, title);
+    }
+    return selected;
   }
 }

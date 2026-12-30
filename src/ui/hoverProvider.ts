@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { analyze, analyzeCells, at, type Match, type Span } from '../detection/functionResolver';
+import type { PackManager } from './packManager';
 import type { Catalog } from '../data/insightsLoader';
 
 // Older VS Code Markdown renderers strip the entire style when it contains
@@ -11,13 +12,19 @@ const settings = () => vscode.workspace.getConfiguration('code-insights');
 const range = (doc: vscode.TextDocument, s: Span) =>
   new vscode.Range(doc.positionAt(s.from), doc.positionAt(s.to));
 
-export function registerEditor(context: vscode.ExtensionContext, catalog: Catalog) {
-  const cache = new WeakMap<vscode.TextDocument, { version: number; matches: Match[] }>();
+export function registerEditor(
+  context: vscode.ExtensionContext,
+  catalog: Catalog,
+  manager: PackManager,
+  changed: vscode.Event<void>,
+) {
+  let cache = new WeakMap<vscode.TextDocument, { version: number; matches: Match[] }>();
   const warnings = vscode.languages.createDiagnosticCollection('code-insights');
   const timers = new Map<string, NodeJS.Timeout>();
   const owners = new WeakMap<vscode.TextDocument, vscode.NotebookDocument>();
   function pythonCells(book: vscode.NotebookDocument) {
-    return book.getCells()
+    return book
+      .getCells()
       .filter((cell) => cell.kind === vscode.NotebookCellKind.Code && cell.document.languageId === 'python')
       .map((cell) => cell.document);
   }
@@ -36,7 +43,10 @@ export function registerEditor(context: vscode.ExtensionContext, catalog: Catalo
     const book = owners.get(doc);
     if (book && !book.isClosed && doc.languageId === 'python') {
       const cells = pythonCells(book);
-      const matches = analyzeCells(cells.map((cell) => cell.getText()), catalog.index);
+      const matches = analyzeCells(
+        cells.map((cell) => cell.getText()),
+        catalog.index,
+      );
       cells.forEach((cell, i) => cache.set(cell, { version: cell.version, matches: matches[i] }));
       return cache.get(doc)?.matches ?? [];
     }
@@ -76,9 +86,23 @@ export function registerEditor(context: vscode.ExtensionContext, catalog: Catalo
     );
   }
   const current = (doc: vscode.TextDocument, pos: vscode.Position) => at(inspect(doc), doc.offsetAt(pos));
+  async function resolve(doc: vscode.TextDocument, pos: vscode.Position) {
+    const hit = current(doc, pos);
+    if (hit || doc.languageId !== 'python' || !doc.getWordRangeAtPosition(pos)) {
+      return hit;
+    }
+    const book = owners.get(doc);
+    const cells = book && !book.isClosed ? pythonCells(book) : [doc];
+    await Promise.all(cells.slice(0, cells.indexOf(doc) + 1).map((cell) => manager.prepare(cell)));
+    return doc.isClosed ? undefined : current(doc, pos);
+  }
   const languages = vscode.languages;
   context.subscriptions.push(
     warnings,
+    changed(() => {
+      cache = new WeakMap();
+      vscode.workspace.textDocuments.forEach(refresh);
+    }),
     {
       dispose() {
         timers.forEach((t) => clearTimeout(t));
@@ -106,12 +130,12 @@ export function registerEditor(context: vscode.ExtensionContext, catalog: Catalo
       }
     }),
     languages.registerHoverProvider(['python', 'java'], {
-      provideHover(doc, pos) {
+      async provideHover(doc, pos) {
         const level = settings().get('hover');
         if (level === 'off') {
           return;
         }
-        const match = current(doc, pos);
+        const match = await resolve(doc, pos);
         if (!match) {
           return;
         }
@@ -121,7 +145,28 @@ export function registerEditor(context: vscode.ExtensionContext, catalog: Catalo
         md.isTrusted = { enabledCommands: ['code-insights.open', 'code-insights.compare'] };
         md.appendMarkdown(
           '**Code Insights**  ·  ' +
-            (entry.language === 'java' ? 'java.lang' : entry.library).replace('base_python', 'Python').replace(/^torch$/, 'PyTorch').replace(/^keras$/, 'Keras').replace(/^tensorflow$/, 'TensorFlow').replace(/^seaborn$/, 'Seaborn').replace(/^sklearn$/, 'scikit-learn').replace(/^mediapipe$/, 'MediaPipe').replace(/^cv2$/, 'OpenCV').replace(/^ultralytics$/, 'Ultralytics').replace(/^langchain$/, 'LangChain').replace(/^langchain_core$/, 'LangChain Core').replace(/^langgraph$/, 'LangGraph').replace(/^langgraph_sdk$/, 'LangGraph SDK').replace(/^langsmith$/, 'LangSmith').replace(/^pydantic$/, 'Pydantic').replace(/^pydantic_core$/, 'Pydantic Core').replace(/^pydantic_settings$/, 'Pydantic Settings').replace(/^starlette$/, 'Starlette').replace(/^fastapi$/, 'FastAPI').replace(/^streamlit$/, 'Streamlit').replace(/^django$/, 'Django') +
+            (entry.language === 'java' ? 'java.lang' : entry.library)
+              .replace('base_python', 'Python')
+              .replace(/^torch$/, 'PyTorch')
+              .replace(/^keras$/, 'Keras')
+              .replace(/^tensorflow$/, 'TensorFlow')
+              .replace(/^seaborn$/, 'Seaborn')
+              .replace(/^sklearn$/, 'scikit-learn')
+              .replace(/^mediapipe$/, 'MediaPipe')
+              .replace(/^cv2$/, 'OpenCV')
+              .replace(/^ultralytics$/, 'Ultralytics')
+              .replace(/^langchain$/, 'LangChain')
+              .replace(/^langchain_core$/, 'LangChain Core')
+              .replace(/^langgraph$/, 'LangGraph')
+              .replace(/^langgraph_sdk$/, 'LangGraph SDK')
+              .replace(/^langsmith$/, 'LangSmith')
+              .replace(/^pydantic$/, 'Pydantic')
+              .replace(/^pydantic_core$/, 'Pydantic Core')
+              .replace(/^pydantic_settings$/, 'Pydantic Settings')
+              .replace(/^starlette$/, 'Starlette')
+              .replace(/^fastapi$/, 'FastAPI')
+              .replace(/^streamlit$/, 'Streamlit')
+              .replace(/^django$/, 'Django') +
             '\n',
         );
         md.appendCodeblock(entry.signature + ' -> ' + entry.returns, entry.language);
@@ -192,10 +237,10 @@ export function registerEditor(context: vscode.ExtensionContext, catalog: Catalo
   );
   vscode.workspace.notebookDocuments.forEach(refreshNotebook);
   vscode.workspace.textDocuments.forEach(refresh);
-  return () => {
+  return async () => {
     const editor = vscode.window.activeTextEditor;
     return editor && ['python', 'java'].includes(editor.document.languageId)
-      ? current(editor.document, editor.selection.active)?.key
+      ? (await resolve(editor.document, editor.selection.active))?.key
       : undefined;
   };
 }

@@ -36,6 +36,12 @@
   "contributes": {
     "commands": [
       {
+        "command": "code-insights.manageLibraries",
+        "title": "Manage Libraries",
+        "category": "Code Insights",
+        "icon": "$(cloud-download)"
+      },
+      {
         "command": "code-insights.open",
         "title": "Open Insight",
         "category": "Code Insights"
@@ -141,6 +147,11 @@
     "menus": {
       "view/title": [
         {
+          "command": "code-insights.manageLibraries",
+          "when": "view == code-insights.library",
+          "group": "navigation@0"
+        },
+        {
           "command": "code-insights.search",
           "when": "view == code-insights.library",
           "group": "navigation@1"
@@ -199,6 +210,18 @@
     "configuration": {
       "title": "Code Insights",
       "properties": {
+        "code-insights.checkLibraryUpdates": {
+          "type": "boolean",
+          "scope": "application",
+          "default": false,
+          "description": "Check for new documentation packs at startup at most once per day. Install updates manually in Manage Libraries."
+        },
+        "code-insights.autoDownloadLibraries": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Download missing documentation for supported Python imports from catalog.lenex.dev in trusted workspaces. Requests identify the library, never your code."
+        },
         "code-insights.hover": {
           "type": "string",
           "enum": [
@@ -223,7 +246,7 @@
           "type": "boolean",
           "scope": "application",
           "default": true,
-          "description": "Enable Ask AI. Turn this off to stay offline."
+          "description": "Enable Ask AI. For offline use, also disable library downloads and update checks."
         },
         "code-insights.javaPath": {
           "type": "string",
@@ -255,18 +278,18 @@
     "package": "npm run catalog:check && webpack --mode production --devtool hidden-source-map",
     "compile-tests": "tsc -p . --outDir out",
     "watch-tests": "tsc -p . -w --outDir out",
-    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "pretest": "npm run test:data && npm run lint",
     "lint": "eslint src",
     "test": "mocha \"out/test/**/*.test.js\"",
+    "posttest": "node scripts/test-packs.cjs",
     "test:vscode": "npm run test:installed",
-    "catalog:sync": "node scripts/catalog.cjs sync",
-    "catalog:check": "node scripts/catalog.cjs check",
-    "catalog:prompt": "node scripts/catalog.cjs prompt",
+    "test:data": "npm run compile-tests && npm run compile && node scripts/test-data.cjs",
+    "test:packs": "npm run test:data && node scripts/test-packs.cjs",
+    "catalog:check": "node scripts/core.cjs",
     "build": "npm run package",
     "test:installed": "node scripts/smoke.cjs",
     "test:playground": "node scripts/playground-installed.cjs",
-    "test:panel": "node scripts/panel-test.cjs",
-    "test:examples": "npm run compile-tests && node scripts/examples.cjs",
+    "test:panel": "node scripts/test-data.cjs && node scripts/panel-test.cjs",
     "vsix": "vsce package --no-dependencies --readme-path MARKETPLACE.md",
     "verify:vsix": "node scripts/verify-vsix.cjs",
     "postvsix": "npm run verify:vsix",

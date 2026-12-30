@@ -21,7 +21,13 @@ print(ranked)  # None
 
 ![Learn shows that list.sort changes the original list and returns None](https://raw.githubusercontent.com/ShailPatel27/Code-Insights/74b107193d19e7091546dcdda355289ce608440b/images/v1-learn.png)
 
-## Explore 103,318 offline references
+## Explore 103,318 references
+
+Python built-ins, supported standard-library modules and Java references work immediately. In trusted workspaces, opening Python files or notebook cells with recognized imports downloads the matching documentation packs from `catalog.lenex.dev`. Requests identify libraries and their pack versions. Source code stays on the extension host. The first download needs a connection. Cached documentation works offline without signing in.
+
+Open **Code Insights: Manage Libraries** from the Command Palette or the Library view to download individual packs, download all, check for updates, update, reinstall or remove them. Removal pauses automatic downloads for that library until you reinstall it manually. Documentation packs do not install Python packages or run examples.
+
+Disable `code-insights.autoDownloadLibraries` to choose every download yourself. Optional startup checks (`code-insights.checkLibraryUpdates`) are off by default. Use **Check for updates** in Manage Libraries to discover new packs between extension releases.
 
 Open the **Code Insights** icon in the Activity Bar or run **Code Insights: Search Functions**. The Library keeps favorites and recent lookups on the left. The Insight view opens on the right.
 

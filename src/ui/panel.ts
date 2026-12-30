@@ -41,7 +41,7 @@ export class Panel implements vscode.WebviewViewProvider {
   }
   resolveWebviewView(sidebar: vscode.WebviewView) {
     this.sidebar = sidebar;
-    this.entry ??= this.library.catalog.get('numpy.mean');
+    this.entry ??= this.library.catalog.get('print');
     sidebar.onDidDispose(() => {
       if (this.sidebar === sidebar) {
         this.sidebar = undefined;
@@ -280,6 +280,12 @@ export class Panel implements vscode.WebviewViewProvider {
         if (!pair?.right || this.tab !== 'compare' || pair.left === pair.right) {
           return;
         }
+        if (
+          !(await this.library.manager.ensure(pair.left)) ||
+          !(await this.library.manager.ensure(pair.right))
+        ) {
+          return;
+        }
         if (this.entry.key !== pair.left) {
           this.entry = this.library.catalog.get(pair.left);
           this.chat = undefined;
@@ -324,7 +330,7 @@ export class Panel implements vscode.WebviewViewProvider {
             break;
           case 'select': {
             const selected = store.get(value);
-            if (selected) {
+            if (selected && (await this.library.manager.ensure(selected.functionKey))) {
               this.chat = selected;
               this.entry = this.library.catalog.get(selected.functionKey);
               this.other = undefined;

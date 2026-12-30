@@ -64,8 +64,25 @@ async function run() {
       await page.locator('.quick-input-list .monaco-list-row').filter({ hasText: command }).first().click();
     }
     await focus('Library');
-    const library = page.locator('.part.sidebar').getByText('NumPy', { exact: true }).first();
+    const library = page.locator('.part.sidebar').getByText('Python', { exact: true }).first();
     await library.waitFor();
+    await page.locator('.part.sidebar').getByText('Manage Libraries', {exact:true}).first().click();
+    const picker = page.locator('.quick-input-widget');
+    const search = picker.locator('input').first();
+    const row = (text) => picker.locator('.quick-input-list .monaco-list-row').filter({hasText:text}).first();
+    await row('Check for updates').click();
+    await row('Check for updates').waitFor();
+    await search.fill('numpy');
+    await row('numpy').click();
+    await row('Check for updates').waitFor({timeout:45000});
+    await search.fill('numpy');
+    await row('Installed').click();
+    await row('Remove').click();
+    await row('Check for updates').waitFor();
+    await search.fill('numpy');
+    await row('Available').waitFor();
+    await page.keyboard.press('Escape');
+    console.log('Library Manager checked for updates, installed NumPy and removed it.');
     await focus('Insight');
     async function frame(selector) {
       for (let i = 0; i < 150; i++) {

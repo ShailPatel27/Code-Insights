@@ -1,7 +1,6 @@
 const { chromium } = require('playwright-core');
 const { strict: assert } = require('node:assert');
 const fs = require('node:fs');
-const { join } = require('node:path');
 
 const theme =
   ':root {--vscode-editor-background:#181818;--vscode-foreground:#c7c7c7;--vscode-editor-foreground:#d4d4d4;--vscode-textLink-foreground:#62b4ff;--vscode-button-background:#0078d4;--vscode-button-foreground:white;--vscode-button-hoverBackground:#026ec1;--vscode-font-size:14px;--vscode-editor-font-size:14px;--vscode-editor-font-family:Consolas,monospace;--vscode-font-family:"Segoe UI",sans-serif;--vscode-descriptionForeground:#aaa;--vscode-panel-border:#3b3b3b;--vscode-input-background:#252525;--vscode-input-foreground:#ccc;--vscode-dropdown-background:#333;--vscode-dropdown-foreground:#eee;--vscode-editorWarning-foreground:#d8b175}';
@@ -31,8 +30,7 @@ async function run() {
       });
     });
     await page.addScriptTag({ path: 'dist/panel.js' });
-    const { Catalog } = require('../out/data/insightsLoader');
-    const catalog = new Catalog(join(__dirname, '../dist/catalog'));
+    const catalog = require('./test-data.cjs').load();
     const state = {
       tab: 'learn',
       entry: catalog.get('list.sort'),

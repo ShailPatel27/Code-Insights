@@ -2,6 +2,8 @@
 
 ## [1.1.0]
 
+- Keep the core references offline and download signed, compressed third-party documentation on import. Use Manage Libraries to prefetch, update or remove packs.
+
 - Resolve Python imports and assigned values across notebook cells in document order.
 - Edit both sides of a comparison and reuse the current pair.
 - Search chats by title or function, browse by date and delete individual conversations directly from History.

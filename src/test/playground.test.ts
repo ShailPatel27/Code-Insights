@@ -3,11 +3,11 @@ import { join } from 'node:path';
 import { suite, test } from 'mocha';
 import { remember, type Experiment } from '../playground/history';
 import { execute, executionEnv, missingPackage } from '../playground/runner';
-import { Catalog } from '../data/insightsLoader';
+import type { Catalog } from '../data/insightsLoader';
 import { analyze } from '../detection/functionResolver';
 
 const { generate, literal } = require('../../media/guided.cjs');
-const catalog = new Catalog(join(__dirname, '../../dist/catalog'));
+const catalog: Catalog = require('../../scripts/test-data.cjs').load();
 
 suite('Guided playground', () => {
   test('every guide generates code for its own function', () => {

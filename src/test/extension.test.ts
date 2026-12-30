@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os';
 import { suite, test } from 'mocha';
 import { answerPreferences, completePythonImports } from '../ai/answers';
 import { analyze, analyzeCells, at } from '../detection/functionResolver';
-import { Catalog } from '../data/insightsLoader';
+import type { Catalog } from '../data/insightsLoader';
 import { ChatStore } from '../ai/chatStore';
 import { compact, direct, endpoint, type Provider, providers } from '../ai/providers';
 
-const catalog = new Catalog(join(__dirname, '../../dist/catalog'));
+const catalog: Catalog = require('../../scripts/test-data.cjs').load();
 const parse = (code: string) => analyze(code, catalog.index);
 const keys = (code: string) => parse(code).map((m) => m.key);
 suite('Notebook and assistant workflows', () => {

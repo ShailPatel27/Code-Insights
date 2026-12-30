@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { brotliDecompressSync } from 'node:zlib';
 import { join } from 'node:path';
 
 export type SymbolInfo = {
@@ -36,7 +37,63 @@ export function canonical(key: string): string {
     .replace(/^ndarray\./, 'numpy.ndarray.');
 }
 
+type Directory = { index: Record<string, SymbolInfo>; groups: Record<string, [number, number]> };
+export function openArchive(id: string, bytes: Buffer, count: number) {
+  const offset = bytes.readUInt32LE() + 4;
+  const directory: Directory = JSON.parse(
+    brotliDecompressSync(bytes.subarray(4, offset), {
+      maxOutputLength: 32 * 1024 * 1024,
+    }).toString(),
+  );
+  const keys = Object.keys(directory.index);
+  if (
+    keys.length !== count ||
+    keys.some((key) => {
+      const entry = directory.index[key];
+      return (
+        entry.language !== 'python' ||
+        entry.library !== id ||
+        key !== id + '.' + entry.name ||
+        !Object.hasOwn(directory.groups, entry.group)
+      );
+    })
+  ) {
+    throw Error('Invalid library index for ' + id);
+  }
+  return {
+    index: directory.index,
+    read(group: string) {
+      const [start, size] = directory.groups[group];
+      return JSON.parse(
+        brotliDecompressSync(bytes.subarray(offset + start, offset + start + size), {
+          maxOutputLength: 32 * 1024 * 1024,
+        }).toString(),
+      );
+    },
+  };
+}
+
 export class Catalog {
+  private archives = new Map<string, ReturnType<typeof openArchive>>();
+  loaded(id: string) {
+    return this.archives.has(id);
+  }
+  replace(id: string, archive?: ReturnType<typeof openArchive>) {
+    const previous = this.archives.get(id);
+    if (previous) {
+      for (const key of Object.keys(previous.index)) {
+        this.index.delete(key);
+      }
+      this.archives.delete(id);
+      this.groups.clear();
+    }
+    if (archive) {
+      for (const [key, meta] of Object.entries(archive.index)) {
+        this.index.set(key, meta);
+      }
+      this.archives.set(id, archive);
+    }
+  }
   readonly index: Map<string, SymbolInfo>;
   private groups = new Map<string, Record<string, Insight>>();
   constructor(private readonly root: string) {
@@ -56,7 +113,11 @@ export class Catalog {
     }
     const file = meta.language + '/' + meta.library + '/' + meta.group;
     if (!this.groups.has(file)) {
-      this.groups.set(file, this.read(file));
+      if (this.groups.size >= 12) {
+        this.groups.delete(this.groups.keys().next().value!);
+      }
+      const archive = this.archives.get(meta.library);
+      this.groups.set(file, archive ? archive.read(meta.group) : this.read(file));
     }
     const entry = this.groups.get(file)?.[meta.name];
     if (!entry?.signature) {

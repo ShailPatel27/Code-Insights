@@ -4,7 +4,7 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const JSZip = require('jszip');
-const { build } = require('./catalog.cjs');
+const { build } = require('./core.cjs');
 const pkg = require('../package.json');
 
 const root = path.resolve(__dirname, '..');
@@ -21,6 +21,8 @@ async function verify() {
     pkg.icon,
     'images/insights.svg',
     'dist/panel.js',
+    'dist/core/manifest.json',
+    'dist/core/publisher.pub',
     'dist/THIRD_PARTY_NOTICES.txt',
     'media/panel.css',
     'runtime/play.py',
@@ -37,12 +39,15 @@ async function verify() {
     'extension/package.json',
     'extension/readme.md',
     ...assets.map((file) => 'extension/' + file),
-    'extension/dist/catalog/index.json',
-    ...Array.from(files.keys(), (file) => 'extension/dist/catalog/' + file),
+    'extension/dist/core/index.json',
+    ...Array.from(files.keys(), (file) => 'extension/dist/core/' + file),
   ];
   const paths = Object.keys(zip.files).filter((file) => !zip.files[file].dir);
   assert.deepEqual(paths.sort(), required.sort(), 'Unexpected or missing VSIX files');
   const content = (file) => zip.file('extension/' + file).async('nodebuffer');
+  for (const file of ['manifest.json', 'publisher.pub']) {
+    assert.equal(sha(await content('dist/core/' + file)), sha(read('resources/' + file)));
+  }
   const manifest = JSON.parse(await content('package.json'));
   for (const key of ['name', 'publisher', 'version', 'engines', 'main', 'activationEvents', 'contributes']) {
     assert.deepEqual(manifest[key], pkg[key], 'Wrong packaged manifest field ' + key);
@@ -51,9 +56,9 @@ async function verify() {
   for (const file of assets) {
     assert.equal(sha(await content(file)), sha(read(file)), 'Stale VSIX asset ' + file);
   }
-  assert.deepEqual(JSON.parse(await content('dist/catalog/index.json')), JSON.parse(JSON.stringify(index)));
+  assert.deepEqual(JSON.parse(await content('dist/core/index.json')), JSON.parse(JSON.stringify(index)));
   for (const [file, text] of files) {
-    assert.equal((await content('dist/catalog/' + file)).toString(), text, 'Stale catalog ' + file);
+    assert.equal((await content('dist/core/' + file)).toString(), text, 'Stale catalog ' + file);
   }
   const readme = (await content('readme.md')).toString();
   const normalize = (text) => text.replace(/\r\n/g, '\n').trim();
@@ -79,7 +84,11 @@ async function verify() {
       assert.ok(response.ok, link + ' returned ' + response.status);
       const anchor = new URL(link).hash.slice(1);
       if (screenshots.has(link))
-        assert.equal(sha(Buffer.from(await response.arrayBuffer())), screenshots.get(link), 'Wrong screenshot ' + link);
+        assert.equal(
+          sha(Buffer.from(await response.arrayBuffer())),
+          screenshots.get(link),
+          'Wrong screenshot ' + link,
+        );
       else if (anchor)
         assert.ok((await response.text()).includes('id="' + anchor + '"'), 'Missing section ' + link);
       else await response.body?.cancel();

@@ -1,6 +1,12 @@
 # Code Insights
 
-Hover over a Python or Java call to see what it returns, which arguments it accepts and what it changes. Compare similar calls or run an editable example beside your code. The library includes **103,318 offline references** and works without an account.
+Hover over a Python or Java call to see what it returns, which arguments it accepts and what it changes. Compare similar calls or run an editable example beside your code. Explore **103,318 references** across the built-in catalog and downloadable libraries.
+
+Python built-ins, supported standard-library modules and Java references work immediately. In trusted workspaces, opening Python files or notebook cells with recognized imports downloads the matching documentation packs from `catalog.lenex.dev`. Requests identify libraries and their pack versions. Source code stays on the extension host. The first download needs a connection. Cached documentation works offline without signing in.
+
+Open **Code Insights: Manage Libraries** from the Command Palette or the Library view to download individual packs, download all, check for updates, update, reinstall or remove them. Removal pauses automatic downloads for that library until you reinstall it manually. Documentation packs do not install Python packages or run examples.
+
+Disable `code-insights.autoDownloadLibraries` to choose every download yourself. Optional startup checks (`code-insights.checkLibraryUpdates`) are off by default. Use **Check for updates** in Manage Libraries to discover new packs between extension releases.
 
 In the hover, choose **Learn More** to open the right sidebar. To see how two calls differ, choose **Compare** and search for a second function.
 
@@ -120,13 +126,13 @@ PyTorch covers the [2.16 torch API](https://docs.pytorch.org/docs/2.16/index.htm
 
 Matplotlib coverage follows the [3.11.2 API inventory](https://matplotlib.org/3.11.2/api/index.html). Each documented method has its own reference, including inherited methods listed under multiple classes. All 170 supported pyplot functions have direct examples. For APIs that require extra setup, **Inspect API** shows the installed documentation. Optional backends may require extra dependencies.
 
-[Browse the complete list of supported functions](catalog/supported.json).
+Use **Code Insights: Manage Libraries** to install the libraries you want to explore. Browse installed functions in the Library view or use **Code Insights: Search Functions**.
 
 ## Run a local experiment
 
 Hover over a supported call and choose **Test**, or run **Code Insights: Open Playground**. No account is needed.
 
-1. Open `numpy.mean` and switch to **Guided**. Change **Axis** from `None` to `0` or `1`. Inspect the generated Python, then switch to **Code** to edit it. All 103,318 entries support Code mode and [12,807 have guided controls](catalog/guided.json).
+1. Open `numpy.mean` and switch to **Guided**. Change **Axis** from `None` to `0` or `1`. Inspect the generated Python, then switch to **Code** to edit it. All 103,318 entries support Code mode and 12,807 have guided controls.
 2. Choose an interpreter or leave it on Auto for the first run. Discovery tries the Microsoft Python extension, workspace virtual environments and PATH. The interpreter picker also lets you browse. The runner needs Python 3.8 or later. Use 3.11 or newer for the full catalog and install the libraries used by each example. Some pandas examples need openpyxl, lxml or pyarrow.
 3. Use **Run** or **Ctrl+Enter** (**Cmd+Enter** on macOS). Enter one line per `input()` call in **Standard input** before running. The console shows output, errors, elapsed time and a static preview of the current open Matplotlib figure. **Insert** adds the snippet at a matching editor cursor or opens an untitled file.
 4. **Explain result**, **Explain error** and **Suggest fix** prepare an editable Ask AI message with code, output and available version information. Review it for sensitive content before sending. **Apply to playground** replaces the draft after confirmation. Review the suggestion before running it.
@@ -169,7 +175,7 @@ Choose **New** for a fresh chat, **Temporary** for a memory-only thread, or **Br
 
 ## Privacy and controls
 
-- Searches, favorites, recent lookups and static explanations work locally. Turn off `code-insights.aiEnabled` for offline-only use. Other settings control hover detail, warnings and recent lookups.
+- Searches, favorites, recent lookups and static explanations work locally. For offline use, turn off AI, automatic library downloads and library update checks. Other settings control hover detail, warnings and recent lookups.
 - API keys and the session credential are kept in VS Code SecretStorage. Each provider key is associated with the signed-in Google account on this profile. The extension does not automatically send editor text. Only send information you intend to share.
 - A personal key goes to its configured provider. Code Insights checks the account session separately. Hosted chat sends your question, limited conversation history and optional function reference to the Code Insights service. If a provider is unavailable, the same context may go to another configured provider. Free defaults to Gemini and Groq. Plus can also use OpenRouter, OpenAI and Anthropic. Start a new chat to exclude earlier turns.
 - Hosted usage is measured on the server. LangSmith receives model, timing, turn count and success information. Prompt and reply text are excluded from those traces.
