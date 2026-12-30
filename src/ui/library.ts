@@ -155,6 +155,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
               httpx: 'HTTPX',
               dotenv: 'python-dotenv',
               yaml: 'PyYAML',
+              sqlalchemy: 'SQLAlchemy',
               sqlite3: 'SQLite3',
               psycopg: 'Psycopg 3',
               flask: 'Flask',
