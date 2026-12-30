@@ -83,6 +83,14 @@ export function analyze(
     return index.has(shared) ? shared : modern;
   }
   function member(base: string, name: string) {
+    if (base.startsWith('#wrapper:')) return base.slice(9) + '.' + name;
+    if (base === '#enum-class' || base === '#flag-class') {
+      if (name === '__members__') return 'enum.EnumType.__members__';
+      if (name.startsWith('_') && index.has('enum.Enum.' + name)) return 'enum.Enum.' + name;
+      return base === '#flag-class' ? '#flag-member' : '#enum-member';
+    }
+    if (base === '#flag-member') return (index.has('enum.Flag.' + name) ? 'enum.Flag.' : 'enum.Enum.') + name;
+    if (base === '#enum-member') return 'enum.Enum.' + name;
     if (base === '#model:django.db.models.Model' && name === 'objects') return 'django.db.models.Manager';
     if (base.startsWith('#model:')) base = base.slice(7);
     if (base.startsWith('#ultra:')) base = base.slice(7);
@@ -177,6 +185,8 @@ export function analyze(
         return;
       case 'BinaryExpression': {
         const left = symbol(node.firstChild, scope);
+        if (left === '#flag-member' && node.firstChild?.nextSibling &&
+            ['|', '&', '^'].includes(text(node.firstChild.nextSibling))) return left;
         if (left && /^(?:langchain(?:_core)?|langgraph)\./.test(left) && index.has(left + '.invoke') &&
             node.firstChild?.nextSibling && text(node.firstChild.nextSibling) === '|') {
           return 'langchain_core.runnables.RunnableSequence';
@@ -219,6 +229,9 @@ export function analyze(
         if (key === 'asyncio.open_connection' || key === 'asyncio.open_unix_connection') {
           return '#await:#streams';
         }
+        if (key === 'dataclasses.fields') return '#dataclass-fields';
+        if (key === '#flag-class') return '#flag-member';
+        if (key === '#enum-class') return '#enum-member';
         if (key.startsWith('#model:')) return key.slice(7);
         if (key.startsWith('#ultra:')) return '#ultralytics-results';
         const result = index.get(key)?.resultType;
@@ -279,6 +292,9 @@ export function analyze(
           return member(base, text(node.lastChild));
         }
         if (node.lastChild?.name === 'Subscript') {
+          if (base === '#flag-class') return '#flag-member';
+          if (base === '#enum-class') return '#enum-member';
+          if (base === '#dataclass-fields' && !node.lastChild.getChild('Slice')) return 'dataclasses.Field';
           if (isModel(base) || base === 'pydantic.TypeAdapter') return base;
           if (base === 'tensorflow.Tensor') return base;
           if (base === '#ultralytics-results') {
@@ -369,7 +385,7 @@ export function analyze(
     if (
       key &&
       (isJsonClass(key) ||
-        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv)\./.test(key) &&
+        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv)\./.test(key) &&
           index.get(key)?.resultType === key) ||
         (index.get(key)?.library === 'collections' && /^collections\.(abc\.)?\w+$/.test(key)))
     ) {
@@ -409,9 +425,9 @@ export function analyze(
     ) {
       const key = symbol(node, scope);
       const meta = key && index.get(key);
-      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
+      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
           meta.group !== 'constants' && !meta.attribute &&
-          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) ||
+          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) ||
             importedSymbols.get(text(node)) === key)) {
         const id = node.lastChild ?? node;
         matches.push({ key, from: id.from, to: id.to });
@@ -429,11 +445,12 @@ export function analyze(
       if (
         key &&
         (isJsonClass(key) ||
+          (key === 'dataclasses.InitVar' && node.nextSibling?.name === 'Subscript') ||
           (index.get(key)?.library === 'typing' && !index.get(key)?.attribute &&
             (node.name !== 'VariableName' || importedSymbols.get(text(node)) === key)) ||
           (key.startsWith('psycopg2.') && index.get(key)?.group === 'exceptions' &&
             (node.prevSibling?.name === 'except' || node.parent?.name === 'TupleExpression')) ||
-          (/^(pathlib|re|statistics|zoneinfo|calendar)\./.test(key) && index.get(key)?.group === 'exceptions') ||
+          (/^(pathlib|re|statistics|zoneinfo|calendar|dataclasses)\./.test(key) && index.get(key)?.group === 'exceptions') ||
           (index.get(key)?.library === 'collections' && index.get(key)?.group === 'interfaces'))
       ) {
         const id = node.lastChild ?? node;
@@ -450,7 +467,8 @@ export function analyze(
       if (
         id &&
         key &&
-        ((/^fastapi\.(FastAPI|APIRouter)\./.test(key) && index.has(key)) || [
+        ((/^(functools|dataclasses|contextlib|enum)\./.test(key) && index.has(key)) ||
+          (/^fastapi\.(FastAPI|APIRouter)\./.test(key) && index.has(key)) || [
           'django.contrib.auth.decorators.login_required',
           'django.views.decorators.csrf.csrf_exempt',
           'django.views.decorators.http.require_GET',
@@ -521,7 +539,8 @@ export function analyze(
           for (const arg of args ? children(args) : []) {
             if (arg.prevSibling?.name === 'AssignOp') continue;
             const base = symbol(arg, scope);
-            if (base === 'typing.TypedDict') binding = base;
+            if (base && /^enum\.(Enum|IntEnum|StrEnum|Flag|IntFlag|ReprEnum)$/.test(base)) binding = base.endsWith('Flag') ? '#flag-class' : '#enum-class';
+            else if (base === 'typing.TypedDict') binding = base;
             else if (base?.startsWith('#model:')) binding = base;
             else if (base && /^django\.(db\.models\.(base\.)?Model|forms\.(forms\.|models\.)?(Model)?Form|views\.(generic\.)?\w+View|views\.View)$/.test(base)) {
               binding = '#model:' + (index.get(base)?.resultType ?? base);
@@ -531,6 +550,14 @@ export function analyze(
           }
         } else if (target && scope.get(text(target)) === 'property') {
           binding = 'property';
+        } else if (decorator && target) {
+          let wrapper = scope.get(text(target));
+          for (const part of decorator.getChildren('VariableName').slice(1)) {
+            wrapper = wrapper && member(wrapper, text(part));
+          }
+          if (wrapper && /^functools\.(cache|lru_cache|singledispatch|singledispatchmethod)$/.test(wrapper)) {
+            binding = '#wrapper:' + wrapper;
+          }
         } else if (!decorator && (generator || asyncFn)) {
           binding = '#factory' + node.from;
           factories.set(binding, generator ? (asyncFn ? 'agen' : 'generator') : 'coroutine');
@@ -538,6 +565,32 @@ export function analyze(
         scope.set(text(name), binding);
       }
       const inner = new Map(scope);
+      if (name && node.name === 'ClassDefinition') {
+        const base = scope.get(text(name));
+        if (base === '#enum-class' || base === '#flag-class') {
+          const body = node.getChild('Body');
+          for (const statement of body?.getChildren('AssignStatement') ?? []) {
+            const field = statement.firstChild;
+            if (field && ['_ignore_', '_order_'].includes(text(field))) {
+              const key = 'enum.Enum.' + text(field);
+              if (index.has(key)) matches.push({ key, from: field.from, to: field.to });
+            }
+          }
+        }
+        const decorators = node.parent?.name === 'DecoratedStatement' ? node.parent.getChildren('Decorator') : [];
+        for (const decorator of decorators) {
+          const ids = decorator.getChildren('VariableName');
+          let key = ids.length ? scope.get(text(ids[0])) : undefined;
+          for (const id of ids.slice(1)) key = key && member(key, text(id));
+          if (key !== 'dataclasses.dataclass' || !index.has('dataclasses.__post_init__')) continue;
+          for (const method of node.getChild('Body')?.getChildren('FunctionDefinition') ?? []) {
+            const hook = method.getChild('VariableName');
+            if (hook && text(hook) === '__post_init__') {
+              matches.push({ key: 'dataclasses.__post_init__', from: hook.from, to: hook.to });
+            }
+          }
+        }
+      }
       for (const part of children(node)) {
         if (part.name === 'ParamList') {
           for (const param of part.getChildren('VariableName')) {
@@ -557,7 +610,8 @@ export function analyze(
           const source = symbol(part.prevSibling.prevSibling, scope);
           const origin = context && source === '#httpx-stream' ? 'httpx.Response' : source;
           const known = context
-            ? origin === 'file' || origin === 'memoryview' || origin === 'tensorflow.GradientTape' ||
+            ? origin === 'contextlib.ExitStack' || origin === 'contextlib.AsyncExitStack' ||
+              origin === 'file' || origin === 'memoryview' || origin === 'tensorflow.GradientTape' ||
               (origin?.startsWith('psycopg2.') && index.has(origin + '.close')) ||
               ['requests.Session', 'requests.sessions.Session', 'requests.Response', 'httpx.Client', 'httpx.AsyncClient', 'httpx.Response'].includes(origin ?? '') ||
               origin === 'fastapi.testclient.TestClient' ||
@@ -574,7 +628,7 @@ export function analyze(
     if (node.name === 'ForStatement') {
       const iterable = node.getChild('in')?.nextSibling;
       const source = iterable && symbol(iterable, scope);
-      const element = source === '#ultralytics-results' ? 'ultralytics.engine.results.Results' : source === 'os.scandir' ? 'os.DirEntry' : source === '#matches' ? 're.Match' : source === '#paths' ? 'pathlib.Path' : undefined;
+      const element = source === '#dataclass-fields' ? 'dataclasses.Field' : source === '#flag-class' ? '#flag-member' : source === '#enum-class' ? '#enum-member' : source === '#ultralytics-results' ? 'ultralytics.engine.results.Results' : source === 'os.scandir' ? 'os.DirEntry' : source === '#matches' ? 're.Match' : source === '#paths' ? 'pathlib.Path' : undefined;
       for (const part of children(node)) {
         if (part.name === 'in') {
           break;
