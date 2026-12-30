@@ -6,13 +6,14 @@ import { StringDecoder } from 'node:string_decoder';
 
 export const maxCode = 65536;
 const outputLimit = 256 * 1024;
-const packages = ['numpy', 'pandas', 'matplotlib', 'seaborn', 'scikit-learn', 'mediapipe', 'opencv-contrib-python', 'ultralytics', 'langchain', 'langchain-core', 'langgraph', 'langgraph-sdk', 'langsmith', 'pydantic', 'pydantic-core', 'pydantic-settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2-binary', 'django', 'requests', 'httpx', 'python-dotenv', 'pyyaml', 'pytest', 'flask', 'jinja2', 'torch', 'keras', 'tensorflow', 'openpyxl', 'pyarrow', 'lxml', 'html5lib'];
+const packages = ['numpy', 'pandas', 'matplotlib', 'seaborn', 'scikit-learn', 'mediapipe', 'opencv-contrib-python', 'ultralytics', 'langchain', 'langchain-core', 'langgraph', 'langgraph-sdk', 'langsmith', 'pydantic', 'pydantic-core', 'pydantic-settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2-binary', 'psycopg[binary]', 'shapely', 'django', 'requests', 'httpx', 'python-dotenv', 'pyyaml', 'pytest', 'flask', 'jinja2', 'torch', 'keras', 'tensorflow', 'openpyxl', 'pyarrow', 'lxml', 'html5lib'];
 function distributionName(name: string) {
   if (name === 'sklearn') return 'scikit-learn';
   if (name === 'pydantic_core') return 'pydantic-core';
   if (name === 'pydantic_settings') return 'pydantic-settings';
   if (name === 'langgraph_sdk') return 'langgraph-sdk';
   if (name === 'langchain_core') return 'langchain-core';
+  if (name === 'psycopg') return 'psycopg[binary]';
   if (name === 'psycopg2') return 'psycopg2-binary';
   if (name === 'yaml') return 'pyyaml';
   if (name === 'dotenv') return 'python-dotenv';
@@ -21,6 +22,7 @@ function distributionName(name: string) {
 }
 
 export function missingPackage(stderr: string) {
+  if (stderr.includes("The module psycopg.types.shapely requires the package 'Shapely'")) return 'shapely';
   const name = /(?:No module named |Missing optional dependency )['"]([\w.]+)['"]/
     .exec(stderr)?.[1]
     ?.split('.')[0];
@@ -113,7 +115,8 @@ export async function execute(task: Task): Promise<Result> {
       args.push(task.script);
       const distribution = distributionName(task.library);
       if (packages.includes(distribution)) {
-        args.push(distribution);
+        // Package metadata uses the project name without pip extras.
+        args.push(distribution.split('[')[0]);
       }
     }
     const env = executionEnv();

@@ -145,6 +145,8 @@ export function analyze(
       return builtins.get(name);
     }
     const meta = index.get(base);
+    if (meta?.library === 'sqlite3' && meta.group === 'exceptions' &&
+        (name === 'sqlite_errorcode' || name === 'sqlite_errorname')) return 'sqlite3.Error.' + name;
     if (
       meta?.library === 'base_python' &&
       ['exceptions', 'warnings'].includes(meta.group) &&
@@ -247,6 +249,8 @@ export function analyze(
         if (key.startsWith('#model:')) return key.slice(7);
         if (key.startsWith('#ultra:')) return '#ultralytics-results';
         const result = index.get(key)?.resultType;
+        if (result && (key === 'psycopg.AsyncConnection.connect' || key === 'psycopg.AsyncConnection.execute' ||
+            /^psycopg\.Async\w*Cursor\.execute$/.test(key))) return '#await:' + result;
         if (result === 'httpx.Response' && key.startsWith('httpx.AsyncClient.')) return '#await:' + result;
         if (/^httpx\.(?:(?:Async)?Client\.)?stream$/.test(key) && index.has(key)) return '#httpx-stream';
         if (result?.startsWith('ultralytics.') &&
@@ -390,7 +394,7 @@ export function analyze(
     const key = symbol(type?.lastChild?.name === 'Subscript' ? type.firstChild : type, scope);
     if (key?.startsWith('#model:')) return key.slice(7);
     if (key && /^typing\.(IO|TextIO|BinaryIO)$/.test(key)) return key;
-    if (key && /^(django|requests|httpx|dotenv)\./.test(key) && index.get(key)?.resultType?.startsWith(key.split('.')[0] + '.')) return index.get(key)?.resultType;
+    if (key && /^(django|requests|httpx|dotenv|sqlite3|psycopg)\./.test(key) && index.get(key)?.resultType?.startsWith(key.split('.')[0] + '.')) return index.get(key)?.resultType;
     if (key?.startsWith('psycopg2.') && index.get(key)?.resultType?.startsWith('psycopg2.')) return index.get(key)?.resultType;
     if (key?.startsWith('streamlit.') && index.get(key)?.resultType?.startsWith('streamlit.')) return index.get(key)?.resultType;
     if (key?.startsWith('fastapi.') && index.get(key)?.resultType?.startsWith('fastapi.')) return index.get(key)?.resultType;
@@ -398,7 +402,7 @@ export function analyze(
     if (
       key &&
       (isJsonClass(key) ||
-        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv)\./.test(key) &&
+        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|sqlite3|psycopg|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv|sqlite3|psycopg)\./.test(key) &&
           index.get(key)?.resultType === key) ||
         (index.get(key)?.library === 'collections' && /^collections\.(abc\.)?\w+$/.test(key)))
     ) {
@@ -421,7 +425,8 @@ export function analyze(
         (index.get(key)?.group === 'constants' ||
           (index.get(key)?.attribute &&
             (index.get(key)?.resultType !== key || node.name === 'MemberExpression'))) &&
-        !['AssignOp', 'UpdateOp'].includes(node.nextSibling?.name ?? '') &&
+        (!['AssignOp', 'UpdateOp'].includes(node.nextSibling?.name ?? '') ||
+          (node.name === 'MemberExpression' && /^(sqlite3|psycopg)\./.test(key))) &&
         !['ParamList', 'DeleteStatement', 'FunctionDefinition', 'ClassDefinition'].includes(
           node.parent?.name ?? '',
         )
@@ -438,9 +443,9 @@ export function analyze(
     ) {
       const key = symbol(node, scope);
       const meta = key && index.get(key);
-      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
+      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
           meta.group !== 'constants' && !meta.attribute &&
-          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) ||
+          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) ||
             importedSymbols.get(text(node)) === key)) {
         const id = node.lastChild ?? node;
         matches.push({ key, from: id.from, to: id.to });
@@ -463,7 +468,7 @@ export function analyze(
             (node.name !== 'VariableName' || importedSymbols.get(text(node)) === key)) ||
           (key.startsWith('psycopg2.') && index.get(key)?.group === 'exceptions' &&
             (node.prevSibling?.name === 'except' || node.parent?.name === 'TupleExpression')) ||
-          (/^(pathlib|re|statistics|zoneinfo|calendar|dataclasses|argparse|unittest|pytest|flask|jinja2|shutil|csv|configparser|tomllib|yaml)\./.test(key) && index.get(key)?.group === 'exceptions') ||
+          (/^(pathlib|re|statistics|zoneinfo|calendar|dataclasses|argparse|unittest|pytest|flask|jinja2|sqlite3|psycopg|shutil|csv|configparser|tomllib|yaml)\./.test(key) && index.get(key)?.group === 'exceptions') ||
           (index.get(key)?.library === 'collections' && index.get(key)?.group === 'interfaces'))
       ) {
         const id = node.lastChild ?? node;
@@ -658,7 +663,10 @@ export function analyze(
       for (const part of children(node)) {
         if (part.name === 'VariableName' && part.prevSibling?.name === 'as') {
           const context = node.name === 'WithStatement';
-          const source = symbol(part.prevSibling.prevSibling, scope);
+          const expression = part.prevSibling.prevSibling;
+          const wrapsResource = context && expression?.name === 'CallExpression' &&
+            symbol(expression.firstChild, scope) === 'contextlib.closing';
+          const source = symbol(wrapsResource ? expression.lastChild?.firstChild?.nextSibling ?? null : expression, scope);
           const origin = context && source === '#httpx-stream' ? 'httpx.Response' :
             context && source === '#pytest-raises' ? 'pytest.ExceptionInfo' : source;
           const known = context
@@ -668,7 +676,7 @@ export function analyze(
               origin === 'contextlib.ExitStack' || origin === 'contextlib.AsyncExitStack' ||
               ['tempfile.NamedTemporaryFile', 'tempfile.TemporaryFile', 'tempfile.SpooledTemporaryFile'].includes(origin ?? '') ||
               origin === 'file' || origin === 'memoryview' || origin === 'tensorflow.GradientTape' ||
-              (origin?.startsWith('psycopg2.') && index.has(origin + '.close')) ||
+              (origin && /^(sqlite3|psycopg2?)\./.test(origin) && index.has(origin + '.close')) ||
               ['requests.Session', 'requests.sessions.Session', 'requests.Response', 'httpx.Client', 'httpx.AsyncClient', 'httpx.Response'].includes(origin ?? '') ||
               origin === 'fastapi.testclient.TestClient' ||
               origin === 'starlette.testclient.TestClient' || origin === 'starlette.testclient.WebSocketTestSession' ||

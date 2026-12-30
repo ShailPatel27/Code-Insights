@@ -195,7 +195,8 @@ export class Playground {
         process.platform === 'win32'
           ? "& '" + interpreter.replaceAll("'", "''") + "'"
           : "'" + interpreter.replaceAll("'", "'\\''") + "'";
-      await vscode.env.clipboard.writeText(command + ' -m pip install ' + this.result.missing);
+      const pkg = this.result.missing;
+      await vscode.env.clipboard.writeText(command + ' -m pip install ' + (pkg.includes('[') ? '"' + pkg + '"' : pkg));
       return;
     }
     const draft = this.save(entry.key, msg.draft);
