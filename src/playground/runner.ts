@@ -6,7 +6,7 @@ import { StringDecoder } from 'node:string_decoder';
 
 export const maxCode = 65536;
 const outputLimit = 256 * 1024;
-const packages = ['numpy', 'pandas', 'matplotlib', 'seaborn', 'scikit-learn', 'mediapipe', 'opencv-contrib-python', 'ultralytics', 'langchain', 'langchain-core', 'langgraph', 'langgraph-sdk', 'langsmith', 'pydantic', 'pydantic-core', 'pydantic-settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2-binary', 'psycopg[binary]', 'sqlalchemy[asyncio]', 'aiosqlite', 'shapely', 'django', 'requests', 'httpx', 'python-dotenv', 'pyyaml', 'pytest', 'flask', 'jinja2', 'torch', 'keras', 'tensorflow', 'openpyxl', 'pyarrow', 'lxml', 'html5lib'];
+const packages = ['numpy', 'pandas', 'matplotlib', 'seaborn', 'scikit-learn', 'mediapipe', 'opencv-contrib-python', 'ultralytics', 'langchain', 'langchain-core', 'langgraph', 'langgraph-sdk', 'langsmith', 'pydantic', 'pydantic-core', 'pydantic-settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2-binary', 'psycopg[binary]', 'sqlalchemy[asyncio]', 'openai', 'anthropic', 'httpx2', 'aiosqlite', 'shapely', 'django', 'requests', 'httpx', 'python-dotenv', 'pyyaml', 'pytest', 'flask', 'jinja2', 'torch', 'keras', 'tensorflow', 'openpyxl', 'pyarrow', 'lxml', 'html5lib'];
 function distributionName(name: string) {
   if (name === 'sklearn') return 'scikit-learn';
   if (name === 'pydantic_core') return 'pydantic-core';
