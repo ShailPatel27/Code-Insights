@@ -30,7 +30,9 @@ function generate({ template, inputs }, values = {}) {
     if (!valid) throw Error('Check ' + label + '.');
     fields.set(name, literal(value));
   }
-  return template.replace(/\{\{(.*?)\}\}/g, (_, key) => {
+  // Escape template-language expressions such as Jinja's {{ name }} with a backslash.
+  return template.replace(/(\\)?\{\{(.*?)\}\}/g, (match, escaped, key) => {
+    if (escaped) return match.slice(1);
     if (!fields.has(key)) throw Error('Unknown field ' + key);
     return fields.get(key);
   });

@@ -155,6 +155,8 @@ export class Library implements vscode.TreeDataProvider<Node> {
               httpx: 'HTTPX',
               dotenv: 'python-dotenv',
               yaml: 'PyYAML',
+              flask: 'Flask',
+              jinja2: 'Jinja2',
             } as Record<string, string>
           )[name] ?? name,
         icon: 'library',
