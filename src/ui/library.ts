@@ -160,6 +160,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
               bs4: 'Beautiful Soup',
               xlsxwriter: 'XlsxWriter',
               PIL: 'Pillow',
+              scipy: 'SciPy',
               openai: 'OpenAI',
               anthropic: 'Anthropic',
               sqlalchemy: 'SQLAlchemy',

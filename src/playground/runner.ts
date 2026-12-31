@@ -6,7 +6,7 @@ import { StringDecoder } from 'node:string_decoder';
 
 export const maxCode = 65536;
 const outputLimit = 256 * 1024;
-const packages = ['numpy', 'pandas', 'matplotlib', 'seaborn', 'scikit-learn', 'mediapipe', 'opencv-contrib-python', 'ultralytics', 'langchain', 'langchain-core', 'langgraph', 'langgraph-sdk', 'langsmith', 'pydantic', 'pydantic-core', 'pydantic-settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2-binary', 'psycopg[binary]', 'sqlalchemy[asyncio]', 'openai', 'anthropic', 'google-genai', 'google-genai[local-tokenizer]', 'ollama', 'httpx2', 'aiosqlite', 'shapely', 'django', 'requests', 'httpx', 'python-dotenv', 'pyyaml', 'pytest', 'flask', 'jinja2', 'torch', 'keras', 'tensorflow', 'openpyxl', 'xlsxwriter', 'pillow', 'olefile', 'pyarrow', 'lxml', 'html5lib', 'beautifulsoup4', 'cssselect'];
+const packages = ['numpy', 'pandas', 'matplotlib', 'seaborn', 'scikit-learn', 'mediapipe', 'opencv-contrib-python', 'ultralytics', 'langchain', 'langchain-core', 'langgraph', 'langgraph-sdk', 'langsmith', 'pydantic', 'pydantic-core', 'pydantic-settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2-binary', 'psycopg[binary]', 'sqlalchemy[asyncio]', 'openai', 'anthropic', 'google-genai', 'google-genai[local-tokenizer]', 'ollama', 'httpx2', 'aiosqlite', 'shapely', 'django', 'requests', 'httpx', 'python-dotenv', 'pyyaml', 'pytest', 'flask', 'jinja2', 'torch', 'keras', 'tensorflow', 'openpyxl', 'xlsxwriter', 'pillow', 'scipy', 'olefile', 'pyarrow', 'lxml', 'html5lib', 'beautifulsoup4', 'cssselect'];
 function distributionName(name: string) {
   if (name === 'PIL') return 'pillow';
   if (name === 'bs4') return 'beautifulsoup4';
