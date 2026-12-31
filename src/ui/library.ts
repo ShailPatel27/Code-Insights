@@ -157,6 +157,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
               yaml: 'PyYAML',
               google_genai: 'Google Gen AI',
               ollama: 'Ollama',
+              bs4: 'Beautiful Soup',
               openai: 'OpenAI',
               anthropic: 'Anthropic',
               sqlalchemy: 'SQLAlchemy',

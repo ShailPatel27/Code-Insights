@@ -166,7 +166,7 @@ export function registerEditor(
               .replace(/^starlette$/, 'Starlette')
               .replace(/^fastapi$/, 'FastAPI')
               .replace(/^streamlit$/, 'Streamlit')
-              .replace(/^django$/, 'Django').replace(/^requests$/, 'Requests').replace(/^httpx$/, 'HTTPX').replace(/^dotenv$/, 'python-dotenv').replace(/^yaml$/, 'PyYAML').replace(/^flask$/, 'Flask').replace(/^sqlite3$/, 'SQLite3').replace(/^sqlalchemy$/, 'SQLAlchemy').replace(/^openai$/, 'OpenAI').replace(/^google_genai$/, 'Google Gen AI').replace(/^ollama$/, 'Ollama').replace(/^anthropic$/, 'Anthropic').replace(/^psycopg$/, 'Psycopg 3').replace(/^jinja2$/, 'Jinja2') +
+              .replace(/^django$/, 'Django').replace(/^requests$/, 'Requests').replace(/^httpx$/, 'HTTPX').replace(/^dotenv$/, 'python-dotenv').replace(/^yaml$/, 'PyYAML').replace(/^flask$/, 'Flask').replace(/^sqlite3$/, 'SQLite3').replace(/^sqlalchemy$/, 'SQLAlchemy').replace(/^openai$/, 'OpenAI').replace(/^google_genai$/, 'Google Gen AI').replace(/^ollama$/, 'Ollama').replace(/^bs4$/, 'Beautiful Soup').replace(/^anthropic$/, 'Anthropic').replace(/^psycopg$/, 'Psycopg 3').replace(/^jinja2$/, 'Jinja2') +
             '\n',
         );
         md.appendCodeblock(entry.signature + ' -> ' + entry.returns, entry.language);
