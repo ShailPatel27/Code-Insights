@@ -19,12 +19,18 @@ export function imports(code: string) {
       const text = code.slice(node.from, node.to).replace(/\\\r?\n/g, ' ');
       const from = /^from\s+(\w+)/.exec(text);
       if (from) {
-        names.add(from[1]);
+        const googleGenAI = from[1] === 'google' && (
+          /^from\s+google\s*\.\s*genai\b/.test(text) ||
+          (/^from\s+google\s+import\b/.test(text) &&
+            text.replace(/^from\s+google\s+import\b/, '').replace(/#[^\n]*/g, '')
+              .replace(/[()]/g, '').split(',').some(item => /^\s*genai\b/.test(item)))
+        );
+        names.add(googleGenAI ? 'google_genai' : from[1]);
       } else if (/^import\s/.test(text)) {
         for (const item of text.slice(6).split(',')) {
           const name = /^\s*(\w+)/.exec(item);
           if (name) {
-            names.add(name[1]);
+            names.add(/^\s*google\s*\.\s*genai\b/.test(item) ? 'google_genai' : name[1]);
           }
         }
       }
