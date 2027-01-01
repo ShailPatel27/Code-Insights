@@ -5,6 +5,7 @@ import type { Insight } from '../data/insightsLoader';
 import { candidates, choosePython, chooseJava, javaExecutable } from './interpreters';
 import { execute, maxCode, type Result } from './runner';
 import { remember, type Experiment } from './history';
+import { distributions, installedVersions } from './versions';
 
 type Draft = { code: string; stdin: string; mode?: string; fields?: Record<string, string | boolean> };
 type Display = Partial<Omit<Result, 'status'>> & {
@@ -28,6 +29,17 @@ export class Playground {
   private key?: string;
   private busy = false;
   private lastEditor?: vscode.TextEditor;
+  private metadata?: { path: string; until: number; names: Promise<string[]> };
+  async installed(library: string) {
+    if (!vscode.workspace.isTrusted) {return;}
+    const path = this.python ?? (await candidates())[0]?.description;
+    if (!path) {return;}
+    if (path !== this.metadata?.path || this.metadata.until < Date.now()) {
+      this.metadata = { path, until: Date.now() + 30000, names: distributions(path) };
+    }
+    const versions = installedVersions(library, await this.metadata.names);
+    return versions.length ? versions.join(', ') : undefined;
+  }
 
   constructor(
     private context: vscode.ExtensionContext,

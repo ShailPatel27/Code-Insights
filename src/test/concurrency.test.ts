@@ -29,7 +29,7 @@ suite('Threading, queues and futures', () => {
 
   test('tracks futures returned by as_completed and wait', () => {
     const prefix = 'concurrent.futures.';
-    for (const k of ['as_completed', 'wait', 'Future.result']) entry(prefix + k);
+    for (const k of ['as_completed', 'wait', 'Future.result']) {entry(prefix + k);}
     for (const source of ['cf.as_completed(jobs)', 'done', 'pending']) {
       const keys = hits('import concurrent.futures as cf\ndone, pending = cf.wait(jobs)\nfor f in ' + source + ':\n    f.result()');
       assert.ok(keys.includes(prefix + 'Future.result'), source);

@@ -171,6 +171,13 @@ export class Panel implements vscode.WebviewViewProvider {
       chats: chats.map(({ id, title, functionKey, updatedAt }) => ({ id, title, functionKey, updatedAt })),
       chat: session && this.chat,
     });
+    if (this.tab === 'learn' && this.library.manager.packs.find(this.entry.library)) {
+      void this.play.installed(this.entry.library).then(version => {
+        if (version && rev === this.revision && sidebar === this.sidebar) {
+          void sidebar.webview.postMessage({kind:'version', revision:rev, version});
+        }
+      }).catch(() => { /* An unavailable interpreter must not block offline help. */ });
+    }
   }
   private async receive(msg: Message) {
     if (!this.entry || !msg) {

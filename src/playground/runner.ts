@@ -7,43 +7,43 @@ import { StringDecoder } from 'node:string_decoder';
 export const maxCode = 65536;
 const outputLimit = 256 * 1024;
 const packages = ['numpy', 'pandas', 'matplotlib', 'seaborn', 'scikit-learn', 'mediapipe', 'opencv-contrib-python', 'ultralytics', 'langchain', 'langchain-core', 'langgraph', 'langgraph-sdk', 'langsmith', 'pydantic', 'pydantic-core', 'pydantic-settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2-binary', 'psycopg[binary]', 'sqlalchemy[asyncio]', 'openai', 'anthropic', 'google-genai', 'google-genai[local-tokenizer]', 'ollama', 'httpx2', 'aiosqlite', 'shapely', 'django', 'requests', 'httpx', 'python-dotenv', 'pyyaml', 'pytest', 'flask', 'jinja2', 'torch', 'keras', 'tensorflow', 'openpyxl', 'xlsxwriter', 'pillow', 'scipy', 'polars', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence-transformers', 'rich', 'click', 'typer', 'tqdm', 'pymongo', 'redis', 'selenium', 'playwright', 'aiohttp', 'websockets', 'sympy', 'networkx', 'statsmodels', 'customtkinter', 'pygame', 'PyQt6', 'torchvision', 'torchaudio', 'boto3', 'tokenizers', 'sentencepiece', 'dask[dataframe,distributed]', 'pyspark', 'ipywidgets', 'plotly[express]', 'anywidget', 'hypothesis', 'olefile', 'pyarrow', 'lxml', 'html5lib', 'beautifulsoup4', 'cssselect'];
-function distributionName(name: string) {
-  if (name === 'dask' || name === 'distributed') return 'dask[dataframe,distributed]';
-  if (name === 'sentence_transformers') return 'sentence-transformers';
-  if (name === 'plotly') return 'plotly[express]';
-  if (name === 'bson' || name === 'gridfs') return 'pymongo';
-  if (name === 'PIL') return 'pillow';
-  if (name === 'bs4') return 'beautifulsoup4';
-  if (name === 'google_genai') return 'google-genai';
-  if (name === 'sklearn') return 'scikit-learn';
-  if (name === 'pydantic_core') return 'pydantic-core';
-  if (name === 'pydantic_settings') return 'pydantic-settings';
-  if (name === 'langgraph_sdk') return 'langgraph-sdk';
-  if (name === 'langchain_core') return 'langchain-core';
-  if (name === 'sqlalchemy') return 'sqlalchemy[asyncio]';
-  if (name === 'psycopg') return 'psycopg[binary]';
-  if (name === 'psycopg2') return 'psycopg2-binary';
-  if (name === 'yaml') return 'pyyaml';
-  if (name === 'dotenv') return 'python-dotenv';
-  if (name === 'cv2') return 'opencv-contrib-python';
+export function distributionName(name: string) {
+  if (name === 'dask' || name === 'distributed') {return 'dask[dataframe,distributed]';}
+  if (name === 'sentence_transformers') {return 'sentence-transformers';}
+  if (name === 'plotly') {return 'plotly[express]';}
+  if (name === 'bson' || name === 'gridfs') {return 'pymongo';}
+  if (name === 'PIL') {return 'pillow';}
+  if (name === 'bs4') {return 'beautifulsoup4';}
+  if (name === 'google_genai') {return 'google-genai';}
+  if (name === 'sklearn') {return 'scikit-learn';}
+  if (name === 'pydantic_core') {return 'pydantic-core';}
+  if (name === 'pydantic_settings') {return 'pydantic-settings';}
+  if (name === 'langgraph_sdk') {return 'langgraph-sdk';}
+  if (name === 'langchain_core') {return 'langchain-core';}
+  if (name === 'sqlalchemy') {return 'sqlalchemy[asyncio]';}
+  if (name === 'psycopg') {return 'psycopg[binary]';}
+  if (name === 'psycopg2') {return 'psycopg2-binary';}
+  if (name === 'yaml') {return 'pyyaml';}
+  if (name === 'dotenv') {return 'python-dotenv';}
+  if (name === 'cv2') {return 'opencv-contrib-python';}
   return name;
 }
 
 export function missingPackage(stderr: string) {
-  if (stderr.includes('pyspark package needs to be installed')) return 'pyspark';
+  if (stderr.includes('pyspark package needs to be installed')) {return 'pyspark';}
   if (stderr.includes('sklearn needs to be installed in order to use this module') ||
-      stderr.includes('scikit-learn is required for lightgbm.sklearn')) return 'scikit-learn';
-  if (stderr.includes('Pandas installation is required if no dataframe is provided')) return 'pandas';
-  if (stderr.includes('Plotly Express requires numpy to be installed')) return 'numpy';
-  if (stderr.includes('Please install anywidget to use the FigureWidget class')) return 'anywidget';
-  if (stderr.includes("The SQLAlchemy asyncio module requires that the Python 'greenlet'")) return 'sqlalchemy[asyncio]';
-  if (stderr.includes("The module psycopg.types.shapely requires the package 'Shapely'")) return 'shapely';
+      stderr.includes('scikit-learn is required for lightgbm.sklearn')) {return 'scikit-learn';}
+  if (stderr.includes('Pandas installation is required if no dataframe is provided')) {return 'pandas';}
+  if (stderr.includes('Plotly Express requires numpy to be installed')) {return 'numpy';}
+  if (stderr.includes('Please install anywidget to use the FigureWidget class')) {return 'anywidget';}
+  if (stderr.includes("The SQLAlchemy asyncio module requires that the Python 'greenlet'")) {return 'sqlalchemy[asyncio]';}
+  if (stderr.includes("The module psycopg.types.shapely requires the package 'Shapely'")) {return 'shapely';}
   if (stderr.includes('google.genai.local_tokenizer') && /No module named ['"](?:sentencepiece|google.protobuf)['"]/.test(stderr))
-    return 'google-genai[local-tokenizer]';
+    {return 'google-genai[local-tokenizer]';}
   if (/No module named ['"]google\.genai['"]|cannot import name ['"]genai['"] from ['"]google['"]/.test(stderr) ||
       (/No module named ['"]google['"]/.test(stderr) && /\b(?:from google import genai|(?:import|from) google\.genai)\b/.test(stderr)))
-    return 'google-genai';
-  if (stderr.includes('cssselect does not seem to be installed')) return 'cssselect';
+    {return 'google-genai';}
+  if (stderr.includes('cssselect does not seem to be installed')) {return 'cssselect';}
   const name = /(?:No module named |Missing optional dependency )['"]([\w.]+)['"]/
     .exec(stderr)?.[1]
     ?.split('.')[0];

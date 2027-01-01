@@ -22,7 +22,7 @@ suite('Hugging Face Transformers', () => {
     entry(bert + '.forward');
     const code = 'from transformers.models.bert.modeling_bert import BertModel as B\nm = B.from_pretrained(path).eval()\nm.forward(ids)';
     const hits = analyze(code, index).map(m => m.key);
-    for (const key of [bert, base + '.from_pretrained', base + '.eval', bert + '.forward']) assert.ok(hits.includes(key), key);
+    for (const key of [bert, base + '.from_pretrained', base + '.eval', bert + '.forward']) {assert.ok(hits.includes(key), key);}
     assert.ok(imports(code).has('transformers'));
     assert.equal(missingPackage("No module named 'transformers'"), 'transformers');
   });

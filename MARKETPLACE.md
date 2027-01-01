@@ -6,6 +6,14 @@ In the hover, choose **Learn More** to open the right sidebar. To compare two wa
 
 ![Hovering over Counter in VS Code with collections.Counter and list.count side by side in the Compare tab](https://raw.githubusercontent.com/ShailPatel27/Code-Insights/38fa7e9b58661571108026e4d4b750333540746d/images/v1-hover.png)
 
+## Find a function by task
+
+Open **Code Insights: Search Functions** and type `remove duplicates from a list` or `combine dataframes on a common column`. Search uses local names, aliases and a curated set of task phrases. Results are limited to 100 at a time. Keep typing to narrow them down. Selecting a suggestion for a missing pack asks before downloading it.
+
+In **Learn**, expand an example to see the code and any expected output. Parameter notes show defaults, guided choices and help for common arguments where available. In trusted workspaces, Code Insights looks for local package metadata near the selected playground interpreter or its default candidate. This does not run Python. Some environments, including remote notebook kernels, may differ from the detected environment.
+
+Open **Code Insights: Getting Started** for a walkthrough, or **Code Insights: What's New** for release highlights. In a Python or Java editor, press **Ctrl+K** and then **Alt+S** for search. On macOS use **Cmd+K** and then **Option+S**. Replace S with **I** for Insight, **T** for Test, **C** for Compare or **A** for Ask AI.
+
 ## Try it in a Python file
 
 ```python
@@ -27,7 +35,7 @@ Search 118 Python libraries and modules plus eight Java methods. Each reference 
 
 Python built-ins, supported standard-library modules and Java references work immediately. In trusted workspaces, opening Python files or notebook cells with recognized imports downloads the matching documentation packs from `catalog.lenex.dev`. Requests identify libraries and their pack versions. Source code stays on the extension host. The first download needs a connection. Cached documentation works offline without signing in.
 
-Open **Code Insights: Manage Libraries** from the Command Palette or the Library view to download individual packs, download all, check for updates, update, reinstall or remove them. Removal pauses automatic downloads for that library until you reinstall it manually. Documentation packs do not install Python packages or run examples.
+Open **Code Insights: Manage Libraries** from the Command Palette or the Library view to download individual packs, download all, check for updates, update, reinstall or remove them. The status bar shows downloads in progress. You can stop a bulk download after the current pack. Removal pauses automatic downloads for that library until you reinstall it manually. Documentation packs do not install Python packages or run examples.
 
 Disable `code-insights.autoDownloadLibraries` to choose every download yourself. Optional startup checks (`code-insights.checkLibraryUpdates`) are off by default. Use **Check for updates** in Manage Libraries to discover new packs between extension releases.
 

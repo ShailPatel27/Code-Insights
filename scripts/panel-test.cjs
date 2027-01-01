@@ -56,6 +56,12 @@ async function run() {
     }
     fs.mkdirSync('.vscode-test', { recursive: true });
     await render({});
+    assert.match(await page.locator('.param-note').last().innerText(), /Default False/);
+    await page.getByText('Reverse the order in place').click();
+    assert.equal(await page.locator('.expected pre:visible').innerText(), '[8, 5, 3]');
+    await page.getByText('Reverse the order in place').click();
+    await page.evaluate(()=>window.dispatchEvent(new MessageEvent('message',{data:{kind:'version',version:'numpy 2.6.0',revision:10}})));
+    assert.equal(await page.locator('.installed-version').innerText(), '');
     assert.equal(await page.locator('.note .label').textContent(), 'Note');
     await click('Compare', 'compare');
     await click('Compare with…', 'compare');

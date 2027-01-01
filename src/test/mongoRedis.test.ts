@@ -21,7 +21,7 @@ suite('PyMongo and Redis', () => {
       const db = path + 'database.' + prefix + 'Database';
       const collection = path + 'collection.' + prefix + 'Collection';
       const cursor = path + 'cursor.' + prefix + 'Cursor';
-      for (const type of [client, db, collection, cursor]) entry(type, type);
+      for (const type of [client, db, collection, cursor]) {entry(type, type);}
       entry(client + '.get_database', db);
       entry(db + '.get_collection', collection);
       entry(collection + '.find', cursor);

@@ -31,7 +31,7 @@ suite('Rich, Click, Typer and tqdm', () => {
       '@app.command()',
       'def show(): pass',
     ].join('\n'), index).map(m => m.key);
-    for (const name of ['click.group', 'click.Group.command', 'click.option', 'typer.Typer.command']) assert.ok(keys.includes(name), name);
+    for (const name of ['click.group', 'click.Group.command', 'click.option', 'typer.Typer.command']) {assert.ok(keys.includes(name), name);}
   });
 
   test('recognizes captured Rich output and progress bar context managers', () => {

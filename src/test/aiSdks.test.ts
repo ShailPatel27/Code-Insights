@@ -59,9 +59,9 @@ suite('Python AI clients', () => {
     for (const code of [
       'import google.genai', 'from google import genai as ai', 'import google.genai as ai',
       'from google.genai.types import Part', 'from google import (auth, genai)',
-    ]) assert.ok(imports(code).has('google_genai'), code);
+    ]) {assert.ok(imports(code).has('google_genai'), code);}
     for (const code of ['from google import auth', 'import google.genai_extra', 'from google import auth as genai'])
-      assert.ok(!imports(code).has('google_genai'), code);
+      {assert.ok(!imports(code).has('google_genai'), code);}
     const code = 'from google import genai\nclient = genai.Client()\nr = client.models.generate_content()\nprint(r.candidates[0].content.parts[0].text)';
     assert.ok(keys(code).includes('google_genai.types.Part.text'));
   });
@@ -81,6 +81,6 @@ suite('Python AI clients', () => {
 
   test('recognizes provider and transport dependencies', () => {
     for (const name of ['openai', 'anthropic', 'httpx2'])
-      assert.equal(missingPackage("No module named '" + name + "'"), name);
+      {assert.equal(missingPackage("No module named '" + name + "'"), name);}
   });
 });

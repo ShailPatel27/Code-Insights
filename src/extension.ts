@@ -67,6 +67,44 @@ export function activate(context: vscode.ExtensionContext) {
     }
   };
   register('open', open);
+  register('sample', async () => {
+    const doc = await vscode.workspace.openTextDocument({
+      language: 'python',
+      content:
+        '# Hover over sort and choose Learn More. Compare with sorted below.\nscores = [8, 3, 5]\nranked = scores.sort()\nprint(ranked)\nprint(sorted(scores))\n',
+    });
+    const editor = await vscode.window.showTextDocument(doc);
+    editor.selection = new vscode.Selection(2, 17, 2, 17);
+  });
+  register('gettingStarted', () =>
+    vscode.commands.executeCommand(
+      'workbench.action.openWalkthrough',
+      'Lenex.code-insights#gettingStarted',
+      false,
+    ),
+  );
+  const whatsNew = () =>
+    vscode.commands.executeCommand(
+      'markdown.showPreview',
+      vscode.Uri.joinPath(context.extensionUri, 'media', 'whats-new.md'),
+    );
+  register('whatsNew', whatsNew);
+  const version = context.extension.packageJSON.version as string;
+  const last = context.globalState.get<string>('lastRelease');
+  if (last !== version) {
+    const existing =
+      !!last || context.globalState.keys().some((k) => ['recent', 'favorites', 'aiMode'].includes(k));
+    void context.globalState.update('lastRelease', version);
+    if (existing) {
+      void vscode.window
+        .showInformationMessage('Code Insights ' + version + ' is ready.', "What's New")
+        .then((choice) => {
+          if (choice) {
+            void whatsNew();
+          }
+        });
+    }
+  }
   register('test', (key) => open(key, 'test'));
   register('clearExperiments', async () => {
     if (

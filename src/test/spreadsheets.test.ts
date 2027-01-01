@@ -35,6 +35,6 @@ suite('Spreadsheet libraries', () => {
 
   test('suggests the spreadsheet packages', () => {
     for (const name of ['openpyxl', 'xlsxwriter'])
-      assert.equal(missingPackage("No module named '" + name + "'"), name);
+      {assert.equal(missingPackage("No module named '" + name + "'"), name);}
   });
 });

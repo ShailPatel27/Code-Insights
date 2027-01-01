@@ -18,7 +18,7 @@ suite('aiohttp and websockets', () => {
     const session = 'aiohttp.ClientSession';
     const response = 'aiohttp.ClientResponse';
     entry(session, session);
-    for (const name of ['close', 'get', 'ws_connect']) entry(session + '.' + name);
+    for (const name of ['close', 'get', 'ws_connect']) {entry(session + '.' + name);}
     entry(response + '.close');
     entry(response + '.json');
     entry('aiohttp.ClientWebSocketResponse.receive');

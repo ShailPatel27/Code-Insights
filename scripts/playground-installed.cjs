@@ -125,6 +125,13 @@ async function run() {
     await view.getByText('Execution history (1)').click();
     await view.locator('.runs .danger').click();
     await view.getByText('Execution history (0)').waitFor();
+    await view.getByRole('button', { name: 'Search', exact: true }).click();
+    await search.fill('remove duplicates from a list');
+    await row('dict.fromkeys').click();
+    await view.getByRole('heading', { name: 'dict.fromkeys', exact: true }).waitFor();
+    await view.getByText('Remove duplicates without changing order').click();
+    await view.locator('.expected pre:visible').waitFor();
+    console.log('Offline task search and example preview passed.');
     console.log(
       'Installed UI passed: Python consent, execution, sidebar tab switching, draft, output and history.',
     );

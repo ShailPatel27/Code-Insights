@@ -7,6 +7,33 @@ const size = (n: number) => (n < 1e6 ? Math.ceil(n / 1000) + ' KB' : (n / 1e6).t
 export class PackManager {
   private scanned = new WeakMap<vscode.TextDocument, { version: number; ids: string[] }>();
   private retryAfter = new Map<string, number>();
+  private readonly downloading = new Set<string>();
+  private readonly status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 5);
+
+  private async download(id: string) {
+    if (this.downloading.has(id)) {
+      return this.packs.install(id);
+    }
+    const update = () => {
+      if (!this.downloading.size) {
+        this.status.hide();
+        return;
+      }
+      const names = [...this.downloading];
+      this.status.text =
+        '$(sync~spin) Code Insights · ' + (names.length === 1 ? names[0] : names.length + ' libraries');
+      this.status.tooltip = 'Downloading documentation for ' + names.join(', ');
+      this.status.show();
+    };
+    this.downloading.add(id);
+    update();
+    try {
+      await this.packs.install(id);
+    } finally {
+      this.downloading.delete(id);
+      update();
+    }
+  }
   private blocked(id: string) {
     return this.context.globalState.get('packs.removed.' + id, false);
   }
@@ -15,6 +42,9 @@ export class PackManager {
     private context: vscode.ExtensionContext,
     readonly packs: Packs,
   ) {
+    this.status.name = 'Code Insights downloads';
+    this.status.command = 'code-insights.manageLibraries';
+    context.subscriptions.push(this.status);
     const timers = new Map<vscode.TextDocument, NodeJS.Timeout>();
     const schedule = (doc: vscode.TextDocument) => {
       clearTimeout(timers.get(doc));
@@ -88,7 +118,7 @@ export class PackManager {
           return;
         }
         try {
-          await this.packs.install(id);
+          await this.download(id);
         } catch {
           this.retryAfter.set(id, Date.now() + 60000);
           vscode.window.setStatusBarMessage(
@@ -125,12 +155,19 @@ export class PackManager {
 
   private async install(ids: string[]) {
     await vscode.window.withProgress(
-      { location: vscode.ProgressLocation.Notification, title: 'Code Insights' },
-      async (progress) => {
-        for (const id of ids) {
-          progress.report({ message: 'Downloading ' + id });
-          await this.packs.install(id);
+      { location: vscode.ProgressLocation.Notification, title: 'Code Insights', cancellable: ids.length > 1 },
+      async (progress, token) => {
+        for (const [i, id] of ids.entries()) {
+          if (token.isCancellationRequested) {
+            break;
+          }
+          const bytes = this.packs.find(id)?.bytes;
+          progress.report({
+            message: `Downloading ${id} (${i + 1}/${ids.length})` + (bytes ? ' · ' + size(bytes) : ''),
+          });
+          await this.download(id);
           await this.context.globalState.update('packs.removed.' + id, undefined);
+          progress.report({ increment: 100 / ids.length });
         }
       },
     );

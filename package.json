@@ -34,7 +34,107 @@
   ],
   "main": "./dist/extension.js",
   "contributes": {
+    "walkthroughs": [
+      {
+        "id": "gettingStarted",
+        "title": "Get started with Code Insights",
+        "description": "Explore a call, try an example and choose your offline libraries.",
+        "steps": [
+          {
+            "id": "hover",
+            "title": "Explore your first call",
+            "description": "Open a scratch file, then hover over sort and choose Learn More. The Insight view opens on the right.\n[Try the example](command:code-insights.sample)",
+            "media": {
+              "markdown": "media/guide-hover.md"
+            },
+            "completionEvents": [
+              "onCommand:code-insights.sample"
+            ]
+          },
+          {
+            "id": "test",
+            "title": "Try a different input",
+            "description": "Open Test on a supported function, edit an input in Guided mode, then review the code before you run it.\n[Open the playground](command:code-insights.test)",
+            "media": {
+              "markdown": "media/guide-test.md"
+            },
+            "completionEvents": [
+              "onCommand:code-insights.test"
+            ]
+          },
+          {
+            "id": "find",
+            "title": "Find a function by task",
+            "description": "Search for a name, an alias like np.mean, or a task such as remove duplicates from a list.\n[Search functions](command:code-insights.search)",
+            "media": {
+              "markdown": "media/guide-find.md"
+            },
+            "completionEvents": [
+              "onCommand:code-insights.search"
+            ]
+          },
+          {
+            "id": "packs",
+            "title": "Choose your offline libraries",
+            "description": "Built-ins work immediately. Download additional packs when you need them, or prefetch them before going offline.\n[Manage libraries](command:code-insights.manageLibraries)",
+            "media": {
+              "markdown": "media/guide-packs.md"
+            },
+            "completionEvents": [
+              "onCommand:code-insights.manageLibraries"
+            ]
+          }
+        ]
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "code-insights.open",
+        "key": "ctrl+k alt+i",
+        "mac": "cmd+k alt+i",
+        "when": "editorTextFocus && (editorLangId == python || editorLangId == java)"
+      },
+      {
+        "command": "code-insights.search",
+        "key": "ctrl+k alt+s",
+        "mac": "cmd+k alt+s",
+        "when": "editorTextFocus && (editorLangId == python || editorLangId == java)"
+      },
+      {
+        "command": "code-insights.test",
+        "key": "ctrl+k alt+t",
+        "mac": "cmd+k alt+t",
+        "when": "editorTextFocus && (editorLangId == python || editorLangId == java)"
+      },
+      {
+        "command": "code-insights.compare",
+        "key": "ctrl+k alt+c",
+        "mac": "cmd+k alt+c",
+        "when": "editorTextFocus && (editorLangId == python || editorLangId == java)"
+      },
+      {
+        "command": "code-insights.ask",
+        "key": "ctrl+k alt+a",
+        "mac": "cmd+k alt+a",
+        "when": "editorTextFocus && (editorLangId == python || editorLangId == java)"
+      }
+    ],
     "commands": [
+      {
+        "command": "code-insights.gettingStarted",
+        "title": "Getting Started",
+        "category": "Code Insights"
+      },
+      {
+        "command": "code-insights.whatsNew",
+        "title": "What's New",
+        "category": "Code Insights"
+      },
+      {
+        "command": "code-insights.sample",
+        "title": "Open Practice File",
+        "category": "Code Insights"
+      },
       {
         "command": "code-insights.manageLibraries",
         "title": "Manage Libraries",

@@ -47,7 +47,7 @@ suite('Datasets and Sentence Transformers', () => {
       'util.cos_sim(vectors, vectors)',
     ].join('\n');
     const keys = analyze(code, index).map(m => m.key);
-    for (const key of [model, model + '.encode', pooling, 'sentence_transformers.util.cos_sim']) assert.ok(keys.includes(key), key);
+    for (const key of [model, model + '.encode', pooling, 'sentence_transformers.util.cos_sim']) {assert.ok(keys.includes(key), key);}
     assert.ok(imports(code).has('sentence_transformers'));
     assert.equal(missingPackage("No module named 'sentence_transformers'"), 'sentence-transformers');
   });

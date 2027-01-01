@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { search, type Hit } from '../data/search';
 import type { PackManager } from './packManager';
 import type { Catalog } from '../data/insightsLoader';
 
@@ -204,42 +205,74 @@ export class Library implements vscode.TreeDataProvider<Node> {
     return nodes;
   }
   async pick(exclude?: string, title = 'Search Code Insights'): Promise<string | undefined> {
-    for (const { id } of this.manager.packs.list) {
-      this.manager.packs.load(id);
-    }
-    const options = [...this.catalog.index]
-      .filter(([key]) => key !== exclude)
-      .map(([key, meta]) => ({
-        label: key,
-        description:
-          meta.language +
-          ' / ' +
-          (meta.library === 'torch' ? 'PyTorch / ' : '') +
-          meta.group +
-          '  ' +
-          key
-            .replace(/^mediapipe\./, 'mp.')
-            .replace(/^seaborn\.objects\./, 'so.')
-            .replace(/^seaborn\./, 'sns.')
-            .replace(/^tensorflow\./, 'tf.')
-            .replace(/^keras\./, 'tf.keras.')
-            .replace(/^numpy\./, 'np.')
-            .replace(/^pandas\./, 'pd.')
-            .replace(/^matplotlib\.pyplot\./, 'plt.'),
-      }));
+    const picker = vscode.window.createQuickPick<Hit>();
+    picker.title = title;
+    picker.placeholder = 'Search a name or task, like “remove duplicates from a list”';
     const manage = '$(cloud-download) Manage Libraries';
-    options.unshift({ label: manage, description: 'Download more documentation packs' });
-    const selected = (
-      await vscode.window.showQuickPick(options, {
-        title,
-        matchOnDescription: true,
-        placeHolder: 'Try sorted, np.zeros, DataFrame or Math.sqrt',
-      })
-    )?.label;
+    const packs = this.manager.packs;
+    const available = (name: string) => !!packs.find(name);
+    const recent = [...this.list('favorites').slice(0, 10), ...this.list('recent')];
+    let tick: NodeJS.Timeout | undefined;
+    let generation = 0;
+    let closed = false;
+    let loading = true;
+    const refresh = (delay = 0) => {
+      if (closed) {
+        return;
+      }
+      clearTimeout(tick);
+      const rev = ++generation;
+      picker.busy = true;
+      const cancelled = () => closed || rev !== generation;
+      tick = setTimeout(async () => {
+        const hits = await search(this.catalog.index, picker.value, exclude, available, cancelled, recent);
+        if (cancelled()) {
+          return;
+        }
+        picker.items = [
+          ...hits,
+          { label: manage, description: 'Download or update documentation', alwaysShow: true },
+        ];
+        picker.busy = loading;
+      }, delay);
+    };
+    const selection = new Promise<string | undefined>((resolve) => {
+      picker.onDidChangeValue(() => {
+        picker.items = [];
+        refresh(80);
+      });
+      picker.onDidAccept(() => {
+        if (picker.selectedItems[0]) {
+          resolve(picker.selectedItems[0].label);
+        }
+      });
+      picker.onDidHide(() => resolve(undefined));
+    });
+    picker.show();
+    refresh();
+    // Read cached packs incrementally so the input stays usable during a cold search.
+    const load = async () => {
+      for (const { id } of packs.list) {
+        if (closed) {
+          return;
+        }
+        if (!this.catalog.loaded(id) && packs.installed(id)) {
+          packs.load(id);
+          await new Promise<void>((resolve) => setImmediate(resolve));
+        }
+      }
+      loading = false;
+      refresh();
+    };
+    void load();
+    const selected = await selection;
+    closed = true;
+    clearTimeout(tick);
+    picker.dispose();
     if (selected === manage) {
       await this.manager.manage();
       return this.pick(exclude, title);
     }
-    return selected;
+    return selected && (await this.manager.ensure(selected)) ? selected : undefined;
   }
 }

@@ -157,10 +157,10 @@ suite('Python detection', () => {
       'dotenv.dotenv_values': undefined,
     })) {
       const [library, ...parts] = key.split('.');
-      if (!index.has(key)) index.set(key, {
+      if (!index.has(key)) {index.set(key, {
         library, language: 'python', group: 'core', name: parts.join('.'),
         resultType, attribute: key === 'httpx.Response.text',
-      });
+      });}
     }
     const found = analyze([
       'import requests as rq',
@@ -199,7 +199,7 @@ suite('Python detection', () => {
     for (const name of [
       'db.models.CharField', 'forms.CharField', 'forms.Form.is_valid', 'http.HttpRequest.GET',
       'db.models.Manager.filter', 'db.models.QuerySet.count', 'urls.path',
-    ]) assert.ok(found.includes('django.' + name), name);
+    ]) {assert.ok(found.includes('django.' + name), name);}
     assert.ok(!keys('Product.objects.filter()').includes('django.db.models.Manager.filter'));
   });
 
@@ -221,7 +221,7 @@ suite('Python detection', () => {
       'connect', 'extensions.connection.cursor', 'extensions.cursor.execute', 'extensions.cursor.fetchall',
       'sql.SQL.format', 'sql.Identifier', 'extras.execute_values', 'errors.UniqueViolation', 'Error.diag',
       'extensions.Diagnostics.constraint_name',
-    ]) assert.ok(found.includes('psycopg2.' + name), name);
+    ]) {assert.ok(found.includes('psycopg2.' + name), name);}
     assert.ok(!keys('cur.execute(query)').includes('psycopg2.extensions.cursor.execute'));
   });
 
@@ -242,7 +242,7 @@ suite('Python detection', () => {
     for (const name of [
       'cache_data', 'sidebar.selectbox', 'session_state', 'container',
       'delta_generator.DeltaGenerator.metric', 'bottom.button', 'testing.v1.AppTest.run',
-    ]) assert.ok(found.includes('streamlit.' + name), name);
+    ]) {assert.ok(found.includes('streamlit.' + name), name);}
     assert.ok(!keys('st.button("Save")').includes('streamlit.button'));
   });
 
@@ -268,7 +268,7 @@ suite('Python detection', () => {
     for (const name of [
       'FastAPI.get', 'APIRouter.post', 'FastAPI.include_router', 'Depends', 'Query',
       'Request.json', 'status.HTTP_201_CREATED', 'testclient.TestClient.get',
-    ]) assert.ok(found.includes('fastapi.' + name), name);
+    ]) {assert.ok(found.includes('fastapi.' + name), name);}
     assert.ok(found.includes('starlette.testclient.WebSocketTestSession.send_text'));
     assert.ok(!keys('@app.get("/")\ndef index(): pass').includes('fastapi.FastAPI.get'));
   });
@@ -291,7 +291,7 @@ suite('Python detection', () => {
     for (const name of [
       'TypeVar', 'TypeVar.__bound__', 'runtime_checkable', 'Protocol', 'TypedDict', 'NotRequired',
       'Optional', 'Literal', 'TypedDict.__optional_keys__', 'Annotated', 'TextIO.readline',
-    ]) assert.ok(found.includes('typing.' + name), name);
+    ]) {assert.ok(found.includes('typing.' + name), name);}
     assert.ok(!keys('from typing import Optional\nOptional = other\nOptional[int]').includes('typing.Optional'));
   });
 
@@ -315,7 +315,7 @@ suite('Python detection', () => {
       'datastructures.Headers.get', 'datastructures.QueryParams.get', 'datastructures.URL.path',
       'requests.Request.json', 'responses.JSONResponse', 'status.HTTP_200_OK', 'testclient.TestClient.get',
       'testclient.WebSocketTestSession.send_text', 'testclient.WebSocketTestSession.receive_text',
-    ]) assert.ok(found.includes('starlette.' + name), name);
+    ]) {assert.ok(found.includes('starlette.' + name), name);}
   });
 
   test('resolves Pydantic subclasses, validation chains, decorators and errors', () => {
@@ -340,7 +340,7 @@ suite('Python detection', () => {
     for (const name of [
       'PositiveInt', 'field_validator', 'BaseModel.model_validate', 'BaseModel.model_dump',
       'BaseModel.model_dump_json', 'BaseModel.model_copy', 'ValidationError.errors', 'RootModel.model_validate',
-    ]) assert.ok(found.includes('pydantic.' + name), name);
+    ]) {assert.ok(found.includes('pydantic.' + name), name);}
     assert.ok(!keys('class Person: pass\nPerson().model_dump()').includes('pydantic.BaseModel.model_dump'));
   });
 
@@ -359,7 +359,7 @@ suite('Python detection', () => {
     for (const name of [
       'traceable', 'Client.list_runs', 'resources.AsyncDatasetsResource.list_v2',
       'RunTree.create_child', 'RunTree.add_metadata',
-    ]) assert.ok(found.includes('langsmith.' + name), name);
+    ]) {assert.ok(found.includes('langsmith.' + name), name);}
   });
 
   test('resolves LangGraph builders, checkpoints, decorators and SDK resources', () => {
@@ -387,7 +387,7 @@ suite('Python detection', () => {
       'langgraph.func.task', 'langgraph.func.entrypoint', 'langgraph.graph.state.CompiledStateGraph.invoke',
       'langgraph.graph.state.CompiledStateGraph.get_state', 'langgraph.checkpoint.memory.InMemorySaver.get_tuple',
       'langgraph_sdk.client.ThreadsClient.search',
-    ]) assert.ok(found.includes(name), name);
+    ]) {assert.ok(found.includes(name), name);}
   });
 
   test('resolves LangChain factories, aliases and runnable pipelines', () => {
@@ -409,7 +409,7 @@ suite('Python detection', () => {
       'langchain.chat_models.BaseChatModel.bind_tools', 'langchain.agents.create_agent',
       'langchain_core.prompts.ChatPromptTemplate.format_messages',
       'langchain_core.runnables.RunnableSequence.invoke', 'langchain_core.runnables.Runnable.stream',
-    ]) assert.ok(found.includes(name), name);
+    ]) {assert.ok(found.includes(name), name);}
   });
 
   test('resolves Ultralytics predictions, result indexing and streams', () => {
@@ -429,7 +429,7 @@ suite('Python detection', () => {
       'YOLO.__call__', 'YOLO.predict', 'YOLO.track', 'engine.results.Results.boxes',
       'engine.results.Boxes.xyxy', 'engine.results.Masks.xyn', 'engine.results.Boxes.conf',
       'engine.results.Results.plot', 'engine.results.Results.summary',
-    ]) assert.ok(found.includes('ultralytics.' + name), name);
+    ]) {assert.ok(found.includes('ultralytics.' + name), name);}
   });
 
   test('resolves OpenCV factories, constants and alias imports', () => {
@@ -450,7 +450,7 @@ suite('Python detection', () => {
       'COLOR_BGR2GRAY', 'cvtColor', 'ORB.detect', 'aruco.ArucoDetector.detectMarkers',
       'aruco.DetectorParameters.adaptiveThreshConstant', 'dnn.Net.forward',
       'ml.KNearest.getDefaultK', 'VideoCapture.read',
-    ]) assert.ok(found.includes('cv2.' + name), name);
+    ]) {assert.ok(found.includes('cv2.' + name), name);}
   });
 
   test('resolves MediaPipe task imports, context managers and result fields', () => {
@@ -470,7 +470,7 @@ suite('Python detection', () => {
       'Image.width', 'ImageFormat.SRGB', 'tasks.BaseOptions', 'tasks.vision.HandLandmarkerOptions',
       'tasks.vision.HandLandmarker.create_from_options', 'tasks.vision.HandLandmarker.detect',
       'tasks.vision.HandLandmarkerResult.hand_landmarks',
-    ]) assert.ok(found.includes('mediapipe.' + name), name);
+    ]) {assert.ok(found.includes('mediapipe.' + name), name);}
   });
 
   test('resolves scikit-learn aliases, fitted attributes and prediction chains', () => {
@@ -490,7 +490,7 @@ suite('Python detection', () => {
       'linear_model.LinearRegression.fit', 'linear_model.LinearRegression.coef_',
       'linear_model.LinearRegression.predict', 'metrics.mean_squared_error',
       'pipeline.Pipeline.fit', 'pipeline.Pipeline.predict', 'preprocessing.StandardScaler.transform',
-    ]) assert.ok(found.includes('sklearn.' + name), name);
+    ]) {assert.ok(found.includes('sklearn.' + name), name);}
   });
 
   test('resolves os.path imports, directory entries and stat fields', () => {
@@ -514,7 +514,7 @@ suite('Python detection', () => {
     for (const name of [
       'path.join', 'path.splitext', 'stat_result.st_size', 'DirEntry.name', 'DirEntry.is_file',
       'scandir.close', 'DirEntry.stat', 'stat_result.st_mode', 'terminal_size.columns',
-    ]) assert.ok(found.includes('os.' + name), name);
+    ]) {assert.ok(found.includes('os.' + name), name);}
   });
 
   test('resolves asyncio contexts, stream pairs and awaited handles', () => {
@@ -540,7 +540,7 @@ suite('Python detection', () => {
     for (const name of [
       'Queue.put', 'TaskGroup.create_task', 'Task.result', 'StreamReader.read', 'StreamWriter.drain',
       'subprocess.Process.wait', 'Timeout.reschedule', 'Server.close',
-    ]) assert.ok(found.includes('asyncio.' + name), name);
+    ]) {assert.ok(found.includes('asyncio.' + name), name);}
     const pending = keys('import asyncio\njob = asyncio.start_server(handler)\njob.close()');
     assert.ok(!pending.includes('asyncio.Server.close'));
   });
@@ -559,7 +559,7 @@ suite('Python detection', () => {
     for (const name of [
       'time.time', 'time.localtime', 'time.struct_time.tm_hour', 'time.get_clock_info',
       'time.get_clock_info.resolution', 'time.struct_time.tm_year',
-    ]) assert.ok(found.includes(name), name);
+    ]) {assert.ok(found.includes(name), name);}
   });
 
   test('distinguishes standard random generators from NumPy', () => {
@@ -594,7 +594,7 @@ suite('Python detection', () => {
     for (const name of [
       'seaborn.scatterplot', 'matplotlib.axes.Axes.set_title', 'seaborn.FacetGrid.map',
       'seaborn.histplot', 'seaborn.objects.Plot.add', 'seaborn.objects.Plot.label',
-    ]) assert.ok(found.includes(name), name);
+    ]) {assert.ok(found.includes(name), name);}
   });
 
   test('follows Keras aliases, gradients and TensorFlow datasets', () => {
@@ -618,7 +618,7 @@ suite('Python detection', () => {
       'keras.Sequential', 'keras.layers.Dense', 'keras.Model.compile', 'keras.Model.fit',
       'keras.ops.ones', 'tensorflow.Tensor.numpy', 'tensorflow.GradientTape.watch',
       'tensorflow.GradientTape.gradient', 'tensorflow.data.Dataset.batch',
-    ]) assert.ok(found.includes(name), name);
+    ]) {assert.ok(found.includes(name), name);}
     assert.ok(!found.includes('tensorflow.Tensor'));
   });
   test('resolves tensor operations, functional aliases and layer outputs', () => {

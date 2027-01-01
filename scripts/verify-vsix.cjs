@@ -25,6 +25,8 @@ async function verify() {
     'dist/core/publisher.pub',
     'dist/THIRD_PARTY_NOTICES.txt',
     'media/panel.css',
+    'media/whats-new.md',
+    ...pkg.contributes.walkthroughs.flatMap((guide) => guide.steps.map((step) => step.media.markdown)),
     'runtime/play.py',
   ];
   for (const bundle of ['panel', 'extension']) {

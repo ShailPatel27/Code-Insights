@@ -1,4 +1,5 @@
 import { playground } from './playground.js';
+import { examples, parameterNotes } from './learn.cjs';
 let activePlay;
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
@@ -36,6 +37,11 @@ function section(title, ...nodes) {
 }
 function details(entry, compare = false) {
   const params = Object.entries(entry.parameters ?? {});
+  const noteFor = parameterNotes(entry);
+  const extra = examples[entry.key];
+  const preview = (title, snippet, output) => element('details', 'example-preview',
+    element('summary', '', title), code(snippet),
+    output != null && element('div', 'expected', label('Expected output'), element('pre', '', String(output))));
   return box(
     'insight',
     label(
@@ -44,6 +50,7 @@ function details(entry, compare = false) {
         entry.group.replaceAll('_', ' '),
     ),
     element('h1', '', entry.key),
+    !compare && element('div', 'installed-version muted'),
     code(entry.signature),
     element('p', 'lead', entry.description),
     section(
@@ -52,6 +59,8 @@ function details(entry, compare = false) {
       entry.mutates && element('span', 'pill', 'In place'),
     ),
     box('note', label('Note'), element('p', '', entry.note)),
+    !compare && preview(entry.inspection ? 'Preview inspection code' : 'Preview example', entry.example, entry.output),
+    !compare && extra && preview(...extra),
     entry.attribute ? null : params.length === 0
       ? section('Parameters', element('p', 'muted', entry.signature.includes('(...)') ? 'See the installed version for argument details.' : 'Takes no arguments.'))
       : section(
@@ -59,9 +68,11 @@ function details(entry, compare = false) {
           element(
             'dl',
             'parameters',
-            ...params.map(([name, description]) =>
-              box('param', element('dt', '', name), element('dd', '', description)),
-            ),
+            ...params.map(([name, description]) => {
+              const note = noteFor(name);
+              return box('param', element('dt', '', name), element('dd', '', description,
+                note && element('div', 'param-note muted', note)));
+            }),
           ),
         ),
     compare
@@ -397,6 +408,13 @@ function chat() {
   return shell;
 }
 window.addEventListener('message', (event) => {
+  if (event.data.kind === 'version') {
+    const label = app.querySelector('.installed-version');
+    if (label && event.data.revision === data?.revision) {
+      label.textContent = 'Local package · ' + event.data.version;
+    }
+    return;
+  }
   if (event.data.kind === 'output') {
     if (data?.entry.key === event.data.key) activePlay?.output(event.data);
     return;

@@ -2,6 +2,10 @@
 
 ## [1.1.0]
 
+- Find functions offline by name, alias or common task. Search returns up to 100 matches and skips outdated queries while you type.
+- Preview examples in Learn. See parameter defaults, sample choices and tips, plus local package versions when available.
+- Follow the Getting Started walkthrough, revisit What's New and use editor shortcuts for frequent actions.
+- Track automatic downloads in the status bar and stop a bulk download between packs.
 - Use `Math.min`, `Math.round` and `Double.parseDouble` with offline Java examples.
 
 - Explore 456,638 references across the bundled core and 72 optional packs. Additions include Boto3, SQLAlchemy, Transformers, PyQt6, Plotly, SciPy, Polars and Playwright.
