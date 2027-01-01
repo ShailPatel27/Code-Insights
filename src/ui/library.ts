@@ -168,6 +168,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
               catboost: 'CatBoost',
               transformers: 'Transformers',
               datasets: 'Datasets',
+              concurrent: 'concurrent.futures',
               sentence_transformers: 'Sentence Transformers',
               openai: 'OpenAI',
               anthropic: 'Anthropic',

@@ -284,6 +284,8 @@ export function analyze(
           return;
         }
         const args = text(node.lastChild ?? node);
+        if (key === 'concurrent.futures.as_completed') return '#futures';
+        if (key === 'threading.enumerate') return '#threads';
         if (key === 'datasets.load_dataset') {
           const parts = children(node.lastChild!);
           const option = (name: string) => {
@@ -508,7 +510,7 @@ export function analyze(
     if (
       key &&
       (isJsonClass(key) ||
-        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|transformers|datasets|sentence_transformers|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|transformers|datasets|sentence_transformers)\./.test(key) &&
+        (/^(asyncio|threading|queue|concurrent|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|transformers|datasets|sentence_transformers|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|transformers|datasets|sentence_transformers)\./.test(key) &&
           index.get(key)?.resultType === key) ||
         (index.get(key)?.library === 'collections' && /^collections\.(abc\.)?\w+$/.test(key)))
     ) {
@@ -551,9 +553,9 @@ export function analyze(
     ) {
       const key = symbol(node, scope);
       const meta = key && index.get(key);
-      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
+      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'os'].includes(meta.library) &&
           meta.group !== 'constants' && !meta.attribute &&
-          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) ||
+          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'os'].includes(meta.library) ||
             importedSymbols.get(text(node)) === key)) {
         const id = node.lastChild ?? node;
         matches.push({ key, from: id.from, to: id.to });
@@ -798,7 +800,8 @@ export function analyze(
               origin === 'fastapi.testclient.TestClient' ||
               origin === 'starlette.testclient.TestClient' || origin === 'starlette.testclient.WebSocketTestSession' ||
               (origin?.startsWith('mediapipe.tasks.') && index.has(origin + '.close')) ||
-              ['os.scandir', 'asyncio.Runner', 'asyncio.TaskGroup', 'asyncio.Timeout', 'asyncio.Server'].includes(origin ?? '')
+              ['concurrent.futures.Executor', 'concurrent.futures.ThreadPoolExecutor', 'concurrent.futures.ProcessPoolExecutor',
+                'concurrent.futures.InterpreterPoolExecutor', 'os.scandir', 'asyncio.Runner', 'asyncio.TaskGroup', 'asyncio.Timeout', 'asyncio.Server'].includes(origin ?? '')
             : origin && (origin === 'fastapi.HTTPException' || origin === 'fastapi.WebSocketDisconnect' || origin === 'starlette.exceptions.HTTPException' || origin === 'starlette.websockets.WebSocketDisconnect' || origin === 'pydantic.ValidationError' || origin === 'pydantic_core.ValidationError' || origin === 'pydantic.v1.ValidationError' || ['exceptions', 'warnings'].includes(index.get(origin)?.group ?? ''));
           scope.set(text(part), known ? origin : undefined);
         }
@@ -809,7 +812,9 @@ export function analyze(
     if (node.name === 'ForStatement') {
       const iterable = node.getChild('in')?.nextSibling;
       const source = iterable && symbol(iterable, scope);
-      const element = source === '#dataclass-fields' ? 'dataclasses.Field' : source === '#flag-class' ? '#flag-member' : source === '#enum-class' ? '#enum-member' : source === '#ultralytics-results' ? 'ultralytics.engine.results.Results' : source === 'os.scandir' ? 'os.DirEntry' : source === '#matches' ? 're.Match' : source === '#paths' ? 'pathlib.Path' : undefined;
+      const element = source === '#futures' ? 'concurrent.futures.Future' :
+        source === '#threads' ? 'threading.Thread' :
+        source === '#dataclass-fields' ? 'dataclasses.Field' : source === '#flag-class' ? '#flag-member' : source === '#enum-class' ? '#enum-member' : source === '#ultralytics-results' ? 'ultralytics.engine.results.Results' : source === 'os.scandir' ? 'os.DirEntry' : source === '#matches' ? 're.Match' : source === '#paths' ? 'pathlib.Path' : undefined;
       for (const part of children(node)) {
         if (part.name === 'in') {
           break;
@@ -899,6 +904,11 @@ export function analyze(
         const targets = lhs.filter((p) =>
           ['VariableName', 'TupleExpression', 'ArrayExpression'].includes(p.name),
         );
+        if (callee === 'concurrent.futures.wait' && targets.length === 2 &&
+            targets.every(t => t.name === 'VariableName')) {
+          for (const target of targets) scope.set(text(target), '#futures');
+          return;
+        }
         if (callee === 'matplotlib.pyplot.subplots' || callee === 'matplotlib.pyplot.subplot_mosaic') {
           if (targets.length === 2 && targets[0].name === 'VariableName') {
             scope.set(text(targets[0]), figure);
