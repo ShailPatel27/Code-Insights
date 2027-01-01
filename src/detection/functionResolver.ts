@@ -64,6 +64,7 @@ export function analyze(
     return node.name === 'yield' || children(node).some(hasYield);
   }
   function libraryAlias(key: string) {
+    if (/^plotly\.graph_objs(?:\.|$)/.test(key)) return key.replace(/^plotly\.graph_objs/, 'plotly.graph_objects');
     if (/^google\.genai(?:\.|$)/.test(key)) return key.replace(/^google\.genai/, 'google_genai');
     if (key.startsWith('mediapipe.tasks.python')) {
       return key.replace(/^mediapipe\.tasks\.python(?=\.|$)/, 'mediapipe.tasks')
@@ -84,6 +85,7 @@ export function analyze(
     return index.has(shared) ? shared : modern;
   }
   function member(base: string, name: string) {
+    if (base === 'plotly' && name === 'graph_objs') return 'plotly.graph_objects';
     if (base === 'google' && name === 'genai') return 'google_genai';
     if (base === 'openai' && !index.has('openai.' + name) && index.get('openai.OpenAI.' + name)?.attribute)
       return 'openai.OpenAI.' + name;
@@ -455,7 +457,7 @@ export function analyze(
     const key = symbol(type?.lastChild?.name === 'Subscript' ? type.firstChild : type, scope);
     if (key?.startsWith('#model:')) return key.slice(7);
     if (key && /^typing\.(IO|TextIO|BinaryIO)$/.test(key)) return key;
-    if (key && /^(django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars)\./.test(key) && index.get(key)?.resultType?.startsWith(key.split('.')[0] + '.')) return index.get(key)?.resultType;
+    if (key && /^(django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly)\./.test(key) && index.get(key)?.resultType?.startsWith(key.split('.')[0] + '.')) return index.get(key)?.resultType;
     if (key?.startsWith('psycopg2.') && index.get(key)?.resultType?.startsWith('psycopg2.')) return index.get(key)?.resultType;
     if (key?.startsWith('streamlit.') && index.get(key)?.resultType?.startsWith('streamlit.')) return index.get(key)?.resultType;
     if (key?.startsWith('fastapi.') && index.get(key)?.resultType?.startsWith('fastapi.')) return index.get(key)?.resultType;
@@ -463,7 +465,7 @@ export function analyze(
     if (
       key &&
       (isJsonClass(key) ||
-        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars)\./.test(key) &&
+        (/^(asyncio|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly)\./.test(key) &&
           index.get(key)?.resultType === key) ||
         (index.get(key)?.library === 'collections' && /^collections\.(abc\.)?\w+$/.test(key)))
     ) {
@@ -487,7 +489,7 @@ export function analyze(
           (index.get(key)?.attribute &&
             (index.get(key)?.resultType !== key || node.name === 'MemberExpression'))) &&
         (!['AssignOp', 'UpdateOp'].includes(node.nextSibling?.name ?? '') ||
-          (node.name === 'MemberExpression' && /^(sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars)\./.test(key))) &&
+          (node.name === 'MemberExpression' && /^(sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly)\./.test(key))) &&
         !['ParamList', 'DeleteStatement', 'FunctionDefinition', 'ClassDefinition'].includes(
           node.parent?.name ?? '',
         )
@@ -504,9 +506,9 @@ export function analyze(
     ) {
       const key = symbol(node, scope);
       const meta = key && index.get(key);
-      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
+      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) &&
           meta.group !== 'constants' && !meta.attribute &&
-          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) ||
+          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'os'].includes(meta.library) ||
             importedSymbols.get(text(node)) === key)) {
         const id = node.lastChild ?? node;
         matches.push({ key, from: id.from, to: id.to });
@@ -530,7 +532,7 @@ export function analyze(
             (node.name !== 'VariableName' || importedSymbols.get(text(node)) === key)) ||
           (key.startsWith('psycopg2.') && index.get(key)?.group === 'exceptions' &&
             (node.prevSibling?.name === 'except' || node.parent?.name === 'TupleExpression')) ||
-          (/^(pathlib|re|statistics|zoneinfo|calendar|dataclasses|argparse|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|shutil|csv|configparser|tomllib|yaml)\./.test(key) && index.get(key)?.group === 'exceptions') ||
+          (/^(pathlib|re|statistics|zoneinfo|calendar|dataclasses|argparse|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|shutil|csv|configparser|tomllib|yaml)\./.test(key) && index.get(key)?.group === 'exceptions') ||
           (index.get(key)?.library === 'collections' && index.get(key)?.group === 'interfaces'))
       ) {
         const id = node.lastChild ?? node;

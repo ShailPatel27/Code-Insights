@@ -162,6 +162,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
               PIL: 'Pillow',
               scipy: 'SciPy',
               polars: 'Polars',
+              plotly: 'Plotly',
               openai: 'OpenAI',
               anthropic: 'Anthropic',
               sqlalchemy: 'SQLAlchemy',
