@@ -288,6 +288,10 @@ export function analyze(
         }
         const args = text(node.lastChild ?? node);
         if (key === 'concurrent.futures.as_completed') return '#futures';
+        if (key === 'copy.copy' || key === 'copy.deepcopy' || key === 'copy.replace') {
+          return symbol(node.lastChild?.firstChild?.nextSibling ?? null, scope);
+        }
+        if (key === 'decimal.localcontext') return '#decimal-local';
         if (key === 'threading.enumerate') return '#threads';
         if (key === 'datasets.load_dataset') {
           const parts = children(node.lastChild!);
@@ -513,7 +517,7 @@ export function analyze(
     if (
       key &&
       (isJsonClass(key) ||
-        (/^(asyncio|threading|queue|concurrent|multiprocessing|subprocess|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|rich|click|typer|tqdm|transformers|datasets|sentence_transformers|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|rich|click|typer|tqdm|transformers|datasets|sentence_transformers)\./.test(key) &&
+        (/^(asyncio|threading|queue|concurrent|multiprocessing|subprocess|decimal|fractions|copy|pprint|textwrap|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|rich|click|typer|tqdm|transformers|datasets|sentence_transformers|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|rich|click|typer|tqdm|transformers|datasets|sentence_transformers)\./.test(key) &&
           index.get(key)?.resultType === key) ||
         (index.get(key)?.library === 'collections' && /^collections\.(abc\.)?\w+$/.test(key)))
     ) {
@@ -556,9 +560,9 @@ export function analyze(
     ) {
       const key = symbol(node, scope);
       const meta = key && index.get(key);
-      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'rich', 'click', 'typer', 'tqdm', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'multiprocessing', 'subprocess', 'os'].includes(meta.library) &&
+      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'rich', 'click', 'typer', 'tqdm', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'multiprocessing', 'subprocess', 'decimal', 'fractions', 'copy', 'pprint', 'textwrap', 'os'].includes(meta.library) &&
           meta.group !== 'constants' && !meta.attribute &&
-          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'rich', 'click', 'typer', 'tqdm', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'multiprocessing', 'subprocess', 'os'].includes(meta.library) ||
+          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'rich', 'click', 'typer', 'tqdm', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'multiprocessing', 'subprocess', 'decimal', 'fractions', 'copy', 'pprint', 'textwrap', 'os'].includes(meta.library) ||
             importedSymbols.get(text(node)) === key)) {
         const id = node.lastChild ?? node;
         matches.push({ key, from: id.from, to: id.to });
@@ -785,6 +789,7 @@ export function analyze(
           const source = symbol(wrapsResource ? expression.lastChild?.firstChild?.nextSibling ?? null : expression, scope);
           const origin = context && source === 'google_genai.Client.aio' ? 'google_genai.client.AsyncClient' :
             context && source === '#httpx-stream' ? 'httpx.Response' :
+            context && source === '#decimal-local' ? 'decimal.Context' :
             context && source === '#pytest-raises' ? 'pytest.ExceptionInfo' : source;
           const known = context
             ? origin === 'google_genai.Client' || origin === 'google_genai.client.AsyncClient' ||
@@ -808,7 +813,7 @@ export function analyze(
               ['rich.console.Console', 'rich.progress.Progress', 'rich.live.Live', 'rich.status.Status',
                 'rich.console.Capture', 'rich.console.PagerContext', 'click.Context', 'typer.Context',
                 'tqdm.tqdm', 'tqdm.std.tqdm', 'tqdm.auto.tqdm', 'tqdm.notebook.tqdm', 'tqdm.asyncio.tqdm',
-                'subprocess.Popen', 'multiprocessing.pool.Pool', 'multiprocessing.pool.ThreadPool',
+                'decimal.Context', 'subprocess.Popen', 'multiprocessing.pool.Pool', 'multiprocessing.pool.ThreadPool',
                 'multiprocessing.managers.BaseManager', 'multiprocessing.managers.SyncManager',
                 'multiprocessing.managers.SharedMemoryManager', 'multiprocessing.connection.Listener',
                 'multiprocessing.connection.Connection', 'concurrent.futures.Executor', 'concurrent.futures.ThreadPoolExecutor', 'concurrent.futures.ProcessPoolExecutor',
