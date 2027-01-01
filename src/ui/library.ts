@@ -179,6 +179,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
               tkinter: 'Tkinter',
               customtkinter: 'CustomTkinter',
               pygame: 'Pygame',
+              boto3: 'Boto3',
               torchvision: 'TorchVision',
               torchaudio: 'TorchAudio',
               rich: 'Rich',
