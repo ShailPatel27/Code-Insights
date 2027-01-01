@@ -100,6 +100,9 @@ export function analyze(
     return index.has(shared) ? shared : modern;
   }
   function member(base: string, name: string) {
+    if (base === 'multiprocessing.context.BaseContext' && index.has('multiprocessing.' + name)) {
+      return 'multiprocessing.' + name;
+    }
     if (base === 'plotly' && name === 'graph_objs') return 'plotly.graph_objects';
     if (base === 'google' && name === 'genai') return 'google_genai';
     if (base === 'openai' && !index.has('openai.' + name) && index.get('openai.OpenAI.' + name)?.attribute)
@@ -510,7 +513,7 @@ export function analyze(
     if (
       key &&
       (isJsonClass(key) ||
-        (/^(asyncio|threading|queue|concurrent|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|transformers|datasets|sentence_transformers|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|transformers|datasets|sentence_transformers)\./.test(key) &&
+        (/^(asyncio|threading|queue|concurrent|multiprocessing|subprocess|matplotlib|numpy|os|pandas|pathlib|random|re|statistics|unittest|pytest|flask|jinja2|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|transformers|datasets|sentence_transformers|shutil|tempfile|glob|fnmatch|csv|configparser|tomllib|yaml|sys|logging|argparse|warnings|functools|operator|contextlib|enum|dataclasses|time|datetime|timeit|zoneinfo|calendar|torch|keras|tensorflow|seaborn|sklearn|mediapipe|cv2|ultralytics|langchain|langchain_core|langgraph|langgraph_sdk|langsmith|pydantic|pydantic_core|pydantic_settings|starlette|fastapi|streamlit|psycopg2|django|requests|httpx|dotenv|sqlite3|psycopg|sqlalchemy|openai|anthropic|google_genai|ollama|bs4|lxml|openpyxl|xlsxwriter|PIL|scipy|polars|plotly|xgboost|lightgbm|catboost|transformers|datasets|sentence_transformers)\./.test(key) &&
           index.get(key)?.resultType === key) ||
         (index.get(key)?.library === 'collections' && /^collections\.(abc\.)?\w+$/.test(key)))
     ) {
@@ -553,9 +556,9 @@ export function analyze(
     ) {
       const key = symbol(node, scope);
       const meta = key && index.get(key);
-      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'os'].includes(meta.library) &&
+      if (key && meta && ['matplotlib', 'numpy', 'pandas', 'torch', 'keras', 'tensorflow', 'seaborn', 'sklearn', 'mediapipe', 'cv2', 'ultralytics', 'langchain', 'langchain_core', 'langgraph', 'langgraph_sdk', 'langsmith', 'pydantic', 'pydantic_core', 'pydantic_settings', 'starlette', 'fastapi', 'streamlit', 'psycopg2', 'django', 'requests', 'httpx', 'dotenv', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'yaml', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'multiprocessing', 'subprocess', 'os'].includes(meta.library) &&
           meta.group !== 'constants' && !meta.attribute &&
-          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'os'].includes(meta.library) ||
+          (node.name !== 'VariableName' || !['keras', 'tensorflow', 'unittest', 'pytest', 'flask', 'jinja2', 'sqlite3', 'psycopg', 'sqlalchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'shutil', 'tempfile', 'glob', 'fnmatch', 'csv', 'configparser', 'tomllib', 'sys', 'logging', 'argparse', 'warnings', 'functools', 'operator', 'contextlib', 'enum', 'dataclasses', 'datetime', 'calendar', 'zoneinfo', 'timeit', 'random', 'time', 'asyncio', 'threading', 'queue', 'concurrent', 'multiprocessing', 'subprocess', 'os'].includes(meta.library) ||
             importedSymbols.get(text(node)) === key)) {
         const id = node.lastChild ?? node;
         matches.push({ key, from: id.from, to: id.to });
@@ -800,7 +803,10 @@ export function analyze(
               origin === 'fastapi.testclient.TestClient' ||
               origin === 'starlette.testclient.TestClient' || origin === 'starlette.testclient.WebSocketTestSession' ||
               (origin?.startsWith('mediapipe.tasks.') && index.has(origin + '.close')) ||
-              ['concurrent.futures.Executor', 'concurrent.futures.ThreadPoolExecutor', 'concurrent.futures.ProcessPoolExecutor',
+              ['subprocess.Popen', 'multiprocessing.pool.Pool', 'multiprocessing.pool.ThreadPool',
+                'multiprocessing.managers.BaseManager', 'multiprocessing.managers.SyncManager',
+                'multiprocessing.managers.SharedMemoryManager', 'multiprocessing.connection.Listener',
+                'multiprocessing.connection.Connection', 'concurrent.futures.Executor', 'concurrent.futures.ThreadPoolExecutor', 'concurrent.futures.ProcessPoolExecutor',
                 'concurrent.futures.InterpreterPoolExecutor', 'os.scandir', 'asyncio.Runner', 'asyncio.TaskGroup', 'asyncio.Timeout', 'asyncio.Server'].includes(origin ?? '')
             : origin && (origin === 'fastapi.HTTPException' || origin === 'fastapi.WebSocketDisconnect' || origin === 'starlette.exceptions.HTTPException' || origin === 'starlette.websockets.WebSocketDisconnect' || origin === 'pydantic.ValidationError' || origin === 'pydantic_core.ValidationError' || origin === 'pydantic.v1.ValidationError' || ['exceptions', 'warnings'].includes(index.get(origin)?.group ?? ''));
           scope.set(text(part), known ? origin : undefined);
@@ -904,6 +910,11 @@ export function analyze(
         const targets = lhs.filter((p) =>
           ['VariableName', 'TupleExpression', 'ArrayExpression'].includes(p.name),
         );
+        if ((callee === 'multiprocessing.Pipe' || callee === 'multiprocessing.connection.Pipe') &&
+            targets.length === 2 && targets.every(t => t.name === 'VariableName')) {
+          for (const target of targets) scope.set(text(target), 'multiprocessing.connection.Connection');
+          return;
+        }
         if (callee === 'concurrent.futures.wait' && targets.length === 2 &&
             targets.every(t => t.name === 'VariableName')) {
           for (const target of targets) scope.set(text(target), '#futures');
