@@ -176,6 +176,8 @@ export class Library implements vscode.TreeDataProvider<Node> {
               playwright: 'Playwright',
               sympy: 'SymPy',
               networkx: 'NetworkX',
+              tkinter: 'Tkinter',
+              customtkinter: 'CustomTkinter',
               rich: 'Rich',
               click: 'Click',
               typer: 'Typer',

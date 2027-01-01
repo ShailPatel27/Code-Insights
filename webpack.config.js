@@ -15,7 +15,7 @@ function notices() {
   for (const name of Object.keys(require('./package.json').devDependencies)) {
     if (/^@(codemirror|lezer)\//.test(name) || ['dompurify', 'marked'].includes(name)) collect(name);
   }
-  for (const name of ['requests', 'httpx', 'python-dotenv', 'PyYAML', 'pytest', 'Flask', 'Jinja2', 'Werkzeug', 'MarkupSafe', 'Click', 'Blinker', 'itsdangerous', 'psycopg', 'SQLAlchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'rich', 'typer', 'tqdm', 'pymongo', 'redis', 'selenium', 'playwright', 'aiohttp', 'websockets', 'sympy', 'networkx', 'statsmodels']) {
+  for (const name of ['requests', 'httpx', 'python-dotenv', 'PyYAML', 'pytest', 'Flask', 'Jinja2', 'Werkzeug', 'MarkupSafe', 'Click', 'Blinker', 'itsdangerous', 'psycopg', 'SQLAlchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'rich', 'typer', 'tqdm', 'pymongo', 'redis', 'selenium', 'playwright', 'aiohttp', 'websockets', 'sympy', 'networkx', 'statsmodels', 'customtkinter']) {
     licenses.set(name, name + '\nAdapted API signatures and docstring summaries.\n' +
       fs.readFileSync(path.join(__dirname, 'resources', name + '-LICENSE.txt'), 'utf8'));
   }
@@ -35,7 +35,7 @@ function notices() {
     fs.readFileSync(path.join(__dirname, 'resources/LangGraph-LICENSE.txt'), 'utf8'));
   licenses.set('langchain', 'LangChain 1.7.1 and LangChain Core 1.9.8\nAdapted API signatures and docstring summaries.\n' +
     fs.readFileSync(path.join(__dirname, 'resources/LangChain-LICENSE.txt'), 'utf8'));
-  licenses.set('python', 'CPython 3.15.3\nAdapted asyncio, os, threading, queue, concurrent.futures, multiprocessing, subprocess, decimal, fractions, copy, pprint and textwrap signatures, documentation and docstring summaries.\n' +
+  licenses.set('python', 'CPython 3.15.3\nAdapted asyncio, os, threading, queue, concurrent.futures, multiprocessing, subprocess, decimal, fractions, copy, pprint, textwrap and tkinter signatures, documentation and docstring summaries.\n' +
     fs.readFileSync(path.join(__dirname, 'resources/Python-LICENSE.txt'), 'utf8'));
   licenses.set('opencv', 'OpenCV 5.1.0 and opencv-contrib-python 5.1.0.95\nAdapted Python signatures and API docstrings.\n' +
     fs.readFileSync(path.join(__dirname, 'resources/OpenCV-Python-LICENSE.txt'), 'utf8') +
