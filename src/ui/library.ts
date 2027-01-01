@@ -161,6 +161,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
               xlsxwriter: 'XlsxWriter',
               PIL: 'Pillow',
               scipy: 'SciPy',
+              polars: 'Polars',
               openai: 'OpenAI',
               anthropic: 'Anthropic',
               sqlalchemy: 'SQLAlchemy',
