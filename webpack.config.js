@@ -15,7 +15,7 @@ function notices() {
   for (const name of Object.keys(require('./package.json').devDependencies)) {
     if (/^@(codemirror|lezer)\//.test(name) || ['dompurify', 'marked'].includes(name)) collect(name);
   }
-  for (const name of ['requests', 'httpx', 'python-dotenv', 'PyYAML', 'pytest', 'Flask', 'Jinja2', 'Werkzeug', 'MarkupSafe', 'Click', 'Blinker', 'itsdangerous', 'psycopg', 'SQLAlchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'rich', 'typer', 'tqdm', 'pymongo', 'redis', 'selenium', 'playwright', 'aiohttp', 'websockets', 'sympy', 'networkx', 'statsmodels', 'customtkinter']) {
+  for (const name of ['requests', 'httpx', 'python-dotenv', 'PyYAML', 'pytest', 'Flask', 'Jinja2', 'Werkzeug', 'MarkupSafe', 'Click', 'Blinker', 'itsdangerous', 'psycopg', 'SQLAlchemy', 'openai', 'anthropic', 'google_genai', 'ollama', 'bs4', 'lxml', 'openpyxl', 'xlsxwriter', 'PIL', 'scipy', 'polars', 'plotly', 'xgboost', 'lightgbm', 'catboost', 'transformers', 'datasets', 'sentence_transformers', 'rich', 'typer', 'tqdm', 'pymongo', 'redis', 'selenium', 'playwright', 'aiohttp', 'websockets', 'sympy', 'networkx', 'statsmodels', 'customtkinter', 'pygame']) {
     licenses.set(name, name + '\nAdapted API signatures and docstring summaries.\n' +
       fs.readFileSync(path.join(__dirname, 'resources', name + '-LICENSE.txt'), 'utf8'));
   }
