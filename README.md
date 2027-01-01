@@ -2,15 +2,23 @@
 
 Hover over a Python or Java call to see what it returns, which arguments it accepts and what it changes. Compare similar calls or run an editable example beside your code. Explore **456,638 references** across the built-in catalog and downloadable libraries.
 
-Python built-ins, supported standard-library modules and Java references work immediately. In trusted workspaces, opening Python files or notebook cells with recognized imports downloads the matching documentation packs from `catalog.lenex.dev`. Requests identify libraries and their pack versions. Source code stays on the extension host. The first download needs a connection. Cached documentation works offline without signing in.
+## Get started
+
+1. [Install Code Insights](https://marketplace.visualstudio.com/items?itemName=Lenex.code-insights) in VS Code desktop 1.107 or later.
+2. Open a Python file or notebook and hover over `sorted` in `sorted([3, 1, 2])`. Choose **Learn More** to open the right sidebar, or **Compare** to see how `list.sort` differs.
+3. Choose **Test** to change the example and run it with your interpreter. Reading and comparing references needs no runtime or account.
+
+For a practice file, open **Code Insights: Getting Started** from the Command Palette.
+
+![Hovering over Counter in VS Code with collections.Counter and list.count side by side in the Compare tab](images/v1-hover.png)
+
+## What works offline
+
+The extension includes **7,205 references** for Python built-ins, standard-library modules and eight Java methods. **72 optional packs** add **449,433 references**. In trusted workspaces, opening Python files or notebook cells with recognized imports downloads the matching documentation packs from `catalog.lenex.dev`. Requests identify libraries and their pack versions. Source code stays on the extension host. The first download needs a connection. Cached documentation works offline without signing in.
 
 Open **Code Insights: Manage Libraries** from the Command Palette or the Library view to download individual packs, download all, check for updates, update, reinstall or remove them. The status bar shows downloads in progress. You can stop a bulk download after the current pack. Removal pauses automatic downloads for that library until you reinstall it manually. Documentation packs do not install Python packages or run examples.
 
 Disable `code-insights.autoDownloadLibraries` to choose every download yourself. Optional startup checks (`code-insights.checkLibraryUpdates`) are off by default. Use **Check for updates** in Manage Libraries to discover new packs between extension releases.
-
-In the hover, choose **Learn More** to open the right sidebar. To see how two calls differ, choose **Compare** and search for a second function.
-
-![Hovering over Counter in VS Code with collections.Counter and list.count side by side in the Compare tab](images/v1-hover.png)
 
 ## Find a function by task
 

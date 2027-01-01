@@ -33,7 +33,11 @@ print(ranked)  # None
 
 Search 118 Python libraries and modules plus eight Java methods. Each reference includes an example. **Inspect API** examples let you examine a signature, type or method without performing the operation.
 
-Python built-ins, supported standard-library modules and Java references work immediately. In trusted workspaces, opening Python files or notebook cells with recognized imports downloads the matching documentation packs from `catalog.lenex.dev`. Requests identify libraries and their pack versions. Source code stays on the extension host. The first download needs a connection. Cached documentation works offline without signing in.
+**7,205 references work offline immediately.** These cover Python built-ins, supported standard-library modules and eight Java methods. **72 optional packs** add another 449,433 references.
+
+In trusted workspaces, opening Python files or notebook cells with recognized imports downloads the matching documentation packs from `catalog.lenex.dev`. Requests identify libraries and their pack versions. Source code stays on the extension host. The first download needs a connection. Cached documentation works offline without signing in.
+
+Try `import pandas as pd` in one Python notebook cell, then hover over `DataFrame` in `pd.DataFrame()` in a later cell. Code Insights follows imports and assignments in document order, even before you run the cells.
 
 Open **Code Insights: Manage Libraries** from the Command Palette or the Library view to download individual packs, download all, check for updates, update, reinstall or remove them. The status bar shows downloads in progress. You can stop a bulk download after the current pack. Removal pauses automatic downloads for that library until you reinstall it manually. Documentation packs do not install Python packages or run examples.
 

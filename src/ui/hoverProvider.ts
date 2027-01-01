@@ -196,7 +196,9 @@ export function registerEditor(
               'border-radius:4px;">&nbsp;&nbsp;' +
               title +
               '&nbsp;&nbsp;</span>';
-          return '[' + chip + '](command:code-insights.' + command + '?' + args + ' "' + label + '")';
+          // Extend the line below each chip without widening the link or adding a blank row.
+          const gap = '<sub><sub>\u200b</sub></sub>';
+          return '[' + chip + '](command:code-insights.' + command + '?' + args + ' "' + label + '")' + gap;
         }
         md.appendMarkdown(
           '\n\n---\n' +
