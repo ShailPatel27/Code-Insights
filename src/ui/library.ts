@@ -166,6 +166,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
               xgboost: 'XGBoost',
               lightgbm: 'LightGBM',
               catboost: 'CatBoost',
+              transformers: 'Transformers',
               openai: 'OpenAI',
               anthropic: 'Anthropic',
               sqlalchemy: 'SQLAlchemy',
