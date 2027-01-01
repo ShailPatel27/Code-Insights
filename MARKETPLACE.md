@@ -21,7 +21,9 @@ print(ranked)  # None
 
 ![Learn shows that list.sort changes the original list and returns None](https://raw.githubusercontent.com/ShailPatel27/Code-Insights/74b107193d19e7091546dcdda355289ce608440b/images/v1-learn.png)
 
-## Explore 103,318 references
+## Explore 456,638 references
+
+Search 118 Python libraries and modules plus eight Java methods. Each reference includes an example. **Inspect API** examples let you examine a signature, type or method without performing the operation.
 
 Python built-ins, supported standard-library modules and Java references work immediately. In trusted workspaces, opening Python files or notebook cells with recognized imports downloads the matching documentation packs from `catalog.lenex.dev`. Requests identify libraries and their pack versions. Source code stays on the extension host. The first download needs a connection. Cached documentation works offline without signing in.
 
@@ -37,6 +39,10 @@ Open the **Code Insights** icon in the Activity Bar or run **Code Insights: Sear
 | Standard library | `random.sample`, `Counter.most_common`, `Path.with_suffix`, `re.findall` |
 | Paths and files | `os.path.join`, `os.stat`, `DirEntry.is_file` |
 | Async Python | `asyncio.gather`, `TaskGroup.create_task`, `Queue.get` |
+| Web and databases | Requests, HTTPX, Flask, SQLAlchemy, PyMongo, Redis |
+| Data and scientific computing | SciPy, Polars, SymPy, Plotly, statsmodels |
+| AI and cloud | Boto3, Transformers, OpenAI, Anthropic, Google Gen AI, Ollama |
+| Desktop and automation | PyQt6, Tkinter, Pygame, Playwright, Selenium |
 | Django | `models.CharField`, `QuerySet.filter`, `forms.Form.is_valid`, `path` |
 | psycopg2 | `connect`, `cursor.execute`, `sql.Identifier`, `extras.execute_values` |
 | Streamlit | `st.button`, `st.sidebar.selectbox`, `st.session_state`, `AppTest.run` |
@@ -56,17 +62,17 @@ Open the **Code Insights** icon in the Activity Bar or run **Code Insights: Sear
 | TensorFlow | `tf.constant`, `tf.GradientTape`, `Dataset.batch` |
 | PyTorch | `torch.tensor`, `nn.Linear`, `Tensor.backward` |
 | NumPy, pandas and Matplotlib | `np.mean`, `DataFrame.groupby`, `plt.bar` |
-| Java | `Math.abs`, `Math.max`, `Math.sqrt`, `Integer.parseInt`, `System.out.println` |
+| Java | `Math.abs`, `Math.max`, `Math.min`, `Math.round`, `Math.sqrt`, `Integer.parseInt`, `Double.parseDouble`, `System.out.println` |
 
-Matplotlib and PyTorch include inherited methods under each documented class. **Inspect API** reads local documentation for entries without a direct demonstration.
+Matplotlib and PyTorch include inherited methods under each documented class.
 
-The catalog covers 103,313 Python references and five Java methods. The Python parser recognizes nested calls, common import aliases and many chained calls. Dynamic types can make detection uncertain. Search the Library directly when a hover is missing.
+The catalog covers 456,630 Python references and eight Java methods. The Python parser recognizes nested calls, common import aliases and many chained calls. Dynamic types can make detection uncertain. Search the Library directly when a hover is missing.
 
 ## Change an input and see the result
 
 Open `numpy.mean` and choose **Test → Guided**. Change the axis for a two-dimensional array and run the example again. Switch to **Code** to edit the generated snippet.
 
-The playground includes **12,807 guided Python examples**, standard input, plot previews and local run history. You can also edit any of the 103,318 examples directly.
+The playground includes **17,289 guided Python examples**, standard input, plot previews and local run history. You can also edit any of the 456,638 examples directly.
 
 ![The guided NumPy playground shows how axis and keepdims affect the mean of an array](https://raw.githubusercontent.com/ShailPatel27/Code-Insights/74b107193d19e7091546dcdda355289ce608440b/images/v1-playground.png)
 
@@ -78,7 +84,7 @@ Ask about the current function, or review the code and output from a run before 
 
 ![Ask AI explains why sort returns None and shows how to keep a sorted copy](https://raw.githubusercontent.com/ShailPatel27/Code-Insights/74b107193d19e7091546dcdda355289ce608440b/images/v1-chat.png)
 
-Google sign-in is required for AI and account features. Choose your provider with **Code Insights: Configure Ask AI**.
+Google sign-in is required for AI and account features. Choose **Continue in VS Code** in your browser to finish automatically, or use **Copy code** and paste it into the original VS Code window. Choose your provider with **Code Insights: Configure Ask AI**.
 
 | Option | Usage |
 | --- | --- |

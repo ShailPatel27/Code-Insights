@@ -10,7 +10,8 @@ const { generate, literal } = require('../../media/guided.cjs');
 const catalog: Catalog = require('../../scripts/test-data.cjs').load();
 
 suite('Guided playground', () => {
-  test('every guide generates code for its own function', () => {
+  test('every guide generates code for its own function', function () {
+    this.timeout(120000);
     let count = 0;
     for (const key of catalog.index.keys()) {
       const schema = catalog.get(key).playground;
@@ -21,7 +22,7 @@ suite('Guided playground', () => {
       const matches = analyze(generate(schema), catalog.index).map((m) => m.key);
       assert.ok(matches.includes(key), key);
     }
-    assert.ok(count >= 12807);
+    assert.ok(count >= 17289);
   });
   test('math includes guides for functions, integer aliases and constants', () => {
     const keys = [...catalog.index.keys()].filter((key) => key.startsWith('math.'));

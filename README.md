@@ -1,6 +1,6 @@
 # Code Insights
 
-Hover over a Python or Java call to see what it returns, which arguments it accepts and what it changes. Compare similar calls or run an editable example beside your code. Explore **103,318 references** across the built-in catalog and downloadable libraries.
+Hover over a Python or Java call to see what it returns, which arguments it accepts and what it changes. Compare similar calls or run an editable example beside your code. Explore **456,638 references** across the built-in catalog and downloadable libraries.
 
 Python built-ins, supported standard-library modules and Java references work immediately. In trusted workspaces, opening Python files or notebook cells with recognized imports downloads the matching documentation packs from `catalog.lenex.dev`. Requests identify libraries and their pack versions. Source code stays on the extension host. The first download needs a connection. Cached documentation works offline without signing in.
 
@@ -34,7 +34,9 @@ In a Python notebook, Code Insights follows imports and assignments from earlier
 
 Use the Code Insights icon in the Activity Bar or run **Code Insights: Search Functions**. Try `str.partition`, `Counter.most_common`, `np.linalg.solve`, `DataFrame.explode` or `plt.scatter`. Mark favorites, revisit recent entries or compare two calls side by side.
 
-| Coverage | References |
+The table highlights selected libraries. The full catalog includes 118 Python libraries and modules across the bundled core and 72 optional packs, plus eight Java methods.
+
+| Selected coverage | References |
 | --- | ---: |
 | Python built-ins and methods | 426 |
 | collections and collections.abc | 217 |
@@ -48,19 +50,25 @@ Use the Code Insights icon in the Activity Bar or run **Code Insights: Search Fu
 | re | 75 |
 | statistics | 38 |
 | time | 64 |
+| Boto3 | 26,593 |
+| SQLAlchemy | 35,998 |
+| Transformers | 38,318 |
+| PyQt6 | 29,318 |
+| Plotly | 24,451 |
+| SciPy | 14,132 |
 | NumPy | 2,234 |
 | pandas | 1,754 |
-| Matplotlib | 5,560 |
+| Matplotlib | 5,561 |
 | Seaborn | 238 |
 | scikit-learn (sklearn) | 4,456 |
 | MediaPipe | 876 |
 | OpenCV (cv2) | 10,062 |
 | Ultralytics | 4,920 |
 | LangChain | 702 |
-| LangChain Core | 6,124 |
+| LangChain Core | 6,126 |
 | LangGraph | 1,004 |
 | LangGraph SDK | 353 |
-| LangSmith | 3,762 |
+| LangSmith | 3,768 |
 | Pydantic (including v1 compatibility) | 1,660 |
 | Pydantic Core | 282 |
 | Pydantic Settings | 332 |
@@ -73,7 +81,7 @@ Use the Code Insights icon in the Activity Bar or run **Code Insights: Search Fu
 | PyTorch (torch) | 9,094 |
 | Keras | 3,317 |
 | TensorFlow | 7,442 |
-| Java · java.lang | 5 |
+| Java · java.lang | 8 |
 
 - **Learn** shows common call signatures, return values, behavior and argument descriptions. Long signatures are abbreviated, with common options listed under Parameters.
 - **Test** opens an editable example. Only the snippet you choose to run is executed.
@@ -132,12 +140,12 @@ Use **Code Insights: Manage Libraries** to install the libraries you want to exp
 
 Hover over a supported call and choose **Test**, or run **Code Insights: Open Playground**. No account is needed.
 
-1. Open `numpy.mean` and switch to **Guided**. Change **Axis** from `None` to `0` or `1`. Inspect the generated Python, then switch to **Code** to edit it. All 103,318 entries support Code mode and 12,807 have guided controls.
+1. Open `numpy.mean` and switch to **Guided**. Change **Axis** from `None` to `0` or `1`. Inspect the generated Python, then switch to **Code** to edit it. All 456,638 entries support Code mode and 17,289 have guided controls.
 2. Choose an interpreter or leave it on Auto for the first run. Discovery tries the Microsoft Python extension, workspace virtual environments and PATH. The interpreter picker also lets you browse. The runner needs Python 3.8 or later. Use 3.11 or newer for the full catalog and install the libraries used by each example. Some pandas examples need openpyxl, lxml or pyarrow.
 3. Use **Run** or **Ctrl+Enter** (**Cmd+Enter** on macOS). Enter one line per `input()` call in **Standard input** before running. The console shows output, errors, elapsed time and a static preview of the current open Matplotlib figure. **Insert** adds the snippet at a matching editor cursor or opens an untitled file.
 4. **Explain result**, **Explain error** and **Suggest fix** prepare an editable Ask AI message with code, output and available version information. Review it for sensitive content before sending. **Apply to playground** replaces the draft after confirmation. Review the suggestion before running it.
 
-For Java, hover over `Math.abs`, `Math.max`, `Math.sqrt`, `Integer.parseInt` or `System.out.println` in a Java file. **Test** runs the full example in single-file mode with JDK 11 or newer. Choose a Java executable in Test or set `code-insights.javaPath`. Automatic discovery checks `JAVA_HOME` and then PATH.
+For Java, hover over `Math.abs`, `Math.max`, `Math.min`, `Math.round`, `Math.sqrt`, `Integer.parseInt`, `Double.parseDouble` or `System.out.println` in a Java file. **Test** runs the full example in single-file mode with JDK 11 or newer. Choose a Java executable in Test or set `code-insights.javaPath`. Automatic discovery checks `JAVA_HOME` and then PATH.
 
 ![Guided NumPy example with an editable array, axis selector and local output](images/v1-playground.png)
 
@@ -149,7 +157,7 @@ For Java, hover over `Math.abs`, `Math.max`, `Math.sqrt`, `Integer.parseInt` or 
 
 ## Ask AI
 
-Open an insight and select **Ask AI**. Only AI features require a Google account. Sign in through your browser, then paste the one-time code back into the VS Code prompt. No workspace `.env` file is required.
+Open an insight and select **Ask AI**. Only AI features require a Google account. Sign in through your browser and choose **Continue in VS Code**. If the editor does not open, use **Copy code** and paste it into the original sign-in prompt. No workspace `.env` file is required.
 
 | Option | Billing |
 | --- | --- |

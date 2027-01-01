@@ -20,6 +20,7 @@ export function activate(context: vscode.ExtensionContext) {
   const current = registerEditor(context, catalog, manager, changed.event);
   const library = new Library(context, catalog, manager, changed.event);
   const ai = new AiClient(context);
+  context.subscriptions.push(vscode.window.registerUriHandler(ai));
   const panel = new Panel(context, library, ai);
   context.subscriptions.push(panel);
   context.subscriptions.push(

@@ -2,6 +2,11 @@
 
 ## [1.1.0]
 
+- Use `Math.min`, `Math.round` and `Double.parseDouble` with offline Java examples.
+
+- Explore 456,638 references across the bundled core and 72 optional packs. Additions include Boto3, SQLAlchemy, Transformers, PyQt6, Plotly, SciPy, Polars and Playwright.
+- Finish Google sign-in with **Continue in VS Code** or copy the one-time code from your browser.
+
 - Keep the core references offline and download signed, compressed third-party documentation on import. Use Manage Libraries to prefetch, update or remove packs.
 
 - Resolve Python imports and assigned values across notebook cells in document order.
@@ -15,7 +20,7 @@
 - Try all 21 itertools calls in Guided mode, including batched with optional strict checking.
 - Explore 15 JSON references with guided examples, including streaming output, parsing errors and Python 3.15 array hooks.
 - Explore all 62 math functions, six math.integer aliases and five constants with guided examples and hover support.
-- Explore 5,560 Matplotlib references, including 170 pyplot examples and 332 guided presets. Hover over figure, axes and artist methods after creating a plot.
+- Explore 5,561 Matplotlib references, including 170 pyplot examples and 332 guided presets. Hover over figure, axes and artist methods after creating a plot.
 - Explore 2,234 NumPy references with 1,486 guided examples, including array methods, linear algebra, Fourier transforms and random sampling.
 - Explore 1,754 pandas references and 755 guided examples, including string accessors, datetime properties, grouped selections, rolling windows and 36 plot previews.
 - Try 220 guided examples across pathlib, re and statistics. Inspect path components, regex captures and normal distributions directly in your code.
@@ -30,9 +35,9 @@
 - Explore 876 MediaPipe references with 100 guided examples using synthetic inputs.
 - Explore 10,062 OpenCV references including contrib modules and 212 guided image processing examples.
 - Follow Ultralytics predictions into result fields and explore 4,920 references with 162 guided examples.
-- Explore 6,826 LangChain and LangChain Core references with 403 guided examples that run without API keys.
+- Explore 6,828 LangChain and LangChain Core references with 403 guided examples that run without API keys.
 - Follow LangGraph graphs from construction to execution with 1,357 references and 134 guided examples covering routing, streaming and checkpointing.
-- Explore 3,762 LangSmith references and 49 guided examples for local run trees, evaluation data and anonymization.
+- Explore 3,768 LangSmith references and 49 guided examples for local run trees, evaluation data and anonymization.
 - Explore 2,274 Pydantic, Core and Settings references and 245 guided examples. Hover over validation and serialization calls on your own model subclasses.
 - Explore 622 Starlette references and 220 guided examples, including in-memory HTTP requests and WebSocket sessions.
 - Explore 211 Python typing references and 75 guided examples covering type annotations, decorators, generic parameters and streams.
@@ -40,7 +45,7 @@
 - Explore 566 Streamlit references and 344 guided examples for widgets, charts, layout and state.
 - Explore 1,670 psycopg2 references and 338 guided examples for SQL composition, adapters, ranges and PostgreSQL errors.
 - Explore 32,812 Django references and 595 guided examples, including forms, views, templates and in-memory queries.
-- Try 12,807 guided examples across the catalog. Version-specific examples explain when a newer interpreter is required.
+- Try 17,289 guided examples across the catalog. Version-specific examples explain when a newer interpreter is required.
 - Inspect decorators, builtins aliases, exception handlers and file or memoryview context managers on hover.
 
 ## [1.0.0]

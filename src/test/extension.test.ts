@@ -65,15 +65,16 @@ suite('Notebook and assistant workflows', () => {
 });
 
 suite('Packaged catalog', () => {
-  test('opens every group, including legacy identifiers', () => {
-    assert.ok(catalog.index.size >= 103318);
+  test('opens every group, including legacy identifiers', function () {
+    this.timeout(120000);
+    assert.ok(catalog.index.size >= 456638);
     assert.ok([...catalog.index.values()].filter((m) => m.library === 'torch').length >= 9094);
-    for (const [library, count] of Object.entries({ asyncio: 802, os: 659, pathlib: 107, random: 83, re: 75, statistics: 38, time: 64, keras: 3317, tensorflow: 7442, seaborn: 238, sklearn: 4456, mediapipe: 876, cv2: 10062, ultralytics: 4920, langchain: 702, langchain_core: 6124, langgraph: 1004, langgraph_sdk: 353, langsmith: 3762, pydantic: 1660, pydantic_core: 282, pydantic_settings: 332, starlette: 622, typing: 211, fastapi: 680, streamlit: 566, psycopg2: 1670, django: 32812 })) {
+    for (const [library, count] of Object.entries({ asyncio: 802, os: 659, pathlib: 107, random: 83, re: 75, statistics: 38, time: 64, keras: 3317, tensorflow: 7442, seaborn: 238, sklearn: 4456, mediapipe: 876, cv2: 10062, ultralytics: 4920, langchain: 702, langchain_core: 6126, langgraph: 1004, langgraph_sdk: 353, langsmith: 3768, pydantic: 1660, pydantic_core: 282, pydantic_settings: 332, starlette: 622, typing: 211, fastapi: 680, streamlit: 566, psycopg2: 1670, django: 32812 })) {
       assert.ok([...catalog.index.values()].filter((m) => m.library === library).length >= count);
     }
     assert.ok([...catalog.index.values()].filter((m) => m.library === 'pandas').length >= 1754);
     assert.ok([...catalog.index.values()].filter((m) => m.library === 'numpy').length >= 2234);
-    assert.ok([...catalog.index.values()].filter((m) => m.library === 'matplotlib').length >= 5560);
+    assert.ok([...catalog.index.values()].filter((m) => m.library === 'matplotlib').length >= 5561);
     assert.ok([...catalog.index.values()].filter((m) => m.library === 'collections').length >= 217);
     for (const key of catalog.index.keys()) {
       assert.ok(catalog.get(key).example);
@@ -88,10 +89,10 @@ suite('Packaged catalog', () => {
     }
     assert.ok(catalog.get('print').parameters?.flush);
     assert.deepEqual(catalog.get('list.reverse').parameters, {});
-    assert.equal([...catalog.index.values()].filter((m) => m.language === 'java').length, 5);
+    assert.equal([...catalog.index.values()].filter((m) => m.language === 'java').length, 8);
   });
   test('each example demonstrates its own hover target', function () {
-    this.timeout(30000);
+    this.timeout(300000);
     for (const key of catalog.index.keys()) {
       const entry = catalog.get(key);
       assert.ok(
@@ -101,7 +102,7 @@ suite('Packaged catalog', () => {
     }
   });
   test('all documented names are reachable through the resolver', function () {
-    this.timeout(30000);
+    this.timeout(300000);
     for (const key of catalog.index.keys()) {
       const meta = catalog.index.get(key)!;
       const receivers: Record<string, string> = {

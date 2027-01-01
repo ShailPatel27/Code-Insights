@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { createHash, randomBytes } from 'node:crypto';
 import { compact, direct, endpoint, providers, type Profile, type Provider, type Turn } from './providers';
 import { answerPreferences } from './answers';
+import { signInCode } from './signInCode';
 import type { Insight } from '../data/insightsLoader';
 
 const host = 'https://code-insights-ai-api.shailpatel2709.workers.dev';
@@ -24,6 +25,8 @@ const unavailable = 'Account service unavailable. Check your connection and the 
 
 export class AiClient {
   account?: Account;
+  private pending?: (uri: vscode.Uri) => void;
+  private signingIn?: Promise<Session | undefined>;
   private billingUntil = 0;
   constructor(private readonly context: vscode.ExtensionContext) {}
   get mode(): Mode {
@@ -67,7 +70,15 @@ export class AiClient {
     }
     return result;
   }
-  async signIn() {
+  handleUri(uri: vscode.Uri) {
+    this.pending?.(uri);
+  }
+  signIn() {
+    return (this.signingIn ??= this.connect().finally(() => {
+      this.signingIn = undefined;
+    }));
+  }
+  private async connect() {
     if (!enabled()) {
       throw new Error('Ask AI is disabled in settings.');
     }
@@ -106,15 +117,7 @@ export class AiClient {
         'The connected Code Insights service does not support v1 sign-in. Please contact Lenex support.',
       );
     }
-    if (!(await vscode.env.openExternal(vscode.Uri.parse(host + '/auth?challenge=' + challenge)))) {
-      throw new Error('Could not open the sign-in page.');
-    }
-    const code = await vscode.window.showInputBox({
-      title: 'Sign in to Code Insights',
-      prompt: 'Paste the one-time code from your browser.',
-      password: true,
-      ignoreFocusOut: true,
-    });
+    const code = await this.requestCode(challenge);
     if (!code) {
       return;
     }
@@ -124,6 +127,46 @@ export class AiClient {
     }
     await this.context.secrets.store(sessionKey, JSON.stringify(session));
     return session;
+  }
+  private async requestCode(challenge: string) {
+    const url = new URL('/auth', host);
+    url.searchParams.set('challenge', challenge);
+    const scheme = vscode.env.uriScheme;
+    url.searchParams.set('editor', scheme);
+    const cancel = new vscode.CancellationTokenSource();
+    let deliver!: (code: string) => void;
+    const automatic = new Promise<string>((resolve) => {
+      deliver = resolve;
+    });
+    this.pending = (uri) => {
+      const code = signInCode(uri, scheme, challenge);
+      if (code) {
+        deliver(code);
+      }
+    };
+    const timer = setTimeout(() => cancel.cancel(), 13 * 60_000);
+    try {
+      if (!(await vscode.env.openExternal(vscode.Uri.parse(url.href)))) {
+        throw new Error('Could not open the sign-in page.');
+      }
+      const manual = vscode.window.showInputBox(
+        {
+          title: 'Sign in to Code Insights',
+          prompt: 'Continue in VS Code from your browser, or paste your one-time code here and press Enter.',
+          password: true,
+          ignoreFocusOut: true,
+          validateInput: (value) =>
+            value && !/^[a-f0-9]{64}$/.test(value.trim()) ? 'Paste the complete one-time code.' : undefined,
+        },
+        cancel.token,
+      );
+      return await Promise.race([automatic, manual]);
+    } finally {
+      this.pending = undefined;
+      clearTimeout(timer);
+      cancel.cancel();
+      cancel.dispose();
+    }
   }
   async signOut(all = false) {
     const session = await this.cached();
