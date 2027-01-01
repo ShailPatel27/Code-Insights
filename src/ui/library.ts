@@ -175,6 +175,7 @@ export class Library implements vscode.TreeDataProvider<Node> {
               selenium: 'Selenium',
               playwright: 'Playwright',
               sympy: 'SymPy',
+              networkx: 'NetworkX',
               rich: 'Rich',
               click: 'Click',
               typer: 'Typer',
